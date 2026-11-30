@@ -6,6 +6,7 @@ Exit code 1 if any page fails.
 """
 import argparse, fnmatch, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
+from protect import MENU_RE
 from common import (CONFIG, LANGS, ROOT, SCRIPTS, english_pages, read, split_frontmatter, get_title,
                     load_glossary)
 
@@ -59,13 +60,18 @@ def check_page(path, lang, glossary):
         if letters and len(hits) / len(letters) < thr:
             probs.append('script-ratio')
     # glossary: when an English term occurs in the source, the target term should occur in the page
+    ebody_prose = MENU_RE.sub(' ', ebody)   # terms inside English menu paths stay in English
     miss = []
     for row in ([] if lang in CONFIG['done_languages'] else glossary):
         t, target = row['term'], (row.get(lang) or '').strip()
         if not target or (row.get('keep_en') or '').strip():
             continue
-        stem = target.lower() if LANGS[lang].get('script') in ('han', 'japanese', 'hangul') else target.lower()[:max(4, len(target) - 2)]
-        if re.search(rf'\b{re.escape(t)}\b', ebody, re.I) and stem not in tbody.lower():
+        if LANGS[lang].get('script') in ('han', 'japanese', 'hangul'):
+            stems = [target.lower()]
+        else:   # tolerate inflection: every word of the term must appear, minus its last 3 letters
+            stems = [w[:max(3, len(w) - 3)] for w in target.lower().split()]
+        low = tbody.lower()
+        if re.search(rf'\b{re.escape(t)}\b', ebody_prose, re.I) and not all(x in low for x in stems):
             miss.append(t)
     if miss:
         probs.append('glossary:' + ','.join(sorted(miss)[:5]))

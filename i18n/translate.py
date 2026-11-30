@@ -103,6 +103,8 @@ def main():
         if key in st and st[key]['state'] in ('reviewed', 'human-reviewed') and not a.force:
             continue
         en = read(p)
+        if key in st and st[key]['en_hash'] == page_hash(en) and not a.force:
+            continue   # already drafted from this English version (resume)
         if len(en.strip().split('---')[-1].strip()) < 5 and not a.force:
             continue   # title-only stubs are handled by nav.py
         t0 = time.time()
