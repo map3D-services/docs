@@ -30,9 +30,17 @@ def tr_text(text, lang, kt, subst=None):
         return text
     tok, mapping = protect(core, kt, subst)
     if not has_letters(tok):
-        return text
-    out = llm_translate(tok, lang)
-    res = restore(out, mapping)
+        return lead + restore(tok, mapping) + trail   # only fixed terms / protected parts: no model call
+    res = None
+    for _ in range(2):   # the model occasionally drops or duplicates a placeholder; retry once
+        out = llm_translate(tok, lang)
+        try:
+            res = restore(out, mapping)
+            break
+        except ValueError:
+            continue
+    if res is None:      # give up on this fragment: keep the English with fixed terms applied
+        res = restore(tok, mapping)
     if LANGS[lang].get('script') in ('japanese', 'han', 'hangul'):
         res = CJK_GAP.sub('', res)
     return lead + res + trail
