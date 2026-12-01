@@ -14,7 +14,7 @@ LIST = re.compile(r'^(\s*(?:[-*+]|\d+[.)])\s+)(.*)$')
 CELL_SEP = re.compile(r'^\s*\|?\s*:?-{2,}')
 
 
-CJK_GAP = re.compile(r'(?<=[\u3040-\u9FFF\uAC00-\uD7AF\uFF00-\uFFEF]) (?=[\u3040-\u9FFF\uAC00-\uD7AF\uFF00-\uFFEF])')
+CJK_GAP = re.compile(r'(?<=[\u3040-\u9FFF\uFF00-\uFFEF]) (?=[\u3040-\u9FFF\uFF00-\uFFEF])')
 
 
 def has_letters(s):
@@ -41,7 +41,7 @@ def tr_text(text, lang, kt, subst=None):
             continue
     if res is None:      # give up on this fragment: keep the English with fixed terms applied
         res = restore(tok, mapping)
-    if LANGS[lang].get('script') in ('japanese', 'han', 'hangul'):
+    if LANGS[lang].get('script') in ('japanese', 'han'):
         res = CJK_GAP.sub('', res)
     return lead + res + trail
 
@@ -65,15 +65,24 @@ def tr_title(title, lang, kt, subst=None):
     return ' > '.join(tr_text(seg, lang, kt, subst) for seg in title.split(' > '))
 
 
+LINK_RE = re.compile(r'(?<!!)(\[[^\]]*\]\()/(?!images/|logo/|favicon)')
+
+
+def prefix_links(text, lang):
+    """Internal page links need the language directory: ](/a/b) -> ](/<dir>/a/b)."""
+    d = LANGS[lang]['dir']
+    return LINK_RE.sub(lambda m: m.group(1) + '/' + d + '/', text) if d else text
+
+
 def glossary_subst(lang):
     return {r['term']: r[lang].strip() for r in load_glossary()
             if (r.get(lang) or '').strip() and not (r.get('keep_en') or '').strip()}
 
 
-def translate_page(path, lang, kt, subst=None):
+def translate_page(path, lang, kt, subst=None, title_subst=None):
     fm, body = split_frontmatter(read(path))
     title = get_title(fm)
-    new_title = tr_title(title, lang, kt, subst).replace('"', "'") if title else ''
+    new_title = tr_title(title, lang, kt, title_subst if title_subst is not None else subst).replace('"', "'") if title else ''
     out, in_fence, failed = [], False, 0
     for line in body.split('\n'):
         if line.lstrip().startswith('```'):
@@ -89,7 +98,7 @@ def translate_page(path, lang, kt, subst=None):
             failed += 1
             out.append(line)
     head = f'---\ntitle: "{new_title}"\n---\n' if title else ''
-    return head + '\n'.join(out), failed
+    return head + prefix_links('\n'.join(out), lang), failed
 
 
 def main():
@@ -116,7 +125,7 @@ def main():
         if len(en.strip().split('---')[-1].strip()) < 5 and not a.force:
             continue   # title-only stubs are handled by nav.py
         t0 = time.time()
-        text, failed = translate_page(p, a.lang, kt, subst)
+        text, failed = translate_page(p, a.lang, kt, subst, glossary_subst(a.lang))
         write(os.path.join(LANGS[a.lang]['dir'], p), text)
         st[key] = {'page': p, 'lang': a.lang, 'en_hash': page_hash(en), 'state': 'draft', 'model': CONFIG['model']}
         save_status(st)

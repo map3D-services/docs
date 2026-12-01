@@ -1,0 +1,45 @@
+---
+title: "해석 > 옵션 > P-ram"
+---
+
+Map3D BEM 해석 중에 계수 행렬의 일부를 물리 RAM에 저장합니다.
+
+컴퓨터에 RAM이 많이 설치되어 있으면 이 옵션으로 실행 속도가 크게 빨라질 수 있습니다. RAM에서 데이터를 가져오는 속도가 디스크보다 훨씬 빠르기 때문입니다. 32비트 Windows에서는 프로세스당 2 GB까지만 주소를 지정할 수 있지만, 컴퓨터에 RAM이 많은 사용자는 AWE(Address Windowing Extensions)를 사용하여 물리 RAM에 접근할 수 있습니다. AWE를 사용하면 컴퓨터에 설치된 모든 RAM에 접근할 수 있습니다. 대부분의 시스템은 4 GB의 RAM을 지원하며, 일부 시스템은 64 GB 이상을 지원합니다. Windows 버전에 따라 AWE 지원 수준은 1 GB에서 512 GB까지 다양합니다. AWE는 다음 Windows 버전에서 지원됩니다.
+
+- Windows 10 Professional 및 Server (최대 4 GB).
+
+- Windows NT 4.0, Windows 2000 Professional 및 Server (최대 4 GB).
+
+- Windows 2000 Advanced Server (최대 8 GB).
+
+- Windows 2000 Datacenter Server (최대 32 GB).
+
+- Windows XP Professional 및 Windows Server 2003 (최대 4 GB).
+
+- Windows Server 2003 Enterprise Edition (최대 32 GB).
+
+- Windows Server 2003 Datacenter Edition (최대 64 GB).
+
+- Windows 7 및 8.
+
+- Windows 10 및 11 Pro (Home 버전은 지원하지 않음).
+
+AWE에는 "SE_LOCK_MEMORY" 권한이 필요합니다. AWE를 사용하려면 다음 단계를 따르십시오.
+
+Control Panel > Administrative Tools > Local Security Policies
+
+그런 다음 다음과 같이 설정합니다.
+
+Local Policies > User Rights Assignment > Lock Pages in Memory > Add User or Group > Everyone
+
+이 설정을 적용하려면 재부팅해야 합니다.
+
+참고 사항:
+
+이 옵션은 Map3D BEM 해석을 수행하기 전에 선택해야 합니다.
+
+#### Analysis > BEM Analysis.
+
+Map3D가 사용하도록 할 RAM의 양만 할당하고, 실행하려는 다른 응용 프로그램을 위한 공간을 충분히 남겨 두십시오.
+
+이 매개변수를 사용 가능한 RAM보다 크게 설정해서는 안 됩니다. 운영체제에서 과도한 페이징이 발생하여 해석 속도가 크게 느려집니다.

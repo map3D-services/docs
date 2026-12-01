@@ -66,7 +66,9 @@ def check_page(path, lang, glossary):
         t, target = row['term'], (row.get(lang) or '').strip()
         if not target or (row.get('keep_en') or '').strip():
             continue
-        if LANGS[lang].get('script') in ('han', 'japanese', 'hangul'):
+        if LANGS[lang].get('script') == 'hangul':   # tolerate verb/particle endings: keep the stem of each word
+            stems = [w if len(w) <= 2 else w[:len(w) - 2] for w in target.split()]
+        elif LANGS[lang].get('script') in ('han', 'japanese'):
             stems = [target.lower()]
         else:   # tolerate inflection: every word of the term must appear, minus its last 3 letters
             stems = [w[:max(3, len(w) - 3)] for w in target.lower().split()]

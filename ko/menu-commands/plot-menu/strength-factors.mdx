@@ -1,0 +1,1143 @@
+---
+title: "강도계수"
+---
+
+## 5.3.6.1 암반 매개변수
+
+### 5.3.6.1.1 암반 강도 매개변수
+
+주응력 성분으로 강도계수 컨투어 플롯을 생성하기 위한 강도 매개변수를 설정합니다.
+
+이 성분은 다음과 같이 강도계수 성분 도구 모음에서 사용할 수 있습니다.
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+이 도구 모음을 주 창의 오른쪽 또는 왼쪽 가장자리로 끌어 놓으면 세로 방향으로 바꿀 수 있습니다.
+
+주 창의 위쪽 또는 아래쪽 가장자리로 끌어 놓으면 다시 가로 방향으로 바꿀 수 있습니다.
+
+컨투어 도구 모음에서 이 버튼을 선택하면 강도계수 성분 도구 모음이 활성화됩니다.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+탄성 해석에서는 최대 주응력과 최소 주응력을 Mohr-Coulomb, Hoek-Brown 또는 Drucker-Prager 강도 기준과 함께 사용하여 과응력에 의한 손상의 정도를 추정할 수 있습니다. 이 매개변수는 방향에 민감하지 않으므로, 이 기준은 균질한 암반의 안정성을 나타냅니다.
+
+반면 비선형 해석에서는 크리프를 사용하지 않는 한 응력이 강도를 초과할 수 없습니다. 크리프를 사용하는 후자의 경우 점성 크리프가 파괴 기준을 넘는 응력 상태를 허용할 수 있으며, 이는 정적 평형이 이루어지지 않았음을 나타냅니다. 따라서 비선형 해석에서는 일반적으로 모델이 예측한 비선형 변형률의 크기 또는 변형률 속도를 직접 고려합니다.
+
+3D FF 블록의 Mohr-Coulomb.
+
+#### Mohr-Coulomb
+
+![Figure from page 249](/images/page-249-img-1.png)
+
+Material #는 재료 번호를 지정합니다. Material #1은 모암 재료를 나타냅니다. 그 밖의 재료 번호는 광석, 단층점토, 충전재 등과 같은 대체 재료 구역을 정의하는 데 사용됩니다.
+
+Standard Deviation은 s1 방향으로 측정한 파괴 기준의 불확실성을 지정합니다.
+
+Material Type은 재료 유형(Mohr-Coulomb, Hoek-Brown, Drucker-Prager 또는 None)을 지정합니다.
+
+Tension Cutoff, UCS, Friction Angle - Mohr-Coulomb 기준은 주응력으로 강도를 다음과 같이 정의합니다.
+
+#### Mohr-Coulomb
+
+![Figure from page 249](/images/page-249-img-7.png)
+
+Tension cutoff와 UCS는 응력 단위(MPa 또는 psi)로 지정합니다. Friction angle은 도(degree) 단위로 지정합니다.
+
+Apply – 컨투어 플롯을 다시 생성합니다.
+
+Acc Dam – 누적 손상을 플롯합니다. 누적 손상을 참조하십시오.
+
+#### Hoek-Brown
+
+![Figure from page 250](/images/page-250-img-6.png)
+
+Material #는 재료 번호를 지정합니다. Material #1은 모암 재료를 나타냅니다. 그 밖의 재료 번호는 광석, 단층점토, 충전재 등과 같은 대체 재료 구역을 정의하는 데 사용됩니다.
+
+Material Type은 재료 유형(Mohr-Coulomb, Hoek-Brown, Drucker-Prager 또는 None)을 지정합니다.
+
+Standard Deviation은 s1 방향으로 측정한 파괴 기준의 불확실성을 지정합니다(응력 단위, MPa 또는 psi로 지정).
+
+Tension Cutoff, Sigma:C, m 및 s - Hoek-Brown 기준은 주응력으로 강도를 다음과 같이 정의합니다.
+
+#### Hoek-Brown
+
+![Figure from page 251](/images/page-251-img-2.png)
+
+Tension cutoff와 Sigma:C는 응력 단위(MPa 또는 psi)로 지정합니다.
+
+Apply – 컨투어 플롯을 다시 생성합니다.
+
+Acc Dam – 누적 손상을 플롯합니다. 누적 손상을 참조하십시오.
+
+#### Drucker-Prager
+
+![Figure from page 251](/images/page-251-img-7.png)
+
+Material #는 재료 번호를 지정합니다. Material #1은 모암 재료를 나타냅니다. 그 밖의 재료 번호는 광석, 단층점토, 충전재 등과 같은 대체 재료 구역을 정의하는 데 사용됩니다. Material Type은 재료 유형(Mohr-Coulomb, Hoek-Brown, Drucker-Prager 또는 None)을 지정합니다.
+
+Standard Deviation은 toct 방향으로 측정한 파괴 기준의 불확실성을 지정합니다.
+
+Tension Cutoff, UCS, Friction Angle - Drucker-Prager 기준은 주응력으로 강도를 다음과 같이 정의합니다.
+
+#### Drucker-Prager
+
+![Figure from page 252](/images/page-252-img-4.png)
+
+여기서
+
+toct = ¹/3 [(s1 - s2)² + (s2 - s3)² +(s3 - s1)²]<sup>½</sup>
+
+smean = ¹/3 (s1 + s2 + s3)
+
+Tension cutoff와 UCS는 응력 단위(MPa 또는 psi)로 지정합니다. Friction angle은 도(degree) 단위로 지정합니다.
+
+강도 매개변수는 s2가 s3과 같을 때 이 기준이 Mohr-Coulomb 기준으로 단순화되도록 선택되었습니다.
+
+Apply – 컨투어 플롯을 다시 생성합니다.
+
+Acc Dam – 누적 손상을 플롯합니다. 누적 손상을 참조하십시오.
+
+#### 관련 항목
+
+Plot > Strength Factor > Probability N-distribution
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > dTmax - Excess Stress
+
+Plot > Strength Factors > dToct - Excess Stress
+
+Plot > Strength Factors > In-plane Parameters
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.2 누적 손상
+
+누적 손상을 플롯합니다.
+
+이 성분은 다음과 같이 강도계수 성분 도구 모음에서 사용할 수 있습니다.
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+이 도구 모음을 주 창의 오른쪽 또는 왼쪽 가장자리로 끌어 놓으면 세로 방향으로 바꿀 수 있습니다.
+
+주 창의 위쪽 또는 아래쪽 가장자리로 끌어 놓으면 다시 가로 방향으로 바꿀 수 있습니다.
+
+컨투어 도구 모음에서 이 버튼을 선택하면 강도계수 성분 도구 모음이 활성화됩니다.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Acc를 활성화하지 않으면 초과 응력, 파괴 확률, 강도계수 및 RCF가 현재 응력 값에 대해 플롯됩니다.
+
+Acc를 활성화하면 모델 하중 이력 전체에 걸쳐 1단계부터 현재 단계까지 손상을 추적하므로 초과 응력, 파괴 확률, 강도계수 또는 RCF의 최악의 경우가 플롯됩니다.
+
+이를 통해 탄성 응력 해석 결과를 소성 모델의 누적 변형률과 유사한 방식으로 사용할 수 있습니다.
+
+손상 추적은 다음 5가지 경우에 대해 별도로 수행됩니다.
+
+1. 암반 파괴(초과 S1 응력, 확률, 강도계수) 2. 면내 전단 파괴(초과 전단응력, 확률, 강도계수) 3. Ub 평면 전단 파괴(초과 전단응력, 확률, 강도계수)
+
+4. 면내 초과 벽면 응력(초과 응력, RCF)
+
+5. Ub 평면 초과 벽면 응력(초과 응력, RCF)
+
+최초 항복이 발생하는 단계(MStep 1st Yield)와 최대 초과 응력이 발생하는 단계(MStep Max Yield)는 모두 추적되며 궤적 레이블로 표시할 수 있습니다.
+
+### 5.3.6.1.3 S1 초과 응력
+
+방법 "A"를 사용하여 초과 최대 주응력과 강도계수를 컨투어로 표시합니다. 이 성분은 다음과 같이 강도계수 성분 도구 모음에서 사용할 수 있습니다.
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+이 도구 모음을 주 창의 오른쪽 또는 왼쪽 가장자리로 끌어 놓으면 세로 방향으로 바꿀 수 있습니다.
+
+주 창의 위쪽 또는 아래쪽 가장자리로 끌어 놓으면 다시 가로 방향으로 바꿀 수 있습니다.
+
+도구 모음에서 다음 버튼을 선택하면
+
+컨투어 도구 모음에서 이 버튼을 선택하면 강도계수 성분 도구 모음이 활성화됩니다.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+탄성 해석에서는 최대 주응력과 최소 주응력을 Mohr-Coulomb 또는 Hoek-Brown 강도 기준과 함께 다음의 강도 매개변수를 사용하여 적용할 수 있습니다.
+
+#### Plot > Strength Factors > Strength Parameters
+
+이를 통해 과응력으로 인한 손상 정도를 추정할 수 있습니다. 이 매개변수는 방향에 민감하지 않으므로, 이 기준은 균질한 암반의 안정성을 나타냅니다.
+
+반면 비선형 해석에서는 크리프를 사용하지 않는 한 응력이 강도를 초과할 수 없습니다. 크리프를 사용하는 후자의 경우 점성 크리프가 파괴 기준을 넘는 응력 상태를 허용할 수 있으며, 이는 정적 평형이 이루어지지 않았음을 나타냅니다. 따라서 비선형 해석에서는 일반적으로 모델이 예측한 비선형 변형률의 크기 또는 변형률 속도를 직접 고려합니다.
+
+3D FF 블록의 Mohr-Coulomb.
+
+방법 "A"는 구속을 잃지 않고 s1이 증가하면서 파괴에 이르는 응력 경로를 가정합니다. 이는 s1을 구동력으로 간주하는 광주 파괴를 나타냅니다.
+
+#### Mohr-Coulomb
+
+![Figure from page 255](/images/page-255-img-2.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress는 다음과 같이 구할 수 있습니다: ( _UCS_ + _q_ s3 )/ s1 Plot > Strength Factors > SF/A   Stress/Strength는 다음과 같이 구할 수 있습니다: s1 / ( _UCS_ + _q_ s3 ) Plot > Strength Factors > Ds1   초과 응력은 다음과 같이 구할 수 있습니다: Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   정규분포를 사용한 확률.
+
+방법 "B"와 같습니다.
+
+#### Hoek-Brown
+
+![Figure from page 255](/images/page-255-img-11.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress는 다음과 같이 구할 수 있습니다: [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+Plot > Strength Factors > SF/A   Stress/Strength는 다음과 같이 구할 수 있습니다: s1 / [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > Ds1   초과 응력은 다음과 같이 구할 수 있습니다: Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   정규분포를 사용한 확률.
+
+방법 "B"와 같습니다.
+
+Drucker-Prager는 방법 "C"만 사용하여 정의합니다.
+
+강도 매개변수는 다음을 사용하여 설정합니다.
+
+Plot > Strength Factors > Strength Parameters
+
+관련 항목:
+
+Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.4 Tmax 초과 응력
+
+방법 "C"를 사용하여 초과 전단응력 또는 강도계수를 컨투어로 표시합니다. 이 성분은 다음과 같이 강도계수 성분 도구 모음에서 사용할 수 있습니다.
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+이 도구 모음을 주 창의 오른쪽 또는 왼쪽 가장자리로 끌어 놓으면 세로 방향으로 바꿀 수 있습니다.
+
+주 창의 위쪽 또는 아래쪽 가장자리로 끌어 놓으면 다시 가로 방향으로 바꿀 수 있습니다.
+
+컨투어 도구 모음에서 이 버튼을 선택하면 강도계수 성분 도구 모음이 활성화됩니다.
+
+![Figure from page 256](/images/page-256-img-24.png)
+
+탄성 해석에서는 최대 주응력과 최소 주응력을 Mohr-Coulomb 또는 Hoek-Brown 강도 기준과 함께 다음의 강도 매개변수를 사용하여 적용할 수 있습니다.
+
+Plot > Strength Factors > Strength Parameters
+
+이를 통해 과응력으로 인한 손상 정도를 추정할 수 있습니다. 이 매개변수는 방향에 민감하지 않으므로, 이 기준은 균질한 암반의 안정성을 나타냅니다.
+
+반면 비선형 해석에서는 크리프를 사용하지 않는 한 응력이 강도를 초과할 수 없습니다. 크리프를 사용하는 후자의 경우 점성 크리프가 파괴 기준을 넘는 응력 상태를 허용할 수 있으며, 이는 정적 평형이 이루어지지 않았음을 나타냅니다. 따라서 비선형 해석에서는 일반적으로 모델이 예측한 비선형 변형률의 크기 또는 변형률 속도를 직접 고려합니다.
+
+3D FF 블록의 Mohr-Coulomb.
+
+방법 "C"는 구속을 잃으면서 s1이 증가하여 파괴에 이르는 응력 경로를 가정합니다. 이는 s1 - s3을 구동력으로 간주하는 지지벽(abutment) 파괴를 나타냅니다.
+
+![Figure from page 257](/images/page-257-img-6.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress는 다음과 같이 구할 수 있습니다: [ _UCS_ + ½(s1+s3) ( _q_ - 1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+Plot > Strength Factors > SF/C   Stress/Strength는 다음과 같이 구할 수 있습니다: [ ½(s1 - s3)( _q_ +1) ]/ [ _UCS_ + ½(s1+s3) ( _q_ -1) ]
+
+Plot > Strength Factors > Dtmax   초과 응력은 다음과 같이 구할 수 있습니다:
+
+Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1)
+
+= [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+#### Hoek-Brown
+
+![Figure from page 258](/images/page-258-img-2.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress는 다음과 같이 구할 수 있습니다: &#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+Plot > Strength Factors > SF/C   Stress/Strength는 다음과 같이 구할 수 있습니다: (s1 - s3)/&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+Plot > Strength Factors > Dtmax   초과 응력은 다음과 같이 구할 수 있습니다:
+
+Dtmax = ½(s1 - s3) - ½&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+#### Drucker-Prager
+
+![Figure from page 258](/images/page-258-img-9.png)
+
+SF-C Strength/Stress는 다음과 같이 구할 수 있습니다: [ _UCS_ + ( _q_ –1) smean ] Ö(2) /[ toct ( _q_ +2) ]
+
+SF-C Stress/Strength는 다음과 같이 구할 수 있습니다: toct /[ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2) Dtoct Excess는 다음과 같이 구할 수 있습니다: toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+여기서
+
+_q_ = tan²(45+j/2) toct = ¹/3 Ö[( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²] smean = ¹/3 ( s1 + s2 + s3 )
+
+강도 매개변수는 s2가 s3과 같을 때 이 기준이 Mohr-Coulomb 기준으로 단순화되도록 선택되었습니다.
+
+강도 매개변수는 다음을 사용하여 설정합니다.
+
+Plot > Strength Factors > Strength Parameters
+
+관련 항목:
+
+Plot > Strength Factor > SF-A - Stress/Strength Plot > Strength Factors > SF-B - Stress/Strength Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+5.3.6.1.6  NS1 정규분포 확률
+
+방법 "A"를 사용하여 초과 최대 주응력과 강도계수를 컨투어로 표시합니다. 이 성분은 다음과 같이 강도계수 성분 도구 모음에서 사용할 수 있습니다.
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+이 도구 모음을 주 창의 오른쪽 또는 왼쪽 가장자리로 끌어 놓으면 세로 방향으로 바꿀 수 있습니다.
+
+주 창의 위쪽 또는 아래쪽 가장자리로 끌어 놓으면 다시 가로 방향으로 바꿀 수 있습니다.
+
+컨투어 도구 모음에서 이 버튼을 선택하면 강도계수 성분 도구 모음이 활성화됩니다.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+탄성 해석에서는 최대 주응력과 최소 주응력을 Mohr-Coulomb 또는 Hoek-Brown 강도 기준과 함께 다음의 강도 매개변수를 사용하여 적용할 수 있습니다.
+
+Plot > Strength Factors > Strength Parameters
+
+이를 통해 과응력으로 인한 손상 정도를 추정할 수 있습니다. 이 매개변수는 방향에 민감하지 않으므로, 이 기준은 균질한 암반의 안정성을 나타냅니다.
+
+반면 비선형 해석에서는 크리프를 사용하지 않는 한 응력이 강도를 초과할 수 없습니다. 크리프를 사용하는 후자의 경우 점성 크리프가 파괴 기준을 넘는 응력 상태를 허용할 수 있으며, 이는 정적 평형이 이루어지지 않았음을 나타냅니다. 따라서 비선형 해석에서는 일반적으로 모델이 예측한 비선형 변형률의 크기 또는 변형률 속도를 직접 고려합니다.
+
+3D FF 블록의 Mohr-Coulomb.
+
+방법 "A"는 구속을 잃지 않고 s1이 증가하면서 파괴에 이르는 응력 경로를 가정합니다. 이는 s1을 구동력으로 간주하는 광주 파괴를 나타냅니다.
+
+![Figure from page 260](/images/page-260-img-5.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress는 다음과 같이 구할 수 있습니다: ( _UCS_ + _q_ s3 )/ s1 Plot > Strength Factors > SF/A   Stress/Strength는 다음과 같이 구할 수 있습니다: s1 / ( _UCS_ + _q_ s3 ) Plot > Strength Factors > Ds1   초과 응력은 다음과 같이 구할 수 있습니다: Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   정규분포를 사용한 확률.
+
+방법 "B"와 같습니다.
+
+#### Hoek-Brown
+
+![Figure from page 261](/images/page-261-img-2.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress는 다음과 같이 구할 수 있습니다: [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+Plot > Strength Factors > SF/A   Stress/Strength는 다음과 같이 구할 수 있습니다: s1 / [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > Ds1   초과 응력은 다음과 같이 구할 수 있습니다: Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   정규분포를 사용한 확률.
+
+방법 "B"와 같습니다.
+
+Drucker-Prager는 방법 "C"만 사용하여 정의합니다.
+
+강도 매개변수는 다음을 사용하여 설정합니다.
+
+Plot > Strength Factors > Strength Parameters
+
+관련 항목:
+
+Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.8 SF-B 강도/응력
+
+방법 "B"를 사용하여 초과 최대 주응력과 강도계수를 컨투어로 표시합니다. 이 성분은 다음과 같이 강도계수 성분 도구 모음에서 사용할 수 있습니다.
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+이 도구 모음을 주 창의 오른쪽 또는 왼쪽 가장자리로 끌어 놓으면 세로 방향으로 바꿀 수 있습니다.
+
+주 창의 위쪽 또는 아래쪽 가장자리로 끌어 놓으면 다시 가로 방향으로 바꿀 수 있습니다.
+
+도구 모음에서 다음 버튼을 선택하면
+
+컨투어 도구 모음에서 이 버튼을 선택하면 강도계수 성분 도구 모음이 활성화됩니다.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+탄성 해석에서는 최대 주응력과 최소 주응력을 Mohr-Coulomb 또는 Hoek-Brown 강도 기준과 함께 다음의 강도 매개변수를 사용하여 적용할 수 있습니다.
+
+#### Plot > Strength Factors > Strength Parameters
+
+이를 통해 과응력으로 인한 손상 정도를 추정할 수 있습니다. 이 매개변수는 방향에 민감하지 않으므로, 이 기준은 균질한 암반의 안정성을 나타냅니다.
+
+반면 비선형 해석에서는 크리프를 사용하지 않는 한 응력이 강도를 초과할 수 없습니다. 크리프를 사용하는 후자의 경우 점성 크리프가 파괴 기준을 넘는 응력 상태를 허용할 수 있으며, 이는 정적 평형이 이루어지지 않았음을 나타냅니다. 따라서 비선형 해석에서는 일반적으로 모델이 예측한 비선형 변형률의 크기 또는 변형률 속도를 직접 고려합니다.
+
+3D FF 블록의 Mohr-Coulomb.
+
+방법 "B"는 구속을 잃지 않고 s1이 증가하면서 파괴에 이르는 응력 경로를 가정합니다. 이는 s1 - s3을 구동력으로 간주하는 광주 파괴를 나타냅니다.
+
+#### Mohr-Coulomb
+
+![Figure from page 263](/images/page-263-img-2.png)
+
+Plot > Strength Factors > SF-B   Strength/Stress는 다음과 같이 구할 수 있습니다: ( _UCS_ + _q_ s3 - s3 )/(s1 - s3)
+
+Plot > Strength Factors > SF/B   Stress/Strength는 다음과 같이 구할 수 있습니다: (s1 - s3)/( _UCS_ + _q_ s3 - s3 )
+
+Plot > Strength Factors > Ds1   초과 응력은 다음과 같이 구할 수 있습니다: Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   정규분포를 사용한 확률.
+
+방법 "A"와 같습니다.
+
+#### Hoek-Brown
+
+![Figure from page 263](/images/page-263-img-11.png)
+
+Plot > Strength Factors > SF-B   Strength/Stress는 다음과 같이 구할 수 있습니다: Ö( _m_ scs3 + _s_ sc²)/(s1 - s3) Plot > Strength Factors > SF/B   Stress/Strength는 다음과 같이 구할 수 있습니다: (s1 - s3)/Ö( _m_ scs3 + _s_ sc²) Plot > Strength Factors > Ds1   초과 응력은 다음과 같이 구할 수 있습니다: Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   정규분포를 사용한 확률.
+
+방법 "A"와 같습니다.
+
+Drucker-Prager는 방법 "C"만 사용하여 정의합니다.
+
+강도 매개변수는 다음을 사용하여 설정합니다.
+
+Plot > Strength Factors > Strength Parameters
+
+관련 항목:
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.9 SF-C 강도/응력
+
+방법 "C"를 사용하여 초과 전단응력 또는 강도계수를 컨투어로 표시합니다. 이 성분은 다음과 같이 강도계수 성분 도구 모음에서 사용할 수 있습니다.
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+이 도구 모음을 주 창의 오른쪽 또는 왼쪽 가장자리로 끌어 놓으면 세로 방향으로 바꿀 수 있습니다.
+
+주 창의 위쪽 또는 아래쪽 가장자리로 끌어 놓으면 다시 가로 방향으로 바꿀 수 있습니다.
+
+컨투어 도구 모음에서 이 버튼을 선택하면 강도계수 성분 도구 모음이 활성화됩니다.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+탄성 해석에서는 최대 주응력과 최소 주응력을 Mohr-Coulomb 또는 Hoek-Brown 강도 기준과 함께 다음의 강도 매개변수를 사용하여 적용할 수 있습니다.
+
+#### Plot > Strength Factors > Strength Parameters
+
+이를 통해 과응력으로 인한 손상 정도를 추정할 수 있습니다. 이 매개변수는 방향에 민감하지 않으므로, 이 기준은 균질한 암반의 안정성을 나타냅니다.
+
+반면 비선형 해석에서는 크리프를 사용하지 않는 한 응력이 강도를 초과할 수 없습니다. 크리프를 사용하는 후자의 경우 점성 크리프가 파괴 기준을 넘는 응력 상태를 허용할 수 있으며, 이는 정적 평형이 이루어지지 않았음을 나타냅니다. 따라서 비선형 해석에서는 일반적으로 모델이 예측한 비선형 변형률의 크기 또는 변형률 속도를 직접 고려합니다.
+
+3D FF 블록의 Mohr-Coulomb.
+
+방법 "C"는 구속을 잃으면서 s1이 증가하여 파괴에 이르는 응력 경로를 가정합니다. 이는 s1 - s3을 구동력으로 간주하는 지지벽(abutment) 파괴를 나타냅니다.
+
+![Figure from page 265](/images/page-265-img-7.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress는 다음과 같이 구할 수 있습니다: [ _UCS_ + ½(s1+s3) ( _q_ - 1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+Plot > Strength Factors > SF/C   Stress/Strength는 다음과 같이 구할 수 있습니다: [ ½(s1 - s3)( _q_ +1) ]/ [ _UCS_ + ½(s1+s3) ( _q_ -1) ]
+
+Plot > Strength Factors > Dtmax   초과 응력은 다음과 같이 구할 수 있습니다:
+
+Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1)
+
+= [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+#### Hoek-Brown
+
+![Figure from page 258](/images/page-258-img-2.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress는 다음과 같이 구할 수 있습니다: &#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+Plot > Strength Factors > SF/C   Stress/Strength는 다음과 같이 구할 수 있습니다: (s1 - s3)/&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+Plot > Strength Factors > Dtmax   초과 응력은 다음과 같이 구할 수 있습니다:
+
+Dtmax = ½(s1 - s3) - ½&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+#### Drucker-Prager
+
+![Figure from page 258](/images/page-258-img-9.png)
+
+SF-C Strength/Stress는 다음과 같이 구할 수 있습니다: [ _UCS_ + ( _q_ –1) smean ] Ö(2) /[ toct ( _q_ +2) ]
+
+SF-C Stress/Strength는 다음과 같이 구할 수 있습니다: toct /[ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2) Dtoct Excess는 다음과 같이 구할 수 있습니다: toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+여기서
+
+_q_ = tan²(45+j/2) toct = ¹/3 Ö[( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²] smean = ¹/3 ( s1 + s2 + s3 )
+
+강도 매개변수는 s2가 s3과 같을 때 이 기준이 Mohr-Coulomb 기준으로 단순화되도록 선택되었습니다.
+
+강도 매개변수는 다음을 사용하여 설정합니다.
+
+Plot > Strength Factors > Strength Parameters
+
+관련 항목:
+
+Plot > Strength Factor > SF-A - Stress/Strength Plot > Strength Factors > SF-B - Stress/Strength Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.10 SF/A 응력/강도
+
+방법 "A"를 사용하여 초과 최대 주응력과 강도계수를 컨투어로 표시합니다. 이 성분은 다음과 같이 강도계수 성분 도구 모음에서 사용할 수 있습니다.
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+이 도구 모음을 주 창의 오른쪽 또는 왼쪽 가장자리로 끌어 놓으면 세로 방향으로 바꿀 수 있습니다.
+
+주 창의 위쪽 또는 아래쪽 가장자리로 끌어 놓으면 다시 가로 방향으로 바꿀 수 있습니다.
+
+컨투어 도구 모음에서 이 버튼을 선택하면 강도계수 성분 도구 모음이 활성화됩니다.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+탄성 해석에서는 최대 주응력과 최소 주응력을 Mohr-Coulomb 또는 Hoek-Brown 강도 기준과 함께 다음의 강도 매개변수를 사용하여 적용할 수 있습니다.
+
+Plot > Strength Factors > Strength Parameters
+
+이를 통해 과응력으로 인한 손상 정도를 추정할 수 있습니다. 이 매개변수는 방향에 민감하지 않으므로, 이 기준은 균질한 암반의 안정성을 나타냅니다.
+
+반면 비선형 해석에서는 크리프를 사용하지 않는 한 응력이 강도를 초과할 수 없습니다. 크리프를 사용하는 후자의 경우 점성 크리프가 파괴 기준을 넘는 응력 상태를 허용할 수 있으며, 이는 정적 평형이 이루어지지 않았음을 나타냅니다. 따라서 비선형 해석에서는 일반적으로 모델이 예측한 비선형 변형률의 크기 또는 변형률 속도를 직접 고려합니다.
+
+3D FF 블록의 Mohr-Coulomb.
+
+방법 "A"는 구속을 잃지 않고 s1이 증가하면서 파괴에 이르는 응력 경로를 가정합니다. 이는 s1을 구동력으로 간주하는 광주 파괴를 나타냅니다.
+
+![Figure from page 260](/images/page-260-img-5.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress는 다음과 같이 구할 수 있습니다: ( _UCS_ + _q_ s3 )/ s1 Plot > Strength Factors > SF/A   Stress/Strength는 다음과 같이 구할 수 있습니다: s1 / ( _UCS_ + _q_ s3 ) Plot > Strength Factors > Ds1   초과 응력은 다음과 같이 구할 수 있습니다: Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   정규분포를 사용한 확률.
+
+방법 "B"와 같습니다.
+
+#### Hoek-Brown
+
+![Figure from page 261](/images/page-261-img-2.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress는 다음과 같이 구할 수 있습니다: [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+Plot > Strength Factors > SF/A   Stress/Strength는 다음과 같이 구할 수 있습니다: s1 / [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > Ds1   초과 응력은 다음과 같이 구할 수 있습니다: Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   정규분포를 사용한 확률.
+
+방법 "B"와 같습니다.
+
+Drucker-Prager는 방법 "C"만 사용하여 정의합니다.
+
+강도 매개변수는 다음을 사용하여 설정합니다.
+
+Plot > Strength Factors > Strength Parameters
+
+관련 항목:
+
+Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.11 SF/B 응력/강도
+
+방법 "B"를 사용하여 초과 최대 주응력과 강도계수를 컨투어로 표시합니다. 이 성분은 다음과 같이 강도계수 성분 도구 모음에서 사용할 수 있습니다.
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+이 도구 모음을 주 창의 오른쪽 또는 왼쪽 가장자리로 끌어 놓으면 세로 방향으로 바꿀 수 있습니다.
+
+주 창의 위쪽 또는 아래쪽 가장자리로 끌어 놓으면 다시 가로 방향으로 바꿀 수 있습니다.
+
+도구 모음에서 다음 버튼을 선택하면
+
+컨투어 도구 모음에서 이 버튼을 선택하면 강도계수 성분 도구 모음이 활성화됩니다.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+탄성 해석에서는 최대 주응력과 최소 주응력을 Mohr-Coulomb 또는 Hoek-Brown 강도 기준과 함께 다음의 강도 매개변수를 사용하여 적용할 수 있습니다.
+
+#### Plot > Strength Factors > Strength Parameters
+
+이를 통해 과응력으로 인한 손상 정도를 추정할 수 있습니다. 이 매개변수는 방향에 민감하지 않으므로, 이 기준은 균질한 암반의 안정성을 나타냅니다.
+
+반면 비선형 해석에서는 크리프를 사용하지 않는 한 응력이 강도를 초과할 수 없습니다. 크리프를 사용하는 후자의 경우 점성 크리프가 파괴 기준을 넘는 응력 상태를 허용할 수 있으며, 이는 정적 평형이 이루어지지 않았음을 나타냅니다. 따라서 비선형 해석에서는 일반적으로 모델이 예측한 비선형 변형률의 크기 또는 변형률 속도를 직접 고려합니다.
+
+3D FF 블록의 Mohr-Coulomb.
+
+방법 "B"는 구속을 잃지 않고 s1이 증가하면서 파괴에 이르는 응력 경로를 가정합니다. 이는 s1 - s3을 구동력으로 간주하는 광주 파괴를 나타냅니다.
+
+#### Mohr-Coulomb
+
+![Figure from page 263](/images/page-263-img-2.png)
+
+Plot > Strength Factors > SF-B   Strength/Stress는 다음과 같이 구할 수 있습니다: ( _UCS_ + _q_ s3 - s3 )/(s1 - s3)
+
+Plot > Strength Factors > SF/B   Stress/Strength는 다음과 같이 구할 수 있습니다: (s1 - s3)/( _UCS_ + _q_ s3 - s3 )
+
+Plot > Strength Factors > Ds1   초과 응력은 다음과 같이 구할 수 있습니다: Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   정규분포를 사용한 확률.
+
+방법 "A"와 같습니다.
+
+#### Hoek-Brown
+
+![Figure from page 263](/images/page-263-img-11.png)
+
+Plot > Strength Factors > SF-B   Strength/Stress는 다음과 같이 구할 수 있습니다: Ö( _m_ scs3 + _s_ sc²)/(s1 - s3) Plot > Strength Factors > SF/B   Stress/Strength는 다음과 같이 구할 수 있습니다: (s1 - s3)/Ö( _m_ scs3 + _s_ sc²) Plot > Strength Factors > Ds1   초과 응력은 다음과 같이 구할 수 있습니다: Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   정규분포를 사용한 확률.
+
+방법 "A"와 같습니다.
+
+Drucker-Prager는 방법 "C"만 사용하여 정의합니다.
+
+강도 매개변수는 다음을 사용하여 설정합니다.
+
+Plot > Strength Factors > Strength Parameters
+
+관련 항목:
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.12 SF/C 응력/강도
+
+방법 "C"를 사용하여 초과 전단응력 또는 강도계수를 컨투어로 표시합니다. 이 성분은 다음과 같이 강도계수 성분 도구 모음에서 사용할 수 있습니다.
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+이 도구 모음을 주 창의 오른쪽 또는 왼쪽 가장자리로 끌어 놓으면 세로 방향으로 바꿀 수 있습니다.
+
+주 창의 위쪽 또는 아래쪽 가장자리로 끌어 놓으면 다시 가로 방향으로 바꿀 수 있습니다.
+
+컨투어 도구 모음에서 이 버튼을 선택하면 강도계수 성분 도구 모음이 활성화됩니다.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+탄성 해석에서는 최대 주응력과 최소 주응력을 Mohr-Coulomb 또는 Hoek-Brown 강도 기준과 함께 다음의 강도 매개변수를 사용하여 적용할 수 있습니다.
+
+#### Plot > Strength Factors > Strength Parameters
+
+이를 통해 과응력으로 인한 손상 정도를 추정할 수 있습니다. 이 매개변수는 방향에 민감하지 않으므로, 이 기준은 균질한 암반의 안정성을 나타냅니다.
+
+반면 비선형 해석에서는 크리프를 사용하지 않는 한 응력이 강도를 초과할 수 없습니다. 크리프를 사용하는 후자의 경우 점성 크리프가 파괴 기준을 넘는 응력 상태를 허용할 수 있으며, 이는 정적 평형이 이루어지지 않았음을 나타냅니다. 따라서 비선형 해석에서는 일반적으로 모델이 예측한 비선형 변형률의 크기 또는 변형률 속도를 직접 고려합니다.
+
+3D FF 블록의 Mohr-Coulomb.
+
+방법 "C"는 구속을 잃으면서 s1이 증가하여 파괴에 이르는 응력 경로를 가정합니다. 이는 s1 - s3을 구동력으로 간주하는 지지벽(abutment) 파괴를 나타냅니다.
+
+![Figure from page 265](/images/page-265-img-7.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress는 다음과 같이 구할 수 있습니다: [ _UCS_ + ½(s1+s3) ( _q_ - 1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+Plot > Strength Factors > SF/C   Stress/Strength는 다음과 같이 구할 수 있습니다: [ ½(s1 - s3)( _q_ +1) ]/ [ _UCS_ + ½(s1+s3) ( _q_ -1) ]
+
+Plot > Strength Factors > Dtmax   초과 응력은 다음과 같이 구할 수 있습니다:
+
+Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1)
+
+= [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+#### Hoek-Brown
+
+![Figure from page 258](/images/page-258-img-2.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress는 다음과 같이 구할 수 있습니다: &#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+Plot > Strength Factors > SF/C   Stress/Strength는 다음과 같이 구할 수 있습니다: (s1 - s3)/&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+Plot > Strength Factors > Dtmax   초과 응력은 다음과 같이 구할 수 있습니다:
+
+Dtmax = ½(s1 - s3) - ½&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+#### Drucker-Prager
+
+![Figure from page 258](/images/page-258-img-9.png)
+
+SF-C Strength/Stress는 다음과 같이 구할 수 있습니다: [ _UCS_ + ( _q_ –1) smean ] Ö(2) /[ toct ( _q_ +2) ]
+
+SF-C Stress/Strength는 다음과 같이 구할 수 있습니다: toct /[ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2) Dtoct Excess는 다음과 같이 구할 수 있습니다: toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+여기서
+
+_q_ = tan²(45+j/2) toct = ¹/3 Ö[( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²] smean = ¹/3 ( s1 + s2 + s3 )
+
+강도 매개변수는 s2가 s3과 같을 때 이 기준이 Mohr-Coulomb 기준으로 단순화되도록 선택되었습니다.
+
+강도 매개변수는 다음을 사용하여 설정합니다.
+
+Plot > Strength Factors > Strength Parameters
+
+관련 항목:
+
+Plot > Strength Factor > SF-A - Stress/Strength Plot > Strength Factors > SF-B - Stress/Strength Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+## 5.3.6.2 면내 매개변수
+
+5.3.6.2.1  면내 매개변수
+
+면내 응력 성분으로 강도계수 컨투어 플롯을 생성하기 위한 강도 매개변수를 설정합니다.
+
+이 성분은 다음과 같이 강도계수 성분 도구 모음에서 사용할 수 있습니다.
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+이 도구 모음을 주 창의 오른쪽 또는 왼쪽 가장자리로 끌어 놓으면 세로 방향으로 바꿀 수 있습니다.
+
+주 창의 위쪽 또는 아래쪽 가장자리로 끌어 놓으면 다시 가로 방향으로 바꿀 수 있습니다.
+
+컨투어 도구 모음에서 이 버튼을 선택하면 강도계수 성분 도구 모음이 활성화됩니다.
+
+![Figure from page 275](/images/page-275-img-26.png)
+
+면내 전단응력과 수직응력을 계산하기 위해 격자 평면상의 각 지점에서 응력 상태를 재배향하여 격자 평면에 평행한 최대 전단응력과 격자 평면에 수직인 응력을 구합니다.
+
+![Figure from page 276](/images/page-276-img-2.png)
+
+탄성 해석에서는 최대 면내 전단응력과 수직응력을 Mohr-Coulomb 강도 기준과 함께 사용하여 격자 평면과 같은 방향의 단층, 절리군 또는 층리면에서 과응력으로 인한 미끄러짐의 정도를 추정할 수 있습니다. 이 매개변수는 방향에 따라 달라지므로, 이 기준은 이방성 암반의 안정성을 나타냅니다.
+
+반면 비선형 해석에서는 크리프를 사용하지 않는 한 응력이 강도를 초과할 수 없습니다. 크리프를 사용하는 후자의 경우 점성 크리프가 파괴 기준을 넘는 응력 상태를 허용할 수 있으며, 이는 정적 평형이 이루어지지 않았음을 나타냅니다. 따라서 비선형 해석에서는 일반적으로 모델이 예측한 비선형 변형률의 크기 또는 변형률 속도를 직접 고려합니다.
+
+DD 평면의 Mohr-Coulomb DD 평면의 Fault-Gouge DD 평면의 Backfill-Hyperbolic
+
+![Figure from page 277](/images/page-277-img-1.png)
+
+Mohr-Coulomb 기준은 전단강도를 전단응력과 수직응력으로 다음과 같이 정의합니다.
+
+#### Mohr-Coulomb
+
+![Figure from page 277](/images/page-277-img-4.png)
+
+Tension cutoff, UCS 및 Cohesion은 응력 단위(MPa 또는 psi)로 지정합니다.
+
+Friction angle은 도(degree) 단위로 지정합니다.
+
+Standard Deviation은 tip 방향으로 측정한 파괴 기준의 불확실성을 지정합니다(응력 단위, MPa 또는 psi로 지정).
+
+Acc Dam – 누적 손상을 플롯합니다. 누적 손상을 참조하십시오.
+
+Apply – 컨투어 플롯을 다시 생성합니다.
+
+관련 항목:
+
+Plot > Strength Factor > Probability N-distribution Plot > Strength Factor > SF-ip - Stress/Strength Plot > Strength Factors > SF-ub - Stress/Strength Plot > Strength Factors > dTip - Excess Stress Plot > Strength Factors > dTub - Excess Stress Plot > Strength Factors > Rockmass Strength Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.2.2 누적 손상
+
+누적 손상을 플롯합니다.
+
+이 성분은 다음과 같이 강도계수 성분 도구 모음에서 사용할 수 있습니다.
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+이 도구 모음을 주 창의 오른쪽 또는 왼쪽 가장자리로 끌어 놓으면 세로 방향으로 바꿀 수 있습니다.
+
+주 창의 위쪽 또는 아래쪽 가장자리로 끌어 놓으면 다시 가로 방향으로 바꿀 수 있습니다.
+
+컨투어 도구 모음에서 이 버튼을 선택하면 강도계수 성분 도구 모음이 활성화됩니다.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Acc를 활성화하지 않으면 초과 응력, 파괴 확률, 강도계수 및 RCF가 현재 응력 값에 대해 플롯됩니다.
+
+Acc를 활성화하면 모델 하중 이력 전체에 걸쳐 1단계부터 현재 단계까지 손상을 추적하므로 초과 응력, 파괴 확률, 강도계수 또는 RCF의 최악의 경우가 플롯됩니다.
+
+이를 통해 탄성 응력 해석 결과를 소성 모델의 누적 변형률과 유사한 방식으로 사용할 수 있습니다.
+
+손상 추적은 다음 5가지 경우에 대해 별도로 수행됩니다.
+
+1. 암반 파괴(초과 S1 응력, 확률, 강도계수) 2. 면내 전단 파괴(초과 전단응력, 확률, 강도계수) 3. Ub 평면 전단 파괴(초과 전단응력, 확률, 강도계수)
+
+4. 면내 초과 벽면 응력(초과 응력, RCF)
+
+5. Ub 평면 초과 벽면 응력(초과 응력, RCF)
+
+최초 항복이 발생하는 단계(MStep 1st Yield)와 최대 초과 응력이 발생하는 단계(MStep Max Yield)는 모두 추적되며 궤적 레이블로 표시할 수 있습니다.
+
+### 5.3.6.2.3 면내 초과 전단응력
+
+면내 전단에 대한 강도를 컨투어로 표시합니다.
+
+이 성분은 다음과 같이 강도계수 성분 도구 모음에서 사용할 수 있습니다.
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+이 도구 모음을 주 창의 오른쪽 또는 왼쪽 가장자리로 끌어 놓으면 세로 방향으로 바꿀 수 있습니다.
+
+주 창의 위쪽 또는 아래쪽 가장자리로 끌어 놓으면 다시 가로 방향으로 바꿀 수 있습니다.
+
+도구 모음에서 다음 버튼을 선택하면
+
+컨투어 도구 모음에서 이 버튼을 선택하면 강도계수 성분 도구 모음이 활성화됩니다.
+
+![Figure from page 279](/images/page-279-img-10.png)
+
+면내 전단응력과 수직응력을 계산하기 위해 격자 평면상의 각 지점에서 응력 상태를 재배향하여 격자 평면에 평행한 최대 전단응력과 격자 평면에 수직인 응력을 구합니다.
+
+![Figure from page 229](/images/page-229-img-14.png)
+
+탄성 해석에서는 최대 면내 전단응력과 수직응력을 Mohr-Coulomb 강도 기준과 함께 다음의 강도 매개변수를 사용하여 적용할 수 있습니다.
+
+#### Plot > Strength Factors > In-plane Parameters
+
+이를 통해 격자 평면과 같은 방향의 단층, 절리군 또는 층리면에서 과응력으로 인한 미끄러짐의 정도를 추정할 수 있습니다. 이 매개변수는 방향에 따라 달라지므로, 이 기준은 이방성 암반의 안정성을 나타냅니다.
+
+반면 비선형 해석에서는 크리프를 사용하지 않는 한 응력이 강도를 초과할 수 없습니다. 크리프를 사용하는 후자의 경우 점성 크리프가 파괴 기준을 넘는 응력 상태를 허용할 수 있으며, 이는 정적 평형이 이루어지지 않았음을 나타냅니다. 따라서 비선형 해석에서는 일반적으로 모델이 예측한 비선형 변형률의 크기 또는 변형률 속도를 직접 고려합니다.
+
+DD 평면의 Mohr-Coulomb
+
+DD 평면의 Fault-Gouge
+
+DD 평면의 Backfill-Hyperbolic
+
+여기서는 구속을 잃지 않고 tip이 증가하면서 파괴에 이르는 응력 경로를 가정합니다.
+
+#### Mohr-Coulomb
+
+![Figure from page 280](/images/page-280-img-6.png)
+
+SF-ip Strength/Stress는 다음과 같이 구할 수 있습니다: [ Cohesion + sip tan(j) ] / tip SF-ip Stress/Strength는 다음과 같이 구할 수 있습니다: tip / [ Cohesion + sip tan(j) ] dTip Excess는 다음과 같이 구할 수 있습니다: Dtip = tip - [ Cohesion + sip tan(j) ]
+
+NTip Probability는 다음과 같이 구할 수 있습니다: N(Dtip /std)
+
+강도 매개변수는 다음을 사용하여 설정합니다.
+
+Plot > Strength Factors > In-plane Parameters
+
+관련 항목:
+
+Plot > Stress > Tip - In-plane Shear Plot > Stress > Sip - In-plane Normal Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTub Excess
+
+Plot > Strength Factors > NSub Probability
+
+### 5.3.6.2.4 면내 초과 벽면 응력
+
+면내 벽면 응력에 대한 강도를 컨투어로 표시합니다. 이 성분은 다음과 같이 강도계수 성분 도구 모음에서 사용할 수 있습니다.
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+이 도구 모음을 주 창의 오른쪽 또는 왼쪽 가장자리로 끌어 놓으면 세로 방향으로 바꿀 수 있습니다.
+
+주 창의 위쪽 또는 아래쪽 가장자리로 끌어 놓으면 다시 가로 방향으로 바꿀 수 있습니다.
+
+도구 모음에서 다음 버튼을 선택하면
+
+컨투어 도구 모음에서 이 버튼을 선택하면 강도계수 성분 도구 모음이 활성화됩니다.
+
+![Figure from page 279](/images/page-279-img-10.png)
+
+면내 벽면 응력을 계산하기 위해 격자 평면상의 각 지점에서 응력 상태를 재배향하여 격자 평면에 평행한 최대 접선 응력과 최소 접선 응력을 구합니다.
+
+그러면 격자 평면에 수직으로 배향된 가상의 원형 굴착부에 대한 최대 벽면 응력은 [ 3 s1i - s3i ]로 구할 수 있습니다.
+
+sip는 격자 평면에 수직이며 선 격자의 방향과 평행하게 배향됩니다. 또한 sip, s1i 및 s3i는 서로 수직입니다.
+
+![Figure from page 219](/images/page-219-img-2.png)
+
+- 경사 방향은 y축으로부터 시계 방향을 양의 방향으로 측정합니다.
+
+- 평면의 경사는 수평면(즉, 경사 방향)으로부터 아래쪽을 양의 방향으로 측정합니다.
+
+- 법선의 플런지는 수평면으로부터 아래쪽을 양의 방향으로(즉, 위쪽을 음의 방향으로) 측정합니다.
+
+dSip Excess는 다음과 같이 구할 수 있습니다: Dsip = [ 3 s1i - s3i ] - UCS
+
+RCFip는 다음과 같이 구할 수 있습니다: RCFip = [ 3 s1i - s3i ]/UCS
+
+강도 매개변수는 다음을 사용하여 설정합니다.
+
+Plot > Strength Factors > In-plane Parameters
+
+관련 항목:
+
+Plot > Stress > Tip - In-plane Shear Plot > Stress > Sip - In-plane Normal Plot > Stress > S1i - In-plane Maximum Plot > Stress > S3i - In-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTub Excess Plot > Strength Factors > dSub Excess Plot > Strength Factors > NSub Probability
+
+### 5.3.6.2.6 NTip 정규분포 확률
+
+면내 전단에 대한 강도를 컨투어로 표시합니다. 이 성분은 다음과 같이 강도계수 성분 도구 모음에서 사용할 수 있습니다.
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+이 도구 모음을 주 창의 오른쪽 또는 왼쪽 가장자리로 끌어 놓으면 세로 방향으로 바꿀 수 있습니다.
+
+주 창의 위쪽 또는 아래쪽 가장자리로 끌어 놓으면 다시 가로 방향으로 바꿀 수 있습니다.
+
+컨투어 도구 모음에서 이 버튼을 선택하면 강도계수 성분 도구 모음이 활성화됩니다.
+
+![Figure from page 279](/images/page-279-img-10.png)
+
+면내 전단응력과 수직응력을 계산하기 위해 격자 평면상의 각 지점에서 응력 상태를 재배향하여 격자 평면에 평행한 최대 전단응력과 격자 평면에 수직인 응력을 구합니다.
+
+![Figure from page 283](/images/page-283-img-2.png)
+
+탄성 해석에서는 최대 면내 전단응력과 수직응력을 Mohr-Coulomb 강도 기준과 함께 다음의 강도 매개변수를 사용하여 적용할 수 있습니다.
+
+#### Plot > Strength Factors > In-plane Parameters
+
+이를 통해 격자 평면과 같은 방향의 단층, 절리군 또는 층리면에서 과응력으로 인한 미끄러짐의 정도를 추정할 수 있습니다. 이 매개변수는 방향에 따라 달라지므로, 이 기준은 이방성 암반의 안정성을 나타냅니다.
+
+반면 비선형 해석에서는 크리프를 사용하지 않는 한 응력이 강도를 초과할 수 없습니다. 크리프를 사용하는 후자의 경우 점성 크리프가 파괴 기준을 넘는 응력 상태를 허용할 수 있으며, 이는 정적 평형이 이루어지지 않았음을 나타냅니다. 따라서 비선형 해석에서는 일반적으로 모델이 예측한 비선형 변형률의 크기 또는 변형률 속도를 직접 고려합니다.
+
+DD 평면의 Mohr-Coulomb
+
+DD 평면의 Fault-Gouge
+
+DD 평면의 Backfill-Hyperbolic
+
+여기서는 구속을 잃지 않고 tip이 증가하면서 파괴에 이르는 응력 경로를 가정합니다.
+
+#### Mohr-Coulomb
+
+![Figure from page 280](/images/page-280-img-6.png)
+
+SF-ip Strength/Stress는 다음과 같이 구할 수 있습니다: [ Cohesion + sip tan(j) ] / tip SF-ip Stress/Strength는 다음과 같이 구할 수 있습니다: tip / [ Cohesion + sip tan(j) ] dTip Excess는 다음과 같이 구할 수 있습니다: Dtip = tip - [ Cohesion + sip tan(j) ]
+
+NTip Probability는 다음과 같이 구할 수 있습니다: N(Dtip /std)
+
+강도 매개변수는 다음을 사용하여 설정합니다.
+
+Plot > Strength Factors > In-plane Parameters
+
+관련 항목:
+
+Plot > Stress > Tip - In-plane Shear Plot > Stress > Sip - In-plane Normal Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTub Excess
+
+Plot > Strength Factors > NSub Probability
+
+## 5.3.6.3 UB 평면 매개변수
+
+5.3.6.3.1  편재면 매개변수
+
+편재면 응력 성분으로 강도계수 컨투어 플롯을 생성하기 위한 강도 매개변수를 설정합니다.
+
+이 성분은 다음과 같이 강도계수 성분 도구 모음에서 사용할 수 있습니다.
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+이 도구 모음을 주 창의 오른쪽 또는 왼쪽 가장자리로 끌어 놓으면 세로 방향으로 바꿀 수 있습니다.
+
+주 창의 위쪽 또는 아래쪽 가장자리로 끌어 놓으면 다시 가로 방향으로 바꿀 수 있습니다.
+
+도구 모음에서 다음 버튼을 선택하면
+
+컨투어 도구 모음에서 이 버튼을 선택하면 강도계수 성분 도구 모음이 활성화됩니다.
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+편재면 전단응력과 수직응력을 계산하기 위해 격자 평면상의 각 지점에서 응력 상태를 재배향하여 편재 전단면에 평행한 최대 전단응력과 편재 전단면에 수직인 응력을 구합니다.
+
+![Figure from page 285](/images/page-285-img-10.png)
+
+탄성 해석에서는 최대 편재면 전단응력과 수직응력을 Mohr-Coulomb 강도 기준과 함께 사용하여 지정한 방향의 단층, 절리군 또는 층리면에서 과응력으로 인한 미끄러짐의 정도를 추정할 수 있습니다. 이 매개변수는 방향에 따라 달라지므로, 이 기준은 이방성 암반의 안정성을 나타냅니다.
+
+반면 비선형 해석에서는 크리프를 사용하지 않는 한 응력이 강도를 초과할 수 없습니다. 크리프를 사용하는 후자의 경우 점성 크리프가 파괴 기준을 넘는 응력 상태를 허용할 수 있으며, 이는 정적 평형이 이루어지지 않았음을 나타냅니다. 따라서 비선형 해석에서는 일반적으로 모델이 예측한 비선형 변형률의 크기 또는 변형률 속도를 직접 고려합니다.
+
+DD 평면의 Mohr-Coulomb
+
+DD 평면의 Fault-Gouge
+
+DD 평면의 Backfill-Hyperbolic
+
+![Figure from page 286](/images/page-286-img-1.png)
+
+Cohesion과 Friction Angle - Mohr-Coulomb 기준은 주응력으로 강도를 다음과 같이 정의합니다.
+
+#### Mohr-Coulomb
+
+![Figure from page 286](/images/page-286-img-4.png)
+
+Tension cutoff, UCS 및 Cohesion은 응력 단위(MPa 또는 psi)로 지정합니다. Friction angle은 도(degree) 단위로 지정합니다.
+
+Standard Deviation은 tip 방향으로 측정한 파괴 기준의 불확실성을 지정합니다(응력 단위, MPa 또는 psi로 지정).
+
+Dip of plane – 편재면의 경사를 도(degree) 단위로 지정합니다. 법선의 경사는 이 값의 변경을 반영하도록 자동으로 조정됩니다.
+
+Dip Direction – 편재면의 경사 방향을 도(degree) 단위로 지정합니다.
+
+Dip of Normal – 편재면 법선의 경사를 도(degree) 단위로 지정합니다. 평면의 경사는 이 값의 변경을 반영하도록 자동으로 조정됩니다.
+
+Grid Normal – 편재면을 현재 선택한 격자 평면과 평행하게 설정합니다. 이 경우 모든 면내 결과는 편재면 결과와 동일합니다.
+
+Acc Dam – 누적 손상을 플롯합니다. 누적 손상을 참조하십시오.
+
+Plot UB DIsks – 평면 컨투어 플롯 또는 UB 평면의 방향을 나타내는 디스크의 표시를 전환합니다.
+
+Scaled Size – UB 디스크의 크기를 크기값에 맞게 조정합니다.
+
+UB DIsk Radius – UB 디스크의 반지름을 지정합니다.
+
+Apply – 컨투어 플롯을 다시 생성합니다.
+
+UB#2 & UB#3 – 편재면 #2 및/또는 #3의 강도 매개변수를 활성화합니다. 이 항목을 선택하면
+
+모든 강도 매개변수(Plot > Strength Factor > Probability N-distribution, Plot > Strength Factors > SF-ub - Stress/Strength 및 Plot > Strength Factors > dTub - Excess Stress)에 대해 모든 활성 편재면 중 최솟값이 표시됩니다. 어느 편재면의 강도가 최소인지 확인하려면 Plot > Strength Factors > UB# with minimum strength)를 플롯하거나 강도 매개변수 플롯을 마우스 왼쪽 버튼으로 클릭하십시오.
+
+관련 항목:
+
+Plot > Strength Factor > Probability N-distribution Plot > Strength Factors > SF-ub - Stress/Strength Plot > Strength Factor > SF-ip - Stress/Strength Plot > Strength Factors > dTub - Excess Stress Plot > Strength Factors > dTip - Excess Stress Plot > Strength Factors > UB# with minimum strength Plot > Strength Factors > Rockmass Strength Parameters
+
+Plot > Strength Factors > In-plane Parameters
+
+### 5.3.6.3.2 누적 손상
+
+누적 손상을 플롯합니다. 이 성분은 다음과 같이 강도계수 성분 도구 모음에서 사용할 수 있습니다.
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+이 도구 모음을 주 창의 오른쪽 또는 왼쪽 가장자리로 끌어 놓으면 세로 방향으로 바꿀 수 있습니다.
+
+주 창의 위쪽 또는 아래쪽 가장자리로 끌어 놓으면 다시 가로 방향으로 바꿀 수 있습니다.
+
+컨투어 도구 모음에서 이 버튼을 선택하면 강도계수 성분 도구 모음이 활성화됩니다.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Acc를 활성화하지 않으면 초과 응력, 파괴 확률, 강도계수 및 RCF가 현재 응력 값에 대해 플롯됩니다.
+
+Acc를 활성화하면 모델 하중 이력 전체에 걸쳐 1단계부터 현재 단계까지 손상을 추적하므로 초과 응력, 파괴 확률, 강도계수 또는 RCF의 최악의 경우가 플롯됩니다.
+
+이를 통해 탄성 응력 해석 결과를 소성 모델의 누적 변형률과 유사한 방식으로 사용할 수 있습니다.
+
+손상 추적은 다음 5가지 경우에 대해 별도로 수행됩니다.
+
+1. 암반 파괴(초과 S1 응력, 확률, 강도계수) 2. 면내 전단 파괴(초과 전단응력, 확률, 강도계수) 3. Ub 평면 전단 파괴(초과 전단응력, 확률, 강도계수)
+
+4. 면내 초과 벽면 응력(초과 응력, RCF)
+
+5. Ub 평면 초과 벽면 응력(초과 응력, RCF)
+
+최초 항복이 발생하는 단계(MStep 1st Yield)와 최대 초과 응력이 발생하는 단계(MStep Max Yield)는 모두 추적되며 궤적 레이블로 표시할 수 있습니다.
+
+- 5.3.6.3.3  편재면 초과 전단응력
+
+편재면 전단에 대한 강도를 컨투어로 표시합니다. 이 성분은 다음과 같이 강도계수 성분 도구 모음에서 사용할 수 있습니다.
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+이 도구 모음을 주 창의 오른쪽 또는 왼쪽 가장자리로 끌어 놓으면 세로 방향으로 바꿀 수 있습니다.
+
+주 창의 위쪽 또는 아래쪽 가장자리로 끌어 놓으면 다시 가로 방향으로 바꿀 수 있습니다.
+
+컨투어 도구 모음에서 이 버튼을 선택하면 강도계수 성분 도구 모음이 활성화됩니다.
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+편재면 전단응력과 수직응력을 계산하기 위해 격자 평면상의 각 지점에서 응력 상태를 재배향하여 편재 전단면에 평행한 최대 전단응력과 편재 전단면에 수직인 응력을 구합니다.
+
+![Figure from page 289](/images/page-289-img-2.png)
+
+편재 전단면의 방향은 다음을 사용하여 설정합니다.
+
+#### Plot > Strength Factors > Ubiquitous Parameters
+
+탄성 해석에서는 최대 편재면 전단응력과 수직응력을 Mohr-Coulomb 강도 기준과 함께 사용하여 지정한 방향의 단층, 절리군 또는 층리면에서 과응력으로 인한 미끄러짐의 정도를 추정할 수 있습니다. 이 매개변수는 방향에 따라 달라지므로, 이 기준은 이방성 암반의 안정성을 나타냅니다.
+
+반면 비선형 해석에서는 크리프를 사용하지 않는 한 응력이 강도를 초과할 수 없습니다. 크리프를 사용하는 후자의 경우 점성 크리프가 파괴 기준을 넘는 응력 상태를 허용할 수 있으며, 이는 정적 평형이 이루어지지 않았음을 나타냅니다. 따라서 비선형 해석에서는 일반적으로 모델이 예측한 비선형 변형률의 크기 또는 변형률 속도를 직접 고려합니다.
+
+DD 평면의 Mohr-Coulomb
+
+DD 평면의 Fault-Gouge
+
+DD 평면의 Backfill-Hyperbolic
+
+여기서는 구속을 잃지 않고 tub이 증가하면서 파괴에 이르는 응력 경로를 가정합니다.
+
+#### Mohr-Coulomb
+
+![Figure from page 286](/images/page-286-img-4.png)
+
+SF-ub Strength/Stress는 다음과 같이 구할 수 있습니다: [ Cohesion + sub tan(j) ] / tub SF-ub Stress/Strength는 다음과 같이 구할 수 있습니다: tub / [ Cohesion + sub tan(j) ] dTub Excess는 다음과 같이 구할 수 있습니다: Dtub = tub - [ Cohesion + sub tan(j) ] NTub Probability는 다음과 같이 구할 수 있습니다: N(Dtub /std)
+
+강도 매개변수는 다음을 사용하여 설정합니다.
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+관련 항목:
+
+Plot > Stress > Tub - Ubiquitous-plane Shear Plot > Stress > Sub - Ubiquitous-plane Normal Plot > Stress > S1u - Ubiquitous-plane Maximum Plot > Stress > S3u - Ubiquitous-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTip Excess Plot > Strength Factors > dSip Excess Plot > Strength Factors > NTip Probability
+
+UB#2 & UB#3 – 편재면 #2 및/또는 #3의 강도 매개변수를 활성화합니다. 이 항목을 선택하면 모든 강도 매개변수(Plot > Strength Factor > Probability N-distribution, Plot > Strength Factors > SF-ub - Stress/Strength 및
+
+Plot > Strength Factors > dTub - Excess Stress)에 대해 모든 활성 편재면 중 최솟값이 표시됩니다. 어느 편재면의 강도가 최소인지 확인하려면 Plot > Strength Factors > UB# with minimum strength)를 플롯하거나 강도 매개변수 플롯을 마우스 왼쪽 버튼으로 클릭하십시오.
+
+### 5.3.6.3.4 편재면 초과 벽면 응력
+
+ub 평면 벽면 응력에 대한 강도를 컨투어로 표시합니다.
+
+이 성분은 다음과 같이 강도계수 성분 도구 모음에서 사용할 수 있습니다.
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+이 도구 모음을 주 창의 오른쪽 또는 왼쪽 가장자리로 끌어 놓으면 세로 방향으로 바꿀 수 있습니다.
+
+주 창의 위쪽 또는 아래쪽 가장자리로 끌어 놓으면 다시 가로 방향으로 바꿀 수 있습니다.
+
+컨투어 도구 모음에서 이 버튼을 선택하면 강도계수 성분 도구 모음이 활성화됩니다.
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+ub 평면 벽면 응력을 계산하기 위해 격자 평면상의 각 지점에서 응력 상태를 재배향하여 ub 평면에 평행한 최대 접선 응력과 최소 접선 응력을 구합니다.
+
+그러면 ub 평면에 수직으로 배향된 가상의 원형 굴착부에 대한 최대 벽면 응력은 [ 3 s1u - s3u ]로 구할 수 있습니다.
+
+sub는 ub 평면에 수직으로 배향됩니다. 또한 sub, s1 및 s3u는 서로 수직입니다.
+
+![Figure from page 291](/images/page-291-img-13.png)
+
+- 경사 방향은 y축으로부터 시계 방향을 양의 방향으로 측정합니다.
+
+- 평면의 경사는 수평면(즉, 경사 방향)으로부터 아래쪽을 양의 방향으로 측정합니다.
+
+- 법선의 플런지는 수평면으로부터 아래쪽을 양의 방향으로(즉, 위쪽을 음의 방향으로) 측정합니다.
+
+dSub Excess는 다음과 같이 구할 수 있습니다: Dsub = [ 3 s1u - s3u ] - UCS
+
+RCFub는 다음과 같이 구할 수 있습니다: RCFub = [ 3 s1u - s3u ]/UCS
+
+편재 전단면의 방향은 다음을 사용하여 설정합니다.
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+관련 항목:
+
+Plot > Stress > Tub - Ubiquitous-plane Shear Plot > Stress > Sub - Ubiquitous-plane Normal Plot > Stress > S1u - Ubiquitous-plane Maximum Plot > Stress > S3u - Ubiquitous-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTip Excess Plot > Strength Factors > dSip Excess Plot > Strength Factors > NTip Probability
+
+### 5.3.6.3.6 NTub 정규분포 확률
+
+편재면 전단에 대한 강도를 컨투어로 표시합니다. 이 성분은 다음과 같이 강도계수 성분 도구 모음에서 사용할 수 있습니다.
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+이 도구 모음을 주 창의 오른쪽 또는 왼쪽 가장자리로 끌어 놓으면 세로 방향으로 바꿀 수 있습니다.
+
+주 창의 위쪽 또는 아래쪽 가장자리로 끌어 놓으면 다시 가로 방향으로 바꿀 수 있습니다.
+
+컨투어 도구 모음에서 이 버튼을 선택하면 강도계수 성분 도구 모음이 활성화됩니다.
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+편재면 전단응력과 수직응력을 계산하기 위해 격자 평면상의 각 지점에서 응력 상태를 재배향하여 편재 전단면에 평행한 최대 전단응력과 편재 전단면에 수직인 응력을 구합니다.
+
+![Figure from page 289](/images/page-289-img-2.png)
+
+편재 전단면의 방향은 다음을 사용하여 설정합니다.
+
+#### Plot > Strength Factors > Ubiquitous Parameters
+
+탄성 해석에서는 최대 편재면 전단응력과 수직응력을 Mohr-Coulomb 강도 기준과 함께 사용하여 지정한 방향의 단층, 절리군 또는 층리면에서 과응력으로 인한 미끄러짐의 정도를 추정할 수 있습니다. 이 매개변수는 방향에 따라 달라지므로, 이 기준은 이방성 암반의 안정성을 나타냅니다.
+
+반면 비선형 해석에서는 크리프를 사용하지 않는 한 응력이 강도를 초과할 수 없습니다. 크리프를 사용하는 후자의 경우 점성 크리프가 파괴 기준을 넘는 응력 상태를 허용할 수 있으며, 이는 정적 평형이 이루어지지 않았음을 나타냅니다. 따라서 비선형 해석에서는 일반적으로 모델이 예측한 비선형 변형률의 크기 또는 변형률 속도를 직접 고려합니다.
+
+DD 평면의 Mohr-Coulomb
+
+DD 평면의 Fault-Gouge
+
+DD 평면의 Backfill-Hyperbolic
+
+여기서는 구속을 잃지 않고 tub이 증가하면서 파괴에 이르는 응력 경로를 가정합니다.
+
+#### Mohr-Coulomb
+
+![Figure from page 286](/images/page-286-img-4.png)
+
+SF-ub Strength/Stress는 다음과 같이 구할 수 있습니다: [ Cohesion + sub tan(j) ] / tub SF-ub Stress/Strength는 다음과 같이 구할 수 있습니다: tub / [ Cohesion + sub tan(j) ] dTub Excess는 다음과 같이 구할 수 있습니다: Dtub = tub - [ Cohesion + sub tan(j) ] NTub Probability는 다음과 같이 구할 수 있습니다: N(Dtub /std)
+
+강도 매개변수는 다음을 사용하여 설정합니다.
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+관련 항목:
+
+Plot > Stress > Tub - Ubiquitous-plane Shear Plot > Stress > Sub - Ubiquitous-plane Normal Plot > Stress > S1u - Ubiquitous-plane Maximum Plot > Stress > S3u - Ubiquitous-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTip Excess Plot > Strength Factors > dSip Excess Plot > Strength Factors > NTip Probability
+
+UB#2 & UB#3 – 편재면 #2 및/또는 #3의 강도 매개변수를 활성화합니다. 이 항목을 선택하면 모든 강도 매개변수(Plot > Strength Factor > Probability N-distribution, Plot > Strength Factors > SF-ub - Stress/Strength 및
+
+Plot > Strength Factors > dTub - Excess Stress)에 대해 모든 활성 편재면 중 최솟값이 표시됩니다. 어느 편재면의 강도가 최소인지 확인하려면 Plot > Strength Factors > UB# with minimum strength)를 플롯하거나 강도 매개변수 플롯을 마우스 왼쪽 버튼으로 클릭하십시오.
