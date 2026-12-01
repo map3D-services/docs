@@ -1,0 +1,747 @@
+---
+title: "表面成分"
+---
+
+## 5.3.7.1 表面コンターオフ
+
+コンターを非表示にします。
+
+この成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 295](/images/page-295-img-6.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Surface Components ツールバーが有効になります。
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+## 5.3.7.2 Serr 応力誤差
+
+表面応力誤差をコンター表示します。
+
+これらの成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 295](/images/page-295-img-14.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Surface Components ツールバーが有効になります。
+
+![Figure from page 295](/images/page-295-img-18.png)
+
+行列の求解中、Map3D は、係数行列に保存された連立方程式を、代替材料ゾーン、断層すべり、クリープなどを記述する他の方程式とともに、段階的に解こうとします。反復ソルバーは、各連立方程式の現在の解における誤差（表面応力誤差）を求め、逐次近似によってこれらの誤差を小さくしていきます。
+
+Stress Error は、すべての表面における現在の応力誤差をコンター表示します。
+
+Maximum Stress Error は、最大応力誤差が生じている位置をコンター表示します。
+
+最大表面応力誤差と最大破壊基準誤差の両方が、ユーザーが指定した応力許容値 STOL を下回った時点で、収束解が得られたとみなされます。
+
+Analysis > CParams
+
+#### 関連トピック:
+
+Plot > Surface Components > Ferr - Failure Error
+
+Analysis Dialog
+
+## 5.3.7.3 Ferr 破壊誤差
+
+表面の破壊基準誤差をコンター表示します。
+
+この成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 295](/images/page-295-img-14.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Surface Components ツールバーが有効になります。
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+行列の求解中、Map3D は、係数行列に保存された連立方程式を、代替材料ゾーン、断層すべり、クリープなどを記述する他の方程式とともに、段階的に解こうとします。反復ソルバーは、各連立方程式の現在の解における誤差（表面応力誤差）を求め、逐次近似によってこれらの誤差を小さくしていきます。
+
+最大表面応力誤差と最大破壊基準誤差の両方が、ユーザーが指定した応力許容値 STOL を下回った時点で、収束解が得られたとみなされます。
+
+Analysis > CParams
+
+破壊基準誤差は、非線形クリープ解析（断層すべりと 3D 材料非線形性を含む）でのみ使用されます。粘性が指定され、問題が非線形になる場合を除き、このパラメータは常にゼロに近い値になります。粘性が指定された場合は、粘性クリープによって破壊基準を超える応力状態が許容され、静的平衡が成立していないことを示します。
+
+#### 関連トピック:
+
+Plot > Surface Components > Serr - Stress Error
+
+Analysis > Options > Creep Analysis Dialog
+
+## 5.3.7.4 せん断応力
+
+表面の面内の最大せん断応力をコンター表示します。この成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 295](/images/page-295-img-14.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Surface Components ツールバーが有効になります。
+
+![Figure from page 295](/images/page-295-img-18.png)
+
+弾性解析では、最大面内せん断応力は通常、面内垂直応力および Mohr-Coulomb の強度基準とともに使用して、断層、節理群、または層理面における過応力によるすべりの量を推定します。
+
+一方、非線形解析では、クリープを使用しない限り、最大面内せん断応力が強度を超えることはありません。クリープを使用する場合は、粘性クリープによって破壊基準を超える応力状態が許容され、静的平衡が成立していないことを示します。したがって、非線形解析では通常、モデルが予測するすべりの量を直接検討します。
+
+DD 平面の Mohr-Coulomb
+
+DD 平面の Fault-Gouge
+
+DD 平面の Backfill-Hyperbolic
+
+コンター範囲は、次の操作で設定します。
+
+Plot > Range
+
+この成分は、必要に応じてコンターツールバーに追加できます。
+
+Tools > Configure Contouring Toolbar
+
+#### 関連トピック:
+
+Plot > Surface Components > Sn Normal Stress Plot > Surface Components > dTs - Excess Shear Stress Plot > Surface Components > dEs - Incremental Shear Strain Plot > Surface Components > Es - Shear Strain Plot > Surface Components > ds - Shear Displacement (Ride)
+
+## 5.3.7.5 垂直応力
+
+表面に垂直な応力をコンター表示します。
+
+この成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 295](/images/page-295-img-14.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Surface Components ツールバーが有効になります。
+
+![Figure from page 295](/images/page-295-img-18.png)
+
+弾性解析では、最大面内せん断応力は通常、面内垂直応力および Mohr-Coulomb の強度基準とともに使用して、断層、節理群、または層理面における過応力によるすべりの量を推定します。
+
+一方、非線形解析では、クリープを使用しない限り、最大面内せん断応力が強度を超えることはありません。クリープを使用する場合は、粘性クリープによって破壊基準を超える応力状態が許容され、静的平衡が成立していないことを示します。したがって、非線形解析では通常、モデルが予測するすべりの量を直接検討します。
+
+DD 平面の Mohr-Coulomb
+
+DD 平面の Fault-Gouge
+
+DD 平面の Backfill-Hyperbolic
+
+コンター範囲は、次の操作で設定します。
+
+Plot > Range
+
+この成分は、必要に応じてコンターツールバーに追加できます。
+
+Tools > Configure Contouring Toolbar
+
+#### 関連トピック:
+
+Plot > Surface Components > Ts Shear Stress
+
+Plot > Surface Components > dTs - Excess Shear Stress
+
+Plot > Surface Components > dEs - Incremental Shear Strain
+
+Plot > Surface Components > Es - Shear Strain
+
+Plot > Surface Components > ds - Shear Displacement (Ride)
+
+## 5.3.7.6 最大接線応力
+
+表面に接する方向の応力をコンター表示します。これらの成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 295](/images/page-295-img-14.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Surface Components ツールバーが有効になります。
+
+![Figure from page 295](/images/page-295-img-18.png)
+
+弾性解析では、接線応力は、要求しない限り計算されません。接線応力は求解プロセスには必要なく、追加の解析時間を要するためです。この計算は、Analysis > Options > Calculate Tangential Stress Components にチェックを入れることで要求します。
+
+これらの値は、塑性解析ではデフォルトで計算されます。
+
+弾性解析では、最大接線応力は、しばしば縁応力（extreme fibre stress）と呼ばれます。これは、応力が岩盤の一軸圧縮強度または引張強度を超える位置を特定するのに役立ちます。
+
+コンター範囲は、次の操作で設定します。
+
+#### Plot > Range
+
+この成分は、必要に応じてコンターツールバーに追加できます。
+
+Tools > Configure Contouring Toolbar
+
+## 5.3.7.8 せん断ひずみ
+
+DD 要素の充填材に生じるせん断ひずみをコンター表示します。この成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 295](/images/page-295-img-6.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Surface Components ツールバーが有効になります。
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+せん断ひずみは、せん断変位（ride）を DDplane の厚さで割って求めます。
+
+CAD > Edit > Entity Properties > DDplane Thickess
+
+ひずみには、コンター表示できる 3 つの成分があります。
+
+Plot > Surface Components > Value > Elastic Plot > Surface Components > Value > Plastic Plot > Surface Components > Value > Total
+
+ひずみの表示方法も 2 通りあります。
+
+Plot > Strain > Value > Induced Strain Plot > Strain > Value > Absolute Strain
+
+これは、DD 表面に作用しているせん断ひずみの現在の水準であることに注意してください。
+
+変位はすべりの間に方向が変わったり反転したりすることがあるため、累積せん断ひずみの合計は異なる値になる場合があります。
+
+コンター範囲は、次の操作で設定します。
+
+Plot > Range
+
+この成分は、必要に応じてコンターツールバーに追加できます。
+
+Tools > Configure Contouring Toolbar
+
+#### 関連トピック:
+
+Plot > Surface Components > dEs - Incremental Shear Strain
+
+Plot > Surface Components > ds - Shear Displacement (Ride)
+
+## 5.3.7.10 垂直ひずみ
+
+DD 要素の充填材に生じる垂直ひずみをコンター表示します。この成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 295](/images/page-295-img-14.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Surface Components ツールバーが有効になります。
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+垂直ひずみは、法線変位（closure）を DDplane の厚さで割って求めます。
+
+#### CAD > Edit > Entity Properties > DDplane Thickess
+
+ひずみには、コンター表示できる 3 つの成分があります。
+
+Plot > Surface Components > Value > Elastic Plot > Surface Components > Value > Plastic Plot > Surface Components > Value > Total
+
+コンター範囲は、次の操作で設定します。
+
+#### Plot > Range
+
+この成分は、必要に応じてコンターツールバーに追加できます。
+
+Tools > Configure Contouring Toolbar
+
+#### 関連トピック:
+
+Plot > Surface Components > dn - Normal Displacement (Closure)
+
+## 5.3.7.11 せん断変位（Ride）
+
+DD 要素に生じるライド（ride）、すなわちせん断変位をコンター表示します。この成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 295](/images/page-295-img-6.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Surface Components ツールバーが有効になります。
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+せん断変位には、コンター表示できる 3 つの成分があります。
+
+Plot > Surface Components > Value > Elastic Plot > Surface Components > Value > Plastic Plot > Surface Components > Value > Total
+
+変位の表示方法も 2 通りあります。
+
+Plot > Strain > Value > Induced Strain Plot > Strain > Value > Absolute Strain
+
+コンター範囲は、次の操作で設定します。
+
+Plot > Range
+
+この成分は、必要に応じてコンターツールバーに追加できます。
+
+Tools > Configure Contouring Toolbar
+
+#### 関連トピック:
+
+Plot > Surface Components > dEs - Incremental Shear Strain Plot > Surface Components > Es - Shear Strain
+
+## 5.3.7.12 法線変位（Closure）
+
+DD 要素に生じるクロージャ（closure）、すなわち法線変位をコンター表示します。この成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 295](/images/page-295-img-6.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Surface Components ツールバーが有効になります。
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+クロージャには、コンター表示できる 3 つの成分があります。
+
+Plot > Surface Components > Value > Elastic Plot > Surface Components > Value > Plastic Plot > Surface Components > Value > Total
+
+コンター範囲は、次の操作で設定します。
+
+Plot > Range
+
+この成分は、必要に応じてコンターツールバーに追加できます。
+
+Tools > Configure Contouring Toolbar
+
+#### 関連トピック:
+
+Plot > Surface Components > ds - Shear Displacement (Ride)
+
+## 5.3.7.13 ERR
+
+エネルギー解放率を計算します。
+
+この成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 295](/images/page-295-img-14.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Surface Components ツールバーが有効になります。
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+このルーチンでは、掘削切羽の前方でのエネルギー解放率（_ERR_）を計算できます。_ERR_ を任意の位置で計算できる代替の方法として、Analysis > Options > LERD/LSS があります。
+
+#### クラック先端の定式化
+
+無限に広がる均質な弾性体中の平面クラックを考えます。クラック先端付近では、開口量 d は先端付近で Ö _r_ に比例して変化し、
+
+応力 s は 1/Ö _r_ に比例して変化することがよく知られています。
+
+ここで _r_ はクラック先端からの距離を表します。
+
+切羽が小さな増分 a だけ進んだときに解放される全エネルギーは、領域 a にわたって法線変位（closure）と応力を重ね合わせることで求められます。このためには、d の座標系を距離 a だけオフセットする必要があり、次のようになります。
+
+解放される全エネルギーは、次のように計算できます（積分は 0 から a まで）。
+
+- _W_ = ½ ò s d _dr_
+
+[4] = ½ _p_ d _p_ s ò Ö(a- _r_ )/Ö _r dr_ = ¼ p a _p_ d _p_ s
+
+エネルギー解放率は、a で微分することにより、次のように求められます。
+
+この式は、d が切羽付近で Ö _r_ に比例し、s が切羽付近で 1/Ö _r_ に比例するという仮定のみに基づいています。形状に関する仮定は設けていません。_p_ d と _p_ s が何らかの形で関連している必要もありません。これらの仮定は、無限に広がる均質な弾性体でのみ成り立つことに注意してください。異種材料の境界面や他の掘削表面の近くでは、これらの仮定は成り立ちません。
+
+#### 平面クラックの解析解
+
+幅 2 _c_、長さが幅の 8 倍の平面クラックを考えます。
+
+![Figure from page 305](/images/page-305-img-3.png)
+
+このような形状では、開口量（法線変位、すなわちクロージャ）は、（中央断面において）解析的に次のように求められます。
+
+#### d = 4(1-n²)/ _E p_ Ö( _c_ ²- _x_ ²) [6]
+
+ここで _E_ と n はそれぞれヤング率（岩盤スケール、変形係数）とポアソン比を表し、_p_ は均質な採掘前の応力状態を表します。クラック先端の前方の応力も、解析的に次のように求められます。
+
+クラック表面の変形に要する仕事は、解放される全エネルギーに等しく、次のように求められます（積分は - _c_ から + _c_ まで）。
+
+- _W_ = ½ ò _p_ d _dx_
+
+[8] = 2p (1-n²) _p_ ²/ _E_ ò Ö( _c_ ²- _x_ ²) _dx_
+
+- = p (1-n²) _p_ ² _c_ ²/ _E_
+
+クラックの長さが増加するにつれて、クラック進展の単位長さあたりのエネルギー解放量は、微分により次のように求められます。
+
+クラックの片端のみが進展する場合、エネルギー解放率はこの値の半分になります。
+
+_ERR_ = p (1-n²) _p_ ² _c_ / _E_ [10]
+
+#### 平面クラック解との比較
+
+ここで、平面クラックの形状とクラック先端の定式化を比較すると、平面クラックについては次のことがわかります（式 [1]、[2] と式 [6]、[7] を比較）。
+
+_p_ d = 4(1-n²)/ _E p_ Ö(2 _c_ ) [11] _p_ s = _p_ Ö(c/2) [12]
+
+これらの式から、平面クラックの形状の場合、2 つのパラメータは次のように関係付けられることがわかります。
+
+_p_ d = 8(1-n²)/ _E p_ s [13]
+
+これらを _ERR_ の式 [5] に代入すると、次のようになります。
+
+_ERR_ = p (1-n²) _p_ ² _c_ / _E_ [14]
+
+これは、平面クラックについて求めた結果（式 [10]）と同じです。
+
+_p_ d と _p_ s にはさまざまな代入が可能で、次のようにも求められます。
+
+_ERR_ = 2p (1-n²) p _p_ s²/ _E_ [15] および _ERR_ = 1/32 p _p_ d² _E_ /(1-n²) [16]
+
+この後者の式は、Ryder と Jager が導いた式（Rock Mechanics for Tabular Hard Rock Mines, 2002 の式 [11]、236 ページ）と同じです。彼らは、この式が MINSIM で _ERR_ の計算に使用されていると述べています。ある種の a 端補正（Ryder and Napier, Numerical Methods in Geomechanics, Nagoya, 1985）も実装されているようですが、具体的にどのように行われているかの詳細は不明です。
+
+#### Map3D における _ERR_ の計算
+
+_p_ d と _p_ s はどちらも、数値解析から求めることができます。
+
+![Figure from page 307](/images/page-307-img-1.png)
+
+例えば、進行する切羽の後方 _a_ の距離で求めた法線変位（closure）dm が与えられている場合、_p_ d は式 [1] を用いて次のように求められます。
+
+同様に、進行する切羽の前方 _b_ の距離における応力 sm が与えられている場合、_p_ s は式 [2] を用いて次のように求められます。
+
+_a_ と _b_ を等しくする理由はなく、したがって境界要素のサイズを均一にする必要はないことに注意してください。
+
+_p_ d と _p_ s の一方または両方が求められれば、_ERR_ は式 [5]、[15]、または [16] から容易に計算できます。
+
+クラック先端付近の応力分布と変位分布を詳細に調べると、一定 DD 要素では、開口量と応力の両方が一貫して過大評価されることがわかります。幸い、この過大評価の度合いは要素サイズと密接に関係しており、_a_ に 3/2 を、_b_ に 2/3 を掛けると、はるかに正確な結果が得られることがわかっています。これらの置き換えを行い、式 [17] と [18] を用いると、_ERR_ は次のように求められます。
+
+- _ERR_ = 1/6 p dm sm Ö(2/3 _b)_ / Ö(3/2 _a)_
+
+- = 1/6 p dm sm Ö( _b_ / _a)_ [19]
+
+この式が、Map3D で _ERR_ の計算に使用されています。
+
+#### 例
+
+_E_ が 60000 MPa、n が 0.25、_p_ が 100 MPa、_c_ が 100 m の場合、理論値は _p_ s が 707.11、_p_ d が 0.088388、_ERR_ が 49.1 MN/m となります。
+
+これは、幅 _w_ の均一な要素を使用して Map3D でモデル化でき、次の結果が得られます。
+
+|_w_(m)|_b_=_a_(m)|sm (MPa)|dm (m)|_ERR _(MN/m)|error|
+|---|---|---|---|---|---|
+|50|25|197.567|0.5209|53.9|+9.8%|
+|25|12.5|262.669|0.3754|51.6|+5.2%|
+|12.5|6.25|358.943|0.2679|50.3|+2.5%|
+|10|5|398.56|0.2402|50.1|+2.1%|
+|6.25|3.125|498.323|0.1903|49.6|+1.0%|
+|5|2.5|554.58|0.1705|49.5|+0.9%|
+|3.125|1.5625|697.764|0.1349|49.3|+0.4%|
+
+応力 sm と法線変位（closure）dm は要素中心で求められることに注意してください。均一な要素幅を使用したため、_a_ と _b_ は等しく、いずれも ½ _w_ です。
+
+## 5.3.7.14 SF-D 強度/応力
+
+DD 要素の強度/応力比をコンター表示します。この成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 295](/images/page-295-img-6.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Surface Components ツールバーが有効になります。
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+弾性解析では、最大面内せん断応力は通常、面内垂直応力および Mohr-Coulomb の強度基準とともに使用して、断層、節理群、または層理面における過応力によるすべりの量を推定します。
+
+一方、非線形解析では、クリープを使用しない限り、最大面内せん断応力が強度を超えることはありません。クリープを使用する場合は、粘性クリープによって破壊基準を超える応力状態が許容され、静的平衡が成立していないことを示します。したがって、非線形解析では通常、モデルが予測するすべりの量を直接検討します。
+
+DD 平面の Mohr-Coulomb
+
+DD 平面の Fault-Gouge
+
+DD 平面の Backfill-Hyperbolic
+
+#### Mohr-Coulomb
+
+![Figure from page 309](/images/page-309-img-7.png)
+
+Strength/Stress   次の式で求められます  [ Cohesion + (sn-p) tan(j) ] / ts
+
+dTs   Excess Shear Stress  次の式で求められます Dts = ts - [ Cohesion + (sn-p) tan(j) ]
+
+応力状態の一部として流体圧力を指定した場合は、有効垂直応力 (sn-p) が使用されます（ここで p は流体圧力）。
+
+コンター範囲は、次の操作で設定します。
+
+Plot > Range
+
+この成分は、必要に応じてコンターツールバーに追加できます。
+
+Tools > Configure Contouring Toolbar
+
+#### 関連トピック:
+
+Plot > Surface Components > dTs - Excess Shear Stress
+
+## 5.3.7.15 超過せん断応力
+
+DD 要素の超過応力 Dts をコンター表示します。
+
+この成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 295](/images/page-295-img-6.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Surface Components ツールバーが有効になります。
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+非線形解析（Map3D Non-Linear の 3D FF ブロックおよび Map3D Fault-Slip の DD 平面）でのみ使用される機能です。詳細については、次を参照してください。
+
+CAD > Properties > Material Properties
+
+各クリープステップで、すべての降伏要素（応力が強度を超えている要素）の応力状態は、強度にクリープ抵抗を加えた値として計算されます。これにより、各降伏要素での塑性クリープ増分 Deplastic の大きさが制限されます。
+
+- ts = Strength + _C_ Deplastic /D _t_
+
+- _C_ = _G_ D _t_
+
+クリープ抵抗は、クリープ係数 _C_ と塑性ひずみ速度の積として決定されます。ユーザーはクリープ係数 _C_ とタイムステップ幅 D _t_ の両方を選択し、それらの商を粘性係数 _G_ として指定する必要があります。クリープ増分による応力 ts への寄与は、次式で与えられる超過応力です。
+
+Dts   = _C_ Deplastic /D _t_
+
+累積塑性ひずみ eplastic は、すべてのクリープステップにおける塑性クリープ増分 Deplastic の総和として決定されます。
+
+#### 関連トピック:
+
+Plot > Surface Components > dEs - Incremental Shear Strain Plot > Surface Components > Ts - Shear Stress Plot > Surface Components > Es - Shear Strain
+
+Analysis > Options > Creep
+
+## 5.3.7.16 せん断ひずみ増分
+
+DD 要素の塑性クリープ増分 Deplastic をコンター表示します。
+
+この成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 295](/images/page-295-img-6.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Surface Components ツールバーが有効になります。
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+非線形解析（Map3D Non-Linear の 3D FF ブロックおよび Map3D Fault-Slip の DD 平面）でのみ使用される機能です。詳細については、次を参照してください。
+
+CAD > Properties > Material Properties
+
+各クリープステップで、すべての降伏要素（応力が強度を超えている要素）の応力状態は、強度にクリープ抵抗を加えた値として計算されます。これにより、各降伏要素での塑性クリープ増分 \plastic の大きさが制限されます。
+
+- ts = Strength + _C_ Deplastic /D _t_
+
+- _C_ = _G_ D _t_
+
+クリープ抵抗は、クリープ係数 _C_ と塑性ひずみ速度の積として決定されます。ユーザーはクリープ係数 _C_ とタイムステップ幅 D _t_ の両方を選択し、それらの商を粘性係数 _G_ として指定する必要があります。クリープ増分による応力 ts への寄与は、次式で与えられる超過応力です。
+
+Dts   = _C_ Deplastic /D _t_
+
+累積塑性ひずみ eplastic は、すべてのクリープステップにおける塑性クリープ増分 Deplastic の総和として決定されます。
+
+粘性係数 _G_ を定義するにはユーザーがタイムステップ幅 D _t_ を選択する必要があるため、せん断ひずみ速度は、せん断ひずみ増分 Deplastic をタイムステップ幅で割るだけで簡単に求められます。
+
+#### 関連トピック:
+
+Plot > Surface Components > dTs - Excess Shear Stress
+
+Plot > Surface Components > Ts - Shear Stress
+
+Plot > Surface Components > Es - Shear Strain
+
+Analysis > Options > Creep
+
+## 5.3.7.17 応力/ひずみ速度
+
+超過応力を塑性クリープ増分で割った値 Dts / Deplastic を DD 要素上でコンター表示します。この成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 295](/images/page-295-img-14.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Surface Components ツールバーが有効になります。
+
+![Figure from page 295](/images/page-295-img-18.png)
+
+非線形解析（Map3D Non-Linear の 3D FF ブロックおよび Map3D Fault-Slip の DD 平面）でのみ使用される機能です。詳細については、次を参照してください。
+
+#### CAD > Properties > Material Properties
+
+各クリープステップで、すべての降伏要素（応力が強度を超えている要素）の応力状態は、強度にクリープ抵抗を加えた値として計算されます。これにより、各降伏要素での塑性クリープ増分 Deplastic の大きさが制限されます。
+
+- ts = Strength + _C_ Deplastic /D _t_
+
+- _C_ = _G_ D _t_
+
+クリープ抵抗は、クリープ係数 _C_ と塑性ひずみ速度の積として決定されます。ユーザーはクリープ係数 _C_ とタイムステップ幅 D _t_ の両方を選択し、それらの商を粘性係数 _G_ として指定する必要があります。クリープ増分による応力 ts への寄与は、次式で与えられる超過応力です。
+
+Dts   = _C_ Deplastic /D _t_
+
+累積塑性ひずみ eplastic は、すべてのクリープステップにおける塑性クリープ増分 Deplastic の総和として決定されます。
+
+#### 関連トピック:
+
+Plot > Surface Components > dTs - Excess Shear Stress Plot > Surface Components > dEs - Incremental Shear Strain Plot > Surface Components > Ts - Shear Stress Plot > Surface Components > Es - Shear Strain
+
+#### Analysis > Options > Creep
+
+## 5.3.7.18 粘着力
+
+断層粘土材料の粘着力と摩擦角をコンター表示します。これらの成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 295](/images/page-295-img-14.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Surface Components ツールバーが有効になります。
+
+![Figure from page 295](/images/page-295-img-18.png)
+
+これは、Equilibrated-Gouge 材料タイプを使用する場合に特に重要です。粘着力と摩擦角が場所によって変化し得るためです。
+
+## 5.3.7.20 温度/水頭
+
+温度または水頭をコンター表示します。
+
+Map3D Thermal-Fluid Flow を使用すると、応力解析と連成した定常状態の熱/流体流れを同時に解くことができます。プログラムは、ユーザーが温度/水頭の境界条件を指定するだけで、連成した熱/流体流れ応力問題が同時に解かれるように設定されています。この機能は、加熱や冷却の影響、および土の排水・非排水挙動のシミュレーションに役立ちます。
+
+詳細については、次を参照してください。
+
+#### Expansion Coefficient and Conductivity
+
+コンター範囲は、次の操作で設定します。
+
+#### Plot > Range
+
+この成分は、必要に応じてコンターツールバーに追加できます。
+
+Tools > Configure Contouring Toolbar
+
+## 5.3.7.21 垂直流束
+
+表面に垂直な流量をコンター表示します。
+
+Map3D Thermal-Fluid Flow を使用すると、応力解析と連成した定常状態の熱/流体流れを同時に解くことができます。プログラムは、ユーザーが温度/水頭の境界条件を指定するだけで、連成した熱/流体流れ応力問題が同時に解かれるように設定されています。この機能は、加熱や冷却の影響、および土の排水・非排水挙動のシミュレーションに役立ちます。
+
+詳細については、次を参照してください。
+
+Expansion Coefficient and Conductivity
+
+コンター範囲は、次の操作で設定します。
+
+Plot > Range
+
+この成分は、必要に応じてコンターツールバーに追加できます。
+
+Tools > Configure Contouring Toolbar
+
+## 5.3.7.22 値
+
+5.3.7.22.1  弾性ひずみ
+
+弾性、塑性、または全ひずみの成分を選択します。これらの成分は、次のように Strain Components ツールバーから利用できます。
+
+![Figure from page 226](/images/page-226-img-12.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Stress Components ツールバーが有効になります。
+
+設定ボタンを使用して、このボタンを Contours ツールバーに追加できます。
+
+![Figure from page 227](/images/page-227-img-4.png)
+
+詳細については、次を参照してください。
+
+3D FF ブロックの Mohr-Coulomb。
+
+### 5.3.7.22.4 絶対ひずみ
+
+誘導ひずみまたは絶対ひずみの成分をプロットします。
+
+この成分は、次のように Strain Components ツールバーから利用できます。
+
+![Figure from page 226](/images/page-226-img-12.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Stress Components ツールバーが有効になります。
+
+設定ボタンを使用して、このボタンを Contours ツールバーに追加できます。
+
+![Figure from page 227](/images/page-227-img-4.png)
+
+誘導ひずみは、採掘前のひずみの寄与を含まないひずみです。これは、採掘前の状態からのひずみ変化を表します。
+
+絶対ひずみは、採掘前のひずみの寄与を含むひずみです。
+
+あわせて次も参照してください。
+
+Plot > Stress > Value > Induced Strain Plot > Stress > Value > Absolute Strain
+
+### 5.3.7.22.6 誘導応力
+
+誘導応力または絶対応力の成分をプロットします。これらの成分は、次のように Stress Components ツールバーから利用できます。
+
+![Figure from page 214](/images/page-214-img-14.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Stress Components ツールバーが有効になります。
+
+![Figure from page 214](/images/page-214-img-18.png)
+
+誘導応力は、採掘前の応力の寄与を含まない応力です。これは、採掘前の状態からの応力変化を表します。
+
+絶対応力は、採掘前の応力の寄与を含む応力です。
+
+あわせて次も参照してください。
+
+Plot > Strain > Value > Induced Strain
+
+Plot > Strain > Value > Absolute Strain

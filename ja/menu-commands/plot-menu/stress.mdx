@@ -1,0 +1,433 @@
+---
+title: "応力"
+---
+
+## 5.3.1.1 最大主応力
+
+主応力成分 s1 s2 s3 をコンター表示します。これらの成分は、次のように Stress Components ツールバーから利用できます。
+
+![Figure from page 214](/images/page-214-img-14.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Stress Components ツールバーが有効になります。
+
+![Figure from page 214](/images/page-214-img-18.png)
+
+弾性解析では、最大主応力は通常、最小主応力および Mohr-Coulomb または Hoek-Brown の強度基準
+
+#### Plot > Strength Factors > Strength Parameters
+
+とともに使用して、過応力による岩盤の損傷量を推定します。どのパラメータにも方向依存性がないため、この基準は均質な岩盤の安定性を表します。
+
+一方、非線形解析では、クリープを使用しない限り、応力が強度を超えることはありません。クリープを使用する場合は、粘性クリープによって破壊基準を超える応力状態が許容され、静的平衡が成立していないことを示します。したがって、非線形解析では通常、モデルが予測する非線形ひずみの量またはひずみ速度を直接検討します。
+
+3D FF ブロックの Mohr-Coulomb。
+
+過応力は、次のものを含むいくつかの形式で表示できます。
+
+Plot > Strength Factor > SF-A Strength/Stress Plot > Strength Factor > SF-B Strength/Stress Plot > Strength Factors > SF-C Strength/Stress Plot > Strength Factors > dS1 Excess Stress Plot > Strength Factors > dTmax Excess Stress
+
+コンター範囲は、次の操作で設定します。
+
+#### Plot > Range
+
+これらの成分は、必要に応じてコンターツールバーに追加できます。
+
+Tools > Configure Contouring Toolbar > Stress
+
+すべての応力成分にすばやくアクセスできるよう、
+
+#### More Stress Components
+
+ボタンをコンターツールバーに追加すると便利です。
+
+中間主応力は通常、八面体せん断応力
+
+Plot > Stress > Toct Octahedral shear Stress
+
+または平均応力
+
+Plot > Stress > Smean Mean Stress.
+
+の計算に使用されます。
+
+## 5.3.1.4 最大せん断応力
+
+主応力成分 tmax=½(s1 - s3) をコンター表示します。この成分は、次のように Stress Components ツールバーから利用できます。
+
+![Figure from page 214](/images/page-214-img-14.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Stress Components ツールバーが有効になります。
+
+![Figure from page 214](/images/page-214-img-18.png)
+
+弾性解析では、最大せん断応力は通常、最小主応力および Mohr-Coulomb または Hoek-Brown の強度基準
+
+#### Plot > Strength Factors > Strength Parameters
+
+とともに使用して、過応力による損傷量を推定します。どのパラメータにも方向依存性がないため、この基準は均質な岩盤の安定性を表します。
+
+一方、非線形解析では、クリープを使用しない限り、応力が強度を超えることはありません。クリープを使用する場合は、粘性クリープによって破壊基準を超える応力状態が許容され、静的平衡が成立していないことを示します。したがって、非線形解析では通常、モデルが予測する非線形ひずみの量またはひずみ速度を直接検討します。
+
+3D FF ブロックの Mohr-Coulomb。
+
+過応力は、次のものを含むいくつかの形式で表示できます。
+
+Plot > Strength Factor > SF-A Strength/Stress Plot > Strength Factor > SF-B Strength/Stress Plot > Strength Factors > SF-C Strength/Stress Plot > Strength Factors > dS1 Excess Stress Plot > Strength Factors > dTmax Excess Stress
+
+コンター範囲は、次の操作で設定します。
+
+Plot > Range
+
+これらの成分は、必要に応じてコンターツールバーに追加できます。
+
+Tools > Configure Contouring Toolbar > Stress
+
+すべての応力成分にすばやくアクセスできるよう、
+
+#### More Stress Components
+
+ボタンをコンターツールバーに追加すると便利です。
+
+## 5.3.1.5 面内せん断応力
+
+グリッド平面に作用する最大せん断応力と、グリッド平面に垂直な（またはライングリッドに平行な）応力成分をコンター表示します。これらの成分は、次のように Stress Components ツールバーから利用できます。
+
+![Figure from page 214](/images/page-214-img-14.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Stress Components ツールバーが有効になります。
+
+![Figure from page 217](/images/page-217-img-4.png)
+
+面内応力を計算するために、グリッド平面上の各点の応力状態を回転し、グリッド平面に平行な最大せん断応力と、平面に垂直な応力を求めます。sip はグリッド平面に垂直であり、ライングリッドの方向に平行であることに注意してください。
+
+![Figure from page 217](/images/page-217-img-6.png)
+
+- 傾斜方向は、y 軸から時計回りを正として測定します。
+
+- 平面の傾斜は、水平面（すなわち傾斜方向）から下向きを正として測定します。
+
+- 法線のプランジは、水平面から下向きを正（すなわち上向きを負）として測定します。
+
+弾性解析では、最大面内せん断応力は通常、面内垂直応力および Mohr-Coulomb の強度基準
+
+Plot > Strength Factors > In-plane Parameters
+
+とともに使用して、グリッド平面と同じ向きの断層、節理群、または層理面における、過応力によるすべりの量を推定します。これらのパラメータは方向に依存するため、この基準は異方性岩盤の安定性を表します。
+
+一方、非線形解析では、クリープを使用しない限り、応力が強度を超えることはありません。クリープを使用する場合は、粘性クリープによって破壊基準を超える応力状態が許容され、静的平衡が成立していないことを示します。したがって、非線形解析では通常、モデルが予測する非線形ひずみの量またはひずみ速度を直接検討します。
+
+DD 平面の Mohr-Coulomb、DD 平面の Fault-Gouge、DD 平面の Backfill-Hyperbolic。
+
+過応力は、次のものを含むいくつかの形式で表示できます。
+
+Plot > Strength Factors > SF-ip Strength/Stress Plot > Strength Factors > dTip Excess Shear Stress
+
+コンター範囲は、次の操作で設定します。
+
+Plot > Range
+
+これらの成分は、必要に応じてコンターツールバーに追加できます。
+
+Tools > Configure Contouring Toolbar > Stress
+
+すべての応力成分にすばやくアクセスできるよう、
+
+#### More Stress Components
+
+ボタンをコンターツールバーに追加すると便利です。
+
+関連トピック:
+
+Plot > Stress > S1i In-plane Maximum Plot > Stress > S3i In-plane Minimum Plot > Stress > Tub Ubiquitous-plane Shear Plot > Stress > Sub Ubiquitous-plane Normal
+
+## 5.3.1.7 面内最大応力
+
+現在選択されているグリッド平面に接する方向の（またはライングリッドに垂直な）最大応力と最小応力をコンター表示します。これらの成分は、次のように Stress Components ツールバーから利用できます。
+
+![Figure from page 214](/images/page-214-img-14.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Stress Components ツールバーが有効になります。
+
+![Figure from page 214](/images/page-214-img-18.png)
+
+面内の最大応力と最小応力を計算するために、グリッド平面に接する方向の応力を求め、それを分解して最大値と最小値を求めます。sip はグリッド平面に垂直であり、ライングリッドの方向に平行であることに注意してください。また、sip、s1i、s3i は互いに直交します。
+
+![Figure from page 219](/images/page-219-img-2.png)
+
+- 傾斜方向は、y 軸から時計回りを正として測定します。
+
+- 平面の傾斜は、水平面（すなわち傾斜方向）から下向きを正として測定します。
+
+- 法線のプランジは、水平面から下向きを正（すなわち上向きを負）として測定します。
+
+コンター範囲は、次の操作で設定します。
+
+#### Plot > Range
+
+この成分は、必要に応じてコンターツールバーに追加できます。
+
+#### Tools > Configure Contouring Toolbar > Stress
+
+すべての応力成分にすばやくアクセスできるよう、
+
+#### More Stress Components
+
+ボタンをコンターツールバーに追加すると便利です。
+
+関連トピック:
+
+Plot > Stress > Tip In-plane Shear Plot > Stress > Sip In-plane Normal Plot > Stress > S1u Ubiquitous-plane Maximum. Plot > Stress > S3u Ubiquitous-plane Minimum.
+
+## 5.3.1.9 遍在面せん断応力
+
+遍在面 #1 に作用する最大せん断応力と、この平面に垂直な応力成分をコンター表示します。これらの成分は、次のように Stress Components ツールバーから利用できます。
+
+![Figure from page 219](/images/page-219-img-24.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Stress Components ツールバーが有効になります。
+
+![Figure from page 217](/images/page-217-img-4.png)
+
+遍在面の応力を計算するために、グリッド平面上の各点の応力状態を回転し、遍在面に平行な最大せん断応力と、遍在面に垂直な応力を求めます。sub は遍在面に垂直であり、ライングリッドの方向とは平行でないことに注意してください。
+
+![Figure from page 220](/images/page-220-img-6.png)
+
+- 傾斜方向は、y 軸から時計回りを正として測定します。
+
+- 平面の傾斜は、水平面（すなわち傾斜方向）から下向きを正として測定します。
+
+- 法線のプランジは、水平面から下向きを正（すなわち上向きを負）として測定します。
+
+遍在面せん断面の方位は、次の操作で設定します。
+
+#### Plot > Strength Factors > Ubiquitous Parameters
+
+弾性解析では、最大遍在面せん断応力は通常、遍在面垂直応力および Mohr-Coulomb の強度基準
+
+#### Plot > Strength Factors > Ubiquitous Parameters
+
+とともに使用して、指定した方位の断層、節理群、または層理面における、過応力によるすべりの量を推定します。これらのパラメータは方向に依存するため、この基準は異方性岩盤の安定性を表します。
+
+一方、非線形解析では、クリープを使用しない限り、応力が強度を超えることはありません。クリープを使用する場合は、粘性クリープによって破壊基準を超える応力状態が許容され、静的平衡が成立していないことを示します。したがって、非線形解析では通常、モデルが予測する非線形ひずみの量またはひずみ速度を直接検討します。
+
+DD 平面の Mohr-Coulomb、DD 平面の Fault-Gouge、DD 平面の Backfill-Hyperbolic。
+
+過応力は、次のものを含むいくつかの形式で表示できます。
+
+Plot > Strength Factors > SF-ub Strength/Stress. Plot > Strength Factors > dTub Excess Shear Stress.
+
+コンター範囲は、次の操作で設定します。
+
+#### Plot > Range
+
+この成分は、必要に応じてコンターツールバーに追加できます。
+
+Tools > Configure Contouring Toolbar > Stress
+
+すべての応力成分にすばやくアクセスできるよう、
+
+#### More Stress Components
+
+ボタンをコンターツールバーに追加すると便利です。
+
+関連トピック:
+
+Plot > Stress > S1u Ubiquitous-plane Maximum Plot > Stress > S3u Ubiquitous-plane Minimum Plot > Stress > Tip In-plane Shear Plot > Stress > Sip In-plane Normal
+
+遍在面の方位は、次の操作で指定します。
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+## 5.3.1.11 遍在面最大応力
+
+遍在面 #1 に接する方向の最大応力と最小応力をコンター表示します。
+
+これらの成分は、次のように Stress Components ツールバーから利用できます。
+
+![Figure from page 219](/images/page-219-img-24.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Stress Components ツールバーが有効になります。
+
+![Figure from page 214](/images/page-214-img-18.png)
+
+遍在面の最大応力と最小応力を計算するために、平面に接する方向の応力を求め、それを分解して最大値と最小値を求めます。sub は遍在面に垂直であり、ライングリッドの方向とは平行でないことに注意してください。また、sub、s1u、s3u は互いに直交します。
+
+![Figure from page 222](/images/page-222-img-3.png)
+
+- 傾斜方向は、y 軸から時計回りを正として測定します。
+
+- 平面の傾斜は、水平面（すなわち傾斜方向）から下向きを正として測定します。
+
+- 法線のプランジは、水平面から下向きを正（すなわち上向きを負）として測定します。
+
+遍在面せん断面の方位は、次の操作で設定します。
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+コンター範囲は、次の操作で設定します。
+
+#### Plot > Range
+
+この成分は、必要に応じてコンターツールバーに追加できます。
+
+#### Tools > Configure Contouring Toolbar > Stress
+
+すべての応力成分にすばやくアクセスできるよう、
+
+#### More Stress Components
+
+ボタンをコンターツールバーに追加すると便利です。
+
+関連トピック:
+
+Plot > Stress > Tub In-plane Shear Plot > Stress > Sub In-plane Normal Plot > Stress > S1i In-plane Maximum. Plot > Stress > S3i In-plane Minimum.
+
+## 5.3.1.13 八面体せん断応力
+
+八面体せん断応力
+
+toct = ¹/3 [ (s1 - s2)² + (s2 - s3)² +(s3 - s1)² ]<sup>½</sup>
+
+および平均応力
+
+smean = ¹/3 (s1 + s2 + s3)
+
+をコンター表示します。これらの成分は、次のように Stress Components ツールバーから利用できます。
+
+![Figure from page 219](/images/page-219-img-24.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Stress Components ツールバーが有効になります。
+
+![Figure from page 217](/images/page-217-img-4.png)
+
+弾性解析では、八面体せん断応力は通常、平均応力および Drucker-Prager の強度基準
+
+#### Plot > Strength Factors > Strength Parameters
+
+とともに使用して、過応力による損傷量を推定します。どのパラメータにも方向依存性がないため、この基準は均質な岩盤の安定性を表します。
+
+一方、非線形解析では、クリープを使用しない限り、応力が強度を超えることはありません。クリープを使用する場合は、粘性クリープによって破壊基準を超える応力状態が許容され、静的平衡が成立していないことを示します。したがって、非線形解析では通常、モデルが予測する非線形ひずみの量またはひずみ速度を直接検討します。
+
+3D FF ブロックの Mohr-Coulomb。
+
+過応力は、次のものを含むいくつかの形式で表示できます。
+
+Plot > Strength Factors > SF-C Strength/Stress Plot > Strength Factors > dToct Excess Stress Plot > Strength Factors > dS1 Excess Stress Plot > Strength Factors > dTmax Excess Stress
+
+コンター範囲は、次の操作で設定します。
+
+#### Plot > Range
+
+これらの成分は、必要に応じてコンターツールバーに追加できます。
+
+#### Tools > Configure Contouring Toolbar > Stress
+
+すべての応力成分にすばやくアクセスできるよう、
+
+#### More Stress Components
+
+ボタンをコンターツールバーに追加すると便利です。
+
+## 5.3.1.15 Sxx 直交座標応力
+
+直交座標系の応力成分をコンター表示します。これらの成分は、次のように Stress Components ツールバーから利用できます。
+
+![Figure from page 214](/images/page-214-img-14.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Stress Components ツールバーが有効になります。
+
+![Figure from page 214](/images/page-214-img-18.png)
+
+Plot > Stress > sxx Cartesian Stress Component   x 軸方向の垂直応力。 Plot > Stress > syy Cartesian Stress Component   y 軸方向の垂直応力。 Plot > Stress > szz Cartesian Stress Component   z 軸方向の垂直応力。 Plot > Stress > txy Cartesian Stress Component   x-y 平面内のせん断応力。 Plot > Stress > tyz Cartesian Stress Component   y-z 平面内のせん断応力。 Plot > Stress > tzx Cartesian Stress Component   x-z 平面内のせん断応力。
+
+コンター範囲は、次の操作で設定します。
+
+#### Plot > Range
+
+これらの成分は、必要に応じてコンターツールバーに追加できます。
+
+Tools > Configure Contouring Toolbar > Stress
+
+すべての応力成分にすばやくアクセスできるよう、
+
+#### More Stress Components
+
+ボタンをコンターツールバーに追加すると便利です。
+
+## 5.3.1.21 値
+
+### 5.3.1.21.1 有効応力
+
+有効応力または全応力の成分を選択します。これらの成分は、次のように Stress Components ツールバーから利用できます。
+
+![Figure from page 214](/images/page-214-img-14.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Stress Components ツールバーが有効になります。
+
+![Figure from page 214](/images/page-214-img-18.png)
+
+有効応力は骨格応力（すなわち間隙水圧成分を含まない応力）です。全応力は、骨格応力に間隙水圧（または熱成分）を加えたものです。
+
+このオプションは、Map3D の熱応力/流体流れ解析版である Map3D Thermal-Fluid Flow でのみ使用されます。
+
+詳細については、Expansion Coefficient and Conductivity を参照してください。
+
+### 5.3.1.21.3 誘導応力
+
+誘導応力または絶対応力の成分をプロットします。これらの成分は、次のように Stress Components ツールバーから利用できます。
+
+![Figure from page 214](/images/page-214-img-14.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Stress Components ツールバーが有効になります。
+
+![Figure from page 214](/images/page-214-img-18.png)
+
+誘導応力は、採掘前の応力の寄与を含まない応力です。これは、採掘前の状態からの応力変化を表します。
+
+絶対応力は、採掘前の応力の寄与を含む応力です。
+
+あわせて次も参照してください。
+
+Plot > Strain > Value > Induced Strain
+
+Plot > Strain > Value > Absolute Strain

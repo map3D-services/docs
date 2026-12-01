@@ -1,0 +1,45 @@
+---
+title: "解析 > オプション > クリープ"
+---
+
+弾粘塑性クリープ解析を実行します。
+
+![Figure from page 485](/images/page-485-img-3.png)
+
+この機能は、非線形解析（Map3D Non-Linear の 3D FF ブロック、および Map3D Fault-Slip の DD 平面）でのみ使用されます。クリープモデルは、非線形変形を減衰させる手法として単純に使用することも、このクリープオプションを有効にして、時間依存のクリープを実時間でシミュレーションすることもできます。
+
+各クリープステップでは、降伏しているすべての要素（応力が強度を超えている要素）の応力状態が、強度とクリープ抵抗の和として計算されます。これにより、降伏している各要素の塑性クリープ増分 Deplastic の大きさが制限されます。
+
+s = _Strength_ + _C_ Deplastic /D _t_
+
+_C_ = _G_ D _t_
+
+ここで、クリープ抵抗は、クリープ係数 _C_ と塑性ひずみ速度 Deplastic /D _t_ の積として定められます。ユーザーは、クリープ係数 _C_ と時間ステップサイズ D _t_ の両方を選択し、それらの商を粘性係数 _G_ として指定する必要があります。クリープ増分によって応力 s に加わる寄与は、次式で表される超過応力です。
+
+Ds  = _C_ Deplastic /D _t_
+
+降伏しているすべての要素の最大超過応力は、Plot > Surface Components > Ferr で示されます。
+
+このクリープオプションを有効にすると、Map3D は採掘ステップごとにクリープ増分を 1 回だけ実行します。したがって、経過時間は、現在の時間ステップ番号 _is_（Analysis Dialogue）と、ユーザーが定義した時間ステップサイズ D _t_ の積として求められます。
+
+総経過時間 = _is_ D _t_
+
+新たな採掘を追加せずに、いくつかの採掘ステップを繰り返すことで、モデルを制御された回数だけクリープさせることもできます。
+
+このクリープオプションを有効にしない場合、Map3D は、次の採掘ステップに進む前に、_fer_ が応力許容値 _STOL_ を下回るまで、必要な回数だけクリープ増分を実行します。
+
+いずれの場合も、累積塑性ひずみ eplastic は、すべてのクリープステップにおける塑性クリープ増分 Deplastic の総和として求められます。
+
+関連トピック:
+
+Plot > Surface Components > DTs Excess Shear Stress
+
+Plot > Surface Components > DEs Incremental Shear Strain
+
+Plot > Surface Components > Ts Shear Stress
+
+Plot > Surface Components > Es Shear Strain
+
+この機能は、Map3D の BEM 解析を実行する前にチェックを入れておく必要があります。
+
+Analysis > BEM Analysis
