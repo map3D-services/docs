@@ -1,0 +1,45 @@
+---
+title: "해석 > 옵션 > 크리프"
+---
+
+탄점소성 크리프 해석을 수행합니다.
+
+![Figure from page 485](/images/page-485-img-3.png)
+
+이 기능은 비선형 해석(Map3D Non-Linear의 3D FF 블록 및 Map3D Fault-Slip의 DD 평면)에서만 사용됩니다. 크리프 모델은 비선형 변형을 감쇠시키는 기법으로 단순히 사용할 수도 있고, 이 크리프 옵션을 활성화하여 실제 시간 의존적 크리프 모사에 사용할 수도 있습니다.
+
+각 크리프 단계에서 항복한 모든 요소(응력이 강도를 초과하는 요소)의 응력 상태는 강도에 크리프 저항을 더한 값으로 계산됩니다. 이에 따라 항복한 각 요소의 소성 크리프 증분 Deplastic의 크기가 제한됩니다.
+
+s = _Strength_ + _C_ Deplastic /D _t_
+
+_C_ = _G_ D _t_
+
+여기서 크리프 저항은 크리프 계수 _C_ 와 소성 변형률 속도 Deplastic /D _t_ 의 곱으로 결정됩니다. 사용자는 크리프 계수 _C_ 와 시간 단계 크기 D _t_ 를 모두 선택한 다음, 이 둘의 비를 점성 계수 _G_ 로 지정해야 합니다. 크리프 증분이 응력 s에 기여하는 부분은 다음과 같은 초과 응력입니다.
+
+Ds  = _C_ Deplastic /D _t_
+
+항복한 모든 요소의 최대 초과 응력은 Plot > Surface Components > Ferr로 표시됩니다.
+
+이 크리프 옵션을 활성화하면 Map3D는 각 채굴 단계마다 크리프 증분을 한 번만 실행합니다. 따라서 경과 시간은 현재 시간 단계 번호 _is_ (Analysis Dialogue)와 사용자가 정의한 시간 단계 크기 D _t_ 의 곱으로 구할 수 있습니다.
+
+총 경과 시간 = _is_ D _t_
+
+새로운 채굴을 추가하지 않고 채굴 단계를 여러 번 반복하여, 지정한 횟수의 단계 동안 모델이 크리프하도록 하고 싶을 수 있습니다.
+
+이 크리프 옵션을 활성화하지 않으면, Map3D는 다음 채굴 단계로 넘어가기 전에 _fer_ 가 응력 허용오차 _STOL_ 보다 작아지는 데 필요한 만큼 크리프 증분을 실행합니다.
+
+어느 경우든 누적 소성 변형률 eplastic은 모든 크리프 단계의 소성 크리프 증분 Deplastic을 합한 값으로 결정됩니다.
+
+관련 주제:
+
+Plot > Surface Components > DTs Excess Shear Stress
+
+Plot > Surface Components > DEs Incremental Shear Strain
+
+Plot > Surface Components > Ts Shear Stress
+
+Plot > Surface Components > Es Shear Strain
+
+이 기능은 Map3D BEM 해석을 수행하기 전에 선택해야 합니다.
+
+Analysis > BEM Analysis

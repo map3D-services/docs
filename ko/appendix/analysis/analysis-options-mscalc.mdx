@@ -1,0 +1,119 @@
+---
+title: "해석 > 옵션 > MSCALC"
+---
+
+Map3D BEM 해석 중에 사용자 정의 지점에서 결과를 계산합니다.
+
+해석 결과를 사용자가 정의한 좌표 위치에서 계산할 수 있습니다.
+
+MSCALC를 선택하면 데이터 파일 이름과 원하는 출력 형식을 묻는 메시지가 다음과 같이 표시됩니다.
+
+#### 데이터 파일 형식:
+
+데이터 파일은 결과를 계산할 좌표 위치의 목록이 들어 있는 단순한 텍스트 파일(*.txt)입니다.
+
+이 파일 형식은 한 줄에 한 세트의 좌표를 요구합니다.
+
+x1 y1 z1 x2 y2 z2 x3 y3 z3 x4 y4 z4 ...
+
+여기서 x y z는 각 지점의 좌표를 나타냅니다.
+
+원하는 경우 x y z dipub ddrub를 지정할 수 있으며, 추가로 x y z dipub ddrub so phi를 지정할 수도 있습니다.
+
+여기서 dipub ddrub는 각각 원하는 UB 평면의 경사(dip)와 경사 방향(direction)을 나타냅니다.
+
+- 이 값은 su tu와 같은 일부 UB 성분을 계산할 때만 사용됩니다.
+
+so와 phi는 각각 점착력과 마찰각을 나타냅니다.
+
+- 이 값은 sfu rcfu dsu ntu와 같은 일부 UB 강도 매개변수를 계산할 때만 사용됩니다.
+
+#### 출력 파일 형식:
+
+결과는 동일한 데이터 파일에 x y z 좌표 뒤에 사용자가 지정한 매개변수를 붙여 다시 기록됩니다.
+
+![Figure from page 490](/images/page-490-img-10.png)
+
+#### 응력:
+
+s1 ts1 ps1 최대 주응력 s1과 그 트렌드 및 플런지. s2 ts2 ps2 중간 주응력 s2와 그 트렌드 및 플런지. s3 ts3 ps3 최소 주응력 s3과 그 트렌드 및 플런지. user 사용자 정의 값. sxx syy szz sxy syz sxz 직교 좌표 응력 성분. tmax 최대 전단응력 tmax=½ ( s1 - s3 ) toct 팔면체 전단응력 toct=¹/3 [( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²]1/2 smean 평균 응력 smean=¹/3 ( s1 + s2 + s3 ) ti tti pti 격자 평면 내 최대 전단응력과 그 트렌드 및 플런지. si tsi psi 격자 평면에 수직인 응력과 그 트렌드 및 플런지. s1i ts1i ps1i 격자 평면에 접하는 최대 응력과 그 트렌드 및 플런지. s3i ts3i ps3i 격자 평면에 접하는 최소 응력과 그 트렌드 및 플런지. tu ttu ptu 편재면 내 최대 전단응력과 그 트렌드 및 플런지. su tsu psu 편재면에 수직인 응력과 그 트렌드 및 플런지. s1u ts1u ps1u 편재면에 접하는 최대 응력과 그 트렌드 및 플런지. s3u ts3u ps3u 편재면에 접하는 최소 응력과 그 트렌드 및 플런지. 편재면의 방향은 다음 경로에서 지정합니다.
+
+Plot > Strength Factors > Ubiquitous Parameters Effective/Total 유효응력 성분 또는 전응력 성분. 이 옵션은 정상 상태 간극수압 분포를 계산할 수 있는 Map3D Thermal-Fluid Flow에서만 사용됩니다. Induced/Absolute 유발 응력은 채굴 전 응력 기여분을 제외한 응력입니다. 이는 채굴 전 상태 이후의 응력 변화를 나타냅니다. 절대 응력은 채굴 전 응력 기여분을 포함한 응력입니다.
+
+#### 변형률:
+
+e1 te1 pe1 최대 주변형률 e1과 그 트렌드 및 플런지. e2 te2 pe2 중간 주변형률 e2와 그 트렌드 및 플런지. e3 te3 pe3 최소 주변형률 e3과 그 트렌드 및 플런지. exx eyy ezz exy eyz exz 직교 좌표 변형률 성분. emax 최대 전단 변형률 emax=½ ( e1 - e3 ) eoct 팔면체 전단 변형률 eoct=¹/3 [( e1 - e2 )² + ( e2 - e3 )² +( e3 - e1 )²]1/2 evol 체적 변형률 evol=( e1 + e2 + e3 ) esi tesi pesi 격자 평면 내 최대 전단 변형률과 그 트렌드 및 플런지. eni teni peni 격자 평면에 수직인 변형률과 그 트렌드 및 플런지. e1i te1i pe1i 격자 평면에 접하는 최대 변형률과 그 트렌드 및 플런지. e3i te3i pe3i 격자 평면에 접하는 최소 변형률과 그 트렌드 및 플런지. esu tesu pesu 편재면 내 최대 전단 변형률과 그 트렌드 및 플런지. enu tenu penu 편재면에 수직인 변형률과 그 트렌드 및 플런지. e1u te1u pe1u 편재면에 접하는 최대 변형률과 그 트렌드 및 플런지. e3u te3u pe3u 편재면에 접하는 최소 변형률과 그 트렌드 및 플런지. Elastic/Plastic/Total 탄성, 소성 또는 전체 변형률 성분. 이 옵션은 비선형 변형률을 계산할 수 있는 Map3D Non-Linear에서만 사용됩니다. Induced/Absolute 유발 변형률은 채굴 전 기여분을 제외한 변형률입니다. 이는 채굴 전 상태 이후의 변형률 변화를 나타냅니다. 절대 변형률은 채굴 전 변형률 기여분을 포함한 변형률입니다.
+
+#### 변위:
+
+ut tut put 전체 변위와 그 트렌드 및 플런지. ux uy uz 직교 좌표 변위 성분. uni tuni puni 격자 평면에 수직인 변위와 그 트렌드 및 플런지. umi tumi pumi 격자 평면에 접하는 최대 변위와 그 트렌드 및 플런지. unu tunu punu 편재면에 수직인 변위와 그 트렌드 및 플런지. umu tumu pumu 편재면에 접하는 최대 변위와 그 트렌드 및 플런지.
+
+#### 유동:
+
+t 온도/수두.
+
+qt tqt pqt 전체 유동과 그 트렌드 및 플런지. qx qy qz 직교 좌표 유동 성분.
+
+qni tqni pqni 격자 평면에 수직인 변위와 그 트렌드 및 플런지.
+
+qmi tqmi pqmi 격자 평면에 접하는 최대 변위와 그 트렌드 및 플런지. qnu tqnu pqnu 편재면에 수직인 변위와 그 트렌드 및 플런지. qmu tqmu pqmu 편재면에 접하는 최대 변위와 그 트렌드 및 플런지.
+
+#### 강도:
+
+- ds1 초과 최대 주응력 Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+- dtmax 초과 최대 전단응력 Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1) = [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+- dtoct 초과 팔면체 전단응력 Dtoct = toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+- NS1 정규분포 N(Ds1 /std)를 사용한 확률
+
+- SF-A 강도/응력은 ( _UCS_ + _q_ s3 )/ s1로 구할 수 있습니다.
+
+- SF-B 강도/응력은 ( _UCS_ + _q_ s3 - s3 )/(s1 - s3)로 구할 수 있습니다.
+
+- SF-C 강도/응력은 [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/[ ½(s1 - s3)( _q_ +1) ]로 구할 수 있습니다.
+
+- dTip 초과 면내 전단응력 Dtip = tip - [ Cohesion + sip tan(j) ]
+
+- NTip 정규분포 N(Dtip /std)를 사용한 확률
+
+- SFip 강도/응력은 [ Cohesion + sip tan(j) ] / tip로 구할 수 있습니다.
+
+- dSip 초과 면내 벽면 응력 Dsip = [ 3 s1i - s3i ] - UCS
+
+- RCFip 면내 벽면 응력에 대한 암반 상태 계수(Rock Condition Factor) RCFip = [ 3 s1i - s3i ]/UCS
+
+- dTub 초과 편재면 전단응력 Dtub
+
+- NTub 정규분포 N(Dtub /std)를 사용한 확률
+
+- SFub 강도/응력은 [ Cohesion + sub tan(j) ] / tub로 구할 수 있습니다.
+
+- dSub 초과 ub 평면 벽면 응력 Dsub = [ 3 s1ub - s3ub ] - UCS
+
+- RCFub ub 평면 벽면 응력에 대한 암반 상태 계수 RCFip = [ 3 s1ub - s3ub ]/UCS
+
+- UB# Dtub 값이 가장 큰 UB 세트 번호(1, 2 또는 3)를 플롯합니다.
+
+#### 기타 항목:
+
+matl# 해당 지점이 위치한 재료의 번호. 호스트 재료는 재료 번호 1입니다. 여러 재료를 사용하는 문제에서는 대체 재료 구역에서 결과를 계산할 수도 있습니다.
+
+step# 채굴 단계 번호.
+
+ubd, ubt, ubn은 각각 편재면의 경사, 경사 방향 및 법선을 나타냅니다.
+
+#### 기타:
+
+Cartesian   직교 좌표 응력 성분을 출력하도록 설정합니다. Principal   주응력 성분을 출력하도록 설정합니다.
+
+#### 참고 사항:
+
+이 옵션은 이산화 해석을 수행하기 전에 선택해야 합니다.
+
+Analysis > Discretization.
+
+원하는 개수만큼 지점을 지정할 수 있습니다.
+
+모델은 지정한 지점의 위치에 따라 이산화됩니다.

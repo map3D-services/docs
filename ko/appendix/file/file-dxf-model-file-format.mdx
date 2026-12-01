@@ -1,0 +1,107 @@
+---
+title: "파일 > DXF 모델 파일 형식"
+---
+
+DXF 형식은 확장자가 ".DXF"인 AutoCAD 도면 교환 파일입니다.
+
+이 형식은 모델 데이터를 다른 CAD 소프트웨어와 교환하는 데 유용합니다.
+
+#### 3차원 블록 유형 AutoCAD 엔티티
+
+Map3D와 호환되는 데이터를 생성하는 가장 신뢰할 수 있는 방법은 3차원 AutoCAD 엔티티를 사용하는 것입니다. 이 유형의 엔티티는 Map3D 3D FF 블록과 동일한 구조의 블록을 생성하므로 Map3D로 직접 전달할 수 있습니다. 각 3차원 엔티티가 닫힌 블록을 정의하므로, 이 명령을 사용하면 모든 표면의 폐합이 보장됩니다. AutoCAD 내에서 이러한 객체를 생성하는 방법은 여러 가지이며, 아래에 설명되어 있습니다.
+
+#### 3DMESH
+
+![Figure from page 527](/images/page-527-img-13.png)
+
+3차원 AutoCAD 엔티티를 정의하는 권장 방법은 AutoCAD THICKNESS와 WIDTH를 0으로 설정하고 3DMESH 명령을 사용하는 것입니다. 이 3DMESH는 원하는 M 및 N 값으로 지정할 수 있습니다. N을 3 또는 4로 설정하면 이 엔티티는 Map3D에 블록으로 들어옵니다. 이 방법은 가장 일반적이지만, 갱도의 바닥과 천장 배치를 길이를 따라 모두 정의해야 하므로 지정하기가 가장 복잡합니다.
+
+#### WIDTH와 THICKNESS를 지정한 PLINE, POLYLINE 또는 ELLIPSE
+
+![Figure from page 528](/images/page-528-img-1.png)
+
+규칙적인 직사각형 단면과 균일한 높이를 가진 갱도 또는 스토프를 생성하는 가장 간단한 방법은 AutoCAD PLINE 명령을 사용하는 것입니다. 먼저 갱도에 대한 AutoCAD UCS(사용자 좌표계)를 정의한 다음, AutoCAD PLINE 명령으로 갱도 바닥 표고의 중심선을 정의합니다. 그다음 AutoCAD PEDIT 명령으로 갱도의 폭을 지정합니다. 일정한 폭 또는 각 정점에서 변하는 폭을 지정할 수 있습니다. 갱도의 AutoCAD COLOUR(Map3D 블록 번호)와 AutoCAD THICKNESS(갱도 높이)는 AutoCAD CHANGE PROPERTIES 명령으로 지정합니다. AutoCAD POLYLINE 및 ELLIPSE 명령으로도 AutoCAD WIDTH와 THICKNESS를 지정하여 갱도를 만들 수 있습니다.
+
+#### THICKNESS만 지정한 PLINE, POLYLINE 또는 SOLID
+
+![Figure from page 528](/images/page-528-img-4.png)
+
+직사각형 단면의 갱도 또는 스토프를 정의하는 또 다른 간단한 방법은 AutoCAD THICKNESS(갱도 높이)를 지정하고 AutoCAD WIDTH를 0으로 설정한 상태에서 AutoCAD PLINE, POLYLINE 또는 SOLID 명령 중 하나를 사용하는 것입니다(그림 32 참조). 이 방법은 PLINE보다 일반적이지만, 갱도의 평면도를 길이를 따라 정의해야 하므로 지정하기가 더 복잡합니다. AutoCAD PLINE 또는 POLYLINE 명령을 사용하는 경우에는 3개 또는 4개의 선분으로 닫힌 루프를 만들어야 합니다.
+
+#### 기타 3차원 AutoCAD 엔티티
+
+AutoCAD는 구, 토러스, 상자, 원뿔 등 여러 3차원 객체를 생성하는 루틴을 제공합니다. 원하는 경우 이들을 모두 사용할 수 있습니다. 반구나 원뿔과 같은 형상의 열린 끝을 닫는 것은 사용자의 책임입니다.
+
+#### 2차원 판 유형 AutoCAD 엔티티
+
+Map3D와 호환되는 데이터는 2차원 AutoCAD 엔티티로도 지정할 수 있습니다. 이 방법은 모든 표면의 폐합이 더 이상 보장되지 않으므로 위에서 설명한 방법만큼 신뢰할 수 없습니다. 사용자는 일련의 표면 판(모두 동일한 AutoCAD 색상 번호 지정)으로 굴착부를 정의해야 하며, 이 판들은 가장자리를 따라 서로 접합되어 연속된 표면으로 굴착부를 완전히 둘러싸야 합니다. 이 표면은 Map3D 표면 판과 동일한 구조입니다. 이 방법을 사용하면 사용자가 표면 패치를 빠뜨려 굴착 표면에 구멍이 생길 수 있으므로 모든 표면의 폐합이 보장되지 않습니다. 사용자는 모든 표면이 완벽하게 닫히도록 모든 판을 주의해서 배치해야 합니다.
+
+#### THICKNESS만 지정한 LINE, PLINE, 3DPOLY, POLYLINE 및 ELLIPSE
+
+![Figure from page 529](/images/page-529-img-3.png)
+
+이 엔티티로 2차원 판을 정의할 수 있습니다. 먼저 판에 대한 AutoCAD UCS(사용자 좌표계)를 정의한 다음, AutoCAD LINE, PLINE, 3DPOLY, POLYLINE 또는 ELLIPSE 명령 중 하나로 판의 가장자리를 정의합니다. AutoCAD COLOUR(Map3D 블록 번호)와 AutoCAD THICKNESS(판 폭)는 AutoCAD CHANGE PROPERTIES 명령으로 지정합니다. AutoCAD WIDTH는 0으로 설정해야 합니다.
+
+#### WIDTH만 지정한 LINE, PLINE, 3DPOLY, POLYLINE 및 ELLIPSE
+
+![Figure from page 529](/images/page-529-img-6.png)
+
+이 엔티티를 사용하면 AutoCAD LINE, PLINE, 3DPOLY, POLYLINE 또는 ELLIPSE 명령 중 하나로 판의 중심선을 정의합니다. 그다음 AutoCAD PEDIT 명령으로 폭을 지정합니다. 일정한 폭 또는 각 정점에서 변하는 폭을 지정할 수 있습니다. AutoCAD THICKNESS는 0으로 설정해야 합니다.
+
+#### 3DFACE, POLYLINE 또는 LWPOLYLINE
+
+![Figure from page 529](/images/page-529-img-9.png)
+
+2차원 표면은 AutoCAD 3DFACE 명령으로도 생성할 수 있습니다. 이 방법은 더 일반적이지만, AutoCAD 3DFACE의 모든 모서리를 지정해야 하므로 더 복잡합니다.
+
+#### 3DMESH
+
+![Figure from page 530](/images/page-530-img-4.png)
+
+복잡한 2차원 표면은 N이 4보다 큰 3DMESH 유형(예: Rulesurf, Tabsurf, Revsurf 등)으로 생성할 수 있습니다. 이러한 형상의 경우 DXF 변환 루틴이 굴착 표면을 기술하는 일련의 3DFACE를 생성합니다. 이 표면은 Map3D 표면 판과 동일한 구조입니다. 이러한 경우 구성이 규칙적이므로 표면 폐합을 비교적 쉽게 보장할 수 있습니다.
+
+#### 지원되지 않는 AutoCAD 엔티티
+
+지원되지 않는 AutoCAD 엔티티가 몇 가지 있으며, 이는 Map3D가 AutoCAD 내에서 나타나는 그대로 이를 재구성하도록 설계되지 않았음을 의미합니다. 이러한 엔티티에는 CIRCLE, ARC 및 DOUGHNUT 엔티티가 포함됩니다. 이 엔티티는 향후 Map3D 업데이트에서 지원될 수 있습니다. 대부분의 형상은 AutoCAD ELLIPSE 명령이나 3DMESH 명령을 사용하는 다른 방법으로 생성할 수 있습니다.
+
+#### AutoCAD DXF EXTENDED ENTITY DATA
+
+DXF EXTENDED ENTITY DATA(EED)는 DXF 사양의 일부입니다. EED를 사용하면 각 DXF ENTITY에 사용자 정의 데이터 속성을 태그로 지정할 수 있습니다. 다음은 Map3D가 지원하는 EED의 목록입니다.
+
+대부분의 CAD 시스템에서는 이 EED를 DXF에 추가할 수 있습니다. 예를 들어 Deswik는 이를 "속성"이라고 부르므로, Deswik 내에서 Map3D 블록 이름, 색상 및 채굴 순서의 지정을 포함하여 Map3D 형상을 생성할 수 있습니다.
+
+- 각 블록을 DXF-POLYLINE/POLYFACEMESH로 내보냅니다. 이것이 Deswik의 기본값입니다.
+
+- DXF-3DFACE는 사용하지 않는 것이 좋습니다.
+
+- Deswik에서 속성은 AutoCAD Extended Entity Data로 DXF에 내보내집니다.
+
+- 속성 이름(속성 이름은 대소문자를 구분하지 않음)은 다음과 같이 정의됩니다. `o` MAP3D_BLOCKNAME - 블록의 이름(기본값은 공백).
+
+   - MAP3D_BLOCKCOLOR 또는 MAP3D_BLOCKCOLOUR - Map3D 색상 번호(기본값은 Deswik에서 정의한 색상 번호).
+
+   - MAP3D_BLOCKTYPE - FF는 1, DD는 2, 비활성 FF는 98, 비활성 DD는 99, 격자 평면은 0(기본값은 FF에 해당하는 1).
+
+   - MAP3D_MSTEP# - #은 채굴 단계 번호입니다(기본값은 단계 1에서 채굴).
+
+   - Ø 예를 들어 채굴 단계 2에서 굴착하려면 MAP3D_MSTEP2라는 속성을 만든 다음 속성 값으로 0(굴착)을 지정합니다.
+
+   - Ø 예를 들어 채굴 단계 3에서 충전하려면 MAP3D_MSTEP3이라는 속성을 만든 다음 속성 값으로 4(충전재를 나타내는 재료 번호)를 지정합니다.
+
+   - MAP3D_BLOCKNUMBER - 고유한 블록 식별 번호(기본값은 각 DXF-POLYLINE/POLYFACEMESH 또는 각 DXF-3DFACE마다 서로 다른 고유 번호).
+
+- 속성 이름은 대소문자를 구분하지 않습니다.
+
+- 모든 속성은 문자열(그룹 코드 1000), 정수(그룹 코드 1070 또는 1071) 또는 실수(그룹 코드 1040)로 정의할 수 있습니다.
+
+- 모든 속성은 선택 사항이며, 위에서 지정한 기본값이 제공됩니다.
+
+- Map3D에서 정의한 속성을 지정하지 않더라도 DXF-POLYLINE/POLYFACEMESH를 사용하는 경우에는 DXF를 정상적으로 읽어 들입니다.
+
+- Map3D는 각 DXF-POLYLINE/POLYFACEMESH를 별도의 블록으로 간주합니다.
+
+- 여러 개의 DXF-3DFACE를 사용하는 경우 Map3D가 이를 블록으로 그룹화하는 데 어려움을 겪을 수 있습니다.
+
+- 이러한 문제는 인접한 블록이 모서리를 공유하고 이름이 같은 경우에만 발생합니다.
+
+- MAP3D_BLOCKNUMBER를 사용하여 서로 다른 블록에 속하는 DXF-3DFACE를 식별할 수 있습니다.

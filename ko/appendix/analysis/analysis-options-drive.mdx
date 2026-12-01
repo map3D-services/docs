@@ -1,0 +1,69 @@
+---
+title: "해석 > 옵션 > 드라이브 #"
+---
+
+Map3D BEM 해석 중에 계수 행렬용 스크래치 드라이브를 지정합니다.
+
+디스크 드라이브가 여러 개 설치되어 있는 경우, 이 옵션을 사용하여 Map3D가 계수 행렬을 저장할 위치를 지정할 수 있습니다. 첫 번째 드라이브가 가득 차면 Map3D는 나머지 행렬을 다음 스크래치 드라이브에 기록합니다.
+
+해 행렬이 RAM에 들어가기에 너무 큰 경우(Analysis > Options > VRAM 및 Analysis > Options > PRAM 참조), 행렬 해법은 컴퓨터의 I/O 속도에만 좌우되는 I/O 집약적 작업이 됩니다. 이 경우 디스크 성능이 느리면 해석 시간의 상당 부분이 해법 단계에서 소요될 수 있습니다.
+
+이 문제를 해결하려면 고속 디스크를 여러 개 설치하는 것이 필수적입니다.
+
+Map3D는 다중 프로세서/다중 드라이브 옵션을 통해 병렬 처리와 병렬 디스크 I/O를 완벽하게 지원합니다.
+
+다중 프로세서/다중 드라이브 옵션을 사용할 수 있는 라이선스가 있는 경우, Map3D는 이러한 드라이브를 RAID 어레이로 구성하여 계산과 병렬로 모든 드라이브에 대해 I/O가 중첩된 방식으로 수행되도록 합니다.
+
+이렇게 구성하면 어레이의 드라이브 수에 비례하여 I/O 성능을 높일 수 있습니다.
+
+다음 벤치마크에서는 동일한 모델을 디스크 1개, 2개, 4개로 실행했습니다.
+
+||디스크 1개|디스크 2개|디스크 4개|8GB PRAM|
+|---|---|---|---|---|
+|측정된 디스크 처리량 (MB/sec)|55|112|206|3000 상당|
+|행렬 해법 (시간)|0.546|0.282|0.163|0.033|
+|해법 속도 향상|1x|1.9x|3.3x|16x|
+|총 해석 시간 (4코어)|0.640|0.376|0.257|0.107|
+|전체 속도 향상|1x|1.7x|2.5x|6x|
+
+이 벤치마크에 사용된 디스크는 50-60 MB/sec 속도의 구형 드라이브(Seagate Barracuda 7200.7)입니다. 최신 기계식 드라이브는 100 MB/sec 속도를 냅니다(Seagate Momentus 7200.4). SATA2 SSD는 드라이브당 250 MB/sec 이상, SATA3 SSD는 드라이브당 500 MB/sec 이상을 제공할 수 있습니다. 여러 개의 SSD 및/또는 NVMe 드라이브는 PRAM에 거의 근접한 속도를 낼 것으로 기대할 수 있습니다. 일부 메인보드는 전체 합산 처리량에 제한이 있어 애드인 컨트롤러 어댑터가 필요할 수 있습니다.
+
+다중 프로세서/다중 드라이브 옵션을 사용할 수 있는 라이선스가 있는지 확인하려면 Analysis > Options > #Threads를 확인하십시오.
+
+다중 프로세서/다중 드라이브 옵션을 사용할 수 있는 라이선스가 있는 경우, SE_MANAGE_VOLUME_NAME 권한을 설정하면 더 빠른 디스크 속도를 얻을 수 있습니다.
+
+이 기능은 다음 Windows 버전에서 사용할 수 있습니다.
+
+- Windows NT 4.0, Windows 2000 Professional 및 Server (최대 4 GB).
+
+- Windows 2000 Advanced Server (최대 8 GB).
+
+- Windows 2000 Datacenter Server (최대 32 GB).
+
+- Windows XP Professional 및 Windows Server 2003 (최대 4 GB).
+
+- Windows Server 2003 Enterprise Edition (최대 32 GB).
+
+- Windows Server 2003 Datacenter Edition (최대 64 GB).
+
+- Windows 10 및 11 Pro (Home 버전은 지원하지 않습니다).
+
+"SE_MANAGE_VOLUME_NAME" 권한을 설정하려면 다음 단계를 따르십시오.
+
+Control Panel > Administrative Tools > Local Security Policies
+
+그런 다음 다음과 같이 설정합니다.
+
+Local Policies > User Rights Assignment > Perform Volume Maintenance Tasks > Add User or Group > Everyone
+
+이 설정을 적용하려면 재부팅해야 합니다.
+
+참고 사항:
+
+이 기능은 Map3D BEM 해석을 수행하기 전에 선택해야 합니다.
+
+#### Analysis > BEM Analysis
+
+시스템에서 가장 빠른 드라이브를 지정해야 합니다. 다음 기능을 사용하여 드라이브 성능을 테스트할 수 있습니다.
+
+Tools > Disk Performance Test
