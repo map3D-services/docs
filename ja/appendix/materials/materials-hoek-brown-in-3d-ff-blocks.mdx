@@ -1,0 +1,87 @@
+---
+title: "材料 > 3D FFブロックにおけるHoek-Brown"
+---
+
+Hoek-Brown材料は、Map3D Fault-Slipにおける弾性解析の破壊基準としてのみ使用できます。
+
+![Figure from page 547](/images/page-547-img-3.png)
+
+Material Name - 材料の説明的な名前を指定します。
+
+Material # - 材料番号を指定します。
+
+- 材料番号1は、ホスト材料用に予約されています。
+
+- その他の材料番号は、鉱石、断層粘土、充填材などの別の材料ゾーンを定義するために使用します。
+
+Material Type - 材料タイプ（Mohr-Coulomb、Hoek-Brown、Drucker-Prager、Fault-Gouge、Hyperbolic-Backfill、Quadratic-Backfill、Equilibrated-Gouge、Yielding-Pillar、またはnone）を指定します。
+
+- Hoek-Brown - 破壊包絡線を曲線として定義します。
+
+- 3D FFブロックでは、Hoek-Brown基準は、強度を次のように主応力で定義します。
+
+**3D FFブロックにおけるHoek-Brown**
+
+![Figure from page 548](/images/page-548-img-2.png)
+
+- Tension cutoffとscは、応力の単位（MPaまたはpsi）で指定します。
+
+- ピーク値のみが使用されます。
+
+Young's Modulus and Poisson's Ratio - ヤング率（岩盤スケールの変形係数）を応力の単位（MPaまたはpsi）で指定し、あわせてポアソン比を指定します。
+
+- ピーク値のみが使用されます。
+
+Standard Deviation - 標準偏差を応力の単位（MPaまたはpsi）で指定します。
+
+- このパラメータは、強度パラメータに関する不確実性を表します。
+
+- このパラメータは、せん断破壊確率のプロット（Plot > Strength Factors > Rockmass Probability N-distribution）にのみ使用されます。
+
+Viscous Modulus ( _Gn_ and _Gs_ ) - これらのパラメータは、Hoek-Brown材料では使用されません。
+
+Expansion Coefficient and Conductivityは、Map3D Thermal-Fluid Flowでのみ使用されます。Map3D Thermal-Fluid Flowを使用すると、応力解析と連成した定常状態の熱・流体流れを同時に解くことができます。
+
+Elastic only - この項目を有効にすると、この材料は弾性的にのみ応答し、強度パラメータは使用されません。
+
+- これを使用すると、異なる弾性特性や初期応力状態を持つゾーンを定義できます。たとえば、剛性の高い岩脈、軟らかい鉱石ゾーン、充填材、支保要素などが該当します。
+
+Elasto-Plastic - この項目を有効にすると、この材料は弾・粘・塑性的に応答し、強度パラメータが流れ則として使用されます。
+
+- これを使用すると、弾性特性と強度パラメータの両方が異なるゾーンを定義できます。
+
+- Map3D Fault-Slipでは、DD要素（つまり断層粘土）のみが非線形に応答できます。
+
+- Map3D Non-Linearでは、3D岩盤も塑性的に降伏できます。
+
+- Hoek-Brown材料の降伏は、現時点ではサポートされていません。
+
+Inactive - この項目を有効にすると、この材料は応力解析で使用されず、予測される応力、ひずみ、変位に影響しません。
+
+- これを使用すると、強度係数のコンターを作成する際に使用する、強度パラメータの異なるゾーンを定義できます。
+
+User Defined - コンター作成に使用するユーザー定義パラメータを指定できます。
+
+- パラメータは、材料番号ごとに個別に定義します。
+
+      - Plot > Stress > User
+
+   - これらのパラメータは、次の機能で使用されます。
+
+- これを使用すると、強度係数のコンターを作成する際に使用する、強度パラメータの異なるゾーンを定義できます。
+
+Dump to File - すべての材料プロパティデータをファイルにダンプし、メモ帳やExcelで表示できます。
+
+Copy from material - ある材料番号から別の材料番号へ、材料プロパティをコピーできます。応力状態を含むすべてのプロパティがコピーされます。
+
+Stress State - 材料の初期（遠方場）応力状態を指定します。
+
+- ほとんどの材料は、同じ（遠方場）応力状態のブロックに挿入されます。
+
+- 支柱や充填材などの材料は、初期応力がほぼゼロの状態に配置されます。
+
+関連トピック：
+
+3D FFブロックにおけるMohr-Coulomb
+
+3D FFブロックにおけるDrucker-Prager

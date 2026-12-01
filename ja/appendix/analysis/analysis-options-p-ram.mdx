@@ -1,0 +1,45 @@
+---
+title: "解析 > オプション > P-ram"
+---
+
+Map3D の BEM 解析中に、係数行列の一部を物理 RAM に保存します。
+
+コンピューターに大容量の RAM が搭載されている場合、RAM からのデータ取得はディスクからよりもはるかに高速であるため、このオプションによって実行速度が大幅に向上することがあります。Windows 32 ビット版では、各プロセスがアドレス指定できるのは 2GB までですが、大容量の RAM を搭載しているユーザーは、AWE（Address Windowing Extensions）を使用して物理 RAM にアクセスできます。AWE を使用すると、コンピューターで利用可能なすべての RAM にアクセスできます。ほとんどのシステムは 4GB の RAM をサポートできます。64GB 以上をサポートできるシステムもあります。AWE のサポート範囲は Windows のバージョンによって異なり、1GB から 512GB までです。AWE は、次のバージョンの Windows で利用できます。
+
+- Windows 10 Professional および Server（最大 4 GB）。
+
+- Windows NT 4.0、Windows 2000 Professional および Server（最大 4 GB）。
+
+- Windows 2000 Advanced Server（最大 8 GB）。
+
+- Windows 2000 Datacenter Server（最大 32 GB）。
+
+- Windows XP Professional および Windows Server 2003（最大 4 GB）。
+
+- Windows Server 2003 Enterprise Edition（最大 32 GB）。
+
+- Windows Server 2003 Datacenter Edition（最大 64 GB）。
+
+- Windows 7 および 8。
+
+- Windows 10 および 11 Pro（Home エディションでは利用できません）。
+
+AWE には "SE_LOCK_MEMORY" 権限が必要です。AWE を有効にするには、次の手順に従います。
+
+Control Panel > Administrative Tools > Local Security Policies
+
+次に、次の項目を設定します。
+
+Local Policies > User Rights Assignment > Lock Pages in Memory > Add User or Group > Everyone
+
+この設定を有効にするには、再起動する必要があります。
+
+注記:
+
+この機能は、Map3D の BEM 解析を実行する前にチェックを入れておく必要があります。
+
+#### Analysis > BEM Analysis.
+
+実行する他のアプリケーション用に十分な空き容量を残したうえで、Map3D に使用させたい量の RAM のみを割り当ててください。
+
+このパラメータは、利用可能な RAM より大きく設定しないでください。オペレーティングシステムのページングが過剰に発生し、解析が大幅に遅くなります。

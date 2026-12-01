@@ -1,0 +1,207 @@
+---
+title: "ユーザー定義プロット"
+---
+
+ユーザーが定義した応力成分をコンター表示します。
+
+![Figure from page 242](/images/page-242-img-18.png)
+
+#### 応力:
+
+- S1 S2 S3 主応力成分 s1 s2 s3
+
+- Sxx Syy Szz Sxy Syz Sxz 直交座標系の応力成分 sxx syy szz txy tyz tzx
+
+- Tmax 最大せん断応力 ½(s1 - s3)
+
+- Toct 八面体せん断応力 toct = ¹/3 [(s1 - s2)² + (s2 - s3)² +(s3 - s1)²]<sup>½</sup>
+
+- Smean 平均応力 smean = ¹/3 (s1 + s2 + s3)
+
+- Ti Si グリッド平面内の最大せん断応力と垂直応力 tip sip
+
+- S1i S3i グリッド平面に接する方向の最大応力と最小応力 s1i s3i
+
+- Tu Su 遍在面内の最大せん断応力と垂直応力 tub sub。遍在面せん断面の方位は、次の操作で設定します。
+
+- S1u S3u 遍在面に接する方向の最大応力と最小応力 s1u s3u \]
+
+- Effective/Total 有効応力または全応力の成分。これらのオプションは、定常状態の間隙水圧分布を計算できる Map3D Thermal-Fluid Flow でのみ使用されます。
+
+- Induced/Absolute 誘導応力または絶対応力の成分（すなわち、採掘前の応力の寄与を含まない応力）。
+
+#### ひずみ:
+
+- e1 e2 e3 最大主ひずみ e1 e2 e3
+
+- exx eyy ezz exy eyz exz 直交座標系のひずみ成分 exx eyy ezz exy eyz ezx
+
+- emax 最大せん断ひずみ ½(e1 - e3)
+
+- eoct 八面体せん断ひずみ eoct = ¹/3 [(e1 - e2)² + (e2 - e3)² +(e3 - e1)²]<sup>½</sup>
+
+- evol 体積ひずみ evol = (e1 + e2 + e3)
+
+- esi eni グリッド平面内の最大せん断ひずみと垂直ひずみ esi eni
+
+- e1i e3i グリッド平面に接する方向の最大ひずみと最小ひずみ e1i e3i
+
+- esu enu 遍在面内の最大せん断ひずみと垂直ひずみ esu enu
+
+- e1u e3u 遍在面に接する方向の最大ひずみと最小ひずみ e1u e3u
+
+- Elastic/Plastic/Total 弾性、塑性、または全ひずみの成分。これらのオプションは、非線形ひずみを計算できる Map3D Non-Linear でのみ使用されます。
+
+- Induced/Absolute 誘導ひずみまたは絶対ひずみの成分（すなわち、採掘前の応力の寄与を含まない応力）。
+
+#### 変位:
+
+- ut 全変位、そのトレンドとプランジ dt
+
+- · ux uy uz 直交座標系の変位成分 dx dy dz
+
+- uni グリッド平面に垂直な変位 dni
+
+- umi グリッド平面に接する方向の最大変位 dmi
+
+- unu 遍在面に垂直な変位 dnu
+
+- umu 遍在面に接する方向の最大変位 dmu
+
+#### 熱/流体流れ:
+
+- t 温度/水頭
+
+- qt 全流量、そのトレンドとプランジ。
+
+- qx qy qz 直交座標系の流れ成分。
+
+- qni グリッド平面に垂直な変位。
+
+- qmi グリッド平面に接する方向の最大変位。
+
+- qnu 遍在面に垂直な変位。
+
+- qmu 遍在面に接する方向の最大変位。
+
+#### 関数:
+
+- sin() cos() tan()   三角関数（正弦、余弦、正接）。
+
+- asin() acos() atan()   逆三角関数。
+
+- sqrt()   平方根関数。
+
+- log()   自然対数関数。
+
+- log10()   常用対数（底 10）関数。
+
+- exp()   指数関数（逆対数）。
+
+- abs()   絶対値。
+
+- n() an()   正規分布と逆正規分布の確率分布。正規分布で使用する引数は (Ds1/ _s_ ) で、これは超過最大主応力を標準偏差で割った値を表します（参照）。
+
+- t(,) at(,)   t 分布と逆 t 分布の確率分布。t 分布で使用する引数は (Ds1/ ( _sg),n_ -2) で、Ds1 は超過最大主応力、_s_ は標準偏差、_n_ はデータ点の数、_g_ は係数 [1 + 1/ _n_ + (s3 - sm) ²/s3²/( _n_ -1)]<sup>½</sup> を表します。ここで sm は s3 の平均値、s3 は s3 の標準偏差を表します。
+
+- sgn()   符号関数。正の値には +1、負の値には -1、絶対値が 10<sup>-12</sup> 未満の値には 0 を返します。
+
+#### 強度:
+
+- ds1 超過最大主応力 Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+- dtmax 超過最大せん断応力 Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1) = [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+- dtoct 超過八面体せん断応力 Dtoct = toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+- NS1 正規分布 N(Ds1 /std) を用いた確率
+
+- SFA 強度/応力は、Mohr-Coulomb では ( _UCS_ + _q_ s3 )/ s1 として求められます。
+
+- Hoek-Brown では [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1 として求められます。
+
+- SFB 強度/応力は、Mohr-Coulomb では ( _UCS_ + _q_ s3 - s3 )/(s1 - s3)、Hoek-Brown では [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / (s1 - s3) として求められます。
+
+- SFC 強度/応力は、Mohr-Coulomb では [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/[ ½(s1 - s3)( _q_ +1) ] として求められます。
+
+Hoek-Brown では &#123;Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3) として求められます。
+
+- dTip 超過面内せん断応力 Dtip = tip - [ Cohesion + sip tan(j) ]
+
+- NTip 正規分布 N(Dtip /std) を用いた確率
+
+- SFip 強度/応力は [ Cohesion + sip tan(j) ] / tip として求められます。
+
+- dSip 超過面内壁面応力 Dsip = [ 3 s1i - s3i ] - UCS
+
+- RCFip 面内壁面応力に対する岩盤状態係数（Rock Condition Factor） RCFip = [ 3 s1i - s3i ]/UCS
+
+- dTub 超過遍在面せん断応力 Dtub
+
+- NTub 正規分布 N(Dtub /std) を用いた確率
+
+- SFub 強度/応力は [ Cohesion + sub tan(j) ] / tub として求められます。
+
+- dSub 超過 ub 面壁面応力 Dsub = [ 3 s1ub - s3ub ] - UCS
+
+- RCFub ub 面壁面応力に対する岩盤状態係数（Rock Condition Factor） RCFip = [ 3 s1ub - s3ub ]/UCS
+
+- UB# Dtub の値が最大となる UB セット番号（1、2、または 3）をプロットします
+
+- _UCS phi q_ Plot > Strength Factors > Rockmass Strength Parameters で定義される Mohr-Coulomb 強度パラメータ。これらのパラメータは、Mohr-Coulomb または Druker-Prager の強度基準を指定した場合にのみ定義されます
+
+- _RMa_ 岩盤強度。Mohr-Coulomb では ( _UCS_ + _q_ s3 ) として定義されます
+
+Hoek-Brown では [ s3 + Ö( _m_ scs3 + _s_ sc²) ] として定義されます
+
+- _RMb_ 岩盤強度。Mohr-Coulomb では ( _UCS_ + _q_ s3 - s3 ) として定義されます
+
+- Hoek-Brown では [ Ö( _m_ scs3 + _s_ sc²) ] として定義されます
+
+- _RMc_ 岩盤強度。Mohr-Coulomb では [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1) として、Hoek-Brown では &#123;Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/2 として定義されます
+
+- _IP_ 面内強度。Mohr-Coulomb では [ Cohesion + sip tan(j) ] として定義されます
+
+- _UB_ 遍在面強度。Mohr-Coulomb では [ Cohesion + sub tan(j) ] として定義されます
+
+- _sc_ Plot > Strength Factors > Rockmass Strength Parameters で定義される Hoek-Brown 強度パラメータ。このパラメータは、Hoek-Brown の強度基準を指定した場合にのみ定義されます
+
+#### 位置:
+
+- x y z   グリッド点の座標。
+
+#### その他:
+
+- Dgrid 各グリッド点から最も近い表面までの距離。
+
+- Dol 最も近いグリッドまでの距離 _Dgrid_ をグリッド間隔 _Lgrid_ で割った値。
+
+- f1 f2... ユーザー定義の材料パラメータ。これらは Plot > Properties > Material Properties > User defined Parameters で定義できます。
+
+#### 演算子:
+
+- + - * / ^   加算、減算、乗算、除算、べき乗の演算子。べき乗が最初に計算され、次に乗算と除算、最後に加算と減算が計算されます。
+
+- () [] &#123;&#125;   括弧の種類。括弧は対応するもの同士でペアにする必要があります。
+
+- >   最大値。例えば、プロット式を s1 > 10 と指定した場合、s1 と 10 のうち大きい方がプロットされます。
+
+- &lt;   最小値。例えば、プロット式を s1 &lt; 10 と指定した場合、s1 と 10 のうち小さい方がプロットされます。
+
+- " "   コメント。
+
+#### その他:
+
+- phi:   atan(Ti/Si) グリッド平面と同じ向きの断層、節理群、または層理面でのすべりに抵抗するために必要な摩擦角をプロットします。
+
+- Mohr-Coulomb:   60 + S3*tan(45+30/2)^2   UCS 60、摩擦角 30° の Mohr-Coulomb 基準における強度をプロットします。強度パラメータがあらかじめ次の操作で定義されている場合は、式 _UCS_ + S3* _q_ または _UCS_ +S3*tan(45+ _phi_ /2)^2 も使用できます。
+
+- Plot > Strength Factors > Rockmass Strength Parameters
+
+- Hoek:     S3 + sqrt( 0.1*60*S3 + 0.005*60^2 )   sc が 60、m が 0.1、s が 0.005 の Hoek-Brown 基準における強度をプロットします。
+
+- Range – コンター範囲を設定します。
+
+- Plot – コンタープロットを再生成します。
+
+プルダウンウィンドウには、最大 20 個の異なる式を保存できます。これらは Map3D のセッションをまたいで map3d.ini ファイルに保存されます。

@@ -1,0 +1,1143 @@
+---
+title: "強度係数"
+---
+
+## 5.3.6.1 岩盤パラメータ
+
+### 5.3.6.1.1 岩盤強度パラメータ
+
+主応力成分に基づく強度係数のコンタープロットを生成するための強度パラメータを設定します。
+
+これらの成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Strength Factor Components ツールバーが有効になります。
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+弾性解析では、最大主応力と最小主応力を Mohr-Coulomb、Hoek-Brown、または Drucker-Prager の強度基準とともに使用して、過応力による損傷量を推定できます。どのパラメータにも方向依存性がないため、この基準は均質な岩盤の安定性を表します。
+
+一方、非線形解析では、クリープを使用しない限り、応力が強度を超えることはありません。クリープを使用する場合は、粘性クリープによって破壊基準を超える応力状態が許容され、静的平衡が成立していないことを示します。したがって、非線形解析では通常、モデルが予測する非線形ひずみの量またはひずみ速度を直接検討します。
+
+3D FF ブロックの Mohr-Coulomb。
+
+#### Mohr-Coulomb
+
+![Figure from page 249](/images/page-249-img-1.png)
+
+Material # は材料番号を指定します。材料 #1 はホスト材料を表します。それ以外の材料番号は、鉱石、断層粘土、充填材などの代替材料ゾーンを定義するために使用します。
+
+Standard Deviation は、s1 方向で測定した破壊基準の不確実性を指定します。
+
+Material Type は材料タイプ（Mohr-Coulomb、Hoek-Brown、Drucker-Prager、または None）を指定します。
+
+Tension Cutoff、UCS、Friction Angle：Mohr-Coulomb 基準は、主応力を用いて強度を次のように定義します。
+
+#### Mohr-Coulomb
+
+![Figure from page 249](/images/page-249-img-7.png)
+
+Tension cutoff と UCS は応力の単位（MPa または psi）で指定します。摩擦角は度で指定します。
+
+Apply – コンタープロットを再生成します。
+
+Acc Dam – 累積損傷をプロットします。Accumulated Damage を参照してください。
+
+#### Hoek-Brown
+
+![Figure from page 250](/images/page-250-img-6.png)
+
+Material # は材料番号を指定します。材料 #1 はホスト材料を表します。それ以外の材料番号は、鉱石、断層粘土、充填材などの代替材料ゾーンを定義するために使用します。
+
+Material Type は材料タイプ（Mohr-Coulomb、Hoek-Brown、Drucker-Prager、または None）を指定します。
+
+Standard Deviation は、s1 方向で測定した破壊基準の不確実性を指定します（応力の単位、MPa または psi で指定）。
+
+Tension Cutoff、Sigma:C、m、s：Hoek-Brown 基準は、主応力を用いて強度を次のように定義します。
+
+#### Hoek-Brown
+
+![Figure from page 251](/images/page-251-img-2.png)
+
+Tension cutoff と Sigma:C は応力の単位（MPa または psi）で指定します。
+
+Apply – コンタープロットを再生成します。
+
+Acc Dam – 累積損傷をプロットします。Accumulated Damage を参照してください。
+
+#### Drucker-Prager
+
+![Figure from page 251](/images/page-251-img-7.png)
+
+Material # は材料番号を指定します。材料 #1 はホスト材料を表します。それ以外の材料番号は、鉱石、断層粘土、充填材などの代替材料ゾーンを定義するために使用します。Material Type は材料タイプ（Mohr-Coulomb、Hoek-Brown、Drucker-Prager、または None）を指定します。
+
+Standard Deviation は、toct 方向で測定した破壊基準の不確実性を指定します。
+
+Tension Cutoff、UCS、Friction Angle：Drucker-Prager 基準は、主応力を用いて強度を次のように定義します。
+
+#### Drucker-Prager
+
+![Figure from page 252](/images/page-252-img-4.png)
+
+ここで、
+
+toct = ¹/3 [(s1 - s2)² + (s2 - s3)² +(s3 - s1)²]<sup>½</sup>
+
+smean = ¹/3 (s1 + s2 + s3)
+
+Tension cutoff と UCS は応力の単位（MPa または psi）で指定します。摩擦角は度で指定します。
+
+強度パラメータは、s2 が s3 に等しいときに、この基準が Mohr-Coulomb 基準に簡略化されるように選ばれていることに注意してください。
+
+Apply – コンタープロットを再生成します。
+
+Acc Dam – 累積損傷をプロットします。Accumulated Damage を参照してください。
+
+#### 関連トピック:
+
+Plot > Strength Factor > Probability N-distribution
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > dTmax - Excess Stress
+
+Plot > Strength Factors > dToct - Excess Stress
+
+Plot > Strength Factors > In-plane Parameters
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.2 累積損傷
+
+累積損傷をプロットします。
+
+この成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Strength Factor Components ツールバーが有効になります。
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Acc を有効にしていない場合、超過応力、破壊確率、強度係数、RCF は現在の応力値についてプロットされます。
+
+Acc を有効にすると、モデルの載荷履歴全体にわたってステップ 1 から現在のステップまでの損傷が追跡されるため、超過応力、破壊確率、強度係数、または RCF の最悪ケースがプロットされます。
+
+これにより、弾性応力解析の結果を、塑性モデルにおける累積ひずみと同様の方法で利用できます。
+
+損傷の追跡は、次の 5 つのケースについて個別に行われます。
+
+1. 岩盤の破壊（S1 超過応力、確率、強度係数） 2. 面内せん断破壊（超過せん断応力、確率、強度係数） 3. Ub 面せん断破壊（超過せん断応力、確率、強度係数）
+
+4. 面内超過壁面応力（超過応力、RCF）
+
+5. Ub 面超過壁面応力（超過応力、RCF）
+
+最初の降伏が発生するステップ MStep 1st Yield と、最大超過応力が発生するステップ MStep Max Yield の両方が追跡され、軌跡ラベルとして表示できることに注意してください。
+
+### 5.3.6.1.3 S1 超過応力
+
+方法「A」を用いて、超過最大主応力と強度係数をコンター表示します。これらの成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーの
+
+ボタンを選択すると、Strength Factor Components ツールバーが有効になります。
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+弾性解析では、最大主応力と最小主応力を Mohr-Coulomb または Hoek-Brown の強度基準
+
+#### Plot > Strength Factors > Strength Parameters
+
+とともに使用して、過応力による損傷量を推定できます。どのパラメータにも方向依存性がないため、この基準は均質な岩盤の安定性を表します。
+
+一方、非線形解析では、クリープを使用しない限り、応力が強度を超えることはありません。クリープを使用する場合は、粘性クリープによって破壊基準を超える応力状態が許容され、静的平衡が成立していないことを示します。したがって、非線形解析では通常、モデルが予測する非線形ひずみの量またはひずみ速度を直接検討します。
+
+3D FF ブロックの Mohr-Coulomb。
+
+方法「A」は、破壊に至る応力経路が、拘束を失うことなく s1 が増加することで生じると仮定します。これは、s1 が駆動力とみなされる鉱柱の破壊を表します。
+
+#### Mohr-Coulomb
+
+![Figure from page 255](/images/page-255-img-2.png)
+
+Plot > Strength Factors > SF-A   強度/応力は次のとおり: ( _UCS_ + _q_ s3 )/ s1 Plot > Strength Factors > SF/A   応力/強度は次のとおり: s1 / ( _UCS_ + _q_ s3 ) Plot > Strength Factors > Ds1   超過応力は次のとおり: Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   正規分布を用いた確率。
+
+方法「B」と同じ。
+
+#### Hoek-Brown
+
+![Figure from page 255](/images/page-255-img-11.png)
+
+Plot > Strength Factors > SF-A   強度/応力は次のとおり: [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+Plot > Strength Factors > SF/A   応力/強度は次のとおり: s1 / [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > Ds1   超過応力は次のとおり: Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   正規分布を用いた確率。
+
+方法「B」と同じ。
+
+Drucker-Prager は方法「C」でのみ定義されます。
+
+強度パラメータは、次の操作で設定します。
+
+Plot > Strength Factors > Strength Parameters
+
+関連トピック:
+
+Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.4 Tmax 超過応力
+
+方法「C」を用いて、超過せん断応力または強度係数をコンター表示します。これらの成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Strength Factor Components ツールバーが有効になります。
+
+![Figure from page 256](/images/page-256-img-24.png)
+
+弾性解析では、最大主応力と最小主応力を Mohr-Coulomb または Hoek-Brown の強度基準
+
+Plot > Strength Factors > Strength Parameters
+
+とともに使用して、過応力による損傷量を推定できます。どのパラメータにも方向依存性がないため、この基準は均質な岩盤の安定性を表します。
+
+一方、非線形解析では、クリープを使用しない限り、応力が強度を超えることはありません。クリープを使用する場合は、粘性クリープによって破壊基準を超える応力状態が許容され、静的平衡が成立していないことを示します。したがって、非線形解析では通常、モデルが予測する非線形ひずみの量またはひずみ速度を直接検討します。
+
+3D FF ブロックの Mohr-Coulomb。
+
+方法「C」は、破壊に至る応力経路が、拘束を失いながら s1 が増加することで生じると仮定します。これは、s1 - s3 が駆動力とみなされるアバットメント（abutment）の破壊を表します。
+
+![Figure from page 257](/images/page-257-img-6.png)
+
+Plot > Strength Factors > SF-C   強度/応力は次のとおり: [ _UCS_ + ½(s1+s3) ( _q_ - 1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+Plot > Strength Factors > SF/C   応力/強度は次のとおり: [ ½(s1 - s3)( _q_ +1) ]/ [ _UCS_ + ½(s1+s3) ( _q_ -1) ]
+
+Plot > Strength Factors > Dtmax   超過応力は次のとおり:
+
+Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1)
+
+= [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+#### Hoek-Brown
+
+![Figure from page 258](/images/page-258-img-2.png)
+
+Plot > Strength Factors > SF-C   強度/応力は次のとおり: &#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+Plot > Strength Factors > SF/C   応力/強度は次のとおり: (s1 - s3)/&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+Plot > Strength Factors > Dtmax   超過応力は次のとおり:
+
+Dtmax = ½(s1 - s3) - ½&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+#### Drucker-Prager
+
+![Figure from page 258](/images/page-258-img-9.png)
+
+SF-C 強度/応力   は次のとおり: [ _UCS_ + ( _q_ –1) smean ] Ö(2) /[ toct ( _q_ +2) ]
+
+SF-C 応力/強度   は次のとおり: toct /[ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2) Dtoct 超過応力   は次のとおり: toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+ここで、
+
+_q_ = tan²(45+j/2) toct = ¹/3 Ö[( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²] smean = ¹/3 ( s1 + s2 + s3 )
+
+強度パラメータは、s2 が s3 に等しいときに、この基準が Mohr-Coulomb 基準に簡略化されるように選ばれていることに注意してください。
+
+強度パラメータは、次の操作で設定します。
+
+Plot > Strength Factors > Strength Parameters
+
+関連トピック:
+
+Plot > Strength Factor > SF-A - Stress/Strength Plot > Strength Factors > SF-B - Stress/Strength Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+5.3.6.1.6  NS1 正規確率
+
+方法「A」を用いて、超過最大主応力と強度係数をコンター表示します。これらの成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Strength Factor Components ツールバーが有効になります。
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+弾性解析では、最大主応力と最小主応力を Mohr-Coulomb または Hoek-Brown の強度基準
+
+Plot > Strength Factors > Strength Parameters
+
+とともに使用して、過応力による損傷量を推定できます。どのパラメータにも方向依存性がないため、この基準は均質な岩盤の安定性を表します。
+
+一方、非線形解析では、クリープを使用しない限り、応力が強度を超えることはありません。クリープを使用する場合は、粘性クリープによって破壊基準を超える応力状態が許容され、静的平衡が成立していないことを示します。したがって、非線形解析では通常、モデルが予測する非線形ひずみの量またはひずみ速度を直接検討します。
+
+3D FF ブロックの Mohr-Coulomb。
+
+方法「A」は、破壊に至る応力経路が、拘束を失うことなく s1 が増加することで生じると仮定します。これは、s1 が駆動力とみなされる鉱柱の破壊を表します。
+
+![Figure from page 260](/images/page-260-img-5.png)
+
+Plot > Strength Factors > SF-A   強度/応力は次のとおり: ( _UCS_ + _q_ s3 )/ s1 Plot > Strength Factors > SF/A   応力/強度は次のとおり: s1 / ( _UCS_ + _q_ s3 ) Plot > Strength Factors > Ds1   超過応力は次のとおり: Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   正規分布を用いた確率。
+
+方法「B」と同じ。
+
+#### Hoek-Brown
+
+![Figure from page 261](/images/page-261-img-2.png)
+
+Plot > Strength Factors > SF-A   強度/応力は次のとおり: [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+Plot > Strength Factors > SF/A   応力/強度は次のとおり: s1 / [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > Ds1   超過応力は次のとおり: Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   正規分布を用いた確率。
+
+方法「B」と同じ。
+
+Drucker-Prager は方法「C」でのみ定義されます。
+
+強度パラメータは、次の操作で設定します。
+
+Plot > Strength Factors > Strength Parameters
+
+関連トピック:
+
+Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.8 SF-B 強度/応力
+
+方法「B」を用いて、超過最大主応力と強度係数をコンター表示します。これらの成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーの
+
+ボタンを選択すると、Strength Factor Components ツールバーが有効になります。
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+弾性解析では、最大主応力と最小主応力を Mohr-Coulomb または Hoek-Brown の強度基準
+
+#### Plot > Strength Factors > Strength Parameters
+
+とともに使用して、過応力による損傷量を推定できます。どのパラメータにも方向依存性がないため、この基準は均質な岩盤の安定性を表します。
+
+一方、非線形解析では、クリープを使用しない限り、応力が強度を超えることはありません。クリープを使用する場合は、粘性クリープによって破壊基準を超える応力状態が許容され、静的平衡が成立していないことを示します。したがって、非線形解析では通常、モデルが予測する非線形ひずみの量またはひずみ速度を直接検討します。
+
+3D FF ブロックの Mohr-Coulomb。
+
+方法「B」は、破壊に至る応力経路が、拘束を失うことなく s1 が増加することで生じると仮定します。これは、s1 - s3 が駆動力とみなされる鉱柱の破壊を表します。
+
+#### Mohr-Coulomb
+
+![Figure from page 263](/images/page-263-img-2.png)
+
+Plot > Strength Factors > SF-B   強度/応力は次のとおり: ( _UCS_ + _q_ s3 - s3 )/(s1 - s3)
+
+Plot > Strength Factors > SF/B   応力/強度は次のとおり: (s1 - s3)/( _UCS_ + _q_ s3 - s3 )
+
+Plot > Strength Factors > Ds1   超過応力は次のとおり: Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   正規分布を用いた確率。
+
+方法「A」と同じ。
+
+#### Hoek-Brown
+
+![Figure from page 263](/images/page-263-img-11.png)
+
+Plot > Strength Factors > SF-B   強度/応力は次のとおり: Ö( _m_ scs3 + _s_ sc²)/(s1 - s3) Plot > Strength Factors > SF/B   応力/強度は次のとおり: (s1 - s3)/Ö( _m_ scs3 + _s_ sc²) Plot > Strength Factors > Ds1   超過応力は次のとおり: Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   正規分布を用いた確率。
+
+方法「A」と同じ。
+
+Drucker-Prager は方法「C」でのみ定義されます。
+
+強度パラメータは、次の操作で設定します。
+
+Plot > Strength Factors > Strength Parameters
+
+関連トピック:
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.9 SF-C 強度/応力
+
+方法「C」を用いて、超過せん断応力または強度係数をコンター表示します。これらの成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Strength Factor Components ツールバーが有効になります。
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+弾性解析では、最大主応力と最小主応力を Mohr-Coulomb または Hoek-Brown の強度基準
+
+#### Plot > Strength Factors > Strength Parameters
+
+とともに使用して、過応力による損傷量を推定できます。どのパラメータにも方向依存性がないため、この基準は均質な岩盤の安定性を表します。
+
+一方、非線形解析では、クリープを使用しない限り、応力が強度を超えることはありません。クリープを使用する場合は、粘性クリープによって破壊基準を超える応力状態が許容され、静的平衡が成立していないことを示します。したがって、非線形解析では通常、モデルが予測する非線形ひずみの量またはひずみ速度を直接検討します。
+
+3D FF ブロックの Mohr-Coulomb。
+
+方法「C」は、破壊に至る応力経路が、拘束を失いながら s1 が増加することで生じると仮定します。これは、s1 - s3 が駆動力とみなされるアバットメント（abutment）の破壊を表します。
+
+![Figure from page 265](/images/page-265-img-7.png)
+
+Plot > Strength Factors > SF-C   強度/応力は次のとおり: [ _UCS_ + ½(s1+s3) ( _q_ - 1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+Plot > Strength Factors > SF/C   応力/強度は次のとおり: [ ½(s1 - s3)( _q_ +1) ]/ [ _UCS_ + ½(s1+s3) ( _q_ -1) ]
+
+Plot > Strength Factors > Dtmax   超過応力は次のとおり:
+
+Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1)
+
+= [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+#### Hoek-Brown
+
+![Figure from page 258](/images/page-258-img-2.png)
+
+Plot > Strength Factors > SF-C   強度/応力は次のとおり: &#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+Plot > Strength Factors > SF/C   応力/強度は次のとおり: (s1 - s3)/&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+Plot > Strength Factors > Dtmax   超過応力は次のとおり:
+
+Dtmax = ½(s1 - s3) - ½&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+#### Drucker-Prager
+
+![Figure from page 258](/images/page-258-img-9.png)
+
+SF-C 強度/応力   は次のとおり: [ _UCS_ + ( _q_ –1) smean ] Ö(2) /[ toct ( _q_ +2) ]
+
+SF-C 応力/強度   は次のとおり: toct /[ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2) Dtoct 超過応力   は次のとおり: toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+ここで、
+
+_q_ = tan²(45+j/2) toct = ¹/3 Ö[( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²] smean = ¹/3 ( s1 + s2 + s3 )
+
+強度パラメータは、s2 が s3 に等しいときに、この基準が Mohr-Coulomb 基準に簡略化されるように選ばれていることに注意してください。
+
+強度パラメータは、次の操作で設定します。
+
+Plot > Strength Factors > Strength Parameters
+
+関連トピック:
+
+Plot > Strength Factor > SF-A - Stress/Strength Plot > Strength Factors > SF-B - Stress/Strength Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.10 SF/A 応力/強度
+
+方法「A」を用いて、超過最大主応力と強度係数をコンター表示します。これらの成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Strength Factor Components ツールバーが有効になります。
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+弾性解析では、最大主応力と最小主応力を Mohr-Coulomb または Hoek-Brown の強度基準
+
+Plot > Strength Factors > Strength Parameters
+
+とともに使用して、過応力による損傷量を推定できます。どのパラメータにも方向依存性がないため、この基準は均質な岩盤の安定性を表します。
+
+一方、非線形解析では、クリープを使用しない限り、応力が強度を超えることはありません。クリープを使用する場合は、粘性クリープによって破壊基準を超える応力状態が許容され、静的平衡が成立していないことを示します。したがって、非線形解析では通常、モデルが予測する非線形ひずみの量またはひずみ速度を直接検討します。
+
+3D FF ブロックの Mohr-Coulomb。
+
+方法「A」は、破壊に至る応力経路が、拘束を失うことなく s1 が増加することで生じると仮定します。これは、s1 が駆動力とみなされる鉱柱の破壊を表します。
+
+![Figure from page 260](/images/page-260-img-5.png)
+
+Plot > Strength Factors > SF-A   強度/応力は次のとおり: ( _UCS_ + _q_ s3 )/ s1 Plot > Strength Factors > SF/A   応力/強度は次のとおり: s1 / ( _UCS_ + _q_ s3 ) Plot > Strength Factors > Ds1   超過応力は次のとおり: Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   正規分布を用いた確率。
+
+方法「B」と同じ。
+
+#### Hoek-Brown
+
+![Figure from page 261](/images/page-261-img-2.png)
+
+Plot > Strength Factors > SF-A   強度/応力は次のとおり: [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+Plot > Strength Factors > SF/A   応力/強度は次のとおり: s1 / [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > Ds1   超過応力は次のとおり: Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   正規分布を用いた確率。
+
+方法「B」と同じ。
+
+Drucker-Prager は方法「C」でのみ定義されます。
+
+強度パラメータは、次の操作で設定します。
+
+Plot > Strength Factors > Strength Parameters
+
+関連トピック:
+
+Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.11 SF/B 応力/強度
+
+方法「B」を用いて、超過最大主応力と強度係数をコンター表示します。これらの成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーの
+
+ボタンを選択すると、Strength Factor Components ツールバーが有効になります。
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+弾性解析では、最大主応力と最小主応力を Mohr-Coulomb または Hoek-Brown の強度基準
+
+#### Plot > Strength Factors > Strength Parameters
+
+とともに使用して、過応力による損傷量を推定できます。どのパラメータにも方向依存性がないため、この基準は均質な岩盤の安定性を表します。
+
+一方、非線形解析では、クリープを使用しない限り、応力が強度を超えることはありません。クリープを使用する場合は、粘性クリープによって破壊基準を超える応力状態が許容され、静的平衡が成立していないことを示します。したがって、非線形解析では通常、モデルが予測する非線形ひずみの量またはひずみ速度を直接検討します。
+
+3D FF ブロックの Mohr-Coulomb。
+
+方法「B」は、破壊に至る応力経路が、拘束を失うことなく s1 が増加することで生じると仮定します。これは、s1 - s3 が駆動力とみなされる鉱柱の破壊を表します。
+
+#### Mohr-Coulomb
+
+![Figure from page 263](/images/page-263-img-2.png)
+
+Plot > Strength Factors > SF-B   強度/応力は次のとおり: ( _UCS_ + _q_ s3 - s3 )/(s1 - s3)
+
+Plot > Strength Factors > SF/B   応力/強度は次のとおり: (s1 - s3)/( _UCS_ + _q_ s3 - s3 )
+
+Plot > Strength Factors > Ds1   超過応力は次のとおり: Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   正規分布を用いた確率。
+
+方法「A」と同じ。
+
+#### Hoek-Brown
+
+![Figure from page 263](/images/page-263-img-11.png)
+
+Plot > Strength Factors > SF-B   強度/応力は次のとおり: Ö( _m_ scs3 + _s_ sc²)/(s1 - s3) Plot > Strength Factors > SF/B   応力/強度は次のとおり: (s1 - s3)/Ö( _m_ scs3 + _s_ sc²) Plot > Strength Factors > Ds1   超過応力は次のとおり: Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   正規分布を用いた確率。
+
+方法「A」と同じ。
+
+Drucker-Prager は方法「C」でのみ定義されます。
+
+強度パラメータは、次の操作で設定します。
+
+Plot > Strength Factors > Strength Parameters
+
+関連トピック:
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.12 SF/C 応力/強度
+
+方法「C」を用いて、超過せん断応力または強度係数をコンター表示します。これらの成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Strength Factor Components ツールバーが有効になります。
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+弾性解析では、最大主応力と最小主応力を Mohr-Coulomb または Hoek-Brown の強度基準
+
+#### Plot > Strength Factors > Strength Parameters
+
+とともに使用して、過応力による損傷量を推定できます。どのパラメータにも方向依存性がないため、この基準は均質な岩盤の安定性を表します。
+
+一方、非線形解析では、クリープを使用しない限り、応力が強度を超えることはありません。クリープを使用する場合は、粘性クリープによって破壊基準を超える応力状態が許容され、静的平衡が成立していないことを示します。したがって、非線形解析では通常、モデルが予測する非線形ひずみの量またはひずみ速度を直接検討します。
+
+3D FF ブロックの Mohr-Coulomb。
+
+方法「C」は、破壊に至る応力経路が、拘束を失いながら s1 が増加することで生じると仮定します。これは、s1 - s3 が駆動力とみなされるアバットメント（abutment）の破壊を表します。
+
+![Figure from page 265](/images/page-265-img-7.png)
+
+Plot > Strength Factors > SF-C   強度/応力は次のとおり: [ _UCS_ + ½(s1+s3) ( _q_ - 1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+Plot > Strength Factors > SF/C   応力/強度は次のとおり: [ ½(s1 - s3)( _q_ +1) ]/ [ _UCS_ + ½(s1+s3) ( _q_ -1) ]
+
+Plot > Strength Factors > Dtmax   超過応力は次のとおり:
+
+Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1)
+
+= [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+#### Hoek-Brown
+
+![Figure from page 258](/images/page-258-img-2.png)
+
+Plot > Strength Factors > SF-C   強度/応力は次のとおり: &#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+Plot > Strength Factors > SF/C   応力/強度は次のとおり: (s1 - s3)/&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+Plot > Strength Factors > Dtmax   超過応力は次のとおり:
+
+Dtmax = ½(s1 - s3) - ½&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+#### Drucker-Prager
+
+![Figure from page 258](/images/page-258-img-9.png)
+
+SF-C 強度/応力   は次のとおり: [ _UCS_ + ( _q_ –1) smean ] Ö(2) /[ toct ( _q_ +2) ]
+
+SF-C 応力/強度   は次のとおり: toct /[ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2) Dtoct 超過応力   は次のとおり: toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+ここで、
+
+_q_ = tan²(45+j/2) toct = ¹/3 Ö[( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²] smean = ¹/3 ( s1 + s2 + s3 )
+
+強度パラメータは、s2 が s3 に等しいときに、この基準が Mohr-Coulomb 基準に簡略化されるように選ばれていることに注意してください。
+
+強度パラメータは、次の操作で設定します。
+
+Plot > Strength Factors > Strength Parameters
+
+関連トピック:
+
+Plot > Strength Factor > SF-A - Stress/Strength Plot > Strength Factors > SF-B - Stress/Strength Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+## 5.3.6.2 面内パラメータ
+
+5.3.6.2.1  面内パラメータ
+
+面内応力成分に基づく強度係数のコンタープロットを生成するための強度パラメータを設定します。
+
+これらの成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Strength Factor Components ツールバーが有効になります。
+
+![Figure from page 275](/images/page-275-img-26.png)
+
+面内のせん断応力と垂直応力を計算するために、グリッド平面上の各点の応力状態を回転し、グリッド平面に平行な最大せん断応力と、グリッド平面に垂直な応力を求めます。
+
+![Figure from page 276](/images/page-276-img-2.png)
+
+弾性解析では、最大面内せん断応力と面内垂直応力を Mohr-Coulomb の強度基準とともに使用して、グリッド平面と同じ向きの断層、節理群、または層理面における、過応力によるすべりの量を推定できます。これらのパラメータは方向に依存するため、この基準は異方性岩盤の安定性を表します。
+
+一方、非線形解析では、クリープを使用しない限り、応力が強度を超えることはありません。クリープを使用する場合は、粘性クリープによって破壊基準を超える応力状態が許容され、静的平衡が成立していないことを示します。したがって、非線形解析では通常、モデルが予測する非線形ひずみの量またはひずみ速度を直接検討します。
+
+DD 平面の Mohr-Coulomb、DD 平面の Fault-Gouge、DD 平面の Backfill-Hyperbolic
+
+![Figure from page 277](/images/page-277-img-1.png)
+
+Mohr-Coulomb 基準は、せん断強度をせん断応力と垂直応力を用いて次のように定義します。
+
+#### Mohr-Coulomb
+
+![Figure from page 277](/images/page-277-img-4.png)
+
+Tension cutoff、UCS、Cohesion は応力の単位（MPa または psi）で指定します。
+
+摩擦角は度で指定します。
+
+Standard Deviation は、tip 方向で測定した破壊基準の不確実性を指定します（応力の単位、MPa または psi で指定）。
+
+Acc Dam – 累積損傷をプロットします。Accumulated Damage を参照してください。
+
+Apply – コンタープロットを再生成します。
+
+関連トピック:
+
+Plot > Strength Factor > Probability N-distribution Plot > Strength Factor > SF-ip - Stress/Strength Plot > Strength Factors > SF-ub - Stress/Strength Plot > Strength Factors > dTip - Excess Stress Plot > Strength Factors > dTub - Excess Stress Plot > Strength Factors > Rockmass Strength Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.2.2 累積損傷
+
+累積損傷をプロットします。
+
+この成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Strength Factor Components ツールバーが有効になります。
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Acc を有効にしていない場合、超過応力、破壊確率、強度係数、RCF は現在の応力値についてプロットされます。
+
+Acc を有効にすると、モデルの載荷履歴全体にわたってステップ 1 から現在のステップまでの損傷が追跡されるため、超過応力、破壊確率、強度係数、または RCF の最悪ケースがプロットされます。
+
+これにより、弾性応力解析の結果を、塑性モデルにおける累積ひずみと同様の方法で利用できます。
+
+損傷の追跡は、次の 5 つのケースについて個別に行われます。
+
+1. 岩盤の破壊（S1 超過応力、確率、強度係数） 2. 面内せん断破壊（超過せん断応力、確率、強度係数） 3. Ub 面せん断破壊（超過せん断応力、確率、強度係数）
+
+4. 面内超過壁面応力（超過応力、RCF）
+
+5. Ub 面超過壁面応力（超過応力、RCF）
+
+最初の降伏が発生するステップ MStep 1st Yield と、最大超過応力が発生するステップ MStep Max Yield の両方が追跡され、軌跡ラベルとして表示できることに注意してください。
+
+### 5.3.6.2.3 面内超過せん断応力
+
+面内せん断に対する強度をコンター表示します。
+
+これらの成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーの
+
+ボタンを選択すると、Strength Factor Components ツールバーが有効になります。
+
+![Figure from page 279](/images/page-279-img-10.png)
+
+面内のせん断応力と垂直応力を計算するために、グリッド平面上の各点の応力状態を回転し、グリッド平面に平行な最大せん断応力と、グリッド平面に垂直な応力を求めます。
+
+![Figure from page 229](/images/page-229-img-14.png)
+
+弾性解析では、最大面内せん断応力と面内垂直応力を Mohr-Coulomb の強度基準
+
+#### Plot > Strength Factors > In-plane Parameters
+
+とともに使用して、グリッド平面と同じ向きの断層、節理群、または層理面における、過応力によるすべりの量を推定できます。これらのパラメータは方向に依存するため、この基準は異方性岩盤の安定性を表します。
+
+一方、非線形解析では、クリープを使用しない限り、応力が強度を超えることはありません。クリープを使用する場合は、粘性クリープによって破壊基準を超える応力状態が許容され、静的平衡が成立していないことを示します。したがって、非線形解析では通常、モデルが予測する非線形ひずみの量またはひずみ速度を直接検討します。
+
+DD 平面の Mohr-Coulomb
+
+DD 平面の Fault-Gouge
+
+DD 平面の Backfill-Hyperbolic
+
+ここでは、破壊に至る応力経路が、拘束を失うことなく tip が増加することで生じると仮定します。
+
+#### Mohr-Coulomb
+
+![Figure from page 280](/images/page-280-img-6.png)
+
+SF-ip 強度/応力   は次のとおり: [ Cohesion + sip tan(j) ] / tip SF-ip 応力/強度   は次のとおり: tip / [ Cohesion + sip tan(j) ] dTip 超過応力   は次のとおり: Dtip = tip - [ Cohesion + sip tan(j) ]
+
+NTip 確率   は次のとおり: N(Dtip /std)
+
+強度パラメータは、次の操作で設定します。
+
+Plot > Strength Factors > In-plane Parameters
+
+関連トピック:
+
+Plot > Stress > Tip - In-plane Shear Plot > Stress > Sip - In-plane Normal Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTub Excess
+
+Plot > Strength Factors > NSub Probability
+
+### 5.3.6.2.4 面内超過壁面応力
+
+面内壁面応力に対する強度をコンター表示します。これらの成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーの
+
+ボタンを選択すると、Strength Factor Components ツールバーが有効になります。
+
+![Figure from page 279](/images/page-279-img-10.png)
+
+面内壁面応力を計算するために、グリッド平面上の各点の応力状態を回転し、グリッド平面に平行な最大接線応力と最小接線応力を求めます。
+
+グリッド平面に垂直に配置された仮想の円形掘削部の最大壁面応力は、[ 3 s1i - s3i ] として求められます。
+
+sip はグリッド平面に垂直であり、ライングリッドの方向に平行であることに注意してください。また、sip、s1i、s3i は互いに直交します。
+
+![Figure from page 219](/images/page-219-img-2.png)
+
+- 傾斜方向は、y 軸から時計回りを正として測定します。
+
+- 平面の傾斜は、水平面（すなわち傾斜方向）から下向きを正として測定します。
+
+- 法線のプランジは、水平面から下向きを正（すなわち上向きを負）として測定します。
+
+dSip 超過応力   は次のとおり: Dsip = [ 3 s1i - s3i ] - UCS
+
+RCFip   は次のとおり: RCFip = [ 3 s1i - s3i ]/UCS
+
+強度パラメータは、次の操作で設定します。
+
+Plot > Strength Factors > In-plane Parameters
+
+関連トピック:
+
+Plot > Stress > Tip - In-plane Shear Plot > Stress > Sip - In-plane Normal Plot > Stress > S1i - In-plane Maximum Plot > Stress > S3i - In-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTub Excess Plot > Strength Factors > dSub Excess Plot > Strength Factors > NSub Probability
+
+### 5.3.6.2.6 NTip 正規確率
+
+面内せん断に対する強度をコンター表示します。これらの成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Strength Factor Components ツールバーが有効になります。
+
+![Figure from page 279](/images/page-279-img-10.png)
+
+面内のせん断応力と垂直応力を計算するために、グリッド平面上の各点の応力状態を回転し、グリッド平面に平行な最大せん断応力と、グリッド平面に垂直な応力を求めます。
+
+![Figure from page 283](/images/page-283-img-2.png)
+
+弾性解析では、最大面内せん断応力と面内垂直応力を Mohr-Coulomb の強度基準
+
+#### Plot > Strength Factors > In-plane Parameters
+
+とともに使用して、グリッド平面と同じ向きの断層、節理群、または層理面における、過応力によるすべりの量を推定できます。これらのパラメータは方向に依存するため、この基準は異方性岩盤の安定性を表します。
+
+一方、非線形解析では、クリープを使用しない限り、応力が強度を超えることはありません。クリープを使用する場合は、粘性クリープによって破壊基準を超える応力状態が許容され、静的平衡が成立していないことを示します。したがって、非線形解析では通常、モデルが予測する非線形ひずみの量またはひずみ速度を直接検討します。
+
+DD 平面の Mohr-Coulomb
+
+DD 平面の Fault-Gouge
+
+DD 平面の Backfill-Hyperbolic
+
+ここでは、破壊に至る応力経路が、拘束を失うことなく tip が増加することで生じると仮定します。
+
+#### Mohr-Coulomb
+
+![Figure from page 280](/images/page-280-img-6.png)
+
+SF-ip 強度/応力   は次のとおり: [ Cohesion + sip tan(j) ] / tip SF-ip 応力/強度   は次のとおり: tip / [ Cohesion + sip tan(j) ] dTip 超過応力   は次のとおり: Dtip = tip - [ Cohesion + sip tan(j) ]
+
+NTip 確率   は次のとおり: N(Dtip /std)
+
+強度パラメータは、次の操作で設定します。
+
+Plot > Strength Factors > In-plane Parameters
+
+関連トピック:
+
+Plot > Stress > Tip - In-plane Shear Plot > Stress > Sip - In-plane Normal Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTub Excess
+
+Plot > Strength Factors > NSub Probability
+
+## 5.3.6.3 UB 面パラメータ
+
+5.3.6.3.1  遍在面パラメータ
+
+遍在面の応力成分に基づく強度係数のコンタープロットを生成するための強度パラメータを設定します。
+
+これらの成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーの
+
+ボタンを選択すると、Strength Factor Components ツールバーが有効になります。
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+遍在面せん断応力と垂直応力を計算するために、グリッド平面上の各点の応力状態を回転し、遍在面せん断面に平行な最大せん断応力と、遍在面せん断面に垂直な応力を求めます。
+
+![Figure from page 285](/images/page-285-img-10.png)
+
+弾性解析では、最大遍在面せん断応力と垂直応力を Mohr-Coulomb の強度基準とともに使用して、指定した方位の断層、節理群、または層理面における、過応力によるすべりの量を推定できます。これらのパラメータは方向に依存するため、この基準は異方性岩盤の安定性を表します。
+
+一方、非線形解析では、クリープを使用しない限り、応力が強度を超えることはありません。クリープを使用する場合は、粘性クリープによって破壊基準を超える応力状態が許容され、静的平衡が成立していないことを示します。したがって、非線形解析では通常、モデルが予測する非線形ひずみの量またはひずみ速度を直接検討します。
+
+DD 平面の Mohr-Coulomb
+
+DD 平面の Fault-Gouge
+
+DD 平面の Backfill-Hyperbolic
+
+![Figure from page 286](/images/page-286-img-1.png)
+
+Cohesion と Friction Angle：Mohr-Coulomb 基準は、主応力を用いて強度を次のように定義します。
+
+#### Mohr-Coulomb
+
+![Figure from page 286](/images/page-286-img-4.png)
+
+Tension cutoff、UCS、Cohesion は応力の単位（MPa または psi）で指定します。摩擦角は度で指定します。
+
+Standard Deviation は、tip 方向で測定した破壊基準の不確実性を指定します（応力の単位、MPa または psi で指定）。
+
+Dip of plane – 遍在面の傾斜（度）を指定します。法線の傾斜は、この値の変更に合わせて自動的に調整されます。
+
+Dip Direction – 遍在面の傾斜方向（度）を指定します。
+
+Dip of Normal – 遍在面の法線の傾斜（度）を指定します。平面の傾斜は、この値の変更に合わせて自動的に調整されます。
+
+Grid Normal – 遍在面を、現在選択されているグリッド平面に平行に設定します。この場合、すべての面内結果は遍在面の結果と同一になります。
+
+Acc Dam – 累積損傷をプロットします。Accumulated Damage を参照してください。
+
+Plot UB DIsks – 平面のコンタープロットと、UB 面の方位を表すディスクの表示を切り替えます。
+
+Scaled Size – UB ディスクのサイズを大きさに応じてスケーリングします。
+
+UB DIsk Radius – UB ディスクの半径を指定します。
+
+Apply – コンタープロットを再生成します。
+
+UB#2 & UB#3 – 遍在面 #2 または #3（あるいは両方）の強度パラメータを有効にします。チェックを入れると、
+
+すべての強度パラメータ（Plot > Strength Factor > Probability N-distribution、Plot > Strength Factors > SF-ub - Stress/Strength、Plot > Strength Factors > dTub - Excess Stress）について、有効なすべての遍在面のうち最小の値が表示されます。どの遍在面の強度が最小かを調べるには、Plot > Strength Factors > UB# with minimum strength をプロットするか、強度パラメータのプロット上で左クリックします。
+
+関連トピック:
+
+Plot > Strength Factor > Probability N-distribution Plot > Strength Factors > SF-ub - Stress/Strength Plot > Strength Factor > SF-ip - Stress/Strength Plot > Strength Factors > dTub - Excess Stress Plot > Strength Factors > dTip - Excess Stress Plot > Strength Factors > UB# with minimum strength Plot > Strength Factors > Rockmass Strength Parameters
+
+Plot > Strength Factors > In-plane Parameters
+
+### 5.3.6.3.2 累積損傷
+
+累積損傷をプロットします。この成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Strength Factor Components ツールバーが有効になります。
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Acc を有効にしていない場合、超過応力、破壊確率、強度係数、RCF は現在の応力値についてプロットされます。
+
+Acc を有効にすると、モデルの載荷履歴全体にわたってステップ 1 から現在のステップまでの損傷が追跡されるため、超過応力、破壊確率、強度係数、または RCF の最悪ケースがプロットされます。
+
+これにより、弾性応力解析の結果を、塑性モデルにおける累積ひずみと同様の方法で利用できます。
+
+損傷の追跡は、次の 5 つのケースについて個別に行われます。
+
+1. 岩盤の破壊（S1 超過応力、確率、強度係数） 2. 面内せん断破壊（超過せん断応力、確率、強度係数） 3. Ub 面せん断破壊（超過せん断応力、確率、強度係数）
+
+4. 面内超過壁面応力（超過応力、RCF）
+
+5. Ub 面超過壁面応力（超過応力、RCF）
+
+最初の降伏が発生するステップ MStep 1st Yield と、最大超過応力が発生するステップ MStep Max Yield の両方が追跡され、軌跡ラベルとして表示できることに注意してください。
+
+- 5.3.6.3.3  遍在面超過せん断応力
+
+遍在面せん断に対する強度をコンター表示します。これらの成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Strength Factor Components ツールバーが有効になります。
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+遍在面せん断応力と垂直応力を計算するために、グリッド平面上の各点の応力状態を回転し、遍在面せん断面に平行な最大せん断応力と、遍在面せん断面に垂直な応力を求めます。
+
+![Figure from page 289](/images/page-289-img-2.png)
+
+遍在面せん断面の方位は、次の操作で設定します。
+
+#### Plot > Strength Factors > Ubiquitous Parameters
+
+弾性解析では、最大遍在面せん断応力と垂直応力を Mohr-Coulomb の強度基準とともに使用して、指定した方位の断層、節理群、または層理面における、過応力によるすべりの量を推定できます。これらのパラメータは方向に依存するため、この基準は異方性岩盤の安定性を表します。
+
+一方、非線形解析では、クリープを使用しない限り、応力が強度を超えることはありません。クリープを使用する場合は、粘性クリープによって破壊基準を超える応力状態が許容され、静的平衡が成立していないことを示します。したがって、非線形解析では通常、モデルが予測する非線形ひずみの量またはひずみ速度を直接検討します。
+
+DD 平面の Mohr-Coulomb
+
+DD 平面の Fault-Gouge
+
+DD 平面の Backfill-Hyperbolic
+
+ここでは、破壊に至る応力経路が、拘束を失うことなく tub が増加することで生じると仮定します。
+
+#### Mohr-Coulomb
+
+![Figure from page 286](/images/page-286-img-4.png)
+
+SF-ub 強度/応力   は次のとおり: [ Cohesion + sub tan(j) ] / tub SF-ub 応力/強度   は次のとおり: tub / [ Cohesion + sub tan(j) ] dTub 超過応力   は次のとおり: Dtub = tub - [ Cohesion + sub tan(j) ] NTub 確率   は次のとおり: N(Dtub /std)
+
+強度パラメータは、次の操作で設定します。
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+関連トピック:
+
+Plot > Stress > Tub - Ubiquitous-plane Shear Plot > Stress > Sub - Ubiquitous-plane Normal Plot > Stress > S1u - Ubiquitous-plane Maximum Plot > Stress > S3u - Ubiquitous-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTip Excess Plot > Strength Factors > dSip Excess Plot > Strength Factors > NTip Probability
+
+UB#2 & UB#3 – 遍在面 #2 または #3（あるいは両方）の強度パラメータを有効にします。チェックを入れると、すべての強度パラメータ（Plot > Strength Factor > Probability N-distribution、Plot > Strength Factors > SF-ub - Stress/Strength、
+
+Plot > Strength Factors > dTub - Excess Stress）について、有効なすべての遍在面のうち最小の値が表示されます。どの遍在面の強度が最小かを調べるには、Plot > Strength Factors > UB# with minimum strength をプロットするか、強度パラメータのプロット上で左クリックします。
+
+### 5.3.6.3.4 遍在面超過壁面応力
+
+ub 面壁面応力に対する強度をコンター表示します。
+
+これらの成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Strength Factor Components ツールバーが有効になります。
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+ub 面壁面応力を計算するために、グリッド平面上の各点の応力状態を回転し、ub 面に平行な最大接線応力と最小接線応力を求めます。
+
+ub 面に垂直に配置された仮想の円形掘削部の最大壁面応力は、[ 3 s1u - s3u ] として求められます。
+
+sub は ub 面に垂直であることに注意してください。また、sub、s1、s3u は互いに直交します。
+
+![Figure from page 291](/images/page-291-img-13.png)
+
+- 傾斜方向は、y 軸から時計回りを正として測定します。
+
+- 平面の傾斜は、水平面（すなわち傾斜方向）から下向きを正として測定します。
+
+- 法線のプランジは、水平面から下向きを正（すなわち上向きを負）として測定します。
+
+dSub 超過応力   は次のとおり: Dsub = [ 3 s1u - s3u ] - UCS
+
+RCFub   は次のとおり: RCFub = [ 3 s1u - s3u ]/UCS
+
+遍在面せん断面の方位は、次の操作で設定します。
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+関連トピック:
+
+Plot > Stress > Tub - Ubiquitous-plane Shear Plot > Stress > Sub - Ubiquitous-plane Normal Plot > Stress > S1u - Ubiquitous-plane Maximum Plot > Stress > S3u - Ubiquitous-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTip Excess Plot > Strength Factors > dSip Excess Plot > Strength Factors > NTip Probability
+
+### 5.3.6.3.6 NTub 正規確率
+
+遍在面せん断に対する強度をコンター表示します。これらの成分は、次のように Strength Factor Components ツールバーから利用できます。
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+このツールバーは、メインウィンドウの右端または左端にドラッグすると、縦向きに変更できます。
+
+メインウィンドウの上端または下端にドラッグすると、横向きに戻せます。
+
+Contours ツールバーのボタンを選択すると、Strength Factor Components ツールバーが有効になります。
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+遍在面せん断応力と垂直応力を計算するために、グリッド平面上の各点の応力状態を回転し、遍在面せん断面に平行な最大せん断応力と、遍在面せん断面に垂直な応力を求めます。
+
+![Figure from page 289](/images/page-289-img-2.png)
+
+遍在面せん断面の方位は、次の操作で設定します。
+
+#### Plot > Strength Factors > Ubiquitous Parameters
+
+弾性解析では、最大遍在面せん断応力と垂直応力を Mohr-Coulomb の強度基準とともに使用して、指定した方位の断層、節理群、または層理面における、過応力によるすべりの量を推定できます。これらのパラメータは方向に依存するため、この基準は異方性岩盤の安定性を表します。
+
+一方、非線形解析では、クリープを使用しない限り、応力が強度を超えることはありません。クリープを使用する場合は、粘性クリープによって破壊基準を超える応力状態が許容され、静的平衡が成立していないことを示します。したがって、非線形解析では通常、モデルが予測する非線形ひずみの量またはひずみ速度を直接検討します。
+
+DD 平面の Mohr-Coulomb
+
+DD 平面の Fault-Gouge
+
+DD 平面の Backfill-Hyperbolic
+
+ここでは、破壊に至る応力経路が、拘束を失うことなく tub が増加することで生じると仮定します。
+
+#### Mohr-Coulomb
+
+![Figure from page 286](/images/page-286-img-4.png)
+
+SF-ub 強度/応力   は次のとおり: [ Cohesion + sub tan(j) ] / tub SF-ub 応力/強度   は次のとおり: tub / [ Cohesion + sub tan(j) ] dTub 超過応力   は次のとおり: Dtub = tub - [ Cohesion + sub tan(j) ] NTub 確率   は次のとおり: N(Dtub /std)
+
+強度パラメータは、次の操作で設定します。
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+関連トピック:
+
+Plot > Stress > Tub - Ubiquitous-plane Shear Plot > Stress > Sub - Ubiquitous-plane Normal Plot > Stress > S1u - Ubiquitous-plane Maximum Plot > Stress > S3u - Ubiquitous-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTip Excess Plot > Strength Factors > dSip Excess Plot > Strength Factors > NTip Probability
+
+UB#2 & UB#3 – 遍在面 #2 または #3（あるいは両方）の強度パラメータを有効にします。チェックを入れると、すべての強度パラメータ（Plot > Strength Factor > Probability N-distribution、Plot > Strength Factors > SF-ub - Stress/Strength、
+
+Plot > Strength Factors > dTub - Excess Stress）について、有効なすべての遍在面のうち最小の値が表示されます。どの遍在面の強度が最小かを調べるには、Plot > Strength Factors > UB# with minimum strength をプロットするか、強度パラメータのプロット上で左クリックします。

@@ -1,0 +1,69 @@
+---
+title: "解析 > オプション > ドライブ #"
+---
+
+Map3D の BEM 解析中に、係数行列用のスクラッチドライブを指定します。
+
+複数のディスクドライブを搭載している場合、このオプションを使用して、Map3D が係数行列を保存する場所を指定できます。最初のドライブがいっぱいになると、Map3D は行列の残りを次のスクラッチドライブに書き込みます。
+
+解の行列が RAM に収まらないほど大きい場合（Analysis > Options > VRAM および Analysis > Options > PRAM を参照）、行列の解法は I/O 負荷の高い処理となり、コンピュータの I/O 速度のみに依存します。この場合、ディスク性能が低いと、解析時間の大部分が解法段階に費やされることがあります。
+
+この問題を解決するには、複数の高速ディスクを導入することが不可欠です。
+
+Map3D は、マルチプロセッサ/マルチドライブオプションにより、並列処理と並列ディスク I/O を完全にサポートしています。
+
+マルチプロセッサ/マルチドライブオプションのライセンスをお持ちの場合、Map3D はこれらのドライブを RAID アレイとして構成し、計算と並行してすべてのドライブに対して重ね合わせ方式で I/O を実行します。
+
+このように構成すると、アレイ内のドライブ数に比例して I/O 性能を向上させることができます。
+
+次のベンチマークでは、同じモデルを 1 台、2 台、4 台のディスクで実行しています。
+
+||1 disk|2 disks|4 disks|8GB PRAM|
+|---|---|---|---|---|
+|ディスクスループットの実測値 (MB/sec)|55|112|206|3000 相当|
+|行列の解法（時間）|0.546|0.282|0.163|0.033|
+|解法の速度向上|1x|1.9x|3.3x|16x|
+|総解析時間（4 コア）|0.640|0.376|0.257|0.107|
+|総速度向上|1x|1.7x|2.5x|6x|
+
+このベンチマークで使用したディスクは、50～60 MB/sec の旧型ドライブ（Seagate Barracuda 7200.7）です。より新しい機械式ドライブは 100 MB/sec（Seagate Momentus 7200.4）で動作します。SATA2 の SSD は 1 ドライブあたり 250 MB/sec 以上、SATA3 の SSD は 1 ドライブあたり 500 MB/sec 以上を実現できます。複数の SSD や NVMe ドライブは、PRAM とほぼ同等の速度が期待できます。マザーボードによっては合計スループットに制限があり、アドインのコントローラーアダプターが必要になる場合があります。
+
+マルチプロセッサ/マルチドライブオプションのライセンスがあるかどうかは、Analysis > Options > #Threads で確認できます。
+
+マルチプロセッサ/マルチドライブオプションのライセンスをお持ちの場合、SE_MANAGE_VOLUME_NAME 権限を設定すると、より高速なディスク速度を実現できます。
+
+この機能は、次のバージョンの Windows で利用できます。
+
+- Windows NT 4.0、Windows 2000 Professional および Server（最大 4 GB）。
+
+- Windows 2000 Advanced Server（最大 8 GB）。
+
+- Windows 2000 Datacenter Server（最大 32 GB）。
+
+- Windows XP Professional および Windows Server 2003（最大 4 GB）。
+
+- Windows Server 2003 Enterprise Edition（最大 32 GB）。
+
+- Windows Server 2003 Datacenter Edition（最大 64 GB）。
+
+- Windows 10 および 11 Pro（Home エディションでは利用できません）。
+
+"SE_MANAGE_VOLUME_NAME" 権限を設定するには、次の手順に従います。
+
+Control Panel > Administrative Tools > Local Security Policies
+
+次に、次の項目を設定します。
+
+Local Policies > User Rights Assignment > Perform Volume Maintenance Tasks > Add User or Group > Everyone
+
+この設定を有効にするには、再起動する必要があります。
+
+注記:
+
+この機能は、Map3D の BEM 解析を実行する前にチェックを入れておく必要があります。
+
+#### Analysis > BEM Analysis
+
+システム内で最も高速なドライブを指定してください。ドライブの性能は、次の機能でテストできます。
+
+Tools > Disk Performance Test
