@@ -1,0 +1,21 @@
+---
+title: "Analisis > Opsi > Penutupan"
+---
+
+Melakukan pemeriksaan penutupan (closure) dan tumpang tindih, serta menyelesaikan irisan Boolean selama analisis perpotongan.
+
+Bentuk galian yang kompleks diperiksa untuk memastikan bahwa permukaan batasnya membentuk selubung yang menerus tanpa celah atau permukaan yang hilang. Lokasi tempat celah terdeteksi diidentifikasi dengan nomor koordinat di sekitarnya.
+
+Interferensi antara fitur-fitur yang berpotongan, seperti sesar dan zona bijih, diselesaikan secara otomatis oleh Map3D. Permukaan dibagi untuk membentuk tepi di tempat fitur-fitur tersebut bertemu. Selanjutnya, operasi Boolean pemodelan solid dilakukan untuk menentukan fitur mana yang menerus menembus fitur lainnya. Karena tidak jelas apakah sesar harus menembus bijih atau bijih harus menembus sesar, Map3D menerapkan konvensi bahwa fitur dengan nomor material lebih tinggi memiliki prioritas atas fitur dengan nomor material lebih rendah. Misalnya, jika bijih diberi nomor material 2 dan sesar diberi nomor material 3, sesar dianggap menerus menembus bijih. Perhatikan bahwa galian diasumsikan memotong semua fitur lainnya.
+
+Untuk pembahasan lebih lanjut, lihat
+
+#### Membangun zona material alternatif.
+
+#### Catatan
+
+Fungsi ini harus dicentang sebelum melakukan analisis perpotongan
+
+#### Analysis > Intersections.
+
+Disarankan untuk mencentang opsi ini.

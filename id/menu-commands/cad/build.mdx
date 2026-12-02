@@ -1,0 +1,1229 @@
+---
+title: "Build"
+---
+
+## 5.5.1.1 Block
+
+Membangun blok bertipe FF (Fictitious Force) tiga dimensi penuh. Blok ini digunakan untuk galian 3D, zona material alternatif (zona bijih atau retas), dan zona timbunan kembali. Permukaan blok akan dibagi lagi menjadi elemen batas pada tahap program selanjutnya. Pada Map3D Non-Linear, zona ini dapat luluh dan berperilaku secara non-linear.
+
+Beberapa blok dapat digabungkan untuk membuat bentuk 3D yang kompleks. Rutin FFLoop ( CAD > Build > FF Loop) dapat digunakan untuk mengekstrusi serangkaian blok FF 3D dari bidang lantai atau penampang, dan dapat digunakan untuk menginterpolasi di antara beberapa bidang lantai atau penampang.
+
+![Figure from page 347](/images/page-347-img-18.png)
+
+Saat rutin dijalankan, pengguna diminta memilih 4 sudut pertama yang mendefinisikan satu sisi (misalnya sisi bawah) dari blok 6 sisi. Setelah sudut ini dimasukkan, pengguna diminta memasukkan 4 sudut tambahan (sudut 5, 6, 7 dan 8) yang mendefinisikan sisi yang berlawanan dari blok (misalnya sisi atas).
+
+Sudut dapat diurutkan searah maupun berlawanan arah jarum jam asalkan sisi atas dan bawah dimasukkan dalam urutan yang sama, dengan sudut sisi atas 5, 6, 7 dan 8 terletak tepat di atas sudut sisi bawah 1, 2, 3 dan 4.
+
+![Figure from page 348](/images/page-348-img-3.png)
+
+Sudut mana pun dapat diulang untuk mendefinisikan bentuk bersisi 3 dan baji.
+
+![Figure from page 348](/images/page-348-img-5.png)
+
+Setelah dasar didefinisikan (sudut 1, 2, 3 dan 4), sudut yang tersisa (5, 6, 7 dan 8) dapat dihasilkan dengan menggeser (offset) atau mengekstrusi
+
+#### CAD > Build > Offset Remaining
+
+Koordinat sudut dapat diketik dari keyboard
+
+#### CAD > Build > Enter Point
+
+dipilih dengan menggambar bebas, dipilih dari entitas lain (blok lain atau garis bantu), atau didigitalkan
+
+#### CAD > Digitizer Setup > Activate
+
+Tersedia beragam alat gambar untuk membantu memilih titik dari model secara visual
+
+#### CAD > Snap
+
+Pemilihan sudut dapat dibatalkan menggunakan
+
+#### CAD > Build > Undo Point
+
+Sudut dapat dipilih ulang menggunakan
+
+#### CAD > Build > Redo Point
+
+Blok dianggap selesai ketika sudut ke-8 dimasukkan atau pengguna memilih
+
+Setelah pembuatan blok selesai, pengguna diminta memasukkan properti blok. Hal ini memungkinkan Anda menentukan berbagai parameter, termasuk warna blok dan urutan penambangan.
+
+![Figure from page 349](/images/page-349-img-1.png)
+
+Block Volume - menampilkan volume blok.
+
+Block Name - menentukan nama deskriptif untuk blok.
+
+Element Type - menentukan jenis elemen batas yang akan digunakan untuk blok.
+
+- Fictitious Force - elemen FF digunakan untuk fitur tiga dimensi seperti galian, zona material alternatif, stope yang ditimbun kembali, dan sebagainya.
+
+- Displacement Discontinuity - elemen DD digunakan untuk galian penambangan tabular, rekahan, dan bidang sesar.
+
+- Elemen Inactive dapat digunakan untuk menampilkan fitur yang disertakan hanya untuk keperluan visualisasi dan tidak digunakan dalam analisis tegangan sebenarnya.
+
+Block Colour - menentukan nomor warna yang akan digunakan untuk menampilkan blok.
+
+Menentukan nomor warna yang akan ditetapkan ke setiap tombol. Total 10 warna tersedia untuk ditampilkan. Warna ini diberi nomor berturut-turut
+
+1 sampai 10, 11 sampai 20, 21 sampai 30, dan seterusnya,
+
+sehingga warna yang sama ditampilkan untuk nomor
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33..., dan seterusnya.
+
+Fixed Element Width - menentukan lebar elemen yang ditetapkan pengguna.
+
+Parameter ini dapat digunakan untuk memaksakan diskretisasi seragam pada entitas yang dipilih. Berhati-hatilah secara ekstrem dalam menentukan nilai ini karena nilai yang kecil dapat dengan mudah menyebabkan ukuran masalah yang sangat besar.
+
+Secara umum, opsi ini sebaiknya tidak digunakan (tidak dicentang) dan diskretisasi sebaiknya diserahkan pada parameter _AL_ dan _AG_ . Kedua parameter ini akan memusatkan elemen hanya pada lokasi tempat hasil analisis diminta sehingga mengoptimalkan penggunaan elemen dan meminimalkan ukuran masalah. Untuk pembahasan lebih lanjut, lihat
+
+#### CAD > Properties Control Parameters
+
+Parameter ini juga dapat digunakan untuk menghindari pembuatan permukaan dengan sisi yang lebih panjang dari nilai ini selama analisis perpotongan. Permukaan mana pun yang panjang sisinya melebihi dimensi ini tidak akan diciutkan (collapse)
+
+#### Analysis > Options > Collapse
+
+Selama proses diskretisasi, permukaan mana pun yang panjang sisinya melebihi dimensi ini akan dibagi lagi untuk mencegah adanya permukaan dengan sisi yang lebih panjang dari nilai ini.
+
+Untuk contoh penggunaan parameter ini, lihat Contoh penambangan tabular
+
+Matl_Code LERD/MStep - menentukan kode material yang akan disubstitusikan ke dalam blok untuk perhitungan LERD/LSS.
+
+Kotak pertama untuk kode material.
+
+Kotak kedua untuk menentukan nomor tahap penambangan saat perhitungan dilakukan. Jika kotak ini dikosongkan, perhitungan LERD akan dilakukan untuk semua tahap.
+
+#### Analysis > Options > LERD/LSS.
+
+- Mining Step n - menentukan kode material yang akan digunakan untuk blok ini pada tahap penambangan n. Pada contoh di atas, blok tidak ada pada tahap 1, diberi material #2 (bijih) pada tahap 2, digali pada tahap 3 (kode material 0 berarti digali), dan akhirnya pada tahap 4 material #5 (timbunan kembali) dimasukkan. Jika Anda menggunakan nomor material positif, material ditempatkan ke dalam blok pada keadaan tegangan awal yang ditentukan, lalu dibiarkan berdeformasi sesuai properti elastis/plastis yang Anda tetapkan untuk nomor material tersebut. Jika Anda menggunakan nomor material negatif, material ditempatkan ke dalam blok pada keadaan tegangan awal yang ditentukan, tetapi keadaan tegangan dipertahankan pada nilai tersebut terlepas dari deformasi, sehingga menyediakan kondisi batas tegangan.
+
+More Steps - memungkinkan penentuan tahap penambangan tambahan.
+
+Clear All Steps - menghapus semua tahap penambangan (1-100).
+
+Undo - membatalkan pemilihan titik terakhir yang dimasukkan dan kembali ke rutin pembuatan blok
+
+#### CAD > Build > Undo Point
+
+Copy From… - memungkinkan Anda memilih blok lain untuk menyalin properti entitas darinya.
+
+Mesh - membangun blok dengan permukaan yang dibagi menjadi bagian lebih kecil pada jarak grid blok yang ditentukan.
+
+Build - menyelesaikan pembuatan blok dan memasukkan blok ke dalam basis data model.
+
+Setelah Anda menyelesaikan operasi ini, Anda memiliki satu kesempatan terakhir untuk membatalkannya dan menghapus blok ini dari basis data model dengan memilih
+
+#### CAD > Build > Undo Build
+
+Cancel membatalkan pembuatan blok.
+
+Perhatikan bahwa blok bervolume nol dapat dibuat, misalnya dengan menentukan vektor offset berpanjang nol. Hal ini memungkinkan pengguna membuat permukaan FF individual jika diinginkan. Meskipun diperbolehkan, hal ini tidak direkomendasikan karena dapat menyebabkan volume yang tidak tertutup.
+
+Blok FF dapat diciutkan menjadi bidang DD kapan saja hanya dengan mengubah jenis elemen
+
+#### CAD > Edit > Entity Properties
+
+Dalam kasus ini, dasar blok (sisi yang didefinisikan oleh sudut 1, 2, 3 dan 4) akan menjadi bidang DD dan sisi blok lainnya akan dibuang.
+
+Catatan:
+
+Nomor warna yang berbeda sebaiknya digunakan untuk merepresentasikan pengelompokan logis blok (misalnya untuk level, penampang, atau unit penambangan logis seperti pengembangan, stoping, dan sebagainya). Warna ini dapat ditentukan pengguna
+
+#### Tools > Custom Colours
+
+Blok mana pun dengan nomor warna yang sama akan otomatis digabungkan oleh Map3D menjadi satu bentuk kompleks.
+
+Karena mudah untuk menampilkan atau menyembunyikan nomor warna blok tertentu
+
+#### View > Hide Block Colours
+
+Hal ini menyediakan metode yang efisien untuk bekerja dengan data model yang kompleks.
+
+Untuk pembahasan aspek pembuatan model, lihat:
+
+#### Pembuatan dan Pengeditan Model
+
+Untuk tutorial pembuatan model, lihat:
+
+#### Tutorial Pembuatan Model
+
+Menekan spasi akan otomatis mengaktifkan fungsi build terakhir yang digunakan.
+
+## 5.5.1.2 FF Loop
+
+Membangun blok bertipe FF (Fictitious Force) tiga dimensi penuh. Blok ini digunakan untuk galian 3D, zona material alternatif (zona bijih atau retas), dan zona timbunan kembali. Permukaan blok akan dibagi lagi menjadi elemen batas pada tahap program selanjutnya. Pada Map3D Non-Linear, zona ini dapat luluh dan berperilaku secara non-linear.
+
+Beberapa contoh yang mendemonstrasikan rutin ini dapat ditemukan pada Tutorial Pembuatan Model. Lihat secara khusus
+
+- Video demo pembuatan model FFLoop dengan beberapa loop
+
+- Video demo penyederhanaan model FFLoop menggunakan slicing
+
+- Contoh FFLoop Drift
+
+- Contoh FFLoop Stope
+
+- Contoh penambangan bulk
+
+#### FFLoops
+
+Saat rutin dijalankan, pengguna diminta memilih sudut yang mendefinisikan keliling serangkaian denah lantai atau penampang. Arah penelusuran setiap loop tidak relevan. Loop sebanyak yang diinginkan dapat didefinisikan secara bersamaan. Jumlah titik tidak harus sama pada setiap
+
+loop. Titik awal dan akhir pada setiap loop (misalnya titik 1 dan 11 pada loop pertama, serta titik 12 dan 22 pada loop kedua) harus berada di lokasi yang sama untuk mendefinisikan serangkaian loop tertutup.
+
+![Figure from page 352](/images/page-352-img-2.png)
+
+#### Snap > Trace
+
+Titik individual dapat dipilih satu per satu, atau semua titik di sepanjang satu segmen garis bantu dapat dipilih menggunakan fungsi snap CAD > Snap > Trace CLoop.
+
+#### Snap > Win
+
+Titik individual dapat dipilih satu per satu, atau semua titik di sepanjang beberapa garis bantu dapat dipilih menggunakan fungsi snap CAD > Snap > Window.
+
+#### Close
+
+Rutin FFLoop dianggap selesai ketika salah satu dari dua kondisi berikut terpenuhi:
+
+- pengguna memilih titik loop terakhir (yaitu titik #22) untuk ketiga kalinya
+
+- CAD > Build > FFLoop
+
+![Figure from page 352](/images/page-352-img-11.png)
+
+Loop tersebut kemudian akan dibagi menjadi serangkaian elemen FF bersisi 3 atau 4. Permukaan ini akan dibagi lagi menjadi elemen batas pada tahap program selanjutnya. Rutin yang melakukan pembagian ini mencari sudut yang berdekatan satu sama lain, sehingga pengguna harus berhati-hati mendefinisikan loop agar sambungannya lugas. Pada contoh di atas disarankan agar titik 4 dan 5 dipilih atau dihasilkan.
+
+#### Garis pemandu
+
+![Figure from page 353](/images/page-353-img-2.png)
+
+Untuk bentuk yang lebih kompleks, garis pemandu (ditampilkan dengan warna kuning) dapat didefinisikan sehingga memaksa sisi dibagi sepanjang garis tersebut. Garis ini didefinisikan sederhana sebagai garis bantu. Sebagai contoh, lihat [https://www.map3d.com/ffloop.htm](https://www.map3d.com/ffloop.htm). Garis pemandu tidak boleh saling berpotongan atau bersilangan.
+
+#### Ekstrusi menggunakan Offset
+
+Setelah loop tertutup pertama dimasukkan, titik yang tersisa dapat dihasilkan dengan mengoffset titik yang tersisa menggunakan CAD > Build > Offset Remaining
+
+![Figure from page 353](/images/page-353-img-6.png)
+
+#### Lain-lain
+
+Koordinat sudut dapat diketik dari keyboard
+
+#### CAD > Build > Enter Point
+
+dipilih dengan menggambar bebas, dipilih dari entitas lain (blok lain atau garis bantu), atau didigitalkan
+
+#### CAD > Digitizer Setup > Activate
+
+Tersedia beragam alat gambar untuk membantu memilih titik dari model secara visual
+
+#### CAD > Snap
+
+Pemilihan sudut dapat dibatalkan menggunakan
+
+#### CAD > Build > Undo Point
+
+Sudut dapat dipilih ulang menggunakan
+
+#### CAD > Build > Redo Point
+
+Setelah pembuatan blok selesai, pengguna diminta memasukkan properti blok. Hal ini memungkinkan Anda menentukan berbagai parameter, termasuk warna blok dan urutan penambangan.
+
+![Figure from page 354](/images/page-354-img-8.png)
+
+Block Volume - menampilkan volume blok.
+
+Block Name - menentukan nama deskriptif untuk blok.
+
+Element Type - menentukan jenis elemen batas yang akan digunakan untuk blok.
+
+- Fictitious Force - elemen FF digunakan untuk fitur tiga dimensi seperti galian, zona material alternatif, stope yang ditimbun kembali, dan sebagainya.
+
+- Displacement Discontinuity - elemen DD digunakan untuk galian penambangan tabular, rekahan, dan bidang sesar.
+
+- Elemen Inactive dapat digunakan untuk menampilkan fitur yang disertakan hanya untuk keperluan visualisasi dan tidak digunakan dalam analisis tegangan sebenarnya.
+
+Block Colour - menentukan nomor warna yang akan digunakan untuk menampilkan blok.
+
+Menentukan nomor warna yang akan ditetapkan ke setiap tombol. Total 10 warna tersedia untuk ditampilkan. Warna ini diberi nomor berturut-turut
+
+1 sampai 10, 11 sampai 20, 21 sampai 30, dan seterusnya,
+
+sehingga warna yang sama ditampilkan untuk nomor
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33..., dan seterusnya.
+
+Fixed Element Width - menentukan lebar elemen yang ditetapkan pengguna.
+
+Parameter ini dapat digunakan untuk memaksakan diskretisasi seragam pada entitas yang dipilih. Berhati-hatilah secara ekstrem dalam menentukan nilai ini karena nilai yang kecil dapat dengan mudah menyebabkan ukuran masalah yang sangat besar.
+
+Secara umum, opsi ini sebaiknya tidak digunakan (tidak dicentang) dan diskretisasi sebaiknya diserahkan pada parameter _AL_ dan _AG_ . Kedua parameter ini akan memusatkan elemen hanya pada lokasi tempat hasil analisis diminta sehingga mengoptimalkan penggunaan elemen dan meminimalkan ukuran masalah. Untuk pembahasan lebih lanjut, lihat
+
+#### CAD > Properties Control Parameters
+
+Parameter ini juga dapat digunakan untuk menghindari pembuatan permukaan dengan sisi yang lebih panjang dari nilai ini selama analisis perpotongan. Permukaan mana pun yang panjang sisinya melebihi dimensi ini tidak akan diciutkan (collapse)
+
+#### Analysis > Options > Collapse
+
+Selama proses diskretisasi, permukaan mana pun yang panjang sisinya melebihi dimensi ini akan dibagi lagi untuk mencegah adanya permukaan dengan sisi yang lebih panjang dari nilai ini.
+
+Untuk contoh penggunaan parameter ini, lihat Contoh penambangan tabular
+
+Matl_Code LERD/MStep - menentukan kode material yang akan disubstitusikan ke dalam blok untuk perhitungan LERD/LSS.
+
+Kotak pertama untuk kode material.
+
+Kotak kedua untuk menentukan nomor tahap penambangan saat perhitungan dilakukan. Jika kotak ini dikosongkan, perhitungan LERD akan dilakukan untuk semua tahap.
+
+#### Analysis > Options > LERD/LSS.
+
+- Mining Step n - menentukan kode material yang akan digunakan untuk blok ini pada tahap penambangan n. Pada contoh di atas, blok tidak ada pada tahap 1, diberi material #2 (bijih) pada tahap 2, digali pada tahap 3 (kode material 0 berarti digali), dan akhirnya pada tahap 4 material #5 (timbunan kembali) dimasukkan. Jika Anda menggunakan nomor material positif, material ditempatkan ke dalam blok pada keadaan tegangan awal yang ditentukan, lalu dibiarkan berdeformasi sesuai properti elastis/plastis yang Anda tetapkan untuk nomor material tersebut. Jika Anda menggunakan nomor material negatif, material ditempatkan ke dalam blok pada keadaan tegangan awal yang ditentukan, tetapi keadaan tegangan dipertahankan pada nilai tersebut terlepas dari deformasi, sehingga menyediakan kondisi batas tegangan.
+
+Create Zone Blocks - jika Anda membangun blok multi-loop, Anda dapat menentukan apakah antarmuka dibuat di antara setiap blok sehingga setiap blok dapat diperlakukan sebagai satu unit penambangan terpisah. Setiap sub-bagian ini akan diberi nomor warna yang berbeda agar mudah disembunyikan/ditampilkan saat melihat menggunakan Hide Block Colours. Jika opsi ini tidak ditentukan, satu blok besar yang akan dibuat.
+
+![Figure from page 356](/images/page-356-img-1.png)
+
+Extrude into 3D - memungkinkan Anda mengoffset loop planar untuk mengekstrusi blok menjadi bentuk 3D. Operasi ini juga dapat dilakukan menggunakan Extrude/Offset Remaining.
+
+More Steps - memungkinkan penentuan tahap penambangan tambahan.
+
+Clear All Steps - menghapus semua tahap penambangan (1-1000).
+
+Undo - membatalkan pemilihan titik terakhir yang dimasukkan dan kembali ke rutin pembuatan blok
+
+#### CAD > Build > Undo Point
+
+Copy From… - memungkinkan Anda memilih blok lain untuk menyalin properti entitas darinya.
+
+Mesh - membangun blok dengan permukaan yang dibagi menjadi bagian lebih kecil pada jarak grid blok yang ditentukan.
+
+Build - menyelesaikan pembuatan blok dan memasukkan blok ke dalam basis data model.
+
+Setelah Anda menyelesaikan operasi ini, Anda memiliki satu kesempatan terakhir untuk membatalkannya dan menghapus blok ini dari basis data model dengan memilih
+
+#### CAD > Build > Undo Build
+
+Cancel membatalkan pembuatan blok.
+
+Perhatikan bahwa blok bervolume nol dapat dibuat, misalnya dengan menentukan vektor offset berpanjang nol. Hal ini memungkinkan pengguna membuat permukaan FF individual jika diinginkan. Meskipun diperbolehkan, hal ini tidak direkomendasikan karena dapat menyebabkan volume yang tidak tertutup.
+
+Blok FF dapat diciutkan menjadi bidang DD kapan saja hanya dengan mengubah jenis elemen
+
+#### CAD > Edit > Entity Properties
+
+Dalam kasus ini, dasar blok (sisi yang didefinisikan oleh sudut 1, 2, 3 dan 4) akan menjadi bidang DD dan sisi blok lainnya akan dibuang.
+
+Catatan:
+
+Nomor warna yang berbeda sebaiknya digunakan untuk merepresentasikan pengelompokan logis blok (misalnya untuk level, penampang, atau unit penambangan logis seperti pengembangan, stoping, dan sebagainya). Warna ini dapat ditentukan pengguna
+
+#### Tools > Custom Colours
+
+Blok mana pun dengan nomor warna yang sama akan otomatis digabungkan oleh Map3D menjadi satu bentuk kompleks.
+
+Karena mudah untuk menampilkan atau menyembunyikan nomor warna blok tertentu
+
+#### View > Hide Block Colours
+
+Hal ini menyediakan metode yang efisien untuk bekerja dengan data model yang kompleks.
+
+Untuk pembahasan aspek pembuatan model, lihat:
+
+#### Pembuatan dan Pengeditan Model
+
+Untuk tutorial pembuatan model, lihat:
+
+#### Tutorial Pembuatan Model
+
+Menekan spasi akan otomatis mengaktifkan fungsi build terakhir yang digunakan.
+
+## 5.5.1.3 DD Loop
+
+Membangun blok bertipe DD (Displacement Discontinuity). Blok ini digunakan untuk penambangan tabular, lapisan tipis, atau bidang sesar. Pada semua versi Map3D, zona ini dapat luluh dan berperilaku secara non-linear. Beberapa DD dapat digabungkan untuk membuat bentuk offset dan bergelombang yang kompleks.
+
+Beberapa contoh yang mendemonstrasikan rutin ini dapat ditemukan pada Tutorial Pembuatan Model. Lihat secara khusus
+
+- Video demo pembuatan model DDLoop dengan garis sub-paralel
+
+- Video demo pembuatan model DDLoop dengan loop interior
+
+- Contoh pilar DDLoop
+
+- Contoh penambangan tabular
+
+#### DDLoop
+
+Saat rutin dijalankan, pengguna diminta memilih serangkaian loop yang mendefinisikan keliling zona yang diinginkan. Arah penelusuran setiap loop tidak relevan. Titik awal dan akhir setiap loop (misalnya titik 1 dan 11, atau 12 dan 22) harus berada di lokasi yang sama untuk mendefinisikan loop tertutup.
+
+![Figure from page 357](/images/page-357-img-20.png)
+
+#### Snap > Trace
+
+Titik individual dapat dipilih satu per satu, atau semua titik di sepanjang satu segmen garis bantu dapat dipilih menggunakan fungsi snap CAD > Snap > Trace CLoop.
+
+#### Snap > Win
+
+Titik individual dapat dipilih satu per satu, atau semua titik di sepanjang beberapa garis bantu dapat dipilih menggunakan fungsi snap CAD > Snap > Window.
+
+#### Close
+
+Rutin DDLoop dianggap selesai ketika salah satu dari dua kondisi berikut terpenuhi:
+
+- pengguna memilih titik loop terakhir (yaitu titik #12,22) untuk ketiga kalinya
+
+- CAD > Build > DDLoop
+
+![Figure from page 358](/images/page-358-img-7.png)
+
+Loop tersebut kemudian akan dibagi menjadi serangkaian elemen DD bersisi 3 atau 4. Permukaan ini akan dibagi lagi menjadi elemen batas pada tahap program selanjutnya. Rutin yang melakukan pembagian ini mencari sudut yang berdekatan satu sama lain, sehingga pengguna harus berhati-hati mendefinisikan loop agar sambungannya lugas. Pada contoh di atas disarankan agar titik 4 dan 5 dipilih atau dihasilkan.
+
+Fungsi build Mesh (lihat di bawah) dapat digunakan untuk membangun blok dengan permukaan yang dibagi menjadi bagian lebih kecil pada jarak grid blok yang ditentukan. Rutin ini menghasilkan titik interior sesuai kebutuhan untuk menjaga elemen tetap berbentuk baik.
+
+#### Garis pemandu
+
+Beberapa zona interior dapat ditelusuri secara bersamaan dengan mendefinisikan garis pemandu (ditampilkan dengan warna kuning).
+
+![Figure from page 358](/images/page-358-img-12.png)
+
+Garis ini didefinisikan sederhana sebagai garis bantu. Sebagai contoh, lihat [https://www.map3d.com/t.htm](https://www.map3d.com/t.htm). Garis pemandu harus melintasi loop keliling dari tepi ke tepi. Beberapa garis pemandu yang saling berpotongan dapat didefinisikan sehingga menentukan beberapa zona.
+
+![Figure from page 359](/images/page-359-img-1.png)
+
+#### Zona interior
+
+Beberapa zona interior (misalnya pilar) dapat didefinisikan dengan menelusuri tepi luarnya seperti ditunjukkan di bawah. Arah penelusuran zona interior tidak relevan. Zona interior sebanyak yang diinginkan dapat didefinisikan dengan cara ini.
+
+![Figure from page 359](/images/page-359-img-4.png)
+
+Sebagai alternatif, zona interior ini dapat dibangun dengan mudah dengan menelusuri keliling luar ( CAD > Snap > Trace CLoop) dan menggunakan garis pemandu untuk mendefinisikan bentuk interior yang diinginkan.
+
+![Figure from page 359](/images/page-359-img-6.png)
+
+Create Zone Blocks - jika Anda membangun bidang DD multi-loop, Anda dapat menentukan apakah antarmuka dibuat di antara setiap sub-bagian sehingga setiap sub-bagian dapat diperlakukan sebagai kelompok DDPlane terpisah. Setiap sub-bagian ini akan diberi nomor warna yang berbeda agar mudah disembunyikan/ditampilkan saat melihat menggunakan Hide Block Colours. Jika opsi ini tidak ditentukan, satu kelompok besar DDPlane yang akan dibuat.
+
+#### Ekstrusi menggunakan Offset
+
+Setelah sedikitnya dua titik dimasukkan, titik yang tersisa dapat dihasilkan dengan mengoffset titik yang tersisa menggunakan CAD > Build > Offset Remaining
+
+![Figure from page 360](/images/page-360-img-3.png)
+
+Perhatikan juga bahwa elemen DD dapat diekstrusi menjadi zona FF hanya dengan mengubah jenis elemen dari DD menjadi FF.
+
+#### Lain-lain
+
+Koordinat sudut dapat diketik dari keyboard
+
+#### CAD > Build > Enter Point
+
+dipilih dengan menggambar bebas, dipilih dari entitas lain (blok lain atau garis bantu), atau didigitalkan
+
+#### CAD > Digitizer Setup > Activate
+
+Tersedia beragam alat gambar untuk membantu memilih titik dari model secara visual
+
+#### CAD > Snap
+
+Pemilihan sudut dapat dibatalkan menggunakan
+
+#### CAD > Build > Undo Point
+
+Sudut dapat dipilih ulang menggunakan
+
+#### CAD > Build > Redo Point
+
+Setelah pembuatan blok selesai, pengguna diminta memasukkan properti blok. Hal ini memungkinkan Anda menentukan berbagai parameter, termasuk warna blok dan urutan penambangan.
+
+![Figure from page 361](/images/page-361-img-1.png)
+
+DDPlane Area - menampilkan luas gabungan semua DDPlane yang disertakan dalam DDLoop.
+
+Block Name - menentukan nama deskriptif untuk blok.
+
+Element Type - menentukan jenis elemen batas yang akan digunakan untuk blok.
+
+- Displacement Discontinuity - elemen bertipe DD digunakan untuk galian penambangan tabular, rekahan, dan bidang sesar.
+
+- Fictitious Force - elemen bertipe FF digunakan untuk fitur tiga dimensi seperti galian, zona material alternatif, stope yang ditimbun kembali, dan sebagainya.
+
+- Elemen Inactive dapat digunakan untuk menampilkan fitur yang disertakan hanya untuk keperluan visualisasi dan tidak digunakan dalam analisis tegangan sebenarnya.
+
+Block Colour - menentukan nomor warna yang akan digunakan untuk menampilkan blok.
+
+Menentukan nomor warna yang akan ditetapkan ke setiap tombol. Total 10 warna tersedia untuk ditampilkan. Warna ini diberi nomor berturut-turut
+
+1 sampai 10, 11 sampai 20, 21 sampai 30, dan seterusnya,
+
+sehingga warna yang sama ditampilkan untuk nomor
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33..., dan seterusnya.
+
+Fixed Element Width - menentukan lebar elemen yang ditetapkan pengguna.
+
+Parameter ini dapat digunakan untuk memaksakan diskretisasi seragam pada entitas yang dipilih. Berhati-hatilah secara ekstrem dalam menentukan nilai ini karena nilai yang kecil dapat dengan mudah menyebabkan ukuran masalah yang sangat besar.
+
+Secara umum, opsi ini sebaiknya tidak digunakan (tidak dicentang) dan diskretisasi sebaiknya diserahkan pada parameter _AL_ dan _AG_ . Kedua parameter ini akan memusatkan elemen hanya pada lokasi tempat hasil analisis diminta sehingga mengoptimalkan penggunaan elemen dan meminimalkan ukuran masalah. Untuk pembahasan lebih lanjut, lihat
+
+#### CAD > Properties Control Parameters
+
+Parameter ini juga dapat digunakan untuk menghindari pembuatan permukaan dengan sisi yang lebih panjang dari nilai ini selama analisis perpotongan. Permukaan mana pun yang panjang sisinya melebihi dimensi ini tidak akan diciutkan (collapse)
+
+#### Analysis > Options > Collapse
+
+Selama proses diskretisasi, permukaan mana pun yang panjang sisinya melebihi dimensi ini akan dibagi lagi untuk mencegah adanya permukaan dengan sisi yang lebih panjang dari nilai ini.
+
+Untuk contoh penggunaan parameter ini, lihat Contoh penambangan tabular
+
+Matl_Code LERD/MStep - menentukan kode material yang akan disubstitusikan ke dalam blok untuk perhitungan LERD/LSS.
+
+Kotak pertama untuk kode material.
+
+Kotak kedua untuk menentukan nomor tahap penambangan saat perhitungan dilakukan. Jika kotak ini dikosongkan, perhitungan LERD akan dilakukan untuk semua tahap.
+
+#### Analysis > Options > LERD/LSS.
+
+#### Analysis > Options > LERD/LSS
+
+DDPlane Thickness - menentukan ketebalan material yang dimasukkan ke dalam elemen DD (yaitu lempung sesar, lebar lapisan, lebar penambangan, atau tinggi pilar).
+
+Perpindahan normal (penutupan) fitur saat terisi akan dibatasi hingga ketebalan ini. Selain itu, perpindahan normal (penutupan) dan perpindahan geser (ride) dibagi dengan ketebalan untuk menentukan regangan yang terjadi pada material pengisi
+
+Fault-Gouge pada bidang DD
+
+Backfill-Hyperbolic pada bidang DD Equilibrated-Gouge pada bidang DD
+
+Mohr-Coulomb pada bidang DD
+
+Parameter ini harus ditentukan dalam satuan yang sama dengan yang digunakan untuk menentukan posisi koordinat (misalnya meter atau kaki).
+
+- Mining Step n - menentukan kode material yang akan digunakan untuk blok ini pada tahap penambangan n. Pada contoh di atas, blok tidak ada pada tahap 1, diberi material #2 (bijih) pada tahap 2, digali pada tahap 3 (kode material 0 berarti digali), dan akhirnya pada tahap 4 material #5 (timbunan kembali) dimasukkan. Jika Anda menggunakan nomor material positif, material ditempatkan ke dalam blok pada keadaan tegangan awal yang ditentukan, lalu dibiarkan berdeformasi sesuai properti elastis/plastis yang Anda tetapkan untuk nomor material tersebut. Jika Anda menggunakan nomor material negatif, material ditempatkan ke dalam blok pada keadaan tegangan awal yang ditentukan, tetapi keadaan tegangan dipertahankan pada nilai tersebut terlepas dari deformasi, sehingga menyediakan kondisi batas tegangan.
+
+Extrude into FFs - memungkinkan Anda mengekstrusi bidang DD menjadi blok FF. Anda akan diminta memasukkan vektor ekstrusi
+
+More Steps - memungkinkan penentuan tahap penambangan tambahan.
+
+Clear All Steps - menghapus semua tahap penambangan (1-1000).
+
+Undo - membatalkan pemilihan titik terakhir yang dimasukkan dan kembali ke rutin pembuatan blok
+
+#### CAD > Build > Undo Point
+
+Copy From… - memungkinkan Anda memilih blok lain untuk menyalin properti entitas darinya.
+
+Mesh - membangun blok dengan permukaan yang dibagi menjadi bagian lebih kecil pada jarak grid blok yang ditentukan. Rutin ini menghasilkan titik interior sesuai kebutuhan untuk menjaga elemen tetap berbentuk baik.
+
+Build - menyelesaikan pembuatan blok dan memasukkan blok ke dalam basis data model.
+
+Setelah Anda menyelesaikan operasi ini, Anda memiliki satu kesempatan terakhir untuk membatalkannya dan menghapus blok ini dari basis data model dengan memilih
+
+#### CAD > Build > Undo Build
+
+Cancel membatalkan pembuatan blok.
+
+Perhatikan bahwa blok bervolume nol dapat dibuat, misalnya dengan menentukan vektor offset berpanjang nol. Hal ini memungkinkan pengguna membuat permukaan FF individual jika diinginkan. Meskipun diperbolehkan, hal ini tidak direkomendasikan karena dapat menyebabkan volume yang tidak tertutup.
+
+Blok DD dapat diekstrusi menjadi blok FF 3D kapan saja hanya dengan mengubah jenis elemen
+
+#### CAD > Edit > Entity Properties
+
+![Figure from page 363](/images/page-363-img-19.png)
+
+Dalam kasus ini, sudut 1 sampai 8 mendefinisikan dasar blok. Sisi atas dan sisi samping dihasilkan secara otomatis selama proses ekstrusi.
+
+Perhatikan bahwa blok bervolume nol dapat dibuat, misalnya dengan menentukan vektor offset berpanjang nol. Hal ini memungkinkan pengguna membuat permukaan FF individual jika diinginkan. Meskipun diperbolehkan, hal ini tidak direkomendasikan karena dapat menyebabkan volume yang tidak tertutup.
+
+Catatan:
+
+Nomor warna yang berbeda sebaiknya digunakan untuk merepresentasikan pengelompokan logis blok (misalnya untuk level, penampang, atau unit penambangan logis seperti pengembangan, stoping, dan sebagainya). Warna ini dapat ditentukan pengguna
+
+#### Tools > Custom Colours
+
+Blok mana pun dengan nomor warna yang sama akan otomatis digabungkan oleh Map3D menjadi satu bentuk kompleks.
+
+Karena mudah untuk menampilkan atau menyembunyikan nomor warna blok tertentu
+
+#### View > Hide Block Colours
+
+Hal ini menyediakan metode yang efisien untuk bekerja dengan data model yang kompleks.
+
+Untuk pembahasan aspek pembuatan model, lihat:
+
+#### Pembuatan dan Pengeditan Model
+
+Untuk tutorial pembuatan model, lihat:
+
+#### Tutorial Pembuatan Model
+
+Menekan spasi akan otomatis mengaktifkan fungsi build terakhir yang digunakan.
+
+## 5.5.1.4 Tunnel
+
+Membangun Tunnel (blok bertipe FF - Fictitious Force). Fitur ini digunakan untuk membangun terowongan 3D dengan mengekstrusi penampang di sepanjang lintasan terowongan. Permukaan terowongan akan dibagi lagi menjadi elemen batas pada tahap program selanjutnya.
+
+#### Tunnel
+
+Pembuatan terowongan berlangsung dalam tiga tahap:
+
+- 1) Pilih profil terowongan;
+
+- 2) Pilih titik referensi terowongan;
+
+- 3) Pilih lintasan/tata letak terowongan.
+
+**Tahap 1 - Profil terowongan**
+
+![Figure from page 364](/images/page-364-img-19.png)
+
+Saat rutin dijalankan, pengguna diminta memilih profil terowongan:
+
+- profil ini harus membentuk loop tertutup
+
+- profil ini dapat dibuat pada orientasi apa pun (x-y, y-z, x-z atau orientasi yang ditentukan pengguna) `o` perhatikan bahwa jika profil dibuat pada bidang x-y, arah y digunakan sebagai arah ke atas `o` sebaliknya jika profil dibuat pada bidang y-z atau x-z, arah z digunakan sebagai arah ke atas
+
+- saat memilih profil ini, ingat bahwa profil terowongan akan diekstrusi menjauh dari sudut pandang Anda (seperti ditunjukkan oleh panah merah di bawah)
+
+- profil ini dapat dipilih sebagai serangkaian titik dengan cara yang serupa dengan memilih garis bantu CAD > Build > Construction Lines
+
+- sebagai alternatif, bentuk yang telah didefinisikan sebelumnya dengan garis bantu dapat dipilih menggunakan, misalnya, CAD > Snap > Trace CLoop
+
+- semua fungsi snap dan build dapat digunakan selama pemilihan profil, termasuk CAD > Build > Offset Remaining
+
+Di sini profil terowongan ditampilkan dengan warna hijau. Panah merah menunjukkan arah ekstrusi terowongan selama tahap 3 - lintasan/tata letak terowongan.
+
+![Figure from page 365](/images/page-365-img-5.png)
+
+Map3D akan mendeteksi profil terowongan yang telah selesai ketika loop ditutup. Anda kemudian akan diarahkan ke tahap 2 - titik referensi terowongan.
+
+**Tahap 2 - Titik referensi terowongan**
+
+![Figure from page 365](/images/page-365-img-8.png)
+
+Titik referensi terowongan menyatakan lokasi pada profil terowongan yang digunakan untuk menempatkan profil pada lintasan/tata letak terowongan.
+
+Di bawah ini, sudut kanan bawah telah dipilih sebagai titik referensi.
+
+![Figure from page 366](/images/page-366-img-1.png)
+
+Setelah memilih titik referensi, Anda akan diarahkan ke tahap 3 - lintasan/tata letak terowongan.
+
+Perhatikan bahwa jika titik referensi yang dipilih salah, cukup batalkan pilihan tersebut menggunakan CAD > Build > Undo Build atau dengan menekan tombol escape.
+
+**Tahap 3 - Lintasan/tata letak terowongan**
+
+![Figure from page 366](/images/page-366-img-5.png)
+
+Lintasan/tata letak terowongan kini dapat dipilih:
+
+- profil yang dipilih di atas akan diekstrusi di sepanjang lintasan/tata letak
+
+- lintasan/tata letak dapat dipilih dengan cara yang serupa dengan memilih garis bantu CAD > Build > Construction Lines
+
+- sebagai alternatif, lintasan/tata letak dapat dipilih di sepanjang sekumpulan garis bantu yang telah didefinisikan sebelumnya
+
+- loop terowongan tertutup dapat diterima
+
+- lintasan terowongan miring dapat diterima
+
+- semua fungsi snap dan build dapat digunakan selama pemilihan profil, termasuk CAD > Build > Offset Remaining
+
+![Figure from page 367](/images/page-367-img-1.png)
+
+![Figure from page 368](/images/page-368-img-1.png)
+
+Di atas pada sisi kiri, dua titik pertama pada lintasan dipilih pada bidang horizontal (miring ke atas atau ke bawah kurang dari 45°), sehingga terowongan diekstrusi sebagai drift horizontal dengan penampang berorientasi vertikal seperti ditunjukkan. Pada sisi kanan, dua titik pertama pada lintasan dipilih pada bidang vertikal (miring ke atas atau ke bawah lebih dari 45°), sehingga terowongan diekstrusi sebagai shaft vertikal dengan penampang berorientasi hampir horizontal seperti ditunjukkan.
+
+Lintasan/tata letak terowongan dianggap selesai ketika salah satu dari dua kondisi berikut terpenuhi:
+
+- pengguna memilih titik terakhir untuk kedua kalinya
+
+- CAD > Build > Tunnel
+
+Setelah selesai, terowongan akan dibangun seperti ditunjukkan di bawah.
+
+![Figure from page 369](/images/page-369-img-1.png)
+
+![Figure from page 370](/images/page-370-img-2.png)
+
+#### Lain-lain
+
+Koordinat sudut dapat diketik dari keyboard
+
+#### CAD > Build > Enter Point
+
+dipilih dengan menggambar bebas, dipilih dari entitas lain (blok lain atau garis bantu), atau didigitalkan
+
+CAD > Digitizer Setup > Activate
+
+Tersedia beragam alat gambar untuk membantu memilih titik dari model secara visual
+
+CAD > Snap
+
+Pemilihan sudut dapat dibatalkan menggunakan
+
+#### CAD > Build > Undo Point
+
+Sudut dapat dipilih ulang menggunakan
+
+CAD > Build > Redo Point
+
+Setelah pembuatan blok selesai, pengguna diminta memasukkan properti blok. Hal ini memungkinkan Anda menentukan berbagai parameter, termasuk warna blok dan urutan penambangan.
+
+![Figure from page 371](/images/page-371-img-2.png)
+
+Block Volume - menampilkan volume blok.
+
+Block Name - menentukan nama deskriptif untuk blok.
+
+Element Type - menentukan jenis elemen batas yang akan digunakan untuk blok.
+
+- Fictitious Force - elemen FF digunakan untuk fitur tiga dimensi seperti galian, zona material alternatif, stope yang ditimbun kembali, dan sebagainya.
+
+- Elemen Inactive dapat digunakan untuk menampilkan fitur yang disertakan hanya untuk keperluan visualisasi dan tidak digunakan dalam analisis tegangan sebenarnya.
+
+Block Colour - menentukan nomor warna yang akan digunakan untuk menampilkan blok.
+
+Menentukan nomor warna yang akan ditetapkan ke setiap tombol. Total 10 warna tersedia untuk ditampilkan. Warna ini diberi nomor berturut-turut
+
+1 sampai 10, 11 sampai 20, 21 sampai 30, dan seterusnya,
+
+sehingga warna yang sama ditampilkan untuk nomor
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33..., dan seterusnya.
+
+Fixed Element Width - menentukan lebar elemen yang ditetapkan pengguna.
+
+Parameter ini dapat digunakan untuk memaksakan diskretisasi seragam pada entitas yang dipilih. Berhati-hatilah secara ekstrem dalam menentukan nilai ini karena nilai yang kecil dapat dengan mudah menyebabkan ukuran masalah yang sangat besar.
+
+Secara umum, opsi ini sebaiknya tidak digunakan (tidak dicentang) dan diskretisasi sebaiknya diserahkan pada parameter _AL_ dan _AG_ . Kedua parameter ini akan memusatkan elemen hanya pada lokasi tempat hasil analisis diminta sehingga mengoptimalkan penggunaan elemen dan meminimalkan ukuran masalah. Untuk pembahasan lebih lanjut, lihat
+
+#### CAD > Properties Control Parameters
+
+Parameter ini juga dapat digunakan untuk menghindari pembuatan permukaan dengan sisi yang lebih panjang dari nilai ini selama analisis perpotongan. Permukaan mana pun yang panjang sisinya melebihi dimensi ini tidak akan diciutkan (collapse)
+
+#### Analysis > Options > Collapse
+
+Selama proses diskretisasi, permukaan mana pun yang panjang sisinya melebihi dimensi ini akan dibagi lagi untuk mencegah adanya permukaan dengan sisi yang lebih panjang dari nilai ini.
+
+Untuk contoh penggunaan parameter ini, lihat Contoh penambangan tabular
+
+Matl_Code LERD/MStep - menentukan kode material yang akan disubstitusikan ke dalam blok untuk perhitungan LERD/LSS.
+
+Kotak pertama untuk kode material.
+
+Kotak kedua untuk menentukan nomor tahap penambangan saat perhitungan dilakukan. Jika kotak ini dikosongkan, perhitungan LERD akan dilakukan untuk semua tahap.
+
+#### Analysis > Options > LERD/LSS.
+
+- Mining Step n - menentukan kode material yang akan digunakan untuk blok ini pada tahap penambangan n. Pada contoh di atas, blok tidak ada pada tahap 1, diberi material #2 (bijih) pada tahap 2, digali pada tahap 3 (kode material 0 berarti digali), dan akhirnya pada tahap 4 material #5 (timbunan kembali) dimasukkan. Jika Anda menggunakan nomor material positif, material ditempatkan ke dalam blok pada keadaan tegangan awal yang ditentukan, lalu dibiarkan berdeformasi sesuai properti elastis/plastis yang Anda tetapkan untuk nomor material tersebut. Jika Anda menggunakan nomor material negatif, material ditempatkan ke dalam blok pada keadaan tegangan awal yang ditentukan, tetapi keadaan tegangan dipertahankan pada nilai tersebut terlepas dari deformasi, sehingga menyediakan kondisi batas tegangan.
+
+Generate Separate Loop Blocks - Anda dapat menentukan apakah antarmuka dibuat di antara setiap blok sehingga setiap blok dapat diperlakukan sebagai satu unit penambangan terpisah (seperti ditunjukkan di bawah). Jika opsi ini tidak ditentukan, satu blok besar yang akan dibuat.
+
+![Figure from page 373](/images/page-373-img-1.png)
+
+More Steps - memungkinkan penentuan tahap penambangan tambahan.
+
+Clear All Steps - menghapus semua tahap penambangan (1-100).
+
+Undo - membatalkan pemilihan titik terakhir yang dimasukkan dan kembali ke rutin pembuatan terowongan
+
+#### CAD > Build > Undo Point
+
+Copy From… - memungkinkan Anda memilih blok lain untuk menyalin properti entitas darinya.
+
+Mesh - membangun blok dengan permukaan yang dibagi menjadi bagian lebih kecil pada jarak grid blok yang ditentukan.
+
+Build - menyelesaikan pembuatan blok dan memasukkan blok ke dalam basis data model.
+
+Setelah Anda menyelesaikan operasi ini, Anda memiliki satu kesempatan terakhir untuk membatalkannya dan menghapus blok ini dari basis data model dengan memilih
+
+#### CAD > Build > Undo Build
+
+Cancel membatalkan pembuatan blok.
+
+Catatan:
+
+Nomor warna yang berbeda sebaiknya digunakan untuk merepresentasikan pengelompokan logis blok (misalnya untuk level, penampang, atau unit penambangan logis seperti pengembangan, stoping, dan sebagainya). Warna ini dapat ditentukan pengguna
+
+#### Tools > Custom Colours
+
+Blok mana pun dengan nomor warna yang sama akan otomatis digabungkan oleh Map3D menjadi satu bentuk kompleks.
+
+Karena mudah untuk menampilkan atau menyembunyikan nomor warna blok tertentu
+
+#### View > Hide Block Colours
+
+Hal ini menyediakan metode yang efisien untuk bekerja dengan data model yang kompleks.
+
+Untuk pembahasan aspek pembuatan model, lihat:
+
+#### Pembuatan dan Pengeditan Model
+
+Untuk tutorial pembuatan model, lihat:
+
+Tutorial Pembuatan Model
+
+Menekan spasi akan otomatis mengaktifkan fungsi build terakhir yang digunakan.
+
+## 5.5.1.5 Grid Plane
+
+Membangun bidang grid. Hasil analisis (tegangan, regangan, dan perpindahan) dihitung pada bidang grid ini. Setiap bidang grid akan dibagi lagi pada tahap program selanjutnya.
+
+This function uses the same construction functionality as CAD > Build > DDLoop
+
+CAD > Build > Grid Line.
+
+Perhatikan bahwa grid garis dapat dibuat menggunakan
+
+![Figure from page 374](/images/page-374-img-18.png)
+
+Saat rutin dijalankan, pengguna diminta memilih loop tertutup berisi sudut yang mendefinisikan keliling bidang grid. Bidang grid dianggap selesai ketika sudut terakhir yang dipilih sama dengan sudut pertama, atau pengguna memilih tombol bilah alat build GPlane
+
+CAD > Build > Grid Plane
+
+**Snap > Trace**
+
+Titik individual dapat dipilih satu per satu, atau semua titik di sepanjang satu segmen garis bantu dapat dipilih menggunakan fungsi snap CAD > Snap > Trace CLoop.
+
+#### Snap > Win
+
+Titik individual dapat dipilih satu per satu, atau semua titik di sepanjang beberapa garis bantu dapat
+
+dipilih menggunakan fungsi snap CAD > Snap > Window.
+
+![Figure from page 375](/images/page-375-img-3.png)
+
+Setelah sedikitnya dua titik dimasukkan, titik yang tersisa dapat dihasilkan dengan mengoffset
+
+#### CAD > Build > Offset Remaining
+
+Koordinat sudut dapat diketik dari keyboard
+
+#### CAD > Build > Enter Point
+
+dipilih dengan menggambar bebas, dipilih dari entitas lain (blok lain atau garis bantu), atau didigitalkan
+
+#### CAD > Digitizer Setup > Activate
+
+Tersedia beragam alat gambar untuk membantu memilih titik dari model secara visual
+
+#### CAD > Snap
+
+Pemilihan sudut dapat dibatalkan menggunakan
+
+#### CAD > Build > Undo Point
+
+Sudut dapat dipilih ulang menggunakan
+
+#### CAD > Build > Redo Point
+
+Setelah pembuatan bidang grid selesai, pengguna diminta memasukkan properti. Hal ini memungkinkan Anda menentukan nama untuk bidang grid.
+
+![Figure from page 375](/images/page-375-img-23.png)
+
+Name - menentukan nama deskriptif untuk grid.
+
+Grid Type - menentukan apakah grid akan aktif (digunakan dalam analisis tegangan) atau tidak aktif (tidak digunakan dalam analisis tegangan).
+
+Fixed Grid Spacing - menentukan jarak grid yang ditetapkan pengguna.
+
+Parameter ini dapat digunakan untuk memaksakan diskretisasi seragam pada grid yang dipilih. Berhati-hatilah secara ekstrem dalam menentukan nilai ini karena nilai yang kecil dapat dengan mudah menyebabkan ukuran masalah yang sangat besar.
+
+Secara umum, opsi ini sebaiknya tidak digunakan (tidak dicentang) dan diskretisasi sebaiknya diserahkan pada parameter _AG_ . Parameter ini akan memusatkan elemen hanya pada lokasi tempat hasil analisis diminta sehingga mengoptimalkan penggunaan elemen dan meminimalkan ukuran masalah.
+
+#### CAD > Properties Control Parameters
+
+Create Zone Blocks - jika Anda membangun bidang grid multi-loop, Anda dapat menentukan apakah antarmuka dibuat di antara setiap sub-bagian sehingga setiap sub-bagian dapat diperlakukan sebagai kelompok GPlane terpisah. Setiap sub-bagian ini akan diberi nomor warna yang berbeda agar mudah disembunyikan/ditampilkan saat melihat menggunakan Hide Grid Colours. Jika opsi ini tidak ditentukan, satu kelompok besar GPlane yang akan dibuat.
+
+Undo - membatalkan pemilihan titik terakhir yang dimasukkan dan kembali ke rutin pembuatan grid
+
+#### CAD > Build > Undo Point
+
+Build - menyelesaikan pembuatan grid dan memasukkan grid ke dalam basis data model.
+
+Setelah Anda menyelesaikan operasi ini, Anda memiliki satu kesempatan terakhir untuk membatalkannya dan menghapus grid ini dari basis data model dengan memilih
+
+#### CAD > Build > Undo Build
+
+Cancel - membatalkan pembuatan grid.
+
+Untuk contoh penggunaan bidang grid titik medan, lihat:
+
+#### Tutorial Pembuatan Model
+
+Menekan spasi akan otomatis mengaktifkan fungsi build terakhir yang digunakan.
+
+## 5.5.1.6 Grid Line
+
+Membangun garis grid. Hasil analisis (tegangan, regangan, dan perpindahan) dihitung pada garis grid ini. Setiap garis grid akan dibagi lagi pada tahap program selanjutnya.
+
+#### CAD > Build > Construction Lines
+
+Fungsi ini menggunakan fungsionalitas pembuatan yang sama dengan
+
+#### CAD > Build > Grid Plane.
+
+Perhatikan bahwa bidang grid dapat dibuat menggunakan
+
+**2**
+
+**1**
+
+Saat rutin dijalankan, pengguna diminta memilih beberapa sudut yang mendefinisikan titik di sepanjang garis grid.
+
+Garis grid dianggap selesai ketika sudut terakhir dipilih dua kali atau pengguna memilih
+
+CAD > Build > Grid Line
+
+![Figure from page 377](/images/page-377-img-2.png)
+
+Setelah titik pertama dimasukkan, titik yang tersisa dapat dihasilkan dengan mengoffset
+
+#### CAD > Build > Offset Remaining
+
+Koordinat sudut dapat diketik dari keyboard
+
+#### CAD > Build > Enter Point
+
+dipilih dengan menggambar bebas, dipilih dari entitas lain (blok lain atau garis bantu), atau didigitalkan
+
+#### CAD > Digitizer Setup > Activate
+
+Tersedia beragam alat gambar untuk membantu memilih titik dari model secara visual
+
+#### CAD > Snap
+
+Pemilihan sudut dapat dibatalkan menggunakan
+
+#### CAD > Build > Undo Point
+
+Sudut dapat dipilih ulang menggunakan
+
+#### CAD > Build > Redo Point
+
+Setelah pembuatan garis grid selesai, pengguna diminta memasukkan properti. Hal ini memungkinkan Anda menentukan nama untuk garis grid.
+
+![Figure from page 377](/images/page-377-img-22.png)
+
+Name - menentukan nama deskriptif untuk grid.
+
+Grid Type - menentukan apakah grid akan aktif (digunakan dalam analisis tegangan) atau tidak aktif (tidak digunakan dalam analisis tegangan).
+
+Fixed Grid Spacing - menentukan jarak grid yang ditetapkan pengguna.
+
+Parameter ini dapat digunakan untuk memaksakan diskretisasi seragam pada grid yang dipilih. Berhati-hatilah secara ekstrem dalam menentukan nilai ini karena nilai yang kecil dapat dengan mudah menyebabkan ukuran masalah yang sangat besar.
+
+Secara umum, opsi ini sebaiknya tidak digunakan (tidak dicentang) dan diskretisasi sebaiknya diserahkan pada parameter _AG_ . Parameter ini akan memusatkan elemen hanya pada lokasi tempat hasil analisis diminta sehingga mengoptimalkan penggunaan elemen dan meminimalkan ukuran masalah.
+
+#### CAD > Properties Control Parameters
+
+Undo - membatalkan pemilihan titik terakhir yang dimasukkan dan kembali ke rutin pembuatan grid
+
+#### CAD > Build > Undo Point
+
+Build - menyelesaikan pembuatan grid dan memasukkan grid ke dalam basis data model.
+
+Setelah Anda menyelesaikan operasi ini, Anda memiliki satu kesempatan terakhir untuk membatalkannya dan menghapus grid ini dari basis data model dengan memilih
+
+#### CAD > Build > Undo Build
+
+Cancel - membatalkan pembuatan grid.
+
+Untuk contoh penggunaan bidang grid titik medan, lihat:
+
+#### Tutorial Pembuatan Model
+
+Menekan spasi akan otomatis mengaktifkan fungsi build terakhir yang digunakan.
+
+## 5.5.1.7 Construction Lines
+
+Membangun garis bantu. Garis ini dimaksudkan untuk merepresentasikan garis besar penambangan dan digunakan sebagai alat bantu untuk membangun model Anda. Garis bantu umumnya didigitalkan dari gambar atau diimpor dari paket CAD lain.
+
+![Figure from page 378](/images/page-378-img-15.png)
+
+Saat rutin dijalankan, pengguna diminta memilih serangkaian sudut yang mendefinisikan keliling zona yang diinginkan. Garis bantu dianggap selesai ketika sudut pertama diulang atau pengguna memilih
+
+CAD > Build > Construction Lines
+
+![Figure from page 378](/images/page-378-img-19.png)
+
+Setelah sedikitnya dua titik dimasukkan, titik yang tersisa dapat dihasilkan dengan mengoffset
+
+#### CAD > Build > Offset Remaining
+
+Koordinat sudut dapat diketik dari keyboard
+
+#### CAD > Build > Enter Point
+
+dipilih dengan menggambar bebas, dipilih dari entitas lain (blok lain atau garis bantu), atau didigitalkan
+
+#### CAD > Digitizer Setup > Activate
+
+Tersedia beragam alat gambar untuk membantu memilih titik dari model secara visual
+
+#### CAD > Snap
+
+Pemilihan sudut dapat dibatalkan menggunakan
+
+#### CAD > Build > Undo Point
+
+Sudut dapat dipilih ulang menggunakan
+
+#### CAD > Build > Redo Point
+
+Setelah pembuatan blok selesai, pengguna diminta memasukkan properti. Hal ini memungkinkan Anda menentukan warna garis bantu.
+
+![Figure from page 379](/images/page-379-img-17.png)
+
+Colour - menentukan nomor warna yang akan digunakan untuk menampilkan garis bantu. Total 10 warna tersedia untuk ditampilkan. Warna ini diberi nomor berturut-turut
+
+1 sampai 10, 11 sampai 20, 21 sampai 30, dan seterusnya,
+
+sehingga warna yang sama ditampilkan untuk nomor
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33..., dan seterusnya.
+
+Undo - membatalkan pemilihan titik terakhir yang dimasukkan dan kembali ke rutin pembuatan garis bantu.
+
+#### CAD > Build > Undo Point
+
+Build - menyelesaikan pembuatan grid dan memasukkan grid ke dalam basis data model.
+
+Setelah Anda menyelesaikan operasi ini, Anda memiliki satu kesempatan terakhir untuk membatalkannya dan menghapus grid ini dari basis data model dengan memilih
+
+#### CAD > Build > Undo Build
+
+Cancel - membatalkan pembuatan garis.
+
+Catatan
+
+Nomor warna yang berbeda sebaiknya digunakan untuk merepresentasikan pengelompokan logis garis bantu (misalnya untuk level, penampang, atau unit penambangan logis seperti pengembangan, stoping, dan sebagainya). Warna ini dapat ditentukan pengguna
+
+#### Tools > Custom Colours
+
+Karena mudah untuk menampilkan atau menyembunyikan nomor warna garis bantu tertentu
+
+#### View > Hide Block Colours
+
+Hal ini menyediakan metode yang efisien untuk bekerja dengan data garis bantu yang kompleks.
+
+Untuk contoh penggunaan garis bantu dalam pembuatan model, lihat:
+
+#### Tutorial Pembuatan Model
+
+Menekan spasi akan otomatis mengaktifkan fungsi build terakhir yang digunakan.
+
+## 5.5.1.8 Enter Point
+
+Koordinat sudut dapat diketik dari keyboard selama pembuatan entitas berikut:
+
+#### CAD > Build > Block
+
+CAD > Build > FF Loop
+
+CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+#### CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+![Figure from page 380](/images/page-380-img-26.png)
+
+X, Y and Z – coordinate menentukan koordinat titik.
+
+Pick - mengaktifkan crosshairs kursor sehingga titik dapat dipilih secara interaktif dari model.
+
+Untuk membantu memilih titik dari model secara visual, semua fungsi snap tersedia.
+
+#### CAD > Snap
+
+Setelah dipilih, koordinat titik ditampilkan pada kotak dialog.
+
+## 5.5.1.9 Extrude/Offset Remaining
+
+Mengekstrusi entitas yang sebagian telah dibangun untuk membantu menghasilkan titik yang tersisa selama pembuatan entitas berikut:
+
+#### CAD > Build > Block
+
+CAD > Build > FF Loop
+
+CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+![Figure from page 83](/images/page-83-img-1.png)
+
+X, Y and Z – offset menentukan komponen vektor offset. Semua entitas yang dipilih akan dipindahkan sejauh nilai ini.
+
+Pick - mengaktifkan crosshairs kursor sehingga vektor offset dapat dipilih secara interaktif dari model. Hal ini mengharuskan Anda memilih dua titik untuk mendefinisikan vektor ini.
+
+Length, Plunge and Direction - menentukan komponen vektor offset. Semua entitas yang dipilih akan dipindahkan sejauh nilai ini.
+
+Norm - mengaktifkan kursor sehingga permukaan yang menjadi acuan normal vektor offset dapat dipilih secara interaktif. Hal ini mengharuskan Anda memilih dua titik untuk mendefinisikan vektor ini. Setelah dipilih, komponen vektor offset ditampilkan pada kotak dialog.
+
+Untuk membantu memilih titik dari model secara visual, semua fungsi snap tersedia.
+
+#### CAD > Snap
+
+Setelah dipilih, komponen vektor offset ditampilkan pada kotak dialog.
+
+![Figure from page 382](/images/page-382-img-8.png)
+
+Misalnya, jika Anda telah membangun dasar blok 3D (titik 1, 2, 3 dan 4) dan ingin menghasilkan titik yang tersisa (5, 6, 7 dan 8) pada ketinggian satu meter di atas dasar, Anda cukup memasukkan vektor offset sebagai (0,0,1).
+
+![Figure from page 382](/images/page-382-img-10.png)
+
+Perhatikan bahwa blok bervolume nol dapat dibuat, misalnya dengan menentukan vektor offset berpanjang nol. Hal ini memungkinkan pengguna membuat permukaan FF individual jika diinginkan. Meskipun diperbolehkan, hal ini tidak direkomendasikan karena dapat menyebabkan volume yang tidak tertutup.
+
+## 5.5.1.10 Undo Point
+
+Selama pembuatan blok, titik dipilih secara berurutan. Hal ini memungkinkan pemilihan titik dibatalkan selama pembuatan entitas berikut:
+
+CAD > Build > Block
+
+CAD > Build > FF Loop
+
+CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 116](/images/page-116-img-10.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+Titik yang pemilihannya dibatalkan dapat dipilih ulang menggunakan
+
+#### CAD > Build > Redo Point
+
+Setelah Anda menyelesaikan pembuatan blok, Anda dapat membatalkannya dan menghapus blok ini dari basis data model dengan memilih (10 tingkat undo/redo didukung)
+
+#### CAD > Build > Undo Build
+
+Anda kemudian dapat mengulang pembuatan blok. Hal ini memungkinkan Anda mengulangi operasi meshing percobaan apa pun.
+
+CAD > Build > Undo Redo
+
+## 5.5.1.11 Redo Point
+
+Selama pembuatan blok, titik dipilih secara berurutan. Hal ini memungkinkan titik yang pemilihannya telah dibatalkan untuk dipilih ulang selama pembuatan entitas berikut:
+
+#### CAD > Build > Block
+
+#### CAD > Build > FF Loop
+
+#### CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 116](/images/page-116-img-10.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+CAD > Build > Construction Lines
+
+Pemilihan titik dapat dibatalkan menggunakan
+
+#### CAD > Build > Undo Point
+
+Setelah Anda menyelesaikan pembuatan blok, Anda dapat membatalkannya dan menghapus blok ini dari basis data model dengan memilih (10 tingkat undo/redo didukung)
+
+#### CAD > Build > Undo Build
+
+Anda kemudian dapat mengulang pembuatan blok. Hal ini memungkinkan Anda mengulangi operasi meshing percobaan apa pun.
+
+CAD > Build > Undo Redo
+
+## 5.5.1.12 Undo Build
+
+Selama pembuatan blok, titik dipilih secara berurutan. Hal ini memungkinkan pemilihan titik dibatalkan selama pembuatan entitas berikut:
+
+CAD > Build > Block
+
+CAD > Build > FF Loop
+
+#### CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+Titik yang pemilihannya dibatalkan dapat dipilih ulang menggunakan
+
+#### CAD > Build > Redo Point
+
+Setelah Anda menyelesaikan pembuatan blok, Anda dapat membatalkannya dan menghapus blok ini dari basis data model dengan memilih (10 tingkat undo/redo didukung)
+
+#### CAD > Build > Undo Build
+
+Anda kemudian dapat mengulang pembuatan blok. Hal ini memungkinkan Anda mengulangi operasi meshing percobaan apa pun.
+
+#### CAD > Build > Undo Redo
+
+## 5.5.1.13 Redo Build
+
+Selama pembuatan blok, titik dipilih secara berurutan. Hal ini memungkinkan titik yang pemilihannya telah dibatalkan untuk dipilih ulang selama pembuatan entitas berikut:
+
+#### CAD > Build > Block
+
+CAD > Build > FF Loop
+
+CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+Pemilihan titik dapat dibatalkan menggunakan
+
+CAD > Build > Undo Point
+
+Setelah Anda menyelesaikan pembuatan blok, Anda dapat membatalkannya dan menghapus blok ini dari basis data model dengan memilih (10 tingkat undo/redo didukung)
+
+#### CAD > Build > Undo Build
+
+Anda kemudian dapat mengulang pembuatan blok. Hal ini memungkinkan Anda mengulangi operasi meshing percobaan apa pun.
+
+CAD > Build > Undo Redo

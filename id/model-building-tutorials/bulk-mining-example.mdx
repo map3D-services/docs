@@ -1,0 +1,471 @@
+---
+title: "Contoh penambangan bulk"
+---
+
+Untuk mendemonstrasikan pembuatan model menggunakan denah tambang yang didigitalkan, mari kita bangun geometri penambangan bulk VRM sederhana.
+
+Garis bantu digunakan untuk menentukan lokasi rinci fitur bawah tanah seperti galian, kontak, struktur, dan sebagainya. Model Map3D biasanya dibangun di atas data garis bantu ini.
+
+Denah tambang telah didigitalkan sebelumnya menggunakan Map3D
+
+#### CAD > Digitizer Setup
+
+atau program CAD lainnya. Denah ini dapat disimpan dalam salah satu format berikut:
+
+Format file titik (Point) adalah file data ASCII universal dengan ekstensi ".PNT". Format ini berguna untuk bertukar data garis bantu mentah dengan perangkat lunak CAD lain.
+
+Format AutoCAD-DXF adalah file pertukaran gambar yang populer dengan ekstensi ".DXF". Format ini berguna untuk bertukar data garis bantu dengan perangkat lunak CAD lain.
+
+Kita ingin memulai dari awal, sehingga kita akan memilih
+
+#### File > New (Model)
+
+Sebelum memulai, perhatikan bahwa pengguna dapat mengarahkan kursor ke tombol mana pun untuk menampilkan tooltip yang menjelaskan fungsi tombol tersebut. Selain itu, pengguna dapat mengeklik kanan pada item mana pun untuk memperoleh bantuan rinci tentang fungsi tersebut.
+
+#### Mengimpor denah tambang yang didigitalkan
+
+Pertama, kita harus membuka file yang berisi denah tambang yang didigitalkan. Hal ini dilakukan menggunakan
+
+#### File > Open (Construction Lines)
+
+Dalam kasus ini, garis bantu telah disimpan dalam format DXF, jadi ubah "Files of Type" menjadi *.dxf
+
+File "BULK.dxf" disertakan dalam instalasi Map3D dan seharusnya tersedia untuk diimpor.
+
+![Figure from page 102](/images/page-102-img-12.png)
+
+Drift akses berukuran sekitar lebar 5m dan tinggi 5m, dan jarak antarlevel adalah 25m.
+
+#### Mengatur ulang posisi tampilan
+
+Selama pembuatan blok atau kapan saja, pengguna bebas mengatur ulang posisi (menggeser, memutar, atau men-zoom) geometri agar visualisasi lebih mudah. Hal ini dapat dilakukan dengan mudah melalui beberapa cara (lihat Rotating the Model dan Translating the Model). Cara termudah untuk memutar adalah dengan menahan tombol kiri mouse sambil menyeret kursor melintasi layar. Pergeseran dilakukan dengan menahan tombol kanan mouse. Model dapat diperbesar atau diperkecil dengan menahan kedua tombol mouse.
+
+Atur posisi tampilan sehingga garis bantu terlihat jelas.
+
+#### Membangun drift akses footwall dan crosscut
+
+Ada banyak metode yang dapat digunakan untuk membangun entitas ini. Dalam tutorial ini, beberapa teknik berbeda akan didemonstrasikan.
+
+#### Membangun blok satu per satu
+
+Pendekatan paling sederhana (meskipun paling memakan waktu) adalah membangun serangkaian blok bersudut 8 satu per satu.
+
+![Figure from page 103](/images/page-103-img-10.png)
+
+Untuk membangun blok pertama, gunakan CAD > Build > FFLoop. Fungsi ini dapat dipilih dari bilah alat CAD sebagai berikut (aktifkan bilah alat CAD jika tidak terlihat menggunakan Tools > CAD Toolbar):
+
+Pilih CAD > Build dari bilah alat CAD
+
+Anda akan melihat submenu fungsi build
+
+Sekarang pilih
+
+#### CAD > Build > FFLoop
+
+Karena kita ingin melakukan snap ke garis bantu, kita harus mengatur mode snap. Hal ini dilakukan menggunakan CAD > Snap > Nearest Edge. Fungsi ini dapat dipilih dari bilah alat Build Entity
+
+![Figure from page 104](/images/page-104-img-2.png)
+
+Untuk mengaktifkan snap tepi terdekat, pilih
+
+#### CAD > Snap > Nearest Edge
+
+(hal ini hanya perlu dilakukan jika tombol snap tepi terdekat belum disorot).
+
+Dalam mode ini, kotak pilih (pick-box) akan ditampilkan pada perpotongan garis silang kursor.
+
+**Titik terdekat pada tepi ini akan dipilih**
+
+Meskipun koordinat posisi kursor saat ini ditunjukkan pada bilah status, jika kotak pilih berada di atas sudut garis bantu, sudut tersebut akan dipilih; jika tidak, titik terdekat pada tepi garis bantu di bawah kotak pilih yang akan dipilih. Dalam kedua kasus, ketiga nilai koordinat (x, y, dan z) ditentukan secara unik.
+
+Anda akan melihat bahwa rutin pembuatan FFLoop meminta Anda memasukkan sudut pertama blok pada bilah status
+
+Input: Select Point 1
+
+![Figure from page 105](/images/page-105-img-1.png)
+
+Gerakkan kursor hingga Anda menemukan titik #1. Pilih titik ini dengan mengeklik tombol kiri mouse satu kali.
+
+Anda sekarang akan diminta memilih sudut blok berikutnya
+
+#### Input: Select Point 2
+
+Saat Anda menggerakkan kursor, Anda akan melihat bahwa bukan hanya lokasi kursor saat ini yang ditunjukkan di sudut kiri bawah tampilan, tetapi juga offset titik saat ini dari titik yang dipilih sebelumnya (yaitu vektor offset dari titik 1 ke titik 2). Pilih titik #2. Ulangi proses pemilihan ini untuk titik #3 dan #4.
+
+Jika Anda memilih lokasi yang salah untuk suatu titik, cukup batalkan pilihan tersebut menggunakan tombol undo
+
+CAD > Build > Undo Point lalu coba lagi.
+
+Terakhir, pilih ulang titik pertama (yaitu titik #1).
+
+Setelah titik pertama dipilih ulang, dasar blok telah terbentuk sepenuhnya. Anda akan melihat pesan
+
+Loop complete: Start next loop.
+
+Untuk menyelesaikan pembuatan blok, kita akan menghasilkan 4 titik sisanya dari 4 sudut pertama dengan menambahkan offset pada titik-titik tersebut. Untuk menggunakan prosedur ini, pilih fungsi offset dari bilah alat Build Entity
+
+#### CAD > Build > Extrude/Offset Remaining
+
+Anda akan diminta memasukkan vektor offset ini sebagai berikut
+
+![Figure from page 106](/images/page-106-img-1.png)
+
+Masukkan offset sebagai:
+
+X-offset > 0 Y-offset > 0 Z-offset > 5
+
+Titik 5, 6, 7, dan 8 akan dihasilkan masing-masing dari titik 1, 2, 3, dan 4 dengan menambahkan nilai offset pada koordinatnya.
+
+![Figure from page 106](/images/page-106-img-5.png)
+
+Setelah pembuatan blok selesai, Anda akan otomatis diminta memasukkan properti blok ( CAD > Build > FFLoop)
+
+![Figure from page 80](/images/page-80-img-3.png)
+
+Masukkan yang berikut:
+
+Block Name: Intersection Element Type: Fictitious Force Block Colour: 1
+
+Blok interseksi ini harus digali pada tahap penambangan 1. Hal ini ditunjukkan dengan menentukan Mining Step 1: 0
+
+Kita sekarang selesai dan dapat membangun (Build) blok ini dengan menekan tombol
+
+.
+
+![Figure from page 108](/images/page-108-img-1.png)
+
+Dengan mengulangi prosedur pembuatan FFLoop di atas, seluruh level dapat dibangun sebagai serangkaian blok.
+
+#### Membangun blok kompleks
+
+Sekarang mari kita bangun blok dengan bentuk yang lebih kompleks.
+
+![Figure from page 108](/images/page-108-img-5.png)
+
+Hal ini dapat dilakukan menggunakan teknik pembuatan FFLoop yang sama seperti dijelaskan di atas, kecuali kita akan memilih semua 14 titik sebagai denah lantai. Setelah titik #14 dipilih, Anda harus memilih ulang titik #1 untuk menyelesaikan dasar blok. Anda akan melihat pesan
+
+#### Loop complete: Start next loop.
+
+Untuk menyelesaikan pembuatan blok, pilih fungsi offset dari bilah alat build entity seperti sebelumnya.
+
+#### CAD > Build > Extrude/Offset Remaining
+
+Prosedur pembuatan ini akan menghasilkan satu blok kontinu yang besar yang mencakup seluruh denah lantai. Jika diinginkan, pengguna dapat membangun satu blok menggunakan urutan titik 1-2-3-4-5-6-9-10-13-14-1 untuk membangun drive hangingwall, lalu 13-10-11-12 dan 9-6-7-8 untuk membangun crosscut sebagai blok terpisah. Prosedur terakhir ini lebih disarankan jika crosscut akan digali pada tahap penambangan yang berbeda dari drive hangingwall.
+
+Sekarang bangun drift akses pada level bawah menggunakan prosedur yang sama.
+
+#### Membangun panel VRM
+
+Panel VRM sekarang dapat dibangun. Panel ini akan dibangun menggunakan blok FFLoop dengan 8 sudut.
+
+![Figure from page 109](/images/page-109-img-9.png)
+
+Untuk mulai membangun, pilih
+
+#### CAD > Build > FFLoop
+
+Karena kita ingin melakukan snap ke sudut blok yang telah dibangun sebelumnya, kita harus mengatur mode snap ke CAD > Snap > Nearest Corner. Fungsi ini dapat dipilih dari bilah alat Build Entity
+
+![Figure from page 109](/images/page-109-img-14.png)
+
+Untuk mengaktifkan snap sudut terdekat, pilih
+
+#### CAD > Snap > Nearest Corner
+
+(hal ini hanya perlu dilakukan jika tombol snap sudut terdekat belum disorot).
+
+![Figure from page 109](/images/page-109-img-19.png)
+
+Dalam mode snap sudut, kotak pilih (pick-box) akan ditampilkan pada perpotongan garis silang kursor. Sudut terdekat pada entitas atau garis bantu di bawah kotak pilih akan dipilih (di-snap), sehingga ketiga nilai koordinat (x, y, dan z) ditentukan secara unik.
+
+Sebenarnya kita juga dapat menggunakan mode snap tepi di sini
+
+#### CAD > Snap > Nearest Edge
+
+karena sudut blok tetap akan dipilih (selama sudut tersebut berada di dalam kotak pilih). Namun, menggunakan snap sudut memungkinkan kita lebih longgar dalam pemilihan karena hanya sudut yang akan dipilih.
+
+Pilih 4 titik pertama seperti ditunjukkan di bawah. Ingat untuk memilih ulang titik #1 untuk menyelesaikan loop denah lantai.
+
+![Figure from page 110](/images/page-110-img-7.png)
+
+Untuk memilih titik 5 hingga 8, kita perlu memutar model sehingga kita melihat ke atas dari bawah. Hal ini mudah dilakukan dengan menahan tombol kiri mouse sambil menyeret kursor mouse ke atas pada layar.
+
+Pilih titik 5 hingga 8 seperti ditunjukkan di bawah. Ingat untuk memilih ulang titik #5 untuk menyelesaikan loop denah atas.
+
+![Figure from page 111](/images/page-111-img-2.png)
+
+Seperti sebelumnya, Anda akan melihat pesan
+
+Loop complete: Start next loop.
+
+Untuk menyelesaikan pembuatan blok, pilih tombol build dari bilah alat Build Entity
+
+![Figure from page 109](/images/page-109-img-14.png)
+
+Setelah pembuatan blok selesai, Anda akan otomatis diminta memasukkan properti blok ( CAD > Build > FFLoop)
+
+![Figure from page 112](/images/page-112-img-1.png)
+
+Masukkan yang berikut:
+
+Block Name: VRM Panel Element Type: Fictitious Force Block Colour: 4
+
+Kita akan membiarkan blok ini belum digali pada tahap 1 dan digali pada tahap 2. Hal ini ditunjukkan dengan membiarkan
+
+Mining Step 1: (leave this field blank) Mining Step 2: 0
+
+Kita sekarang selesai dan dapat membangun (Build) blok ini. Panel yang bersebelahan dapat dibangun menggunakan prosedur yang sama sehingga menghasilkan geometri akhir.
+
+![Figure from page 113](/images/page-113-img-1.png)
+
+#### Menyimpan geometri
+
+Pada titik ini, kita telah membangun drift akses footwall dan dua panel VRM. Sebelum melanjutkan, sebaiknya simpan model yang sudah dibangun sejauh ini. Untuk melakukannya, pilih
+
+File > Save Model As
+
+Simpan dengan nama "VRM.INP"
+
+#### Membangun bidang grid
+
+Sekarang kita harus memutuskan di mana kita ingin hasil dihitung. Dalam contoh ini, kita tertarik pada tegangan di pilar yang terbentuk di antara dua panel VRM. Oleh karena itu, kita akan menentukan bidang grid mendatar yang melewati tengah ketinggian pilar.
+
+Kita akan menggunakan fungsi snap grid. Fungsi ini dapat diatur sekarang atau setelah kita memulai fungsi build grid plane. Untuk mengaturnya sekarang, pilih tombol dari bilah alat CAD
+
+Karena kita akan menggambar secara bebas (freehand), kita harus mengatur snap grid. Hal ini dilakukan menggunakan CAD > Snap > Rectangular Grid Snap. Fungsi ini dapat dipilih dari bilah alat Snap
+
+Untuk mengaktifkan snap grid, pilih
+
+#### CAD > Snap > Rectangular Grid Snap
+
+(hal ini hanya perlu dilakukan jika tombol snap grid belum disorot).
+
+Koordinat posisi kursor saat ini ditunjukkan pada bilah status. Anda akan melihat bahwa nilai x dan y berubah saat Anda menggerakkan kursor, tetapi nilai z tidak. Untuk mengatur nilai z saat ini, klik CAD > Snap > Cursor/Grid Setup, dan Anda akan diminta sebagai berikut:
+
+![Figure from page 78](/images/page-78-img-1.png)
+
+Mari kita pilih lokasi ini secara grafis menggunakan fungsi Pick.
+
+Karena kita ingin dasar snap berada di tengah ketinggian panel VRM, ubah mode snap ke titik tengah garis
+
+#### CAD > Snap > Midpoint of Line
+
+Sebelum melanjutkan, Anda harus memastikan bahwa mode snap yang benar telah diatur, baik dengan memeriksa bahwa item menu CAD > Snap > Midpoint of Line dicentang, maupun tombol snap titik tengah disorot
+
+Pilih Cursor/Snap Base Origin pada tepi vertikal panel VRM.
+
+![Figure from page 115](/images/page-115-img-1.png)
+
+Titik di tengah ketinggian pada tepi ini akan dipilih. Nilai z seharusnya menunjukkan
+
+Z Origin: 1012.5
+
+Kita juga sebaiknya mengatur
+
+Snap Spacing: 10
+
+agar pemilihan titik lebih mudah.
+
+Jika garis silang kursor tidak bergerak pada bidang x-y, pilih tombol
+
+.
+
+Sebelum memulai pembuatan bidang grid, kita sebaiknya terlebih dahulu mengorientasikan ulang geometri ke tampilan denah (plan view). Hal ini dapat dilakukan menggunakan
+
+#### View > View XY Plane
+
+Sekarang mari kita bangun bidang grid.
+
+![Figure from page 116](/images/page-116-img-1.png)
+
+Bidang ini akan dibangun menggunakan bidang dengan 4 sudut. Untuk membangun bidang ini, pilih fungsi menu pembuatan grid
+
+#### CAD > Build > Grid Plane
+
+Fungsi ini juga dapat dipilih dari bilah alat CAD sebagai berikut:
+
+Pilih CAD > Build dari bilah alat CAD
+
+Anda akan melihat submenu fungsi build
+
+Sekarang pilih
+
+![Figure from page 116](/images/page-116-img-10.png)
+
+#### CAD > Build > Grid Plane
+
+Karena kita akan menggambar secara bebas (freehand), kita harus memastikan bahwa CAD > Snap > Rectangular Grid Snap aktif. Fungsi ini dapat dipilih dari bilah alat Build Entity
+
+![Figure from page 91](/images/page-91-img-14.png)
+
+Untuk mengaktifkan snap grid, pilih
+
+#### CAD > Snap > Rectangular Grid Snap
+
+(hal ini hanya perlu dilakukan jika tombol snap grid belum disorot).
+
+Anda akan melihat bahwa rutin pembuatan bidang grid meminta Anda memasukkan sudut pertama bidang
+
+Input: Select Point 1
+
+Pilih keempat sudut bidang.
+
+**3**
+
+![Figure from page 117](/images/page-117-img-2.png)
+
+Setelah memilih titik ke-4, Anda akan otomatis diminta menentukan properti bidang grid (
+
+![Figure from page 116](/images/page-116-img-10.png)
+
+#### CAD > Build > Grid Plane).
+
+![Figure from page 117](/images/page-117-img-6.png)
+
+Masukkan Name yang deskriptif untuk bidang grid, pastikan Grid Type adalah Active, dan biarkan kotak Fixed Grid Spacing tidak dicentang.
+
+#### Menentukan properti material untuk massa batuan induk
+
+Sekarang kita harus menentukan properti untuk material induk. Properti ini dimasukkan menggunakan fungsi properti material
+
+#### CAD > Properties > Material Properties
+
+Memilih item ini membuka submenu yang berkaitan dengan pengeditan properti material. Perhatikan bahwa material nomor 1 secara definisi adalah material induk. Nomor material lainnya digunakan untuk menentukan zona
+
+material alternatif seperti bijih, lempung sesar, timbunan kembali, dan sebagainya. Pengguna terlebih dahulu diminta memasukkan nomor material yang akan diedit. Pertama, mari kita tentukan properti untuk material induk
+
+![Figure from page 118](/images/page-118-img-3.png)
+
+Masukkan yang berikut:
+
+Material Name: Sandstone Host Material # : 1 Young's (deformation) Modulus: 60000 MPa Poisson's Ratio: 0.25
+
+Viscous Moduli dapat diatur ke nol karena hanya digunakan untuk mensimulasikan respons rayapan pada analisis non-linear.
+
+Kita ingin menggunakan kriteria Mohr-Coulomb di sini. Untuk itu, atur
+
+Material Type: Mohr-Coulomb UCS: 60 MPa
+
+Parameter kohesi tidak digunakan dalam kasus ini sehingga dapat diatur ke nol.
+
+Friction Angle: 30°
+
+Sudut dilatasi tidak digunakan dalam kasus ini sehingga dapat diatur ke nol.
+
+Kondisi tegangan sebelum penambangan sekarang dapat ditentukan
+
+CAD > Properties > Material Properties > Stress State
+
+![Figure from page 119](/images/page-119-img-1.png)
+
+Kondisi tegangan medan jauh yang sesuai untuk model ini adalah
+
+sa constant:  30 MPa sb constant:  20 MPa sc constant:  20 MPa
+
+Kita akan mengatur variasi tegangan terhadap kedalaman ke nol
+
+Dsa variation:  -0.027 MPa/m Dsb variation:  -0.013 MPa/m Dsc variation:  -0.013 MPa/m
+
+Orientasi tegangan (trend dan penunjaman) juga harus diatur ke nol, sehingga sa dan sb ditentukan sebagai horizontal dan sc sebagai vertikal.
+
+Datum dapat diatur ke 1000 meter untuk menentukan variasi terhadap kedalaman sebagai
+
+s + Ds ( _z_ - _Datum_ )
+
+Dengan definisi ini, tegangan sa sama dengan 30 MPa pada kedalaman z sama dengan 1000m, dan meningkat dengan laju 0.027 MPa/m kedalaman.
+
+#### Menentukan parameter kontrol
+
+Sekarang kita harus menentukan parameter untuk mengendalikan diskretisasi dan penyelesaian model. Parameter ini dimasukkan menggunakan fungsi parameter kontrol
+
+#### CAD > Properties > Control Parameters
+
+Memilih item ini membuka kotak dialog yang berisi item-item terkait parameter kontrol
+
+![Figure from page 120](/images/page-120-img-5.png)
+
+Masukkan yang berikut:
+
+Job Title: VRM Mining
+
+Semua parameter dapat dibiarkan pada nilai defaultnya kecuali toleransi tegangan, panjang elemen, dan jarak grid.
+
+Stress Tolerance: 0.03 MPa
+
+sebaiknya diatur sekitar 0.1% dari kondisi tegangan medan jauh. Hal ini memastikan bahwa selama penyelesaian, tegangan permukaan akan dihitung dengan akurasi numerik 0.03 MPa.
+
+#### Element Length: 10
+
+sebaiknya diatur sama dengan dua kali tinggi drift atau dua kali lebar pilar. Parameter ini digunakan untuk mengendalikan ukuran elemen batas minimum yang akan digunakan pada lokasi dengan urat sempit atau pilar. Hal ini memastikan bahwa masalah yang terbentuk memiliki kondisi yang baik dan mudah diselesaikan.
+
+#### Grid Spacing: 2
+
+sebaiknya diatur sekitar setengah lebar pilar. Parameter ini digunakan untuk mengendalikan ukuran elemen batas minimum dan jarak minimum pada bidang grid yang akan digunakan pada lokasi tempat bidang tersebut melewati atau berpotongan dengan model. Hasil yang akurat dapat diperoleh hingga sedekat setengah jarak ini dari permukaan model. Parameter ini juga memastikan bahwa sejumlah titik tegangan yang cukup akan dihitung di dalam pilar untuk menghasilkan kontur yang halus.
+
+Pengguna bebas memilih nilai jarak grid yang lebih besar. Hal ini akan menghasilkan ukuran masalah yang lebih kecil sehingga waktu proses lebih singkat. Namun, dengan elemen batas yang lebih besar, hasil akan kurang akurat, terutama di dekat permukaan model, dan dengan jarak grid yang lebih lebar, kontur yang halus tidak dapat dihasilkan.
+
+Nilai yang disarankan untuk parameter diskretisasi dan pengelompokan adalah sebagai berikut:
+
+_DON_ =0.5, _DOL_ = _DOC_ =1, _DOE_ = _DOG_ =2 untuk galat 10-20%
+
+_DON_ =0.5, _DOL_ = _DOC_ =2, _DOE_ = _DOG_ =4 untuk galat 5-10% _DON_ =1.0, _DOL_ =DOC=4, _DOE_ = _DOG_ =8 untuk galat &lt; 5%
+
+Hasil analisis kasar direkomendasikan untuk semua masalah kecuali yang memerlukan akurasi lebih tinggi. Pada pengaturan ini, galat numerik 10-20% pada prediksi tegangan dapat diperkirakan. Pengaturan untuk hasil analisis rinci memberikan galat numerik 5-10%. Pengaturan untuk hasil akurasi tinggi memberikan galat numerik kurang dari 5%. Pengguna bebas menentukan pengaturan akurasi yang lebih tinggi untuk parameter ini, tetapi hal ini akan menghasilkan ukuran masalah yang lebih besar sehingga waktu proses lebih lama.
+
+#### Menjalankan analisis Map3D
+
+Pada titik ini, kita telah menyelesaikan pembuatan model dan siap memulai analisis. Jika Anda menggunakan Map3D Fault-Slip, Anda akan memperoleh solusi elastis untuk masalah ini. Jika Anda menggunakan Map3D NonLinear, analisis non-linear lengkap akan dilakukan.
+
+Analisis dijalankan dari menu utama.
+
+![Figure from page 100](/images/page-100-img-6.png)
+
+Anda dapat menjalankan seluruh analisis dengan memilih
+
+#### BEM Analysis
+
+Di sini kita akan melakukannya secara bertahap. Jadi pertama pilih
+
+#### Discretization
+
+Jika Anda telah memodifikasi model dengan cara apa pun sejak terakhir kali menyimpan, Anda akan diminta menyimpan modifikasi tersebut.
+
+Setelah analisis Intersections dan Discretization selesai, pilih
+
+#### Analysis > Graphics
+
+Dalam mode grafis, Anda sebaiknya memilih opsi tampilan terdiskretisasi
+
+#### View > Render > Discretize
+
+Hal ini akan memungkinkan Anda melihat bagaimana permukaan blok telah didiskretisasi menjadi elemen batas. Anda harus mengaktifkan garis tepi (outline) agar dapat melihat elemen individual
+
+#### View > Render > Block Outlines
+
+Untuk melihat bagaimana grid telah didiskretisasi (aktifkan bilah alat Contour jika tidak terlihat menggunakan Tools > CAD Toolbar), Anda harus memilih
+
+#### Plot > Grid Selection > Grid #1
+
+dari bilah alat kontur
+
+Analisis diskretisasi dapat diulang sebanyak yang diinginkan dengan nilai yang berbeda untuk jarak grid serta parameter diskretisasi dan pengelompokan hingga kepadatan elemen batas dan titik grid yang diinginkan tercapai.
+
+Setelah Anda puas, Anda dapat melanjutkan ke BEM Analysis (perakitan matriks dan penyelesaian), dengan memilih
+
+#### Analysis
+
+dari menu utama, lalu memilih
+
+#### BEM Analysis
+
+Setelah analisis selesai, pilih
+
+#### Analysis > Graphics
+
+Dalam mode grafis, Anda dapat membuat kontur parameter apa pun yang diinginkan. Misalnya, untuk menampilkan kontur tegangan utama mayor, pilih
+
+#### Plot > Stress > S1 Major Principal Stress
+
+Hal ini akan menghasilkan plot kontur pada bidang grid.
+
+Interpretasi hasil tidak akan dibahas di sini.

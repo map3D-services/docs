@@ -1,0 +1,45 @@
+---
+title: "Analisis > Opsi > Rayapan"
+---
+
+Lakukan analisis rayapan elasto-visko-plastis.
+
+![Figure from page 485](/images/page-485-img-3.png)
+
+Fitur ini hanya digunakan dalam analisis non-linear (blok 3D FF pada Map3D Non-Linear dan bidang DD pada Map3D Fault-Slip). Model rayapan dapat digunakan hanya sebagai teknik untuk meredam deformasi non-linear atau, jika opsi rayapan ini diaktifkan, untuk simulasi rayapan yang bergantung pada waktu secara riil.
+
+Pada setiap tahap rayapan, kondisi tegangan pada semua elemen yang mengalami luluh (elemen yang tegangannya melebihi kekuatan) dihitung sebagai kekuatan ditambah resistansi rayapan. Hal ini membatasi besar pertambahan rayapan plastis Deplastic pada setiap elemen yang mengalami luluh.
+
+s = _Strength_ + _C_ Deplastic /D _t_
+
+_C_ = _G_ D _t_
+
+Resistansi rayapan ditentukan sebagai koefisien rayapan _C_ dikalikan dengan laju regangan plastis Deplastic /D _t_ . Perhatikan bahwa pengguna harus memilih koefisien rayapan _C_ dan ukuran langkah waktu D _t_, lalu menetapkan hasil bagi keduanya sebagai modulus viskos _G_. Kontribusi pertambahan rayapan terhadap tegangan s adalah tegangan berlebih yang dinyatakan oleh
+
+Ds  = _C_ Deplastic /D _t_
+
+Tegangan berlebih maksimum untuk semua elemen yang mengalami luluh ditunjukkan oleh Plot > Surface Components > Ferr
+
+Jika opsi rayapan ini diaktifkan, Map3D hanya akan menjalankan satu pertambahan rayapan untuk setiap tahap penambangan. Dengan demikian, waktu yang telah berlalu dapat ditentukan sebagai hasil kali nomor langkah waktu saat ini _is_ (Analysis Dialogue) dengan ukuran langkah waktu D _t_ yang ditentukan pengguna.
+
+Total Elapsed Time = _is_ D _t_
+
+Pengguna dapat mengulangi beberapa tahap penambangan tanpa menambahkan penambangan baru, semata-mata agar model mengalami rayapan selama sejumlah tahap yang terkontrol.
+
+Jika opsi rayapan ini tidak diaktifkan, Map3D akan menjalankan pertambahan rayapan sebanyak yang diperlukan untuk menurunkan _fer_ hingga di bawah toleransi tegangan _STOL_, sebelum berpindah ke tahap penambangan berikutnya.
+
+Dalam kedua kasus, regangan plastis akumulatif eplastic ditentukan sebagai jumlah pertambahan rayapan plastis Deplastic untuk semua tahap rayapan.
+
+Topik Terkait:
+
+Plot > Surface Components > DTs Excess Shear Stress
+
+Plot > Surface Components > DEs Incremental Shear Strain
+
+Plot > Surface Components > Ts Shear Stress
+
+Plot > Surface Components > Es Shear Strain
+
+Fungsi ini harus dicentang sebelum menjalankan analisis BEM Map3D.
+
+Analysis > BEM Analysis

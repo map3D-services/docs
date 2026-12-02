@@ -1,0 +1,21 @@
+---
+title: "Analisis > Opsi > Penempatan Regangan Nol"
+---
+
+Gunakan penempatan penyangga dengan regangan nol – selama analisis BEM Map3D.
+
+Opsi ini memungkinkan simulasi elemen penyangga. Saat mensimulasikan sistem penyangga yang kaku, seperti lengkung, rangka baja, tiang penyangga, lapisan penyangga yang tebal, chalk, timbunan kembali yang kuat, dan sebagainya, pergerakan
+
+massa batuan perlu dimodelkan hingga titik penempatan penyangga, kemudian elemen penyangga dimasukkan dalam kondisi bebas tegangan/regangan atau dengan pra-tegangan yang ditentukan. Fitur ini sangat berguna untuk simulasi elemen penyangga struktural dan dapat mengakomodasi penempatan, modifikasi properti, dan pelepasan selanjutnya jika diperlukan. Opsi ini telah diaktifkan untuk digunakan dengan blok 3D FF dan/atau bidang DD.
+
+Untuk mengaktifkan fitur ini, Anda harus terlebih dahulu menggali elemen penyangga yang diinginkan (blok 3D FF atau bidang DD) hingga kondisi pra-tegangan yang diinginkan (gunakan kode material nol untuk tegangan nol atau nomor material negatif untuk kondisi tegangan yang ditentukan), kemudian pada tahap penambangan berikutnya, masukkan material penyangga (gunakan nomor material positif untuk melakukannya). Dengan opsi Analysis > Options > Zero Strain Support Placement dicentang, Map3D melakukan perhitungan yang diperlukan untuk menempatkan elemen penyangga dalam kondisi bebas tegangan/regangan atau dengan pra-tegangan yang ditentukan pada tahap penambangan saat ini. Tindakan menggali hingga kondisi tegangan nol atau tegangan yang ditentukan, diikuti dengan pemasukan material pengganti, memberi sinyal kepada Map3D untuk melakukan perhitungan yang diperlukan.
+
+Tanpa opsi ini, semua material ditempatkan pada kondisi deformasi sebelum penambangan. Hal ini dapat menyebabkan tegangan besar yang keliru, terutama pada elemen penyangga yang kaku.
+
+Catatan:
+
+Fungsi ini harus dicentang sebelum menjalankan analisis BEM Map3D.
+
+Analysis > BEM Analysis
+
+Opsi ini memerlukan perhitungan tambahan sehingga menambah waktu analisis.

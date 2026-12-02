@@ -1,0 +1,79 @@
+---
+title: "Formulasi elemen batas"
+---
+
+Pemodelan numerik adalah upaya untuk mensimulasikan secara matematis cara massa batuan merespons penambangan. Hal ini dilakukan dengan mempertimbangkan pengaruh dari:
+
+- Kondisi pembebanan - Sebelum penambangan, massa batuan dibebani oleh beban tanah penutup dan gaya tektonik.
+
+- Elemen penyangga struktural - Mungkin juga terdapat beban akibat penyangga mekanis, timbunan kembali, pemanasan, dll.
+
+- Geometri - Saat galian dibuat, beban yang sudah ada sebelumnya didistribusikan ulang di sekitar galian dan terkonsentrasi pada abutmen dan pilar. Retas yang kaku dan zona bijih yang lunak juga memengaruhi respons.
+
+- Elastisitas - Pada lokasi tempat tegangan tidak melebihi kekuatan, batuan berdeformasi secara kurang lebih elastis. Ini berarti deformasi relatif kecil besarnya dan sebagian besar dapat pulih.
+
+- Nonlinieritas - Pada lokasi tempat tegangan terkonsentrasi hingga melebihi kekuatan, batuan akan meleleh (yield) akibat beban tersebut dan berdeformasi. Ini berarti deformasi dapat relatif besar dan sebagian besar tidak dapat pulih. Hal ini dapat mencakup pengaruh slip sesar, retak, dan keruntuhan nonlinier 3D secara umum.
+
+#### Bagaimana cara kerja pemodelan numerik?
+
+Pemodelan numerik mencapai simulasi ini dengan menerapkan batasan fisik tertentu tentang bagaimana massa batuan dapat merespons:
+
+**Kesetimbangan** – Gaya yang bekerja harus selalu saling menyeimbangkan di semua lokasi dalam model. Jika Anda memotong sebuah kubus kecil material dan memeriksa tegangan yang bekerja pada kubus tersebut, tegangan-tegangan ini harus berada dalam kesetimbangan.
+
+- ¶sxx /¶ _x_ + ¶txy /¶ _y_ + ¶txz /¶ _z_ + _X_ = 0
+
+- ¶txy /¶ _x_ + ¶syy/¶ _y_ + ¶tyz /¶ _z_ + _Y_ = 0
+
+- ¶txz /¶ _x_ + ¶tyz /¶ _y_ + ¶szz /¶ _z_ + _Z_ = 0
+
+Perhatikan bahwa suku _X_ , _Y_ dan _Z_ mewakili gaya benda (body force) yang dapat digunakan untuk menerapkan berbagai jenis pembebanan medan eksternal. Pembebanan medan tersebut dapat berasal dari pemanasan, tekanan fluida, nonlinieritas material, dll. Selain itu, nilai ini dapat ditentukan dari berbagai bentuk pemantauan in situ, misalnya tekanan fluida (mis. penurunan muka air sumur, bendungan, rekah hidraulik), pemanasan (mis. pemanasan alami, penyimpanan limbah nuklir), deformasi (mis. dipantau dengan ekstensometer), dan aktivitas seismik (mis. penentuan slip sesar atau nonlinieritas material dari data seismik). Suku-suku inilah yang akan digunakan untuk mengintegrasikan pemodelan numerik dengan pemantauan seismik pada Map3Di.
+
+**Kontinuitas** – Dalam kontinum massa batuan, massa material harus tetap terjaga. Material tidak boleh hilang atau tercipta begitu saja.
+
+- ¶²exx /¶ _y_ ² + ¶²eyy/¶ _x_ ² = 2 ¶²exy/¶ _x_ /¶ _y_
+
+- ¶²eyy /¶ _z_ ² + ¶²ezz/¶ _y_ ² = 2 ¶²eyz/¶ _y_ /¶ _z_
+
+- ¶²ezz /¶ _x_ ²  + ¶²exx/¶ _z_ ² = 2 ¶²ezx/¶ _z_ /¶ _x_
+
+- ¶²exx /¶ _y_ /¶ _z_ = ¶/¶ _x ( -_ ¶eyz /¶ _x +_ ¶ezx /¶ _y +_ ¶exy /¶ _z )_
+
+- ¶²eyy/¶ _z_ /¶ _x_ = ¶/¶ _y ( -_ ¶ezx /¶ _y +_ ¶exy/¶ _z +_ ¶eyz /¶ _x )_
+
+- ¶²ezz /¶ _x_ /¶ _y_ = ¶/¶ _z ( -_ ¶exy/¶ _z +_ ¶eyz /¶ _x +_ ¶ezx /¶ _y )_
+
+**Elastisitas** - Pada lokasi tempat tegangan tidak melebihi kekuatan, batuan berdeformasi secara elastis linier: tegangan berubah berbanding lurus dengan regangan elastis.
+
+sxx  = s°xx + [ (1-u) exx + u ( eyy + ezz  ) ] _E_ /[(1+u)(1-2u)] syy = s°yy + [ (1-u) eyy + u ( ezz + exx  ) ] _E_ /[(1+u)(1-2u)] szz  = s°zz  + [ (1-u) ezz  + u ( exx + eyy ) ] _E_ /[(1+u)(1-2u)] txy  = t°xy + exy _E_ /(1+u) tyz  = t°yz + eyz _E_ /(1+u) tzx  = t°zx  + ezx _E_ /(1+u)
+
+Perhatikan bahwa di sinilah tegangan sebelum penambangan atau tegangan medan jauh (s°) dimasukkan ke dalam fisika.
+
+**Nonlinieritas** - Pada lokasi tempat tegangan terkonsentrasi hingga melebihi kekuatan, batuan akan meleleh akibat beban tersebut dan berdeformasi. Semua deformasi dibiarkan berlangsung hingga tegangan berkurang sampai setara dengan kekuatan. Hal ini dapat disertai dilatasi. Hal ini dapat mencakup pengaruh slip sesar, retak, dan keruntuhan nonlinier 3D secara umum.
+
+Perhatikan bahwa persamaan kesetimbangan dan kontinuitas dinyatakan sebagai persamaan diferensial. Untuk menyelesaikannya, persamaan tersebut perlu diintegrasikan pada volume massa batuan sehingga kondisi batas yang sesuai terpenuhi. Ada banyak cara untuk melakukannya. Metode Elemen Batas mengintegrasikan persamaan secara analitis, kemudian menggunakan aproksimasi numerik untuk memenuhi kondisi batas. Metode Elemen Hingga dan Metode Beda Hingga menggunakan skema integrasi numerik untuk mengintegrasikan persamaan diferensial.
+
+Apa pun metode yang digunakan, pada akhirnya semuanya menggunakan semacam aproksimasi numerik dan menghasilkan sekumpulan besar persamaan yang menggambarkan bagaimana berbagai bagian massa batuan saling berinteraksi. Pada BEM, persamaan yang dihasilkan muncul sebagai
+
+ssurface = sfar_field + _M P_
+
+dengan _M_ adalah himpunan persamaan simultan dan _P_ mewakili beban atau deformasi yang perlu diterapkan agar tegangan pada permukaan galian menjadi nol. Ini merupakan deskripsi matematis tentang bagaimana massa batuan merespons. Semua model numerik menggunakan variasi dari pendekatan ini.
+
+Persamaan-persamaan ini perlu diselesaikan secara simultan sehingga kondisi batas terpenuhi. Dengan menyelesaikan persamaan ini di seluruh massa batuan, bersama dengan kondisi pembebanan dan geometri, Anda melakukan "analisis tegangan".
+
+Map3D didasarkan pada Metode Elemen Batas Tak Langsung (Indirect Boundary Element Method) yang sangat efisien (Banerjee dan Butterfield, 1981), dan menggunakan elemen gaya fiktif (fictitious force) dan diskontinuitas perpindahan (displacement discontinuity) secara bersamaan. Elemen batas khusus milik sendiri (proprietary) disertakan untuk versi analisis termal dan nonlinier.
+
+Formulasi Elemen Batas ini menawarkan banyak keunggulan dibandingkan teknik analisis tegangan lainnya. Formulasi Elemen Batas Langsung memerlukan upaya komputasi sekitar dua kali lipat untuk menyusun dan menyelesaikan matriks elemen batas, dibandingkan dengan metode tak langsung yang digunakan pada Map3D.
+
+Teknik pengelompokan (lumping) matriks digunakan untuk mengurangi ukuran matriks, sehingga masalah yang sangat besar (lebih dari 333333 elemen - 1000000 derajat kebebasan) dapat diakomodasi pada platform PC. Tanpa pengelompokan, masalah dengan 64000 elemen akan memerlukan ruang disk 147 GB. Dengan pengelompokan, ukuran ini dapat dikurangi menjadi kurang dari 1 GB. Hal ini memungkinkan pengguna menentukan geometri penambangan yang ada secara rinci, dan menambahkan penambangan baru sesuai kebutuhan. Hal ini sangat mengurangi upaya yang diperlukan untuk menyiapkan dan menjalankan analisis serta memungkinkan seluruh tambang dipertimbangkan bila diperlukan.
+
+Dengan formulasi Elemen Batas, pemodelan dimulai dengan medium elastis homogen tak hingga (massa batuan). Proses pembuatan model terdiri atas pembuatan galian dan penumpangan zona tak homogen (retas, zona bijih, atau zona yielding) serta sesar atau kekar tempat slip dapat terjadi. Karena pemodelan dimulai dengan medium tak hingga, batas medan jauh otomatis terakomodasi.
+
+Hal ini berbeda dengan formulasi domain seperti metode Elemen Hingga atau Beda Hingga, yang dimulai dengan ruang kosong. Pada metode-metode tersebut, pembuatan model terdiri atas perakitan seluruh massa batuan beserta semua komponennya. Elemen harus dirakit hingga batas medan jauh yang berjarak beberapa kali diameter dari galian.
+
+Meskipun formulasi Elemen Hingga dan Beda Hingga sangat berkembang untuk masalah nonlinier seperti plastisitas, aliran panas dan fluida transien, serta simulasi dinamis, formulasi tersebut juga sangat sulit digunakan dan memerlukan waktu proses yang sangat lama. Kesulitan penggunaan berasal dari banyaknya informasi yang diperlukan untuk mendiskretisasi massa batuan induk. Meskipun hal ini dapat diminimalkan dengan penggunaan pembangkit mesh dan grafis front-end yang andal, biaya dan upaya mempelajari antarmuka tersebut lebih besar daripada kemudahan analisis Elemen Batas Map3D.
+
+Perbedaan mendasar ini menjadikan metode elemen batas jauh lebih sesuai dan ekonomis (dalam hal waktu analisis) untuk masalah massa batuan.
+
+Banyak dari anggapan keterbatasan metode elemen batas telah diatasi pada Map3D. Program ini dapat mengakomodasi urutan penambangan multi-tahap dan beberapa zona material dengan properti material dan kondisi tegangan yang berbeda. Zona-zona ini diizinkan berperilaku secara nonlinier. Beberapa bidang sesar yang saling berpotongan dapat slip dan membuka sesuai kekuatan geser yang ditentukan pengguna. Analisis tegangan termal/fluida kondisi tunak dapat disimulasikan.
+
+Teknologi pemodelan solid bawaan membuat pembuatan model menjadi sangat mudah dengan membangun perpotongan yang kompleks secara internal. Rutin diskretisasi yang tertanam di Map3D membebaskan pengguna dari upaya mengoptimalkan penggunaan elemen dengan secara otomatis memusatkannya hanya di tempat hasil diminta. Prosedur pengelompokan internal mengurangi ukuran matriks dan upaya komputasi hingga hampir berbanding linier dengan ukuran masalah.

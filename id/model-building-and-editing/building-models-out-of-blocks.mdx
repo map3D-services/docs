@@ -1,0 +1,21 @@
+---
+title: "Membuat model dari blok"
+---
+
+![Figure from page 45](/images/page-45-img-6.png)
+
+Untuk banyak masalah, detail bentuk permukaan galian yang tepat tidak penting karena yang dicari adalah penilaian stabilitas yang lebih global, seperti kondisi pilar, abutmen, atau dinding gantung. Karena sangat melelahkan untuk mendeskripsikan lokasi dan sambungan setiap permukaan, model Map3D juga dapat dirakit dari blok pembangun tiga dimensi.
+
+CAD > Build > Block
+
+CAD > Build > DD Loop CAD > Build > FF Loop
+
+#### CAD > Build > Tunnel
+
+Blok-blok ini digunakan untuk membangun galian tiga dimensi, zona material alternatif, dan zona yang ditimbun kembali. Blok didefinisikan oleh sisi atas dan sisi bawah, masing-masing dengan 4 sudut. Sudut dapat dimasukkan searah maupun berlawanan arah jarum jam, asalkan sisi atas dan bawah sejajar satu sama lain (yaitu sudut 5 harus berseberangan dengan sudut 1, 2 berseberangan dengan 6, dan seterusnya). Sisi-sisinya tidak harus sejajar maupun planar, dan sudut mana pun dapat diulang untuk mendefinisikan bentuk bersisi 3 dan baji.
+
+Blok-blok ini dapat ditumpuk untuk membuat bentuk galian yang kompleks atau batas zona bijih. Blok saling terhubung dengan berbagi sudut yang sama atau karena saling berpotongan. Sisi yang dimiliki bersama oleh lebih dari satu blok atau yang menembus blok lain dipotong dan dihapus secara otomatis. Volume yang tercakup dalam struktur blok mendefinisikan galian, zona bijih, zona pelelehan, zona timbunan kembali, dan sebagainya.
+
+![Figure from page 46](/images/page-46-img-2.png)
+
+Sebagai ilustrasi, tinjau konfigurasi drawpoint sederhana yang dirakit dari 4 blok. Blok 1 mewakili drift ekstraksi, blok 2 mewakili crosscut, blok 3 mewakili drawpoint, dan blok 4 mewakili stope. Pra-prosesor di Map3D mengidentifikasi sambungan antarblok ini, memotongnya, dan menghapus permukaan yang dimiliki bersama oleh blok yang bersebelahan.

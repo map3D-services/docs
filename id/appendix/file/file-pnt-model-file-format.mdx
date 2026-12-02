@@ -1,0 +1,53 @@
+---
+title: "File > Format File Model PNT"
+---
+
+Format PNT adalah file data ASCII universal dengan ekstensi ".PNT".
+
+Format ini berguna untuk menukar data model mentah dengan perangkat lunak CAD lainnya.
+
+Baris komentar harus diawali dengan tanda bintang "*" pada kolom 1.
+
+Blok FF dan bidang DD Map3D disimpan sebagai serangkaian polyline sebagai berikut:
+
+**x1 y1 z1 3 colour mtype x2 y1 z1 2 x3 y3 z3 2 x4 y4 z4 2 x5 y5 z5 1 x6 y6 z6 1 x7 y7 z7 1 x8 y8 z8 1**
+
+dengan **xi yi zi** menyatakan koordinat setiap titik,
+
+- **3** menunjukkan bahwa titik ini merupakan awal dari polyline baru,
+
+**2** menunjukkan bahwa titik ini merupakan bagian dari dasar blok,
+
+- **1** menunjukkan bahwa titik ini merupakan bagian dari bagian atas blok. Item ini hanya digunakan untuk mendefinisikan bentuk blok 3D.
+
+**colour** menentukan nomor warna yang digunakan untuk menampilkan blok.
+
+Tersedia total 10 warna untuk tampilan.
+
+- Warna-warna ini diberi nomor berturut-turut 1 sampai 10, 11 sampai 20, 21 sampai 30, dan seterusnya, sehingga warna yang sama ditampilkan untuk nomor 1, 11, 21, 31..., 2, 22, 32..., dan seterusnya.
+
+**mtype** menentukan tipe elemen batas yang digunakan untuk blok.
+
+Untuk fitur tiga dimensi seperti galian, zona material alternatif, stope yang ditimbun kembali, dan sebagainya, elemen gaya fiktif (FF) tipe 1 harus digunakan
+
+CAD > Build > Block dan CAD > Build > Block untuk detailnya.
+
+- Elemen diskontinuitas perpindahan (DD) tipe 2 harus digunakan untuk galian penambangan tabular, rekahan, dan bidang sesar
+
+CAD > Build > DDLoop untuk detailnya.
+
+Elemen tidak aktif (98 untuk blok 3D tidak aktif dan 99 untuk bidang DD tidak aktif) dapat digunakan untuk menampilkan fitur yang hanya disertakan untuk keperluan visualisasi dan tidak digunakan dalam analisis tegangan yang sebenarnya.
+
+Polyline tambahan ditentukan dengan mengulangi urutan tersebut (yaitu memulai baris baru dengan angka **3** ).
+
+#### Catatan
+
+Nomor warna yang berbeda sebaiknya digunakan untuk merepresentasikan pengelompokan logis blok (misalnya untuk level, penampang, atau unit penambangan logis yang berbeda seperti pengembangan, stoping, dan sebagainya). Warna-warna ini dapat ditentukan pengguna melalui
+
+#### Tools > Custom Colours
+
+Map3D akan secara otomatis menggabungkan semua blok dengan nomor warna yang sama menjadi satu bentuk kompleks.
+
+Karena tampilan nomor warna blok tertentu mudah diaktifkan dan dinonaktifkan, hal ini menjadi cara yang efisien untuk bekerja dengan data model yang kompleks
+
+#### View > Hide Block Colours

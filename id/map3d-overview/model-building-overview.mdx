@@ -1,0 +1,31 @@
+---
+title: "Gambaran umum pembuatan model"
+---
+
+Map3D didasarkan pada formulasi elemen batas. Dengan metode ini, proses dimulai dengan medium elastis homogen tak hingga (massa batuan). Proses pembuatan model terdiri dari pembuatan galian dan penumpangan zona tak homogen (retas, zona bijih, atau zona luluh) serta sesar atau kekar apa pun yang dapat mengalami slip. Karena proses dimulai dengan medium tak hingga, batas medan jauh secara otomatis terakomodasi.
+
+Hal ini berbeda dengan formulasi domain seperti metode elemen hingga atau metode beda hingga, yang dimulai dengan ruang kosong. Pada metode-metode tersebut, pembuatan model berarti merakit seluruh massa batuan beserta semua komponennya. Elemen harus dirakit hingga batas medan jauh yang berjarak beberapa kali diameter dari galian.
+
+Perbedaan mendasar ini membuat metode elemen batas jauh lebih sesuai dan ekonomis (dalam hal waktu analisis) untuk masalah massa batuan.
+
+Map3D menyediakan beberapa tipe elemen batas:
+
+Elemen gaya fiktif (FF) digunakan untuk menentukan lokasi permukaan galian dan batas antarwilayah dengan properti material yang berbeda.
+
+Elemen diskontinuitas perpindahan (DD) digunakan untuk menentukan lokasi kekar, sesar, rekahan, dinding tambang terbuka, dan permukaan tanah. Elemen-elemen ini dapat memotong galian di lokasi mana pun karena Map3D membangun perpotongan tepi secara internal.
+
+Elemen tidak aktif digunakan untuk membuat permukaan galian yang dapat ditampilkan tetapi tidak digunakan dalam analisis tegangan.
+
+Elemen batas proprietari khusus disertakan untuk versi analisis termal dan nonlinear.
+
+#### Formulasi Elemen Batas
+
+Tujuan pembuatan model adalah membuat serangkaian bidang permukaan yang jika digabungkan membentuk kulit kontinu yang mulus dan tidak tumpang tindih, yang menggambarkan lokasi galian, batas wilayah dengan modulus yang berbeda, sesar, dan sebagainya. Permukaan ini harus dibagi lagi menjadi elemen batas yang lebih kecil, tempat fungsi pengaruh sebenarnya dievaluasi dan diselesaikan. Pendekatan ini disebut pemodelan permukaan.
+
+Pengguna bebas membuat model permukaan dan memberikan data masukan dasar ini ke Map3D. Pendekatan ini ideal untuk menggambarkan garis bentuk bijih atau model as-built, tetapi terbukti membosankan dan rawan kesalahan saat menyusun tata letak tambang. Untuk menyederhanakan pembuatan model, program ini dilengkapi prapemroses canggih yang dapat menerima dan memanipulasi entitas tiga dimensi tingkat tinggi. Pendekatan ini disebut pemodelan solid.
+
+Pemodelan solid memungkinkan pengguna membuat model menggunakan serangkaian blok bangun tiga dimensi. Blok-blok ini, yang dapat berbentuk dan berukuran apa pun, digunakan untuk membangun galian dan akses, serta untuk mendefinisikan zona tak homogen (zona bijih, retas, dan zona luluh).
+
+Program secara otomatis membangun perpotongan antara galian, sesar, dan beberapa zona material. Dengan menggabungkan kemampuan ini dengan operasi Boolean bawaan, urutan penambangan multitahap yang kompleks dapat dibuat dengan mudah. Map3D membuat deskripsi permukaan yang diperlukan dan secara otomatis mendiskretisasi permukaan tersebut menjadi elemen untuk analisis tegangan elemen batas.
+
+#### Prediksi Respons Massa Batuan Menggunakan Pemodelan Numerik

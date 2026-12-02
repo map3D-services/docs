@@ -1,0 +1,619 @@
+---
+title: "Sketsa tangan bebas - penambangan ruang dan pilar"
+---
+
+![Figure from page 76](/images/page-76-img-2.png)
+
+Untuk mendemonstrasikan teknik sketsa tangan bebas, mari kita mulai dengan membuat geometri sederhana penambangan batubara sistem ruang dan pilar. Jalan tambang (roadway) berukuran lebar 2m dan tinggi 2m, sedangkan pilar batubara berukuran 6m ke arah Timur dan 4m ke arah Barat.
+
+Kita ingin memulai dari kondisi kosong, jadi kita akan memilih
+
+File > New Model
+
+Sebelum memulai, perhatikan bahwa pengguna dapat mengarahkan kursor ke tombol mana pun untuk menampilkan tooltip yang menjelaskan fungsi tombol tersebut. Selain itu, pengguna dapat mengeklik kanan pada item mana pun untuk mendapatkan bantuan terperinci mengenai fungsi tersebut.
+
+#### Membuat persimpangan
+
+![Figure from page 77](/images/page-77-img-3.png)
+
+Pertama, mari kita buat sebuah persimpangan. Persimpangan ini akan dibuat menggunakan blok dengan 8 sudut. Untuk membuat blok pertama, gunakan CAD > Build > FFLoop. Fungsi ini dapat dipilih dari bilah alat CAD sebagai berikut (aktifkan bilah alat CAD jika belum terlihat menggunakan Tools > CAD Toolbar):
+
+#### Pilih CAD > Build dari bilah alat CAD
+
+Anda akan melihat submenu fungsi-fungsi build
+
+Sekarang pilih
+
+#### CAD > Build > FFLoop
+
+Karena kita akan menggambar secara tangan bebas, kita harus menyiapkan grid snap. Hal ini dilakukan menggunakan CAD > Snap > Rectangular Grid Snap. Fungsi ini dapat dipilih dari bilah alat Build Entity
+
+![Figure from page 77](/images/page-77-img-13.png)
+
+Untuk mengaktifkan grid snap, pilih
+
+#### CAD > Snap > Rectangular Grid Snap
+
+(hal ini hanya perlu dilakukan jika tombol grid snap belum tersorot).
+
+Koordinat lokasi kursor saat ini ditampilkan pada bilah status. Anda akan melihat bahwa nilai x dan y berubah saat Anda menggerakkan kursor, tetapi nilai z tidak. Untuk mengatur nilai z saat ini, klik CAD > Snap > Cursor/Grid Setup, Anda akan diminta sebagai berikut:
+
+![Figure from page 78](/images/page-78-img-1.png)
+
+Atur origin dan snap spacing sebagai berikut:
+
+X-Origin > 0 Y-Origin > 0 Z-Origin > 0 Snap spacing > 1
+
+Jika garis silang (crosshairs) kursor tidak bergerak pada bidang x-y, pilih
+
+tombol.
+
+Hal ini mengatur mode snap ke grid. Dalam mode ini, tidak ada pick-box yang ditampilkan pada perpotongan garis silang, dan pergerakan kursor dibatasi pada jarak grid yang ditentukan. Saat Anda menggerakkan kursor di sekitar layar, kursor akan melompat dari satu lokasi ke lokasi lain sejauh jarak grid (1 meter dalam kasus ini).
+
+Anda akan melihat bahwa rutin pembuatan FFLoop meminta Anda memasukkan sudut pertama blok pada bilah status
+
+Input: Select Point 1
+
+Gerakkan kursor hingga Anda menemukan titik pertama
+
+x,y,z >  0  0  0
+
+Pilih titik ini dengan mengeklik tombol kiri mouse satu kali.
+
+Sekarang Anda akan diminta memasukkan sudut blok berikutnya
+
+Input: Select Point 2
+
+Saat Anda menggerakkan kursor, Anda akan melihat bahwa tidak hanya lokasi kursor saat ini yang ditunjukkan di pojok kiri bawah layar, tetapi juga offset titik saat ini dari titik terakhir yang dipilih (yaitu vektor offset dari titik 1 ke titik 2). Pilih titik 2 pada
+
+x,y,z >  2  0  0
+
+Ulangi proses pemilihan ini untuk titik 3
+
+x,y,z >  2  2  0
+
+dan titik 4
+
+x,y,z >  0  2  0
+
+Jika Anda memilih lokasi yang salah untuk suatu titik, batalkan pilihan tersebut dengan menggunakan tombol undo
+
+#### CAD > Build > Undo Point lalu coba lagi.
+
+Terakhir, pilih kembali titik pertama
+
+x,y,z >  0  0  0
+
+Setelah titik pertama dipilih kembali, dasar blok telah terbentuk sepenuhnya. Anda akan melihat pesan
+
+Loop complete: Start next loop.
+
+Untuk menyelesaikan pembuatan blok, Anda dapat mengubah elevasi lalu memilih 4 titik yang tersisa (yaitu titik 5, 6, 7, dan 8), atau menghasilkannya dari 4 sudut pertama dengan menambahkan offset. Untuk menggunakan prosedur kedua ini, pilih fungsi offset dari bilah alat build entity
+
+#### CAD > Build > Extrude/Offset Remaining
+
+Anda akan diminta memasukkan vektor offset ini sebagai berikut
+
+![Figure from page 79](/images/page-79-img-12.png)
+
+Masukkan offset sebagai:
+
+X-offset > 0 Y-offset > 0 Z-offset > 2
+
+Titik 5, 6, 7, dan 8 akan dihasilkan masing-masing dari titik 1, 2, 3, dan 4 dengan menambahkan nilai offset ke koordinatnya.
+
+![Figure from page 79](/images/page-79-img-16.png)
+
+Setelah pembuatan blok selesai, Anda akan otomatis diminta memasukkan properti blok ( CAD > Build > FFLoop)
+
+![Figure from page 80](/images/page-80-img-3.png)
+
+Masukkan yang berikut:
+
+Block Name: Intersection Element Type: Fictitious Force Block Colour: 1
+
+Blok persimpangan ini harus digali pada tahap penambangan 1. Hal ini ditunjukkan dengan menentukan
+
+Mining Step 1: 0
+
+Sekarang selesai, dan kita dapat membuat (Build) blok ini dengan menekan
+
+tombol.
+
+![Figure from page 81](/images/page-81-img-1.png)
+
+#### Mengubah posisi tampilan
+
+Selama pembuatan blok atau kapan saja, pengguna bebas mengubah posisi (menggeser, memutar, atau memperbesar) geometri agar visualisasi lebih mudah. Hal ini dapat dilakukan dengan mudah melalui beberapa cara (lihat Memutar Model dan Menerjemahkan Model).
+
+#### Membuat jalan tambang 1
+
+Blok tambahan kini dapat dibuat dengan memilih kembali fungsi pembuatan FFLoop
+
+#### CAD > Build > FFLoop
+
+Mari kita buat blok berikutnya di samping blok pertama. Pilih titik 1 pada
+
+x,y,z >  2  0  0
+
+Kita ingin memilih titik 2 pada
+
+x,y,z >  8  0  0
+
+![Figure from page 82](/images/page-82-img-1.png)
+
+tetapi lokasi ini berada di luar batas tampilan. Untuk mengatasi masalah ini, cukup perkecil tampilan (zoom out) (Menerjemahkan Model).
+
+Titik 2 kini dapat dipilih dengan mudah.
+
+Pilih titik 3 pada
+
+x,y,z >  8  2  0
+
+Pilih titik 4 pada
+
+x,y,z >  2  2  0
+
+Terakhir, pilih kembali titik pertama
+
+x,y,z >  2  0  0
+
+Setelah titik pertama dipilih kembali, dasar blok telah terbentuk sepenuhnya. Seperti sebelumnya, Anda akan melihat pesan
+
+Loop complete: Start next loop.
+
+Sekarang buat offset untuk titik-titik yang tersisa pada blok ini menggunakan fungsi offset
+
+#### CAD > Build > Extrude/Offset Remaining
+
+Anda akan diminta memasukkan vektor offset ini sebagai berikut
+
+![Figure from page 83](/images/page-83-img-1.png)
+
+Masukkan offset sebagai:
+
+X-offset > 0 Y-offset > 0 Z-offset > 2
+
+Setelah pembuatan blok selesai, Anda akan otomatis diminta memasukkan properti entitas ( CAD > Build > FFLoop)
+
+![Figure from page 80](/images/page-80-img-3.png)
+
+Masukkan yang berikut:
+
+Block Name: Roadway
+
+Element Type: Fictitious Force Block Colour: 1
+
+Blok jalan tambang ini harus digali pada tahap penambangan 1. Hal ini ditunjukkan dengan menentukan Mining Step 1: 0
+
+Sekarang selesai, dan kita dapat membuat blok ini dengan menekan tombol.
+
+#### Membuat jalan tambang 2
+
+Mari kita buat blok ketiga
+
+![Figure from page 84](/images/page-84-img-6.png)
+
+dengan memilih titik 1 pada
+
+x,y,z >  2  2  0
+
+Pilih titik 2 pada
+
+x,y,z >  2  6  0
+
+Pilih titik 3 pada
+
+x,y,z >  0  6  0
+
+Pilih titik 4 pada
+
+x,y,z >  0  2  0
+
+Pilih kembali titik pertama untuk menyelesaikan dasar blok
+
+x,y,z >  2  0  0
+
+lalu buat offset untuk titik-titik yang tersisa seperti sebelumnya
+
+CAD > Build > Extrude/Offset Remaining
+
+Langkah ini akan menyelesaikan pembuatan jalan tambang.
+
+#### Membuat pilar batubara
+
+![Figure from page 85](/images/page-85-img-4.png)
+
+Sekarang Anda seharusnya telah menyelesaikan pembuatan satu persimpangan dan dua jalan tambang. Selanjutnya, mari kita buat sebuah pilar batubara.
+
+#### CAD > Build > FFLoop
+
+dengan memilih titik 1 pada
+
+x,y,z >  2  2  0
+
+Pilih titik 2 pada
+
+x,y,z >  8  2  0
+
+Pilih titik 3 pada
+
+x,y,z >  8  6  0
+
+Pilih titik 4 pada
+
+x,y,z >  2  6  0
+
+Pilih kembali titik pertama untuk menyelesaikan dasar blok
+
+x,y,z >  2  2  0
+
+lalu buat offset untuk titik-titik yang tersisa seperti sebelumnya
+
+CAD > Build > Extrude/Offset Remaining
+
+Langkah ini akan menyelesaikan pembuatan pilar batubara.
+
+Setelah pembuatan blok selesai, Anda akan otomatis diminta memasukkan properti blok ( CAD > Build > FFLoop). Kita harus menentukan bahwa blok ini merupakan pilar batubara, bukan galian (yang merupakan pengaturan default). Anda akan diminta sebagai berikut:
+
+![Figure from page 86](/images/page-86-img-3.png)
+
+Masukkan yang berikut:
+
+Block Name: Coal Pillar Element Type: Fictitious Force Block Colour: 3
+
+Kita harus menentukan bahwa blok ini memiliki properti material batubara. Hal ini dilakukan dengan mendefinisikan material nomor 2 untuk batubara pada tahap penambangan 1. Hal ini ditunjukkan dengan menentukan
+
+Mining Step 1: 2
+
+Pilar yang sama ini dapat digali pada tahap 2 dengan menentukan kode material
+
+Mining Step 2: 0
+
+Sekarang selesai, dan kita dapat membuat (Build) blok ini.
+
+#### Menyimpan geometri
+
+Pada titik ini kita telah membuat satu sudut kecil dari geometri penambangan yang diinginkan. Sebelum melanjutkan, sebaiknya simpan model yang telah dibuat sejauh ini. Untuk melakukannya, kita pilih
+
+#### File > Save Model As
+
+Mari kita simpan dengan nama "COAL.INP"
+
+#### Memperluas geometri
+
+Model yang telah dibuat hanya mewakili sebagian kecil dari model akhir. Pola ini mudah diulang dengan menyalinnya berkali-kali. Untuk melakukannya, kita harus memilih fungsi copy
+
+CAD > Edit > Copy Entities
+
+Fungsi ini juga dapat dipilih dari bilah alat CAD sebagai berikut:
+
+Pilih CAD > Edit dari bilah alat CAD
+
+Anda akan melihat submenu fungsi-fungsi edit
+
+![Figure from page 87](/images/page-87-img-7.png)
+
+Untuk mengaktifkan fungsi copy, pilih
+
+#### CAD > Edit > Copy Entities
+
+Pada titik ini Anda akan diminta membuat daftar entitas yang akan disalin
+
+![Figure from page 87](/images/page-87-img-12.png)
+
+Tahan tombol Shift lalu seret untuk membuat jendela seleksi (atau, Anda dapat memilih fungsi crossing window).
+
+**Second corner of window**
+
+Semua entitas di dalam jendela seleksi (yaitu persimpangan, jalan tambang, dan pilar batubara) harus tersorot.
+
+Sekarang Anda dapat menyalin entitas yang dipilih dengan mengeklik tombol copy
+
+Anda akan diminta memasukkan vektor copy-offset sebagai berikut:
+
+![Figure from page 88](/images/page-88-img-8.png)
+
+Ada banyak cara untuk menentukan vektor copy-offset. Anda dapat mengetikkan offset yang diinginkan sebagai (8  0 0).
+
+Hal ini juga mudah dilakukan secara grafis dengan memilih dua titik untuk menentukan vektor. Pertama atur mode snap ke
+
+#### CAD > Snap > Rectangular Grid Snap
+
+(hal ini hanya perlu dilakukan jika tombol grid snap belum tersorot).
+
+![Figure from page 89](/images/page-89-img-5.png)
+
+Anda akan diminta (di bagian atas layar) untuk memilih ujung pertama vektor offset
+
+INPUT: Select first offset point
+
+Pilih titik ini pada
+
+x,y,z >  0  0  0
+
+Selanjutnya Anda akan diminta memilih ujung lain vektor offset
+
+INPUT: Select second offset point
+
+Pilih titik ini pada
+
+x,y,z >  8  0  0
+
+Offset (8  0  0) kini akan ditampilkan pada kotak dialog.
+
+Sekarang klik OK, dan entitas yang dipilih akan disalin dengan menambahkan vektor offset ke semua koordinat.
+
+![Figure from page 90](/images/page-90-img-1.png)
+
+Untuk mengulangi operasi salin ini, bangun ulang kumpulan seleksi, atau pilih untuk memulihkan kumpulan seleksi sebelumnya, lalu salin entitas yang dipilih dengan mengeklik kembali fungsi copy
+
+#### CAD > Edit > Copy Entities
+
+Jika diinginkan, prosedur penyalinan ini dapat diulang sebanyak yang diperlukan untuk menggandakan pola penambangan pada arah x dan y.
+
+Pada titik ini geometri dapat dianggap selesai. Kita sekarang harus menentukan lokasi bidang grid tempat hasil akan dihitung dan menentukan properti material.
+
+#### Membuat bidang grid
+
+**3 2 4 1**
+
+Kita sekarang harus menentukan lokasi yang ingin dihitung hasilnya. Dalam contoh ini kita tertarik pada tegangan di dalam pilar batubara. Oleh karena itu, kita akan menentukan bidang grid penampang yang melewati pusat salah satu pilar. Bidang ini akan dibuat menggunakan bidang dengan 4 sudut. Untuk membuat bidang ini, pilih fungsi menu pembuatan grid
+
+#### CAD > Build > Grid Plane
+
+Fungsi ini juga dapat dipilih dari bilah alat CAD sebagai berikut:
+
+Pilih CAD > Build dari bilah alat CAD
+
+Anda akan melihat submenu fungsi-fungsi build
+
+Sekarang pilih
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+#### CAD > Build > Grid Plane
+
+Karena kita akan menggambar secara tangan bebas, kita harus menyiapkan grid snap. Hal ini dilakukan menggunakan CAD > Snap > Rectangular Grid Snap. Fungsi ini dapat dipilih dari bilah alat Build Entity
+
+![Figure from page 91](/images/page-91-img-14.png)
+
+Untuk mengaktifkan grid snap, pilih
+
+#### CAD > Snap > Rectangular Grid Snap
+
+(hal ini hanya perlu dilakukan jika tombol grid snap belum tersorot).
+
+Koordinat lokasi kursor saat ini ditampilkan pada bilah status. Untuk mengatur nilai z saat ini, klik CAD > Snap > Cursor/Grid Setup, Anda akan diminta sebagai berikut:
+
+![Figure from page 78](/images/page-78-img-1.png)
+
+Atur origin dan snap spacing sebagai berikut:
+
+X-Origin > 0 Y-Origin > 0 Z-Origin > -2 Snap spacing > 1
+
+Jika garis silang (crosshairs) kursor tidak bergerak pada bidang x-y, pilih
+
+tombol.
+
+Anda akan melihat bahwa rutin pembuatan bidang grid meminta Anda memasukkan sudut pertama bidang
+
+INPUT: Select point 1
+
+Gerakkan kursor hingga Anda menemukan titik yang diinginkan
+
+x,y,z >  9  4  -2
+
+Pilih titik ini dengan mengeklik tombol kiri mouse satu kali.
+
+Sekarang Anda akan diminta memasukkan sudut blok berikutnya
+
+INPUT: Select point 2
+
+Pilih titik 2 pada
+
+x,y,z >  17  4  -2
+
+Jika Anda memilih lokasi yang salah untuk suatu titik, batalkan pilihan tersebut
+
+CAD > Build > Undo Point
+
+lalu coba lagi.
+
+Setelah titik 2 dipilih, satu sisi bidang telah terbentuk sepenuhnya. Untuk menyelesaikan pembuatan bidang, Anda dapat mengubah elevasi lalu memilih 2 titik yang tersisa (yaitu titik 3 dan 4), atau menghasilkannya dari 2 sudut pertama dengan menambahkan offset. Untuk menggunakan prosedur kedua ini, pilih fungsi offset dari bilah alat build entity
+
+CAD > Build > Offset Remaining
+
+![Figure from page 93](/images/page-93-img-1.png)
+
+Anda akan diminta memasukkan vektor offset ini sebagai berikut
+
+![Figure from page 83](/images/page-83-img-1.png)
+
+Masukkan offset sebagai:
+
+X-offset > 0 Y-offset > 0 Z-offset > 6
+
+Titik 3 dan 4 akan dihasilkan masing-masing dari titik 2 dan 1 dengan menambahkan nilai offset ke koordinatnya.
+
+![Figure from page 94](/images/page-94-img-1.png)
+
+Langkah ini akan menyelesaikan pembuatan bidang grid (
+
+![Figure from page 95](/images/page-95-img-1.png)
+
+Masukkan nama deskriptif untuk bidang grid dan biarkan kotak centang Fixed Grid Spacing tidak dicentang.
+
+#### Menentukan properti material untuk batuan induk batupasir
+
+Kita sekarang harus menentukan properti untuk material induk (host). Properti ini dimasukkan menggunakan fungsi properti material
+
+#### CAD > Properties > Material Properties.
+
+Memilih item ini akan membuka submenu item yang terkait dengan pengeditan properti material. Perhatikan bahwa material nomor 1 menurut definisi adalah material induk. Nomor material lainnya digunakan untuk mendefinisikan zona material alternatif seperti batubara, lempung sesar, timbunan kembali, dan sebagainya. Pengguna pertama-tama diminta memasukkan nomor material yang akan diedit. Pertama, mari kita tentukan properti untuk material induk
+
+![Figure from page 95](/images/page-95-img-7.png)
+
+Masukkan yang berikut:
+
+Material Name: Sandstone Host Material # : 1 Young's (deformation) Modulus: 11000 MPa Poisson's Ratio: 0.16
+
+Viscous Moduli dapat diatur ke nol karena hanya digunakan untuk mensimulasikan respons rayapan pada analisis non-linear.
+
+Kita ingin menggunakan kriteria Mohr-Coulomb di sini. Untuk melakukannya, atur
+
+Material Type: Mohr-Coulomb UCS: 60 MPa
+
+Parameter kohesi tidak digunakan dalam kasus ini sehingga dapat diatur ke nol.
+
+Friction Angle: 30°
+
+Sudut dilatasi tidak digunakan dalam kasus ini sehingga dapat diatur ke nol.
+
+Kondisi tegangan sebelum penambangan kini dapat ditentukan
+
+CAD > Properties > Material Properties > Stress State
+
+![Figure from page 96](/images/page-96-img-11.png)
+
+Kondisi tegangan medan jauh yang sesuai untuk model ini adalah
+
+sHmax constant:  5 MPa sHmin constant:  5 MPa sVert constant: 10 MPa
+
+Kita akan mengatur variasi tegangan terhadap kedalaman ke nol
+
+DsHmax variation:  0 MPa/m DsHmin variation:  0 MPa/m DsVert variation:  0 MPa/m
+
+Selain itu, orientasi tegangan (arah (trend) dan penunjaman) harus diatur ke nol, sehingga sa dan sb menjadi horizontal dan sc menjadi vertikal.
+
+Datum juga dapat diatur ke nol karena hanya digunakan untuk menentukan variasi terhadap kedalaman.
+
+#### Menentukan properti material untuk lapisan batubara
+
+Kita sekarang harus menentukan properti untuk lapisan batubara (coal seam). Properti ini dimasukkan menggunakan fungsi properti material
+
+#### CAD > Properties > Material Properties
+
+Memilih item ini akan membuka submenu item yang terkait dengan pengeditan properti material. Ingat bahwa saat membuat pilar batubara, kita menentukan bahwa material nomor 2 digunakan untuk blok tersebut.
+
+Mari kita atur Material # ke 2.
+
+![Figure from page 97](/images/page-97-img-9.png)
+
+Masukkan yang berikut:
+
+Material Name: Coal Seam Young's  (deformation) Modulus: 3500 MPa Poisson's Ratio: 0.25
+
+Viscous Moduli dapat diatur ke nol karena hanya digunakan untuk mensimulasikan respons rayapan pada analisis non-linear.
+
+Kita ingin menggunakan kriteria Mohr-Coulomb di sini. Untuk melakukannya, atur
+
+Material Type: Mohr-Coulomb UCS: 7.2 MPa
+
+Parameter kohesi tidak digunakan dalam kasus ini sehingga dapat diatur ke nol.
+
+Friction Angle: 27°
+
+Sudut dilatasi tidak digunakan dalam kasus ini sehingga dapat diatur ke nol.
+
+Kondisi tegangan sebelum penambangan kini dapat ditentukan
+
+#### CAD > Properties > Material Properties > Stress State
+
+![Figure from page 98](/images/page-98-img-9.png)
+
+Kita ingin tegangan awal pada batubara sama dengan pada batupasir induk, jadi mari kita gunakan Copy from material 1.
+
+#### Menentukan parameter kontrol
+
+Kita sekarang harus menentukan parameter untuk mengendalikan diskretisasi dan solusi model. Parameter ini dimasukkan menggunakan fungsi parameter kontrol
+
+#### CAD > Properties > Control Parameters
+
+Memilih item ini akan membuka kotak dialog berisi item yang terkait dengan parameter kontrol
+
+![Figure from page 99](/images/page-99-img-1.png)
+
+Masukkan yang berikut:
+
+Job Title: Coal Pillar Model
+
+Semua parameter dapat dibiarkan pada nilai defaultnya, kecuali stress tolerance, element length, dan grid spacing.
+
+Stress Tolerance: 0.01 MPa
+
+harus diatur sekitar 0.1% dari kondisi tegangan medan jauh. Hal ini memastikan bahwa selama penyelesaian, tegangan permukaan akan dihitung dengan akurasi numerik 0.01 MPa.
+
+Element Length: 4
+
+harus diatur sama dengan dua kali ketebalan lapisan batubara. Parameter ini digunakan untuk mengendalikan ukuran elemen batas minimum yang akan digunakan di lokasi yang terdapat lapisan atau pilar yang sempit. Hal ini memastikan bahwa masalah yang terkondisi dengan baik dan mudah diselesaikan akan dirumuskan.
+
+Grid Spacing: 0.5
+
+harus diatur sekitar seperempat dari ketebalan lapisan. Parameter ini digunakan untuk mengendalikan ukuran elemen batas minimum dan jarak minimum pada bidang grid yang akan digunakan di lokasi tempat bidang tersebut melewati dekat atau memotong model. Hasil yang akurat dapat diperoleh hingga sedekat setengah dari jarak ini dari permukaan model. Parameter ini juga memastikan bahwa jumlah titik tegangan yang cukup akan dihitung di dalam pilar untuk menghasilkan kontur yang halus.
+
+Pengguna bebas memilih nilai grid spacing yang lebih besar. Hal ini akan menghasilkan ukuran masalah yang lebih kecil sehingga waktu proses lebih singkat. Namun, dengan elemen batas yang lebih besar, hasil akan kurang akurat, terutama di dekat permukaan model, dan dengan grid spacing yang lebih lebar, kontur yang halus tidak dapat dihasilkan.
+
+Nilai yang disarankan untuk parameter diskretisasi dan pengelompokan (lumping) adalah sebagai berikut:
+
+_DON_ =0.5, _DOL_ = _DOC_ =1, _DOE_ = _DOG_ =2 untuk galat 10-20% _DON_ =0.5, _DOL_ = _DOC_ =2, _DOE_ = _DOG_ =4 untuk galat 5-10% _DON_ =1.0, _DOL_ =DOC=4, _DOE_ = _DOG_ =8 untuk galat &lt; 5%
+
+Hasil analisis kasar direkomendasikan untuk semua masalah kecuali yang memerlukan akurasi lebih tinggi. Pada pengaturan ini, galat numerik 10-20% pada prediksi tegangan dapat diperkirakan. Pengaturan untuk hasil analisis rinci memberikan galat numerik 5-10%. Pengaturan untuk hasil akurasi tinggi memberikan galat numerik kurang dari 5%. Pengguna bebas menentukan pengaturan akurasi yang lebih tinggi untuk parameter ini, tetapi hal ini akan menghasilkan ukuran masalah yang lebih besar sehingga waktu proses lebih lama.
+
+#### Menjalankan analisis Map3D
+
+Pada titik ini kita telah menyelesaikan pembuatan model dan siap memulai analisis. Jika Anda menggunakan Map3D Fault-Slip, Anda akan memperoleh solusi elastis untuk masalah ini. Jika Anda menggunakan Map3D NonLinear, analisis non-linear lengkap akan dilakukan.
+
+Analisis dijalankan dari menu utama.
+
+![Figure from page 100](/images/page-100-img-6.png)
+
+Anda dapat menjalankan seluruh analisis dengan memilih
+
+#### BEM Analysis
+
+Di sini kita akan melakukannya secara bertahap. Jadi pertama pilih
+
+#### Discretization
+
+Jika Anda telah memodifikasi model dengan cara apa pun sejak terakhir kali menyimpan, Anda akan diminta menyimpan modifikasi tersebut.
+
+Setelah analisis Intersections dan Discretization selesai, pilih
+
+#### Analysis > Graphics
+
+Saat berada dalam mode grafis, Anda harus memilih opsi tampilan terdiskretisasi
+
+#### View > Render > Discretize
+
+Hal ini memungkinkan Anda melihat bagaimana permukaan blok telah didiskretisasi menjadi elemen batas. Anda harus mengaktifkan outlines agar dapat melihat masing-masing elemen
+
+#### View > Render > Block Outlines
+
+Untuk melihat bagaimana grid telah didiskretisasi (aktifkan bilah alat Contour jika belum terlihat menggunakan Tools > CAD Toolbar), Anda harus memilih
+
+#### Plot > Grid Selection > Grid #1
+
+dari bilah alat kontur
+
+Analisis diskretisasi dapat diulang sebanyak yang diinginkan dengan nilai berbeda yang ditentukan untuk grid spacing, parameter diskretisasi, dan pengelompokan hingga diperoleh kerapatan elemen batas dan titik grid yang diinginkan.
+
+Setelah Anda puas, Anda dapat melanjutkan ke BEM Analysis (perakitan matriks dan solusi), dengan memilih
+
+#### Analysis
+
+dari menu utama, lalu memilih
+
+#### BEM Analysis
+
+Setelah analisis selesai, pilih
+
+#### Analysis > Graphics
+
+Saat berada dalam mode grafis, Anda dapat membuat kontur parameter apa pun yang diinginkan. Misalnya, untuk menampilkan kontur tegangan utama mayor, pilih
+
+Plot > Stress > S1 Major Principal Stress
+
+Langkah ini akan menghasilkan plot kontur pada bidang grid.
+
+Interpretasi hasil tidak dibahas di sini.

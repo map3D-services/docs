@@ -1,0 +1,103 @@
+---
+title: "Material > Drucker-Prager pada Blok FF 3D"
+---
+
+Material Hoek-Brown hanya dapat digunakan sebagai kriteria keruntuhan untuk analisis elastis di Map3D Fault-Slip.
+
+![Figure from page 549](/images/page-549-img-15.png)
+
+Material Name - menentukan nama deskriptif untuk material.
+
+Material # - menentukan nomor material.
+
+- Material #1 dicadangkan untuk material host.
+
+- Nomor material lainnya digunakan untuk mendefinisikan zona material alternatif, seperti bijih, lempung sesar, timbunan kembali, dan sebagainya.
+
+Material Type - menentukan tipe material (Mohr-Coulomb, Hoek-Brown, Drucker-Prager, Fault-Gouge, Hyperbolic-Backfill, Quadratic-Backfill, Equilibrated-Gouge, Yielding-Pillar, atau none).
+
+- Drucker-Prager - mendefinisikan selubung keruntuhan sebagai garis lurus.
+
+- Untuk blok FF 3D, kriteria Drucker-Prager mendefinisikan kekuatan dalam bentuk tegangan utama sebagai berikut:
+
+**Drucker-Prager pada blok FF 3D**
+
+![Figure from page 550](/images/page-550-img-6.png)
+
+di mana
+
+toct  = ¹/3 [( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²]½
+
+sm = ¹/3 ( s1 + s2 + s3 )
+
+_q_ = tan²(45+½ j)
+
+- Perhatikan bahwa parameter kekuatan dipilih sedemikian rupa sehingga kriteria ini menyederhana menjadi kriteria MohrCoulomb ketika s2 sama dengan s3.
+
+- Tension cutoff dan _UCS_ dinyatakan dalam satuan tegangan (MPa atau psi).
+
+- Sudut gesek dan sudut dilatasi dinyatakan dalam derajat.
+
+- Kohesi tidak digunakan untuk blok FF 3D.
+
+- Hanya nilai puncak yang digunakan.
+
+Young's Modulus dan Poisson's Ratio - menentukan modulus Young (skala massa batuan - deformasi) dalam satuan tegangan (MPa atau psi).
+
+- Hanya nilai puncak yang digunakan.
+
+Standard Deviation - menentukan deviasi standar dalam satuan tegangan (MPa atau psi).
+
+- Parameter ini menggambarkan ketidakpastian pada parameter kekuatan.
+
+- Parameter ini hanya digunakan untuk memplot probabilitas keruntuhan geser Plot > Strength Factors > Rockmass Probability N-distribution.
+
+Viscous Modulus ( _Gn_ dan _Gs_ ) - Parameter ini tidak digunakan untuk material Drucker-Prager.
+
+Expansion Coefficient dan Conductivity hanya digunakan dalam Map3D Thermal-Fluid Flow. Map3D Thermal-Fluid Flow dapat digunakan untuk menyelesaikan aliran panas/fluida kondisi tunak yang tergandeng dengan analisis tegangan secara simultan.
+
+Elastic only - jika dicentang, material ini hanya akan merespons secara elastis, yaitu parameter kekuatan tidak akan digunakan.
+
+- Opsi ini dapat digunakan untuk mendefinisikan zona dengan sifat elastis dan/atau kondisi tegangan awal yang berbeda, misalnya retas yang kaku, zona bijih yang lunak, timbunan kembali, atau elemen penyangga.
+
+Elasto-Plastic - jika dicentang, material ini akan merespons secara elasto-visko-plastis, yaitu parameter kekuatan akan digunakan sebagai aturan aliran.
+
+- Opsi ini dapat digunakan untuk mendefinisikan zona dengan sifat elastis maupun parameter kekuatan yang berbeda.
+
+- Perhatikan bahwa di Map3D Fault-Slip, hanya elemen DD (yaitu lempung sesar) yang diizinkan merespons secara nonlinear.
+
+- Di Map3D Non-Linear, massa batuan 3D juga dapat mengalami luluh secara plastis.
+
+- Luluh pada material Drucker-Prager saat ini belum didukung.
+
+Inactive - jika dicentang, material ini tidak akan digunakan dalam analisis tegangan sehingga tidak memengaruhi tegangan, regangan, atau perpindahan yang diprediksi.
+
+- Opsi ini dapat digunakan untuk mendefinisikan zona dengan parameter kekuatan yang berbeda untuk digunakan saat membuat kontur faktor kekuatan.
+
+User Defined - memungkinkan penentuan parameter yang didefinisikan pengguna untuk digunakan dalam pembuatan kontur.
+
+- Parameter yang berbeda didefinisikan untuk setiap nomor material.
+
+      - Plot > Stress > User
+
+   - Parameter ini digunakan dengan
+
+- Opsi ini dapat digunakan untuk mendefinisikan zona dengan parameter kekuatan yang berbeda untuk digunakan saat membuat kontur faktor kekuatan.
+
+Dump to File - memungkinkan Anda menulis semua data properti material ke sebuah file untuk dilihat di Notepad atau Excel.
+
+Copy from material - memungkinkan Anda menyalin properti material dari satu nomor material ke nomor material lain.
+
+- Semua properti, termasuk Stress State, ikut disalin.
+
+Stress State - menentukan keadaan tegangan awal (medan jauh) untuk material.
+
+- Sebagian besar material dimasukkan ke dalam blok dengan keadaan tegangan (medan jauh) yang sama.
+
+- Material seperti penyangga atau timbunan kembali ditempatkan pada tegangan awal yang mendekati nol.
+
+Topik Terkait:
+
+Mohr_Coulomb in 3D FF blocks
+
+Hoek-Brown in 3D FF blocks

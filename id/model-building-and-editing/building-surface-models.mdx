@@ -1,0 +1,47 @@
+---
+title: "Membuat model permukaan"
+---
+
+![Figure from page 43](/images/page-43-img-6.png)
+
+Model dapat dibuat dari patch permukaan individual.
+
+CAD > Build > Block
+
+#### CAD > Build > DD Loop
+
+Patch ini didefinisikan oleh poligon bersisi 3 atau 4 yang tidak harus planar. Sudut-sudutnya dapat dimasukkan dalam orientasi searah maupun berlawanan arah jarum jam. Sudut mana pun dapat diulang untuk mendefinisikan bentuk bersisi 3 dan baji (wedge).
+
+![Figure from page 44](/images/page-44-img-1.png)
+
+Patch permukaan juga dapat digunakan untuk membuat permukaan galian dan garis batas bijih yang kompleks jika diinginkan. Rutin
+
+#### CAD > Build > FF Loop
+
+dapat membantu Anda membuat tata letak as-built yang kompleks dengan mudah. Rutin ini bekerja dengan menelusuri beberapa plan level atau penampang, lalu menghubungkannya secara otomatis.
+
+Pendekatan ini sering kali merupakan yang terbaik, terutama saat mencoba membuat model as-built dari struktur yang bentuk pastinya sudah diketahui dengan baik. Pendekatan ini berguna untuk analisis yang sangat rinci pada banyak struktur bertipe sipil, di mana konsentrasi tegangan dan penilaian ketidakstabilan lokal menjadi perhatian utama.
+
+Bentuk-bentuk ini dapat dibuat menggunakan fungsi CAD yang terintegrasi dalam Map3D atau dapat diimpor dari paket CAD lain dalam format
+
+- AutoCAD-DXF. Ini adalah file pertukaran gambar yang populer dengan ekstensi ".DXF".
+
+- Format file titik (Point) adalah file data ASCII universal dengan ekstensi ".PNT".
+
+Bahkan untuk bentuk sederhana, prosedur konstruksi ini dapat dengan cepat menjadi sulit dikendalikan. Karena perlu membuat serangkaian patch permukaan yang, jika digabungkan, membentuk kulit yang mulus, tidak tumpang tindih, dan kontinu, kita tidak boleh meninggalkan celah atau lubang.
+
+Saat model dibuat dengan cara ini, Map3D memeriksa bahwa permukaan tertutup terbentuk
+
+#### Analysis > Options > Closure
+
+Selain itu, semua permukaan akan dinomori ulang secara konsisten untuk memastikan bahwa permukaan-permukaan tersebut membentuk volume positif
+
+#### Analysis > Options > Renumber
+
+Penomoran ulang ini dapat gagal jika permukaan tidak tertutup, yaitu terdapat lubang pada galian akibat ada bagian yang hilang.
+
+![Figure from page 45](/images/page-45-img-2.png)
+
+Berbeda dengan program analisis lain (metode elemen batas isoparametrik serta metode elemen hingga atau beda hingga), pelat-pelat ini tidak harus memiliki titik sudut yang sama. Pengguna bebas mendefinisikan elemen dengan subdivisi di tengah tepinya, asalkan tidak ada celah. Meskipun model dapat dibuat menggunakan teknik pemodelan permukaan ini, teknik yang lebih mudah dan lebih andal adalah menggunakan pemodelan solid
+
+Membuat Model dari Blok

@@ -1,0 +1,85 @@
+---
+title: "Masalah umum dalam pembuatan model"
+---
+
+Pada bagian ini dijelaskan beberapa kesalahan konstruksi yang umum, beserta saran untuk menghindari dan memperbaiki masalah tersebut.
+
+#### Menghubungkan crosscut ke drift lurus
+
+Dalam contoh ini, crosscut mudah dibuat dengan men-snap sudut-sudutnya ke tepi drift akses. Mode snap "nearest edge"
+
+#### CAD > Snap > Nearest Edge
+
+harus digunakan untuk memilih titik yang ditunjukkan. Kemampuan interseksi Boolean bawaan Map3D akan secara otomatis membuat perpotongan antara kedua blok pada tahap 2 analisis. Konstruksi ini akan berfungsi dengan baik.
+
+Meskipun untuk geometri sederhana hal ini berfungsi dengan baik, dalam banyak situasi sambungan ini tidak semudah itu.
+
+Mari kita tinjau geometri yang lebih kompleks, di mana segmen drift akses footwall tidak sejajar dengan lokasi crosscut yang diinginkan.
+
+#### Menghubungkan crosscut ke drift kompleks
+
+![Figure from page 56](/images/page-56-img-1.png)
+
+Dalam contoh ini, crosscut tidak tersambung dengan benar ke drift akses footwall. Sebuah pilar tipis terbentuk di ujung crosscut. Map3D akan mendeteksi pilar ini dan mencoba menganalisisnya, kemungkinan besar tanpa hasil. Sebagaimana fitur ini secara fisik tidak stabil pada kenyataannya, fitur ini juga tidak stabil secara numerik. Map3D sebenarnya dapat melakukan analisis yang berhasil terhadap fitur ini, tetapi hanya jika sisi pilar yang berdekatan didiskretisasi dengan elemen batas yang berukuran mirip dengan ketebalan pilar. Namun, pendekatan ini tidak disarankan karena membutuhkan elemen dalam jumlah besar, sedangkan pilar ini sebenarnya tidak ada.
+
+![Figure from page 56](/images/page-56-img-3.png)
+
+Untuk menghindari masalah ini, sebuah blok penyambung (joiner block) tambahan dapat dibuat seperti ditunjukkan pada tampilan terurai (exploded view) di sebelahnya. Mode snap "nearest corner" harus digunakan agar blok baru ini tersambung dengan benar ke drift dan crosscut. Blok penyambung ini secara efektif menggali pilar yang tidak diinginkan sehingga menghubungkan crosscut ke drift akses footwall dengan benar.
+
+![Figure from page 57](/images/page-57-img-1.png)
+
+Perhatikan bahwa blok penyambung hanya memiliki tiga titik di sekeliling sisi atas dan bawah. Hal ini mudah dibuat dengan memilih salah satu sudut dua kali pada lokasi yang sama (misalnya titik 3 & 4 serta 7 & 8).
+
+![Figure from page 57](/images/page-57-img-3.png)
+
+Masalah ini dapat dihindari sepenuhnya jika kita membuat segmen drift akses footwall sedemikian rupa sehingga sejajar dengan lokasi crosscut yang diinginkan. Hal ini mudah dilakukan dengan membagi drift akses footwall seperti ditunjukkan. Perencanaan di awal sering kali membantu mengurangi kesulitan konstruksi.
+
+#### Menghubungkan blok stoping yang tidak cocok
+
+![Figure from page 58](/images/page-58-img-1.png)
+
+Sering muncul situasi di mana beberapa blok stoping harus disambung di sepanjang tepi yang sama.
+
+Dalam contoh ini, jika bagian bawah blok atas dan bagian atas blok bawah berada pada elevasi yang sama, kemampuan interseksi Boolean bawaan Map3D akan secara otomatis membuat perpotongan antara kedua blok pada tahap 2 analisis. Konstruksi ini akan berfungsi dengan baik.
+
+Masalah terjadi saat konstruksi ketika seseorang mencoba men-snap sudut satu blok agar bersambung di sisi blok lainnya. Dalam contoh ini, blok atas telah di-snap ke tepi atas blok bawah sehingga menyisakan celah.
+
+![Figure from page 58](/images/page-58-img-5.png)
+
+Untuk menghilangkan celah ini, sudut blok bawah dapat di-snap ke tepi bawah blok atas menggunakan fungsi stretch. Namun, hal ini akan menimbulkan tumpang tindih, sehingga tidak memperbaiki masalah.
+
+![Figure from page 59](/images/page-59-img-2.png)
+
+Alternatifnya adalah membuat blok penyambung seperti dijelaskan di atas. Namun, alternatif yang lebih sederhana adalah membuat garis bantu yang membentang melintasi area bermasalah, lalu men-snap sudut blok atas dan bawah ke garis tersebut. Prosedur ini harus dilakukan untuk sisi belakang dan sisi depan blok stoping.
+
+![Figure from page 59](/images/page-59-img-4.png)
+
+Metode ini memiliki kekurangan karena mengubah bentuk blok stoping, yang mungkin tidak diinginkan.
+
+![Figure from page 60](/images/page-60-img-1.png)
+
+Alternatif terbaik kemungkinan adalah membagi salah satu atau kedua blok stoping. Ini adalah teknik paling efektif untuk menghilangkan celah dan menyambung blok yang tidak pas.
+
+#### Menghubungkan blok stoping yang bergeser
+
+Sering muncul situasi di mana bentuk satu blok stoping tidak cocok dengan blok stoping di sebelahnya.
+
+![Figure from page 60](/images/page-60-img-5.png)
+
+Situasi ini dapat dengan mudah diakomodasi oleh kemampuan interseksi Boolean bawaan Map3D. Program akan secara otomatis membuat perpotongan antara kedua blok pada tahap 2 analisis.
+
+Rutin ini bekerja paling baik jika semua titik di sisi bawah blok atas dan semua titik di sisi atas blok bawah berada pada elevasi yang sama. Hal ini dapat dicapai menggunakan
+
+#### CAD > Edit > Move Vertices to Z
+
+Rutin ini bahkan akan berfungsi jika sisi bawah blok atas dan sisi atas blok bawah tidak planar dan berada pada elevasi yang berbeda, selama keduanya memang saling berpotongan. Namun, dalam kasus terakhir ini, perpotongan yang dihasilkan dapat mengandung banyak elemen kompleks. Meskipun bentuk-bentuk ini berfungsi dengan baik, bentuk tersebut dapat memperlambat analisis karena jumlahnya yang besar dan karena sering kali harus didiskretisasi secara rapat.
+
+#### Menghubungkan drift ke blok stoping
+
+Sering muncul situasi di mana kita ingin memotongkan drift dengan blok stoping.
+
+![Figure from page 61](/images/page-61-img-8.png)
+
+Seperti di atas, situasi ini dapat dengan mudah diakomodasi oleh kemampuan interseksi Boolean bawaan Map3D. Program akan secara otomatis membuat perpotongan antara drift dan blok stoping pada tahap 2 analisis.
+
+Rutin ini bekerja paling baik jika permukaan yang berpotongan bersifat planar dan sejajar. Rutin ini bahkan akan berfungsi jika permukaan yang berpotongan tidak planar dan tidak sejajar, selama keduanya memang saling berpotongan. Namun, dalam kasus terakhir ini, perpotongan yang dihasilkan dapat mengandung banyak elemen kompleks. Meskipun bentuk-bentuk ini berfungsi dengan baik, bentuk tersebut dapat memperlambat analisis secara signifikan karena jumlahnya yang besar dan karena sering kali harus didiskretisasi secara rapat.

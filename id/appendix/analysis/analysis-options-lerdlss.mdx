@@ -1,0 +1,109 @@
+---
+title: "Analisis > Opsi > LERD/LSS"
+---
+
+Menghitung laju pelepasan energi dan kekakuan sistem pembebanan – selama analisis BEM Map3D.
+
+Rutin ini memungkinkan pengguna menghitung laju pelepasan energi ( _ERR_ ) pada lokasi mana pun yang diinginkan dan menyediakan fleksibilitas yang luas dalam mengontrol cara perhitungan dilakukan. Tersedia metode alternatif
+
+di mana _ERR_ dihitung hanya di depan muka galian Plot > Surface Components > ERR
+
+Saat Anda memilih LERD/LSS, Anda akan diminta memasukkan nama file data tempat hasil perhitungan LERD/LSS akan ditulis. Ekstensi default untuk file ini adalah ".ERR".
+
+Hasil akan ditulis ke file ini dalam format berikut:
+
+Jika blok uji dibuat sebagai blok 3D (menggunakan elemen FF)
+
+**Block# Volume Area   Wk  Wf  Ev  LSS   x y z** s **1  t1  p1** s **2  t2  p2** s **3  t3  p3**
+
+di mana s **i  ti  pi** menyatakan komponen tegangan utama, arah (trend), dan penunjamannya (plunge).
+
+Jika blok uji dibuat sebagai fitur planar (menggunakan elemen DD)
+
+**Block# Volume Area   Wk  Wf  Ev  LSS   x y z** t **s  ts  ps** s **n  tn  pn**
+
+di mana t **s  ts  ps** menyatakan tegangan geser maksimum dalam bidang, arah, dan penunjamannya, sedangkan s **n  tn  pn** menyatakan tegangan normal, arah, dan penunjamannya.
+
+Dalam kedua kasus, **x y z** adalah koordinat pusat blok uji tempat tegangan dihitung.
+
+**Wk  Wf** dan **LSS** didefinisikan di bawah.
+
+**Ev** adalah perubahan volume yang terjadi selama perhitungan LERD/ERR.
+
+Selain itu, total pelepasan energi yang terkait dengan galian baru yang dibuat selama tahap penambangan saat ini juga akan dihitung. Perhatikan bahwa tidak ada blok uji yang perlu ditentukan agar perhitungan ini berjalan. Hasil akan dilaporkan sebagai berikut:
+
+#### Stp# Volume Area Wk Wf Ev LSS
+
+Indikator yang berguna untuk sifat respons yang diperkirakan selama pelelehan adalah kekakuan sistem pembebanan ( _LSS_ ) dan kerapatan pelepasan energi lokal ( _LERD_ ). Pada lokasi yang berbeda dalam sebuah model, indikator-indikator ini dapat
+
+diperkirakan berubah akibat efek geometris. Pada lokasi di mana _LSS_ lebih kaku daripada respons pascapuncak batuan yang mengalami pelelehan, dapat diperkirakan terjadi keruntuhan terkendali yang berlangsung berurutan seiring kemajuan penambangan. Namun, pada lokasi di mana _LSS_ lebih lunak daripada respons pascapuncak batuan yang mengalami pelelehan, dapat diperkirakan terjadi keruntuhan tak terkendali. Jumlah kelebihan energi yang tersedia diperkirakan berkorelasi dengan besarnya kejadian.
+
+Untuk menentukan _LSS_ atau _LERD_ dalam model numerik, model perlu dibebani secara fleksural (flex) dan respons sistem pembebanan diamati. Hal ini dilakukan dengan menentukan Kode Material untuk perhitungan LERD/LSS menggunakan
+
+#### CAD > Edit > Entity Properties > Matl Code LERD/LSS
+
+Kode Material khusus ini digunakan untuk mengubah sementara properti material atau kondisi batas di area uji sehingga model terdeformasi dengan cara tertentu.
+
+Karena _LSS_ diperkirakan berubah dari satu lokasi ke lokasi lain, perhitungan ini perlu dilakukan di semua lokasi yang menjadi perhatian. Dengan memantau secara cermat respons sistem pembebanan selama deformasi ini, _LSS_ dan berbagai besaran energi yang ditransfer dapat dihitung.
+
+Pertimbangkan contoh sederhana berupa bidang sesar yang melintasi zona penambangan, lalu ajukan pertanyaan "Bagaimana sesar ini akan merespons jika mengalami pelelehan?". Kita dapat mengganti sudut gesek dengan nilai yang lebih rendah dan mengamati bagaimana massa batuan terdeformasi. Sebut "Tahap I" sebagai model dengan sesar pada sudut gesek normalnya, dan "Tahap II" sebagai model yang sama tetapi dengan sesar pada sudut gesek yang lebih rendah. Pada suatu lokasi di bidang sesar, kita dapat memperkirakan jenis respons berikut.
+
+![Figure from page 495](/images/page-495-img-8.png)
+
+_LSS_ pada dasarnya adalah kemiringan kurva respons beban-deformasi. Jumlah energi maksimum yang dapat dilepaskan sebagai energi kinetik adalah luas segitiga atas yang diberi label Wk (diperkirakan berkorelasi dengan magnitudo kejadian yang teramati). Jumlah energi minimum yang dapat didisipasi dalam deformasi gesekan pada sesar adalah luas persegi panjang bawah yang diberi label Wf (diperkirakan berkorelasi dengan tingkat kerusakan yang teramati pada sumber kejadian). Perhitungan ini harus dilakukan di semua lokasi pada bidang sesar untuk memperoleh total energi yang ditransfer akibat penurunan sudut gesek. Perhatikan bahwa, bergantung pada cara pengaturan properti material, dapat terjadi deformasi normal (dilatasi yang terjadi bersamaan dengan respons geser) yang harus dimasukkan dalam perhitungan energi.
+
+Perhitungan yang sama dapat dilakukan untuk pilar di antara dua drift. Dalam kasus ini, sebut "Tahap I" sebagai model dengan pilar yang masih utuh. Untuk membebani model, kita dapat mengganti material pilar dengan material lain dan menyebutnya "Tahap II". Semua perhitungan dan interpretasi di atas untuk Wk dan Wf kemudian dapat diulang. Perhatikan bahwa, seperti di atas, akan ada kontribusi dari komponen normal maupun geser yang dimasukkan dalam perhitungan energi.
+
+Karena Map3D menghitung tegangan yang bekerja pada elemen batas, total transfer energi dapat dihitung sebagai integral tegangan terhadap deformasinya di seluruh elemen. Pada contoh pilar di atas, jika kita benar-benar menggali pilar untuk memperoleh tahap II, lalu membagi Wk dengan volume pilar, kita memperoleh kerapatan pelepasan energi lokal ( _LERD_ ). Nilai ini terbukti berkorelasi sangat baik dengan episode keruntuhan hebat. (Perhatikan bahwa untuk penambangan tabular, jika Anda membagi Wk dengan luas (pada bidang penambangan), Anda memperoleh laju pelepasan energi klasik, _ERR_ ).
+
+Untuk memperkuat konsep ini, mari kita tinjau contoh nyata. Tinjau beberapa kejadian rock burst pada pilar yang terjadi selama beberapa tahun penambangan. Untuk setiap keruntuhan, sebuah model numerik dijalankan untuk menentukan kondisi tegangan pada waktu dan lokasi keruntuhan. Jika kita memplot semua prediksi tegangan ini pada sumbu s **1** terhadap s **3**, kita memperoleh yang berikut:
+
+![Figure from page 496](/images/page-496-img-3.png)
+
+Gambar ini menunjukkan adanya korelasi yang kuat antara kondisi tegangan pada saat setiap burst dan kriteria kekuatan linear. Koefisien korelasi data ini adalah 0.90. Dengan kata lain, galat rata-rata dalam prediksi s **1** adalah sekitar 17 MPa. Hal ini memberikan koefisien variasi hanya 9%.
+
+![Figure from page 496](/images/page-496-img-5.png)
+
+_LERD_ pada saat burst di setiap lokasi juga menunjukkan korelasi yang kuat antara kondisi tegangan pada saat setiap burst dan kriteria linear. Koefisien korelasi data ini adalah 0.88.
+
+Dengan kata lain, galat rata-rata dalam prediksi _LERD_ adalah sekitar 0.045 MPa/m³. Hal ini memberikan koefisien variasi hanya 14%.
+
+Meskipun komponen Wk dan Wf dapat dihitung dengan mudah dengan cara ini, definisi _LSS_ tidak sesederhana itu. Namun, _LSS_ yang representatif dapat ditentukan sebagai berikut:
+
+Tentukan area representatif yang akan dicari _LSS_-nya. Hal ini dilakukan dengan membuat blok uji yang mencakup perkiraan zona pelelehan.
+
+Anda membuat blok uji seperti fitur lainnya, tetapi mengidentifikasi blok ini sebagai "blok uji" dengan menentukan Kode Material yang diinginkan untuk perhitungan LERD/LSS menggunakan
+
+#### CAD > Edit > Entity Properties > Matl Code LERD/LSS
+
+Kode Material untuk Tahap Penambangan harus diatur sesuai dengan cara Anda ingin zona ini diperlakukan selama urutan penambangan. Blok-blok ini dapat digunakan sebagai zona material alternatif dan digali jika diinginkan.
+
+Dengan mengasumsikan bahwa blok uji ini diisi dengan material fiktif yang kekakuan pascapuncaknya persis sesuai dengan respons sistem pembebanan, dan bahwa perilaku blok uji dapat dinyatakan sebagai
+
+s **1 =** **_LSS_** e **1** s **2 =** **_LSS_** e **2** s **3 =** **_LSS_** e **3**
+
+Kerapatan energi dapat dihitung sebagai
+
+**½ (** s **1** e **1 +** s **2** e **2 +** s **3** e **3 )**
+
+Kerapatan energi rata-rata dapat diperkirakan sebagai
+
+**( Wk + Wf ) /** **_Volume_**
+
+Dengan demikian, kekakuan sistem pembebanan dapat ditentukan dari
+
+**_LSS_ = ½ (** s **1² +** s **2² +** s **3² )** **_Volume_ / ( Wk + Wf )**
+
+Jika kita melakukan perhitungan ini untuk data yang disajikan di atas, kita memperoleh plot berikut.
+
+![Figure from page 497](/images/page-497-img-17.png)
+
+_LSS_ pada saat burst di setiap lokasi menunjukkan nilai yang kuat dan tidak bergantung pada tegangan. Galat rata-rata dalam prediksi _LSS_ adalah sekitar 4730 MPa. Hal ini memberikan koefisien variasi hanya 7%.
+
+Perhitungan _LSS_ ini hanya representatif jika tegangan terdistribusi merata di seluruh blok uji. Pada kasus di mana hal ini tidak berlaku, ditemukan korelasi yang buruk dengan _LSS_.
+
+#### Catatan
+
+Fungsi ini harus dicentang sebelum melakukan analisis diskretisasi
+
+Analysis > Discretization

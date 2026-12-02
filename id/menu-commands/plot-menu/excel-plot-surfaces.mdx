@@ -1,0 +1,141 @@
+---
+title: "Plot Excel (Permukaan)"
+---
+
+Memplot komponen permukaan yang ditentukan di Excel.
+
+Anda harus membuat kontur hasil permukaan agar dapat memilihnya untuk plot Excel (misalnya Plot > Surface Components > Ts Shear Stress).
+
+Parameter pertama akan digunakan sebagai sumbu x plot (yaitu absis). Parameter tambahan akan menentukan sumbu y plot (yaitu seri atau ordinat). Beberapa parameter sumbu y dapat ditentukan.
+
+Dua jenis plot Excel dapat dibuat:
+
+- titik kontur yang dipilih.
+
+- serangkaian titik di sepanjang polyline.
+
+Plot Excel melalui Map3D difasilitasi oleh rutin add-in Map3D.xla
+
+- Rutin ini dimuat secara otomatis saat Map3D menjalankan Excel.
+
+- Anda harus mengizinkan makro ini berjalan agar rutin plot Map3D dapat berfungsi.
+
+![Figure from page 340](/images/page-340-img-11.png)
+
+Fully populated   Menentukan bahwa semua titik kontur yang hilang akan dibuat melalui interpolasi.
+
+- Opsi ini hanya berlaku untuk plot titik kontur yang dipilih (Points, Window, dan Polyline tertutup).
+
+- Opsi ini tidak berlaku untuk plot pada polyline terbuka.
+
+- Map3D menghitung hasil pada grid yang jarang terisi untuk menghemat waktu analisis.
+
+- Untuk melihat lokasi titik kontur yang sebenarnya, aktifkan tampilan trajektori (Plot > Options > Trajectories).
+
+- Jika opsi ini tidak dicentang, hanya titik kontur yang sebenarnya yang akan disertakan dalam plot.
+
+- Jika opsi ini dicentang, semua titik kontur yang hilang akan disertakan dalam plot.
+
+Line interpolation width   Menentukan jarak yang diinginkan tempat titik kontur akan dibuat melalui interpolasi.
+
+- Opsi ini hanya berlaku untuk plot pada polyline terbuka.
+
+- Opsi ini tidak berlaku untuk plot titik kontur yang dipilih.
+
+- Jika Line interpolation width diatur ke nol, hanya ujung-ujung polyline terbuka yang akan diplot.
+
+- Jika tidak, titik akan dibuat di sepanjang polyline melalui interpolasi pada Line interpolation width yang ditentukan.
+
+Step # only   Menentukan bahwa hanya hasil untuk tahap # yang akan dikeluarkan (# adalah tahap penambangan yang sedang dimuat dan ditampilkan).
+
+Steps 1-5   Menentukan bahwa hasil untuk semua tahap akan dikeluarkan.
+
+- Perhatikan bahwa proses ini dapat memakan waktu cukup lama untuk dataset besar, sehingga Anda harus bersabar dan menunggu hingga Map3D selesai menelusuri semua tahap.
+
+Use Commas   Menentukan bahwa hasil yang dikeluarkan ke Excel akan menggunakan koma sebagai pengganti titik desimal pada format angka.
+
+Restart Excel   Jika Map3D kehilangan komunikasi dengan Excel, Anda harus melakukan Restart Excel untuk membangun kembali komunikasi.
+
+Points   mengaktifkan pemilihan grafis untuk titik individual.
+
+- Titik terdekat dengan titik yang dipilih akan diplot.
+
+- Untuk melihat lokasi titik kontur yang sebenarnya, aktifkan tampilan trajektori (Plot > Options > Trajectories). Titik kontur terletak di tempat trajektori digambar.
+
+Window   mengaktifkan jendela pemilihan persegi panjang.
+
+- Anda akan diminta memilih kedua sudut jendela dengan mengeklik masing-masing sekali menggunakan mouse.
+
+- Hanya titik grid yang berada di dalam jendela yang akan disertakan dalam plot.
+
+- Untuk melihat lokasi titik kontur yang sebenarnya, aktifkan tampilan trajektori (Plot > Options > Trajectories). Titik kontur terletak di tempat trajektori digambar.
+
+Polyline (closed)   mengaktifkan poligon pemilihan grafis.
+
+- Anda harus menahan tombol Shift agar beberapa segmen garis dapat dipilih.
+
+- Bentuk poligon tertutup ditentukan dengan menutup polyline melalui pemilihan titik awal.
+
+- Jika Anda menentukan bentuk poligon tertutup, titik kontur yang berada di dalam poligon akan diplot.
+
+- Jika Anda menentukan bentuk polyline terbuka, serangkaian titik di sepanjang polyline akan diplot.
+
+- Untuk melihat lokasi titik kontur yang sebenarnya, aktifkan tampilan trajektori (Plot > Options > Trajectories). Titik kontur terletak di tempat trajektori digambar.
+
+Polyline (open)   mengaktifkan poligon pemilihan grafis.
+
+- Anda dapat memilih dua titik untuk menentukan satu segmen garis.
+
+- Jika Anda menahan tombol Shift, beberapa segmen garis dapat dipilih.
+
+- Anda dapat menentukan jarak yang diinginkan tempat titik kontur akan dibuat melalui interpolasi dengan menggunakan parameter Line interpolation width.
+
+- Pengguna mungkin merasa berguna untuk menumpangkan grid reguler di atas kontur (View > Render > Grid Lines) guna membantu memilih lokasi polyline.
+
+- Jika Line interpolation width diatur ke nol, hanya ujung-ujung polyline terbuka yang akan diplot.
+
+- Jika Anda menentukan bentuk polyline terbuka, serangkaian titik di sepanjang polyline akan diplot.
+
+- Jika Anda menentukan bentuk poligon tertutup, titik kontur yang berada di dalam poligon akan diplot.
+
+#### Excel Chart Control:
+
+New chart - membuat chart Excel baru.
+
+Extend existing chart - menambahkan data ke chart Excel yang sudah ada. Semua parameter plot harus sama dengan yang digunakan sebelumnya.
+
+Change series - mengubah atau menambahkan seri baru ke chart Excel yang sudah ada. Hanya parameter plot pertama yang harus sama. Parameter plot tambahan dapat ditentukan sesuai kebutuhan.
+
+#### Tegangan:
+
+sn tsn psn tegangan normal terhadap permukaan, beserta arah (trend) dan penunjamannya (plunge).
+
+ts tts pts tegangan geser maksimum pada bidang permukaan, beserta arah dan penunjamannya. ts1 ts2   komponen tegangan geser pada bidang permukaan. ts1 sejajar dengan sisi pertama (yaitu sisi yang ditentukan oleh x1 y1 z1 – x2 y2 z2). ts2 tegak lurus terhadap ts1 searah dengan sisi kedua (yaitu sisi yang ditentukan oleh x2 y2 z2 – x3 y3 z3).
+
+ser galat tegangan permukaan. Solver iteratif bekerja dengan menentukan galat pada solusi saat ini untuk setiap persamaan simultan, lalu mengurangi galat tersebut melalui proses aproksimasi berturut-turut. Parameter ini menunjukkan galat untuk setiap persamaan.
+
+fer galat kriteria keruntuhan. Parameter ini hanya digunakan untuk analisis rayapan non-linear (termasuk slip sesar dan non-linearitas material 3D). Parameter ini seharusnya selalu mendekati nol, kecuali jika viskositas telah ditentukan dan masalahnya menjadi non-linear. Dalam kasus terakhir ini, rayapan viskos dapat memungkinkan kondisi tegangan di atas kriteria keruntuhan, yang menandakan tidak adanya keseimbangan statis. Parameter ini menunjukkan tegangan viskos untuk setiap persamaan.
+
+smax tsmax psmax tegangan tangensial maksimum, beserta arah dan penunjamannya. smin tsmin psmin tegangan tangensial minimum, beserta arah dan penunjamannya. Effective/Total – komponen tegangan efektif atau tegangan total. Opsi ini hanya digunakan dalam Map3D Thermal-Fluid Flow, karena kode ini memungkinkan perhitungan distribusi tekanan pori kondisi tunak. Induced/Absolute komponen tegangan terinduksi atau tegangan absolut (yaitu tegangan tanpa kontribusi tegangan sebelum penambangan).
+
+#### Regangan:
+
+en ten pen regangan pada arah normal terhadap permukaan, beserta arah dan penunjamannya. Parameter ini hanya digunakan untuk bidang DD dan dihitung sebagai perpindahan normal (closure) dibagi ketebalan. es tes pes regangan geser maksimum pada bidang permukaan, beserta arah dan penunjamannya. Parameter ini hanya digunakan untuk bidang DD dan dihitung sebagai perpindahan geser (ride) dibagi ketebalan.
+
+es1 es2   komponen regangan geser pada bidang permukaan. es1 sejajar dengan sisi pertama (yaitu sisi yang ditentukan oleh x1 y1 z1 – x2 y2 z2). es2 tegak lurus terhadap es1 searah dengan sisi kedua (yaitu sisi yang ditentukan oleh x2 y2 z2 – x3 y3 z3).
+
+Elastic/Plastic/Total komponen regangan elastis, plastis, atau total. Opsi ini digunakan untuk bidang DD di Map3D Fault-Slip, dan juga digunakan di Map3D Non-Linear, karena kode ini memungkinkan perhitungan regangan non-linear.
+
+Induced/Absolute komponen regangan terinduksi atau regangan absolut (yaitu tegangan tanpa kontribusi tegangan sebelum penambangan).
+
+#### Perpindahan:
+
+dn tdn pdn perpindahan normal (closure) pada arah normal terhadap permukaan, beserta arah dan penunjamannya. Parameter ini hanya digunakan untuk bidang DD. Perhatikan bahwa nilai elastis, plastis, atau total dapat ditentukan.
+
+ds tds pds perpindahan geser maksimum (ride) pada bidang permukaan, beserta arah dan penunjamannya. Parameter ini hanya digunakan untuk bidang DD. Perhatikan bahwa nilai elastis, plastis, atau total dapat ditentukan.
+
+ds1 ds2   komponen perpindahan geser (ride) pada bidang permukaan. ds1 sejajar dengan sisi pertama (yaitu sisi yang ditentukan oleh x1 y1 z1 – x2 y2 z2). ds2 tegak lurus terhadap ds1 searah dengan sisi kedua (yaitu sisi yang ditentukan oleh x2 y2 z2 – x3 y3 z3).
+
+#### Lain-lain:
+
+L  Panjang sepanjang garis. Gunakan perintah Polyline untuk memilih garis yang diinginkan. X  nilai koordinat. Y  nilai koordinat. Z  nilai koordinat. area   luas permukaan. matl# nomor material yang ditetapkan pada permukaan. step# nomor tahap penambangan. blk#   nomor blok. name nama blok. dof#   nomor derajat kebebasan. ERR   plot laju pelepasan energi.

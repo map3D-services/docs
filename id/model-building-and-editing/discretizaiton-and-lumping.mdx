@@ -1,0 +1,227 @@
+---
+title: "Diskretisasi dan pengelompokan"
+---
+
+Map3D menggunakan beberapa strategi yang berbeda tetapi saling melengkapi untuk memungkinkan analisis masalah berukuran sangat besar. Diskretisasi dikendalikan sedemikian rupa sehingga elemen batas hanya digunakan pada lokasi yang membutuhkannya. Beberapa bentuk pengelompokan (lumping) kemudian digunakan untuk mengurangi waktu analisis dan kebutuhan ruang disk. Bersama-sama, fitur-fitur ini memungkinkan Map3D menangani masalah berukuran sangat besar (lebih dari 2.000.000 elemen) pada platform PC.
+
+Tanpa pengelompokan, masalah dengan 64000 elemen akan membutuhkan ruang disk 147 GB. Dengan pengelompokan, kebutuhan ini dapat dikurangi menjadi kurang dari 1 GB. Waktu yang dibutuhkan untuk analisis berkurang dengan proporsi yang kurang lebih sama. Hal ini memungkinkan pengguna menentukan geometri penambangan yang sudah ada secara rinci dan menambahkan penambangan baru sesuai kebutuhan. Hal ini sangat mengurangi upaya yang diperlukan untuk menyiapkan dan menjalankan analisis serta memungkinkan seluruh tambang ditinjau bila perlu.
+
+Semua parameter diskretisasi dan pengelompokan dinyatakan dalam rasio jarak terhadap panjang. Dalam semua kasus, jarak diukur antara dua titik yang diminati (misalnya dari satu elemen ke elemen lain, atau dari suatu elemen ke titik grid terdekat). Dalam rasio ini, panjang adalah ukuran elemen, atau jarak grid pada salah satu titik yang diminati.
+
+Nilai yang disarankan untuk parameter diskretisasi dan pengelompokan adalah sebagai berikut:
+
+- _AL_ harus ditetapkan sama dengan dua kali lebar pilar atau stope terkecil. Gunakan satuan yang sama dengan satuan yang digunakan untuk menentukan koordinat (misalnya meter atau kaki).
+
+- _AG_ harus ditetapkan sama dengan dimensi terkecil yang diminati. Gunakan satuan yang sama dengan satuan yang digunakan untuk menentukan koordinat (misalnya meter atau kaki).
+
+- _DON_ =0.5, _DOL_ = _DOC_ =1, _DOE_ = _DOG_ =2 untuk galat 10-20%
+
+- _DON_ =0.5, _DOL_ = _DOC_ =2, _DOE_ = _DOG_ =4 untuk galat 5-10%
+
+- _DON_ =1.0, _DOL_ = _DOC_ =4, _DOE_ = _DOG_ =8 untuk galat &lt; 5%
+
+Parameter ini diatur menggunakan dialog CAD > Properties > Control Parameters.
+
+Rincian penggunaan parameter ini untuk mengendalikan diskretisasi dan pengelompokan dijelaskan di bawah ini.
+
+**_DON_ dan** **_AL_ - Pengondisian matriks**
+
+Selama proses diskretisasi, semua permukaan model (permukaan blok FF dan bidang DD) dibagi menjadi elemen batas dengan panjang sisi
+
+_Lelem_ = _Delem_ / _DON_
+
+dengan _Delem_ ditentukan oleh Map3D sebagai jarak terkecil antara permukaan model yang berdekatan. Karena pada beberapa lokasi jarak _Delem_ dapat bernilai nol, panjang sisi elemen minimum _AL_ harus ditentukan.
+
+_AL_ harus ditetapkan sama dengan dua kali lebar pilar atau stope terkecil. Gunakan satuan yang sama dengan satuan yang digunakan untuk menentukan koordinat (misalnya meter atau kaki).
+
+Nilai _DON_ sebesar 0.5 umumnya memadai untuk semua masalah, kecuali yang memiliki galian atau pilar yang sangat sempit. Pada kasus terakhir ini, nilai _DON_ sebesar 1.0 direkomendasikan.
+
+Meskipun nilai _DON_ yang lebih tinggi menghasilkan lebih banyak elemen batas sehingga waktu proses lebih lama, hal ini diperlukan untuk memperoleh masalah yang berkondisi baik dan dapat diselesaikan pada galian atau pilar yang sangat sempit.
+
+_DON_ mengendalikan cara permukaan blok didiskretisasi menjadi elemen batas. Parameter ini, bersama _AL_, digunakan untuk memastikan bahwa matriks koefisien yang berkondisi baik dan dapat diselesaikan akan dihasilkan oleh Boundary Element Analysis.
+
+Pengondisian matriks dapat dikaitkan langsung dengan besarnya _DON_. Matriks yang berkondisi baik dan mudah diselesaikan dapat dijamin dengan menggunakan nilai _DON_ yang lebih besar (mendekati satu).
+
+![Figure from page 63](/images/page-63-img-1.png)
+
+_DON_ = 0.5
+
+![Figure from page 63](/images/page-63-img-1.png)
+
+#### _DON_ = 1.0
+
+Parameter ini mengendalikan seberapa halus diskretisasi pada permukaan yang saling berdekatan. Misalnya, dengan membandingkan contoh yang menggunakan _DON_ sebesar 0.5 dan 1.0, terlihat bahwa nilai _DON_ yang lebih besar menghasilkan elemen batas yang lebih kecil pada lokasi stope.
+
+![Figure from page 63](/images/page-63-img-6.png)
+
+Dari sudut pandang analisis, terdapat tiga jenis dasar masalah. Yang paling mudah diselesaikan adalah masalah yang menggunakan bentuk tiga dimensi yang masif, sehingga permukaan-permukaannya berjarak cukup jauh satu sama lain.
+
+Untuk jenis masalah ini, matriks koefisien yang berkondisi baik akan selalu dihasilkan, dan pengaruh _DON_ dan _AL_ tidak penting.
+
+![Figure from page 64](/images/page-64-img-2.png)
+
+Jenis masalah berikutnya yang lebih sulit diselesaikan adalah masalah dengan stope yang sempit. Pada kasus ini, jarak _Delem_ (yaitu jarak terkecil dari satu elemen ke elemen lain) tepat sama dengan lebar stope. Karena panjang sisi elemen _Lelem_ dapat dihitung dari rasio _DON_ sebagai
+
+#### _Lelem_ = _Delem_ / _DON_
+
+sehingga _Lelem_ tidak kurang dari _AL_, nilai _DON_ yang kecil akan menghasilkan elemen kecil hanya di dekat lokasi stope yang sempit. Semakin menjauhi area ini, ukuran elemen akan bertambah dengan sangat cepat. Penggunaan elemen gaya fiktif untuk membuat galian berbentuk tabular semacam ini dapat menghasilkan matriks yang berkondisi buruk kecuali digunakan nilai _DON_ sekitar setengah. Hal ini tentu harus disertai nilai _AL_ yang cukup kecil agar elemen-elemen kecil dapat dihasilkan.
+
+_AL_ biasanya ditetapkan sama dengan lebar pilar atau stope tersempit, atau jarak hanging wall ke footwall terkecil. Hal ini memungkinkan rutin diskretisasi menggunakan elemen sekecil yang diperlukan untuk memastikan pengondisian matriks yang tepat.
+
+![Figure from page 64](/images/page-64-img-7.png)
+
+Jenis masalah yang paling sulit diselesaikan adalah masalah dengan pilar yang sempit atau kekar yang berjarak rapat. Seperti di atas, _Delem_ adalah lebar stope atau pilar. Panjang sisi elemen juga dapat dihitung dari rasio _DON_. Namun, untuk jenis masalah ini, yaitu ketika galian sangat berdekatan sehingga membentuk pilar yang sempit, matriks yang berkondisi buruk dan tidak dapat diselesaikan akan dihasilkan kecuali digunakan nilai _DON_ sekitar satu. Hal ini tentu harus disertai nilai _AL_ yang cukup kecil agar elemen-elemen kecil dapat dihasilkan.
+
+Nilai _DON_ yang direkomendasikan adalah 0.5 untuk masalah stope sempit dan 1 untuk masalah pilar sempit.
+
+_AL_ biasanya ditetapkan sama dengan lebar pilar tersempit atau jarak hanging wall ke footwall terkecil. Hal ini memungkinkan rutin diskretisasi menggunakan elemen sekecil yang diperlukan untuk memastikan pengondisian matriks yang tepat.
+
+Singkatnya, _AL_ harus ditetapkan sama dengan lebar pilar tersempit atau jarak hanging wall ke footwall terkecil. Nilai yang lebih besar mungkin diperlukan jika terlalu banyak elemen yang dihasilkan. _DON_ harus ditetapkan sebesar 0.5 untuk masalah normal, dan 1.0 untuk masalah yang mendefinisikan pilar sempit.
+
+Selama diskretisasi, Map3D akan berupaya memenuhi rasio _DON_ yang ditentukan untuk semua elemen. Saat diskretisasi, jumlah maksimum elemen batas yang dapat membagi setiap tepi blok atau pelat adalah 256. Jika jumlah pembagian ini tercapai dan rasio _DON_ yang ditentukan masih belum terpenuhi, Map3D akan menampilkan pesan peringatan yang menginstruksikan pengguna untuk membagi blok atau pelat menjadi bagian yang lebih kecil.
+
+Setelah diskretisasi selesai, jarak _Delem_ dapat diplot menggunakan
+
+Plot > Miscellaneous > Delem Distance to nearest element on surfaces
+
+Rasio _Delem/Lelem_ dapat diplot menggunakan
+
+Plot > Miscellaneous > Delem/Lelem _DON_ ratio on surfaces
+
+Lokasi dengan _DON_ yang kecil (kurang dari 0.5) dapat menyebabkan proses penyelesaian tidak konvergen.
+
+Perhatikan bahwa jika diinginkan, perilaku ini dapat ditimpa untuk setiap elemen dengan menentukan lebar maksimum untuk setiap elemen
+
+#### CAD > Edit > Entity Properties > Maximum Width
+
+#### _DOL_ dan _AG_ - Akurasi solusi
+
+Selama proses diskretisasi, blok dan bidang DD dibagi menjadi elemen batas dengan panjang sisi _Lgrid_. Ukuran elemen ditentukan dari jarak minimum _Dgrid_ ke bidang grid titik medan terdekat menurut hubungan
+
+_Lgrid_ = _Dgrid_ / _DOL_
+
+Karena pada beberapa lokasi jarak _Dgrid_ dapat bernilai nol, panjang sisi elemen minimum _AG_ juga harus ditentukan.
+
+Hubungan yang sama juga digunakan untuk membagi bidang grid menjadi titik-titik tempat tegangan, regangan, dan perpindahan medan dihitung. Jarak grid minimum sebesar setengah _AG_ akan digunakan.
+
+Parameter _AG_ harus ditetapkan sama dengan dimensi terkecil yang diminati. Untuk memperoleh hasil yang cukup akurat, _AG_ sebaiknya ditetapkan sekitar seperempat lebar stope atau pilar. Misalnya, jika pengguna ingin melihat distribusi tegangan pada pilar selebar 2 m, nilai _AG_ sebesar 0.5 akan memberikan jumlah titik medan yang cukup untuk pembuatan kontur yang akurat.
+
+Gunakan satuan yang sama dengan satuan yang digunakan untuk menentukan lokasi koordinat (misalnya meter atau kaki).
+
+Nilai _DOL_ sebesar 1.0 direkomendasikan untuk semua masalah, kecuali yang membutuhkan akurasi yang lebih tinggi. Dengan nilai 1.0, galat sebesar 10-20% dapat diperkirakan. Nilai 2.0 akan memberikan galat 5-10%. Nilai 4.0 akan memberikan galat kurang dari 2%.
+
+Meskipun nilai _DOL_ yang lebih tinggi menghasilkan lebih banyak elemen, hal ini diperlukan untuk memperoleh akurasi yang lebih tinggi.
+
+_DOL_ mengendalikan cara grid dan permukaan blok dibagi. Parameter ini, bersama _AG_, digunakan untuk mengendalikan tingkat akurasi rinci yang dibutuhkan pada hasil.
+
+_AG_ harus dipilih untuk mencerminkan ukuran yang diminati. Misalnya, jika rincian distribusi tegangan hanya diperlukan dalam jarak satu meter dari permukaan galian, _AG_ harus ditetapkan sama dengan satu meter.
+
+![Figure from page 66](/images/page-66-img-1.png)
+
+Jarak titik medan dan panjang sisi elemen _Lgrid_ ditentukan dari rasio _DOL_ yang ditentukan. _Dgrid_ ditentukan sebagai jarak minimum dari suatu elemen ke grid terdekat. Karena _Lgrid_ dapat dihitung dari rasio _DOL_ sebagai
+
+_Lgrid_ = _Dgrid_ / _DOL_
+
+sehingga _Lgrid_ tidak kurang dari _AG_, nilai _DOL_ yang kecil akan menghasilkan elemen kecil dan jarak grid yang kecil hanya di dekat lokasi tempat grid melewati stope dalam jarak dekat. Semakin menjauhi area ini, ukuran elemen akan bertambah dengan sangat cepat.
+
+![Figure from page 67](/images/page-67-img-1.png)
+
+_DOL_ = 1
+
+![Figure from page 67](/images/page-67-img-1.png)
+
+_DOL_ = 2
+
+![Figure from page 67](/images/page-67-img-5.png)
+
+_DOL_ = 1
+
+![Figure from page 68](/images/page-68-img-1.png)
+
+#### _DOL_ = 2
+
+Nilai _DOL_ yang kecil (satu atau kurang) akan menghasilkan jarak titik medan dan elemen yang kecil hanya di dekat lokasi tempat grid memotong atau melewati blok dalam jarak yang sangat dekat. Semakin jauh dari area ini, jarak titik medan dan panjang sisi elemen akan bertambah dengan sangat cepat. Nilai _DOL_ yang lebih besar (dua atau lebih) akan memperbesar jarak tempat jarak titik medan dan panjang sisi elemen tetap kecil.
+
+#### Galat
+
+![Figure from page 68](/images/page-68-img-5.png)
+
+Akurasi hasil dapat dikaitkan langsung dengan besarnya _DOL_. Galat dibatasi sekitar 10-20% untuk _DOL_ mendekati satu, dan 5-10% untuk _DOL_ mendekati dua. Nilai-nilai ini hanya perkiraan, sehingga pada masalah yang membutuhkan akurasi tinggi disarankan menggunakan _DOL_ mendekati empat. Pada masalah yang hanya membutuhkan akurasi rendah, _DOL_ mendekati satu sudah memadai. Tidak disarankan menetapkan _DOL_ kurang dari satu.
+
+Perhatikan bahwa nilai _DOL_ yang besar dan nilai _AG_ yang kecil menghasilkan jumlah elemen yang lebih banyak dan waktu proses yang lebih lama, tetapi akurasi yang lebih besar.
+
+Singkatnya, _AG_ harus ditetapkan pada resolusi yang diminati (sebagian kecil dari lebar stope). _DOL_ harus ditetapkan sebesar 1 untuk hasil analisis kasar, 2 untuk hasil analisis rinci, dan 4 jika diperlukan akurasi yang sangat tinggi.
+
+Selama diskretisasi, Map3D akan berupaya memenuhi rasio _DOL_ yang ditentukan untuk semua elemen dan grid. Saat diskretisasi, jumlah maksimum elemen batas yang dapat membagi setiap tepi blok atau pelat adalah 256. Jumlah maksimum titik medan yang dapat membagi setiap tepi grid juga 256. Jika jumlah pembagian ini tercapai dan rasio _DOL_ yang ditentukan masih belum terpenuhi, Map3D akan menampilkan pesan peringatan yang menginstruksikan pengguna untuk membagi blok, pelat, atau grid menjadi bagian yang lebih kecil.
+
+Setelah diskretisasi selesai, jarak _Dgrid_ dapat diplot pada permukaan model menggunakan
+
+Plot > Miscellaneous > Dgird Distance to nearest grid on surfaces
+
+atau pada grid menggunakan
+
+Plot > Miscellaneous > Dgrid Distance to nearest element on grids
+
+Rasio _Dgrid_ / _Lgrid_ dapat diplot pada permukaan model menggunakan
+
+Plot > Miscellaneous > Dgrid/Lgrid _DOL_ ratio on surfaces
+
+atau pada grid menggunakan
+
+Plot > Miscellaneous > Dgrid/Lgrid _DOL_ ratio on grids
+
+Perhatikan bahwa jika diinginkan, perilaku ini dapat ditimpa untuk setiap grid dengan menentukan lebar maksimum untuk setiap grid
+
+CAD > Edit > Entity Properties > Maximum Width
+
+#### _DOR_ - Rasio aspek elemen
+
+_DOR_ mengendalikan rasio aspek elemen maksimum. Jika rasio panjang sisi suatu elemen ditentukan melebihi _DOR_, elemen tersebut dibagi. Nilai _DOR_ yang direkomendasikan adalah 5. Jika terdeteksi hasil yang tidak menentu, _DOR_ harus diturunkan menjadi 2. Perhatikan bahwa nilai _DOR_ yang lebih kecil menghasilkan lebih banyak elemen dan waktu proses yang lebih lama, tetapi akurasi yang lebih besar.
+
+Selama diskretisasi, Map3D akan berupaya memenuhi rasio _DOR_ yang ditentukan untuk semua elemen. Saat diskretisasi, jumlah maksimum elemen batas yang dapat membagi setiap tepi blok atau pelat adalah 256. Jika jumlah pembagian ini tercapai dan rasio _DOR_ yang ditentukan masih belum terpenuhi, Map3D akan menampilkan pesan peringatan yang menginstruksikan pengguna untuk membagi blok atau pelat menjadi bagian yang lebih kecil.
+
+#### _DOC_ - Pengelompokan matriks
+
+Selama perakitan matriks, jarak _Delem_ antara kelompok blok dan bidang DD diperiksa untuk menentukan apakah elemen-elemen tersebut dapat dikelompokkan (lumped) untuk keperluan perhitungan dan penyimpanan. Besarnya pengelompokan bergantung pada berapa banyak elemen yang dapat muat dalam suatu zona dengan panjang sisi _Lelem_, yang ditentukan dari hubungan
+
+#### _Lelem_ = _Delem_ / _DOC_
+
+Nilai _DOC_ sebesar 1.0 direkomendasikan untuk semua masalah, kecuali yang membutuhkan akurasi yang lebih tinggi. Dengan nilai 1.0, galat sebesar 10-20% dapat diperkirakan. Nilai 2.0 akan memberikan galat 5-10%. Nilai 4.0 akan memberikan galat kurang dari 5%.
+
+Meskipun nilai _DOC_ yang lebih tinggi menghasilkan ukuran masalah yang lebih besar, hal ini diperlukan untuk memperoleh akurasi yang lebih tinggi.
+
+![Figure from page 70](/images/page-70-img-3.png)
+
+_DOC_ mengendalikan cara elemen dikelompokkan selama perakitan matriks. Elemen dengan panjang sisi gabungan _Lelem_ dikelompokkan jika jarak _Delem_ ke elemen yang terpengaruh melebihi rasio _DOC_ yang diperlukan. Jika jarak antarstope besar, banyak elemen dapat dikelompokkan.
+
+Nilai _DOC_ yang kecil (satu atau kurang) akan memberikan pengelompokan maksimum, tetapi akurasi tegangan di dekat permukaan galian akan menurun dan pengondisian matriks akan berkurang. Nilai _DOC_ yang lebih besar (dua atau lebih) akan memberikan pengelompokan yang lebih sedikit, tetapi akurasi dan pengondisian matriks yang baik akan tetap terjaga.
+
+_DOC_ harus ditetapkan sebesar 1 untuk hasil analisis kasar, 2 untuk hasil analisis rinci, dan 4 jika diperlukan akurasi yang sangat tinggi. Perhatikan bahwa nilai _DOC_ yang besar menghasilkan ukuran matriks yang lebih besar dan waktu proses yang lebih lama, tetapi akurasi yang lebih besar.
+
+#### _DOE_ - Pengelompokan elemen
+
+Selama perhitungan titik medan (yaitu perakitan grid), jarak _Dgrid_ antara titik-titik tersebut dan kelompok blok serta bidang DD diperiksa untuk menentukan apakah kelompok tersebut dapat dikelompokkan (lumped) untuk keperluan perhitungan. Besarnya pengelompokan bergantung pada berapa banyak elemen yang dapat muat dalam suatu zona dengan panjang sisi _Lgrid_, yang ditentukan dari hubungan
+
+#### _Lgrid_ = _Dgrid_ / _DOE_
+
+Nilai _DOE_ sebesar 2.0 direkomendasikan untuk semua masalah, kecuali yang membutuhkan akurasi yang lebih tinggi. Dengan nilai 2.0, galat sebesar 10-20% dapat diperkirakan. Nilai 4.0 akan memberikan galat 5-10%. Nilai 8.0 akan memberikan galat kurang dari 5%.
+
+Meskipun nilai _DOE_ yang lebih tinggi menghasilkan waktu analisis yang lebih lama, hal ini diperlukan untuk memperoleh akurasi yang lebih tinggi.
+
+_DOE_ mengendalikan cara elemen dikelompokkan selama perhitungan titik medan. Elemen dengan panjang sisi gabungan _Lgrid_ dikelompokkan jika jarak _Dgrid_ ke titik medan melebihi rasio _DOE_ yang diperlukan. Nilai _DOE_ yang kecil (dua atau kurang) akan memberikan pengelompokan maksimum, tetapi akurasi distribusi tegangan di dekat permukaan galian akan menurun dan menjadi tidak menentu. Nilai _DOE_ yang lebih besar (empat atau lebih) akan memberikan pengelompokan yang lebih sedikit, tetapi akurasi dan distribusi tegangan yang mulus akan terjamin.
+
+_DOE_ harus ditetapkan sebesar 2 untuk hasil analisis kasar, 4 untuk hasil analisis rinci, dan 8 jika diperlukan akurasi yang sangat tinggi. Perhatikan bahwa nilai _DOE_ yang besar menghasilkan ukuran matriks yang lebih besar dan waktu proses yang lebih lama, tetapi akurasi yang lebih besar.
+
+#### _DOG_ - Pengelompokan grid
+
+Selama perhitungan titik medan (yaitu perakitan grid), jarak _Dgrid_ antara titik-titik tersebut dan kelompok blok serta bidang DD diperiksa untuk menentukan apakah titik medan tersebut dapat dikelompokkan (lumped) untuk keperluan perhitungan. Besarnya pengelompokan bergantung pada berapa banyak titik medan yang dapat muat dalam suatu zona dengan panjang sisi _Lgrid_, yang ditentukan dari hubungan
+
+_Lgrid_ = _Dgrid_ / _DOG_
+
+Nilai _DOG_ sebesar 2.0 direkomendasikan untuk semua masalah, kecuali yang membutuhkan akurasi yang lebih tinggi. Dengan nilai 2.0, galat sebesar 10-20% dapat diperkirakan. Nilai 4.0 akan memberikan galat 5-10%. Nilai 8.0 akan memberikan galat kurang dari 5%.
+
+Meskipun nilai _DOG_ yang lebih tinggi menghasilkan waktu analisis yang lebih lama, hal ini diperlukan untuk memperoleh akurasi yang lebih tinggi.
+
+_DOG_ mengendalikan cara titik medan dikelompokkan selama perhitungan titik medan. Titik medan dengan panjang jarak gabungan _Lgrid_ dikelompokkan jika jarak _DOG_ ke elemen yang memengaruhi melebihi rasio _DOG_ yang diperlukan. Nilai _DOG_ yang kecil (dua atau kurang) akan memberikan pengelompokan maksimum, tetapi akurasi distribusi tegangan di dekat permukaan galian akan menurun dan menjadi tidak menentu. Nilai _DOG_ yang lebih besar (empat atau lebih) akan memberikan pengelompokan yang lebih sedikit, tetapi akurasi dan distribusi tegangan yang mulus akan terjamin.
+
+_DOG_ harus ditetapkan sebesar 2 untuk hasil analisis kasar, 4 untuk hasil analisis rinci, dan 8 jika diperlukan akurasi yang sangat tinggi. Perhatikan bahwa nilai _DOG_ yang besar menghasilkan ukuran matriks yang lebih besar dan waktu proses yang lebih lama, tetapi akurasi yang lebih besar.

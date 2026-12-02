@@ -1,0 +1,361 @@
+---
+title: "File > Format File Model INP"
+---
+
+Format INP adalah file data ASCII yang dapat diedit dengan ekstensi ".INP".
+
+Ini adalah format model Map3D yang direkomendasikan. Semua fungsi Map3D didukung dengan format ini.
+
+File ini disusun menjadi 7 bagian:
+
+1. Job Title
+
+2. Control Parameters
+
+3. Block Specification
+
+4. Coordinate Specification
+
+5. Material Property Specification
+
+6. Grid Specification
+
+7. Mining Step Specification
+
+Baris komentar harus diawali tanda bintang "*" pada kolom 1.
+
+Baris kosong dilewati.
+
+Panjang baris maksimum adalah 256 karakter.
+
+Koma atau spasi dapat digunakan untuk memisahkan kolom data.
+
+#### 1. Job Title
+
+Bagian ini memungkinkan pengguna menentukan judul proyek yang deskriptif: harus ada 1 baris data. Tanda kutip tidak diperlukan. Hanya 70 karakter pertama yang digunakan.
+
+#### 2. Control Parameters
+
+Bagian ini memungkinkan pengguna menentukan parameter kontrol pekerjaan.
+
+#### _NLD,NIT,NPS RPAR,STOL AL,AG DOL,DON DOC,DOE,DOG,DOR_
+
+Harus ada 1 baris data. Semua parameter harus berada pada satu baris.
+
+Hanya 7 parameter pertama ( **_NLD,NIT,NPS  RPAR,STOL  AL,AG_** ) yang wajib ditentukan. Parameter lainnya akan diberi nilai default, yang mungkin sesuai atau tidak sesuai untuk aplikasi Anda.
+
+Untuk deskripsi parameter yang lebih rinci, lihat CAD > Properties > Control Parameters
+
+**_NPS_** Item ini menentukan jumlah bidang simetri yang digunakan dalam analisis. Biasanya tidak ada bidang simetri yang digunakan. Jika simetri digunakan, tegangan medan jauh (Kondisi Tegangan) harus sejajar dengan sumbu simetri.
+
+**_NPS_** =0   tanpa simetri **_NPS_** =1 _x_ &lt;=> _-x_ , geometri dicerminkan pada bidang _y-z_ **_NPS_** =2 _x_ &lt;=> _-x_ dan _y_ &lt;=> _-y_ , geometri dicerminkan pada bidang _y-z_ dan _x-z_ **_NPS_** =3 _x_ &lt;=> _-x, y_ &lt;=> _-y_ dan _z_ &lt;=> _-z_ , geometri dicerminkan pada bidang _y-z_ , _x-z_ , dan _x-y_
+
+**_RPAR_** Selama proses penyelesaian matriks, parameter relaksasi terus dimodifikasi oleh program untuk memperoleh konvergensi dengan iterasi sesedikit mungkin. Parameter ini membatasi nilai maksimum yang akan digunakan. Nilai yang disarankan, yaitu 1.2, direkomendasikan untuk masalah dengan kondisi baik. Untuk masalah dengan kondisi sangat buruk, gunakan nilai 0.8.
+
+#### 3. Block Specification
+
+Bagian ini memungkinkan pengguna mendefinisikan geometri model. Blok FF 3D dan bidang DD dibuat di sini.
+
+**_N  'Block_Name' I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** **_Type  Thickness,Width_**
+
+Harus ada 1 baris data per blok.
+
+Semua parameter harus berada pada satu baris. Hanya 5 parameter pertama ( **_N I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** ) yang wajib ditentukan. Gunakan **_N_** =0 untuk mengakhiri daftar blok. Untuk deskripsi parameter yang lebih rinci, lihat
+
+CAD > Build > Block
+
+CAD > Build > FF Loop
+
+#### CAD > Build > DD Loop
+
+- **_N_** menentukan nomor warna blok. Nomor ini digunakan untuk mengidentifikasi blok saat menetapkan kode material dan juga untuk mengatur warna blok pada tampilan grafis. Gunakan nomor warna yang berbeda untuk mewakili pengelompokan logis blok (misalnya untuk level, bagian, atau unit penambangan logis yang berbeda seperti pembukaan (development), penambangan stope, dll.). Sebanyak mungkin blok harus menggunakan nomor identifikasi blok yang sama.
+
+Tersedia total 10 warna untuk tampilan. Warna-warna ini diberi nomor masing-masing
+
+1 sampai 10, 11 sampai 20, 21 sampai 30, dst.,
+
+sehingga warna yang sama ditampilkan untuk nomor
+
+1, 11, 21...,
+
+- 2, 22, 32...,
+
+3, 23, 33..., dst.
+
+- **_'Block_Name'_** menentukan nama deskriptif untuk blok (misalnya stope 4540). Program menggunakan nama ini saat memberikan informasi mengenai volume blok, kesalahan, dan peringatan. Nama blok bersifat opsional, tetapi jika digunakan, harus diapit tanda kutip tunggal. Hanya 20 karakter pertama dari setiap nama blok yang digunakan.
+
+- **_I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** menyatakan nomor titik koordinat yang membentuk sudut blok. Hal ini dijelaskan secara rinci di bawah.
+
+- **_Type_** menentukan jenis elemen batas yang digunakan. Elemen tidak aktif (98 untuk FF tidak aktif dan 99 untuk DD tidak aktif) dapat digunakan untuk menampilkan fitur yang hanya untuk keperluan visualisasi dan tidak digunakan dalam analisis tegangan yang sebenarnya.
+
+- Untuk fitur tiga dimensi seperti galian, zona material alternatif, stope yang ditimbun kembali, dll., gunakan elemen **_Type_** =1 (Fictitious Force / Gaya Fiktif).
+
+![Figure from page 533](/images/page-533-img-7.png)
+
+- 4 sudut pertama ( **_I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** ) menyatakan nomor koordinat yang mendefinisikan satu sisi (misalnya bagian bawah) dari blok bersisi 6. 4 sudut berikutnya ( **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** ) mendefinisikan sisi yang berlawanan dari blok (misalnya bagian atas). Sudut dapat dimasukkan dengan orientasi searah jarum jam atau berlawanan arah jarum jam. Sudut mana pun dapat diulang untuk mendefinisikan bentuk bersisi 3 dan bentuk baji. Blok dapat dihubungkan untuk membentuk bentuk galian yang lebih besar dan lebih kompleks dengan menggunakan nomor koordinat yang sama untuk menentukan blok yang bersebelahan.
+
+![Figure from page 533](/images/page-533-img-9.png)
+
+- Jika diinginkan, permukaan dapat dibuat menggunakan permukaan bersisi 3 atau 4 dengan hanya menggunakan 4 sudut pertama ( **_I1,I2,I3,I4_** ). 4 sudut berikutnya ( **_I5,I6,I7,I8_** ) harus ditentukan sebagai nol. Sudut dapat dimasukkan dengan orientasi searah jarum jam atau berlawanan arah jarum jam. Sudut mana pun dapat diulang untuk mendefinisikan bentuk bersisi 3 dan bentuk baji.
+
+- Permukaan ini dapat dihubungkan untuk membentuk bentuk galian yang lebih besar dan lebih kompleks dengan menggunakan nomor koordinat yang sama untuk menentukan pelat yang bersebelahan. Pengguna harus memastikan bahwa permukaan yang menutup sepenuhnya dibuat tanpa meninggalkan lubang atau pelat yang hilang.
+
+- Gunakan elemen **_Type_** =2 (Displacement Discontinuity / Diskontinuitas Perpindahan) untuk galian penambangan tabular, rekahan, dan bidang sesar.
+
+![Figure from page 534](/images/page-534-img-1.png)
+
+- Permukaan dibuat menggunakan permukaan bersisi 3 atau 4 dengan hanya menggunakan 4 sudut pertama ( **_I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** ). 4 sudut berikutnya ( **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** ) harus ditentukan sebagai nol. Sudut dapat dimasukkan dengan orientasi searah jarum jam atau berlawanan arah jarum jam. Sudut mana pun dapat diulang untuk mendefinisikan bentuk bersisi 3 dan bentuk baji.
+
+- Permukaan ini dapat dihubungkan untuk membentuk bentuk yang lebih besar dan lebih kompleks dengan menggunakan nomor koordinat yang sama untuk menentukan permukaan yang bersebelahan.
+
+- **_Thickness_** Parameter ini hanya digunakan untuk elemen tipe 2 (diskontinuitas perpindahan), yang digunakan untuk menentukan ketebalan semu material pengisi (yaitu lempung sesar, lebar seam, lebar penambangan, atau tinggi pilar). Perpindahan normal (penutupan) fitur ini saat terisi akan dibatasi hingga ketebalan tersebut. Selain itu, perpindahan normal (penutupan) dan perpindahan geser (ride) dibagi dengan _Thickness_ untuk menentukan regangan yang terjadi pada material pengisi. Parameter ini harus ditentukan dalam satuan yang sama dengan satuan yang digunakan untuk menentukan posisi koordinat (yaitu meter atau kaki).
+
+- **_Width_** menentukan lebar maksimum yang diizinkan.
+
+- Parameter ini dapat digunakan untuk memaksakan diskretisasi seragam pada entitas yang dipilih. Berhati-hatilah saat menentukan nilai ini karena nilai yang kecil dapat dengan mudah menyebabkan ukuran masalah yang sangat besar.
+
+- Secara umum, parameter ini sebaiknya dikosongkan (yaitu tidak digunakan), dan diskretisasi diserahkan kepada parameter **_AL_** dan **_AG_**. Kedua parameter terakhir ini akan memusatkan elemen hanya di tempat hasil analisis diminta, sehingga mengoptimalkan penggunaan elemen dan meminimalkan ukuran masalah.
+
+- Untuk contoh penggunaan parameter ini, lihat Contoh Penambangan Tabular.
+
+#### Contoh sederhana
+
+![Figure from page 535](/images/page-535-img-1.png)
+
+Untuk mengilustrasikan pembuatan model menggunakan blok pembangun tiga dimensi, perhatikan pembuatan konfigurasi drawpoint sederhana. Model ini disusun dari 7 blok. Blok 1, 2, dan 3 membentuk drift ekstraksi, blok 4 membentuk crosscut, blok 5 dan 6 mewakili drawpoint, dan blok 7 mewakili stope. Map3D mengenali dan menghapus permukaan yang sama pada blok yang bersebelahan.
+
+Banyak blok dapat menggunakan nomor blok (warna) yang sama, sehingga sekelompok blok dapat digunakan untuk membuat bentuk galian yang kompleks. Pertimbangan penting di sini adalah sebisa mungkin menggunakan sedikit nomor blok, karena semua permukaan di antara blok yang memiliki nomor blok berbeda akan dipertahankan dalam database.
+
+![Figure from page 535](/images/page-535-img-4.png)
+
+Nomor koordinat untuk konfigurasi drawpoint yang sama diperlukan jika Anda ingin membuat model menggunakan spesifikasi file input Map3D. Blok akan diberi nomor sebagai berikut:
+
+- Block Specification
+
+- N 'Block Name' I1,I2,I3,I4 I5,I6,I7,I8 Type,Thic,Width
+
+- 1 'Block 1' 1 2 7 8 9 10 15 16 1 0 0
+
+- 1 'Block 2' 2 3 6 7 10 11 14 15 1 0 0
+
+- 1 'Block 3' 3 4 5 6 11 12 13 14 1 0 0
+
+- 1 'Block 4' 7 6 26 25 15 14 30 29 1 0 0
+
+- 2 'Block 5' 25 26 27 28 29 30 31 32 1 0 0
+
+- 2 'Block 6' 21 22 23 24 25 26 27 28 1 0 0
+
+- 2 'Block 7' 17 18 19 20 21 22 23 24 1 0 0
+
+0
+
+#### 4. Coordinate Specification
+
+Bagian ini memungkinkan pengguna menentukan lokasi koordinat yang digunakan untuk mendefinisikan sudut Blok, bidang DD, dan bidang Grid.
+
+#### _M X,Y,Z_
+
+Harus ada 1 baris data per titik koordinat. Semua parameter harus berada pada satu baris. Keempat parameter ( **_M X,Y,Z_** ) wajib ditentukan. Gunakan N=0 untuk mengakhiri daftar koordinat.
+
+**_M_** Parameter ini adalah nomor koordinat. Koordinat dapat dimasukkan dalam urutan apa pun.
+
+- **_X,Y,Z_** Parameter ini menyatakan lokasi koordinat. Disarankan menggunakan **_X_** untuk arah Timur, **_Y_** untuk arah Utara, dan **_Z_** untuk elevasi (positif ke atas). Nilai harus ditentukan dalam satuan panjang (meter atau kaki).
+
+#### 5. Material Property Specification
+
+Bagian ini memungkinkan pengguna menentukan properti setiap material yang digunakan dalam model. Properti setiap material didefinisikan dalam kelompok tiga baris yang masing-masing menentukan kondisi tegangan, parameter konstitutif, dan parameter kekuatan.
+
+**_M_ sa, sb, sc   Dsa, Dsb, Dsc** **_Ta,Pa,Tc   Datum   t/h_ ,D** **_t/h Mt   E_ p** **_,E_ r** **_v_ p** **_,v_ r** **_G_ n** **_,G_ s** **_A,C   'Material Name'_**
+
+#### _Mf T_ o p , _T_ o r _UCS_ p , _UCS_ r _Cohesion_ p , _Cohesion_ r fp , fr fi
+
+Untuk deskripsi parameter yang lebih rinci, lihat CAD > Properties > Material Properties
+
+- Harus ada 3 baris data per material; gunakan _N=0_ untuk mengakhiri daftar.
+
+#### Material Property Specification - Line 1 - Stress State
+
+Baris data ini menetapkan kondisi tegangan awal untuk material nomor **_N_** . Material nomor 1 dicadangkan untuk massa batuan induk.
+
+**_M_ sa, sb, sc   Dsa, Dsb, Dsc** **_Ta,Pa,Tc   Datum   t/h_ ,D** **_t/h_**
+
+Harus ada 1 baris data numerik per material. Semua parameter harus berada pada satu baris. Hanya 4 parameter pertama ( **_M_ sa, sb, sc** ) yang wajib ditentukan. Untuk deskripsi parameter yang lebih rinci, lihat Kondisi Tegangan
+
+#### Material Property Specification - Line 2 - Constitutive Properties
+
+Properti konstitutif ditentukan dengan lima cara berbeda,
+
+**_Mt_ =1** **_E_ p** **_,E_ r** **_v_ p** **_,v_ r** **_G_ n** **_,G_ s** **_0,0   A,C   'Material Name'_**
+
+- dengan **_E_ p** **_,E_ r** **_v_ p** **_,v_ r** masing-masing menyatakan nilai puncak dan residual untuk modulus Young (skala massa batuan - deformasi) dan rasio Poisson
+
+#### _E_ = 9 _BS_ /(3 _B_ + _S_ )
+
+#### _v_ = (3 _B_ -2 _S_ )/(6 _B_ +2 _S_ )
+
+**_G_ n** **_,G_ s** masing-masing menyatakan modulus viskos normal dan geser,
+
+- **_A,C_** masing-masing menyatakan koefisien ekspansi dan konduktivitas (hanya digunakan pada Map3D Thermal-Fluid Flow).
+
+Untuk detail lebih lanjut, lihat
+
+**Mohr-Coulomb pada Blok FF 3D**
+
+**Mohr-Coulomb pada Bidang DD**
+
+- **_Mt_ =2** **_B_ p** **_,B_ r** **_S_ p** **_,S_ r** **_G_ n** **_,G_ s** **_0,0   A,C   'Material Name'_**
+
+   - dengan **_B_ p** **_,B_ r** **_S_ p** **_,S_ r** masing-masing menyatakan nilai puncak dan residual untuk modulus bulk dan modulus geser,
+
+**_B_ =** **_E_ (1-2** **_v_ )/3**
+
+**_S_ =** **_E_ / [ 2(1+** **_v_ ) ]**
+
+**_G_ n** **_,G_ s** masing-masing menyatakan modulus viskos normal dan geser,
+
+   - **_A,C_** masing-masing menyatakan koefisien ekspansi dan konduktivitas (hanya digunakan pada Map3D Thermal-Fluid Flow).
+
+- **_Mt_ =3** **_Kn_ p** **_,Kn_ r** **_Ks_ p** **_,Ks_ r** **_G_ n** **_,G_ s** **_0,0   A,C   'Material Name'_**
+
+   - dengan **_Kn_ p** **_,Kn_ r** **_Ks_ p** **_,Ks_ r** masing-masing menyatakan nilai puncak dan residual untuk kekakuan normal dan geser,
+
+#### _K_ n = _N/Thickness K_ s = _S/Thickness_
+
+**_G_ n** **_,G_ s** masing-masing menyatakan modulus viskos normal dan geser,
+
+- **_A,C_** masing-masing menyatakan koefisien ekspansi dan konduktivitas (hanya digunakan pada Map3D Thermal-Fluid Flow).
+
+Tipe material ini hanya dapat digunakan pada bidang DD.
+
+**_Mt_ =4** **_N_ p** **_,N_ r** **_S_ p** **_,S_ r** **_G_ n** **_,G_ s** **_B,Et   A,C   'Material Name'_**
+
+- dengan **_N_ p** **_,N_ r** **_S_ p** **_,S_ r** masing-masing menyatakan nilai puncak dan residual untuk modulus normal dan geser,
+
+- **_G_ n** **_,G_ s** masing-masing menyatakan modulus viskos normal dan geser,
+
+- **_A,C_** masing-masing menyatakan koefisien ekspansi dan konduktivitas (hanya digunakan pada Map3D Thermal-Fluid Flow).
+
+Tipe material ini hanya dapat digunakan pada bidang DD.
+
+Untuk detail lebih lanjut, lihat **Fault-Gouge pada Bidang DD**
+
+**_Mt_ =5** **_N_ p** **_,N_ r** **_S_ p** **_,S_ r** **_G_ n** **_,G_ s** **_B,Et   A,C   'Material Name'_**
+
+- dengan **_N_ p** **_,N_ r** **_S_ p** **_,S_ r** masing-masing menyatakan nilai puncak dan residual untuk modulus normal dan geser,
+
+- **_G_ n** **_,G_ s** masing-masing menyatakan modulus viskos normal dan geser,
+
+- **_B,Et_** masing-masing menyatakan batas kompresi dan regangan transisi,
+
+- **_A,C_** masing-masing menyatakan koefisien ekspansi dan konduktivitas (hanya digunakan pada Map3D Thermal-Fluid Flow).
+
+Tipe material ini hanya dapat digunakan pada bidang DD. Untuk detail lebih lanjut, lihat **Backfill-Hyperbolic pada Bidang DD**
+
+Untuk massa batuan induk dan zona tidak homogen yang dilingkupi elemen FF, nilai **_Mt_** harus 1 atau 2. Untuk material pengisi yang ditempatkan pada elemen DD, nilai **_Mt_** mana pun dapat digunakan.
+
+Untuk analisis elastis, hanya nilai puncak yang digunakan. Pada analisis nonlinier (slip sesar atau pelelehan material pada Map3D Non-Linear), nilai residual hanya digunakan setelah material meleleh.
+
+![Figure from page 538](/images/page-538-img-3.png)
+
+#### Material Property Specification - Line 3 - Strength Parameters
+
+Harus ada 1 baris data numerik per material.
+
+Semua parameter harus berada pada satu baris.
+
+Semua parameter harus ditentukan jika **_Mf_** tidak nol. Parameter kekuatan dapat ditentukan dengan empat cara berbeda:
+
+#### _Mf_ =0
+
+Tidak ada kriteria keruntuhan yang digunakan.
+
+**_Mf_ =1** **_To_ p** **_,To_ r** **_UCS_ p** **_,UCS_ r** **_Cohesion_ p** **_,Cohesion_ r wp** **_,_ wr wi**
+
+Parameter ini didefinisikan secara rinci pada
+
+**Mohr-Coulomb pada Blok FF 3D**
+
+**Mohr-Coulomb pada Bidang DD**
+
+**_Mf_ =2** **_To_ p** **_,To_ r sc p** **_,_ sc r** **_m_ p** **_,m_ r** **_s_ p** **_,s_ r** Parameter ini didefinisikan secara rinci pada
+
+**Hoek-Brown pada Blok FF 3D**
+
+#### _Mf_ =3 _To_ p _,To_ r _UCS_ p _,UCS_ r _Cohesion_ p _,Cohesion_ r wp _,_ wr
+
+Parameter ini didefinisikan secara rinci pada
+
+**Drucker-Prager pada Blok FF 3D**
+
+#### 6. Grid Specification
+
+Bagian ini memungkinkan pengguna menentukan lokasi bidang grid tempat hasil analisis akan dihitung.
+
+**_N  'Gird_Name' I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** 0,0,0,0
+
+**_N  'Grid_Name' I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** **_Type  Thickness,Width_**
+
+Harus ada 1 baris data per blok.
+
+Semua parameter harus berada pada satu baris.
+
+Gunakan **_N_** =0 untuk mengakhiri daftar grid.
+
+- **_N_** Parameter ini adalah nomor grid. Grid sebaiknya diberi nomor berurutan mulai dari 1, tetapi dapat dimasukkan dalam urutan apa pun.
+
+**_I3 I2_**
+
+**_I4 I1_**
+
+- **_'Grid_Name'_** Parameter ini memungkinkan pengguna menentukan nama deskriptif untuk Grid (misalnya grid dinding gantung melalui stope 4540). Program menggunakan nama ini saat memberikan informasi mengenai grid. Nama grid bersifat opsional, tetapi jika digunakan, harus diapit tanda kutip tunggal. Hanya 20 karakter pertama dari setiap nama grid yang digunakan.
+
+- **_I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** Parameter ini menyatakan nomor titik koordinat yang membentuk sudut grid.
+
+Grid dibuat menggunakan bidang bersisi 4. Sudut dapat dimasukkan dengan orientasi searah jarum jam atau berlawanan arah jarum jam.
+
+**_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** Parameter ini tidak digunakan dan harus ditentukan sebagai nol. **_Thickness_** Parameter ini tidak digunakan dan harus ditentukan sebagai nol. **_Spacing_** menentukan jarak maksimum yang diizinkan.
+
+- Parameter ini dapat digunakan untuk memaksakan diskretisasi seragam pada grid. Berhati-hatilah saat menentukan nilai ini karena nilai yang kecil dapat dengan mudah menyebabkan ukuran masalah yang sangat besar.
+
+- Secara umum, parameter ini sebaiknya diatur ke nol (yaitu tidak digunakan), dan diskretisasi diserahkan kepada parameter **_AL_** dan **_AG_**. Kedua parameter terakhir ini akan memusatkan elemen hanya di tempat hasil analisis diminta, sehingga mengoptimalkan penggunaan elemen dan meminimalkan ukuran masalah.
+
+#### 7. Mining Step Specification
+
+Item ini memungkinkan pengguna menentukan kode material yang ditetapkan pada entitas yang dipilih di setiap tahap penambangan.
+
+#### _'Mining_Step_Title'_
+
+#### _N, Mc_
+
+Harus ada 1 baris data numerik per spesifikasi blok.
+
+Semua parameter harus berada pada satu baris.
+
+2 parameter ( **_N,Mc_** ) wajib ditentukan.
+
+Urutan penambangan didefinisikan dengan menentukan daftar kode material secara berulang. Setiap daftar diakhiri dengan **_N_** =0. Pada setiap tahap penambangan, hanya kode material yang berubah yang perlu ditentukan. Blok tetap tidak aktif sampai kode material ditetapkan.
+
+Blok yang tidak pernah diberi kode material akan diberi tipe blok 98 atau 99 (yaitu tidak aktif); blok ini akan disertakan dalam database hanya untuk keperluan visualisasi, tidak akan digunakan dalam analisis, dan perpotongan tidak akan dibuat untuk permukaan ini.
+
+- **_'Mining_Step_Title'_** Parameter ini memungkinkan pengguna menentukan nama deskriptif untuk setiap tahap penambangan. Program menggunakan nama ini saat memberikan informasi mengenai tahap penambangan. Parameter ini bersifat opsional, tetapi jika digunakan, harus diapit tanda kutip tunggal.
+
+- **_N_** Parameter ini adalah nomor identifikasi blok yang digunakan untuk mengidentifikasi blok mana yang diberi kode material yang ditentukan. Nomor ini dapat dimasukkan dalam urutan apa pun. 0 menandai akhir setiap daftar tahap penambangan.
+
+**_Mc_** Parameter ini menetapkan kode material untuk blok. **_Mc_** _=0_ tegangan permukaan sama dengan nol. Ini biasanya digunakan untuk menunjukkan permukaan galian yang bebas tegangan.
+
+**_Mc=-M_** Nomor material negatif memasukkan (menerapkan) kondisi tegangan awal untuk material tersebut sebagai kondisi batas. Hal ini memungkinkan Anda menentukan kondisi pembebanan permukaan yang diinginkan. Ini sebenarnya setara dengan memasukkan material yang memiliki kekakuan nol, sehingga tidak dapat mengakumulasi maupun melepaskan tegangan. Ini biasanya digunakan untuk menunjukkan galian dengan kondisi tegangan internal akibat penyangga, timbunan kembali, atau pemberian tekanan aktif.
+
+Untuk sebagian besar analisis, massa batuan induk jauh lebih kaku dibandingkan timbunan kembali sehingga jumlah akumulasi atau pelepasan tegangan dapat diabaikan. Pengecualiannya adalah deformasi material nonlinier atau area penutupan yang besar.
+
+**_Mc=+M_** Nomor material positif **_M_** menentukan penyisipan material nomor **_M_** pada kondisi tegangan awal yang ditentukan untuk material tersebut. Material ditempatkan dengan kondisi tegangan awal yang sama dengan kondisi tegangan awal material, kemudian dibiarkan mengakumulasi atau melepaskan tegangan seiring deformasi. Besar perubahan tegangan bergantung pada kekakuan material yang disisipkan. Opsi ini digunakan untuk menetapkan properti material alternatif pada zona yang didefinisikan oleh blok tipe 1, atau untuk menempatkan material lempung sesar atau timbunan kembali ke dalam elemen tipe 2 (diskontinuitas perpindahan) guna mensimulasikan sesar atau zona penambangan tabular yang ditimbun kembali.
+
+- Contoh sederhana yang mengilustrasikan fitur ini diberikan pada tabel berikut:
+
+* Mining Step Specification * Mining Step #1 * N,Mc
+
+'Block #1 is assigned properties of Ore Material #2' 1   2 0
+
+'Block #1 is excavated'
+
+1   0 0 'Block #1 is backfilled with Material #3' 1   3 0

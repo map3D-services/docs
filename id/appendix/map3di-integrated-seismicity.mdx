@@ -1,0 +1,43 @@
+---
+title: "Seismisitas terintegrasi Map3Di"
+---
+
+**Seismisitas Terintegrasi Map3Di** - menumpangkan efek pembebanan medan eksternal ke dalam analisis tegangan.
+
+Mencakup semua kemampuan Map3D Fault-Slip dan menambahkan efek pembebanan medan. Efek pembebanan medan dapat diimpor dari database apa pun yang berisi pemanasan termal, tekanan fluida, perilaku non-linear, dan deformasi yang ditunjukkan oleh seismisitas. Efek ini dapat digunakan untuk mengkarakterisasi fitur geologi 2D dan 3D, mengakomodasi perubahan litologi, dan memasukkan efek pembebanan seismik ke dalam analisis tegangan.
+
+Pemodelan numerik memungkinkan prediksi respons massa batuan akibat galian penambangan yang terus maju. Meskipun efek fitur geologi seperti sesar atau perubahan litologi dapat dengan mudah dimasukkan ke dalam model, sering kali lokasi, orientasi, dan properti perilaku
+
+fitur-fitur tersebut tidak pasti. Hal ini dapat menghasilkan hasil pemodelan dengan keandalan rendah sehingga kurang bermanfaat bagi operator tambang. Map3Di memungkinkan Anda menumpangkan efek pembebanan medan eksternal ke dalam model Map3D. Pembebanan medan dapat berasal dari pemanasan termal, tekanan fluida, perilaku non-linear, dan sebagainya. Selain itu, efek ini dapat ditentukan dari berbagai bentuk pemantauan in situ, misalnya tekanan fluida (mis. penurunan muka air sumur, bendungan, rekah hidrolik), pemanasan (mis. pemanasan alami, penyimpanan limbah nuklir), dan deformasi (mis. dipantau dengan ekstensometer).
+
+Sumber informasi pembebanan medan in situ penting lainnya berasal dari aktivitas seismik. Menurut definisinya, keberadaan seismisitas menunjukkan bahwa massa batuan menyerah terhadap beban sehingga mengalami deformasi dalam bentuk tertentu. Seismisitas dapat menunjukkan pergeseran (shearing) pada bidang sesar atau non-linearitas material 3D yang mungkin disebabkan oleh fitur litologi yang lemah. Map3Di memungkinkan Anda menumpangkan deformasi yang ditunjukkan oleh seismisitas ke model tambang Map3D Anda. Misalnya, jika seismisitas menunjukkan terjadinya pergeseran di suatu lokasi, hal ini dapat diterapkan dalam model sehingga tegangan didistribusikan kembali untuk mengakomodasi efek tersebut.
+
+Konsep di balik Map3Di adalah menumpangkan pembebanan medan yang diketahui bersama dengan fitur pemodelan reguler (tegangan pra-penambangan, geometri model, retas, sesar, dan sebagainya) untuk menghasilkan prediksi komposit tegangan, regangan, dan perpindahan di seluruh massa batuan. Integrasi pemodelan numerik dengan pemantauan seismik melalui metode elemen batas Map3Di memungkinkan Anda menumpangkan deformasi yang ditunjukkan oleh seismisitas ke dalam model numerik Anda. Hal ini secara efektif mengkarakterisasi fitur geologi dan mengakomodasi pengaruhnya terhadap respons massa batuan.
+
+Informasi pembebanan medan pada dasarnya berupa spesifikasi: selip (ride) dan dilatasi pada suatu segmen bidang selip, dan/atau deformasi suatu zona 3D. Namun, dari mana informasi tersebut berasal:
+
+- Misalkan Anda mengukur distribusi suhu di seluruh tambang dan ingin menerapkan pembebanan medan ini pada model Map3Di. Hal ini dilakukan dengan membagi seluruh massa batuan menjadi zona 3D kecil, lalu menentukan suhu di setiap zona. Anda kemudian perlu menghitung "pemuaian termal bebas" untuk setiap zona. Setelah itu, Anda cukup memerintahkan Map3Di untuk menggunakan pembebanan medan ini. Map3Di melakukan perhitungan yang diperlukan untuk menentukan kontribusi tegangan dari pembebanan medan terintegrasi tersebut.
+
+- Misalkan Anda menyuntikkan grout berat ke dalam suatu rekahan, lalu setelah grout mengeras, Anda mengebor beberapa lubang untuk menentukan besarnya dilatasi yang Anda timbulkan pada rekahan tersebut, dan Anda ingin menerapkan pembebanan medan ini pada model Map3Di. Hal ini dilakukan dengan membagi rekahan menjadi zona planar kecil, lalu menentukan dilatasi di setiap zona. Anda kemudian cukup memerintahkan Map3Di untuk menggunakan pembebanan medan ini. Map3Di melakukan perhitungan yang diperlukan untuk menentukan kontribusi tegangan dari pembebanan medan terintegrasi tersebut.
+
+- Misalkan dari seismisitas Anda menentukan bahwa sebagian massa batuan mengalami deformasi dan bagian lainnya tidak. Hal ini dilakukan dengan membagi seluruh massa batuan menjadi zona 3D kecil, lalu menghitung deformasi di setiap zona. Anda kemudian cukup memerintahkan Map3Di untuk menggunakan pembebanan medan ini. Map3Di melakukan perhitungan yang diperlukan untuk menentukan kontribusi tegangan dari pembebanan medan terintegrasi tersebut.
+
+Perhatikan bahwa model Map3Di dapat memuat semua fitur reguler, termasuk galian, retas kaku, sesar, dan sebagainya. Efek pembebanan medan dan semua fitur lain tersebut akan ditumpangkan untuk menghasilkan prediksi komposit akhir tentang tegangan, regangan, dan perpindahan di seluruh massa batuan.
+
+Bagaimana Map3Di membantu kita mengatasi kekurangan dalam penerapan Pendekatan Observasional Terzaghi dalam perancangan? Ada banyak manfaat yang mungkin diperoleh dari penerapan pendekatan ini:
+
+- Pertama, perlu diakui bahwa kita bermaksud menerapkan kondisi pembebanan medan yang diketahui dan diukur dari data lapangan (seismisitas, suhu, tekanan fluida, atau deformasi). Hal ini sendiri dapat dianggap sebagai latihan kalibrasi atau penyetelan halus, bukan pembuatan prediksi. Kita secara harfiah menambahkan informasi ke dalam model.
+
+- Kekayaan informasi yang diperoleh dari pemantauan seismik sangat besar. Pemantauan seismik menyediakan informasi volume dan distribusi spasial tentang respons massa batuan yang tidak dapat diperoleh dengan cara lain pada biaya yang wajar. Map3Di menyediakan mekanisme untuk menggunakan informasi ini secara langsung dalam kalibrasi model. Karena seismisitas bersifat real-time, menjadi praktis untuk menjalankan siklus menambang/memantau/mendesain ulang pada setiap kenaikan tahap penambangan. Dengan demikian, alih-alih menghabiskan bertahun-tahun melakukan pengamatan visual untuk menyusun riwayat respons massa batuan, terdapat potensi untuk mengkalibrasi model Anda jauh lebih cepat.
+
+- Mungkin bagian terpenting dari hal ini adalah kemungkinan untuk beradaptasi dengan perubahan kondisi massa batuan secara real-time. Hal ini memungkinkan Anda mengenali dan beradaptasi dengan kondisi lokal yang berubah cepat, seperti litologi atau kekar. Anda dapat memperbarui kalibrasi model seiring perubahan kondisi. Hal ini berpotensi meningkatkan keandalan prediksi secara signifikan.
+
+- Terakhir, dengan memasukkan, misalnya, selip sesar yang ditunjukkan oleh seismisitas, Anda sebenarnya telah mengkarakterisasi efek selip sesar tersebut dan memasukkan pengaruhnya ke dalam model. Misalnya, jika seismisitas menunjukkan terjadinya pergeseran di suatu lokasi, hal ini dapat diterapkan dalam model sehingga tegangan didistribusikan kembali untuk mengakomodasi efek persis tersebut.
+
+![Figure from page 599](/images/page-599-img-1.png)
+
+![Figure from page 599](/images/page-599-img-2.png)
+
+![Figure from page 599](/images/page-599-img-3.png)
+
+Aliran Termal-Fluida Map3D

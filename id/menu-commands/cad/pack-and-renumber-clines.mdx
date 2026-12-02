@@ -1,0 +1,35 @@
+---
+title: "Pack dan penomoran ulang cline"
+---
+
+Memadatkan (pack) dan menomori ulang semua garis bantu.
+
+Titik koordinat yang sangat berdekatan digabungkan. Sudut garis bantu yang berada pada lokasi yang sama akan menggunakan nomor titik koordinat yang sama sehingga bergerak bersama dalam setiap operasi pengeditan koordinat (Cad > Edit). Fitur ini berguna untuk menghilangkan celah dan tumpang tindih kecil di antara garis bantu yang bersebelahan.
+
+Semua kemungkinan segmen garis bantu dengan warna yang sama akan dihubungkan untuk membentuk garis yang menerus di antara titik perpotongan.
+
+**6**
+
+![Figure from page 445](/images/page-445-img-2.png)
+
+Pada contoh ini, 3 segmen garis akan terbentuk dengan pengelompokan titik berikut
+
+- Segmen garis 1:  10, 1, 2, 3, 4.
+
+- Segmen garis 2:  4, 5, 6, 7, 8, 9, 10.
+
+- Segmen garis 3:  4, 10.
+
+Saat Anda memulai fungsi ini, Anda akan diminta menentukan radius pencarian pack
+
+![Figure from page 443](/images/page-443-img-14.png)
+
+Radius nilai ini digunakan untuk menggabungkan titik yang berdekatan. Nilai nol untuk parameter ini menunjukkan bahwa parameter tidak digunakan, dan sebagai gantinya Map3D akan menggabungkan titik jika berada dalam radius pencarian sebesar 1/1000 panjang tepi dari garis. Berhati-hatilah saat menentukan nilai bukan nol untuk parameter ini karena nilai yang besar dapat menimbulkan lebih banyak masalah daripada yang diselesaikan akibat terlalu banyak titik yang digabungkan.
+
+Nomor koordinat yang tidak digunakan dihapus dari daftar koordinat.
+
+Fungsi ini harus digunakan sebelum menggunakan fungsi CAD > Edit > Smooth Construction lines.
+
+Fungsi ini harus digunakan sebelum menggunakan fungsi CAD > Snap > Trace Cline Snap.
+
+Garis bantu dapat di-unpack menggunakan fungsi CAD > Unpack Clines.

@@ -1,0 +1,131 @@
+---
+title: "Opsi plot"
+---
+
+Mengatur opsi plot kontur.
+
+Rutin ini dapat dijalankan dengan mengeklik tombol atau cukup dengan mengeklik kanan pada kontur mana pun.
+
+![Figure from page 318](/images/page-318-img-25.png)
+
+Bilah alat ini dapat diubah menjadi orientasi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan ke orientasi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+![Figure from page 321](/images/page-321-img-1.png)
+
+#### Trajectory-Label Options:
+
+- 3D Fixed Length – menampilkan indikator orientasi 3D dengan panjang tetap.
+
+Indikator dibuat sebagai vektor 3D dengan kepala panah di ujungnya yang menunjuk menjauhi Anda (yaitu ke arah dalam layar). Hal ini memungkinkan Anda menentukan apakah vektor menunjam menjauhi atau menuju Anda. Vektor yang tampak sebagai titik menunjuk langsung ke arah layar atau menjauhinya.
+
+Jika Anda mengarahkan tampilan sehingga Anda melihat sepanjang tepi grid, Anda akan melihat vektor menonjol keluar dan masuk dari bidang kontur.
+
+Panjang vektor diatur dengan parameter TLength:.
+
+Kerapatan vektor diatur dengan parameter TSpacing:.
+
+- 3D Scaled Length – menampilkan indikator orientasi 3D dengan panjang berskala.
+
+Indikator dibuat seperti dijelaskan di atas.
+
+Panjang vektor diskalakan terhadap besar tegangan sehingga jika besarnya sama dengan nilai minimum rentang kontur, vektor digambar dengan panjang nol. Jika besarnya sama dengan nilai maksimum rentang kontur, vektor digambar dengan panjang yang ditentukan oleh parameter TLength:.
+
+- 2D Fixed Length – menampilkan indikator orientasi 2D dengan panjang tetap.
+
+Indikator dibuat sebagai proyeksi 2D dari vektor 3D yang sebenarnya, pada bidang grid.
+
+Panjang vektor diatur dengan parameter TLength:.
+
+Kerapatan vektor diatur dengan parameter TSpacing:.
+
+- 2D Scaled Length – menampilkan indikator orientasi 2D dengan panjang berskala.
+
+Indikator dibuat seperti dijelaskan di atas.
+
+Indikator dibuat sebagai proyeksi 2D dari vektor 3D yang sebenarnya, pada bidang grid.
+
+Panjang vektor diskalakan terhadap besar tegangan sehingga jika besarnya sama dengan nilai minimum rentang kontur, vektor digambar dengan panjang nol. Jika besarnya sama dengan nilai maksimum rentang kontur, vektor digambar dengan panjang yang ditentukan oleh parameter TLength:.
+
+- Contour Numbers – menampilkan angka kontur pada kontur. Angka tersebut sesuai dengan besar kontur pada setiap titik.
+
+- Point Numbers – menampilkan nomor titik pada kontur. Nomor tersebut sesuai dengan nomor rekaman setiap titik.
+
+- Coordinate Numbers – menampilkan angka koordinat pada kontur. Angka tersebut sesuai dengan koordinat x,y,z setiap titik.
+
+- UB Number – menampilkan nomor set kekar ubiquitous (1, 2 atau 3) dengan tegangan geser berlebih maksimum pada kontur. Lihat Ubiquitous Parameters
+
+- MStep Max Yield – menampilkan tahap tempat tegangan berlebih maksimum terjadi. Lihat Accumulated Damage
+
+- MStep 1st Yield – menampilkan tahap tempat luluh pertama terjadi. Lihat Accumulated Damage
+
+- Large Numbers – menampilkan angka dengan ukuran besar atau ukuran kecil.
+
+- Length – mengatur panjang indikator orientasi yang digambar. Jika parameter ini diatur terlalu kecil, vektor lintasan akan terlalu kecil untuk terlihat. Jika parameter ini diatur terlalu besar, vektor lintasan akan saling tumpang tindih dan menghasilkan tampilan yang membingungkan.
+
+- Spacing – mengatur jarak antara indikator orientasi atau angka yang berdekatan. Jika parameter ini diatur ke nol, lintasan akan digambar pada semua titik grid. Pada grid dengan diskretisasi yang halus, vektor lintasan mungkin terlalu rapat dan sulit dibedakan. Nilai parameter yang lebih besar akan menghasilkan lebih sedikit simbol lintasan yang digambar.
+
+- Colour – mengatur warna yang digunakan untuk menggambar lintasan.
+
+#### Contour Options:
+
+- Contour Lines – menggambar garis di antara warna kontur. Garis ini membantu menonjolkan batas antarinterval kontur yang berbeda dan sangat berguna untuk presentasi hitam putih.
+
+- Opaque – menggambar kontur dengan warna buram. Jika opsi ini dan opsi translucent sama-sama tidak dicentang, hanya garis kontur (yaitu tanpa kontur berwarna) yang akan digambar.
+
+- Translucent - menggambar kontur dengan warna tembus pandang. Jika opsi ini dan opsi opaque sama-sama tidak dicentang, hanya garis kontur (yaitu tanpa kontur berwarna) yang akan digambar.
+
+#### Display Options:
+
+- Blank – jika dicentang, kontur dikosongkan di tempat bidang grid melewati blok galian. Hal ini berguna untuk mengidentifikasi luas galian ketika sebagian model disembunyikan. Hal ini juga berguna untuk membuat penampang 2D karena lokasi galian terlihat jelas.
+
+Blank Colour: - mengatur warna yang digunakan untuk pengosongan.
+
+Grid Lines – kontur digambar dengan garis pada interval grid yang teratur. Interval yang diinginkan diatur menggunakan parameter Spacing:.
+
+Outlines – garis luar digambar di sekeliling tepi grid. Saat menggunakan beberapa grid, Anda mungkin tidak ingin melihat garis luar ini.
+
+Discretization – diskretisasi grid ditumpangkan pada kontur.
+
+Min Contour – jika tidak dicentang, kontur di bawah rentang kontur minimum tidak digambar. Hal ini berguna untuk menampilkan kontur ketika hanya bagian atas rentang kontur yang penting.
+
+Misalnya, saat menampilkan komponen regangan non-linear atau tegangan berlebih, sering kali berguna jika hanya bagian kontur yang bukan nol yang terlihat.
+
+Jika parameter yang diinginkan bernilai negatif, cukup tukar rentang kontur maksimum dan minimum atau plot nilai absolut parameter tersebut.
+
+Max Contour – jika tidak dicentang, kontur di atas rentang kontur maksimum tidak digambar.
+
+- Tension Cutoff Symbol – jika dicentang, simbol tarik khusus akan diplot di mana pun kondisi tegangan berada di bawah batas tarik (tension cutoff) yang ditentukan. Opsi ini hanya digunakan untuk plot faktor kekuatan.
+
+- Smooth Contours – jika Anda belum mencentang opsi analisis linear, hasil hanya dihitung di pusat setiap elemen batas dan plot kontur nilai permukaan akan tampak sangat berpetak-petak. Opsi ini menghaluskan kontur tersebut untuk membantu interpretasi.
+
+Jika Anda telah mencentang opsi analisis linear, hasil dihitung di sudut elemen. Karena tidak diperlukan penghalusan, opsi ini diabaikan.
+
+Opsi ini tidak berpengaruh pada plot grid.
+
+Fault contours – Kontur digambar pada permukaan sesar. Permukaan ini adalah permukaan DD dengan tipe material lempung sesar.
+
+Excavation contours – Kontur digambar pada permukaan galian. Permukaan ini adalah permukaan FF atau DD dengan tipe material 0.
+
+Scalled Contours – menampilkan kontur sebagai permukaan topografi.
+
+Tinggi tegak lurus bidang diskalakan terhadap besar tegangan sehingga jika besarnya sama dengan nilai minimum rentang kontur, tinggi digambar dengan panjang nol. Jika besarnya sama dengan nilai maksimum rentang kontur, vektor digambar dengan panjang yang ditentukan oleh parameter CRadius:.
+
+Untuk grid garis, radius tabung yang diskalakan.
+
+UB disks – mengaktifkan atau menonaktifkan tampilan plot kontur planar atau cakram yang mewakili orientasi bidang UB. Lihat UB-Plane Parameters untuk informasi lebih lanjut.
+
+Hex contours – pada versi Visco-Plastic Map3D, opsi ini mengaktifkan tampilan nilai yang dihitung pada titik simpul internal.
+
+Horizontal Legend - mengarahkan legenda interval kontur secara horizontal.
+
+Vertical Banner - mengarahkan legenda interval kontur secara vertikal.
+
+GSpacing: - mengatur interval grid.
+
+CRadius - mengatur radius untuk pengonturan grid garis.
+
+#### Miscellaneous:
+
+Apply – membuat ulang plot kontur.

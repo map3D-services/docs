@@ -1,0 +1,207 @@
+---
+title: "Plot yang ditentukan pengguna"
+---
+
+Mengonturkan komponen tegangan yang ditentukan pengguna.
+
+![Figure from page 242](/images/page-242-img-18.png)
+
+#### Tegangan:
+
+- S1 S2 S3 komponen tegangan utama s1 s2 s3
+
+- Sxx Syy Szz Sxy Syz Sxz komponen tegangan kartesius sxx syy szz txy tyz tzx
+
+- Tmax tegangan geser maksimum ½(s1 - s3)
+
+- Toct tegangan geser oktahedral toct = ¹/3 [(s1 - s2)² + (s2 - s3)² +(s3 - s1)²]<sup>½</sup>
+
+- Smean tegangan rata-rata smean = ¹/3 (s1 + s2 + s3)
+
+- Ti Si tegangan geser dan tegangan normal maksimum pada bidang grid tip sip
+
+- S1i S3i tegangan maksimum dan minimum yang tangensial terhadap bidang grid s1i s3i
+
+- Tu Su tegangan geser dan tegangan normal maksimum pada bidang ubiquitous tub sub. Orientasi bidang geser ubiquitous diatur menggunakan
+
+- S1u S3u tegangan maksimum dan minimum yang tangensial terhadap bidang ubiquitous s1u s3u \]
+
+- Effective/Total komponen tegangan efektif atau tegangan total. Opsi ini hanya digunakan dalam Map3D Thermal-Fluid Flow, karena kode ini memungkinkan perhitungan distribusi tekanan pori keadaan tunak.
+
+- Induced/Absolute komponen tegangan induksi atau tegangan absolut (yaitu tegangan tanpa kontribusi tegangan sebelum penambangan).
+
+#### Regangan:
+
+- e1 e2 e3 regangan utama mayor e1 e2 e3
+
+- exx eyy ezz exy eyz exz komponen regangan kartesius exx eyy ezz exy eyz ezx
+
+- emax regangan geser maksimum ½(e1 - e3)
+
+- eoct regangan geser oktahedral eoct = ¹/3 [(e1 - e2)² + (e2 - e3)² +(e3 - e1)²]<sup>½</sup>
+
+- evol regangan volumetrik evol = (e1 + e2 + e3)
+
+- esi eni regangan geser dan regangan normal maksimum pada bidang grid esi eni
+
+- e1i e3i regangan maksimum dan minimum yang tangensial terhadap bidang grid e1i e3i
+
+- esu enu regangan geser dan regangan normal maksimum pada bidang ubiquitous esu enu
+
+- e1u e3u regangan maksimum dan minimum yang tangensial terhadap bidang ubiquitous e1u e3u
+
+- Elastic/Plastic/Total komponen regangan elastis, plastis atau total. Opsi ini hanya digunakan dalam Map3D Non-Linear, karena kode ini memungkinkan perhitungan regangan non-linear.
+
+- Induced/Absolute komponen regangan induksi atau regangan absolut (yaitu regangan tanpa kontribusi tegangan sebelum penambangan).
+
+#### Perpindahan:
+
+- ut perpindahan total, arah (trend) dan penunjamannya (plunge) dt
+
+- · ux uy uz komponen perpindahan kartesius dx dy dz
+
+- uni perpindahan normal terhadap bidang grid dni
+
+- umi perpindahan maksimum yang tangensial terhadap bidang grid dmi
+
+- unu perpindahan normal terhadap bidang ubiquitous dnu
+
+- umu perpindahan maksimum yang tangensial terhadap bidang ubiquitous dmu
+
+#### Aliran termal/fluida:
+
+- t suhu/head
+
+- qt aliran total, arah (trend) dan penunjamannya (plunge).
+
+- qx qy qz komponen aliran kartesius.
+
+- qni aliran normal terhadap bidang grid.
+
+- qmi aliran maksimum yang tangensial terhadap bidang grid.
+
+- qnu aliran normal terhadap bidang ubiquitous.
+
+- qmu aliran maksimum yang tangensial terhadap bidang ubiquitous.
+
+#### Fungsi:
+
+- sin() cos() tan()   fungsi trigonometri sinus, kosinus, dan tangen.
+
+- asin() acos() atan()   fungsi trigonometri invers.
+
+- sqrt()   fungsi akar kuadrat.
+
+- log()   fungsi logaritma natural.
+
+- log10()   fungsi logaritma basis 10.
+
+- exp()   fungsi eksponensial (antilogaritma).
+
+- abs()   nilai absolut.
+
+- n() an()   distribusi probabilitas normal dan normal invers. Argumen yang digunakan pada distribusi normal adalah (Ds1/ _s_ ) yang menyatakan kelebihan tegangan utama mayor dibagi simpangan baku (lihat ).
+
+- t(,) at(,)   distribusi probabilitas t dan t invers. Argumen yang digunakan pada distribusi t adalah (Ds1/ ( _sg),n_ -2) dengan Ds1 menyatakan kelebihan tegangan utama mayor, _s_ menyatakan simpangan baku, _n_ menyatakan jumlah titik data, dan _g_ menyatakan faktor  [1 + 1/ _n_ + (s3 - sm) ²/s3²/( _n_ -1)]<sup>½</sup> dengan sm menyatakan nilai rata-rata s3, dan s3 menyatakan simpangan baku s3.
+
+- sgn()   fungsi tanda; mengembalikan +1 untuk nilai positif, -1 untuk nilai negatif, dan 0 untuk nilai dengan besaran kurang dari 10<sup>-12</sup> .
+
+#### Kekuatan:
+
+- ds1 kelebihan tegangan utama mayor Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+- dtmax kelebihan tegangan geser maksimum Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1) = [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+- dtoct kelebihan tegangan geser oktahedral Dtoct = toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+- NS1 probabilitas menggunakan distribusi Normal N(Ds1 /std)
+
+- SFA Strength/Stress dapat ditentukan untuk Mohr-Coulomb sebagai ( _UCS_ + _q_ s3 )/ s1
+
+- atau untuk Hoek-Brown sebagai [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+- SFB Strength/Stress dapat ditentukan untuk Mohr-Coulomb sebagai ( _UCS_ + _q_ s3 - s3 )/(s1 - s3) atau untuk Hoek-Brown sebagai [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / (s1 - s3)
+
+- SFC Strength/Stress dapat ditentukan untuk Mohr-Coulomb sebagai [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+atau untuk Hoek-Brown sebagai &#123;Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+- dTip kelebihan tegangan geser dalam bidang Dtip = tip - [ Cohesion + sip tan(j) ]
+
+- NTip probabilitas menggunakan distribusi Normal N(Dtip /std)
+
+- SFip Strength/Stress dapat ditentukan sebagai [ Cohesion + sip tan(j) ] / tip
+
+- dSip kelebihan tegangan dinding dalam bidang Dsip = [ 3 s1i - s3i ] - UCS
+
+- RCFip Rock Condition Factor untuk tegangan dinding dalam bidang RCFip = [ 3 s1i - s3i ]/UCS
+
+- dTub kelebihan tegangan geser bidang ubiquitous Dtub
+
+- NTub probabilitas menggunakan distribusi Normal N(Dtub /std)
+
+- SFub Strength/Stress dapat ditentukan sebagai [ Cohesion + sub tan(j) ] / tub
+
+- dSub kelebihan tegangan dinding bidang ub Dsub = [ 3 s1ub - s3ub ] - UCS
+
+- RCFub Rock Condition Factor untuk tegangan dinding bidang ub RCFip = [ 3 s1ub - s3ub ]/UCS
+
+- UB# Memplot nomor set UB (1, 2, atau 3) yang memiliki nilai Dtub terbesar
+
+- _UCS phi q_ parameter kekuatan Mohr-Coulomb yang didefinisikan menggunakan Plot > Strength Factors > Rockmass Strength Parameters; perhatikan bahwa parameter ini hanya didefinisikan jika Anda telah menentukan kriteria kekuatan Mohr-Coulomb atau Druker-Prager
+
+- _RMa_ Kekuatan massa batuan yang didefinisikan untuk Mohr-Coulomb sebagai ( _UCS_ + _q_ s3 )
+
+atau untuk Hoek-Brown sebagai [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+- _RMb_ Kekuatan massa batuan yang didefinisikan untuk Mohr-Coulomb sebagai ( _UCS_ + _q_ s3 - s3 )
+
+- atau untuk Hoek-Brown sebagai [ Ö( _m_ scs3 + _s_ sc²) ]
+
+- _RMc_ Kekuatan massa batuan yang didefinisikan untuk Mohr-Coulomb sebagai  [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1) atau untuk Hoek-Brown sebagai &#123;Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/2
+
+- _IP_ Kekuatan dalam bidang (in-plane) yang didefinisikan menggunakan Mohr-Coulomb sebagai [ Cohesion + sip tan(j) ]
+
+- _UB_ Kekuatan ubiquitous yang didefinisikan menggunakan Mohr-Coulomb sebagai [ Cohesion + sub tan(j) ]
+
+- _sc_ Parameter kekuatan Hoek-Brown yang didefinisikan menggunakan Plot > Strength Factors > Rockmass Strength Parameters; perhatikan bahwa parameter ini hanya didefinisikan jika Anda telah menentukan kriteria kekuatan Hoek-Brown
+
+#### Lokasi:
+
+- x y z   koordinat titik grid.
+
+#### Lain-lain:
+
+- Dgrid jarak ke permukaan terdekat dari setiap titik grid.
+
+- Dol jarak ke grid terdekat _Dgrid_ dibagi jarak grid _Lgrid_ .
+
+- f1 f2... parameter material yang ditentukan pengguna. Parameter ini dapat didefinisikan menggunakan Plot > Properties > Material Properties > User defined Parameters.
+
+#### Operator:
+
+- + - * / ^   operator penjumlahan, pengurangan, perkalian, pembagian, dan perpangkatan. Perhatikan bahwa perpangkatan dihitung lebih dahulu, diikuti perkalian dan pembagian, dan terakhir penjumlahan dan pengurangan.
+
+- () [] &#123;&#125;   jenis tanda kurung. Pasangan tanda kurung harus sesuai.
+
+- >   nilai maksimum. Misalnya jika persamaan plot ditentukan sebagai s1 > 10, nilai yang lebih besar antara s1 atau 10 yang akan diplot.
+
+- &lt;   nilai minimum. Misalnya jika persamaan plot ditentukan sebagai s1 &lt; 10, nilai yang lebih kecil antara s1 atau 10 yang akan diplot.
+
+- " "   komentar.
+
+#### Lainnya:
+
+- phi:   atan(Ti/Si) memplot sudut gesek yang diperlukan untuk menahan slip pada sesar, set kekar, atau bidang perlapisan yang berorientasi sama dengan bidang grid.
+
+- Mohr-Coulomb:   60 + S3*tan(45+30/2)^2   memplot kekuatan untuk kriteria Mohr-Coulomb dengan UCS 60 dan sudut gesek 30°. Persamaan _UCS_ + S3* _q_ atau alternatifnya _UCS_ +S3*tan(45+ _phi_ /2)^2 juga dapat digunakan di sini jika parameter kekuatan telah
+
+- didefinisikan sebelumnya menggunakan Plot > Strength Factors > Rockmass Strength Parameters.
+
+- Hoek:     S3 + sqrt( 0.1*60*S3 + 0.005*60^2 )   memplot kekuatan untuk kriteria Hoek-Brown dengan sc 60, m 0.1 dan s 0.005.
+
+- Range – menetapkan rentang kontur.
+
+- Plot – membuat ulang plot kontur.
+
+Jendela tarik-turun memungkinkan Anda menyimpan hingga 20 persamaan yang berbeda. Persamaan ini disimpan di antara sesi Map3D dalam file map3d.ini.

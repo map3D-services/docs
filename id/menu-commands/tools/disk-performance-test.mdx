@@ -1,0 +1,27 @@
+---
+title: "Uji kinerja disk"
+---
+
+Menguji kinerja sistem hard disk.
+
+Uji ini mensimulasikan perilaku Map3D selama tahap penyelesaian analisis BEM.
+
+Buffer Size - Ukuran buffer yang digunakan untuk membaca dan menulis ke disk. Map3D menggunakan buffer 256K untuk membaca dan menulis file.
+
+Write Through - Menginstruksikan sistem untuk menulis melewati cache perantara apa pun dan langsung ke disk. Map3D menggunakan "Write Through" untuk penulisan file.
+
+No Buffering - Menginstruksikan sistem untuk menulis ke file tanpa buffering atau caching perantara. Map3D menggunakan "No Buffering" untuk penulisan file.
+
+Asynchronous I/O - Menginstruksikan sistem agar lebih dari satu operasi baca dan/atau tulis dapat dilakukan secara bersamaan. Opsi ini hanya didukung pada Windows NT/2000. Map3D dapat diinstruksikan untuk menggunakan fitur ini dengan
+
+#### Analysis > Options > Async I/O
+
+Size MB - Ukuran file yang digunakan untuk pengujian. Disarankan agar pengujian ini dilakukan dengan ukuran file yang besar (jauh lebih besar daripada jumlah RAM). Drive - Drive disk yang digunakan untuk pengujian.
+
+Hasil yang penting adalah:
+
+Write rate - jumlah MByte yang ditulis ke disk per detik. Nilai yang diharapkan lebih dari 5-10 MB/detik.
+
+Read rate - jumlah MByte yang dibaca dari disk per detik. Nilai yang diharapkan lebih dari 5-10 MB/detik.
+
+Multiply/sec - jumlah perkalian bilangan floating point yang dilakukan per detik. Nilai yang diharapkan lebih dari 50 MFLOPS.

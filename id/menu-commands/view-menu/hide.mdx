@@ -1,0 +1,111 @@
+---
+title: "Sembunyikan"
+---
+
+- **5.2.1.1** **Off**
+
+Alat-alat ini digunakan untuk mempermudah penyembunyian berbagai bagian geometri.
+
+![Figure from page 202](/images/page-202-img-11.png)
+
+Memilih tombol pada View Toolbar akan mengaktifkan Hide Toolbar
+
+![Figure from page 202](/images/page-202-img-13.png)
+
+Perhatikan bahwa jika tombol tersebut tidak ada pada View Toolbar, tombol dapat ditambahkan dengan menggunakan tombol lalu memilih Hide > Hide More.
+
+View > Hide > Off   Menonaktifkan fungsi sembunyikan.
+
+View > Hide > Surfaces   Menyembunyikan permukaan dengan memilih satu per satu.
+
+View > Hide > Blocks   Menyembunyikan semua permukaan yang membentuk blok yang dipilih.
+
+View > Hide > Numbers   Menyembunyikan semua permukaan dengan nomor warna blok yang dipilih.
+
+View > Hide > Colour   Menyembunyikan semua permukaan dengan warna yang dipilih.
+
+View > Hide > Materials   Menyembunyikan semua permukaan dengan nomor material yang dipilih. Blok yang sama dapat memiliki material yang berbeda di dalamnya tergantung pada tahap penambangan yang sedang aktif.
+
+Saat menggunakan fungsi terakhir ini, pastikan memilih tahap penambangan yang sesuai
+
+File > Mining Step
+
+View > Hide > Names   Menyembunyikan semua permukaan dengan nama blok yang dipilih.
+
+View > Hide > Steps   Menyembunyikan semua permukaan yang ditambang pada tahap yang dipilih.
+
+View > Hide > Window   Menyembunyikan semua permukaan di dalam jendela yang dipilih. Entitas hanya akan dipilih jika seluruh entitas berada di dalam jendela.
+
+View > Hide > Crossing   Menyembunyikan semua permukaan di dalam jendela persilangan. Entitas akan dipilih jika bahkan sebagian entitas berada di dalam jendela.
+
+View > Hide > Undo last Hide   Membatalkan operasi sembunyikan terakhir (saat ini maksimum 10 operasi disimpan).
+
+View > Hide > Redo last Hide   Mengulang operasi sembunyikan sebelumnya (saat ini maksimum 10 operasi disimpan).
+
+View > Hide > Unhide All   Menampilkan kembali semua permukaan yang saat ini disembunyikan.
+
+View > Hide > Inactive   Jika diaktifkan, elemen nonaktif ditampilkan. Permukaan nonaktif digunakan untuk menampilkan fitur yang disertakan hanya untuk keperluan visualisasi dan tidak digunakan dalam analisis tegangan yang sebenarnya
+
+#### CAD > Edit > Entity Properties
+
+View > Hide > Solids   Jika diaktifkan, solid disembunyikan. Solid adalah blok 3D atau bidang DD yang tidak digali.
+
+Seiring kemajuan urutan penambangan
+
+#### File > Mining Step
+
+blok yang berbeda akan digali. Untuk menampilkan galian saja, aktifkan opsi ini.
+
+View > Hide > Excavations   Jika diaktifkan, galian disembunyikan.
+
+View > Hide > Unused   Jika diaktifkan, elemen yang tidak digunakan disembunyikan. Elemen yang tidak digunakan adalah permukaan blok 3D atau bidang DD yang tidak digunakan dalam analisis. Elemen semacam ini ada ketika sesar memotong galian, atau ketika material dengan nomor material yang lebih rendah berada di dalam zona dengan nomor material yang lebih tinggi (misalnya retas yang memotong zona bijih).
+
+Seiring kemajuan urutan penambangan
+
+#### File > Mining Step
+
+hal ini dapat berubah. Untuk menyembunyikan permukaan yang tidak digunakan, aktifkan opsi ini. Lihat
+
+Analysis > Options > Closure
+
+#### Constructing Alternate Material Zones
+
+untuk pembahasan lebih lanjut.
+
+View > Hide > Translucent   Jika diaktifkan, permukaan yang disembunyikan ditampilkan secara tembus pandang.
+
+View > Hide > Show Errors   Menyembunyikan/menampilkan kesalahan (jika diaktifkan, hanya tampilkan kesalahan elemen). Perhatikan bahwa opsi ini dapat digunakan bersama opsi View > Hide > Translucent.
+
+View > Hide > Hide Errors   Menyembunyikan/menampilkan kesalahan (jika diaktifkan, jangan tampilkan kesalahan
+
+#### elemen).
+
+Pada tahap CAD, berbagai warna menunjukkan masalah berikut:
+
+- Ungu - celah telah ditemukan dan diisi sehingga masalah ini teratasi. Pesan ini tidak menunjukkan kesalahan dan diberikan sebagai informasi bagi pengguna.
+
+- Hijau - blok duplikat telah ditemukan dan dihapus sehingga masalah ini teratasi. Pesan ini tidak menunjukkan kesalahan dan diberikan sebagai informasi bagi pengguna.
+
+- Biru - celah sempit telah terdeteksi. Celah ini tidak menunjukkan kesalahan dan belum tentu menjadi masalah, tetapi jika muncul masalah selama analisis perpotongan atau analisis BEM, lokasi-lokasi inilah penyebab yang paling mungkin. Pesan ini tidak menunjukkan kesalahan dan diberikan sebagai peringatan bagi pengguna.
+
+- Putih - tepi yang terhubung dengan arah yang salah telah terdeteksi. Blok tertutup harus memiliki semua tepi yang terhubung secara konsisten sehingga bagian dalam dan luar blok dapat ditentukan secara konsisten. Tepi putih tidak memenuhi persyaratan ini. Pesan ini menunjukkan kesalahan yang harus diperbaiki sebelum melanjutkan analisis.
+
+- Oranye - tepi yang tidak terhubung ke tepi lain telah terdeteksi. Blok tertutup harus memiliki semua tepi yang terhubung ke satu tepi lain untuk membentuk blok tertutup. Tepi oranye tidak memenuhi persyaratan ini. Pesan ini menunjukkan kesalahan yang harus diperbaiki sebelum melanjutkan analisis.
+
+- Kuning - tepi yang terhubung ke lebih dari satu tepi lain telah terdeteksi. Blok tertutup harus memiliki semua tepi yang terhubung hanya ke satu tepi lain untuk membentuk blok tertutup. Tepi kuning tidak memenuhi persyaratan ini. Pesan ini menunjukkan kesalahan yang harus diperbaiki sebelum melanjutkan analisis.
+
+- Merah - menyorot zona Visco-Plastic dengan bentuk heksa yang tidak valid. Pada Map3D Visco-Plastic, zona plastis hanya diperbolehkan berbentuk heksahedron (4 sudut di bagian atas dan 4 sudut di bagian bawah) atau degenerasi dari bentuk ini, seperti tetrahedron.
+
+Pada tahap INTERSECTION, berbagai warna menunjukkan masalah berikut:
+
+- Ungu - suatu permukaan telah dinonaktifkan karena kontak yang tidak dapat diselesaikan. Saat kontak antarpermukaan blok dianalisis, cara permukaan ini berhubungan dengan permukaan lain tidak dapat diselesaikan sehingga permukaan tersebut dinonaktifkan dan tidak akan digunakan dalam analisis tegangan BEM. Penyebab yang paling mungkin adalah bentuk yang sangat janggal, seperti segitiga yang sangat sempit. Meskipun ini merupakan kesalahan, kesalahan semacam ini biasanya dapat diabaikan karena bentuk yang sangat sempit hanya berkontribusi kecil terhadap hasil analisis.
+
+- Hijau - suatu permukaan telah dinonaktifkan karena closure yang tidak dapat diselesaikan. Saat closure suatu blok dianalisis, cara permukaan ini berhubungan dengan blok tidak dapat diselesaikan sehingga permukaan tersebut dinonaktifkan dan tidak akan digunakan dalam analisis tegangan BEM. Penyebab yang paling mungkin adalah bentuk yang sangat janggal, seperti segitiga yang sangat sempit. Meskipun ini merupakan kesalahan, kesalahan semacam ini biasanya dapat diabaikan karena bentuk yang sangat sempit hanya berkontribusi kecil terhadap hasil analisis.
+
+- Biru - celah sempit telah terdeteksi. Celah ini tidak menunjukkan kesalahan dan belum tentu menjadi masalah, tetapi jika muncul masalah selama analisis perpotongan atau analisis BEM, lokasi-lokasi inilah penyebab yang paling mungkin. Pesan ini tidak menunjukkan kesalahan dan diberikan sebagai peringatan bagi pengguna.
+
+- Putih - permukaan yang tidak tertutup telah terdeteksi. Saat closure suatu blok dianalisis, ditemukan bahwa bagian dalam dan luar blok tidak dapat ditentukan secara konsisten. Pesan ini menunjukkan kesalahan yang harus diperbaiki sebelum melanjutkan analisis.
+
+- Oranye - tepi yang tidak terhubung ke tepi lain telah terdeteksi. Blok tertutup harus memiliki semua tepi yang terhubung ke satu tepi lain untuk membentuk blok tertutup. Tepi oranye tidak memenuhi persyaratan ini. Pesan ini menunjukkan kesalahan yang harus diperbaiki sebelum melanjutkan analisis.
+
+- Kuning - suatu permukaan telah dinonaktifkan karena bentuk yang tidak dapat diselesaikan. Penyebab yang paling mungkin adalah bentuk yang sangat janggal, seperti segitiga yang sangat sempit. Meskipun ini merupakan kesalahan, kesalahan semacam ini biasanya dapat diabaikan karena bentuk yang sangat sempit hanya berkontribusi kecil terhadap hasil analisis.

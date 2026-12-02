@@ -1,0 +1,35 @@
+---
+title: "Material > Koefisien Ekspansi dan Konduktivitas"
+---
+
+Map3D Thermal-Fluid Flow dapat digunakan untuk menyelesaikan aliran panas/fluida kondisi tunak secara simultan yang terkopel dengan analisis tegangan. Program ini disiapkan sehingga pengguna hanya perlu menentukan kondisi batas suhu/tinggi tekan (head), kemudian masalah tegangan terkopel dengan aliran termal/fluida diselesaikan secara simultan. Fitur ini berguna untuk simulasi efek pemanasan atau pendinginan serta respons tanah terdrainase atau tak terdrainase.
+
+Masalah aliran termal/fluida kondisi tunak diselesaikan menurut persamaan Laplace dalam tiga dimensi. Hal ini terkopel langsung dengan analisis tegangan melalui koefisien ekspansi A, dengan perubahan suhu atau perubahan tekanan fluida (dari nilai latar) menginduksi tegangan awal
+
+s° = _A_ D _T_
+
+Tegangan dapat disajikan tanpa maupun dengan tegangan awal s°.
+
+Plot > Stress > Value > Seff Effective Stress
+
+Plot > Stress > Value > Stotal Total Stress
+
+Untuk masalah aliran fluida, koefisien ekspansi harus ditetapkan sama dengan satu (positif satu) untuk media jenuh
+
+_A_ = 1
+
+Untuk masalah termal, koefisien ekspansi harus ditentukan sebagai besaran negatif yang dinyatakan oleh
+
+_A_ = -a _E_ /(1-2n)
+
+dengan a, _E_, dan n masing-masing menyatakan koefisien ekspansi termal (yaitu ekspansivitas linear), modulus Young (skala massa batuan - deformasi), dan rasio Poisson.
+
+Konduktivitas _C_ juga perlu ditentukan. Parameter ini menghubungkan gradien dengan fluks _q_ x sehingga
+
+_q_ x = - _C_ ¶ _T_ /¶ _x_
+
+Satuan yang direkomendasikan untuk _C_ adalah J/(m s 8C).
+
+Berbagai parameter aliran dapat diplot menggunakan
+
+Plot > Flow

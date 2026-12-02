@@ -1,0 +1,49 @@
+---
+title: "Analisis > Opsi > Linear dan Quad"
+---
+
+Menggunakan elemen batas orde lebih tinggi – selama analisis BEM Map3D.
+
+Metode Elemen Batas menggunakan pendekatan numerik untuk menggambarkan bagaimana intensitas komponen permukaan tegangan atau diskontinuitas perpindahan terdistribusi pada batas. Asumsi paling sederhana adalah bahwa komponen permukaan ini terdistribusi secara seragam pada setiap elemen batas. Pengalaman dengan Map3D menunjukkan bahwa pendekatan ini menghasilkan hasil yang akurat untuk semua masalah kecuali sejumlah kecil kelas masalah yang melibatkan efek lentur yang signifikan. Bahkan untuk jenis masalah yang terakhir ini, hasil yang akurat tetap diperoleh di semua lokasi kecuali di dekat permukaan batas.
+
+Untuk memperoleh hasil yang akurat di dekat batas pada masalah yang melibatkan efek lentur yang signifikan, diperlukan penerapan elemen batas orde lebih tinggi. Efek lentur biasanya menjadi penting pada masalah dengan bentang besar yang bentuknya tidak beraturan. Hal ini sangat penting di dekat tekukan pada batas yang dapat muncul akibat perpotongan berbagai fitur.
+
+Jika **linear** maupun **quad** tidak dicentang, intensitas komponen permukaan tegangan atau diskontinuitas perpindahan terdistribusi sebagai nilai **konstan**.
+
+Jika opsi **linear** dicentang, intensitas komponen permukaan tegangan atau diskontinuitas perpindahan terdistribusi pada elemen batas menggunakan distribusi polinomial orde linear. Untuk segitiga, digunakan distribusi berikut
+
+_a + b x + c y_
+
+Untuk segi empat, digunakan distribusi berikut
+
+_a + b x + c y + d xy_
+
+Jika opsi **quad** dicentang, intensitas komponen permukaan tegangan atau diskontinuitas perpindahan terdistribusi pada elemen batas menggunakan distribusi polinomial orde kuadrat. Untuk segitiga, digunakan distribusi berikut
+
+_a + b x + c y + d x_ ² _+ e xy + f y_ ²
+
+Untuk segi empat, digunakan distribusi berikut
+
+_a + b x + c y + d x_ ² _+ e xy + f y_ ² _+ g x_ ²y _+ h x_ ² _y_ ² _+ i y_ ²x
+
+Catatan:
+
+Fungsi ini harus dicentang sebelum melakukan analisis BEM Map3D
+
+#### Analysis > BEM Analysis
+
+Opsi ini akan memperbesar ukuran masalah sehingga memperpanjang waktu analisis, karena elemen orde lebih tinggi memerlukan lebih banyak simpul interpolasi pada permukaan batas.
+
+Jika pengguna tidak yakin akan sensitivitas modelnya terhadap pendekatan ini, disarankan untuk menjalankan sebagian dari model sebenarnya dengan dan tanpa elemen linear sebagai perbandingan.
+
+Pada contoh di bawah, diperlihatkan sebuah galian dengan takik. Tegangan vertikal dikonturkan untuk tiga kasus, yaitu tanpa **linear** maupun **quad**, kemudian **linear**, lalu **quad**. Perhatikan konsentrasi tegangan yang anomali di ujung takik pada distribusi konstan. Efek ini dihilangkan dengan distribusi **linear**, dan dikurangi lebih lanjut dengan distribusi **quad**.
+
+![Figure from page 499](/images/page-499-img-7.png)
+
+#### Distribusi linear
+
+![Figure from page 499](/images/page-499-img-7.png)
+
+**Distribusi quad**
+
+![Figure from page 499](/images/page-499-img-7.png)

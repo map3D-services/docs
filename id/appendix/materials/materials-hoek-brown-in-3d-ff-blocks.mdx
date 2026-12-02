@@ -1,0 +1,87 @@
+---
+title: "Material > Hoek-Brown dalam Blok FF 3D"
+---
+
+Material Hoek-Brown hanya dapat digunakan sebagai kriteria keruntuhan untuk analisis elastis di Map3D Fault-Slip.
+
+![Figure from page 547](/images/page-547-img-3.png)
+
+Material Name - menentukan nama deskriptif untuk material.
+
+Material # - menentukan nomor material.
+
+- Material #1 dicadangkan untuk material induk (host).
+
+- Nomor material lainnya digunakan untuk mendefinisikan zona material alternatif seperti bijih, lempung sesar, timbunan kembali, dan sebagainya.
+
+Material Type - menentukan jenis material (Mohr-Coulomb, Hoek-Brown, Drucker-Prager, Fault-Gouge, Hyperbolic-Backfill, Quadratic-Backfill, Equilibrated-Gouge, Yielding-Pillar, atau none).
+
+- Hoek-Brown - mendefinisikan selubung keruntuhan sebagai garis lengkung.
+
+- Untuk blok FF 3D, kriteria Hoek-Brown mendefinisikan kekuatan dalam bentuk tegangan utama sebagai berikut:
+
+**Hoek-Brown dalam blok FF 3D**
+
+![Figure from page 548](/images/page-548-img-2.png)
+
+- Tension cutoff dan sc ditentukan dalam satuan tegangan (MPa atau psi).
+
+- Hanya nilai puncak yang digunakan.
+
+Young's Modulus and Poisson's Ratio - menentukan modulus Young (skala massa batuan - deformasi) dan rasio Poisson; modulus dinyatakan dalam satuan tegangan (MPa atau psi).
+
+- Hanya nilai puncak yang digunakan.
+
+Standard Deviation - menentukan simpangan baku dalam satuan tegangan (MPa atau psi).
+
+- Parameter ini menggambarkan ketidakpastian Anda terhadap parameter kekuatan.
+
+- Parameter ini hanya digunakan untuk memplot probabilitas keruntuhan geser Plot > Strength Factors > Rockmass Probability N-distribution.
+
+Viscous Modulus ( _Gn_ dan _Gs_ ) - Parameter ini tidak digunakan untuk material Hoek-Brown.
+
+Expansion Coefficient dan Conductivity hanya digunakan dalam Map3D Thermal-Fluid Flow. Map3D Thermal-Fluid Flow dapat digunakan untuk menyelesaikan secara simultan aliran panas/fluida kondisi tunak yang terkopel dengan analisis tegangan.
+
+Elastic only - jika dicentang, material ini hanya akan merespons secara elastis, yaitu parameter kekuatan tidak akan digunakan.
+
+- Opsi ini dapat digunakan untuk mendefinisikan zona dengan properti elastis dan/atau kondisi tegangan awal yang berbeda. Contohnya mencakup retas yang kaku, zona bijih yang lunak, timbunan kembali, atau elemen penyangga.
+
+Elasto-Plastic - jika dicentang, material ini akan merespons secara elasto-visko-plastis, yaitu parameter kekuatan akan digunakan sebagai aturan aliran.
+
+- Opsi ini dapat digunakan untuk mendefinisikan zona dengan properti elastis maupun parameter kekuatan yang berbeda.
+
+- Perhatikan bahwa di Map3D Fault-Slip, hanya elemen DD (yaitu lempung sesar) yang diizinkan merespons secara non-linear.
+
+- Di Map3D Non-Linear, massa batuan 3D juga dapat mengalami pelelehan plastis.
+
+- Pelelehan material Hoek-Brown belum didukung saat ini.
+
+Inactive - jika dicentang, material ini tidak akan digunakan dalam analisis tegangan sehingga tidak memengaruhi tegangan, regangan, atau perpindahan yang diprediksi.
+
+- Opsi ini dapat digunakan untuk mendefinisikan zona dengan parameter kekuatan berbeda yang akan digunakan saat membuat kontur faktor kekuatan.
+
+User Defined - memungkinkan penentuan parameter yang ditentukan pengguna untuk digunakan dalam pembuatan kontur.
+
+- Parameter yang berbeda ditentukan untuk setiap nomor material.
+
+      - Plot > Stress > User
+
+   - Parameter ini digunakan dengan
+
+- Opsi ini dapat digunakan untuk mendefinisikan zona dengan parameter kekuatan berbeda yang akan digunakan saat membuat kontur faktor kekuatan.
+
+Dump to File - memungkinkan Anda membuang (dump) seluruh data properti material ke sebuah file untuk dilihat di Notepad atau Excel.
+
+Copy from material - memungkinkan Anda menyalin properti material dari satu nomor material ke nomor material lain. Semua properti, termasuk kondisi tegangan, ikut disalin.
+
+Stress State - menentukan kondisi tegangan awal (medan jauh) untuk material.
+
+- Sebagian besar material dimasukkan ke dalam blok dengan kondisi tegangan (medan jauh) yang sama.
+
+- Material seperti penyangga (props) atau timbunan kembali ditempatkan pada tegangan awal yang mendekati nol.
+
+Topik terkait:
+
+Mohr-Coulomb dalam blok FF 3D
+
+Drucker-Prager dalam blok FF 3D
