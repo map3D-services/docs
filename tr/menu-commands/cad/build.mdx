@@ -1,0 +1,1229 @@
+---
+title: "Yap"
+---
+
+## 5.5.1.1 Block
+
+Tam üç boyutlu FF (Sanal Kuvvet) türünde bir blok oluşturur. Bunlar 3B kazılar, farklı malzeme bölgeleri (cevher bölgeleri veya dayklar) ve dolgulu bölgeler için kullanılır. Blok yüzeyleri, programın sonraki bir aşamasında sınır elemanlarına ayrıca bölünür. Map3D Non-Linear'da bu bölgeler akabilir ve doğrusal olmayan davranış gösterebilir.
+
+Karmaşık 3B şekiller oluşturmak için birden fazla blok birleştirilebilir. FFLoop rutini ( CAD > Build > FF Loop), bir taban düzleminden veya kesitten bir dizi 3B FF bloğunu ekstrüzyonla oluşturmak için kullanılabilir ve birden fazla taban düzlemi veya kesit arasında enterpolasyon yapmak için kullanılabilir.
+
+![Figure from page 347](/images/page-347-img-18.png)
+
+Rutin başlatıldığında kullanıcıdan, 6 yüzlü bir bloğun bir yüzünü (örn. tabanını) tanımlayan ilk 4 köşeyi seçmesi istenir. Bunlar girildikten sonra kullanıcıdan, bloğun karşı yüzünü (örn. üstünü) tanımlayan 4 ek köşe (5, 6, 7 ve 8 numaralı köşeler) istenir.
+
+Üst ve alt yüzler aynı sırayla girildiği, yani 5, 6, 7 ve 8 numaralı üst yüz köşeleri 1, 2, 3 ve 4 numaralı alt yüz köşelerinin tam üzerinde yer aldığı sürece köşeler saat yönünde veya saat yönünün tersine sıralanabilir.
+
+![Figure from page 348](/images/page-348-img-3.png)
+
+Köşelerden herhangi biri, 3 kenarlı şekilleri ve kamaları tanımlamak için tekrarlanabilir.
+
+![Figure from page 348](/images/page-348-img-5.png)
+
+Taban tanımlandıktan sonra (1, 2, 3 ve 4 numaralı köşeler), kalan köşeler (5, 6, 7 ve 8) ofset veya ekstrüzyonla oluşturulabilir
+
+#### CAD > Build > Offset Remaining
+
+Köşelerin koordinatları klavyeden girilebilir
+
+#### CAD > Build > Enter Point
+
+serbest çizimle seçilebilir, diğer varlıklardan (diğer bloklar veya yardımcı çizgiler) seçilebilir veya sayısallaştırılabilir
+
+#### CAD > Digitizer Setup > Activate
+
+Noktaların modelden görsel olarak seçilmesine yardımcı olmak için çok çeşitli çizim araçları mevcuttur
+
+#### CAD > Snap
+
+Köşelerin seçimi şu komutla kaldırılabilir
+
+#### CAD > Build > Undo Point
+
+Köşeler şu komutla yeniden seçilebilir
+
+#### CAD > Build > Redo Point
+
+Blok, 8. köşe girildiğinde veya kullanıcı şunu seçtiğinde tamamlanmış sayılır
+
+Blok oluşturma tamamlandığında kullanıcıdan blok özelliklerini girmesi istenir. Bu, blok rengi ve üretim sırası dahil çeşitli parametreleri belirtmenize olanak tanır.
+
+![Figure from page 349](/images/page-349-img-1.png)
+
+Block Volume - bloğun hacmini görüntüler.
+
+Block Name - blok için açıklayıcı bir ad belirtir.
+
+Element Type - blok için kullanılacak sınır elemanı türünü belirtir.
+
+- Fictitious Force - FF elemanları; kazılar, farklı malzeme bölgeleri, dolgulu üretim panoları vb. üç boyutlu özellikler için kullanılmalıdır.
+
+- Displacement Discontinuity - DD elemanları; tabakalı madencilik kazıları, kırıklar ve fay düzlemleri için kullanılmalıdır.
+
+- Inactive elemanlar, yalnızca görselleştirme amacıyla dahil edilecek ve gerçek gerilme analizinde kullanılmayacak özellikleri görüntülemek için kullanılabilir.
+
+Block Colour - bloğu görüntülemek için kullanılacak renk numarasını belirtir.
+
+Her düğmeye atanacak renk numarasını belirtir. Görüntüleme için toplam 10 renk mevcuttur. Bunlar sırasıyla şu şekilde numaralandırılır
+
+1'den 10'a, 11'den 20'ye, 21'den 30'a vb.,
+
+öyle ki aynı renk şu numaralar için görüntülenir
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33..., vb.
+
+Fixed Element Width - kullanıcı tanımlı eleman genişliğini belirtir.
+
+Bu parametre, seçilen varlıklarda düzgün ayrıklaştırmayı zorlamak için kullanılabilir. Küçük bir değer kolayca çok büyük problem boyutuna yol açabileceğinden, bu değer belirtilirken azami dikkat gösterilmelidir.
+
+Genel olarak bu seçenek kullanılmamalı (işareti kaldırılmış olmalı) ve ayrıklaştırma _AL_ ve _AG_ parametrelerine bırakılmalıdır. Bu son parametreler elemanları yalnızca analiz sonuçlarının istendiği yerlerde yoğunlaştırır; böylece eleman kullanımı en iyi duruma getirilir ve problem boyutu en aza indirilir. Daha fazla bilgi için şuraya bakın
+
+#### CAD > Properties Control Parameters
+
+Bu parametre, kesişim analizi sırasında bu değerden daha büyük kenarlı yüzeyler oluşturulmasını önlemek için de kullanılabilir. Kenar uzunluğu bu boyutu aşan hiçbir yüzey daraltılmaz (collapse)
+
+#### Analysis > Options > Collapse
+
+Ayrıklaştırma sürecinde, kenar uzunluğu bu boyutu aşan her yüzey, bundan daha büyük kenarlı yüzeylerin oluşmasını önlemek için bölünür.
+
+Bu parametrenin kullanımına ilişkin bir örnek için Tabakalı madencilik örneğine bakın
+
+Matl_Code LERD/MStep - bloğa LERD/LSS hesabı için yerleştirilecek malzeme kodunu belirtir.
+
+İlk kutu malzeme kodu içindir.
+
+İkinci kutu, hesabın yapılacağı üretim adımı numarasını belirtmek içindir. Bu kutu boş bırakılırsa LERD hesabı tüm adımlar için yapılır.
+
+#### Analysis > Options > LERD/LSS.
+
+- Mining Step n - üretim adımı n'de bu blok için kullanılacak malzeme kodunu belirtir. Yukarıdaki örnekte blok 1. adımda mevcut değildir, 2. adımda içine 2 numaralı malzeme (Ore) yerleştirilir, 3. adımda kazılır (0 malzeme kodu kazı yapılacağı anlamına gelir) ve son olarak 4. adımda 5 numaralı malzeme (backfill) yerleştirilir. Pozitif bir malzeme numarası kullandığınızda malzeme, belirtilen başlangıç gerilme durumunda bloğa yerleştirilir ve ardından o malzeme numarası için belirlediğiniz elastik/plastik özelliklere göre deforme olmasına izin verilir. Negatif bir malzeme numarası kullandığınızda malzeme, belirtilen başlangıç gerilme durumunda bloğa yerleştirilir ancak gerilme durumu, deformasyonlardan bağımsız olarak bu değerlerde tutulur ve böylece bir gerilme sınır koşulu sağlanır.
+
+More Steps - ek üretim adımlarının belirtilmesine olanak tanır.
+
+Clear All Steps - tüm üretim adımlarını temizler (1-100).
+
+Undo - girilen son noktanın seçimini kaldırır ve blok oluşturma rutinine döner
+
+#### CAD > Build > Undo Point
+
+Copy From… - varlık özelliklerinin kopyalanacağı başka bir blok seçmenize olanak tanır.
+
+Mesh - bloğu, yüzeyleri belirtilen blok ızgara aralığında daha küçük parçalara bölünmüş olarak oluşturur.
+
+Build - blok oluşturmayı tamamlar ve bloğu model veritabanına ekler.
+
+Bu işlemi tamamladıktan sonra, şunu seçerek bunu geri alıp bu bloğu model veritabanından kaldırmak için son bir şansınız vardır
+
+#### CAD > Build > Undo Build
+
+Cancel blok oluşturmayı iptal eder.
+
+Örneğin sıfır uzunluklu bir ofset vektörü belirtilerek sıfır hacimli bloklar oluşturmanın mümkün olduğuna dikkat edin. Bu, kullanıcıların isterse tek tek FF yüzeyleri oluşturmasına olanak tanır. Buna izin verilse de kapalı olmayan hacimlere yol açabileceğinden önerilmez.
+
+FF blokları, eleman türü değiştirilerek istenen zaman DD düzlemlerine daraltılabilir
+
+#### CAD > Edit > Entity Properties
+
+Bu durumda bloğun tabanı (1, 2, 3 ve 4 numaralı köşelerle tanımlanan yüz) DD düzlemi olur ve blok yüzlerinin geri kalanı atılır.
+
+Notlar:
+
+Blokların mantıksal gruplamalarını (örn. farklı seviyeler, kesitler veya hazırlık ve üretim gibi mantıksal üretim birimleri) temsil etmek için farklı renk numaraları kullanılmalıdır. Bu renkler kullanıcı tarafından tanımlanabilir
+
+#### Tools > Custom Colours
+
+Aynı renk numarasına sahip tüm bloklar, Map3D tarafından otomatik olarak tek bir karmaşık şekilde birleştirilir.
+
+Belirli blok renk numaralarının görüntülenmesini açıp kapatmak kolay olduğundan
+
+#### View > Hide Block Colours
+
+Bu, karmaşık model verileriyle çalışmak için verimli bir yöntem sunar.
+
+Model oluşturma yönleriyle ilgili tartışma için şuraya bakın:
+
+#### Model Oluşturma ve Düzenleme
+
+Model oluşturma eğitimleri için şuraya bakın:
+
+#### Model Oluşturma Eğitimleri
+
+Boşluk tuşuna basmak, kullanılan son oluşturma işlevini otomatik olarak etkinleştirir.
+
+## 5.5.1.2 FF Loop
+
+Tam üç boyutlu FF (Sanal Kuvvet) türünde bloklar oluşturur. Bunlar 3B kazılar, farklı malzeme bölgeleri (cevher bölgeleri veya dayklar) ve dolgulu bölgeler için kullanılır. Blok yüzeyleri, programın sonraki bir aşamasında sınır elemanlarına ayrıca bölünür. Map3D Non-Linear'da bu bölgeler akabilir ve doğrusal olmayan davranış gösterebilir.
+
+Bu rutini gösteren birkaç örnek Model Oluşturma Eğitimleri altında bulunabilir. Özellikle şunlara bakın
+
+- Çoklu döngülerle FFLoop model oluşturma video gösterimi
+
+- Dilimleme kullanarak FFLoop model basitleştirme video gösterimi
+
+- FFLoop galeri örneği
+
+- FFLoop üretim panosu örneği
+
+- Kütlesel madencilik örneği
+
+#### FFLoop'lar
+
+Rutin başlatıldığında kullanıcıdan, bir dizi taban planının veya kesitin çevresini tanımlayan köşeleri seçmesi istenir. Her döngüyü hangi yönde izlediğiniz önemli değildir. İstenen sayıda döngü eş zamanlı olarak tanımlanabilir. Nokta sayısının her
+
+döngüde aynı olması gerekmez. Bir dizi kapalı döngü tanımlamak için her döngünün başlangıç ve bitiş noktaları (örn. ilk döngüde 1 ve 11, ikinci döngüde 12 ve 22 numaralı noktalar) aynı konumda olmalıdır.
+
+![Figure from page 352](/images/page-352-img-2.png)
+
+#### Snap > Trace
+
+Tek tek noktalar birer birer seçilebilir veya bir yardımcı çizgi segmenti boyunca tüm noktalar CAD > Snap > Trace CLoop yakalama işlevi kullanılarak seçilebilir.
+
+#### Snap > Win
+
+Tek tek noktalar birer birer seçilebilir veya birden fazla yardımcı çizgi boyunca tüm noktalar CAD > Snap > Window yakalama işlevi kullanılarak seçilebilir.
+
+#### Close
+
+FFLoop rutini aşağıdaki iki koşuldan biri sağlandığında tamamlanmış sayılır:
+
+- kullanıcı son döngü noktasını (yani 22 numaralı noktayı) üçüncü kez seçer
+
+- CAD > Build > FFLoop
+
+![Figure from page 352](/images/page-352-img-11.png)
+
+Döngüler daha sonra bir dizi 3 veya 4 kenarlı FF elemanına bölünür. Bu yüzeyler, programın sonraki bir aşamasında sınır elemanlarına ayrıca bölünür. Bu bölme işlemini yapan rutin birbirine yakın köşeleri arar; bu nedenle kullanıcı, bağlantıların basit olacağı şekilde döngüyü tanımlamaya özen göstermelidir. Yukarıdaki örnekte 4 ve 5 numaralı noktaların seçilmesi veya oluşturulması önerilir.
+
+#### Kılavuz çizgiler
+
+![Figure from page 353](/images/page-353-img-2.png)
+
+Daha karmaşık şekiller için, kenarların bu çizgiler boyunca bölünmesini zorlayan kılavuz çizgiler (sarı renkle gösterilir) tanımlanabilir. Bunlar yalnızca yardımcı çizgi olarak tanımlanır. Bir örnek için bkz. [https://www.map3d.com/ffloop.htm](https://www.map3d.com/ffloop.htm). Kılavuz çizgiler birbirini kesmemeli veya çaprazlamamalıdır.
+
+#### Ofset kullanarak ekstrüzyon
+
+İlk kapalı döngü girildikten sonra kalan noktalar, CAD > Build > Offset Remaining kullanılarak kalan noktalar ofsetlenerek oluşturulabilir
+
+![Figure from page 353](/images/page-353-img-6.png)
+
+#### Çeşitli
+
+Köşelerin koordinatları klavyeden girilebilir
+
+#### CAD > Build > Enter Point
+
+serbest çizimle seçilebilir, diğer varlıklardan (diğer bloklar veya yardımcı çizgiler) seçilebilir veya sayısallaştırılabilir
+
+#### CAD > Digitizer Setup > Activate
+
+Noktaların modelden görsel olarak seçilmesine yardımcı olmak için çok çeşitli çizim araçları mevcuttur
+
+#### CAD > Snap
+
+Köşelerin seçimi şu komutla kaldırılabilir
+
+#### CAD > Build > Undo Point
+
+Köşeler şu komutla yeniden seçilebilir
+
+#### CAD > Build > Redo Point
+
+Blok oluşturma tamamlandığında kullanıcıdan blok özelliklerini girmesi istenir. Bu, blok rengi ve üretim sırası dahil çeşitli parametreleri belirtmenize olanak tanır.
+
+![Figure from page 354](/images/page-354-img-8.png)
+
+Block Volume - bloğun hacmini görüntüler.
+
+Block Name - blok için açıklayıcı bir ad belirtir.
+
+Element Type - blok için kullanılacak sınır elemanı türünü belirtir.
+
+- Fictitious Force - FF elemanları; kazılar, farklı malzeme bölgeleri, dolgulu üretim panoları vb. üç boyutlu özellikler için kullanılmalıdır.
+
+- Displacement Discontinuity - DD elemanları; tabakalı madencilik kazıları, kırıklar ve fay düzlemleri için kullanılmalıdır.
+
+- Inactive elemanlar, yalnızca görselleştirme amacıyla dahil edilecek ve gerçek gerilme analizinde kullanılmayacak özellikleri görüntülemek için kullanılabilir.
+
+Block Colour - bloğu görüntülemek için kullanılacak renk numarasını belirtir.
+
+Her düğmeye atanacak renk numarasını belirtir. Görüntüleme için toplam 10 renk mevcuttur. Bunlar sırasıyla şu şekilde numaralandırılır
+
+1'den 10'a, 11'den 20'ye, 21'den 30'a vb.,
+
+öyle ki aynı renk şu numaralar için görüntülenir
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33..., vb.
+
+Fixed Element Width - kullanıcı tanımlı eleman genişliğini belirtir.
+
+Bu parametre, seçilen varlıklarda düzgün ayrıklaştırmayı zorlamak için kullanılabilir. Küçük bir değer kolayca çok büyük problem boyutuna yol açabileceğinden, bu değer belirtilirken azami dikkat gösterilmelidir.
+
+Genel olarak bu seçenek kullanılmamalı (işareti kaldırılmış olmalı) ve ayrıklaştırma _AL_ ve _AG_ parametrelerine bırakılmalıdır. Bu son parametreler elemanları yalnızca analiz sonuçlarının istendiği yerlerde yoğunlaştırır; böylece eleman kullanımı en iyi duruma getirilir ve problem boyutu en aza indirilir. Daha fazla bilgi için şuraya bakın
+
+#### CAD > Properties Control Parameters
+
+Bu parametre, kesişim analizi sırasında bu değerden daha büyük kenarlı yüzeyler oluşturulmasını önlemek için de kullanılabilir. Kenar uzunluğu bu boyutu aşan hiçbir yüzey daraltılmaz (collapse)
+
+#### Analysis > Options > Collapse
+
+Ayrıklaştırma sürecinde, kenar uzunluğu bu boyutu aşan her yüzey, bundan daha büyük kenarlı yüzeylerin oluşmasını önlemek için bölünür.
+
+Bu parametrenin kullanımına ilişkin bir örnek için Tabakalı madencilik örneğine bakın
+
+Matl_Code LERD/MStep - bloğa LERD/LSS hesabı için yerleştirilecek malzeme kodunu belirtir.
+
+İlk kutu malzeme kodu içindir.
+
+İkinci kutu, hesabın yapılacağı üretim adımı numarasını belirtmek içindir. Bu kutu boş bırakılırsa LERD hesabı tüm adımlar için yapılır.
+
+#### Analysis > Options > LERD/LSS.
+
+- Mining Step n - üretim adımı n'de bu blok için kullanılacak malzeme kodunu belirtir. Yukarıdaki örnekte blok 1. adımda mevcut değildir, 2. adımda içine 2 numaralı malzeme (Ore) yerleştirilir, 3. adımda kazılır (0 malzeme kodu kazı yapılacağı anlamına gelir) ve son olarak 4. adımda 5 numaralı malzeme (backfill) yerleştirilir. Pozitif bir malzeme numarası kullandığınızda malzeme, belirtilen başlangıç gerilme durumunda bloğa yerleştirilir ve ardından o malzeme numarası için belirlediğiniz elastik/plastik özelliklere göre deforme olmasına izin verilir. Negatif bir malzeme numarası kullandığınızda malzeme, belirtilen başlangıç gerilme durumunda bloğa yerleştirilir ancak gerilme durumu, deformasyonlardan bağımsız olarak bu değerlerde tutulur ve böylece bir gerilme sınır koşulu sağlanır.
+
+Create Zone Blocks - çok döngülü bloklar oluşturuyorsanız, her bloğun ayrı bir üretim birimi olarak ele alınabilmesi için bloklar arasında ara yüzeyler oluşturulup oluşturulmayacağını belirtebilirsiniz. Bu alt bölümlerin her birine, Hide Block Colours kullanılarak görüntülenirken kolayca gizlenip gösterilebilmesi için farklı bir renk numarası atanır. Bu seçeneği belirtmezseniz tek bir büyük blok oluşturulur.
+
+![Figure from page 356](/images/page-356-img-1.png)
+
+Extrude into 3D - düzlemsel bir döngüyü ofsetleyerek bloğu 3B bir şekle ekstrüzyonla dönüştürmenize olanak tanır. Bu işlem Extrude/Offset Remaining kullanılarak da yapılabilir.
+
+More Steps - ek üretim adımlarının belirtilmesine olanak tanır.
+
+Clear All Steps - tüm üretim adımlarını temizler (1-1000).
+
+Undo - girilen son noktanın seçimini kaldırır ve blok oluşturma rutinine döner
+
+#### CAD > Build > Undo Point
+
+Copy From… - varlık özelliklerinin kopyalanacağı başka bir blok seçmenize olanak tanır.
+
+Mesh - bloğu, yüzeyleri belirtilen blok ızgara aralığında daha küçük parçalara bölünmüş olarak oluşturur.
+
+Build - blok oluşturmayı tamamlar ve bloğu model veritabanına ekler.
+
+Bu işlemi tamamladıktan sonra, şunu seçerek bunu geri alıp bu bloğu model veritabanından kaldırmak için son bir şansınız vardır
+
+#### CAD > Build > Undo Build
+
+Cancel blok oluşturmayı iptal eder.
+
+Örneğin sıfır uzunluklu bir ofset vektörü belirtilerek sıfır hacimli bloklar oluşturmanın mümkün olduğuna dikkat edin. Bu, kullanıcıların isterse tek tek FF yüzeyleri oluşturmasına olanak tanır. Buna izin verilse de kapalı olmayan hacimlere yol açabileceğinden önerilmez.
+
+FF blokları, eleman türü değiştirilerek istenen zaman DD düzlemlerine daraltılabilir
+
+#### CAD > Edit > Entity Properties
+
+Bu durumda bloğun tabanı (1, 2, 3 ve 4 numaralı köşelerle tanımlanan yüz) DD düzlemi olur ve blok yüzlerinin geri kalanı atılır.
+
+Notlar:
+
+Blokların mantıksal gruplamalarını (örn. farklı seviyeler, kesitler veya hazırlık ve üretim gibi mantıksal üretim birimleri) temsil etmek için farklı renk numaraları kullanılmalıdır. Bu renkler kullanıcı tarafından tanımlanabilir
+
+#### Tools > Custom Colours
+
+Aynı renk numarasına sahip tüm bloklar, Map3D tarafından otomatik olarak tek bir karmaşık şekilde birleştirilir.
+
+Belirli blok renk numaralarının görüntülenmesini açıp kapatmak kolay olduğundan
+
+#### View > Hide Block Colours
+
+Bu, karmaşık model verileriyle çalışmak için verimli bir yöntem sunar.
+
+Model oluşturma yönleriyle ilgili tartışma için şuraya bakın:
+
+#### Model Oluşturma ve Düzenleme
+
+Model oluşturma eğitimleri için şuraya bakın:
+
+#### Model Oluşturma Eğitimleri
+
+Boşluk tuşuna basmak, kullanılan son oluşturma işlevini otomatik olarak etkinleştirir.
+
+## 5.5.1.3 DD Loop
+
+DD (Yer Değiştirme Süreksizliği) türünde blok oluşturur. Bunlar tabakalı madencilik, ince damarlar veya fay düzlemleri için kullanılır. Map3D'nin tüm sürümlerinde bu bölgeler akabilir ve doğrusal olmayan davranış gösterebilir. Karmaşık ofsetli ve dalgalı şekiller oluşturmak için birden fazla DD birleştirilebilir.
+
+Bu rutini gösteren birkaç örnek Model Oluşturma Eğitimleri altında bulunabilir. Özellikle şunlara bakın
+
+- Alt paralel çizgilerle DDLoop model oluşturma video gösterimi
+
+- İç döngülerle DDLoop model oluşturma video gösterimi
+
+- DDLoop topuk örneği
+
+- Tabakalı madencilik örneği
+
+#### DDLoop
+
+Rutin başlatıldığında kullanıcıdan, istenen bölgelerin çevresini tanımlayan bir dizi döngü seçmesi istenir. Her döngüyü hangi yönde izlediğiniz önemli değildir. Kapalı döngüleri tanımlamak için her döngünün başlangıç ve bitiş noktası (örn. 1 ve 11 ya da 12 ve 22 numaralı noktalar) aynı konumda olmalıdır.
+
+![Figure from page 357](/images/page-357-img-20.png)
+
+#### Snap > Trace
+
+Tek tek noktalar birer birer seçilebilir veya bir yardımcı çizgi segmenti boyunca tüm noktalar CAD > Snap > Trace CLoop yakalama işlevi kullanılarak seçilebilir.
+
+#### Snap > Win
+
+Tek tek noktalar birer birer seçilebilir veya birden fazla yardımcı çizgi boyunca tüm noktalar CAD > Snap > Window yakalama işlevi kullanılarak seçilebilir.
+
+#### Close
+
+DDLoop rutini aşağıdaki iki koşuldan biri sağlandığında tamamlanmış sayılır:
+
+- kullanıcı son döngü noktasını (yani 12,22 numaralı noktayı) üçüncü kez seçer
+
+- CAD > Build > DDLoop
+
+![Figure from page 358](/images/page-358-img-7.png)
+
+Döngüler daha sonra bir dizi 3 veya 4 kenarlı DD elemanına bölünür. Bu yüzeyler, programın sonraki bir aşamasında sınır elemanlarına ayrıca bölünür. Bu bölme işlemini yapan rutin birbirine yakın köşeleri arar; bu nedenle kullanıcı, bağlantıların basit olacağı şekilde döngüyü tanımlamaya özen göstermelidir. Yukarıdaki örnekte 4 ve 5 numaralı noktaların seçilmesi veya oluşturulması önerilir.
+
+Mesh oluşturma işlevi (aşağıya bakın), bloğu yüzeyleri belirtilen blok ızgara aralığında daha küçük parçalara bölünmüş olarak oluşturmak için kullanılabilir. Bu rutin, iyi biçimli elemanları korumak için gereken iç noktaları oluşturur.
+
+#### Kılavuz çizgiler
+
+Birden fazla iç bölge, kılavuz çizgiler (sarı renkle gösterilir) tanımlanarak eş zamanlı olarak izlenebilir.
+
+![Figure from page 358](/images/page-358-img-12.png)
+
+Bunlar yalnızca yardımcı çizgi olarak tanımlanır. Bir örnek için bkz. [https://www.map3d.com/t.htm](https://www.map3d.com/t.htm). Kılavuz çizgiler çevre döngüsünü kenardan kenara geçmelidir. Birbirini kesen birden fazla kılavuz çizgi tanımlanabilir; böylece birden fazla bölge tanımlanır.
+
+![Figure from page 359](/images/page-359-img-1.png)
+
+#### İç bölgeler
+
+Birden fazla iç bölge (örn. topuklar), aşağıda gösterildiği gibi çevrelerinin izlenmesiyle tanımlanabilir. İç bölgeyi hangi yönde izlediğiniz önemli değildir. Bu şekilde istenen sayıda iç bölge tanımlanabilir.
+
+![Figure from page 359](/images/page-359-img-4.png)
+
+Alternatif olarak bu iç bölgeler, dış çevrenin izlenmesi ( CAD > Snap > Trace CLoop) ve istenen iç şekilleri tanımlamak için kılavuz çizgilerin kullanılmasıyla rahatça oluşturulabilir.
+
+![Figure from page 359](/images/page-359-img-6.png)
+
+Create Zone Blocks - çok döngülü DD düzlemleri oluşturuyorsanız, her alt bölümün ayrı bir DDPlane grubu olarak ele alınabilmesi için alt bölümler arasında ara yüzeyler oluşturulup oluşturulmayacağını belirtebilirsiniz. Bu alt bölümlerin her birine, Hide Block Colours kullanılarak görüntülenirken kolayca gizlenip gösterilebilmesi için farklı bir renk numarası atanır. Bu seçeneği belirtmezseniz tek bir büyük DDPlane grubu oluşturulur.
+
+#### Ofset kullanarak ekstrüzyon
+
+En az iki nokta girildikten sonra kalan noktalar, CAD > Build > Offset Remaining kullanılarak kalan noktalar ofsetlenerek oluşturulabilir
+
+![Figure from page 360](/images/page-360-img-3.png)
+
+Ayrıca eleman türü DD'den FF'ye değiştirilerek DD elemanlarının FF bölgelerine ekstrüzyonla dönüştürülebileceğine dikkat edin.
+
+#### Çeşitli
+
+Köşelerin koordinatları klavyeden girilebilir
+
+#### CAD > Build > Enter Point
+
+serbest çizimle seçilebilir, diğer varlıklardan (diğer bloklar veya yardımcı çizgiler) seçilebilir veya sayısallaştırılabilir
+
+#### CAD > Digitizer Setup > Activate
+
+Noktaların modelden görsel olarak seçilmesine yardımcı olmak için çok çeşitli çizim araçları mevcuttur
+
+#### CAD > Snap
+
+Köşelerin seçimi şu komutla kaldırılabilir
+
+#### CAD > Build > Undo Point
+
+Köşeler şu komutla yeniden seçilebilir
+
+#### CAD > Build > Redo Point
+
+Blok oluşturma tamamlandığında kullanıcıdan blok özelliklerini girmesi istenir. Bu, blok rengi ve üretim sırası dahil çeşitli parametreleri belirtmenize olanak tanır.
+
+![Figure from page 361](/images/page-361-img-1.png)
+
+DDPlane Area - DDLoop'a dahil edilen tüm DDPlane'lerin toplam alanını görüntüler.
+
+Block Name - blok için açıklayıcı bir ad belirtir.
+
+Element Type - blok için kullanılacak sınır elemanı türünü belirtir.
+
+- Displacement Discontinuity - DD türü elemanlar, tabakalı madencilik kazıları, kırıklar ve fay düzlemleri için kullanılmalıdır.
+
+- Fictitious Force - FF türü elemanlar kullanılmalıdır. Kazılar, farklı malzeme bölgeleri, dolgulu üretim panoları vb. üç boyutlu özellikler için.
+
+- Inactive elemanlar, yalnızca görselleştirme amacıyla dahil edilecek ve gerçek gerilme analizinde kullanılmayacak özellikleri görüntülemek için kullanılabilir.
+
+Block Colour - bloğu görüntülemek için kullanılacak renk numarasını belirtir.
+
+Her düğmeye atanacak renk numarasını belirtir. Görüntüleme için toplam 10 renk mevcuttur. Bunlar sırasıyla şu şekilde numaralandırılır
+
+1'den 10'a, 11'den 20'ye, 21'den 30'a vb.,
+
+öyle ki aynı renk şu numaralar için görüntülenir
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33..., vb.
+
+Fixed Element Width - kullanıcı tanımlı eleman genişliğini belirtir.
+
+Bu parametre, seçilen varlıklarda düzgün ayrıklaştırmayı zorlamak için kullanılabilir. Küçük bir değer kolayca çok büyük problem boyutuna yol açabileceğinden, bu değer belirtilirken azami dikkat gösterilmelidir.
+
+Genel olarak bu seçenek kullanılmamalı (işareti kaldırılmış olmalı) ve ayrıklaştırma _AL_ ve _AG_ parametrelerine bırakılmalıdır. Bu son parametreler elemanları yalnızca analiz sonuçlarının istendiği yerlerde yoğunlaştırır; böylece eleman kullanımı en iyi duruma getirilir ve problem boyutu en aza indirilir. Daha fazla bilgi için şuraya bakın
+
+#### CAD > Properties Control Parameters
+
+Bu parametre, kesişim analizi sırasında bu değerden daha büyük kenarlı yüzeyler oluşturulmasını önlemek için de kullanılabilir. Kenar uzunluğu bu boyutu aşan hiçbir yüzey daraltılmaz (collapse)
+
+#### Analysis > Options > Collapse
+
+Ayrıklaştırma sürecinde, kenar uzunluğu bu boyutu aşan her yüzey, bundan daha büyük kenarlı yüzeylerin oluşmasını önlemek için bölünür.
+
+Bu parametrenin kullanımına ilişkin bir örnek için Tabakalı madencilik örneğine bakın
+
+Matl_Code LERD/MStep - bloğa LERD/LSS hesabı için yerleştirilecek malzeme kodunu belirtir.
+
+İlk kutu malzeme kodu içindir.
+
+İkinci kutu, hesabın yapılacağı üretim adımı numarasını belirtmek içindir. Bu kutu boş bırakılırsa LERD hesabı tüm adımlar için yapılır.
+
+#### Analysis > Options > LERD/LSS.
+
+#### Analysis > Options > LERD/LSS
+
+DDPlane Thickness - DD elemanına yerleştirilen malzemenin kalınlığını belirtir (yani fay kili, damar kalınlığı, üretim genişliği veya topuk yüksekliği).
+
+Özellik dolgulu olduğunda normal yer değiştirmesi (kapanma) bu kalınlıkla sınırlanır. Ayrıca normal yer değiştirme (kapanma) ve kayma yer değiştirmesi (ride), dolgu malzemesinde oluşan birim şekil değiştirmeyi belirlemek için kalınlığa bölünür
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes Equilibrated-Gouge in DD planes
+
+Mohr-Coulomb in DD planes
+
+Bu parametre, koordinat konumlarını belirtmek için kullanılan birimlerle aynı birimlerde belirtilmelidir (örn. metre veya feet).
+
+- Mining Step n - üretim adımı n'de bu blok için kullanılacak malzeme kodunu belirtir. Yukarıdaki örnekte blok 1. adımda mevcut değildir, 2. adımda içine 2 numaralı malzeme (Ore) yerleştirilir, 3. adımda kazılır (0 malzeme kodu kazı yapılacağı anlamına gelir) ve son olarak 4. adımda 5 numaralı malzeme (backfill) yerleştirilir. Pozitif bir malzeme numarası kullandığınızda malzeme, belirtilen başlangıç gerilme durumunda bloğa yerleştirilir ve ardından o malzeme numarası için belirlediğiniz elastik/plastik özelliklere göre deforme olmasına izin verilir. Negatif bir malzeme numarası kullandığınızda malzeme, belirtilen başlangıç gerilme durumunda bloğa yerleştirilir ancak gerilme durumu, deformasyonlardan bağımsız olarak bu değerlerde tutulur ve böylece bir gerilme sınır koşulu sağlanır.
+
+Extrude into FFs - bir DD düzlemini FF bloğuna ekstrüzyonla dönüştürmenize olanak tanır. Sizden ekstrüzyon vektörü istenir
+
+More Steps - ek üretim adımlarının belirtilmesine olanak tanır.
+
+Clear All Steps - tüm üretim adımlarını temizler (1-1000).
+
+Undo - girilen son noktanın seçimini kaldırır ve blok oluşturma rutinine döner
+
+#### CAD > Build > Undo Point
+
+Copy From… - varlık özelliklerinin kopyalanacağı başka bir blok seçmenize olanak tanır.
+
+Mesh - bloğu, yüzeyleri belirtilen blok ızgara aralığında daha küçük parçalara bölünmüş olarak oluşturur. Bu rutin, iyi biçimli elemanları korumak için gereken iç noktaları oluşturur.
+
+Build - blok oluşturmayı tamamlar ve bloğu model veritabanına ekler.
+
+Bu işlemi tamamladıktan sonra, şunu seçerek bunu geri alıp bu bloğu model veritabanından kaldırmak için son bir şansınız vardır
+
+#### CAD > Build > Undo Build
+
+Cancel blok oluşturmayı iptal eder.
+
+Örneğin sıfır uzunluklu bir ofset vektörü belirtilerek sıfır hacimli bloklar oluşturmanın mümkün olduğuna dikkat edin. Bu, kullanıcıların isterse tek tek FF yüzeyleri oluşturmasına olanak tanır. Buna izin verilse de kapalı olmayan hacimlere yol açabileceğinden önerilmez.
+
+DD blokları, eleman türü değiştirilerek istenen zaman 3B FF bloklarına ekstrüzyonla dönüştürülebilir
+
+#### CAD > Edit > Entity Properties
+
+![Figure from page 363](/images/page-363-img-19.png)
+
+Bu durumda 1'den 8'e kadar olan köşeler bloğun tabanını tanımlar. Üst ve yan yüzler ekstrüzyon sürecinde otomatik olarak oluşturulur.
+
+Örneğin sıfır uzunluklu bir ofset vektörü belirtilerek sıfır hacimli bloklar oluşturmanın mümkün olduğuna dikkat edin. Bu, kullanıcıların isterse tek tek FF yüzeyleri oluşturmasına olanak tanır. Buna izin verilse de kapalı olmayan hacimlere yol açabileceğinden önerilmez.
+
+Notlar:
+
+Blokların mantıksal gruplamalarını (örn. farklı seviyeler, kesitler veya hazırlık ve üretim gibi mantıksal üretim birimleri) temsil etmek için farklı renk numaraları kullanılmalıdır. Bu renkler kullanıcı tarafından tanımlanabilir
+
+#### Tools > Custom Colours
+
+Aynı renk numarasına sahip tüm bloklar, Map3D tarafından otomatik olarak tek bir karmaşık şekilde birleştirilir.
+
+Belirli blok renk numaralarının görüntülenmesini açıp kapatmak kolay olduğundan
+
+#### View > Hide Block Colours
+
+Bu, karmaşık model verileriyle çalışmak için verimli bir yöntem sunar.
+
+Model oluşturma yönleriyle ilgili tartışma için şuraya bakın:
+
+#### Model Oluşturma ve Düzenleme
+
+Model oluşturma eğitimleri için şuraya bakın:
+
+#### Model Oluşturma Eğitimleri
+
+Boşluk tuşuna basmak, kullanılan son oluşturma işlevini otomatik olarak etkinleştirir.
+
+## 5.5.1.4 Tunnel
+
+Bir tünel (FF - Sanal Kuvvet türü blok) oluşturur. Bu, bir kesiti tünel güzergahı boyunca ekstrüzyonla çıkararak 3B tünel oluşturmak için kullanılır. Tünel yüzeyleri, programın sonraki bir aşamasında sınır elemanlarına ayrıca bölünür.
+
+#### Tünel
+
+Tünel oluşturma üç aşamada ilerler:
+
+- 1) Tünel profilini seçin;
+
+- 2) Tünel referans noktasını seçin;
+
+- 3) Tünel güzergahını/yerleşimini seçin.
+
+**1. Aşama - Tünel profili**
+
+![Figure from page 364](/images/page-364-img-19.png)
+
+Rutin başlatıldığında kullanıcıdan bir tünel profili seçmesi istenir:
+
+- bu bir kapalı döngü oluşturmalıdır
+
+- bu, istenen herhangi bir yönelimde (x-y, y-z, x-z veya kullanıcı tanımlı herhangi bir yönelim) oluşturulabilir `o` profil x-y düzleminde oluşturulursa y yönünün yukarı yön olarak kullanılacağına dikkat edin `o` aksi halde profil y-z veya x-z düzleminde oluşturulursa z yönü yukarı yön olarak kullanılır
+
+- bunu seçerken, bu tünel profilinin bakış noktanızdan uzağa doğru ekstrüzyonla çıkarılacağını unutmayın (aşağıdaki kırmızı oklarla gösterildiği gibi)
+
+- bu, yardımcı çizgileri seçme biçiminize benzer şekilde bir dizi nokta olarak seçilebilir CAD > Build > Construction Lines
+
+- alternatif olarak, yardımcı çizgilerle önceden tanımlanmış bir şekil, örneğin CAD > Snap > Trace CLoop kullanılarak seçilebilir
+
+- profil seçimi sırasında CAD > Build > Offset Remaining dahil tüm yakalama ve oluşturma işlevleri kullanılabilir
+
+Burada bir tünel profili yeşil renkle gösterilmiştir. Kırmızı oklar, 3. aşamada (tünel güzergahı/yerleşimi) tünelin ekstrüzyonla çıkarılacağı yönü gösterir.
+
+![Figure from page 365](/images/page-365-img-5.png)
+
+Map3D, döngü kapandığında tamamlanmış bir tünel profili algılar. Ardından 2. aşamaya (tünel referans noktası) yönlendirilirsiniz.
+
+**2. Aşama - Tünel referans noktası**
+
+![Figure from page 365](/images/page-365-img-8.png)
+
+Tünel referans noktası, tünel güzergahı/yerleşimi üzerinde profili konumlandırmak için kullanılacak, tünel profili üzerindeki konumu temsil eder.
+
+Aşağıda sağ alt köşe referans noktası olarak seçilmiştir.
+
+![Figure from page 366](/images/page-366-img-1.png)
+
+Referans noktası seçildiğinde 3. aşamaya (tünel güzergahı/yerleşimi) yönlendirilirsiniz.
+
+Yanlış referans noktası seçilirse seçimi CAD > Build > Undo Build kullanarak veya Esc tuşuna basarak geri almanız yeterlidir.
+
+**3. Aşama - Tünel güzergahı/yerleşimi**
+
+![Figure from page 366](/images/page-366-img-5.png)
+
+Tünel güzergahı/yerleşimi artık seçilebilir:
+
+- yukarıda seçilen profil güzergah/yerleşim boyunca ekstrüzyonla çıkarılır
+
+- güzergah/yerleşim, yardımcı çizgileri seçme biçiminize benzer şekilde seçilebilir CAD > Build > Construction Lines
+
+- alternatif olarak güzergah/yerleşim, önceden tanımlanmış bir yardımcı çizgi kümesi boyunca seçilebilir
+
+- kapalı tünel döngüleri kabul edilir
+
+- eğimli tünel güzergahları kabul edilir
+
+- profil seçimi sırasında CAD > Build > Offset Remaining dahil tüm yakalama ve oluşturma işlevleri kullanılabilir
+
+![Figure from page 367](/images/page-367-img-1.png)
+
+![Figure from page 368](/images/page-368-img-1.png)
+
+Yukarıda solda, güzergahın ilk iki noktası yatay düzlemde (45°'den az eğimli veya meyilli) seçilmiştir; bu nedenle tünel, kesiti gösterildiği gibi düşey yönelimli olan yatay bir galeri olarak ekstrüzyonla çıkarılır. Sağda ise güzergahın ilk iki noktası düşey düzlemde (45°'den fazla eğimli veya meyilli) seçilmiştir; bu nedenle tünel, kesiti gösterildiği gibi yataya yakın yönelimli olan düşey bir kuyu olarak ekstrüzyonla çıkarılır.
+
+Tünel güzergahı/yerleşimi aşağıdaki iki koşuldan biri sağlandığında tamamlanmış sayılır:
+
+- kullanıcı son noktayı ikinci kez seçer
+
+- CAD > Build > Tunnel
+
+Tamamlandığında tünel aşağıda gösterildiği gibi oluşturulur.
+
+![Figure from page 369](/images/page-369-img-1.png)
+
+![Figure from page 370](/images/page-370-img-2.png)
+
+#### Çeşitli
+
+Köşelerin koordinatları klavyeden girilebilir
+
+#### CAD > Build > Enter Point
+
+serbest çizimle seçilebilir, diğer varlıklardan (diğer bloklar veya yardımcı çizgiler) seçilebilir veya sayısallaştırılabilir
+
+CAD > Digitizer Setup > Activate
+
+Noktaların modelden görsel olarak seçilmesine yardımcı olmak için çok çeşitli çizim araçları mevcuttur
+
+CAD > Snap
+
+Köşelerin seçimi şu komutla kaldırılabilir
+
+#### CAD > Build > Undo Point
+
+Köşeler şu komutla yeniden seçilebilir
+
+CAD > Build > Redo Point
+
+Blok oluşturma tamamlandığında kullanıcıdan blok özelliklerini girmesi istenir. Bu, blok rengi ve üretim sırası dahil çeşitli parametreleri belirtmenize olanak tanır.
+
+![Figure from page 371](/images/page-371-img-2.png)
+
+Block Volume - bloğun hacmini görüntüler.
+
+Block Name - blok için açıklayıcı bir ad belirtir.
+
+Element Type - blok için kullanılacak sınır elemanı türünü belirtir.
+
+- Fictitious Force - FF elemanları; kazılar, farklı malzeme bölgeleri, dolgulu üretim panoları vb. üç boyutlu özellikler için kullanılmalıdır.
+
+- Inactive elemanlar, yalnızca görselleştirme amacıyla dahil edilecek ve gerçek gerilme analizinde kullanılmayacak özellikleri görüntülemek için kullanılabilir.
+
+Block Colour - bloğu görüntülemek için kullanılacak renk numarasını belirtir.
+
+Her düğmeye atanacak renk numarasını belirtir. Görüntüleme için toplam 10 renk mevcuttur. Bunlar sırasıyla şu şekilde numaralandırılır
+
+1'den 10'a, 11'den 20'ye, 21'den 30'a vb.,
+
+öyle ki aynı renk şu numaralar için görüntülenir
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33..., vb.
+
+Fixed Element Width - kullanıcı tanımlı eleman genişliğini belirtir.
+
+Bu parametre, seçilen varlıklarda düzgün ayrıklaştırmayı zorlamak için kullanılabilir. Küçük bir değer kolayca çok büyük problem boyutuna yol açabileceğinden, bu değer belirtilirken azami dikkat gösterilmelidir.
+
+Genel olarak bu seçenek kullanılmamalı (işareti kaldırılmış olmalı) ve ayrıklaştırma _AL_ ve _AG_ parametrelerine bırakılmalıdır. Bu son parametreler elemanları yalnızca analiz sonuçlarının istendiği yerlerde yoğunlaştırır; böylece eleman kullanımı en iyi duruma getirilir ve problem boyutu en aza indirilir. Daha fazla bilgi için şuraya bakın
+
+#### CAD > Properties Control Parameters
+
+Bu parametre, kesişim analizi sırasında bu değerden daha büyük kenarlı yüzeyler oluşturulmasını önlemek için de kullanılabilir. Kenar uzunluğu bu boyutu aşan hiçbir yüzey daraltılmaz (collapse)
+
+#### Analysis > Options > Collapse
+
+Ayrıklaştırma sürecinde, kenar uzunluğu bu boyutu aşan her yüzey, bundan daha büyük kenarlı yüzeylerin oluşmasını önlemek için bölünür.
+
+Bu parametrenin kullanımına ilişkin bir örnek için Tabakalı madencilik örneğine bakın
+
+Matl_Code LERD/MStep - bloğa LERD/LSS hesabı için yerleştirilecek malzeme kodunu belirtir.
+
+İlk kutu malzeme kodu içindir.
+
+İkinci kutu, hesabın yapılacağı üretim adımı numarasını belirtmek içindir. Bu kutu boş bırakılırsa LERD hesabı tüm adımlar için yapılır.
+
+#### Analysis > Options > LERD/LSS.
+
+- Mining Step n - üretim adımı n'de bu blok için kullanılacak malzeme kodunu belirtir. Yukarıdaki örnekte blok 1. adımda mevcut değildir, 2. adımda içine 2 numaralı malzeme (Ore) yerleştirilir, 3. adımda kazılır (0 malzeme kodu kazı yapılacağı anlamına gelir) ve son olarak 4. adımda 5 numaralı malzeme (backfill) yerleştirilir. Pozitif bir malzeme numarası kullandığınızda malzeme, belirtilen başlangıç gerilme durumunda bloğa yerleştirilir ve ardından o malzeme numarası için belirlediğiniz elastik/plastik özelliklere göre deforme olmasına izin verilir. Negatif bir malzeme numarası kullandığınızda malzeme, belirtilen başlangıç gerilme durumunda bloğa yerleştirilir ancak gerilme durumu, deformasyonlardan bağımsız olarak bu değerlerde tutulur ve böylece bir gerilme sınır koşulu sağlanır.
+
+Generate Separate Loop Blocks - her bloğun ayrı bir üretim birimi olarak ele alınabilmesi için bloklar arasında ara yüzeyler oluşturulup oluşturulmayacağını belirtebilirsiniz (aşağıda gösterildiği gibi). Bu seçeneği belirtmezseniz tek bir büyük blok oluşturulur.
+
+![Figure from page 373](/images/page-373-img-1.png)
+
+More Steps - ek üretim adımlarının belirtilmesine olanak tanır.
+
+Clear All Steps - tüm üretim adımlarını temizler (1-100).
+
+Undo - girilen son noktanın seçimini kaldırır ve tünel oluşturma rutinine döner
+
+#### CAD > Build > Undo Point
+
+Copy From… - varlık özelliklerinin kopyalanacağı başka bir blok seçmenize olanak tanır.
+
+Mesh - bloğu, yüzeyleri belirtilen blok ızgara aralığında daha küçük parçalara bölünmüş olarak oluşturur.
+
+Build - blok oluşturmayı tamamlar ve bloğu model veritabanına ekler.
+
+Bu işlemi tamamladıktan sonra, şunu seçerek bunu geri alıp bu bloğu model veritabanından kaldırmak için son bir şansınız vardır
+
+#### CAD > Build > Undo Build
+
+Cancel blok oluşturmayı iptal eder.
+
+Notlar:
+
+Blokların mantıksal gruplamalarını (örn. farklı seviyeler, kesitler veya hazırlık ve üretim gibi mantıksal üretim birimleri) temsil etmek için farklı renk numaraları kullanılmalıdır. Bu renkler kullanıcı tarafından tanımlanabilir
+
+#### Tools > Custom Colours
+
+Aynı renk numarasına sahip tüm bloklar, Map3D tarafından otomatik olarak tek bir karmaşık şekilde birleştirilir.
+
+Belirli blok renk numaralarının görüntülenmesini açıp kapatmak kolay olduğundan
+
+#### View > Hide Block Colours
+
+Bu, karmaşık model verileriyle çalışmak için verimli bir yöntem sunar.
+
+Model oluşturma yönleriyle ilgili tartışma için şuraya bakın:
+
+#### Model Oluşturma ve Düzenleme
+
+Model oluşturma eğitimleri için şuraya bakın:
+
+Model Oluşturma Eğitimleri
+
+Boşluk tuşuna basmak, kullanılan son oluşturma işlevini otomatik olarak etkinleştirir.
+
+## 5.5.1.5 Grid Plane
+
+Bir ızgara düzlemi oluşturur. Analiz sonuçları (gerilmeler, birim şekil değiştirmeler ve yer değiştirmeler) bu ızgara düzlemleri üzerinde hesaplanır. Her ızgara düzlemi, programın sonraki bir aşamasında ayrıca bölünür.
+
+Bu işlev, CAD > Build > DDLoop ile aynı oluşturma işlevselliğini kullanır
+
+CAD > Build > Grid Line.
+
+Çizgi ızgaralarının şu komutla oluşturulabileceğine dikkat edin
+
+![Figure from page 374](/images/page-374-img-18.png)
+
+Rutin başlatıldığında kullanıcıdan, ızgara düzleminin çevresini tanımlayan kapalı bir köşe döngüsü seçmesi istenir. Izgara düzlemi, son köşe ilk köşeyle aynı olacak şekilde seçildiğinde veya kullanıcı GPlane oluşturma araç çubuğu düğmesini seçtiğinde tamamlanmış sayılır
+
+CAD > Build > Grid Plane
+
+**Snap > Trace**
+
+Tek tek noktalar birer birer seçilebilir veya bir yardımcı çizgi segmenti boyunca tüm noktalar CAD > Snap > Trace CLoop yakalama işlevi kullanılarak seçilebilir.
+
+#### Snap > Win
+
+Tek tek noktalar birer birer seçilebilir veya birden fazla yardımcı çizgi boyunca tüm noktalar
+
+CAD > Snap > Window yakalama işlevi kullanılarak seçilebilir.
+
+![Figure from page 375](/images/page-375-img-3.png)
+
+En az iki nokta girildikten sonra kalan noktalar ofsetlenerek oluşturulabilir
+
+#### CAD > Build > Offset Remaining
+
+Köşelerin koordinatları klavyeden girilebilir
+
+#### CAD > Build > Enter Point
+
+serbest çizimle seçilebilir, diğer varlıklardan (diğer bloklar veya yardımcı çizgiler) seçilebilir veya sayısallaştırılabilir
+
+#### CAD > Digitizer Setup > Activate
+
+Noktaların modelden görsel olarak seçilmesine yardımcı olmak için çok çeşitli çizim araçları mevcuttur
+
+#### CAD > Snap
+
+Köşelerin seçimi şu komutla kaldırılabilir
+
+#### CAD > Build > Undo Point
+
+Köşeler şu komutla yeniden seçilebilir
+
+#### CAD > Build > Redo Point
+
+Izgara düzlemi oluşturma tamamlandığında kullanıcıdan özellikleri girmesi istenir. Bu, ızgara düzlemi için bir ad belirtmenize olanak tanır.
+
+![Figure from page 375](/images/page-375-img-23.png)
+
+Name - ızgara için açıklayıcı bir ad belirtir.
+
+Grid Type - ızgaranın etkin (gerilme analizinde kullanılan) veya etkin olmayan (gerilme analizinde kullanılmayan) olmasını belirtir.
+
+Fixed Grid Spacing - kullanıcı ızgara aralığını belirtir.
+
+Bu parametre, seçilen ızgaralarda düzgün ayrıklaştırmayı zorlamak için kullanılabilir. Küçük bir değer kolayca çok büyük problem boyutuna yol açabileceğinden, bu değer belirtilirken azami dikkat gösterilmelidir.
+
+Genel olarak bu seçenek kullanılmamalı (işareti kaldırılmış olmalı) ve ayrıklaştırma _AG_ parametresine bırakılmalıdır. Bu son parametre elemanları yalnızca analiz sonuçlarının istendiği yerlerde yoğunlaştırır; böylece eleman kullanımı en iyi duruma getirilir ve problem boyutu en aza indirilir.
+
+#### CAD > Properties Control Parameters
+
+Create Zone Blocks - çok döngülü ızgara düzlemleri oluşturuyorsanız, her alt bölümün ayrı bir GPlane grubu olarak ele alınabilmesi için alt bölümler arasında ara yüzeyler oluşturulup oluşturulmayacağını belirtebilirsiniz. Bu alt bölümlerin her birine, Hide Grid Colours kullanılarak görüntülenirken kolayca gizlenip gösterilebilmesi için farklı bir renk numarası atanır. Bu seçeneği belirtmezseniz tek bir büyük GPlane grubu oluşturulur.
+
+Undo - girilen son noktanın seçimini kaldırır ve ızgara oluşturma rutinine döner
+
+#### CAD > Build > Undo Point
+
+Build - ızgara oluşturmayı tamamlar ve bloğu model veritabanına ekler.
+
+Bu işlemi tamamladıktan sonra, şunu seçerek bunu geri alıp bu ızgarayı model veritabanından kaldırmak için son bir şansınız vardır
+
+#### CAD > Build > Undo Build
+
+Cancel - ızgara oluşturmayı iptal eder.
+
+Alan noktası ızgara düzlemlerinin kullanımına ilişkin örnekler için şuraya bakın:
+
+#### Model Oluşturma Eğitimleri
+
+Boşluk tuşuna basmak, kullanılan son oluşturma işlevini otomatik olarak etkinleştirir.
+
+## 5.5.1.6 Grid Line
+
+Bir ızgara çizgisi oluşturur. Analiz sonuçları (gerilmeler, birim şekil değiştirmeler ve yer değiştirmeler) bu ızgara çizgileri üzerinde hesaplanır. Her ızgara çizgisi, programın sonraki bir aşamasında ayrıca bölünür.
+
+#### CAD > Build > Construction Lines
+
+Bu işlev aynı oluşturma işlevselliğini kullanır
+
+#### CAD > Build > Grid Plane.
+
+Izgara düzlemlerinin şu komutla oluşturulabileceğine dikkat edin
+
+**2**
+
+**1**
+
+Rutin başlatıldığında kullanıcıdan, ızgara çizgisi boyunca noktaları tanımlayan birden fazla köşe seçmesi istenir.
+
+Izgara çizgisi, son köşe iki kez seçildiğinde veya kullanıcı şunu seçtiğinde tamamlanmış sayılır
+
+CAD > Build > Grid Line
+
+![Figure from page 377](/images/page-377-img-2.png)
+
+İlk nokta girildikten sonra kalan nokta ofsetlenerek oluşturulabilir
+
+#### CAD > Build > Offset Remaining
+
+Köşelerin koordinatları klavyeden girilebilir
+
+#### CAD > Build > Enter Point
+
+serbest çizimle seçilebilir, diğer varlıklardan (diğer bloklar veya yardımcı çizgiler) seçilebilir veya sayısallaştırılabilir
+
+#### CAD > Digitizer Setup > Activate
+
+Noktaların modelden görsel olarak seçilmesine yardımcı olmak için çok çeşitli çizim araçları mevcuttur
+
+#### CAD > Snap
+
+Köşelerin seçimi şu komutla kaldırılabilir
+
+#### CAD > Build > Undo Point
+
+Köşeler şu komutla yeniden seçilebilir
+
+#### CAD > Build > Redo Point
+
+Izgara düzlemi oluşturma tamamlandığında kullanıcıdan özellikleri girmesi istenir. Bu, ızgara çizgisi için bir ad belirtmenize olanak tanır.
+
+![Figure from page 377](/images/page-377-img-22.png)
+
+Name - ızgara için açıklayıcı bir ad belirtir.
+
+Grid Type - ızgaranın etkin (gerilme analizinde kullanılan) veya etkin olmayan (gerilme analizinde kullanılmayan) olmasını belirtir.
+
+Fixed Grid Spacing - kullanıcı ızgara aralığını belirtir.
+
+Bu parametre, seçilen ızgaralarda düzgün ayrıklaştırmayı zorlamak için kullanılabilir. Küçük bir değer kolayca çok büyük problem boyutuna yol açabileceğinden, bu değer belirtilirken azami dikkat gösterilmelidir.
+
+Genel olarak bu seçenek kullanılmamalı (işareti kaldırılmış olmalı) ve ayrıklaştırma _AG_ parametresine bırakılmalıdır. Bu son parametre elemanları yalnızca analiz sonuçlarının istendiği yerlerde yoğunlaştırır; böylece eleman kullanımı en iyi duruma getirilir ve problem boyutu en aza indirilir.
+
+#### CAD > Properties Control Parameters
+
+Undo - girilen son noktanın seçimini kaldırır ve ızgara oluşturma rutinine döner
+
+#### CAD > Build > Undo Point
+
+Build - ızgara oluşturmayı tamamlar ve bloğu model veritabanına ekler.
+
+Bu işlemi tamamladıktan sonra, şunu seçerek bunu geri alıp bu ızgarayı model veritabanından kaldırmak için son bir şansınız vardır
+
+#### CAD > Build > Undo Build
+
+Cancel - ızgara oluşturmayı iptal eder.
+
+Alan noktası ızgara düzlemlerinin kullanımına ilişkin örnekler için şuraya bakın:
+
+#### Model Oluşturma Eğitimleri
+
+Boşluk tuşuna basmak, kullanılan son oluşturma işlevini otomatik olarak etkinleştirir.
+
+## 5.5.1.7 Construction Lines
+
+Yardımcı çizgileri oluşturur. Bunlar üretim sınırlarını temsil etmek üzere tasarlanmıştır ve modelinizi oluştururken yardımcı olarak kullanılır. Yardımcı çizgiler genellikle çizimlerden sayısallaştırılır veya başka CAD paketlerinden içe aktarılır.
+
+![Figure from page 378](/images/page-378-img-15.png)
+
+Rutin başlatıldığında kullanıcıdan, istenen bölgenin çevresini tanımlayan bir dizi köşe seçmesi istenir. Yardımcı çizgi, 1. köşe tekrarlandığında veya kullanıcı şunu seçtiğinde tamamlanmış sayılır
+
+CAD > Build > Construction Lines
+
+![Figure from page 378](/images/page-378-img-19.png)
+
+En az iki nokta girildikten sonra kalan noktalar ofsetlenerek oluşturulabilir
+
+#### CAD > Build > Offset Remaining
+
+Köşelerin koordinatları klavyeden girilebilir
+
+#### CAD > Build > Enter Point
+
+serbest çizimle seçilebilir, diğer varlıklardan (diğer bloklar veya yardımcı çizgiler) seçilebilir veya sayısallaştırılabilir
+
+#### CAD > Digitizer Setup > Activate
+
+Noktaların modelden görsel olarak seçilmesine yardımcı olmak için çok çeşitli çizim araçları mevcuttur
+
+#### CAD > Snap
+
+Köşelerin seçimi şu komutla kaldırılabilir
+
+#### CAD > Build > Undo Point
+
+Köşeler şu komutla yeniden seçilebilir
+
+#### CAD > Build > Redo Point
+
+Blok oluşturma tamamlandığında kullanıcıdan özellikleri girmesi istenir. Bu, yardımcı çizginin rengini belirtmenize olanak tanır.
+
+![Figure from page 379](/images/page-379-img-17.png)
+
+Colour - yardımcı çizgiyi görüntülemek için kullanılacak renk numarasını belirtir. Görüntüleme için toplam 10 renk mevcuttur. Bunlar sırasıyla şu şekilde numaralandırılır
+
+1'den 10'a, 11'den 20'ye, 21'den 30'a vb.,
+
+öyle ki aynı renk şu numaralar için görüntülenir
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33..., vb.
+
+Undo - girilen son noktanın seçimini kaldırır ve yardımcı çizgi ızgarası oluşturma rutinine döner.
+
+#### CAD > Build > Undo Point
+
+Build - ızgara oluşturmayı tamamlar ve bloğu model veritabanına ekler.
+
+Bu işlemi tamamladıktan sonra, şunu seçerek bunu geri alıp bu ızgarayı model veritabanından kaldırmak için son bir şansınız vardır
+
+#### CAD > Build > Undo Build
+
+Cancel - çizgi oluşturmayı iptal eder.
+
+Notlar
+
+Yardımcı çizgilerin mantıksal gruplamalarını (örn. farklı seviyeler, kesitler veya hazırlık ve üretim gibi mantıksal üretim birimleri) temsil etmek için farklı renk numaraları kullanılmalıdır. Bu renkler kullanıcı tarafından tanımlanabilir
+
+#### Tools > Custom Colours
+
+Belirli yardımcı çizgi renk numaralarının görüntülenmesini açıp kapatmak kolay olduğundan
+
+#### View > Hide Block Colours
+
+Bu, karmaşık yardımcı çizgi verileriyle çalışmak için verimli bir yöntem sunar.
+
+Model oluşturmada yardımcı çizgilerin kullanımına ilişkin örnekler için şuraya bakın:
+
+#### Model Oluşturma Eğitimleri
+
+Boşluk tuşuna basmak, kullanılan son oluşturma işlevini otomatik olarak etkinleştirir.
+
+## 5.5.1.8 Enter Point
+
+Aşağıdaki varlıkların oluşturulması sırasında köşelerin koordinatları klavyeden girilebilir:
+
+#### CAD > Build > Block
+
+CAD > Build > FF Loop
+
+CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+#### CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+![Figure from page 380](/images/page-380-img-26.png)
+
+X, Y and Z – coordinate noktanın koordinatlarını belirtir.
+
+Pick - imleç artı işaretini etkinleştirerek noktanın modelden etkileşimli olarak seçilmesini sağlar.
+
+Noktaların modelden görsel olarak seçilmesine yardımcı olmak için tüm yakalama işlevleri kullanılabilir.
+
+#### CAD > Snap
+
+Seçim yapıldıktan sonra noktanın koordinatları iletişim kutusunda görüntülenir.
+
+## 5.5.1.9 Extrude/Offset Remaining
+
+Aşağıdaki varlıkların oluşturulması sırasında kalan noktaların oluşturulmasına yardımcı olmak için kısmen oluşturulmuş bir varlığı ekstrüzyonla çıkarır:
+
+#### CAD > Build > Block
+
+CAD > Build > FF Loop
+
+CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+![Figure from page 83](/images/page-83-img-1.png)
+
+X, Y and Z – offset ofset vektörünün bileşenlerini belirtir. Seçilen tüm varlıklar bu miktar kadar taşınır.
+
+Pick - imleç artı işaretini etkinleştirerek ofset vektörünün modelden etkileşimli olarak seçilmesini sağlar. Bu, bu vektörü tanımlamak için iki nokta seçmenizi gerektirir.
+
+Length, Plunge and Direction - ofset vektörünün bileşenlerini belirtir. Seçilen tüm varlıklar bu miktar kadar taşınır.
+
+Norm - imleci etkinleştirerek ofset vektörünün dik olacağı bir yüzeyin etkileşimli olarak seçilmesini sağlar. Bu, bu vektörü tanımlamak için iki nokta seçmenizi gerektirir. Seçim yapıldıktan sonra ofset vektörünün bileşenleri iletişim kutusunda görüntülenir.
+
+Noktaların modelden görsel olarak seçilmesine yardımcı olmak için tüm yakalama işlevleri kullanılabilir.
+
+#### CAD > Snap
+
+Seçim yapıldıktan sonra ofset vektörünün bileşenleri iletişim kutusunda görüntülenir.
+
+![Figure from page 382](/images/page-382-img-8.png)
+
+Örneğin 3B bir bloğun tabanını (1, 2, 3 ve 4 numaralı noktalar) oluşturduysanız ve kalan noktaları (5, 6, 7 ve 8) tabanın bir metre yukarısında oluşturmak istiyorsanız, ofset vektörünü (0,0,1) olarak girmeniz yeterlidir.
+
+![Figure from page 382](/images/page-382-img-10.png)
+
+Örneğin sıfır uzunluklu bir ofset vektörü belirtilerek sıfır hacimli bloklar oluşturmanın mümkün olduğuna dikkat edin. Bu, kullanıcıların isterse tek tek FF yüzeyleri oluşturmasına olanak tanır. Buna izin verilse de kapalı olmayan hacimlere yol açabileceğinden önerilmez.
+
+## 5.5.1.10 Undo Point
+
+Blok oluşturma sırasında noktalar sırayla seçilir. Bu, aşağıdaki varlıkların oluşturulması sırasında noktaların seçiminin kaldırılmasına olanak tanır:
+
+CAD > Build > Block
+
+CAD > Build > FF Loop
+
+CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 116](/images/page-116-img-10.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+Seçimi kaldırılmış noktalar şu komutla yeniden seçilebilir
+
+#### CAD > Build > Redo Point
+
+Blok oluşturmayı tamamladıktan sonra, şunu seçerek bunu geri alıp bu bloğu model veritabanından kaldırabilirsiniz (10 geri alma/yineleme düzeyi desteklenir)
+
+#### CAD > Build > Undo Build
+
+Ardından blok oluşturmayı yineleyebilirsiniz. Bu, herhangi bir deneme ağ oluşturma işlemini tekrarlamanıza olanak tanır.
+
+CAD > Build > Undo Redo
+
+## 5.5.1.11 Redo Point
+
+Blok oluşturma sırasında noktalar sırayla seçilir. Bu, seçimi kaldırılmış noktaların aşağıdaki varlıkların oluşturulması sırasında yeniden seçilmesine olanak tanır:
+
+#### CAD > Build > Block
+
+#### CAD > Build > FF Loop
+
+#### CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 116](/images/page-116-img-10.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+CAD > Build > Construction Lines
+
+Noktaların seçimi şu komutla kaldırılabilir
+
+#### CAD > Build > Undo Point
+
+Blok oluşturmayı tamamladıktan sonra, şunu seçerek bunu geri alıp bu bloğu model veritabanından kaldırabilirsiniz (10 geri alma/yineleme düzeyi desteklenir)
+
+#### CAD > Build > Undo Build
+
+Ardından blok oluşturmayı yineleyebilirsiniz. Bu, herhangi bir deneme ağ oluşturma işlemini tekrarlamanıza olanak tanır.
+
+CAD > Build > Undo Redo
+
+## 5.5.1.12 Undo Build
+
+Blok oluşturma sırasında noktalar sırayla seçilir. Bu, aşağıdaki varlıkların oluşturulması sırasında noktaların seçiminin kaldırılmasına olanak tanır:
+
+CAD > Build > Block
+
+CAD > Build > FF Loop
+
+#### CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+Seçimi kaldırılmış noktalar şu komutla yeniden seçilebilir
+
+#### CAD > Build > Redo Point
+
+Blok oluşturmayı tamamladıktan sonra, şunu seçerek bunu geri alıp bu bloğu model veritabanından kaldırabilirsiniz (10 geri alma/yineleme düzeyi desteklenir)
+
+#### CAD > Build > Undo Build
+
+Ardından blok oluşturmayı yineleyebilirsiniz. Bu, herhangi bir deneme ağ oluşturma işlemini tekrarlamanıza olanak tanır.
+
+#### CAD > Build > Undo Redo
+
+## 5.5.1.13 Redo Build
+
+Blok oluşturma sırasında noktalar sırayla seçilir. Bu, seçimi kaldırılmış noktaların aşağıdaki varlıkların oluşturulması sırasında yeniden seçilmesine olanak tanır:
+
+#### CAD > Build > Block
+
+CAD > Build > FF Loop
+
+CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+Noktaların seçimi şu komutla kaldırılabilir
+
+CAD > Build > Undo Point
+
+Blok oluşturmayı tamamladıktan sonra, şunu seçerek bunu geri alıp bu bloğu model veritabanından kaldırabilirsiniz (10 geri alma/yineleme düzeyi desteklenir)
+
+#### CAD > Build > Undo Build
+
+Ardından blok oluşturmayı yineleyebilirsiniz. Bu, herhangi bir deneme ağ oluşturma işlemini tekrarlamanıza olanak tanır.
+
+CAD > Build > Undo Redo

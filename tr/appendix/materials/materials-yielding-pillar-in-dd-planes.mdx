@@ -1,0 +1,191 @@
+---
+title: "Malzemeler > DD düzlemlerinde Yielding-Pillar"
+---
+
+Yielding-Pillar malzemesi, hem Map3D Fault-Slip hem de Map3D Non-Linear'da DD düzlemlerindeki doğrusal olmayan tepkiyi tanımlamak için kullanılabilir.
+
+![Figure from page 563](/images/page-563-img-3.png)
+
+Material Name - malzeme için açıklayıcı bir ad belirtir.
+
+Material # - malzeme numarasını belirtir.
+
+- 1 numaralı malzeme, ana kütle malzemesi için ayrılmıştır.
+
+- Diğer malzeme numaraları, cevher, fay kili, dolgu vb. alternatif malzeme zonlarını tanımlamak için kullanılır.
+
+Material Type - malzeme türünü belirtir (Mohr-Coulomb, Hoek-Brown, Drucker-Prager, Fault-Gouge, Hyperbolic-Backfill, Quadratic-Backfill, Equilibrated-Gouge, Yielding-Pillar veya none).
+
+- Mohr-Coulomb - yenilme zarfını düz bir çizgi olarak tanımlar.
+
+- DD düzlemleri için Mohr-Coulomb ölçütü, dayanımı düzlem içi kayma ve normal gerilmeler cinsinden şu şekilde tanımlar:
+
+![Figure from page 564](/images/page-564-img-2.png)
+
+- Tension Cutoff, Cohesion ve _UCS_ gerilme birimlerinde (MPa veya psi) belirtilir.
+
+- Sürtünme açısı ve dilatasyon açısı derece cinsinden belirtilir.
+
+- Kohezyon ve sürtünme açısı kayma tepkisini tanımlar.
+
+- Çekme kesme sınırı ve _UCS_, kayma düzlemine dik yöndeki tepkiyi tanımlar. Burada _UCS_, akan topukların simülasyonuna olanak tanır.
+
+- Bu parametrelerin tepe değerleri yenilmeye kadar kullanılır.
+
+- Akmadan sonra, birim şekil değiştirme yumuşaması tepkisi sağlamak için artık değerler kullanılır. Artık değerler elastik analizlerde dikkate alınmaz.
+
+- Stress State'in bir parçası olarak akışkan basıncı belirtilirse, efektif normal gerilme (sn-p) kullanılır (burada p akışkan basıncıdır).
+
+Young's Modulus and Poisson's Ratio Young modülünü (kaya kütlesi ölçeği - deformasyon) gerilme birimlerinde (MPa veya psi) belirtir.
+
+- DD düzlemlerinde, elemanın yüzeylerine etkiyen kayma ve normal gerilmeler, kayma ve normal modüller aracılığıyla kayma yer değiştirmesinin (ride) ve normal yer değiştirmenin (kapanma) elastik kısmıyla ilişkilidir
+
+Shear Modulus = _E_ / [ 2 (1+n) ]
+
+Normal Modulus = _E_ / [ 3 (1-2n) ]
+
+- Bu parametrelerin tepe değerleri yenilmeye kadar kullanılır.
+
+- Akmadan sonra artık değerler kullanılır.
+
+- Artık değerler elastik analizlerde dikkate alınmaz.
+
+Standard Deviation - standart sapmayı gerilme birimlerinde (MPa veya psi) belirtin.
+
+- Bu parametre, dayanım parametrelerindeki belirsizliği tanımlar.
+
+- Bu parametre yalnızca kayma yenilmesi olasılığını çizmek için kullanılır: Plot > Strength Factors > InPlane Probability N-distribution.
+
+Viscous Modulus ( _Gn_ and _Gs_ ) - Bu parametreler yalnızca doğrusal olmayan analizlerde kullanılır (Map3D Non-Linear'daki 3D FF bloklar ve Map3D Fault-Slip'teki DD düzlemleri).
+
+- Viskoz modül sünme tepkisini tanımlar; burada sünme direnci, sünme katsayısı _C_ ile plastik birim şekil değiştirme hızının çarpımı olarak belirlenir. Kullanıcının hem sünme katsayısı _C_ hem de zaman adımı büyüklüğü D _t_ değerini seçmesi, ardından bunların bölümünü viskoz modül G olarak belirtmesi gerektiğine dikkat edin.
+
+- Viskoz modülü gerilme birimlerinde (MPa veya psi) belirtin.
+
+Expansion Coefficient and Conductivity yalnızca Map3D Thermal-Fluid Flow'da kullanılır.
+
+- Map3D Thermal-Fluid Flow, gerilme analiziyle eşleşik daimi durum ısı/sıvı akışını eş zamanlı çözmek için kullanılabilir.
+
+Elastic only - işaretlendiğinde bu malzeme yalnızca elastik tepki verir, yani dayanım parametreleri kullanılmaz.
+
+- Bu, farklı elastik özelliklere ve/veya başlangıç gerilme durumlarına sahip zonları tanımlamak için kullanılabilir. Buna örneğin rijit daykler, yumuşak cevher zonları, dolgu veya tahkimat elemanları dahil olabilir.
+
+Elasto-Plastic - işaretlendiğinde bu malzeme elasto-visko-plastik tepki verir, yani dayanım parametreleri akış kuralı olarak kullanılır.
+
+- Bu, hem farklı elastik özelliklere hem de dayanım parametrelerine sahip zonları tanımlamak için kullanılabilir.
+
+- Map3D Fault-Slip'te yalnızca DD elemanlarının (yani fay kilinin) doğrusal olmayan tepki vermesine izin verildiğini unutmayın.
+
+- Map3D Non-Linear'da 3D kaya kütlesi de plastik olarak akabilir.
+
+Inactive - işaretlendiğinde bu malzeme gerilme analizinde kullanılmaz ve dolayısıyla tahmin edilen gerilmeleri, birim şekil değiştirmeleri veya yer değiştirmeleri etkilemez.
+
+- Bu, dayanım faktörü konturları oluşturulurken kullanılacak farklı dayanım parametrelerine sahip zonları tanımlamak için kullanılabilir.
+
+User Defined - konturlamada kullanılacak kullanıcı tanımlı parametrelerin belirtilmesine olanak tanır.
+
+   - Her malzeme numarası için farklı parametreler tanımlanır.
+
+   - Bu parametreler Plot > Stress > User ile birlikte kullanılır
+
+- Bu, dayanım faktörü konturları oluşturulurken kullanılacak farklı dayanım parametrelerine sahip zonları tanımlamak için kullanılabilir.
+
+Dump to File - tüm malzeme özelliği verilerini Notepad veya Excel'de görüntülemek üzere bir dosyaya dökmenizi sağlar.
+
+Copy from material malzeme özelliklerini bir malzeme numarasından diğerine kopyalamanızı sağlar. Gerilme durumu dahil tüm özellikler kopyalanır.
+
+Stress State - malzeme için başlangıç (uzak alan) gerilme durumunu belirtir.
+
+- Çoğu malzeme, aynı (uzak alan) gerilme durumuna sahip bloklara yerleştirilir.
+
+- Direk veya dolgu gibi malzemeler sıfıra yakın başlangıç gerilmeleriyle yerleştirilir.
+
+Elastik analizde, zayıflık düzlemindeki (bir fay, eklem takımı veya tabakalanma düzlemi üzerindeki) kayma ve normal gerilmeler, aşırı gerilmeden kaynaklanan hasar miktarını tahmin etmek için normalde Mohr-Coulomb dayanım ölçütüyle birlikte kullanılır. Elastik analizdeki fazla gerilmenin artmasının, doğrusal olmayan analizdeki plastik birim şekil değiştirme (kayma) miktarının artmasıyla genel olarak ilişkili olması beklenebilir. Bu parametreler yönelime bağlı olduğundan bu ölçüt, anizotropik kaya kütlesi stabilitesini temsil eder.
+
+![Figure from page 566](/images/page-566-img-2.png)
+
+Aşırı gerilme çeşitli şekillerde sunulabilir; bunlar arasında şunlar vardır:
+
+Plot > Strength Factors > dTip In-Plane excess shear stress
+
+Plot > Strength Factors > dTub Ubiquitous-plane excess shear stress
+
+Plot > Strength Factors > SF-ip Strength/Stress
+
+Plot > Strength Factors > SF-ub Strength/Stress
+
+Buna karşılık, doğrusal olmayan analizde bir miktar sünme kullanılmadıkça gerilmeler dayanımı asla aşamaz (bu ikinci durumda viskoz sünme, yenilme ölçütünün üzerindeki gerilme durumlarına izin verebilir ve böylece statik dengenin sağlanmadığını gösterir). Bu nedenle doğrusal olmayan analizde, hasarın göstergesi olarak normalde modelin öngördüğü plastik birim şekil değiştirme veya plastik birim şekil değiştirme hızı doğrudan dikkate alınır.
+
+DD düzlemlerinde elastik birim şekil değiştirmeler gerilmelerden şu şekilde belirlenir
+
+ts = tf + _Shear Modulus_ eselastic
+
+- sn = sf + _Normal Modulus_ enelastic
+
+burada _Shear Modulus_ ve _Normal Modulus_ sırasıyla kil malzemesinin kayma ve normal yönlerdeki elastik modüllerini, tf ve sf ise kayma ve normal yönlerdeki başlangıç gerilme durumunu temsil eder ve
+
+eselastic =  dselastic / _Thickness_
+
+enelastic =  dnelastic / _Thickness_
+
+burada dselastic ve dnelastic sırasıyla kayma yer değiştirmesinin (ride) ve normal yer değiştirmenin (kapanma) elastik bileşenini, _Thickness_ ise DD düzlemi kalınlığını (yani fay kili, damar genişliği, üretim genişliği veya topuk yüksekliği) temsil eder. DD düzlemi kalınlığı şu komutla ayarlanır
+
+#### CAD > Build > DDLoop
+
+ve şu komutla değiştirilebilir
+
+#### CAD > Edit > Entity Properties
+
+DD elemanlarında kayma gerilmesi dayanımın üzerine çıkarsa, plastik birim şekil değiştirme gerilme sınırlandırılarak belirlenebilir
+
+ts - ts° - _C_ Desplastic /D _t_ = _Cohesion_ + tan(j) ( sn - sn° - _C_ Denplastic /D _t_ )
+
+burada
+
+ts° = _Shear Modulus_ esplastic
+
+sn° = _Normal Modulus_ enplastic
+
+Birikmiş plastik birim şekil değiştirme eplastic, tüm sünme adımları için plastik sünme artımlarının Deplastic toplamı olarak belirlenir.
+
+Normal gerilme çekme kesme sınırının altına inerse, plastik birim şekil değiştirme gerilme sınırlandırılarak belirlenebilir
+
+sn - sn° - _C_ Denplastic /D _t_ = _To_
+
+Normal gerilme _UCS_ değerinin üzerine çıkarsa, plastik birim şekil değiştirme gerilme sınırlandırılarak belirlenebilir
+
+sn - sn° - _C_ Denplastic /D _t_ = _UCS_
+
+Kayma yenilmesi durumunda plastik normal birim şekil değiştirme bir dilatasyon bileşeni de içerebilir
+
+- enplastic = tan( _dilation angle_ ) esplastic
+
+Toplam birim şekil değiştirme, elastik ve plastik kısımların toplamına eşittir.
+
+Sünme tepkisi doğrusal (Bingham) bir sünme modeli kullanılarak simüle edilir.
+
+![Figure from page 567](/images/page-567-img-15.png)
+
+Her sünme adımında, tüm akan elemanlar (gerilmenin dayanımı aştığı elemanlar) üzerindeki gerilme durumu, dayanım ile sünme direncinin toplamı olarak hesaplanır
+
+_Strength_ + _C_ Denplastic /D _t_
+
+_C_ = _G_ D _t_
+
+burada sünme direnci, sünme katsayısı _C_ ile plastik birim şekil değiştirme hızının çarpımı olarak belirlenir. Kullanıcının hem sünme katsayısı _C_ hem de zaman adımı büyüklüğü D _t_ değerini seçmesi, ardından bunların bölümünü viskoz modül _G_ olarak belirtmesi gerektiğine dikkat edin. Sünme direnci, yalnızca doğrusal olmayan deformasyonları sönümlemek için bir teknik olarak veya gerçek zamana bağlı sünme simülasyonu için kullanılabilir
+
+#### Analysis > Options > Creep
+
+Birim şekil değiştirmeler, kayma yer değiştirmesi (ride) ve normal yer değiştirme (kapanma) çeşitli şekillerde sunulabilir; bunlar arasında şunlar vardır:
+
+Plot > Surface > Value > Elastic
+
+Plot > Surface > Value > Plastic
+
+Plot > Surface > Value > Total
+
+**552 Map3D User's Manual - Version 72** Plot > Strain > E1 - Major principal strain Plot > Surface > Es Shear Strain Plot > Surface > En Normal Strain Plot > Surface > ds Shear Displacement (Ride) Plot > Surface > dn Normal Displacement (Closure)
+
+Ayrıca viskoz elemanın kayma direncine katkısı olan plastik sünme artımı Deplastic de ilgi çekicidir
+
+Dts   = _C_ Desplastic /D _t_ Plot > Surface > dEs Incremental Shear Strain Plot > Surface > dTs Excess Shear Stress İlgili konular: Fault-Gouge in DD planes Backfill-Hyperbolic in DD planes

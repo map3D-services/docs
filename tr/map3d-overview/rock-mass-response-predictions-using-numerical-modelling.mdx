@@ -1,0 +1,157 @@
+---
+title: "Sayısal modelleme kullanılarak kaya kütlesi tepki tahminleri"
+---
+
+Sayısal modellemenin basit amacı, kaya kütlesinin madenciliğe nasıl tepki vereceğini (doğru ve güvenilir biçimde) tahmin etmektir. Yükleme koşullarını belirleriz, geometriyi belirleriz (buna dayklar, faylar, tabakalanma vb. dahil olabilir), denge ve sürekliliği şart koşarız, elastiklik ve/veya doğrusal olmama durumunun geçerli olduğunu varsayarız, ardından bu denklemleri kaya kütlesi boyunca gerilmeler, birim şekil değiştirmeler, yer değiştirmeler vb. için çözeriz.
+
+Gerilme analizinin sonuçları incelenerek, örneğin aşırı gerilmeli veya akmakta olan yerler belirlenebilir. Hangi yerlerin tahkimata ihtiyaç duyduğu ve hangi tahkimat türünün uygun olduğu vb. belirlenebilir.
+
+Nihai hedef, hangi sorunların beklenebileceğini ve bu sorunların zamanını ve yerini bilmektir. Bu, alternatif maden yerleşimlerini ve üretim sıralarını karşılaştırmanıza ve sorunlar ortaya çıktığında bunlarla başa çıkmak için stratejiler geliştirmenize olanak tanır. Beklenmedik üretim kesintilerini önler. Tahkimat gereksinimleri, belirli topuk genişlikleri, kabul edilebilir üretim panosu yükseklikleri vb. için kesin tasarım değerleri belirlemenizi sağlar. Kısacası, madeninizi tasarlamanıza yardımcı olan bir araç sunar. Sayısal modelleme makul ölçüde basit olsa da sonuçları yorumlamak çok daha büyük bir zorluktur. Kaya kütlesi tahminleri için sayısal modelleme kesin bir bilim değildir. Öngörülmeyen veya anlaşılmayan kaya kütlesi özellikleri her zaman olacaktır.
+
+Starfield ve Cundall'dan (1988) alınan aşağıdaki alıntı, bunun neden böyle olduğuna ilişkin çeşitli nedenler ileri sürmektedir.
+
+_Kaya mekaniği modelleri "veri sınırlı problemler" sınıfına girer: kaya kütlesinin özellikleri ve davranışı hakkında, onu belirsizliğe yer bırakmadan modelleyecek kadar bilgiye nadiren sahip olunur. Bundan, kaya mekaniğinde modellerin geleneksel biçimde (örneğin elektrik veya havacılık mühendisliğinde olduğu gibi) kullanılamayacağı ve kaya mekaniği modellemesi için kendine özgü ve uygun bir yöntembilim benimsenmesi gerektiği sonucu çıkar._
+
+![Figure from page 32](/images/page-32-img-4.png)
+
+Problemler çoğunlukla kötü tanımlanmıştır; bu da sonuçların yorumlanmasında güçlüklere ve doğru problemin modellenip modellenmediği yönündeki rahatsız edici soruya yol açar. Modelin tasarımı, modellenen sistemin ayrıntılarından çok, modelin yanıtlaması beklenen sorular tarafından yönlendirilmelidir. Bu, modeli basitleştirmeye ve denetlemeye yardımcı olur.
+
+Model, gerçekliğin bir taklidi değil, bir basitleştirmesidir. Belirli bir görev için tasarlanması veya seçilmesi gereken zihinsel bir araçtır. Temel sorun çözünürlük sorusudur. Problemi aşırı basitleştirmekten çekinilir.
+
+Kaya kütlelerini geleneksel biçimde (örneğin elektrik veya havacılık mühendisliğinde olduğu gibi) modellemeye yetecek veriye sahip olmayı beklemek boşunadır. Ne kadar çok ayrıntı eklenirse model üzerindeki zihinsel denetim o kadar kaybedilir ve model daha etkili olmak yerine daha az etkili hale gelir.
+
+#### Sayısal modellemeyi maden tasarımına uygulamada geleneksel yaklaşım nedir?
+
+Diğer birçok mühendislik dalında (elektrik veya havacılık mühendisliği), sayısal modelleme normalde malzemelerin laboratuvarda ölçülen özelliklerine dayalı tepki tahminine dayanır. Bu, malzemeler, geometri ve yükleme koşulları iyi biliniyorsa genellikle iyi çalışır.
+
+Buna karşılık, sayısal modellemeyi maden tasarımına uygulamanın geleneksel yöntemi "Terzaghi'nin Gözleme Dayalı Tasarım Yaklaşımı"na dayanır.
+
+Başlangıçta (yani madencilik öncesinde) parametrik çalışmalar yapabilirsiniz. Alternatif tasarımları karşılaştırabilir ve duraylılığı etkileyen önemli etkenleri belirleyebilirsiniz. Belirli yönelimlerin diğerlerinden daha elverişli olduğunu veya belirli üretim sıralarının daha iyi seçenekler olduğunu görebilirsiniz. Artan üretimin, artan bakım ve tahkimat gereksinimlerine karşı maliyet-fayda oranı hakkında kabaca bir tahmin yapabilirsiniz.
+
+Ne tür sorunların beklenebileceğini ve özellikle hassas olan yerleri bilmek, sorunlar ortaya çıkarsa bunlarla başa çıkmak için stratejiler geliştirmenize olanak tanıdığından kesinlikle yararlı bir bilgidir. Ancak modellemeyi tahkimat gereksinimleri, belirli topuk genişlikleri, kabul edilebilir üretim panosu yükseklikleri ve gerçek maliyetler için kesin tasarım değerleri belirlemekte kullanmak istiyorsanız, tahminlerinizin doğruluğuna güven duymanız gerekir.
+
+Örneğin, bir model tahminine dayanarak bir topuğun 1.2 m genişliğinde yapılmasını belirtmenin, bu tahminin ne kadar güvenilir olduğu hakkında hiçbir fikriniz yoksa bir anlamı olmaz. Modelleme sonuçları tavan kenarının güvenli olduğunu gösterse bile, tahminlerin güvenilir olduğundan da emin değilseniz, personelin bir tavan kenarının altından geçmesine asla izin vermezsiniz.
+
+Risk değerlendirmesi yapmak ve maliyet-fayda kararlarını dayandırmak için bir tahminin güvenilirliğini bilmek temel bir gerekliliktir.
+
+Bu ifade üzerinde bir an düşünmeye değer. Güvenilirliği bilinmeyen tahminlerin herhangi bir değer taşıdığı hiçbir örnek aklıma gelmiyor. Tahmininizin güvenilirliğinin düşük olduğunu ve tahminlerinizin ±%100 hata taşıyabileceğini kabul edebilirsiniz; veya tahmininizin güvenilirliğinin çok yüksek olduğunu ve tahmininizin ±%10'dan az hata taşıdığını gösteren kanıtlarınız olabilir. Karar verici konumdaki herkesin, bunu maliyet-fayda değerlendirmelerine katabilmesi için bilmesi gerekir.
+
+Şu iki soruyu düşünün:
+
+Model tahminlerinin %99 güvenilir (±%1 hata) olduğuna dair kanıtlanabilir bir kanıtınız olsaydı, neden bunları kullanmayasınız?
+
+Model tahminlerinin %1 güvenilir (±%99 hata) olduğuna dair kanıtlanabilir bir kanıtınız olsaydı, neden bunları kullanasınız?
+
+Mesele aslında güvenilirliktir! Tahminlerimizin ne kadar güvenilir olduğunu bilmemiz gerekir, aksi halde elimizde hiçbir şey yoktur (Wiles 2006 ve Wiles 2007).
+
+O halde güvenilir tasarımlar nasıl elde edilir? Bu sorunun çözümü, tüm mühendislerin kullandığı denenmiş ve kanıtlanmış tasarım yaklaşımıyla aynıdır. Güvenilirliği belirlemek için kullanılan yordam "Terzaghi'nin Gözleme Dayalı Tasarım Yaklaşımı" olarak adlandırılır (Terzaghi ve Peck, 1967):
+
+- Bir tür başlangıç maden yerleşimine karar verin - parametrik çalışmalar.
+
+- Üretime başlayın.
+
+- Kaya kütlesi tepkisini izleyin – normalde gözle.
+
+- Gözlenen davranışa göre yeniden tasarlayın - model kalibrasyonu.
+
+Bu süreç model kalibrasyonunu oluşturur. Modelleme kullansak da kullanmasak da madenlerimizi tasarlarken temelde hepimizin kullandığı yaklaşım budur.
+
+![Figure from page 33](/images/page-33-img-15.png)
+
+_En elverişsiz varsayımlara dayalı tasarım kaçınılmaz olarak ekonomik değildir; ancak başka hiçbir yöntem, tasarımcıya yapım öncesinde zemin tarafından taşınan yapının öngörülmemiş kusurlar geliştirmeyeceği güvencesini vermez. Bununla birlikte, proje yapım sırasında tasarımda değişikliğe izin veriyorsa, en elverişsiz olasılıklar yerine en olası olasılıklara dayalı tasarım yapılarak önemli tasarruflar sağlanabilir. Mevcut bilgideki boşluklar yapım sırasında tasarım yapılarak doldurulur ve tasarım bulgulara göre değiştirilir. Bu tasarım temeline gözleme dayalı yöntem denebilir._
+
+![Figure from page 34](/images/page-34-img-3.png)
+
+_Toprak işleri mühendisliğinde gözleme dayalı yöntemi kullanabilmek için iki gereksinimin karşılanması gerekir. Birincisi, zayıf bölgelerin varlığı ve genel özellikleri, yapım öncesinde zemin araştırması sonuçlarıyla ortaya konmalıdır. İkincisi, tasarımı bulgulara göre değiştirmek için çok geç olmadan, yapım sırasında bu bölgelerin istenmeyen özelliklerine ilişkin nicel bilgi edinmek için özel önlemler alınmalıdır. Bu gereksinimler, zemin ile su arasındaki etkileşimin mekaniği açıkça anlaşılana ve yeterli gözlem araçları geliştirilene kadar karşılanamazdı. Projenin niteliğine bağlı olarak, gözleme dayalı yöntemin uygulanması için gereken veriler; boşluk suyu basınçlarının ve piyezometrik seviyelerin; yüklerin ve gerilmelerin; yatay, düşey ve açısal yer değiştirmelerin; ve sızıntı miktarının ölçülmesiyle elde edilir._
+
+Bu metin eskimiş olsa da fikirler sağlamdır. Bu fikirlerin sayısal modelleme kullanılarak kaya kütlesi tepki tahminlerinin belirlenmesine uygulanması aşağıdaki önerilere yol açar:
+
+1) Başlamadan önce neden bir model oluşturduğunuz ve hangi soruları yanıtlamaya çalıştığınız konusunda tamamen net olduğunuzdan emin olun. Olası modelleme sonuçlarını ve bunlar sonucunda alınacak kararları varsayın. Bu kararları modelleme öncesinde veremiyorsanız, büyük olasılıkla modelleme sonrasında da veremezsiniz. Buna nasıl yaklaşılabileceğine dair bazı örnekler şöyledir:
+
+   - Topuk genişliği, topuğun kesiti boyunca en fazla %50 akma olacak şekilde seçilecektir.
+
+   - Dolgu, %10 dilüsyon öngörülmeden önce tamamlanmalıdır.
+
+   - Doğrusal olmayan deformasyonlar %1 birim şekil değiştirmeyi aştığında zemin ıslahı gerekecektir.
+
+   - Elastik aşırı gerilme dayanımın 1.6 katını aştığında uzun vadeli zemin duraysızlığı meydana gelecektir.
+
+2) Hem veri hem de anlayış üretmek için modeli bir projenin mümkün olan en erken aşamasında kullanın. Modeller, neler olup bittiğini anlamanıza yardımcı olmak için çoğunlukla kullanılabilir.
+
+![Figure from page 35](/images/page-35-img-9.png)
+
+3) Problemin denetleyici mekaniğini arayın. Önemli mekanizmaları, deformasyon biçimlerini ve olası yenilme biçimlerini belirlemeye çalışın. Sahada neler olduğuna ilişkin çelişen fikirleri açıklığa kavuşturmak için modeli "sayısal deneyler" yapmak üzere kullanın. Denetleyici mekaniğe bazı örnekler şöyledir:
+
+- Üretim panoları ile tavan fayı arasında oluşan tavan topuğunun basınç altında akması, dilüsyonun nedenidir.
+
+- Tavanın sıkışma (çevre basıncı) eksikliği, dilüsyonun nedenidir.
+
+- Aşırı açıklık, dilüsyonun nedenidir.
+
+4) Önemli mekanizmaların oluşmasına olanak tanıyacak mümkün olan en basit modeli kullanın (2B, 3B, elastik, plastik, faylar, su, ısı, dinamik vb.). Bu modeli uygulayın ve beklentilerinizle uyumlu olup olmadığını doğrulayın; değilse zayıflığı (modelde veya beklentilerinizde) belirleyip düzeltin.
+
+- İki boyutlu analiz, üretimin başlarında çok düşük çıkarma oranlarında ve üretimin sonlarında çok yüksek çıkarma oranlarında uygulanabilir olsa da genellikle üç boyutlu analiz gereklidir.
+
+- Zayıf bir fay üzerindeki kayma gerilme yeniden dağılımına egemen olabilir; bu nedenle fay kayması simülasyonlarının kullanılması gerekir.
+
+- Topuk akması önemli bir gerilme yeniden dağılımından sorumlu olabilir; bu nedenle doğrusal olmayan analizin kullanılması gerekir.
+
+5) Basit modellerden öğrenebileceğiniz her şeyi öğrendikten sonra, doğruluğu artırmak ve basit modellerde ihmal edilen jeoloji ile kaya kütlesi tepkisi yönlerini incelemek için daha karmaşık ve ayrıntılı modeller çalıştırmak isteyebilirsiniz.
+
+6) Tasarım amacıyla kullanılacak basit eğilimleri sonuçlardan geliştirin. Bu eğilimlerin modelde varsayılan çeşitli parametrelere duyarlılığını değerlendirin. İstatistik, tahminlerin güvenilirliğini tanımlamada burada yararlı olabilir. Sunulabilecek bazı yararlı eğilimler şunlardır:
+
+- Dilüsyon hacmi - açıklık.
+
+![Figure from page 36](/images/page-36-img-13.png)
+
+- Sağlam kalan topuk yüzdesi - topuk genişliği.
+
+![Figure from page 36](/images/page-36-img-15.png)
+
+- Zemin duraylılığı - öngörülen gerilme durumu.
+
+![Figure from page 37](/images/page-37-img-2.png)
+
+7) Kazı ilerledikçe kaya kütlesi tepkisini izleyin. Gözlenen tepkinin öngörülen sonuçlarla yeterince uyuştuğunu doğrulayın. Yeni bilgiler ve mekaniğe ilişkin anlayış geliştikçe gerektiğinde yeniden modelleyin. Bu yaklaşım ne kadar iyi çalışır?
+
+Bu yaklaşımın değeri, üretim ilerledikçe modelinizin ne kadar güvenilir (veya güvenilmez) olduğunu öğrenmenizdir. Geleneksel olarak kaya kütlesi tepkisine ilişkin gözlemlerin görsel olarak yapıldığına ve çoğunlukla seyrek yerleştirilmiş aletlerle desteklendiğine dikkat edin. Kaya kütlesi tepkisini gözlemleyerek zaman içinde modelin ne zaman çalıştığını ve ne zaman çalışmadığını kelimenin tam anlamıyla görürsünüz. Modele hangi özelliklerin dahil edilmesi gerektiğini (örn. fay düzlemleri, litoloji, yükleme koşulları vb.) öğrenirsiniz. Yalnızca modeli kaya kütlesi tepkisini tahmin etmek için nasıl kullanacağınızı öğrenmekle kalmaz, tahminlere duyduğunuz güveni de artırır ve model tahminlerinin şüpheli olduğu durumları fark edersiniz.
+
+Kısacası, tahminlerinizin ne kadar güvenilir (veya güvenilmez) olduğunu öğrenirsiniz.
+
+Güvenilirliği belirledikten sonra tasarımınıza ince ayar yapabilecek konuma gelirsiniz. İyi kalibre edilmiş bir model, geleceğe bir göz atmanıza olanak tanır: kaya kütlesinin nasıl tepki vereceğini tahmin etmenizi sağlar.
+
+Doğru uygulandığında bu yordam son derece değerlidir. Topukları güvenle inceltebilir ve tasarımı değiştirebilir, cevheri yalnızca gereken yerde bırakabilirsiniz. Beklenmedik üretim kesintilerinden kaçınırsınız. Güvenle üretim yapabilirsiniz.
+
+Bu kavramı pekiştirmek için gerçek bir örneği ele alalım. Birkaç yıllık üretim boyunca meydana gelen çok sayıda şiddetli topuk yenilmesini düşünün. Her yenilme için, yenilmenin zamanındaki ve yerindeki gerilme durumunu belirlemek üzere bir sayısal model çalıştırıldı. Bu gerilme tahminlerinin tümünü s1 - s3 eksenleri üzerinde çizersek aşağıdakini elde ederiz:
+
+![Figure from page 37](/images/page-37-img-9.png)
+
+Bu şekil, her yenilme anındaki gerilme durumu ile doğrusal bir dayanım ölçütü arasında güçlü bir ilişki olduğunu göstermektedir. Bu verilerin korelasyon katsayısı 0.90'dır. Bunu farklı bir biçimde ifade edelim. Her topuk için gerilme durumu ile en iyi uyum doğrusu arasındaki farkı hesaplayıp bu hataların ortalamasını alırsanız, s1 tahmininde ortalama hatanın yaklaşık 17 MPa olduğunu bulursunuz. Bu, yalnızca ±%9'luk bir değişim katsayısı verir.
+
+Bu özel örnek için bu yaklaşımın çok iyi çalışabileceği açıktır: sayısal modellemeden öngörülen gerilme durumu, topuk yenilmelerinin zamanı ve yeri için çok güvenilir bir göstergedir. Gerilme durumu en iyi uyum doğrusunun çok altında (17 MPa'dan fazla) olan topukların yenilmesi beklenmez. Ayrıca en iyi uyum doğrusunun çok üstünde (17 MPa'dan fazla) olan topukların daha önceki bir üretim adımında yenilmiş olması beklenir.
+
+Bunun gerçekten Terzaghi'nin Gözleme Dayalı Tasarım Yaklaşımı'nın bir uygulaması olup olmadığını sormaya değer. Evet, gerçekten öyledir. Maden işletmecileri bu çalışmanın yürütüldüğü yıllar boyunca yerleşimde birçok farklı değişiklik denedi. Denedikleri değişiklikler, yeraltında gözlemledikleri tepki türüne göre yönlendirildi. Başlangıçta, topuk yenilmelerinden kaçınamasalar da bunun üretim sırası içinde ne zaman gerçekleşeceği üzerinde önemli ölçüde denetim sağlayabileceklerini gördüler. Sonunda zemin ıslahı uygulayarak topuk yenilmelerini kendilerine en uygun zamanlarda tetikleyebileceklerini buldular.
+
+Modellemenin maden tasarım sürecine uygulanması
+
+#### Bu yaklaşımın eksiklikleri nelerdir?
+
+Bu yaklaşımın birkaç önemli eksikliği vardır. Her şeyden önce, model tahminlerinin ne kadar güvenilir olduğunu öğrenmek için üret/izle/yeniden tasarla döngüsünden birçok kez geçmek gerekir. Bu zaman, insan gücü ve sürekli bir adanmışlık (yeraltına çok sayıda iniş) gerektirir. Kaya kütlesi tepkisini izlemek önemsiz bir iş değildir. Güvenilirliği makul bir güvenle belirlemek birkaç yıl sürebilir. Çabanın haklı çıkarılıp çıkarılamayacağına, yani sürdürmeye değip değmeyeceğine yalnızca siz karar verebilirsiniz.
+
+Daha az belirgin başka sınırlamalar da vardır. Modelleme için yeterince karakterize edilemeyen jeolojik özellikler olabilir. Örneğin çoğunlukla çeşitli fayların konumu, şekli, uzanımı ve durumuna ilişkin ayrıntılar, bir sayısal modele doğru biçimde dahil edilebilecek kadar iyi bilinmez. Bu tür özelliklerin dışarıda bırakılması model sonuçlarını geçersiz kılabilir. Terzaghi'nin Gözleme Dayalı Tasarım Yaklaşımı'nın doğru uygulanmasıyla, model tahminlerinde hiçbir güvenilirlik olmadığını saptayabilir ve öngörülemeyen bir durumla (en azından mevcut modeliniz açısından öngörülemeyen) baş başa kalabilirsiniz. "Girdi jeoloji: çıktı jeoloji"
+
+Son olarak, madencilik öncesi gerilmeler, litoloji veya eklemlenme gibi yerel koşullar yerden yere hızla değişiyorsa, bu değişen özelliklerin etkilerini belirlemek için yeterli çözünürlükte izleme yapmak pratik olmayabilir. Bu değişen koşulların hesaba katıldığı modelleme örnekleri vardır. Ortaya çıkan gerilme analizleri, gözlenen deformasyonlarla dikkat çekici bir uyum gösteren tahminler üretmiştir. En azından bu durumlarda, sonuçlardaki değişkenliğin model hatasından değil, değişen yerel koşullardan kaynaklandığı gösterilmiş olur.
+
+Bu tür değişim normalde hesaba katılmaz ve tahminlerinizde büyük saçılma olarak ortaya çıkarak güvenilirliğinizi azaltır.
+
+Terzaghi'nin Gözleme Dayalı Yaklaşımı sağlam olsa da yalnızca gerçekte sahip olduğunuz güvenilirlik eksikliğini göstermeye yarayabilir.
+
+Bu sorunların etrafından dolaşmanın bir yolunu bulmayı elbette isteriz:
+
+- Kalibrasyon döngüsünü kısaltmak isteriz.
+
+- Ayrıca jeolojik özellikleri sayısal modellemeye dahil edilebilecek kadar iyi karakterize edebilmek isteriz.
+
+- Son olarak saçılmayı azaltmak ve yüksek güvenilirlikli bir model geliştirmek isteriz.
+
+Bu eksiklikleri nasıl gidereceğiz? Umut verici bir araştırma alanı, sayısal modellemenin sismik izlemeyle bütünleştirilmesidir Map3Di.

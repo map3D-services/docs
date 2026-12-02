@@ -1,0 +1,33 @@
+---
+title: "Dosya > PNT yardımcı çizgi dosya biçimi"
+---
+
+PNT biçimi, uzantısı ".PNT" olan evrensel bir ASCII veri dosyasıdır.
+
+Bu biçim, ham model verilerini diğer CAD yazılımlarıyla paylaşmak için kullanışlıdır.
+
+Yorum satırları, 1. sütunda bir yıldız işaretiyle "*" başlamalıdır.
+
+Yardımcı çizgiler, aşağıdaki gibi bir dizi çoklu çizgi (polyline) olarak saklanır:
+
+**x1 y1 z1 3 colour x2 y1 z1 2 x3 y3 z3 2 x4 y4 z4 2**
+
+xi yi zi, her noktanın koordinatlarını temsil eder. 3, bu noktanın yeni bir çizginin başlangıcı olduğunu gösterir. 2, bu noktanın aynı çizginin devamı olduğunu gösterir. colour, yardımcı çizgiyi görüntülemek için kullanılacak renk numarasını belirtir.
+
+Görüntüleme için toplam 10 renk kullanılabilir.
+
+Bunlar sırasıyla 1'den 10'a, 11'den 20'ye, 21'den 30'a vb. şekilde numaralandırılmıştır; böylece 1, 11, 21, 31..., 2, 22, 32..., vb. numaralar için aynı renk görüntülenir.
+
+Her çoklu çizgi için istenen sayıda nokta belirtilebilir.
+
+Ek çoklu çizgiler, dizi tekrarlanarak belirtilir (yani 3 numarasıyla yeni bir çizgi başlatılarak).
+
+Notlar
+
+Yardımcı çizgilerin mantıksal gruplarını (örneğin farklı seviyeler, kesitler veya galeri açma, üretim gibi mantıksal üretim birimleri) göstermek için farklı renk numaraları kullanılmalıdır. Bu renkler şu komutla kullanıcı tarafından tanımlanabilir:
+
+#### Tools > Custom Colours.
+
+Belirli yardımcı çizgi renk numaralarının görüntülenmesini açıp kapatmak kolay olduğundan, bu, karmaşık yardımcı çizgi verileriyle çalışmak için verimli bir yöntem sağlar
+
+#### View > Hide Cline Colours.

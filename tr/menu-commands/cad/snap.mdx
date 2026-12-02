@@ -1,0 +1,339 @@
+---
+title: "Yakalama"
+---
+
+## 5.5.2.1 None
+
+Yakalamayı devre dışı bırakır. İmleç artı işaretinin kesişiminde seçim kutusu görüntülenmez.
+
+Noktalar, artı işaretiyle gösterilen konumda seçilir. Bu mod serbest çizim veya sayısallaştırma için yararlıdır. Sayısallaştırma sırasında üç koordinat değerinin tümü çizim üzerinden ölçeklenir. Ancak serbest çizimde yalnızca iki koordinat belirlenebilir ve üçüncüsü yakalama tabanından sağlanmalıdır
+
+CAD > Snap > Cursor/Grid Base
+
+Sayısallaştırma sırasında önerilen ayar budur.
+
+## 5.5.2.2 Nearest Edge
+
+En yakın kenara yakalar.
+
+![Figure from page 386](/images/page-386-img-3.png)
+
+Seçim kutusu bir varlığın köşesi üzerinde bulunuyorsa o köşe seçilir.
+
+Aksi halde en yakın kenar üzerindeki en yakın nokta seçilir.
+
+Seçim kutusu bir varlığın veya yardımcı çizginin üzerinde bulunmalıdır.
+
+## 5.5.2.3 Nearest Corner
+
+En yakın köşeye yakalar.
+
+![Figure from page 386](/images/page-386-img-9.png)
+
+Seçim kutusuna en yakın köşe seçilir.
+
+Seçim kutusu bir varlığın veya yardımcı çizginin üzerinde bulunmalıdır.
+
+## 5.5.2.4 Nearest Surface
+
+Yüzeye yakalar.
+
+Seçim kutusu bir varlığın köşesi üzerinde bulunuyorsa o köşe seçilir.
+
+Seçim kutusu bir kenar üzerinde bulunuyorsa o kenar üzerindeki en yakın nokta seçilir.
+
+Aksi halde yüzey üzerindeki en yakın nokta seçilir.
+
+Seçim kutusu bir varlığın veya yardımcı çizginin üzerinde bulunmalıdır.
+
+## 5.5.2.5 Midpoint of Line
+
+Seçilen kenarın orta noktasına yakalar.
+
+![Figure from page 387](/images/page-387-img-3.png)
+
+Seçim kutusu bir varlığın köşesi üzerinde bulunuyorsa o köşe seçilir.
+
+Aksi halde en yakın kenarın orta noktası seçilir.
+
+Seçim kutusu bir varlığın veya yardımcı çizginin üzerinde bulunmalıdır.
+
+## 5.5.2.6 Tangent Snap
+
+İmleci seçilen kenara teğet olmaya zorlar.
+
+![Figure from page 387](/images/page-387-img-9.png)
+
+Seçim kutusuna en yakın kenar seçilir. Seçim kutusu bir varlığın veya yardımcı çizginin üzerinde bulunmalıdır.
+
+Seçim yapıldıktan sonra tüm imleç hareketi, seçilen kenarın tanımladığı teğetle sınırlanır. Artık noktalar bu teğet boyunca herhangi bir yerde seçilebilir.
+
+Bir nokta seçildiğinde teğet yakalama otomatik olarak iptal edilir. Teğet yakalama, Esc tuşuna basılarak veya fareye sağ tıklanarak istenen zaman iptal edilebilir.
+
+Teğet doğrusu boyunca eşit aralıklarla nokta seçmek için teğet yakalama aşağıdakilerden herhangi biriyle birlikte kullanılabilir:
+
+CAD > Snap > Grid Snap Dikdörtgen bir ızgaraya yakalar.
+
+CAD > Snap > X-Gird Snap Seçilen kenara eşit X ızgara aralığıyla yakalar.
+
+CAD > Snap > Y-Grid Snap Seçilen kenara eşit Y ızgara aralığıyla yakalar.
+
+CAD > Snap > Z-Grid Snap Seçilen kenara eşit Z ızgara aralığıyla yakalar.
+
+## 5.5.2.7 Intersection Snap
+
+Seçilen kenar ile bir teğetin kesişimine yakalar.
+
+![Figure from page 388](/images/page-388-img-3.png)
+
+Bu işlev tam 3B çalıştığından, teğet seçilen kenarın üstünden veya altından geçebilir ve gerçekte kesişmeyebilir. Bu durumda, seçilen kenar üzerinde teğet doğrusuna en yakın nokta seçilir.
+
+Bu kural vurgulanmalıdır. Kesişim noktası teğet doğrusu üzerinde değil, kesişim doğrusu üzerinde seçilir.
+
+Bu özelliğin kullanımı iki adımlı bir süreçtir. Intersect Snap düğmesine tıkladığınızda şu şekilde yönlendirilirsiniz:
+
+1. Önce bir teğet doğrusu seçin.
+
+2. Ardından teğetle kesiştirmek istediğiniz kenarı seçin. Nokta bu doğru üzerinde seçilir.
+
+Seçim kutusuna en yakın kenar seçilir.
+
+Seçim kutusu bir varlığın veya yardımcı çizginin üzerinde bulunmalıdır.
+
+Bu işlev, teğet ile seçilen kenarın izdüşümünün kesişimindeki noktaları belirlemek için kullanılabilir.
+
+![Figure from page 388](/images/page-388-img-12.png)
+
+Bir nokta seçildiğinde kesişim yakalama otomatik olarak iptal edilir. Kesişim yakalama, Esc tuşuna basılarak veya fareye sağ tıklanarak istenen zaman iptal edilebilir.
+
+Model oluşturmada kesişim yakalamanın kullanımına ilişkin bir örnek için şuraya bakın
+
+Tabakalı madencilik örneği
+
+## 5.5.2.8 Trace Cline Snap
+
+Bir yardımcı çizgi segmenti boyunca seçilen köşelere yakalar. Bu yakalama modu, DDLoop'ları ( CAD > Build > DDLoop), FFLoop'ları ( CAD > Build >
+
+FFLoop), tünelleri ( CAD > Build > Tunnel ve CAD > Build > GPlanes) oluşturmak için hızlı bir yöntem olarak kullanılabilir.
+
+Bu yakalama modunu kullanmak için istenen yardımcı çizgi segmenti üzerindeki başlangıç ve bitiş noktalarını seçmeniz yeterlidir; bunlar arasındaki tüm noktalar otomatik olarak seçilir. Örneğin 4 ve 9 numaralı noktaları seçerseniz 5, 6, 7 ve 8 numaralı noktalar otomatik olarak seçilir. Aynı noktayı iki kez seçerseniz tüm döngünün seçileceğine dikkat edin.
+
+**6**
+
+![Figure from page 389](/images/page-389-img-9.png)
+
+Notlar:
+
+Yardımcı çizgiler boyunca tüm noktaların konumu, View > Render > Cline dot radius parametresi ayarlanarak görüntülenebilir.
+
+Bu izleme yakalama modunu kullanmadan önce yardımcı çizgiler, CAD > Pack and Renumber Clines işlevi kullanılarak temizlenmelidir.
+
+CAD > Edit > Smooth Construction Lines işlevi de yardımcı çizgilerin temizlenmesine yardımcı olmak için kullanılabilir.
+
+## 5.5.2.9 Trace Cloop Snap
+
+Bir yardımcı çizgi segmenti boyunca tüm köşelere yakalar. Bu yakalama modu, DDLoop'ları ( CAD > Build > DDLoop), FFLoop'ları ( CAD > Build > FFLoop), tünelleri ( CAD > Build > Tunnel ve CAD > Build > GPlanes) oluşturmak için hızlı bir yöntem olarak kullanılabilir.
+
+Bu yakalama modunu kullanmak için istenen yardımcı çizgi segmenti üzerinde tek bir nokta seçmeniz yeterlidir; bu çizgi üzerindeki tüm noktalar otomatik olarak seçilir. Örneğin 4 numaralı noktayı seçerseniz 5, 6, 7, 8, 1, 2 ve 3 numaralı noktalar otomatik olarak seçilir.
+
+![Figure from page 390](/images/page-390-img-1.png)
+
+Notlar:
+
+Yardımcı çizgiler boyunca tüm noktaların konumu, View > Render > Cline dot radius parametresi ayarlanarak görüntülenebilir.
+
+Bu izleme yakalama modunu kullanmadan önce yardımcı çizgiler, CAD > Pack and Renumber Clines işlevi kullanılarak temizlenmelidir.
+
+CAD > Edit > Smooth Construction Lines işlevi de yardımcı çizgilerin temizlenmesine yardımcı olmak için kullanılabilir.
+
+## 5.5.2.10 Points Window
+
+Bir pencere kullanarak köşeleri seçer.
+
+Bu yakalama modu, DDLoop'ları ( CAD > Build > DDLoop), FFLoop'ları ( CAD > Build > FFLoop), tünelleri ( CAD > Build > Tunnel), CLine'ları ( CAD >
+
+Build > CLines) ve GLine'ları ( CAD > Build > GLines) oluşturmak için hızlı bir yöntem olarak kullanılabilir.
+
+Bu yakalama modu çoğunlukla CLine'lar boyunca birden fazla nokta seçmek için kullanılsa da köşelerin tüm eleman türleri üzerinde bulunmasına izin verilir: FF elemanları, DD elemanları, GPlanes, GLines ve CLines.
+
+- FFLoop model oluşturma video gösterimi
+
+- DDLoop model oluşturma video gösterimi
+
+- Dilimleme kullanılarak model basitleştirme video gösterimi
+
+![Figure from page 390](/images/page-390-img-1.png)
+
+Yukarıdaki şekilde, bir pencere seçmeden önce bir veya daha fazla nokta seçerseniz, pencere içindeki noktalar daha önce seçilmiş en yakın noktadan başlanarak bu mevcut noktalara eklenir. Örneğin pencere seçmeden önce 3 numaralı noktayı seçer, ardından 4, 5 ve 6 numaralı noktaları içeren bir pencere kullanırsanız bu noktalar bu sırayla eklenir.
+
+Alternatif olarak pencere seçmeden önce 3 numaralı noktayı seçer, ardından 1, 2 ve 10 numaralı noktaları içeren bir pencere kullanırsanız bu noktalar 2, 1, sonra 10 sırasıyla eklenir.
+
+Yukarıdaki şekilde, pencere seçmeden önce bir veya daha fazla nokta seçmezseniz, pencere içindeki noktalar birbirinden mümkün olduğunca uzak konumlardan başlanarak seçilir.
+
+Örneğin tüm noktaların üzerinde bir pencere seçerseniz, 2 ve 6 numaralı noktalar birbirinden en uzak noktalar olduğundan noktalar 2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 2 olarak seçilir.
+
+Bu örnek kapalı bir döngü oluşturduğundan noktalar bu şekilde seçilir.
+
+CAD > Build > DDLoop).
+
+Bu, DDLoop oluşturmaya uygun bir döngü oluşturur (
+
+![Figure from page 352](/images/page-352-img-2.png)
+
+Yukarıdaki şekilde, pencere seçmeden önce 1 numaralı noktayı seçer, ardından tüm noktaları içeren bir pencere kullanırsanız, tüm noktalar gösterildiği gibi seçilir: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 1, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 12.
+
+Bu, FFLoop oluşturmaya uygun iki döngü oluşturur ( CAD > Build > FFLoop). Alternatif olarak pencere seçmeden önce 3 numaralı noktayı seçer, ardından 1, 2 ve 10 numaralı noktaları içeren bir pencere kullanırsanız bu noktalar 2, 1, sonra 10 sırasıyla eklenir.
+
+Notlar:
+
+Yardımcı çizgiler boyunca tüm noktaların konumu, View > Render > Cline dot radius parametresi ayarlanarak görüntülenebilir.
+
+Bu izleme yakalama modunu kullanmadan önce yardımcı çizgiler, CAD > Pack and Renumber Clines işlevi kullanılarak temizlenmelidir.
+
+CAD > Edit > Smooth Construction Lines işlevi de yardımcı çizgilerin temizlenmesine yardımcı olmak için kullanılabilir.
+
+## 5.5.2.11 Rectangular Grid Snap
+
+Dikdörtgen bir ızgaraya yakalar. İmleç artı işaretinin kesişiminde seçim kutusu görüntülenmez.
+
+Tüm imleç hareketi ızgara noktalarıyla sınırlanır.
+
+Izgara, X-Y, Y-Z veya X-Z düzlemlerinde istenen herhangi bir aralık ve konumda yönlendirilebilir. Bu parametreleri ayarlamak için şunu kullanın
+
+CAD > Snap > Cursor/Grid Setup imleç/ızgara aralığını ve yönelimini ayarlar.
+
+Model oluşturmada ızgara yakalama modunun kullanımına ilişkin bir örnek için şuraya bakın
+
+Serbest çizim - oda-topuk yöntemi.
+
+## 5.5.2.12 Circular Grid Snap
+
+Silindirik bir ızgaraya yakalar. İmleç artı işaretinin kesişiminde seçim kutusu görüntülenmez.
+
+Tüm imleç hareketi ızgara noktalarıyla sınırlanır.
+
+Izgara, X-Y, Y-Z veya X-Z düzlemlerinde istenen herhangi bir aralık ve konumda yönlendirilebilir. Bu parametreleri ayarlamak için şunu kullanın
+
+CAD > Snap > Cursor/Grid Setup imleç/ızgara aralığını ve yönelimini ayarlar.
+
+## 5.5.2.13 X-Grid Snap
+
+X ızgara aralığına yakalar.
+
+![Figure from page 392](/images/page-392-img-20.png)
+
+Seçim kutusu bir varlığın köşesi üzerinde bulunuyorsa o köşe seçilir.
+
+Aksi halde en yakın kenar üzerinde x ızgara aralığındaki en yakın nokta seçilir.
+
+Seçim kutusu bir varlığın veya yardımcı çizginin üzerinde bulunmalıdır.
+
+x koordinat değerleri belirlenen X ızgara aralığıyla sınırlandığından, y ve z koordinat değerleri seçilen doğrunun denkleminden hesaplanır.
+
+Izgara aralığı ve konumu, X-Grid Snap düğmesine ikinci kez tıklanarak veya şunu kullanarak tanımlanır
+
+CAD > Snap > Cursor/Grid Setup imleç/ızgara aralığını ve yönelimini ayarlar.
+
+X ızgara yakalama aşağıdakilerden herhangi biriyle birlikte kullanılabilir:
+
+CAD > Snap > None Yakalamayı devre dışı bırakır.
+
+CAD > Snap > Edge En yakın kenara yakalar.
+
+CAD > Snap > Tangent İmleci seçilen kenara teğet olmaya zorlar.
+
+## 5.5.2.14 Y-Grid Snap
+
+Y ızgara aralığına yakalar.
+
+![Figure from page 393](/images/page-393-img-17.png)
+
+Seçim kutusu bir varlığın köşesi üzerinde bulunuyorsa o köşe seçilir.
+
+Aksi halde en yakın kenar üzerinde y ızgara aralığındaki en yakın nokta seçilir.
+
+Seçim kutusu bir varlığın veya yardımcı çizginin üzerinde bulunmalıdır.
+
+y koordinat değerleri belirlenen y ızgara aralığıyla sınırlandığından, x ve z koordinat değerleri seçilen doğrunun denkleminden hesaplanır.
+
+Izgara aralığı ve konumu, Y-Grid Snap düğmesine ikinci kez tıklanarak veya şunu kullanarak tanımlanır
+
+CAD > Snap > Cursor/Grid Setup imleç/ızgara aralığını ve yönelimini ayarlar.
+
+Y ızgara yakalama aşağıdakilerden herhangi biriyle birlikte kullanılabilir:
+
+CAD > Snap > None Yakalamayı devre dışı bırakır.
+
+CAD > Snap > Edge En yakın kenara yakalar.
+
+CAD > Snap > Tangent İmleci seçilen kenara teğet olmaya zorlar.
+
+## 5.5.2.15 Z-Grid Snap
+
+Z ızgara aralığına yakalar.
+
+![Figure from page 394](/images/page-394-img-7.png)
+
+Seçim kutusu bir varlığın köşesi üzerinde bulunuyorsa o köşe seçilir.
+
+Aksi halde en yakın kenar üzerinde y ızgara aralığındaki en yakın nokta seçilir.
+
+Seçim kutusu bir varlığın veya yardımcı çizginin üzerinde bulunmalıdır.
+
+z koordinat değerleri belirlenen Z ızgara aralığıyla sınırlandığından, x ve y koordinat değerleri seçilen doğrunun denkleminden hesaplanır.
+
+Izgara aralığı ve konumu, Z-Grid Snap düğmesine ikinci kez tıklanarak veya şunu kullanarak tanımlanır
+
+CAD > Snap > Cursor/Grid Setup imleç/ızgara aralığını ve yönelimini ayarlar.
+
+Z ızgara yakalama aşağıdakilerden herhangi biriyle birlikte kullanılabilir:
+
+CAD > Snap > None Yakalamayı devre dışı bırakır.
+
+CAD > Snap > Edge En yakın kenara yakalar.
+
+CAD > Snap > Tangent İmleci seçilen kenara teğet olmaya zorlar.
+
+## 5.5.2.16 Cursor/Grid Setup
+
+İmleç/ızgara konumunu, aralığını ve yönelimini ayarlar.
+
+![Figure from page 395](/images/page-395-img-3.png)
+
+X, Y and Z Origin - ızgaranın merkezinin koordinatlarını belirtir.
+
+Pick - imleç artı işaretini etkinleştirerek imleç/ızgara tabanının modelden etkileşimli olarak seçilmesini sağlar.
+
+Spacing - ızgara noktaları arasındaki uzaklığı belirtir.
+
+Angle - silindirik ızgaranın yarıçapları arasındaki açıyı (derece cinsinden) belirtir.
+
+#### Intervals - görüntülenecek ızgara noktalarının sayısını belirtir.
+
+CAD > Snap > XY Cursor - imleç artı işaretini ve yakalama ızgarasını X-Y düzlemiyle sınırlar.
+
+CAD > Snap > YZ Cursor - imleç artı işaretini ve yakalama ızgarasını Y-Z düzlemiyle sınırlar.
+
+CAD > Snap > XZ Cursor - imleç artı işaretini ve yakalama ızgarasını X-Z düzlemiyle sınırlar.
+
+CAD > Snap > User defined Cursor - imleç artı işaretini ve yakalama ızgarasını kullanıcı tanımlı düzlemle sınırlar.
+
+Kullanıcı tanımlı koordinat sistemi yalnızca dikdörtgen ve dairesel ızgara yakalamayla etkindir ( CAD > Snap > Grid Snap ve CAD > Snap > Cylinder Snap).
+
+Kullanıcı tanımlı düzlem, eğimi (j), eğim yönü (J) ve savrulması (a) ile şu şekilde belirtilir:
+
+- Pnt on X - Yerel x ekseni ( _x'_ ) düzlemin doğrultusu boyunca tanımlanır. Bu eksen üzerindeki bir nokta bu işlev kullanılarak seçilebilir.
+
+- Pnt on Y - Yerel y ekseni ( _y'_ ) eğim aşağı doğru olarak tanımlanır. Bu eksen üzerindeki bir nokta bu işlev kullanılarak seçilebilir.
+
+- Yerel z ekseni düzleme diktir.
+
+- Norm - imleci etkinleştirerek yerel UCS düzleminin paralel olacağı bir yüzeyin etkileşimli olarak seçilmesini sağlar. Düzlemin eğimi ve eğim yönü, seçilen yüzeye dik olacak şekilde ayarlanır.
+
+- Rake - X' ekseninin yerel z ekseni etrafında döndürülmesini sağlar.
+
+![Figure from page 396](/images/page-396-img-2.png)
+
+![Figure from page 396](/images/page-396-img-4.png)
+
+Model oluşturmada ızgara yakalama modunun kullanımına ilişkin bir örnek için şuraya bakın serbest çizim - oda-topuk yöntemi.

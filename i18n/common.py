@@ -69,14 +69,19 @@ def prompt_for(text, lang):
 
 
 def llm_translate(text, lang):
+    # tokens never exceed characters, so len(text)+64 is a generous cap that stops runaway generation
     body = json.dumps({"model": CONFIG['model'], "temperature": CONFIG['temperature'],
+                       "max_tokens": len(text) + 64,
                        "messages": [{"role": "user", "content": prompt_for(text, lang)}]}).encode()
     last = None
     for attempt in range(CONFIG['retries'] + 1):
         try:
             req = urllib.request.Request(CONFIG['endpoint'], body, {"Content-Type": "application/json"})
             with urllib.request.urlopen(req, timeout=CONFIG['timeout']) as r:
-                return json.load(r)['choices'][0]['message']['content'].strip()
+                choice = json.load(r)['choices'][0]
+            if choice.get('finish_reason') == 'length':
+                raise RuntimeError('output hit the length cap (runaway generation)')
+            return choice['message']['content'].strip()
         except Exception as e:  # noqa
             last = e
             time.sleep(2 * (attempt + 1))

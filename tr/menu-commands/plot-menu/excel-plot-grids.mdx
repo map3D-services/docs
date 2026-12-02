@@ -1,0 +1,207 @@
+---
+title: "Excel grafiği (ızgaralar)"
+---
+
+Belirtilen ızgara bileşenlerini Excel'de çizer.
+
+Izgara sonuçlarını Excel'de çizmek üzere seçebilmek için önce bu sonuçları konturlamanız gerekir (örn. Plot > Stress > s1 Major Principal Stress).
+
+İlk parametre x çizim ekseni (yani apsis) olarak kullanılır. Ek parametreler y çizim eksenlerini (yani seriler veya ordinatlar) tanımlar. Birden çok y çizim ekseni parametresi belirtilebilir.
+
+İki tür Excel grafiği oluşturulabilir:
+
+- seçilen kontur noktaları.
+
+- bir çoklu çizgi (polyline) boyunca sıralanan bir dizi nokta.
+
+"s3 s1", "si ti" veya "su tu" çizerseniz Map3D, doğrusal regresyon kullanarak en uygun doğruya ilişkin aşağıdaki bilgileri verir:
+
+- Intercept (kesim noktası)
+
+- Slope (eğim)
+
+- sürtünme açısı
+
+- standart sapma
+
+- değişim katsayısı
+
+![Figure from page 335](/images/page-335-img-1.png)
+
+Fully populated   Eksik tüm kontur noktalarının interpolasyonla üretileceğini belirler.
+
+- Bu seçenek yalnızca seçilen kontur noktalarının çizimi için geçerlidir (Points, Window ve kapalı Polyline).
+
+- Bu seçenek açık bir çoklu çizgi üzerinde çizim için geçerli değildir.
+
+- Map3D, analiz süresinden tasarruf etmek için sonuçları seyrek bir ızgara üzerinde hesaplar.
+
+- Gerçek kontur noktalarının konumunu görmek için yörüngelerin görüntülenmesini etkinleştirin (Plot > Options > Trajectories).
+
+- Bu seçenek işaretli değilse çizime yalnızca gerçek kontur noktaları dahil edilir.
+
+- Bu seçenek işaretlendiğinde eksik tüm kontur noktaları çizime dahil edilir.
+
+Line interpolation width   Kontur noktalarının interpolasyonla üretileceği istenen aralığı belirler.
+
+- Bu seçenek yalnızca açık bir çoklu çizgi üzerinde çizim için geçerlidir.
+
+- Bu seçenek seçilen kontur noktalarının çizimi için geçerli değildir.
+
+- Line interpolation width sıfıra ayarlanırsa yalnızca açık çoklu çizginin uç noktaları çizilir.
+
+- Aksi halde çoklu çizgi boyunca, belirtilen Line interpolation width aralığıyla interpolasyonla noktalar üretilir.
+
+Step # only   Yalnızca # numaralı adımın sonuçlarının aktarılacağını belirler (# şu anda görüntülenen yüklü üretim adımıdır).
+
+Steps 1-5   Tüm adımların sonuçlarının aktarılacağını belirler.
+
+   - Büyük veri kümelerinde bu işlemin hatırı sayılır bir süre alabileceğini unutmayın; sabırlı olmalı ve Map3D'nin tüm adımları tamamlamasını beklemelisiniz.
+
+- 1st/Last   1st ile Last arasındaki adımlar (bu adımlar dahil) için sonuçların aktarılacağını belirler.
+
+   - Büyük veri kümelerinde bu işlemin hatırı sayılır bir süre alabileceğini unutmayın; sabırlı olmalı ve Map3D'nin tüm adımları tamamlamasını beklemelisiniz.
+
+Use Commas   Excel'e aktarılan sonuçlarda sayı biçiminde ondalık noktası yerine virgül kullanılacağını belirler.
+
+Use Rows   Birden çok üretim adımı aktarılırken (yukarıdaki Steps 1-5 seçeneğine bakın) sonuçlar birikimli satırlar halinde görünür.
+
+Use Columns   Birden çok üretim adımı aktarılırken (yukarıdaki Steps 1-5 seçeneğine bakın) sonuçlar birikimli sütunlar halinde görünür.
+
+- Karşılık gelen satırlar arasında eksik nokta kalmaması için All Points seçeneğini belirtmek isteyebileceğinizi unutmayın.
+
+All Points   Kazıların içindeki noktalar dahil tüm noktaların Excel'e aktarılacağını belirler.
+
+Restart Excel   Map3D, Excel ile iletişimi kaybederse iletişimi yeniden kurmak için Excel'i yeniden başlatmanız gerekir.
+
+Points   tek tek noktaların grafiksel olarak seçilmesini etkinleştirir.
+
+- Seçilen noktaya en yakın nokta çizilir.
+
+- Gerçek kontur noktalarının konumunu görmek için yörüngelerin görüntülenmesini etkinleştirin (Plot > Options > Trajectories). Kontur noktaları, yörüngelerin çizildiği yerlerde bulunur.
+
+Window   dikdörtgen bir seçim penceresini etkinleştirir.
+
+- Pencerenin iki köşesini, her birine tek bir fare tıklamasıyla işaret ederek seçmeniz istenir.
+
+- Çizime yalnızca pencerenin içinde kalan ızgara noktaları dahil edilir.
+
+- Gerçek kontur noktalarının konumunu görmek için yörüngelerin görüntülenmesini etkinleştirin (Plot > Options > Trajectories). Kontur noktaları, yörüngelerin çizildiği yerlerde bulunur.
+
+Pline (open)   grafiksel bir seçim çokgenini etkinleştirir.
+
+- Tek bir doğru parçası tanımlamak için iki nokta seçebilirsiniz.
+
+- Shift tuşunu basılı tutarsanız birden çok doğru parçası seçilebilir.
+
+- Kontur noktalarının interpolasyonla üretileceği istenen aralığı Line interpolation width parametresiyle belirtebilirsiniz.
+
+- Çoklu çizginin konumunu seçmeye yardımcı olması için konturların üzerine düzenli bir ızgara bindirmeyi (Plot > Options > Grid Lines) yararlı bulabilirsiniz.
+
+- Line interpolation width sıfıra ayarlanırsa yalnızca açık çoklu çizginin uç noktaları çizilir.
+
+- Açık bir çoklu çizgi şekli tanımlarsanız çoklu çizgi boyunca bir dizi nokta çizilir.
+
+- Kapalı bir çokgen şekil tanımlarsanız çokgenin içinde kalan kontur noktaları çizilir.
+
+Pline (closed)   grafiksel bir seçim çokgenini etkinleştirir.
+
+- Birden çok doğru parçasının seçilebilmesi için Shift tuşunu basılı tutmanız gerekir.
+
+- Kapalı bir çokgen şekil, başlangıç noktası seçilerek çoklu çizginin kapatılmasıyla tanımlanır.
+
+- Kapalı bir çokgen şekil tanımlarsanız çokgenin içinde kalan kontur noktaları çizilir.
+
+- Açık bir çoklu çizgi şekli tanımlarsanız çoklu çizgi boyunca bir dizi nokta çizilir.
+
+- Gerçek kontur noktalarının konumunu görmek için yörüngelerin görüntülenmesini etkinleştirin (Plot > Options > Trajectories). Kontur noktaları, yörüngelerin çizildiği yerlerde bulunur.
+
+Ploop (closed)   Pline (closed) ile aynıdır; ancak çoklu çizgi otomatik olarak kapatılarak kapalı bir döngü oluşturulur.
+
+- Birden çok doğru parçasının seçilebilmesi için Shift tuşunu basılı tutmanız gerekir.
+
+#### Excel grafik denetimi:
+
+New chart - yeni bir Excel grafiği oluşturur.
+
+Extend existing chart - mevcut Excel grafiğine veri ekler. Tüm çizim parametreleri daha önce kullanılanlarla aynı olmalıdır.
+
+Change series - mevcut bir Excel grafiğindeki serileri değiştirir veya yeni seriler ekler. Yalnızca ilk çizim parametresi aynı olmalıdır. Ek çizim parametreleri istenildiği gibi belirtilebilir.
+
+#### Gerilmeler:
+
+s1 ts1 ps1 en büyük asal gerilme s1, yönelimi ve dalımı.
+
+s2 ts2 ps2 ara asal gerilme s2, yönelimi ve dalımı. s3 ts3 ps3 en küçük asal gerilme s3, yönelimi ve dalımı. sxx syy szz sxy syz sxz Kartezyen gerilme bileşenleri. tmax maksimum kayma gerilmesi tmax = ½ ( s1 - s3 ) toct oktahedral kayma gerilmesi toct = ¹/3 [( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²]<sup>½</sup> smean ortalama gerilme smean = ¹/3 ( s1 + s2 + s3 ) ti tti pti ızgara düzlemindeki maksimum kayma gerilmesi, yönelimi ve dalımı. si tsi psi ızgara düzlemindeki normal gerilme, yönelimi ve dalımı. s1i ts1i ps1i ızgara düzlemine teğet maksimum gerilme, yönelimi ve dalımı. s3i ts3i ps3i ızgara düzlemine teğet minimum gerilme, yönelimi ve dalımı. tu ttu ptu yaygın düzlemdeki maksimum kayma gerilmesi, yönelimi ve dalımı. su tsu psu yaygın düzleme dik gerilme, yönelimi ve dalımı. s1u ts1u ps1u yaygın düzleme teğet maksimum gerilme, yönelimi ve dalımı. s3u ts3u ps3u yaygın düzleme teğet minimum gerilme, yönelimi ve dalımı. Yaygın düzlemin yönelimi şu komutla belirtilir:
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+Effective/Total efektif gerilme veya toplam gerilme bileşenleri. Bu seçenekler yalnızca Map3D Thermal-Fluid Flow içinde kullanılır; çünkü bu kod, kararlı hal boşluk suyu basıncı dağılımlarının hesaplanmasına olanak tanır. Induced/Absolute indüklenmiş gerilme veya mutlak gerilme bileşenleri (yani üretim öncesi gerilme katkısı içermeyen gerilme).
+
+#### Gerinimler:
+
+e1 te1 pe1 en büyük asal gerinim e1, yönelimi ve dalımı. e2 te2 pe2 ara asal gerinim e2, yönelimi ve dalımı. e3 te3 pe3 en küçük asal gerinim e3, yönelimi ve dalımı. exx eyy ezz exy eyz exz Kartezyen gerinim bileşenleri. emax maksimum kayma gerinimi emax = ½ ( e1 - e3 ) eoct oktahedral kayma gerinimi eoct = ¹/3 [( e1 - e2 )² + ( e2 - e3 )² +( e3 - e1 )²]<sup>½</sup> evol hacimsel gerinim evol = ( e1 + e2 + e3 ) esi tesi pesi ızgara düzlemindeki maksimum kayma gerinimi, yönelimi ve dalımı. eni teni peni ızgara düzlemindeki normal gerinim, yönelimi ve dalımı. e1i te1i pe1i ızgara düzlemine teğet maksimum gerinim, yönelimi ve dalımı. e3i te3i pe3i ızgara düzlemine teğet minimum gerinim, yönelimi ve dalımı. esu tesu pesu yaygın düzlemdeki maksimum kayma gerinimi, yönelimi ve dalımı. enu tenu penu yaygın düzleme dik gerinim, yönelimi ve dalımı. e1u te1u pe1u yaygın düzleme teğet maksimum gerinim, yönelimi ve dalımı. e3u te3u pe3u yaygın düzleme teğet minimum gerinim, yönelimi ve dalımı. Elastic/Plastic/Total elastik, plastik veya toplam gerinim bileşenleri. Bu seçenekler yalnızca Map3D Non-Linear içinde kullanılır; çünkü bu kod, doğrusal olmayan gerinimlerin hesaplanmasına olanak tanır. Induced/Absolute indüklenmiş gerinim veya mutlak gerinim bileşenleri (yani üretim öncesi gerilme katkısı içermeyen gerinim).
+
+#### Yer değiştirmeler:
+
+ut tut put toplam yer değiştirme, yönelimi ve dalımı. ux uy uz Kartezyen yer değiştirme bileşenleri. uni tuni puni ızgara düzlemine dik yer değiştirme, yönelimi ve dalımı. umi tumi pumi ızgara düzlemine teğet maksimum yer değiştirme, yönelimi ve dalımı. unu tunu punu yaygın düzleme dik yer değiştirme, yönelimi ve dalımı. umu tumu pumu yaygın düzleme teğet maksimum yer değiştirme, yönelimi ve dalımı.
+
+#### Akış:
+
+t sıcaklık/yük (head).
+
+qt tqt pqt toplam akış, yönelimi ve dalımı. qx qy qz Kartezyen akış bileşenleri. qni tqni pqni ızgara düzlemine dik yer değiştirme, yönelimi ve dalımı. qmi tqmi pqmi ızgara düzlemine teğet maksimum yer değiştirme, yönelimi ve dalımı. qnu tqnu pqnu yaygın düzleme dik yer değiştirme, yönelimi ve dalımı. qmu tqmu pqmu yaygın düzleme teğet maksimum yer değiştirme, yönelimi ve dalımı.
+
+#### Dayanım:
+
+· ds1 aşan en büyük asal gerilme Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+- dtmax aşan maksimum kayma gerilmesi Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1) = [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+- dtoct aşan oktahedral kayma gerilmesi Dtoct = toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+- NS1 Normal dağılım N(Ds1 /std) kullanılarak elde edilen olasılık
+
+- SF-A Dayanım/Gerilme oranı ( _UCS_ + _q_ s3 )/ s1 olarak belirlenebilir
+
+- SF-B Dayanım/Gerilme oranı ( _UCS_ + _q_ s3 - s3 )/(s1 - s3) olarak belirlenebilir
+
+- SF-C Dayanım/Gerilme oranı [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/[ ½(s1 - s3)( _q_ +1) ] olarak belirlenebilir
+
+- dTip aşan düzlem içi kayma gerilmesi Dtip = tip - [ Cohesion + sip tan(j) ]
+
+- NTip Normal dağılım N(Dtip /std) kullanılarak elde edilen olasılık
+
+- SFip Dayanım/Gerilme oranı [ Cohesion + sip tan(j) ] / tip olarak belirlenebilir
+
+- dSip aşan düzlem içi duvar gerilmesi Dsip = [ 3 s1i - s3i ] - UCS
+
+- RCFip düzlem içi duvar gerilmesi için Kaya Durumu Faktörü (Rock Condition Factor) RCFip = [ 3 s1i - s3i ]/UCS
+
+- dTub aşan yaygın düzlem kayma gerilmesi Dtub
+
+- NTub Normal dağılım N(Dtub /std) kullanılarak elde edilen olasılık
+
+- SFub Dayanım/Gerilme oranı [ Cohesion + sub tan(j) ] / tub olarak belirlenebilir
+
+- dSub aşan ub düzlemi duvar gerilmesi Dsub = [ 3 s1ub - s3ub ] - UCS
+
+- RCFub ub düzlemi duvar gerilmesi için Kaya Durumu Faktörü (Rock Condition Factor) RCFip = [ 3 s1ub - s3ub ]/UCS
+
+- UB# Dtub değeri en büyük olan UB takımı numarasını (1, 2 veya 3) çizer
+
+#### Çeşitli:
+
+L  Bir çizgi boyunca uzunluk. İstediğiniz çizgiyi seçmek için Polyline komutunu kullanın.
+
+X  koordinat değeri. Y  koordinat değeri. Z  koordinat değeri. user Kullanıcı tanımlı değer.
+
+grid# noktanın bulunduğu ızgaranın numarası. col# noktanın bulunduğu ızgaraya atanan renk numarası.
+
+matl# noktanın içinde bulunduğu malzemenin numarası. Ana kaya malzemesi 1 numaralı malzemedir. Birden çok malzemenin kullanıldığı problemlerde sonuçlar alternatif bir malzeme bölgesinde hesaplanabilir.
+
+step# üretim adımı numarası. name noktanın bulunduğu ızgaraya atanan ad.
+
+dof#   noktanın Map3D veri tabanındaki depolama konumunu belirleyen benzersiz bir numara. area GPlane üzerinde seçilen noktayla ilişkili parçanın alanı. dgrid her ızgara noktasından en yakın yüzeye uzaklık. dol en yakın ızgaraya olan _Dgrid_ uzaklığının ızgara aralığı _Lgrid_ değerine bölümü.
+
+f1 f2... kullanıcı tanımlı malzeme parametreleri. Bunlar Plot > Properties > Material Properties > User defined Parameters ile tanımlanabilir.

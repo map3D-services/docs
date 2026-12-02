@@ -1,0 +1,79 @@
+---
+title: "Sınır elemanı formülasyonu"
+---
+
+Sayısal modelleme, kaya kütlesinin madenciliğe nasıl tepki verdiğini matematiksel olarak simüle etme girişimidir. Bu, aşağıdaki etkilerin hesaba katılmasıyla yapılır:
+
+- Yükleme koşulları - Madencilikten önce kaya kütlesi, üstteki örtü yükü ve tektonik kuvvetlerle yüklenir.
+
+- Yapısal tahkimat elemanları - Mekanik tahkimat, dolgu, ısıtma vb. nedenlerle oluşan yükler de bulunabilir.
+
+- Geometri - Kazı yaptığınızda, önceden var olan bu yükler kazıların çevresinde yeniden dağılır ve yan dayanaklarda ve topuklarda yoğunlaşır. Rijit dayklar ve yumuşak cevher bölgeleri de tepkiyi etkiler.
+
+- Elastiklik - Gerilmelerin dayanımı aşmadığı yerlerde kaya, az çok elastik biçimde deforme olur. Bu, deformasyonların büyüklüğünün görece küçük olduğu ve çoğunlukla geri kazanılabildiği anlamına gelir.
+
+- Doğrusal olmama - Gerilmelerin dayanımı aşacak ölçüde yoğunlaştığı yerlerde kaya bu yüklere karşı akar ve deforme olur. Bu, deformasyonların görece büyük olabileceği ve çoğunlukla geri kazanılamadığı anlamına gelir. Buna fay kayması, çatlama ve genelleştirilmiş 3B doğrusal olmayan akma etkileri dahil olabilir.
+
+#### Sayısal modelleme nasıl çalışır?
+
+Sayısal modelleme bu simülasyonu, kaya kütlesinin nasıl tepki verebileceğine ilişkin belirli fiziksel kısıtlar kullanarak gerçekleştirir:
+
+**Denge** – Uygulanan kuvvetler, modelin her noktasında her zaman birbirini dengelemelidir. Küçük bir malzeme küpünü ayırıp bu küp üzerine etkiyen gerilmeleri incelerseniz, bu gerilmeler dengede olmalıdır.
+
+- ¶sxx /¶ _x_ + ¶txy /¶ _y_ + ¶txz /¶ _z_ + _X_ = 0
+
+- ¶txy /¶ _x_ + ¶syy/¶ _y_ + ¶tyz /¶ _z_ + _Y_ = 0
+
+- ¶txz /¶ _x_ + ¶tyz /¶ _y_ + ¶szz /¶ _z_ + _Z_ = 0
+
+_X_, _Y_ ve _Z_ terimlerinin, her türlü dış alan yüklemesini uygulamak için kullanılabilen hacim kuvvetlerini temsil ettiğine dikkat edin. Bu tür alan yüklemesi; ısınmanın, akışkan basınçlarının, malzemenin doğrusal olmama durumunun vb. sonucu olabilir. Ayrıca bunlar, örneğin akışkan basınçları (örn. kuyu seviyesinin düşürülmesi, barajlar, hidrolik kırma), ısınma (örn. doğal ısınma, nükleer atık depolama), deformasyonlar (örn. ekstansometrelerle izlenen) ve sismik aktivite (örn. sismik verilerden fay kaymasının veya malzemenin doğrusal olmama durumunun tanımlanması) dahil birçok yerinde izleme biçiminden belirlenebilir. Sayısal modellemenin Map3Di'deki sismik izlemeyle bütünleştirilmesinde kullanılacak olan terimler bunlardır.
+
+**Süreklilik** – Kaya kütlesi sürekli ortamında malzeme kütlesi korunmalıdır. Malzeme yok olamaz veya yeniden oluşamaz.
+
+- ¶²exx /¶ _y_ ² + ¶²eyy/¶ _x_ ² = 2 ¶²exy/¶ _x_ /¶ _y_
+
+- ¶²eyy /¶ _z_ ² + ¶²ezz/¶ _y_ ² = 2 ¶²eyz/¶ _y_ /¶ _z_
+
+- ¶²ezz /¶ _x_ ²  + ¶²exx/¶ _z_ ² = 2 ¶²ezx/¶ _z_ /¶ _x_
+
+- ¶²exx /¶ _y_ /¶ _z_ = ¶/¶ _x ( -_ ¶eyz /¶ _x +_ ¶ezx /¶ _y +_ ¶exy /¶ _z )_
+
+- ¶²eyy/¶ _z_ /¶ _x_ = ¶/¶ _y ( -_ ¶ezx /¶ _y +_ ¶exy/¶ _z +_ ¶eyz /¶ _x )_
+
+- ¶²ezz /¶ _x_ /¶ _y_ = ¶/¶ _z ( -_ ¶exy/¶ _z +_ ¶eyz /¶ _x +_ ¶ezx /¶ _y )_
+
+**Elastiklik** - Gerilmelerin dayanımı aşmadığı yerlerde kaya doğrusal elastik biçimde deforme olur: gerilmeler, elastik birim şekil değiştirmelerle doğru orantılı olarak değişir.
+
+sxx  = s°xx + [ (1-u) exx + u ( eyy + ezz  ) ] _E_ /[(1+u)(1-2u)] syy = s°yy + [ (1-u) eyy + u ( ezz + exx  ) ] _E_ /[(1+u)(1-2u)] szz  = s°zz  + [ (1-u) ezz  + u ( exx + eyy ) ] _E_ /[(1+u)(1-2u)] txy  = t°xy + exy _E_ /(1+u) tyz  = t°yz + eyz _E_ /(1+u) tzx  = t°zx  + ezx _E_ /(1+u)
+
+Madencilik öncesi veya uzak alan gerilmelerinin (s°) fiziğe dahil edildiği yerin burası olduğuna dikkat edin.
+
+**Doğrusal olmama** - Gerilmelerin dayanımı aşacak ölçüde yoğunlaştığı yerlerde kaya bu yüklere karşı akar ve deforme olur. Deformasyonların tümünün, gerilmeler dayanım düzeyine kadar gevşeyene dek ilerlemesine izin verilir. Buna bir miktar dilatasyon eşlik edebilir. Buna fay kayması, çatlama ve genelleştirilmiş 3B doğrusal olmayan akma etkileri dahil olabilir.
+
+Denge ve süreklilik denklemlerinin diferansiyel denklemler olarak ifade edildiğine dikkat edin. Bunları çözmek için yapmamız gereken, uygun sınır koşullarının sağlanacağı biçimde bunları kaya kütlesi hacmi üzerinde integre etmektir. Bunu gerçekleştirmenin birçok yolu vardır. Sınır elemanları yöntemleri denklemleri analitik olarak integre eder, ardından sınır koşullarını sağlamak için sayısal bir yaklaşım kullanır. Sonlu elemanlar yöntemleri ve sonlu farklar yöntemleri ise diferansiyel denklemleri integre etmek için sayısal bir integrasyon şeması kullanır.
+
+Hangi yöntem kullanılırsa kullanılsın, sonunda hepsi bir tür sayısal yaklaşım kullanır ve kaya kütlesinin çeşitli bölümlerinin birbirini nasıl etkilediğini tanımlayan büyük bir denklem kümesi elde edilir. BEM'de elde edilen denklemler şu şekilde görünür
+
+ssurface = sfar_field + _M P_
+
+burada _M_ eş zamanlı denklemler kümesidir ve _P_, kazı yüzeylerindeki gerilmelerin sıfır olmasını sağlamak için uygulanması gereken yükleri veya deformasyonları temsil eder. Bu, kaya kütlesinin nasıl tepki verdiğinin matematiksel bir tanımıdır. Tüm sayısal modeller bu yaklaşımın bir çeşidini kullanır.
+
+Bu denklemlerin, sınır koşulları sağlanacak biçimde eş zamanlı olarak çözülmesi gerekir. Bu denklemleri kaya kütlesi boyunca, yükleme koşulları ve geometriyle birlikte çözerek bir "gerilme analizi" yapmış olursunuz.
+
+Map3D, çok verimli bir Dolaylı Sınır Elemanları Yöntemine (Banerjee ve Butterfield, 1981) dayanır ve sanal kuvvet ile yer değiştirme süreksizliği elemanlarının eş zamanlı kullanımını içerir. Termal ve doğrusal olmayan analiz sürümleri için özel, tescilli sınır elemanları da bulunur.
+
+Bu sınır elemanı formülasyonu, diğer gerilme analizi tekniklerine göre birçok avantaj sunar. Doğrudan sınır elemanı formülasyonları, Map3D'de kullanılan dolaylı yönteme kıyasla sınır elemanı matrisini oluşturmak ve çözmek için yaklaşık iki kat hesaplama çabası gerektirir.
+
+Matris boyutunu küçültmek için matris kümeleme teknikleri kullanılır ve sonuç olarak çok büyük problemler (333333'ten fazla eleman - 1000000 serbestlik derecesi) PC platformlarında çözülebilir. Kümeleme olmadan, 64000 elemanlı bir problem 147 GB disk alanı gerektirirdi. Kümeleme ile bu, 1 GB'ın altına düşürülebilir. Bu, kullanıcıların mevcut üretim geometrisini ayrıntılı olarak tanımlamasına ve gerektikçe yeni üretim eklemesine olanak tanır. Bu, analizleri hazırlamak ve çalıştırmak için gereken çabayı büyük ölçüde azaltır ve gerektiğinde tüm madenin dikkate alınmasını sağlar.
+
+Sınır elemanı formülasyonunda, sonsuz, homojen, elastik bir ortamla (kaya kütlesi) başlanır. Model oluşturma süreci, kazıların yapılmasından, homojen olmayan bölgelerin (dayklar, cevher bölgeleri veya akma bölgeleri) ve kayma meydana gelebilecek fayların ya da eklemlerin bunun üzerine bindirilmesinden oluşur. Sonsuz bir ortamla başlandığı için uzak alan sınırları otomatik olarak karşılanır.
+
+Bu durum, boş uzayla başlanan sonlu elemanlar veya sonlu farklar gibi bölge formülasyonlarından farklıdır. Bu yöntemlerde model oluşturma, tüm kaya kütlesinin ve tüm bileşenlerinin bir araya getirilmesinden oluşur. Elemanlar, kazılardan kazı çaplarının birçok katı uzaklıktaki bir uzak alan sınırına kadar oluşturulmalıdır.
+
+Sonlu elemanlar ve sonlu farklar formülasyonları, plastisite, geçici rejim ısı ve akışkan akışı ile dinamik simülasyonlar gibi doğrusal olmayan problemler için çok iyi geliştirilmiş olsa da, kullanımları çok zordur ve çok uzun çalışma süreleri gerektirir. Kullanım güçlüğü, ana kaya kütlesini ayrıklaştırmak için gereken büyük miktardaki bilgiden kaynaklanır. Bu, ağ üreteçleri ve güçlü ön uç grafikleri kullanılarak en aza indirilebilse de arayüzü öğrenmenin maliyeti ve çabası, Map3D sınır elemanı analizlerinin gerçekleştirilebildiği basitliğin önüne geçer.
+
+Bu temel farklar, sınır elemanları yöntemini kaya kütlesi problemleri için (analiz süresi açısından) çok daha uygun ve ekonomik kılar.
+
+Sınır elemanları yönteminin sözde sınırlamalarının çoğu Map3D'de aşılmıştır. Program, çok adımlı üretim sıralarını ve farklı malzeme özelliklerine ve gerilme durumlarına sahip çoklu malzeme bölgelerini karşılayabilir. Bu bölgelerin doğrusal olmayan davranış göstermesine izin verilir. Kesişen çok sayıda fay düzlemi, kullanıcının belirlediği kayma dayanımına göre kayabilir ve açılabilir. Daimi rejimdeki ısıl/akışkan gerilme analizi simüle edilebilir.
+
+Yerleşik katı modelleme teknolojisi, karmaşık kesişimleri dahili olarak oluşturarak model oluşturmayı çok kolaylaştırır. Map3D'ye yerleştirilmiş ayrıklaştırma rutinleri, elemanları yalnızca sonuç istenen yerlerde otomatik olarak yoğunlaştırarak, kullanıcıyı eleman kullanımını en iyi duruma getirmeye çalışma yükünden kurtarır. Dahili kümeleme yordamları hem matris boyutunu hem de hesaplama çabasını problem boyutuna neredeyse doğrusal bağımlı hale getirir.

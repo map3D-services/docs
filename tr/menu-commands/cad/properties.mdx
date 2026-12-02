@@ -1,0 +1,343 @@
+---
+title: "Özellikler"
+---
+
+## 5.5.3.1 Control Parameters
+
+Analiz denetim parametrelerinin belirlenmesi.
+
+![Figure from page 324](/images/page-324-img-7.png)
+
+**Job Title** - açıklayıcı bir proje başlığı belirtir.
+
+**Maximum # of Time Steps (** **_NLD_ )** - analiz sırasında kullanılacak en fazla adım sayısını belirtir. Bu parametre yalnızca doğrusal olmayan bir sünme analizi yapıyorsanız geçerlidir
+
+#### Analysis > Options > Creep
+
+ve bu durumda gerçek zaman adımı sayısını sınırlar.
+
+Bu parametre aşılırsa program durur ve kullanıcıdan nasıl devam edileceğine ilişkin yönerge istenir. Bu parametre çözüm sırasında değiştirilebilir.
+
+Kullanıcının zaman adımı sayısını sınırlamak için özel bir nedeni yoksa bu parametre keyfi olarak büyük bir sayıya ayarlanmalıdır.
+
+- **Maximum # of Iterations (** **_NIT_ )** - matris çözümü sırasında kullanılacak en fazla iterasyon sayısını belirtir.
+
+Bu parametre aşılırsa program durur ve kullanıcıdan nasıl devam edileceğine ilişkin yönerge istenir. Bu parametre çözüm sırasında değiştirilebilir.
+
+Kullanıcının zaman adımı sayısını sınırlamak için özel bir nedeni yoksa bu parametre keyfi olarak büyük bir sayıya ayarlanmalıdır.
+
+**Stress Tolerance (** **_STOL_ )** - matris çözümünün gereken doğruluğunu belirtir.
+
+Matris çözümü sırasında doğruluk her iterasyonla art arda iyileştirilir. En büyük gerilme hatası bu değerin altına düştüğünde matrisin çözüldüğü kabul edilebilir.
+
+Parametre için önerilen değer, ilgilenilen derinlikteki uzak alan gerilme durumunun %0.1'idir. _STOL_, uzak alan gerilme durumuyla aynı birimlerde (örn. MPa veya psi) belirtilmelidir.
+
+**Relaxation Parameter (** **_RPAR_ )** - matris çözümü sırasında kullanılacak en büyük gevşetme değerini belirtir.
+
+Matris çözümü sırasında program, mümkün olan en az iterasyonla yakınsama elde etmeye çalışmak için gevşetme parametresini sürekli değiştirir. Bu parametre kullanılacak en büyük değeri sınırlar.
+
+İyi koşullanmış problemler için 1.2 değeri önerilir. Kötü koşullanmış problemler için 0.8 değeri kullanılmalıdır.
+
+**Element Length (** **_AL_ )** - en küçük eleman uzunluğunu belirtir.
+
+Ayrıklaştırma sürecinde tüm model yüzeyleri (FF bloklarının ve DD düzlemlerinin yüzeyleri), kenar uzunluğu şu olan sınır elemanlarına bölünür
+
+_Lelem = Delem/DON_
+
+burada _Delem_, Map3D tarafından komşu model yüzeyleri arasındaki en küçük uzaklık olarak belirlenir. Bazı konumlarda _Delem_ uzaklığı sıfır olabileceğinden, en küçük eleman kenar uzunluğu _AL_ belirtilmelidir.
+
+_AL_, en küçük topuk veya üretim panosu genişliğinin iki katına eşit olacak şekilde ayarlanmalıdır. Koordinatları belirtmek için kullanılan birimler kullanılmalıdır (örn. metre veya feet).
+
+Ayrıklaştırma tamamlandıktan sonra _Delem_ uzaklığı şu komutla çizilebilir
+
+Plot > Miscellaneous > Delem distance to nearest element on surfaces.
+
+İstenirse bu davranışın, her eleman için en büyük genişlik belirtilerek eleman eleman geçersiz kılınabileceğine dikkat edin
+
+#### CAD > Edit > Entity Properties > Maximum Width
+
+Bu, kullanıcıların ızgara düzlemlerinin bulunmadığı alanlarda yüzeylerde ince ve düzgün ayrıklaştırmayı zorlamasına olanak tanır.
+
+**Grid Spacing (** **_AG_ )** - en küçük ızgara aralığını belirtir.
+
+Ayrıklaştırma sürecinde tüm alan noktası ızgaraları ve model yüzeyleri, kenar uzunluğu şu olan elemanlara bölünür
+
+_Lgrid = Dgrid/DOL_
+
+burada _Dgrid_, Map3D tarafından model yüzeyleri ile ızgara düzlemleri arasındaki en küçük uzaklık olarak belirlenir. Bazı konumlarda _Dgrid_ uzaklığı sıfır olabileceğinden, en küçük ızgara aralığı _AG_ belirtilmelidir. Aynı süreç, alan noktası ızgaralarına yakın model yüzeylerini (FF bloklarının ve DD düzlemlerinin yüzeyleri) ayrıklaştırmak için de kullanılır.
+
+_AG_, ilgilenilen en küçük boyuta eşit olacak şekilde ayarlanmalıdır. Örneğin kullanıcının 2 m genişliğindeki bir topuk boyunca gerilme dağılımını görmesi gerekiyorsa, _AG_ için 0.5 değeri, doğru konturlama için yeterli sayıda
+
+alan noktası sağlar. Koordinatları belirtmek için kullanılan birimler kullanılmalıdır (örn. metre veya feet).
+
+Ayrıklaştırma tamamlandıktan sonra _Dgrid_ uzaklığı model yüzeyleri üzerinde şu komutla çizilebilir
+
+Plot > Surface Components > Dgird distance to nearest grid
+
+veya ızgaralar üzerinde şu komutla çizilebilir
+
+Plot > Miscellaneous > Delem distance to nearest element on grids.
+
+İstenirse bu davranışın, her ızgara için en büyük aralık belirtilerek ızgara ızgara geçersiz kılınabileceğine dikkat edin
+
+CAD > Edit > Entity Properties > Maximum Width
+
+Bu, kullanıcıların ızgaralarda ince ve düzgün ayrıklaştırmayı zorlamasına olanak tanır.
+
+**Grid Discretize (** **_DOL_ ) -** ızgara aralığını şu bağıntıdan belirlemek için kullanılan, istenen uzaklık/eleman uzunluğu oranını belirtir
+
+_Lgrid = Dgrid/DOL_
+
+burada _Dgrid_, Map3D tarafından model yüzeyleri ile ızgara düzlemleri arasındaki en küçük uzaklık olarak belirlenir.
+
+_DOL_ için 1.0 değeri genellikle yeterlidir ve %10-20 hatalı çözümler sağlaması beklenebilir. Daha yüksek doğruluk gerekiyorsa _DOL_ için 2.0 değeri %5-10 hata vermelidir. %5'ten az hata için 4.0 değerini kullanın. _DOL_'un daha yüksek değerleri daha fazla sınır elemanı üretilmesine ve dolayısıyla daha uzun çalışma sürelerine yol açsa da artan doğruluğu elde etmek için bu gereklidir.
+
+Ayrıklaştırma tamamlandıktan sonra _Dgrid/Lelem_ oranı model yüzeyleri üzerinde şu komutla çizilebilir
+
+Plot > Miscellaneous > Dgrid/Lelem _DOL_ ratio on surfaces
+
+veya ızgaralardaki _Dgrid/Lgrid_ oranı şu komutla çizilebilir
+
+Plot > Miscellaneous > Dgrid/Lgrid _DOL_ ratio on grids.
+
+**Element Discretize (** **_DON_ ) -** eleman kenar uzunluğunu şu bağıntıdan belirlemek için kullanılan, istenen uzaklık/eleman uzunluğu oranını belirtir
+
+_Lelem = Delem/DON_
+
+burada _Delem_, en yakın model yüzeyine olan uzaklığı temsil eder.
+
+_DON_ için 0.5 değeri, çok dar kazılar veya topuklar içerenler dışındaki tüm problemler için genellikle yeterlidir. Bu son durumda _DON_ için 1.0 değeri önerilir. _DON_'un daha yüksek değerleri daha fazla sınır elemanı üretilmesine ve dolayısıyla daha uzun çalışma sürelerine yol açsa da çok dar kazılar veya topuklar için iyi koşullanmış, çözülebilir bir problem elde etmek için bu gereklidir.
+
+Ayrıklaştırma tamamlandıktan sonra _Delem/Lelem_ oranı şu komutla çizilebilir
+
+Plot > Miscellaneous > Delem/Lelem _DON_ ratio on surfaces.
+
+**Matrix Lumping (** **_DOC_ ) -** istenen uzaklık/eleman uzunluğu oranını belirtir. Matris oluşturulurken, aşağıdaki boyuta sığan tüm elemanlar
+
+#### _Delem/DOC_
+
+birlikte kümelenir. _Delem_, en yakın model yüzeyine olan uzaklığı temsil eder.
+
+_DOL_ için olduğu gibi, _DOC_ için 1.0 değeri genellikle yeterlidir ve %10-20 hatalı çözümler sağlaması beklenebilir. Daha yüksek doğruluk gerekiyorsa _DOC_ için 2.0 değeri %5-10 hata vermelidir. %5'ten az hata için 4.0 değerini kullanın. _DOC_'un daha yüksek değerleri daha büyük katsayı matrislerine ve dolayısıyla daha uzun çalışma sürelerine yol açsa da artan doğruluğu elde etmek için bu gereklidir.
+
+Ayrıklaştırma tamamlandıktan sonra _Delem_ uzaklığı şu komutla çizilebilir
+
+Plot > Miscellaneous > Delem distance to nearest element on surfaces.
+
+**Element Lumping (** **_DOE_ ) -** istenen uzaklık/eleman uzunluğu oranını belirtir. Izgara oluşturulurken, aşağıdaki boyuta sığan tüm elemanlar
+
+_Dgrid/DOE_
+
+birlikte kümelenir. _Dgrid_, en yakın alan noktası ızgara yüzeyine olan uzaklığı temsil eder.
+
+_DOE_ için 2.0 değeri genellikle yeterlidir ve %10-20 hatalı çözümler sağlaması beklenebilir. Daha yüksek doğruluk gerekiyorsa _DOE_ için 4.0 değeri %5-10 hata vermelidir. %5'ten az hata için 8.0 değerini kullanın. _DOE_'nin daha yüksek değerleri daha uzun çalışma sürelerine yol açsa da artan doğruluğu elde etmek için bu gereklidir.
+
+Ayrıklaştırma tamamlandıktan sonra _Dgrid_ uzaklığı ızgaralar üzerinde şu komutla çizilebilir
+
+Plot > Miscellaneous > Delem distance to nearest element on grids.
+
+**Grid Lumping (** **_DOG_ ) -** istenen uzaklık/eleman uzunluğu oranını belirtir. Izgara oluşturulurken, aşağıdaki boyuta sığan tüm ızgara noktaları
+
+_Dgrid/DOG_
+
+birlikte kümelenir. _Dgrid_, en yakın alan noktası ızgara yüzeyine olan uzaklığı temsil eder.
+
+_DOG_ için 2.0 değeri genellikle yeterlidir ve %10-20 hatalı çözümler sağlaması beklenebilir. Daha yüksek doğruluk gerekiyorsa _DOG_ için 4.0 değeri %5-10 hata vermelidir. %5'ten az hata için 8.0 değerini kullanın. _DOG_'un daha yüksek değerleri daha uzun çalışma sürelerine yol açsa da artan doğruluğu elde etmek için bu gereklidir.
+
+Ayrıklaştırma tamamlandıktan sonra _Dgrid_ uzaklığı ızgaralar üzerinde şu komutla çizilebilir
+
+Plot > Miscellaneous > Delem distance to nearest element on grids.
+
+**Aspect Ratio (** **_DOR_ ) -** istenen eleman en-boy oranını belirtir. Kullanıcının dar elemanların daha düzgün şekillere bölünmesini istediği durumlar dışında tüm problemler için _DOR_ değeri olarak 5.0 önerilir.
+
+%10-20 hata için _DON_ =0.5, _DOL=DOC_ =1, _DOE=DOG_ =2 olarak ayarlar.
+
+%5-10 hata için _DON_ =0.5, _DOL=DOC_ =2, _DOE=DOG_ =4 olarak ayarlar.
+
+&lt; %5 hata için _DON_ =1, _DOL=DOC_ =4, _DOE=DOG_ =8 olarak ayarlar.
+
+**Comments -** çalıştırmayla birlikte kaydedilecek yorumları belirtmenize olanak tanır.
+
+#### Özet:
+
+- _STOL_, ilgilenilen derinlikteki uzak alan gerilme durumunun %0.1'ine eşit olacak şekilde ayarlanmalıdır. Uzak alan gerilme durumuyla aynı birimleri kullanın (örn. MPa veya psi).
+
+- _AL_, en küçük topuk veya üretim panosu genişliğinin iki katına eşit olacak şekilde ayarlanmalıdır. Koordinatları belirtmek için kullanılan birimleri kullanın (örn. metre veya feet).
+
+- _AG_, ilgilenilen en küçük boyuta eşit olacak şekilde ayarlanmalıdır. Koordinatları belirtmek için kullanılan birimleri kullanın (örn. metre veya feet).
+
+- Elemanlar, _Delem/DON_ ve _Dgrid/DOL_ değerlerinden küçük olanına eşit bir kenar uzunluğuna ayrıklaştırılır; bu uzunluk _AL_'den küçük ve en büyük genişlikten büyük olamaz.
+
+- Izgaralar, _Dgrid/DOL_ değerinden belirlenen bir aralığa ayrıklaştırılır; bu aralık _AG_'den küçük ve en büyük aralıktan büyük olamaz.
+
+- Matris oluşturulurken, _Delem/DOC_ boyutuna sığan tüm elemanlar birlikte kümelenir.
+
+- Izgara oluşturulurken, _Dgrid/DOE_ boyutuna sığan tüm elemanlar birlikte kümelenir.
+
+- Izgara oluşturulurken, _Dgrid/DOG_ boyutuna sığan tüm ızgara noktaları birlikte kümelenir.
+
+#### Notlar:
+
+Ayrıklaştırma ve kümeleme hakkında daha ayrıntılı bilgi için şuraya bakın
+
+- Ayrıklaştırma ve kümeleme.
+
+## 5.5.3.2 Mining Step Titles
+
+Her üretim adımı için açıklayıcı bir başlık belirtilmesi.
+
+![Figure from page 329](/images/page-329-img-3.png)
+
+## 5.5.3.3 Material Properties
+
+Malzeme özelliklerinin belirlenmesi.
+
+Seçilen malzeme türüne göre birkaç farklı iletişim kutusu görüntülenir: Mohr-Coulomb, Hoek-Brown, Drucker-Prager, Backfill Hyperbolic ve None.
+
+Mohr-Coulomb in 3D FF blocks, Map3D Non-Linear ve Map3D Visco-Plastic'te doğrusal olmayan malzeme davranışı için akma kuralı olarak kullanılabilir. Ayrıca 3B FF bloklarında veya Map3D Fault-Slip'teki ana kaya malzemesinde yenilme ölçütü olarak da kullanılabilir.
+
+Hoek-Brown in 3D FF blocks, 3B FF bloklarında veya Map3D Fault-Slip'teki ana kaya malzemesinde yenilme ölçütü olarak kullanılabilir.
+
+Drucker-Prager in 3D FF blocks, 3B FF bloklarında veya Map3D Fault-Slip'teki ana kaya malzemesinde yenilme ölçütü olarak kullanılabilir.
+
+Fault-Gouge in DD planes, Map3D Fault-Slip, Map3D NonLinear veya Map3D Visco-Plastic'teki DD düzlemlerinde akma kuralı olarak kullanılabilir.
+
+Equilibrated-Gouge in DD planes, Map3D Fault-Slip, Map3D Non-Linear veya Map3D Visco-Plastic'teki DD düzlemlerinde akma kuralı olarak kullanılabilir.
+
+Yielding-Pillar in DD planes, Map3D Fault-Slip, Map3D NonLinear veya Map3D Visco-Plastic'teki DD düzlemlerinde akma kuralı olarak kullanılabilir.
+
+Hyperbolic-Backfill in DD planes, Map3D Fault-Slip, Map3D Non-Linear veya Map3D Visco-Plastic'teki DD düzlemlerinde akma kuralı olarak kullanılabilir.
+
+Quadratic-Backfill in DD planes, Map3D Fault-Slip, Map3D Non-Linear veya Map3D Visco-Plastic'teki DD düzlemlerinde akma kuralı olarak kullanılabilir.
+
+Softened Material in 3D FF blocks or DD planes, elastik bir malzemeyi yumuşatarak zemin akmasını ve bunun sonucunda oluşan gerilme yeniden dağılımı etkilerini simüle etmek için kullanılabilir.
+
+Stress State madencilik öncesi gerilme durumunu belirtir.
+
+Elastik analizlerde yenilme ölçütü yalnızca dayanım faktörü hesaplamaları ve kontur çizimi için kullanılır ve analiz sonuçlarını etkilemez.
+
+Doğrusal olmayan analizlerde (Map3D Non-Linear'daki 3B FF blokları, Map3D Visco-Plastic'teki 3B FF blokları ve Map3D Fault-Slip'teki DD düzlemleri) yenilme ölçütü, akmayı ve doğrusal olmayan deformasyonları denetleyen bir akma kuralı olarak kullanılır.
+
+## 5.5.3.4 Map3Di Setup
+
+Map3Di analizini ayarlar.
+
+Map3Di, dış saha yükleme etkilerinin Map3D modeline bindirilmesine olanak tanır. Bu özelliğe ilişkin ayrıntılar için Map3Di'ye bakın.
+
+Kullanım için bir Map3Di yükleme dosyasını işaretlediğinizde, bir dosya adı ve konumu aramanız istenir. Arama başarılı olursa dosya işaretlenir.
+
+Map3Di yükleme dosyası çoklu çizgi (polyline) dosya biçiminde belirtilir. Map3Di yükleme dosyası oluşturmaya ilişkin ayrıntılar için Contour Plane Options bölümüne bakın.
+
+Yorum satırları 1. sütunda yıldız işaretiyle "*" başlamalıdır.
+
+2B düzlemler, aşağıdaki gibi bir dizi üçgen veya dörtgen çoklu çizgi olarak depolanır:
+
+x1 y1 z1 3 values1 x2 y2 z2 2 values2 x3 y3 z3 2 values3 x4 y4 z4 2 values4 ...
+
+3B bloklar, aşağıdaki gibi bir dizi dörtyüzlü veya altıyüzlü çoklu çizgi olarak depolanır:
+
+x1 y1 z1 3 values1 x2 y2 z2 2 values2 x3 y3 z3 2 values3 x4 y4 z4 2 values4 x5 y5 z5 1 values5 x6 y6 z6 1 values6
+
+x7 y7 z7 1 values7
+
+x8 y8 z8 1 values8
+
+burada **xi yi zi** her noktanın koordinatlarını temsil eder.
+
+- 3, bu noktanın yeni bir çoklu çizginin başlangıcı olduğunu gösterir.
+
+- 2, bu noktanın bloğun tabanının bir parçasını oluşturduğunu gösterir.
+
+- 1, bu noktanın bloğun üst kısmının bir parçasını oluşturduğunu gösterir. Bu öğe yalnızca 3B blok şekillerinin tanımı için kullanılır.
+
+Ek çoklu çizgiler, diziyi tekrarlayarak (yani yeni bir çoklu çizgiyi **3** sayısıyla başlatarak) belirtilir.
+
+Üçgen şekilli kenarları veya dörtyüzlüleri belirtmek için noktaların herhangi biri tekrarlanabilir veya atlanabilir.
+
+- valuesi, merkezdeki veya her köşedeki saha yüklemesinin büyüklüğünü belirtir. Yalnızca values1 belirtilirse (yani values2 … boş bırakılırsa) bu değer varlık boyunca düzgün biçimde uygulanır.
+
+- valuesi tüm köşeler için belirtilirse saha yüklemesi, daha yüksek dereceli bir polinom dağılımına göre uygulanır.
+
+2B yüzey üçgenleri için doğrusal bir dağılım kullanılır
+
+_a_ + _b x_ + _c y_
+
+2B dörtgenler için aşağıdaki dağılım kullanılır
+
+_a_ + _b x_ + _c y_ + _d x y_
+
+3B blok şekilleri için dağılımın olabildiğince çok terimi kullanılır
+
+_a_ + _b x_ + _c y_ + _d z_ + _e x y_ + _f y z_ + _g z x_ + _h x y z_
+
+Gerçek saha yükleme etkileri çeşitli yollarla belirtilebilir.
+
+#### 2D Planes
+
+2B düzlemler, belirtilen normal yer değiştirme (kapanma) dn ve kayma yer değiştirmesi (ride) ds ile bir Yer Değiştirme Süreksizliği tanımlar; öyle ki valuesi şu iki biçimden biriyle belirtilebilir
+
+dn ds veya dn ds1 ds2
+
+Yalnızca dn ds belirtilirse, kayma yer değiştirmesi (ride), 2B düzlem için düzlem içi en büyük kayma gerilmesine paralel olarak uygulanır.
+
+dn ds1 ds2'nin tümü belirtilirse, kayma yer değiştirmesi (ride) bileşeni ds1 birinci kenara (yani x1 y1 z1 – x2 y2 z2 ile tanımlanan kenara) paralel olarak uygulanır. ds2, ds1'e dik olarak ikinci kenarın (yani x2 y2 z2 - x3 y3 z3 ile tanımlanan kenarın) yönünde uygulanır.
+
+Kayma yer değiştirmesi (ride) ve normal yer değiştirme (kapanma), yer değiştirme birimleriyle (yani geometrinin belirtildiği birimlerle (metre)) belirtilir.
+
+Kayma yer değiştirmesi (ride) ve normal yer değiştirme (kapanma), yerinde veya laboratuvarda yapılan kayma, kapanma ve/veya çatlak açılması ölçümlerinden ya da bir rezervuar veya hidrolik kırılma simülatörü gibi başka bir sayısal modelleme programından belirlenebilir. Bunlar sismik izleme verilerinden de tahmin edilebilir.
+
+#### 3D Blocks
+
+3B bloklar, belirtilen birim şekil değiştirme e ile bir bölge tanımlar; şu iki biçimden biriyle
+
+e1 e2 e3 veya exx eyy ezz exy eyz ezx
+
+Yalnızca e1 e2 e3 belirtilirse bu asal birim şekil değiştirmeler asal gerilmelere paralel olarak uygulanır. Birim şekil değiştirmeler, başlangıç gerilmesi s°'yi şu bağıntıyla belirlemek için kullanılır
+
+s1° = [ ( _1-_ n) e1 + n ( e2 + e3 ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] s2° = [ ( _1-_ n) e2 + n ( e3 + e1 ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] s3° = [ ( _1-_ n) e3 + n ( e1 + e2 ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ]
+
+exx eyy ezz exy eyz ezx'in tümü belirtilirse bu birim şekil değiştirmeler kartezyen bileşenler olarak uygulanır. Birim şekil değiştirmeler, başlangıç gerilmesi s°'yi şu bağıntıyla belirlemek için kullanılır
+
+sxx°  = [ ( _1-_ n) exx + n ( eyy + ezz ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] syy° = [ ( _1-_ n) eyy + n ( ezz + exx ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] szz°  = [ ( _1-_ n) ezz + n ( exx + eyy ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] txy° = exy _E_ / ( _1+_ n) tyz° = eyz _E_ / ( _1+_ n) tzx° = ezx _E_ / ( _1+_ n)
+
+Birim şekil değiştirmeler boyutsuz birim şekil değiştirme birimleriyle belirtilir (yani 0.001, 1000 mikro birim şekil değiştirmeyi belirtir).
+
+_E_ ve n sırasıyla Young (kaya kütlesi ölçeği - deformasyon) modülünü ve Poisson oranını temsil eder. Map3D, 3B bloğun köşesinin hangi malzeme içinde bulunduğunu otomatik olarak belirler ve ilgili malzeme özelliklerini kullanır.
+
+Birim şekil değiştirmeler, sıcaklığın veya akışkan basıncının yerinde ya da laboratuvarda yapılan ölçümlerinden veya bir ısıl analiz kodu gibi başka bir sayısal modelleme programından belirlenebilir. Bunlar sismik izleme verilerinden de tahmin edilebilir.
+
+Uygulanması gereken birim şekil değiştirmeler, sıcaklık değişiminin veya akışkan basıncı değişiminin (arka plan değerinden) başlangıç gerilmelerini oluşturduğu bir genleşme katsayısı _A_ aracılığıyla sıcaklıktan belirlenebilir
+
+s1° **=** s2° **=** s3° = _A_ D _T_
+
+Akışkan akışı problemlerinde genleşme katsayısı _A_, doygun ortamlar için bire (pozitif bir) ayarlanmalıdır. Isıl problemlerde genleşme katsayısı, şu bağıntıyla verilen negatif bir nicelik olarak belirtilmelidir
+
+_A_ = a _E /(1-2_ n _)_
+
+burada a ısıl genleşme katsayısını (yani doğrusal genleşebilirliği) temsil eder.
+
+#### Notes
+
+Bu işlev, Map3D BEM analizi yapılmadan önce ayarlanmalıdır
+
+Analysis > BEM Analysis.
+
+CAD > Properties > Map3Di Setup > View, Map3Di verilerinin görüntülenmesini sağlar.
+
+## 5.5.3.5 Model Information
+
+Aşağıdaki model parametreleri için güncel toplamı görüntüler:
+
+- geometriyi tanımlamak için kullanılan yüzey sayısı,
+
+- yüzeyleri tanımlamak için kullanılan koordinat sayısı,
+
+- üretim adımı sayısı.
+
+Aşağıdaki parametreler yalnızca ayrıklaştırma analizi (Analysis > Discretization) tamamlandıktan sonra görüntülenir:
+
+- sınır elemanı sayısı,
+
+- sınır düğüm noktası sayısı (yalnızca yüksek dereceli elemanlar için kullanılır (Analysis > Options > Linear),
+
+- kullanıcı tanımlı ızgaralardaki alan noktası sayısı.

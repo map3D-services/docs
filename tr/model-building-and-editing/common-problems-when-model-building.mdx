@@ -1,0 +1,85 @@
+---
+title: "Model oluştururken karşılaşılan yaygın sorunlar"
+---
+
+Bu bölümde, yaygın birkaç oluşturma hatası ile bu sorunlardan nasıl kaçınılacağına ve nasıl düzeltileceğine ilişkin öneriler açıklanmaktadır.
+
+#### Düz bir galeriye kesme galerisi bağlama
+
+Bu örnekte kesme galerisi, köşelerinin erişim galerisinin kenarına yakalanmasıyla kolayca oluşturulur. Belirtilen noktaları seçmek için "nearest edge" yakalama modu
+
+#### CAD > Snap > Nearest Edge
+
+kullanılmalıdır. Map3D'nin yerleşik Boolean kesişim yetenekleri, analizin 2. aşamasında iki blok arasındaki kesişimi otomatik olarak oluşturur. Bu yapı sorunsuz çalışır.
+
+Basit geometriler için bu yöntem sorunsuz çalışsa da, birçok durumda bu bağlantı bu kadar basit değildir.
+
+Taban bloğu erişim galerisinin parçalarının, kesme galerilerinin istenen konumlarıyla hizalanmadığı daha karmaşık bir geometriyi ele alalım.
+
+#### Karmaşık bir galeriye kesme galerisi bağlama
+
+![Figure from page 56](/images/page-56-img-1.png)
+
+Bu örnekte kesme galerisi, taban bloğu erişim galerisine doğru şekilde bağlanmamaktadır. Kesme galerisinin ucunda ince bir topuk oluşur. Map3D bu topuğu algılar ve muhtemelen başarısız olacak şekilde analiz etmeye çalışır. Bu özellik gerçekte fiziksel olarak duraysız olacağı gibi, sayısal olarak da duraysızdır. Map3D bu özelliğin analizini aslında başarıyla yapabilir, ancak bunun için topuğun bitişik yüzlerinin, topuk kalınlığına benzer boyutta sınır elemanlarıyla ayrıklaştırılması gerekir. Ancak bu, çok sayıda eleman gerektireceğinden ve bu topuk gerçekte bulunmadığından istenen bir yaklaşım değildir.
+
+![Figure from page 56](/images/page-56-img-3.png)
+
+Bu sorunu önlemek için, bitişikteki açılmış görünümde gösterildiği gibi ek bir birleştirici blok oluşturulabilir. Bu yeni bloğun galeriye ve kesme galerisine doğru şekilde bağlanması için "nearest corner" yakalama modu kullanılmalıdır. Bu birleştirici blok, istenmeyen topuğu etkin biçimde kazarak kesme galerisini taban bloğu erişim galerisine doğru şekilde bağlar.
+
+![Figure from page 57](/images/page-57-img-1.png)
+
+Birleştirici bloğun üst ve alt kısmında yalnızca üç nokta bulunduğuna dikkat edin. Bu blok, köşelerden birinin aynı konumda iki kez seçilmesiyle kolayca oluşturulabilir (örn. 3 ve 4 ile 7 ve 8 numaralı noktalar).
+
+![Figure from page 57](/images/page-57-img-3.png)
+
+Taban bloğu erişim galerisinin parçalarını kesme galerilerinin istenen konumlarıyla hizalanacak şekilde oluşturursak bu sorun tamamen önlenebilir. Bu, taban bloğu erişim galerisinin gösterildiği gibi alt bölümlere ayrılmasıyla kolayca sağlanır. Önceden yapılan bir planlama, oluşturma güçlüğünü azaltmaya çoğu zaman yardımcı olur.
+
+#### Uyumsuz üretim panosu bloklarını bağlama
+
+![Figure from page 58](/images/page-58-img-1.png)
+
+Birden çok üretim panosu bloğunun ortak kenarları boyunca birleştirilmesi gereken durumlarla sık karşılaşılır.
+
+Bu örnekte üst bloğun tabanı ile alt bloğun tavanı aynı kotta olsaydı, Map3D'nin yerleşik Boolean kesişim yetenekleri analizin 2. aşamasında iki blok arasındaki kesişimi otomatik olarak oluştururdu. Bu yapı sorunsuz çalışırdı.
+
+Sorun, oluşturma sırasında bir bloğun köşelerini diğerinin kenarı boyunca birleşecek şekilde yakalamaya çalışırken ortaya çıkar. Bu örnekte üst blok, alt bloğun üst kenarına yakalanmış ve bir boşluk kalmıştır.
+
+![Figure from page 58](/images/page-58-img-5.png)
+
+Bu boşluğu gidermek için, stretch işlevi kullanılarak alt bloğun köşeleri üst bloğun alt kenarına yakalanabilir. Ancak bu bir çakışma oluşturur ve dolayısıyla sorunu çözmez.
+
+![Figure from page 59](/images/page-59-img-2.png)
+
+Alternatif olarak yukarıda açıklandığı gibi bir birleştirici blok oluşturulabilir. Ancak daha basit bir alternatif, sorunlu alanı kapsayan yardımcı çizgiler oluşturmak ve üst ile alt bloğun köşelerini bu çizgilere yakalamaktır. Bu işlemin üretim panosu bloklarının hem arka hem de ön yüzleri için tamamlanması gerekir.
+
+![Figure from page 59](/images/page-59-img-4.png)
+
+Bu yöntemin, üretim panosu bloklarının şeklini değiştirmesi ve bunu muhtemelen istenmeyen biçimlerde yapması gibi bir dezavantajı vardır.
+
+![Figure from page 60](/images/page-60-img-1.png)
+
+En iyi alternatif muhtemelen üretim panosu bloklarından birinin veya her ikisinin alt bölümlere ayrılmasıdır. Bu, boşlukları gidermek ve birbirine uymayan blokları birleştirmek için en etkili tekniktir.
+
+#### Ötelenmiş üretim panosu bloklarını bağlama
+
+Bir üretim panosu bloğunun şeklinin bitişikteki üretim panosu bloğuyla eşleşmediği durumlarla sık karşılaşılır.
+
+![Figure from page 60](/images/page-60-img-5.png)
+
+Bu durum, Map3D'nin yerleşik Boolean kesişim yetenekleriyle kolayca karşılanabilir. Program, analizin 2. aşamasında iki blok arasındaki kesişimi otomatik olarak oluşturur.
+
+Bu rutinler, üst bloğun alt tarafındaki tüm noktalar ile alt bloğun üst tarafındaki tüm noktalar aynı kotta olduğunda en iyi çalışır. Bu, şu komut kullanılarak sağlanabilir
+
+#### CAD > Edit > Move Vertices to Z
+
+Rutinler, üst bloğun alt tarafı ile alt bloğun üst tarafı düzlemsel olmasa ve farklı kotlarda bulunsa bile, birbirleriyle gerçekten kesiştikleri sürece çalışır. Ancak bu son durumda ortaya çıkan kesişim çok sayıda karmaşık eleman içerebilir. Bu şekiller sorunsuz çalışsa da, sayılarının fazla olması ve çoğu zaman yoğun biçimde ayrıklaştırılmaları gerektiği için analizi yavaşlatabilir.
+
+#### Bir galeriyi üretim panosu bloğuna bağlama
+
+Bir galerinin bir üretim panosu bloğuyla kesiştirilmek istendiği durumlarla sık karşılaşılır.
+
+![Figure from page 61](/images/page-61-img-8.png)
+
+Yukarıdaki gibi bu durum da Map3D'nin yerleşik Boolean kesişim yetenekleriyle kolayca karşılanabilir. Program, analizin 2. aşamasında galeri ile üretim panosu bloğu arasındaki kesişimi otomatik olarak oluşturur.
+
+Bu rutinler, kesişen yüzler düzlemsel ve paralel olduğunda en iyi çalışır. Rutinler, kesişen yüzler düzlemsel ve paralel olmasa bile, birbirleriyle gerçekten kesiştikleri sürece çalışır. Ancak bu son durumda ortaya çıkan kesişim çok sayıda karmaşık eleman içerebilir. Bu şekiller sorunsuz çalışsa da, sayılarının fazla olması ve çoğu zaman yoğun biçimde ayrıklaştırılmaları gerektiği için analizi önemli ölçüde yavaşlatabilir.

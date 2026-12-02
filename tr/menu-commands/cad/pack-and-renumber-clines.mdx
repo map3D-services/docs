@@ -1,0 +1,35 @@
+---
+title: "Yardımcı çizgileri paketleme ve yeniden numaralandırma"
+---
+
+Tüm yardımcı çizgileri paketler ve yeniden numaralandırır.
+
+Birbirine çok yakın koordinat noktaları birleştirilir. Aynı konumu paylaşan yardımcı çizgi köşeleri aynı koordinat noktası numarasını kullanır ve bu nedenle herhangi bir koordinat düzenleme işleminde (Cad > Edit) birlikte hareket eder. Bu özellik, komşu yardımcı çizgiler arasındaki küçük boşlukları ve örtüşmeleri gidermek için yararlıdır.
+
+Aynı renkteki olası tüm yardımcı çizgi segmentleri, kesişim noktaları arasında sürekli çizgiler oluşturacak şekilde birbirine bağlanır.
+
+**6**
+
+![Figure from page 445](/images/page-445-img-2.png)
+
+Bu örnekte, aşağıdaki nokta gruplarından oluşan 3 çizgi segmenti oluşturulur
+
+- Çizgi segmenti 1:  10, 1, 2, 3, 4.
+
+- Çizgi segmenti 2:  4, 5, 6, 7, 8, 9, 10.
+
+- Çizgi segmenti 3:  4, 10.
+
+Bu işlevi başlattığınızda, bir paketleme arama yarıçapı belirtmeniz istenir
+
+![Figure from page 443](/images/page-443-img-14.png)
+
+Radius bu değer, birbirine yakın noktaları birleştirmek için kullanılır. Bu parametre için sıfır değeri, parametrenin kullanılmayacağını belirtir; bu durumda Map3D, noktaları çizgiye olan uzaklıkları kenar uzunluğunun binde birinden küçük bir arama yarıçapı içindeyse birleştirir. Bu parametre için sıfır olmayan bir değer belirtirken azami dikkat gösterilmelidir; büyük değerler çok fazla noktanın birleştirilmesine yol açarak çözdüğünden daha fazla soruna neden olabilir.
+
+Kullanılmayan koordinat numaraları koordinat listesinden kaldırılır.
+
+Bu işlev, CAD > Edit > Smooth Construction lines işlevinden önce kullanılmalıdır.
+
+Bu işlev, CAD > Snap > Trace Cline Snap işlevinden önce kullanılmalıdır.
+
+Yardımcı çizgiler, CAD > Unpack Clines işlevi kullanılarak paketten çıkarılabilir.

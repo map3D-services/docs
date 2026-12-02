@@ -1,0 +1,49 @@
+---
+title: "Analiz > Seçenekler > Doğrusal ve ikinci derece"
+---
+
+Map3D BEM analizi sırasında daha yüksek dereceli sınır elemanları kullanır.
+
+Sınır Elemanları Yöntemi, gerilmenin veya yer değiştirme süreksizliğinin yüzey bileşenlerinin şiddetinin sınırlar üzerinde nasıl dağıldığına dair sayısal bir yaklaşıklık kullanır. En basit varsayım, bu yüzey bileşenlerinin her sınır elemanı üzerinde düzgün dağıldığını kabul etmektir. Map3D ile edinilen deneyim, önemli eğilme etkilerinin bulunduğu sınırlı bir problem sınıfı dışında, bu yaklaşıklıkla doğru sonuçlar elde edildiğini göstermiştir. Bu son tür problemlerde bile, sınır yüzeylerine yakın konumlar dışında tüm konumlarda doğru sonuçlar elde edilmeye devam eder.
+
+Önemli eğilme etkilerinin bulunduğu problemlerde sınırlara yakın konumlarda doğru sonuçlar elde etmek için daha yüksek dereceli sınır elemanlarının kullanılması gerekir. Eğilme etkileri normalde geniş açıklıklı ve düzensiz şekilli problemlerde önem kazanır. Bu durum, özellikle farklı özelliklerin kesişmesinden kaynaklanabilen sınır kırıklarının yakınında önemlidir.
+
+**linear** ve **quad** seçeneklerinin hiçbiri işaretli değilken, gerilmenin veya yer değiştirme süreksizliğinin yüzey bileşenlerinin şiddeti **sabit** değerler olarak dağıtılır.
+
+**linear** seçeneği işaretlendiğinde, gerilmenin veya yer değiştirme süreksizliğinin yüzey bileşenlerinin şiddeti, sınır elemanları üzerinde birinci dereceden bir polinom dağılımıyla dağıtılır. Üçgenler için aşağıdaki dağılım kullanılır
+
+_a + b x + c y_
+
+Dörtgenler için aşağıdaki dağılım kullanılır
+
+_a + b x + c y + d xy_
+
+**quad** seçeneği işaretlendiğinde, gerilmenin veya yer değiştirme süreksizliğinin yüzey bileşenlerinin şiddeti, sınır elemanları üzerinde ikinci dereceden bir polinom dağılımıyla dağıtılır. Üçgenler için aşağıdaki dağılım kullanılır
+
+_a + b x + c y + d x_ ² _+ e xy + f y_ ²
+
+Dörtgenler için aşağıdaki dağılım kullanılır
+
+_a + b x + c y + d x_ ² _+ e xy + f y_ ² _+ g x_ ²y _+ h x_ ² _y_ ² _+ i y_ ²x
+
+Notlar:
+
+Bu işlev, Map3D BEM analizi yapılmadan önce işaretlenmelidir.
+
+#### Analysis > BEM Analysis
+
+Daha yüksek dereceli elemanlar sınır yüzeylerinde daha fazla enterpolasyon düğümü gerektirdiğinden, bu seçenek problem boyutunu ve dolayısıyla analiz süresini artırır.
+
+Kullanıcı modelinin bu yaklaşıklığa duyarlılığından emin değilse, gerçek modelin bir alt kümesinin karşılaştırma için doğrusal elemanlarla ve doğrusal elemanlar olmadan çalıştırılması önerilir.
+
+Aşağıdaki örnekte çentikli bir kazı gösterilmektedir. Düşey gerilme, **linear** ve **quad** seçeneklerinin hiçbirinin kullanılmadığı, ardından **linear** ve son olarak **quad** seçeneklerinin kullanıldığı üç durum için konturlanmıştır. Sabit dağılımda çentiğin ucundaki anormal gerilme yoğunlaşmasına dikkat edin. Bu etki **linear** dağılımla ortadan kalkar ve **quad** dağılımla daha da azalır.
+
+![Figure from page 499](/images/page-499-img-7.png)
+
+#### linear dağılım
+
+![Figure from page 499](/images/page-499-img-7.png)
+
+**quad** dağılım
+
+![Figure from page 499](/images/page-499-img-7.png)

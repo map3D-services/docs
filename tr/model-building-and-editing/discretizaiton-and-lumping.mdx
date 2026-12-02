@@ -1,0 +1,227 @@
+---
+title: "Ayrıklaştırma ve kümeleme"
+---
+
+Map3D, çok büyük problem boyutlarının analizine olanak tanımak için birbirini tamamlayan birkaç farklı strateji kullanır. Ayrıklaştırma, sınır elemanları yalnızca gerekli olan yerlerde kullanılacak şekilde kontrol edilir. Ardından analiz süresini ve disk alanı gereksinimini azaltmak için çeşitli kümeleme biçimleri uygulanır. Bu özellikler birlikte, Map3D'nin PC platformlarında çok büyük problem boyutlarını (2.000.000'dan fazla eleman) işleyebilmesini sağlar.
+
+Kümeleme yapılmazsa 64000 elemanlı bir problem 147 GB disk alanı kaplar. Kümeleme ile bu değer 1 GB'ın altına indirilebilir. Analiz için gereken süre de yaklaşık aynı oranda azalır. Bu sayede kullanıcılar mevcut üretim geometrisini ayrıntılı olarak tanımlayabilir ve gerektiğinde yeni üretim ekleyebilir. Bu durum, analizleri hazırlamak ve çalıştırmak için gereken çabayı büyük ölçüde azaltır ve gerektiğinde madenin tamamının dikkate alınmasına olanak tanır.
+
+Tüm ayrıklaştırma ve kümeleme parametreleri, uzaklığın uzunluğa oranı cinsinden ifade edilir. Her durumda uzaklık, ilgilenilen iki nokta arasında ölçülür (örneğin bir elemandan diğerine veya bir elemandan en yakın ızgara noktasına). Bu oranda uzunluk, ilgilenilen noktalardan birindeki eleman boyutu veya ızgara aralığıdır.
+
+Ayrıklaştırma ve kümeleme parametreleri için önerilen değerler aşağıdaki gibidir:
+
+- _AL_, en küçük topuk veya üretim panosu genişliğinin iki katına eşit olarak ayarlanmalıdır. Koordinatları belirtmek için kullanılan birimlerin aynısını kullanın (örneğin metre veya fit).
+
+- _AG_, ilgilenilen en küçük boyuta eşit olarak ayarlanmalıdır. Koordinatları belirtmek için kullanılan birimlerin aynısını kullanın (örneğin metre veya fit).
+
+- %10-20 hata için _DON_ =0.5, _DOL_ = _DOC_ =1, _DOE_ = _DOG_ =2
+
+- %5-10 hata için _DON_ =0.5, _DOL_ = _DOC_ =2, _DOE_ = _DOG_ =4
+
+- &lt; %5 hata için _DON_ =1.0, _DOL_ = _DOC_ =4, _DOE_ = _DOG_ =8
+
+Bu parametreler CAD > Properties > Control Parameters iletişim kutusunda ayarlanır.
+
+Bu parametrelerin ayrıklaştırma ve kümelemeyi kontrol etmek için nasıl kullanıldığı aşağıda ayrıntılı olarak açıklanmıştır.
+
+**_DON_ ve** **_AL_ - Matris koşullandırma**
+
+Ayrıklaştırma sırasında tüm model yüzeyleri (FF bloklarının ve DD düzlemlerinin yüzeyleri), kenar uzunluğu
+
+_Lelem_ = _Delem_ / _DON_
+
+olan sınır elemanlarına bölünür. Burada _Delem_, Map3D tarafından komşu model yüzeyleri arasındaki en küçük uzaklık olarak belirlenir. Bazı konumlarda _Delem_ uzaklığı sıfır olabileceğinden, en küçük eleman kenar uzunluğu _AL_ belirtilmelidir.
+
+_AL_, en küçük topuk veya üretim panosu genişliğinin iki katına eşit olarak ayarlanmalıdır. Koordinatları belirtmek için kullanılan birimlerin aynısı kullanılmalıdır (örneğin metre veya fit).
+
+_DON_ için 0.5 değeri, çok dar kazıların veya topukların bulunduğu problemler dışında genellikle tüm problemler için yeterlidir. Bu son durumda _DON_ için 1.0 değeri önerilir.
+
+_DON_ değerinin yüksek olması daha fazla sınır elemanı oluşturulmasına ve dolayısıyla daha uzun çalışma sürelerine yol açsa da, çok dar kazılar veya topuklar için iyi koşullandırılmış, çözülebilir bir problem elde etmek amacıyla bu gereklidir.
+
+_DON_, blok yüzeylerinin sınır elemanlarına nasıl ayrıklaştırılacağını kontrol eder. Bu parametre _AL_ ile birlikte, Sınır Elemanları Analizi tarafından iyi koşullandırılmış ve çözülebilir bir katsayı matrisinin oluşturulmasını sağlamak için kullanılır.
+
+Matris koşullandırması doğrudan _DON_ değerinin büyüklüğüyle ilişkilidir. _DON_ için daha büyük (bire yakın) değerler kullanılarak iyi koşullandırılmış ve kolay çözülebilen bir matris garanti edilebilir.
+
+![Figure from page 63](/images/page-63-img-1.png)
+
+_DON_ = 0.5
+
+![Figure from page 63](/images/page-63-img-1.png)
+
+#### _DON_ = 1.0
+
+Bu parametreler, birbirine yakın geçen yüzeyler için ayrıklaştırmanın ne kadar sık olacağını kontrol eder. Örneğin _DON_ için 0.5 ve 1.0 değerlerinin kullanıldığı örnekler karşılaştırıldığında, _DON_ değeri büyüdükçe üretim panosunun bulunduğu konumlarda daha küçük sınır elemanları oluştuğu görülebilir.
+
+![Figure from page 63](/images/page-63-img-6.png)
+
+Analiz açısından üç temel problem türü vardır. Çözümü en kolay olanlar, yüzeylerin birbirinden iyice uzakta olduğu, hacimli üç boyutlu şekillerin kullanıldığı problemlerdir.
+
+Bu tür problemlerde her zaman iyi koşullandırılmış bir katsayı matrisi oluşur ve _DON_ ile _AL_ değerlerinin etkisi önemli değildir.
+
+![Figure from page 64](/images/page-64-img-2.png)
+
+Çözümü bir sonraki en zor problem türü, dar üretim panolarının tanımlandığı problemdir. Bu durumda _Delem_ uzaklığı (bir elemandan diğerine olan en küçük uzaklık) yalnızca üretim panosu genişliğidir. Eleman kenar uzunluğu _Lelem_, _DON_ oranından
+
+#### _Lelem_ = _Delem_ / _DON_
+
+şeklinde hesaplanabilir. _Lelem_ değeri _AL_ değerinden küçük olmayacağından, _DON_ için küçük değerler yalnızca üretim panolarının dar olduğu konumların yakınında küçük elemanlar oluşturur. Bu bölgelerden uzaklaşıldıkça eleman boyutu çok hızlı artar. Bu tür tabakalı kazıları oluşturmak için sanal kuvvet elemanları kullanıldığında, _DON_ için yaklaşık yarım (0.5) değeri kullanılmadıkça matris kötü koşullandırılmış olabilir. Bunun yanında, küçük elemanların oluşturulmasına olanak tanıyacak kadar küçük bir _AL_ değeri de belirlenmelidir.
+
+_AL_, normalde en dar topuğun veya üretim panosunun genişliğine ya da en küçük tavan-taban (hangingwall-footwall) uzaklığına eşit olarak ayarlanmalıdır. Bu, ayrıklaştırma yordamının matrisin uygun biçimde koşullandırılması için gereken en küçük boyutlu elemanları kullanabilmesini sağlar.
+
+![Figure from page 64](/images/page-64-img-7.png)
+
+Çözümü en zor problem türü, dar topukların tanımlandığı veya birbirine çok yakın aralıklı eklemlerin kullanıldığı problemdir. Yukarıdaki gibi _Delem_, üretim panosu veya topuk genişliğidir. Eleman kenar uzunluğu yine _DON_ oranından hesaplanabilir; ancak kazıların birbirine çok yakın olduğu ve dar topukların oluştuğu bu tür problemlerde, _DON_ için yaklaşık bir değeri kullanılmadıkça kötü koşullandırılmış, çözülemeyen bir matris oluşur. Bunun yanında, küçük elemanların oluşturulmasına olanak tanıyacak kadar küçük bir _AL_ değeri de belirlenmelidir.
+
+Önerilen _DON_ değeri, dar üretim panosu problemleri için 0.5, dar topuk problemleri için 1'dir.
+
+_AL_, normalde en dar topuğun genişliğine veya en küçük tavan-taban (hangingwall-footwall) uzaklığına eşit olarak ayarlanmalıdır. Bu, ayrıklaştırma yordamının matrisin uygun biçimde koşullandırılması için gereken en küçük boyutlu elemanları kullanabilmesini sağlar.
+
+Özetle _AL_, en dar topuğun genişliğine veya en küçük tavan-taban (hangingwall-footwall) uzaklığına eşit olarak ayarlanmalıdır. Çok fazla eleman oluşturuluyorsa daha büyük değerler gerekebilir. _DON_, normal problemlerde 0.5, dar topukların tanımlandığı problemlerde 1.0 olarak ayarlanmalıdır.
+
+Ayrıklaştırma sırasında Map3D, belirtilen _DON_ oranını tüm elemanlar için sağlamaya çalışır. Ayrıklaştırma yapılırken herhangi bir blok veya plaka kenarının bölünebileceği en fazla sınır elemanı sayısı 256'dır. Bu bölme sayısına ulaşıldığı hâlde belirtilen _DON_ oranı hâlâ sağlanamamışsa Map3D, kullanıcıya bloğu veya plakayı daha küçük parçalara bölmesini bildiren bir uyarı iletisi verir.
+
+Ayrıklaştırma tamamlandıktan sonra _Delem_ uzaklığı aşağıdaki komutla çizilebilir:
+
+Plot > Miscellaneous > Delem Distance to nearest element on surfaces
+
+_Delem/Lelem_ oranı aşağıdaki komutla çizilebilir:
+
+Plot > Miscellaneous > Delem/Lelem _DON_ ratio on surfaces
+
+_DON_ değerinin küçük (0.5'ten az) olduğu konumlar, yakınsamayan bir çözüm sürecine yol açabilir.
+
+İstenirse bu davranış, her eleman için en büyük genişlik belirtilerek eleman bazında geçersiz kılınabilir:
+
+#### CAD > Edit > Entity Properties > Maximum Width
+
+#### _DOL_ ve _AG_ - Çözüm doğruluğu
+
+Ayrıklaştırma sırasında bloklar ve DD düzlemleri, kenar uzunluğu _Lgrid_ olan sınır elemanlarına bölünür. Eleman boyutu, en yakın alan noktası ızgara düzlemine olan en küçük uzaklık _Dgrid_ ile aşağıdaki bağıntıya göre belirlenir.
+
+_Lgrid_ = _Dgrid_ / _DOL_
+
+Bazı konumlarda _Dgrid_ uzaklığı sıfır olabileceğinden, en küçük eleman kenar uzunluğu _AG_ de belirtilmelidir.
+
+Aynı bağıntı, ızgara düzlemlerinin gerilme, birim şekil değiştirme ve yer değiştirmelerin hesaplandığı alan noktalarına bölünmesi için de kullanılır. En küçük ızgara aralığı olarak _AG_'nin yarısı kullanılır.
+
+_AG_ parametresi, ilgilenilen en küçük boyuta eşit olarak ayarlanmalıdır. Makul doğrulukta sonuçlar elde etmek için _AG_, üretim panosu veya topuk genişliğinin yaklaşık dörtte biri olarak ayarlanmalıdır. Örneğin kullanıcı 2 m genişliğindeki bir topuk boyunca gerilme dağılımını görmek istiyorsa, _AG_ için 0.5 değeri doğru konturlama için yeterli sayıda alan noktası sağlar.
+
+Koordinat konumlarını belirtmek için kullanılan birimlerin aynısı kullanılmalıdır (örneğin metre veya fit).
+
+Daha yüksek doğruluğun gerektiği problemler dışında tüm problemler için _DOL_ değerinin 1.0 olması önerilir. 1.0 değeriyle %10-20 hata beklenebilir. 2.0 değeri %5-10 hata sağlamalıdır. 4.0 değeri %2'den az hata sağlamalıdır.
+
+_DOL_ için daha yüksek değerler daha fazla eleman oluşturulmasına yol açsa da, daha yüksek doğruluk elde etmek için bu gereklidir.
+
+_DOL_, ızgaraların ve blok yüzeylerinin nasıl bölüneceğini kontrol eder. Bu parametre _AG_ ile birlikte, sonuçlarda gereken ayrıntı düzeyindeki doğruluğu kontrol etmek için kullanılır.
+
+_AG_, ilgilenilen boyutu yansıtacak şekilde seçilmelidir. Örneğin gerilme dağılımının ayrıntıları yalnızca yüzeydeki kazılara bir metre mesafeye kadar gerekiyorsa, _AG_ bir metreye eşit olarak ayarlanmalıdır.
+
+![Figure from page 66](/images/page-66-img-1.png)
+
+Alan noktası aralığı ve eleman kenar uzunluğu _Lgrid_, belirtilen _DOL_ oranından belirlenir. _Dgrid_, verilen bir elemandan en yakın ızgaraya olan en küçük uzaklık olarak belirlenir. _Lgrid_, _DOL_ oranından
+
+_Lgrid_ = _Dgrid_ / _DOL_
+
+şeklinde hesaplanabildiğinden ve _Lgrid_ değeri _AG_ değerinden küçük olamayacağından, _DOL_ için küçük değerler yalnızca ızgaraların üretim panolarına yakın geçtiği konumların yakınında küçük elemanlar ve küçük ızgara aralıkları oluşturur. Bu bölgelerden uzaklaşıldıkça eleman boyutu çok hızlı artar.
+
+![Figure from page 67](/images/page-67-img-1.png)
+
+_DOL_ = 1
+
+![Figure from page 67](/images/page-67-img-1.png)
+
+_DOL_ = 2
+
+![Figure from page 67](/images/page-67-img-5.png)
+
+_DOL_ = 1
+
+![Figure from page 68](/images/page-68-img-1.png)
+
+#### _DOL_ = 2
+
+_DOL_ için küçük değerler (bir veya daha az), yalnızca ızgaranın bloğu kestiği veya bloğa çok yakın geçtiği konumların yakınında küçük alan noktası aralıkları ve küçük elemanlar oluşturur. Bu bölgelerden daha da uzaklaşıldıkça alan noktası aralığı ve eleman kenar uzunluğu çok hızlı artar. _DOL_ için daha büyük değerler (iki veya daha fazla), alan noktası aralığının ve eleman kenar uzunluğunun küçük tutulduğu mesafeyi artırır.
+
+#### HATA
+
+![Figure from page 68](/images/page-68-img-5.png)
+
+Sonuç doğruluğu doğrudan _DOL_ değerinin büyüklüğüyle ilişkilidir. _DOL_ bire yakın olduğunda hatalar yaklaşık %10-20 ile, ikiye yakın olduğunda %5-10 ile sınırlıdır. Bu değerler yalnızca yaklaşıktır; bu nedenle yüksek doğruluğun gerektiği problemlerde _DOL_ için dörde yakın değerlerin kullanılması önerilir. Düşük doğruluğun yeterli olduğu problemlerde _DOL_ değerinin bire yakın olması yeterlidir. _DOL_ değerinin birden küçük ayarlanması önerilmez.
+
+_DOL_ için büyük değerlerin ve _AG_ için küçük değerlerin eleman sayısını ve çalışma sürelerini artırdığını, ancak daha yüksek doğruluk sağladığını unutmayın.
+
+Özetle _AG_, ilgilenilen çözünürlüğe (üretim panosu genişliğinin bir kesrine) ayarlanmalıdır. _DOL_, kaba analiz sonuçları için 1, ayrıntılı analiz sonuçları için 2 ve çok yüksek doğruluk gerektiğinde 4 olarak ayarlanmalıdır.
+
+Ayrıklaştırma sırasında Map3D, belirtilen _DOL_ oranını tüm elemanlar ve ızgaralar için sağlamaya çalışır. Ayrıklaştırma yapılırken herhangi bir blok veya plaka kenarının bölünebileceği en fazla sınır elemanı sayısı 256'dır. Herhangi bir ızgara kenarının bölünebileceği en fazla alan noktası sayısı da 256'dır. Bu bölme sayısına ulaşıldığı hâlde belirtilen _DOL_ oranı hâlâ sağlanamamışsa Map3D, kullanıcıya bloğu, plakayı veya ızgarayı daha küçük parçalara bölmesini bildiren bir uyarı iletisi verir.
+
+Ayrıklaştırma tamamlandıktan sonra _Dgrid_ uzaklığı, model yüzeylerinde aşağıdaki komutla çizilebilir:
+
+Plot > Miscellaneous > Dgird Distance to nearest grid on surfaces
+
+veya ızgaralarda aşağıdaki komutla çizilebilir:
+
+Plot > Miscellaneous > Dgrid Distance to nearest element on grids
+
+_Dgrid_ / _Lgrid_ oranı, model yüzeylerinde aşağıdaki komutla çizilebilir:
+
+Plot > Miscellaneous > Dgrid/Lgrid _DOL_ ratio on surfaces
+
+veya ızgaralarda aşağıdaki komutla çizilebilir:
+
+Plot > Miscellaneous > Dgrid/Lgrid _DOL_ ratio on grids
+
+İstenirse bu davranış, her ızgara için en büyük genişlik belirtilerek ızgara bazında geçersiz kılınabilir:
+
+CAD > Edit > Entity Properties > Maximum Width
+
+#### _DOR_ - Eleman en-boy oranı
+
+_DOR_, en büyük eleman en-boy oranını kontrol eder. Bir elemanın kenar uzunluklarının oranının _DOR_ değerini aştığı belirlenirse, o eleman bölünür. Önerilen _DOR_ değeri 5'tir. Düzensiz sonuçlar saptanırsa _DOR_ değeri 2'ye düşürülmelidir. _DOR_ için küçük değerlerin daha fazla eleman ve daha uzun çalışma sürelerine yol açtığını, ancak daha yüksek doğruluk sağladığını unutmayın.
+
+Ayrıklaştırma sırasında Map3D, belirtilen _DOR_ oranını tüm elemanlar için sağlamaya çalışır. Ayrıklaştırma yapılırken herhangi bir blok veya plaka kenarının bölünebileceği en fazla sınır elemanı sayısı 256'dır. Bu bölme sayısına ulaşıldığı hâlde belirtilen _DOR_ oranı hâlâ sağlanamamışsa Map3D, kullanıcıya bloğu veya plakayı daha küçük parçalara bölmesini bildiren bir uyarı iletisi verir.
+
+#### _DOC_ - Matris kümeleme
+
+Matris oluşturulurken, blok ve DD düzlemi grupları arasındaki _Delem_ uzaklığı, bunların hesaplama ve depolama amacıyla kümelenip kümelenemeyeceğini belirlemek için incelenir. Kümeleme miktarı, kenar uzunluğu _Lelem_ olan bir bölgeye kaç elemanın sığabileceğine bağlıdır; _Lelem_ aşağıdaki bağıntıdan belirlenir.
+
+#### _Lelem_ = _Delem_ / _DOC_
+
+Daha yüksek doğruluğun gerektiği problemler dışında tüm problemler için _DOC_ değerinin 1.0 olması önerilir. 1.0 değeriyle %10-20 hata beklenebilir. 2.0 değeri %5-10 hata sağlamalıdır. 4.0 değeri %5'ten az hata sağlamalıdır.
+
+_DOC_ için daha yüksek değerler daha büyük problem boyutlarına yol açsa da, daha yüksek doğruluk elde etmek için bu gereklidir.
+
+![Figure from page 70](/images/page-70-img-3.png)
+
+_DOC_, matris oluşturulurken elemanların nasıl kümeleneceğini kontrol eder. Birleşik kenar uzunluğu _Lelem_ olan elemanlar, etkilenen elemana olan _Delem_ uzaklığı gereken _DOC_ oranını aştığında kümelenir. Üretim panoları arasındaki uzaklıklar büyükse çok sayıda eleman kümelenebilir.
+
+_DOC_ için küçük değerler (bir veya daha az) en fazla kümelemeyi sağlar; ancak kazı yüzeylerine yakın gerilmelerin doğruluğu bozulur ve matris koşullandırması zayıflar. _DOC_ için daha büyük değerler (iki veya daha fazla) daha az kümeleme sağlar, ancak doğruluk ve iyi matris koşullandırması korunur.
+
+_DOC_, kaba analiz sonuçları için 1, ayrıntılı analiz sonuçları için 2 ve çok yüksek doğruluk gerektiğinde 4 olarak ayarlanmalıdır. _DOC_ için büyük değerlerin matris boyutunu ve çalışma sürelerini artırdığını, ancak daha yüksek doğruluk sağladığını unutmayın.
+
+#### _DOE_ - Eleman kümeleme
+
+Alan noktalarının hesaplanması (yani ızgara oluşturulması) sırasında, bu noktalar ile blok ve DD düzlemi grupları arasındaki _Dgrid_ uzaklığı, bu grupların hesaplama amacıyla kümelenip kümelenemeyeceğini belirlemek için incelenir. Kümeleme miktarı, kenar uzunluğu _Lgrid_ olan bir bölgeye kaç elemanın sığabileceğine bağlıdır; _Lgrid_ aşağıdaki bağıntıdan belirlenir.
+
+#### _Lgrid_ = _Dgrid_ / _DOE_
+
+Daha yüksek doğruluğun gerektiği problemler dışında tüm problemler için _DOE_ değerinin 2.0 olması önerilir. 2.0 değeriyle %10-20 hata beklenebilir. 4.0 değeri %5-10 hata sağlamalıdır. 8.0 değeri %5'ten az hata sağlamalıdır.
+
+_DOE_ için daha yüksek değerler analiz sürelerini uzatsa da, daha yüksek doğruluk elde etmek için bu gereklidir.
+
+_DOE_, alan noktası hesaplamaları sırasında elemanların nasıl kümeleneceğini kontrol eder. Birleşik kenar uzunluğu _Lgrid_ olan elemanlar, alan noktasına olan _Dgrid_ uzaklığı gereken _DOE_ oranını aştığında kümelenir. _DOE_ için küçük değerler (iki veya daha az) en fazla kümelemeyi sağlar; ancak kazı yüzeylerine yakın gerilme dağılımlarının doğruluğu bozulur ve dağılımlar düzensiz hâle gelir. _DOE_ için daha büyük değerler (dört veya daha fazla) daha az kümeleme sağlar, ancak doğruluk ve düzgün gerilme dağılımları güvence altına alınır.
+
+_DOE_, kaba analiz sonuçları için 2, ayrıntılı analiz sonuçları için 4 ve çok yüksek doğruluk gerektiğinde 8 olarak ayarlanmalıdır. _DOE_ için büyük değerlerin matris boyutunu ve çalışma sürelerini artırdığını, ancak daha yüksek doğruluk sağladığını unutmayın.
+
+#### _DOG_ - Izgara kümeleme
+
+Alan noktalarının hesaplanması (yani ızgara oluşturulması) sırasında, bu noktalar ile blok ve DD düzlemi grupları arasındaki _Dgrid_ uzaklığı, bu alan noktalarının hesaplama amacıyla kümelenip kümelenemeyeceğini belirlemek için incelenir. Kümeleme miktarı, kenar uzunluğu _Lgrid_ olan bir bölgeye kaç alan noktasının sığabileceğine bağlıdır; _Lgrid_ aşağıdaki bağıntıdan belirlenir.
+
+_Lgrid_ = _Dgrid_ / _DOG_
+
+Daha yüksek doğruluğun gerektiği problemler dışında tüm problemler için _DOG_ değerinin 2.0 olması önerilir. 2.0 değeriyle %10-20 hata beklenebilir. 4.0 değeri %5-10 hata sağlamalıdır. 8.0 değeri %5'ten az hata sağlamalıdır.
+
+_DOG_ için daha yüksek değerler analiz sürelerini uzatsa da, daha yüksek doğruluk elde etmek için bu gereklidir.
+
+_DOG_, alan noktası hesaplamaları sırasında alan noktalarının nasıl kümeleneceğini kontrol eder. Birleşik aralık uzunluğu _Lgrid_ olan alan noktaları, etkileyen elemana olan _DOG_ uzaklığı gereken _DOG_ oranını aştığında kümelenir. _DOG_ için küçük değerler (iki veya daha az) en fazla kümelemeyi sağlar; ancak kazı yüzeylerine yakın gerilme dağılımlarının doğruluğu bozulur ve dağılımlar düzensiz hâle gelir. _DOG_ için daha büyük değerler (dört veya daha fazla) daha az kümeleme sağlar, ancak doğruluk ve düzgün gerilme dağılımları güvence altına alınır.
+
+_DOG_, kaba analiz sonuçları için 2, ayrıntılı analiz sonuçları için 4 ve çok yüksek doğruluk gerektiğinde 8 olarak ayarlanmalıdır. _DOG_ için büyük değerlerin matris boyutunu ve çalışma sürelerini artırdığını, ancak daha yüksek doğruluk sağladığını unutmayın.

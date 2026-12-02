@@ -31,7 +31,7 @@ def _trim_lead(path):
     return lead, ' '.join(parts)
 
 
-def protect(text, keep_terms=(), subst=None):
+def protect(text, keep_terms=(), subst=None, upper=None):
     """Return (tokenised_text, mapping). `subst` maps an English term to its fixed target-language term."""
     mapping = []
 
@@ -56,7 +56,8 @@ def protect(text, keep_terms=(), subst=None):
     for term, target in sorted((subst or {}).items(), key=lambda kv: -len(kv[0])):
         def sub(m, target=target):
             first = m.group(0)[0]
-            mapping.append(target[0].upper() + target[1:] if first.isupper() and target[0].islower() else target)
+            up = upper or str.upper
+            mapping.append(up(target[0]) + target[1:] if first.isupper() and target[0].islower() else target)
             return TOKEN.format(len(mapping) - 1)
         text = re.sub(rf'(?<![\w\u27e6])({re.escape(term)})(?:s|es)?(?![\w\u27e7])', sub, text, flags=re.I)
     return text, mapping

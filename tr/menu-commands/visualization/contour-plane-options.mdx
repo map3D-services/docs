@@ -1,0 +1,121 @@
+---
+title: "Kontur düzlemi seçenekleri"
+---
+
+Görselleştirme noktası verilerinin konturlanması için kullanılan düzlemin ayarlanmasını sağlar (bkz. Visualization).
+
+![Figure from page 469](/images/page-469-img-3.png)
+
+**X-centre** – kontur düzleminin merkezinin x koordinatı değeri.
+
+**Y-centre** – kontur düzleminin merkezinin y koordinatı değeri. **Z-centre** – kontur düzleminin merkezinin z koordinatı değeri. **Dip of plane** – kontur düzleminin eğimi.
+
+**Dip direction** – kontur düzleminin eğim yönü.
+
+**Dip of normal** – kontur düzlemine dik doğrunun (normalin) eğimi (bu değer, düzlemin eğiminden 90° farklıdır).
+
+**Pick Normal** - bir yüzeyin etkileşimli olarak seçilmesini sağlayan imleci etkinleştirir. Kontur düzleminin merkezi, eğimi ve eğim yönü, seçilen yüzeye paralel olacak şekilde ayarlanır.
+
+**Copy from Grid#** – konum ve yönelim parametrelerini bir model ızgara düzleminden kopyalar. **Linear regression** – tüm noktaların düzleme olan normal
+
+uzaklığını en aza indirerek sismik verilerden geçen en uygun düzlemi bulur.
+
+**Make Grid** – kontur düzleminden bir model ızgara düzlemi oluşturur.
+
+**Make Map3Di file** – konturlanan verilerden, bir **Map3Di** analizinde sismik yükleme için kullanılacak bir veri dosyası oluşturur (ayrıntılar aşağıdadır).
+
+#### Kontur düzlemi seçenekleri
+
+**Num in voxel** – her voxel içindeki noktaların sayısı konturlanır. **Sum in voxel** – voxel içinde bulunan tüm noktaların çizim denklemi değerlerinin toplamı konturlanır.
+
+**Sum/Num in voxel** – bu iki değerin bölümü konturlanır.
+
+![Figure from page 470](/images/page-470-img-3.png)
+
+![Figure from page 470](/images/page-470-img-4.png)
+
+- **Grid spacing** – sismik verilerin konturlanmasında kullanılan ızgara aralığı. Voxel her ızgara köşesinde merkezlendiğinden, bu parametre voxellerin yoğunluğunu denetler. Izgara aralığı voxel genişliğinden küçükse bitişik voxellerin çakışacağına dikkat edin.
+
+**Voxel width** – voxel genişliği, ızgara düzleminin kenarlarına paralel olarak ölçülür.
+
+**Voxel height** – voxel yüksekliği, ızgara düzlemine dik olarak ölçülür. Bu, kullanıcının
+
+konturlamaya dahil edilecek verilerin ızgara düzlemine olan uzaklığını sınırlamasına olanak tanır.
+
+**Outlines** – gerçek voxel anahatlarını çizer.
+
+- **Persist** – işaretlendiğinde, model yeniden yönlendirildiğinde, ötelendiğinde veya yakınlaştırıldığında noktalar her seferinde yeniden çizilir. Büyük modellerde bu işlem zaman alabileceğinden bu seçenek her zaman istenmeyebilir.
+
+**Translucent** - noktaları yarı saydam küreler olarak çizer.
+
+**Zero Contour** - işareti kaldırıldığında, en küçük kontur aralığının altındaki konturlar çizilmez. Bu
+
+özellik, yalnızca kontur aralığının üst kısmının önemli olduğu durumlarda konturları görüntülemek için kullanışlıdır. **Range** – yarıçap ölçekleme ve konturlama için en küçük, en büyük ve aralık değerlerini belirtir.
+
+- Plot, çizimi yeniden oluşturur. Bu düğme, View Toolbar (Tools > View Toolbar Configure) veya Contour Toolbar (Tools > Contour Toolbar Configure) üzerine yerleştirilebilir.
+
+#### Doğrusal regresyon
+
+Doğrusal regresyon, en küçük **_rms_** değerine (kök ortalama kare, yani tüm noktaların uydurulan düzleme olan ortalama uzaklığı) sahip düzlem bulunarak gerçekleştirilir.
+
+Korelasyon katsayısına ilişkin standart kuram, bu durumda uyumun iyiliğinin ölçüsü olarak uygun değildir. Bunun nedeni, "değişkenler arasındaki ilişkinin derecesinin ölçüsü" ile ilgilenmememiz, bunun yerine uydurulan düzlemin verilerimizi ne kadar iyi temsil ettiğinin ölçüsünü istememizdir. Tüm veriler tek bir yatay düzlemde yer alıyorsa mükemmel bir düzlem uyumu elde ettiğimize dikkat edin. Ancak tanım gereği korelasyon sıfırdır
+
+(dolayısıyla korelasyon katsayısı sıfıra eşittir), çünkü z değeri x veya y değerlerine bağlı değildir. İstediğimiz bu değildir.
+
+Burada, değişim katsayısına benzer bir parametre (değişkenliğin ölçüsünün büyüklüğe bölünmesi) tanımlanır. **_Cv_**, **_rms_** değerinin (tüm noktaların uydurulan düzleme olan ortalama uzaklığı) tüm noktaların ağırlık merkezine olan ortalama uzaklığına bölünmesiyle tanımlanır. Bu, düzlemin verileri ne kadar iyi temsil ettiğinin ölçüsüdür. Bu oran genellikle yüzde olarak ifade edilir. Bu şekilde tanımlandığında rastgele veriler **Cv** =%100 (%100 değişkenlik) verir. Mükemmel bir uyum **_Cv_** =0 (%0 değişkenlik) verir. **_Cv_** değerinin %100'ü aşabileceğine dikkat edin. Bu parametreyi, düzlem etrafındaki değişkenliğin veri kümesinin fiziksel genişliğine bölünmesiyle elde edilen oran olarak düşünebilirsiniz.
+
+Bu, standart sapmanın ortalamaya bölünmesi olan değişim katsayısının resmi tanımına çok benzer. Çoğu jeolojik malzemenin özellikleri, **_Cv_** değeri %20 ila %30 mertebesinde olacak şekildedir. **_Cv_**, şu bağıntı kullanılarak eşdeğer bir korelasyon katsayısına dönüştürülebilir
+
+**_r_ = (1-** **_Cv_ ²)**<sup>**½**</sup>
+
+ancak bu gerçekte kullanılması gereken doğru parametre değildir ve **_Cv_** değerinin 1'i aştığı durumlarda tanım açısından sorunlar vardır.
+
+Veriler çizildiğinde, geçerli düzlem için hem **rms** hem de **_Cv_** görüntülenir.
+
+#### Map3Di dosyası oluşturma
+
+Bir Map3Di yükleme dosyası oluşturmak için, sismisitenin işaret ettiği kayma yer değiştirmesi dağılımının (ride) belirlenmesi gerekir. Bu, burada özetlenen çeşitli varsayımları gerektirir (bkz. A. McGarr, "Some Applications of Seismic Source Mechanism Studies to Assessing Underground Hazard", Proc. 1st International Symposium on Rockbursts and Seismicity in Mines, SAIMM, Johannesburg, 1984, pp. 199-208 ve Hoffman, G, R. Sewjee and G. van Aswegan, "First steps in the integration of numerical modelling and seismic monitoring", 5th International Symposium on Rockburst and Seismicity in Mines, SAIMM, Johannesburg, 2000, pp. 397-404.):
+
+1) Bir kayma modelinin varsayılması. Burada eliptik çatlak modeli (Brune) veya sünme nedeniyle kenarları yumuşak olan bir pürüz (asperity) modeli (Walsh, J.J. and J. Waterson, "Distribution of cumulative displacements and seismic slip on a single normal fault surface", J. Struct. Geol., V. 9, 1987, pp. 1039-1046) dikkate alınabilir. Kullanıcının alternatif bir şekil tanımlamanın bir yolu yoksa genellikle dairesel (madeni para biçimli) bir şekil kullanılır.
+
+2) Ortalama kayma değeri, sismik moment **_Mo_ =** m **_AD_** ifadesinden belirlenebilir; burada m rijitlik modülü, **_A_** kaynak alanı (kaynak yarıçapından belirlenir) ve **_D_** fay boyunca ortalama kaymadır. Bu değer, "Seismic Strain Drop" değerinden de belirlenebilir.
+
+3) Kayma yüzeyi yarıçapı, Brune yarıçapından, kayma dalgası hızı ve köşe frekansı **_fo_** kullanılarak tahmin edilebilir. Pürüz modeli için, yarıçap **_a_ = 2.34** b **/(2** p **_fo_ )** ile verilir; burada b kayma dalgası hızıdır ve "Apparent Volume" yarıçapından belirlenen değerin kullanılması muhtemelen daha uygundur.
+
+4) Kaymanın yönelimi, varsa sismik moment tensöründen veya modellemeden elde edilen gerilme durumundan belirlenebilir.
+
+Bu 4 maddeden, sismik olayın işaret ettiği kayma profili belirlenebilir.
+
+Eliptik bir profil için kayma yer değiştirmesi (ride) dağılımı şu şekilde verilir
+
+**1.50** **_D_ (1-** **_r_ ²/** **_a_ ²)**<sup>**½**</sup>
+
+Pürüz profili için kayma yer değiştirmesi (ride) dağılımı şu şekilde verilir
+
+#### 2.89 _D_ (1- _r_ / _a_ )(1+2 _r_ / _a_ -3 _r_ ²/ _a_ ²)<sup>½</sup>
+
+Map3Di için bir sismik yükleme dosyası şu şekilde oluşturulabilir:
+
+- 1) Bir dizi nokta olarak bir sismik veri dosyası oluşturun:
+
+**x1 y1 z1 f1 f2 … x2 y2 z2 f1 f2 … x3 y3 z3 f1 f2 … ...**
+
+burada **xi yi zi** her noktanın koordinatlarını, **f1** ortalama kayma **_D_** değerini ve **f2** kaynak yarıçapı **_a_** değerini gösterir.
+
+- 2) Visualization rutinini kullanarak, eliptik bir profil için çizim denklemini şu şekilde belirtin
+
+   - **1.50*f1*sqrt(1-rip^2/f2^2)**
+
+Pürüz profili için şunu kullanın
+
+#### 2.89*f1*(1-rip/f2)*sqrt(1+2*rip/f2-3*rip^2/f2^2)
+
+3) İstediğiniz düzlemi ve ızgara aralığını seçin, istenen voxel yüksekliğini ve genişliğini ayarlayın. Voxel yüksekliği, düzlem dışındaki olayları ayıklamak için kullanılabilir. Kayma yer değiştirmesini (ride) etkilenen tüm voxellere dağıtmak için, voxel genişliğini istenen en büyük olay yarıçapına eşit seçmek önemlidir.
+
+- 4) Plotting Options değerini "Sum in Voxel" olarak ayarlayın ve Plot düğmesini kullanın.
+
+- 5) Make Map3Di file düğmesini kullanın.
+
+- 6) CAD > Properties > Map3Di Setup kullanarak Map3Di dosyasını görüntüleyin ve f2 parametresini inceleyin.
+
+Veri biçimi hakkında ayrıntılar için **CAD > Properties > Map3Di** bölümüne bakın.

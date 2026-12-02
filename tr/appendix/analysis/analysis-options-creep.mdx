@@ -1,0 +1,45 @@
+---
+title: "Analiz > Seçenekler > Sünme"
+---
+
+Elasto-visko-plastik sünme analizi yapar.
+
+![Figure from page 485](/images/page-485-img-3.png)
+
+Bu özellik yalnızca doğrusal olmayan analizlerde (Map3D Non-Linear'daki 3D FF blokları ve Map3D Fault-Slip'teki DD düzlemleri) kullanılır. Sünme modeli, doğrusal olmayan deformasyonları sönümlemek için basit bir teknik olarak kullanılabilir veya bu sünme seçeneği etkinleştirilirse zamana bağlı gerçek sünme benzetimi için kullanılabilir.
+
+Her sünme adımında, tüm yenilen elemanlardaki (gerilmenin dayanımı aştığı elemanlar) gerilme durumu, dayanım artı sünme direnci olarak hesaplanır. Bu, her yenilen eleman üzerindeki plastik sünme artışının büyüklüğünü Deplastic sınırlar
+
+s = _Strength_ + _C_ Deplastic /D _t_
+
+_C_ = _G_ D _t_
+
+Burada sünme direnci, sünme katsayısı _C_ ile plastik birim şekil değiştirme hızı Deplastic /D _t_ çarpımı olarak belirlenir. Kullanıcının hem sünme katsayısını _C_ hem de zaman adımı büyüklüğünü D _t_ seçmesi, ardından bunların oranını viskoz modül _G_ olarak belirtmesi gerektiğine dikkat edin. Sünme artışının gerilmeye s katkısı, şu şekilde verilen aşırı gerilmedir
+
+Ds  = _C_ Deplastic /D _t_
+
+Tüm yenilen elemanlar için maksimum aşırı gerilme Plot > Surface Components > Ferr ile gösterilir
+
+Bu sünme seçeneği etkinleştirilirse Map3D her üretim adımı için yalnızca bir sünme artışı yürütür. Dolayısıyla geçen süre, geçerli zaman adımı numarası _is_ (Analysis Dialogue) ile kullanıcı tarafından tanımlanan zaman adımı büyüklüğü D _t_ çarpımı olarak belirlenebilir.
+
+Toplam Geçen Süre = _is_ D _t_
+
+Kullanıcı, modelin kontrollü sayıda adım boyunca sünmesine izin vermek için, yeni bir üretim eklemeden birkaç üretim adımını tekrarlamak isteyebilir.
+
+Bu sünme seçeneği etkinleştirilmezse Map3D, bir sonraki üretim adımına geçmeden önce _fer_ değerini _STOL_ gerilme toleransının altına düşürmek için gereken sayıda sünme artışı yürütür.
+
+Her iki durumda da birikmiş plastik birim şekil değiştirme eplastic, tüm sünme adımlarındaki plastik sünme artışlarının Deplastic toplamı olarak belirlenir.
+
+İlgili Konular:
+
+Plot > Surface Components > DTs Excess Shear Stress
+
+Plot > Surface Components > DEs Incremental Shear Strain
+
+Plot > Surface Components > Ts Shear Stress
+
+Plot > Surface Components > Es Shear Strain
+
+Bu işlev, Map3D BEM analizi yürütülmeden önce işaretlenmelidir
+
+Analysis > BEM Analysis

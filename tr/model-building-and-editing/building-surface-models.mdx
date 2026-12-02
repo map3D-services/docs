@@ -1,0 +1,47 @@
+---
+title: "Yüzey modelleri oluşturma"
+---
+
+![Figure from page 43](/images/page-43-img-6.png)
+
+Modeller, tek tek yüzey yamalarından oluşturulabilir.
+
+CAD > Build > Block
+
+#### CAD > Build > DD Loop
+
+Bunlar, düzlemsel olması gerekmeyen 3 veya 4 kenarlı çokgenlerle tanımlanır. Köşeler saat yönünde veya saat yönünün tersine girilebilir. 3 kenarlı şekilleri ve kamaları tanımlamak için köşelerden herhangi biri tekrarlanabilir.
+
+![Figure from page 44](/images/page-44-img-1.png)
+
+Yüzey yamaları, istenirse kazı yüzeyleri ve karmaşık cevher anahatları oluşturmak için de kullanılabilir.
+
+#### CAD > Build > FF Loop
+
+rutini, karmaşık as-built yerleşimlerini kolaylıkla oluşturmanıza yardımcı olabilir. Rutin, birden çok seviye planı veya kesit üzerinden iz sürerek ve ardından bunları otomatik olarak birbirine bağlayarak çalışır.
+
+Bu yaklaşım, özellikle kesin şeklin iyi bilindiği yapıların as-built modellerini oluşturmaya çalışırken çoğunlukla en iyi yaklaşımdır. Bu yaklaşım, gerilme yığılmalarının ve yerel duraysızlıkların değerlendirilmesinin öncelikli olduğu birçok inşaat mühendisliği türü yapının çok ayrıntılı analizi için kullanışlıdır.
+
+Bu şekiller, Map3D'ye yerleşik CAD işlevleri kullanılarak oluşturulabilir veya diğer CAD paketlerinden aşağıdaki biçimlerden biriyle içe aktarılabilir:
+
+- AutoCAD-DXF biçimi. Bu, ".DXF" uzantılı yaygın bir çizim değişim dosyasıdır.
+
+- Point dosya biçimi, ".PNT" uzantılı evrensel bir ASCII veri dosyasıdır.
+
+Basit şekiller için bile bu oluşturma yöntemi hızla kontrolden çıkabilir. Birlikte ele alındığında dikişsiz, çakışmayan ve sürekli bir kabuk oluşturan bir dizi yüzey yaması oluşturmak gerektiğinden, boşluk veya delik bırakılamaz.
+
+Modeller bu şekilde oluşturulduğunda Map3D, kapalı yüzeylerin oluşup oluşmadığını denetler
+
+#### Analysis > Options > Closure
+
+Ayrıca, tüm yüzeyler pozitif hacim oluşturmalarını sağlamak üzere tutarlı bir şekilde yeniden numaralandırılır
+
+#### Analysis > Options > Renumber
+
+Bu yeniden numaralandırma, yüzeyler kapalı değilse, yani eksik kısımlar nedeniyle kazıda delikler varsa başarısız olabilir.
+
+![Figure from page 45](/images/page-45-img-2.png)
+
+Diğer analiz programlarından (izoparametrik sınır elemanı yöntemleri ile sonlu elemanlar ve sonlu farklar yöntemleri) farklı olarak, bu plakaların ortak köşe noktalarını paylaşması gerekmez. Boşluk bulunmadığı sürece kullanıcılar, kenarlarının ortasında alt bölümlemeler bulunan elemanlar tanımlamakta serbesttir. Modeller bu yüzey modelleme tekniğiyle oluşturulabilse de, daha kolay ve daha güvenilir bir teknik katı modellemeyi kullanmaktır
+
+Building Models Out of Blocks

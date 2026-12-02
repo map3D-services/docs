@@ -1,0 +1,43 @@
+---
+title: "Alternatif malzeme bölgeleri oluşturma"
+---
+
+Birden çok malzeme kullanan modeller, normal kazı türü modellerle benzer ilkeler kullanılarak oluşturulur. Bir bloğun içi kazılmış olarak (yani sıfır malzeme koduyla) tanımlanmak yerine, bloğun içinde bulunan malzemenin numarası belirtilir.
+
+Varsayılan olarak ana malzeme 1 numaralı malzemedir. Farklı bir özellik kümesine (başlangıç gerilmesi, elastik davranış veya dayanım) sahip her bölge, tıpkı bir kazının tanımlanacağı gibi sanal kuvvet türü sınır elemanları kullanılarak tanımlanmalıdır. Bu bloklara sıfır (yüzey gerilmelerinin sıfır olduğunu belirtmek için) veya negatif bir malzeme kodu numarası (belirli bir gerilme durumunu belirtmek için) atanmak yerine, her blok grubuyla ilişkilendirilecek özellikleri belirtmek için pozitif bir malzeme kodu numarası atanır.
+
+Karmaşık kazı şekillerinin, aynı blok numarasına sahip birkaç bloğun istenen şekli oluşturacak biçimde birleştirilmesiyle oluşturulduğunu hatırlayın. Aynı şekilde, her biri farklı bir malzeme özellikleri kümesine sahip ayrı bölgeler de, aynı blok numarasına sahip birçok bloktan istenen şekil oluşturularak meydana getirilir.
+
+Burada önemli bir husus, farklı blok numaralarına sahip blok grupları arasındaki tüm yüzeyler veritabanında tutulacağından, mümkün olduğunca az sayıda blok numarası kullanılması gerektiğidir.
+
+2 veya daha yüksek malzeme numarası atanacak (yani ana malzemeden farklı bir malzeme numarasına sahip) bölgeleri tanımlamanın iki yöntemi vardır.
+
+![Figure from page 47](/images/page-47-img-4.png)
+
+İlk yöntemde, farklı malzeme numaralarına sahip bölgeler, tam olarak kazılar gibi görünen bloklardan oluşturulur.
+
+Bu teknik, örneğin kazıların çevresindeki düşük modüllü bölgelerin ayrıntılarını tanımlamak için kullanışlıdır. Bu aynı zamanda, rijit daykler veya patlatma hasarına uğramış topuklar gibi yalıtılmış özellikleri tanımlamanın en iyi yöntemidir.
+
+![Figure from page 47](/images/page-47-img-7.png)
+
+Bölgeleri tanımlamanın ikinci yöntemi, tüm kazı sisteminin (veya bir kısmının) örneğin cevher zonunu tanımlayan bir blok kümesiyle sarıldığı daha global bir yaklaşımdır. Bir zarfın bir başkasıyla (yani soğan kabuğu gibi) çevrelenmesine ve zarfların çakışmasına izin verilir. Örneğin galerilerin cevher zonunu geçerek ana kaya kütlesine uzanmasına izin verilir. Gerekli kesişimleri Map3D oluşturur.
+
+Bu iki yöntem aynı anda kullanılabilir. İkinci yöntemi kullanarak global bir bölgeyi tanımlayan bloklar kullanılabilir. Bu bloklar, birinci yöntemle tanımlanan diğer kazıları tamamen veya yalnızca kısmen sarabilir.
+
+![Figure from page 48](/images/page-48-img-2.png)
+
+Birden çok malzeme bölgesi tanımlanırken kesinlikle uyulması gereken tek husus, yüksek malzeme numaralarının düşük malzeme numaralarına göre öncelikli olduğu kuraldır. Bu kural, bir fayın bir dayk ile kesişmesi gibi iki farklı özelliğin kesişimi ele alınırken ortaya çıkan belirsizliği gidermek için benimsenmiştir. Bir fay ile bir dayk kesiştiğinde, fayın dayk boyunca mı yoksa daykin fay boyunca mı devam ettiğinin varsayılacağı açık değildir. Başka bir örnek, bir daykin bir cevher zonuyla kesişmesidir. Daykin sürekli olduğu ve cevheri kestiği mi, yoksa cevherin sürekli olduğu ve daykı kestiği mi varsayılmalıdır.
+
+Bu durumların her ikisinde de sürekli olan, daha yüksek malzeme numarası atanan özelliktir. Faya 4, dayka 3 ve cevhere 2 numaralı malzeme atanmışsa fay baştan sona devam eder. En yüksek malzeme numarasına sahip olduğundan fay, cevher ve dayk boyunca süreklidir, ancak elbette kazılar boyunca değildir. Cevher en düşük malzeme numarasına sahip olduğundan daykı kesmez, bunun yerine dayk cevheri keser.
+
+Hangi malzemenin diğer malzemeleri kestiğini belirlemeye yardımcı olmak için aşağıdaki gizleme işlevlerini kullanabilirsiniz:
+
+#### View > Hide > Solids
+
+#### View > Hide > Unused
+
+Aynı anda en fazla beş özelliğin kesişimini (yani beş farklı blok numarasına sahip blokların kesişimini) destekleyen mantık yerleşik olarak bulunmaktadır. Sınırsız sayıda blok kesişebilir, ancak aynı konumda en fazla beş blok kesişebilir. Bu, örneğin temasın her iki yanında kazılar bulunan ve temas boyunca bir fay uzanan çok katmanlı cevher zonlarının tanımlanmasına olanak tanır. Map3D, diğer bloklar içinde kısmen veya tamamen yer alan blokları ve diğer bloklara bitişik blokları otomatik olarak algılar; böylece herhangi bir analizde farklı malzeme türlerine sahip, pratik olarak sınırsız sayıda bölgenin ele alınmasına izin verilir.
+
+Kazı geometrisini grafik modunda görüntülerken kullanıcı fare imlecini ilgilenilen bir bloğun üzerine getirebilir. Bir fare düğmesine basıldığında blok numarası ve blok adı görüntülenir. Ayrıca o bloğa atanan malzeme kodu ile bu blok yüzeyine bitişik veya onu saran bölgenin malzeme kodu da görüntülenir. Örneğin ana malzemeye bitişik blok yüzeyleri için "adjacent material code" bir olur (1 numaralı malzemenin ana kaya kütlesini temsil ettiğini hatırlayın). Blok yüzeyi, 2 malzeme kodu atanmış bir kazıya bitişikse "adjacent material code" 2 olur.
+
+Analiz sırasında sonuçlar alan noktası ızgaraları üzerinde üretilir. Map3D, ızgara noktalarının kazıların içinde mi yoksa farklı malzeme özelliklerine sahip bölgelerde mi bulunduğunu otomatik olarak algılar. Kontur sonuçları görüntülenirken kullanıcı fare imlecini ilgilenilen alan noktasının üzerine getirebilir. Bir fare düğmesine basıldığında, o alan noktasının bulunduğu bölgeye atanan malzeme kodu; koordinatlar, yer değiştirmeler ve gerilme durumu bilgileriyle birlikte görüntülenir. Dayanım faktörü hesaplarının o bölge için belirtilen malzeme özellikleri kullanılarak yapılacağına dikkat edin. Bu özellik, bölgeden bölgeye farklılık gösterebilen dayanımın değerlendirilmesine olanak tanır.

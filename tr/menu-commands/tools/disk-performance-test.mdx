@@ -1,0 +1,27 @@
+---
+title: "Disk performans testi"
+---
+
+Sabit disk sisteminin performansını test eder.
+
+Bu test, Map3D'nin BEM analizinin çözüm aşamasındaki davranışını simüle eder.
+
+Buffer Size - Diske okuma ve yazma işlemlerinde kullanılan arabelleğin boyutu. Map3D, dosya okuma ve yazma işlemleri için 256K'lık bir arabellek kullanır.
+
+Write Through - Sistemin ara önbellekleri atlayarak doğrudan diske yazmasını sağlar. Map3D, dosya yazma işlemlerinde "Write Through" seçeneğini kullanır.
+
+No Buffering - Sistemin dosyaya ara arabellekleme veya önbellekleme olmadan yazmasını sağlar. Map3D, dosya yazma işlemlerinde "No Buffering" seçeneğini kullanır.
+
+Asynchronous I/O - Sistemin birden fazla okuma ve/veya yazma işlemini aynı anda gerçekleştirmesini sağlar. Bu seçenek yalnızca Windows NT/2000 altında desteklenir. Map3D'ye bu özelliği kullanması şu komutla bildirilebilir:
+
+#### Analysis > Options > Async I/O
+
+Size MB - Test için kullanılan dosya boyutu. Testin büyük bir dosya boyutuyla (RAM miktarından belirgin biçimde büyük) yapılması önerilir. Drive - Test için kullanılan disk sürücüsü.
+
+Önemli sonuçlar şunlardır:
+
+Write rate - Saniyede diske yazılan MB sayısı. Saniyede 5-10 MB'tan fazla olmasını beklemelisiniz.
+
+Read rate - Saniyede diskten okunan MB sayısı. Saniyede 5-10 MB'tan fazla olmasını beklemelisiniz.
+
+Multiply/sec - Saniyede gerçekleştirilen kayan noktalı çarpma sayısı. 50 MFLOPS'tan fazla olmasını beklemelisiniz.

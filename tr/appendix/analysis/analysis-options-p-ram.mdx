@@ -1,0 +1,45 @@
+---
+title: "Analiz > Seçenekler > P-ram"
+---
+
+Map3D BEM analizi sırasında katsayı matrisinin bir bölümünü fiziksel RAM'de depolar.
+
+Bilgisayarınızda büyük miktarda RAM kuruluysa, veriler RAM'den diskten çok daha hızlı alınabildiği için bu seçenek çalışma hızını önemli ölçüde artırabilir. Windows 32 bit her işlemin yalnızca 2GB belleğe adreslemesine izin verse de, bilgisayarında büyük miktarda RAM bulunan kullanıcılar için fiziksel RAM'e AWE (Address Windowing Extensions) ile erişilebilir. AWE, bilgisayarınızdaki tüm kullanılabilir RAM'e erişim sağlar. Çoğu sistem 4GB RAM'i destekleyebilir. Bazıları 64GB'tan fazlasını destekleyebilir. Windows'un çeşitli sürümleri, 1GB ile 512GB arasında değişen farklı düzeylerde AWE desteği sunar. AWE desteği Windows'un aşağıdaki sürümlerinde bulunur:
+
+- Windows 10 Professional ve Server (en çok 4 GB).
+
+- Windows NT 4.0, Windows 2000 Professional ve Server (en çok 4 GB).
+
+- Windows 2000 Advanced Server (en çok 8 GB).
+
+- Windows 2000 Datacenter Server (en çok 32 GB).
+
+- Windows XP Professional ve Windows Server 2003 (en çok 4 GB).
+
+- Windows Server 2003 Enterprise Edition (en çok 32 GB).
+
+- Windows Server 2003 Datacenter Edition (en çok 64 GB).
+
+- Windows 7 ve 8.
+
+- Windows 10 ve 11 Pro (Home sürümü bunu desteklemez).
+
+AWE, "SE_LOCK_MEMORY" ayrıcalığını gerektirir. AWE'yi etkinleştirmek için şu adımları izleyin:
+
+Control Panel > Administrative Tools > Local Security Policies
+
+Ardından şunu ayarlayın
+
+Local Policies > User Rights Assignment > Lock Pages in Memory > Add User or Group > Everyone
+
+Bu ayarın geçerli olması için bilgisayarı yeniden başlatmanız gerekir.
+
+Notlar:
+
+Bu işlev, Map3D BEM analizi yapılmadan önce işaretlenmelidir.
+
+#### Analysis > BEM Analysis.
+
+Yalnızca Map3D'nin kullanmasını istediğiniz RAM miktarını ayırmalı ve çalıştırmayı düşündüğünüz diğer uygulamalar için yeterli alan bıraktığınızdan emin olmalısınız.
+
+Bu parametreyi hiçbir zaman kullanılabilir RAM'den büyük ayarlamamalısınız; aksi hâlde işletim sisteminizde aşırı sayfalama oluşur ve analiz önemli ölçüde yavaşlar.

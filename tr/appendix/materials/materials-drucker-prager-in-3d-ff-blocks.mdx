@@ -1,0 +1,103 @@
+---
+title: "Malzemeler > 3D FF bloklarında Drucker-Prager"
+---
+
+Hoek-Brown malzemesi, Map3D Fault-Slip'te yalnızca elastik analizler için bir yenilme ölçütü olarak kullanılabilir.
+
+![Figure from page 549](/images/page-549-img-15.png)
+
+Material Name - malzeme için açıklayıcı bir ad belirtir.
+
+Material # - malzeme numarasını belirtir.
+
+- 1 numaralı malzeme, ana kütle malzemesi için ayrılmıştır.
+
+- Diğer malzeme numaraları, cevher, fay kili, dolgu vb. alternatif malzeme zonlarını tanımlamak için kullanılır.
+
+Material Type - malzeme türünü belirtir (Mohr-Coulomb, Hoek-Brown, Drucker-Prager, Fault-Gouge, Hyperbolic-Backfill, Quadratic-Backfill, Equilibrated-Gouge, Yielding-Pillar veya none).
+
+- Drucker-Prager - yenilme zarfını düz bir çizgi olarak tanımlar.
+
+- 3D FF bloklar için Drucker-Prager ölçütü, dayanımı asal gerilmeler cinsinden şu şekilde tanımlar:
+
+**3D FF bloklarında Drucker-Prager**
+
+![Figure from page 550](/images/page-550-img-6.png)
+
+burada
+
+toct  = ¹/3 [( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²]½
+
+sm = ¹/3 ( s1 + s2 + s3 )
+
+_q_ = tan²(45+½ j)
+
+- Dayanım parametrelerinin, s2 değeri s3'e eşit olduğunda ölçütün Mohr-Coulomb ölçütüne indirgenecek şekilde seçildiğine dikkat edin.
+
+- Çekme kesme sınırı ve _UCS_ gerilme birimlerinde (MPa veya psi) belirtilir.
+
+- Sürtünme açısı ve dilatasyon açısı derece cinsinden belirtilir.
+
+- Kohezyon 3D FF bloklar için kullanılmaz.
+
+- Yalnızca tepe değerleri kullanılır.
+
+Young's Modulus and Poisson's Ratio - Young modülünü (kaya kütlesi ölçeği - deformasyon) gerilme birimlerinde (MPa veya psi) belirtin.
+
+- Yalnızca tepe değerleri kullanılır.
+
+Standard Deviation - standart sapmayı gerilme birimlerinde (MPa veya psi) belirtin.
+
+- Bu parametre, dayanım parametrelerindeki belirsizliği tanımlar.
+
+- Bu parametre yalnızca kayma yenilmesi olasılığını çizmek için kullanılır: Plot > Strength Factors > Rockmass Probability N-distribution.
+
+Viscous Modulus ( _Gn_ and _Gs_ ) - Bu parametreler Drucker-Prager malzemesi için kullanılmaz.
+
+Expansion Coefficient and Conductivity yalnızca Map3D Thermal-Fluid Flow'da kullanılır. Map3D Thermal-Fluid Flow, gerilme analiziyle eşleşik daimi durum ısı/sıvı akışını eş zamanlı çözmek için kullanılabilir.
+
+Elastic only - işaretlendiğinde bu malzeme yalnızca elastik tepki verir, yani dayanım parametreleri kullanılmaz.
+
+- Bu, farklı elastik özelliklere ve/veya başlangıç gerilme durumlarına sahip zonları tanımlamak için kullanılabilir. Buna örneğin rijit daykler, yumuşak cevher zonları, dolgu veya tahkimat elemanları dahil olabilir.
+
+Elasto-Plastic - işaretlendiğinde bu malzeme elasto-visko-plastik tepki verir, yani dayanım parametreleri akış kuralı olarak kullanılır.
+
+- Bu, hem farklı elastik özelliklere hem de dayanım parametrelerine sahip zonları tanımlamak için kullanılabilir.
+
+- Map3D Fault-Slip'te yalnızca DD elemanlarının (yani fay kilinin) doğrusal olmayan tepki vermesine izin verildiğini unutmayın.
+
+- Map3D Non-Linear'da 3D kaya kütlesi de plastik olarak akabilir.
+
+- Drucker-Prager malzemelerinin akması şu anda desteklenmemektedir.
+
+Inactive - işaretlendiğinde bu malzeme gerilme analizinde kullanılmaz ve dolayısıyla tahmin edilen gerilmeleri, birim şekil değiştirmeleri veya yer değiştirmeleri etkilemez.
+
+- Bu, dayanım faktörü konturları oluşturulurken kullanılacak farklı dayanım parametrelerine sahip zonları tanımlamak için kullanılabilir.
+
+User Defined - konturlamada kullanılacak kullanıcı tanımlı parametrelerin belirtilmesine olanak tanır.
+
+- Her malzeme numarası için farklı parametreler tanımlanır.
+
+      - Plot > Stress > User
+
+   - Bu parametreler şunlarla birlikte kullanılır
+
+- Bu, dayanım faktörü konturları oluşturulurken kullanılacak farklı dayanım parametrelerine sahip zonları tanımlamak için kullanılabilir.
+
+Dump to File - tüm malzeme özelliği verilerini Notepad veya Excel'de görüntülemek üzere bir dosyaya dökmenizi sağlar.
+
+Copy from material - malzeme özelliklerini bir malzeme numarasından diğerine kopyalamanızı sağlar.
+
+- Gerilme durumu dahil tüm özellikler kopyalanır.
+
+Stress State - malzeme için başlangıç (uzak alan) gerilme durumunu belirtir.
+
+- Çoğu malzeme, aynı (uzak alan) gerilme durumuna sahip bloklara yerleştirilir.
+
+- Direk veya dolgu gibi malzemeler sıfıra yakın başlangıç gerilmeleriyle yerleştirilir.
+
+İlgili konular:
+
+Mohr_Coulomb in 3D FF blocks
+
+Hoek-Brown in 3D FF blocks

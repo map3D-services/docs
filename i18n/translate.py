@@ -14,7 +14,13 @@ LIST = re.compile(r'^(\s*(?:[-*+]|\d+[.)])\s+)(.*)$')
 CELL_SEP = re.compile(r'^\s*\|?\s*:?-{2,}')
 
 
+UPPER = {'tr': lambda c: {'i': '\u0130', '\u0131': 'I'}.get(c, c.upper())}   # Turkish dotted/dotless i
+
+
 CJK_GAP = re.compile(r'(?<=[\u3040-\u9FFF\uFF00-\uFFEF]) (?=[\u3040-\u9FFF\uFF00-\uFFEF])')
+
+
+MAX_LINE_CHARS = 3000
 
 
 def has_letters(s):
@@ -28,7 +34,9 @@ def tr_text(text, lang, kt, subst=None):
     core = text.strip()
     if not core:
         return text
-    tok, mapping = protect(core, kt, subst)
+    if len(core) > MAX_LINE_CHARS:   # e.g. a 16k-character list: the model times out; keep English for the reviewer
+        return text
+    tok, mapping = protect(core, kt, subst, UPPER.get(lang))
     if not has_letters(tok):
         return lead + restore(tok, mapping) + trail   # only fixed terms / protected parts: no model call
     res = None
@@ -82,7 +90,12 @@ def glossary_subst(lang):
 def translate_page(path, lang, kt, subst=None, title_subst=None):
     fm, body = split_frontmatter(read(path))
     title = get_title(fm)
-    new_title = tr_title(title, lang, kt, title_subst if title_subst is not None else subst).replace('"', "'") if title else ''
+    new_title = ''
+    if title:
+        try:
+            new_title = tr_title(title, lang, kt, title_subst if title_subst is not None else subst).replace('"', "'")
+        except Exception:
+            new_title = title   # keep the English title; the reviewer fixes it
     out, in_fence, failed = [], False, 0
     for line in body.split('\n'):
         if line.lstrip().startswith('```'):
@@ -125,7 +138,11 @@ def main():
         if len(en.strip().split('---')[-1].strip()) < 5 and not a.force:
             continue   # title-only stubs are handled by nav.py
         t0 = time.time()
-        text, failed = translate_page(p, a.lang, kt, subst, glossary_subst(a.lang))
+        try:
+            text, failed = translate_page(p, a.lang, kt, subst, glossary_subst(a.lang))
+        except Exception as e:
+            print(f'{p}  FAILED: {e}', flush=True)   # leave it for a re-run
+            continue
         write(os.path.join(LANGS[a.lang]['dir'], p), text)
         st[key] = {'page': p, 'lang': a.lang, 'en_hash': page_hash(en), 'state': 'draft', 'model': CONFIG['model']}
         save_status(st)

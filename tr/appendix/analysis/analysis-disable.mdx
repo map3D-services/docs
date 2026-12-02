@@ -1,0 +1,39 @@
+---
+title: "Analiz > Devre dışı bırak"
+---
+
+Yüzey gerilme hatası ( _Serr_ ) tüm elemanların kök ortalama kare değerinin ( _Rms_ ) on katından büyük olan sınır elemanlarını devre dışı bırakır.
+
+Matris çözümü sırasında Map3D, katsayı matrisinde kayıtlı eşzamanlı denklemleri, alternatif malzeme bölgelerini, fay kaymasını, sünmeyi vb. tanımlayan diğer denklemlerle birlikte adım adım çözmeye çalışır. Maksimum yüzey gerilme hatası ile maksimum yenilme ölçütü hatası, kullanıcı tarafından belirtilen _STOL_ gerilme toleransının altına düştüğünde yakınsamış bir çözüme ulaşıldığı varsayılır
+
+Analysis > CParams > STOL
+
+Bazı problemlerde, sayısal koşullanma aşırı kötü olduğundan belirli elemanlar bir çözüme yakınsamaz. Kullanıcı mevcut doğruluk düzeyini kabul edilebilir buluyorsa, bu seçenek işaretlenerek bir çözüm zorlanabilir.
+
+Bu işlev, Map3D'ye _Serr_ > 10 _Rms_ değerine sahip tüm elemanları devre dışı bırakması talimatını verir. Bu işlev çalıştırıldıktan birkaç iterasyon sonra aynı soruna sahip ek elemanlar ortaya çıkabilir ve işlevin yeniden çalıştırılması gerekebilir. Birkaç tekrardan sonra tüm elemanlar devre dışı kalır ve çözüm yakınsamaya doğru ilerleyebilir.
+
+Sonuçlar önemli olabilecek sayısal hatalar içereceğinden, bu işlev kullanılırken azami dikkat gösterilmelidir.
+
+Notlar:
+
+Yüzey gerilme hatasının dağılımı, çözüm araç çubuğundan
+
+Plot > Surface Components > Serr Stress Error
+
+seçilerek görüntülenebilir.
+
+Yenilme ölçütü hatasının dağılımı, çözüm araç çubuğundan
+
+Plot > Surface Components > Ferr Failure Error
+
+seçilerek görüntülenebilir.
+
+Analiz sırasında çözüm araç çubuğu, analizi askıya aldığınızda
+
+Analysis > Suspend
+
+yalnızca
+
+#### Tools > Solve Toolbar
+
+seçeneği işaretlenmişse görüntülenir.

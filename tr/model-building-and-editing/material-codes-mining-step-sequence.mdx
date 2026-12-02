@@ -1,0 +1,45 @@
+---
+title: "Malzeme kodları - üretim adımı sırası"
+---
+
+Üretim adımı sırası, istenen üretim adımında uygun malzeme kodları atanarak belirlenir. Malzeme kodu, bloğun içinde bulunan malzemenin numarasını gösterir. Varsayılan olarak ana kayaç malzemesi 1 numaralı malzemedir. Ana kayaçtan farklı özelliklere (başlangıç gerilmesi, elastik davranış veya dayanım) sahip olan her bölgeye, her blok grubuyla ilişkilendirilecek özellikleri belirtmek üzere pozitif bir malzeme kodu numarası atanması yeterlidir.
+
+Malzeme kodu 0, elemanın yüzey gerilmelerinin sıfır olacağını belirtir. Bu varsayılan değerdir ve normalde kazı yüzeyleri, yer yüzeyi ve açık ocak duvarları için kullanılır.
+
+Malzeme kodu -M (örneğin -2), elemanın yüzey gerilmelerinin M numaralı malzemeye ait gerilme durumuna eşit olacağını belirtir. Bu kod, basınçlı açıklıkların veya derinlikle değişen gerilmelerin (örneğin dolgu) modellenmesi için kullanışlıdır.
+
+Malzeme kodu +M (örneğin 2), çevrelenen bölgenin M numaralı malzemeye ait özelliklerle davranacağını belirtir. Bu kod, ana kayaçtan farklı özelliklere sahip bölgeleri (örneğin cevher, dayk, dolgu vb.) tanımlamak için kullanılır.
+
+Malzeme kodları, model oluşturma sırasında aşağıdaki komutlarla atanır:
+
+CAD > Build > Block
+
+CAD > Build > DD Loop
+
+CAD > Build > FF Loop
+
+Malzeme kodları herhangi bir zamanda aşağıdaki komutla da atanabilir:
+
+CAD > Edit > Entity Properties
+
+Aşağıdaki iletişim kutusu görüntülenir.
+
+![Figure from page 50](/images/page-50-img-1.png)
+
+Bu örnekte seçilen blok 1. adımda kullanılmamaktadır. 2. adımda blok için 2 numaralı malzemenin özellikleri atanmıştır. 3. adımda blok kazılır. Son olarak 4. adımda blok, 4 numaralı malzeme ile doldurulur.
+
+Bu yöntem, sanal kuvvet türü elemanlarla, farklı gerilme ve malzeme özelliklerine sahip üç boyutlu bölgeleri (örneğin rijit dayklar, yumuşak cevher bölgeleri veya akma gösteren bölgeler) tanımlamak için kullanılabilir. Ayrıca yer değiştirme süreksizliği (DD) türü elemanlarla, farklı gerilme ve malzeme özelliklerine sahip düzlemsel bölgeleri (örneğin fay kiliyle dolu faylar, tabakalı üretimde akma gösteren topuklar) tanımlamak için de kullanılabilir.
+
+Malzeme kodları her üretim adımında farklı bir değerle belirtilebilir. Malzeme kodu atanmazsa (yani malzeme kodu boş bırakılırsa) blok etkin olmayan durumda kalır.
+
+Daha yüksek malzeme numaralarının (malzeme kodlarının) daha düşük malzeme numaralarına göre öncelikli olduğu kuralını akılda tutmak önemlidir. Bu kural, bir fayın bir dayk ile kesişmesi veya bir üretim panosunun yalnızca bir bölümüne dolgu yerleştirilmesi gibi birkaç farklı unsurun kesişimi ele alınırken ortaya çıkan belirsizliği gidermek için benimsenmiştir. Sorun yaşamamak için dolgu için en yüksek malzeme numaralarının kullanılması önerilir.
+
+Kemer, çelik tahkimat, direk, kalın kaplama, kuru dolgu (chalk), sert dolgu gibi rijit tahkimat sistemlerini simüle ederken, tahkimatın yerleştirildiği ana kadar olan zemin hareketini modellemek, ardından tahkimat elemanlarını gerilmesiz/şekil değiştirmesiz bir durumda ya da belirlenmiş bir ön gerilmeyle eklemek gerekir. Bunun için önce istenen tahkimat elemanı (3B FF bloğu veya DD düzlemi) istenen ön gerilmeli duruma kadar kazılır (sıfır gerilme için sıfır malzeme kodu, belirlenmiş bir gerilme durumu için negatif malzeme numarası kullanılır); ardından sonraki bir üretim adımında tahkimat malzemesi eklenir (bunun için pozitif bir malzeme numarası kullanılır). Analysis > Options > Zero Strain Support Placement seçeneği işaretliyken Map3D, tahkimat elemanlarını mevcut üretim adımında gerilmesiz/şekil değiştirmesiz bir durumda veya belirlenmiş bir ön gerilmeyle yerleştirmek için gerekli hesaplamaları yapar. Sıfır veya belirlenmiş gerilme durumuna kazı yapılması ve ardından farklı bir malzemenin eklenmesi, Map3D'ye gerekli hesaplamaları yapması gerektiğini bildirir.
+
+Bu yöntem özellikle yapısal tahkimat elemanlarının simülasyonu için kullanışlıdır; elemanların yerleştirilmesine, özelliklerinin değiştirilmesine ve gerekirse daha sonra kaldırılmasına olanak tanır. Bu seçenek 3B FF blokları ve/veya DD düzlemleri ile kullanılmak üzere etkinleştirilmiştir.
+
+Bu seçenek olmadan tüm malzemeler, üretim öncesi şekil değiştirme durumunda yerleştirilir. Bu durum, özellikle rijit tahkimat elemanlarında hatalı biçimde büyük gerilmelere yol açabilir.
+
+Elde edilen üretim sırası, Map3D grafik modunda aşağıdaki komutla üretim adımları arasında geçiş yapılarak görüntülenebilir:
+
+File > Mining Step
