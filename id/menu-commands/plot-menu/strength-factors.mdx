@@ -1,0 +1,1143 @@
+---
+title: "Faktor kekuatan"
+---
+
+## 5.3.6.1 Parameter massa batuan
+
+### 5.3.6.1.1 Parameter kekuatan massa batuan
+
+Mengatur parameter kekuatan untuk membuat plot kontur faktor kekuatan berdasarkan komponen tegangan utama.
+
+Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Bilah alat ini dapat diubah menjadi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan menjadi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Dalam analisis elastis, tegangan utama mayor dan minor dapat digunakan dengan kriteria kekuatan Mohr-Coulomb, HoekBrown, atau Drucker-Prager untuk memperkirakan besarnya kerusakan akibat tegangan berlebih. Karena tidak ada parameter yang peka terhadap orientasi, kriteria ini representatif untuk stabilitas massa batuan yang homogen.
+
+Sebaliknya, dalam analisis nonlinear, tegangan tidak pernah dapat melebihi kekuatan kecuali jika digunakan rayapan. Dalam kasus terakhir ini, rayapan viskos dapat memungkinkan keadaan tegangan di atas kriteria keruntuhan, yang menunjukkan tidak adanya kesetimbangan statis. Oleh karena itu, untuk analisis nonlinear, biasanya langsung ditinjau besarnya regangan nonlinear atau laju regangan yang diprediksi oleh model
+
+Mohr-Coulomb in 3D FF blocks.
+
+#### Mohr-Coulomb
+
+![Figure from page 249](/images/page-249-img-1.png)
+
+Material # menentukan nomor material. Material #1 mewakili material host. Nomor material lainnya digunakan untuk mendefinisikan zona material alternatif seperti bijih, lempung sesar, timbunan kembali, dan sebagainya.
+
+Standard Deviation menentukan ketidakpastian pada kriteria keruntuhan yang diukur pada arah s1.
+
+Material Type menentukan tipe material: Mohr-Coulomb, Hoek-Brown, Drucker-Prager, atau None.
+
+Tension Cutoff, UCS, Friction Angle: kriteria Mohr-Coulomb mendefinisikan kekuatan dalam bentuk tegangan utama sebagai berikut:
+
+#### Mohr-Coulomb
+
+![Figure from page 249](/images/page-249-img-7.png)
+
+Tension cutoff dan UCS dinyatakan dalam satuan tegangan (MPa atau psi). Sudut gesek dinyatakan dalam derajat.
+
+Apply – membuat ulang plot kontur.
+
+Acc Dam – memplot kerusakan terakumulasi. Lihat Accumulated Damage
+
+#### Hoek-Brown
+
+![Figure from page 250](/images/page-250-img-6.png)
+
+Material # menentukan nomor material. Material #1 mewakili material host. Nomor material lainnya digunakan untuk mendefinisikan zona material alternatif seperti bijih, lempung sesar, timbunan kembali, dan sebagainya.
+
+Material Type menentukan tipe material: Mohr-Coulomb, Hoek-Brown, Drucker-Prager, atau None.
+
+Standard Deviation menentukan ketidakpastian pada kriteria keruntuhan yang diukur pada arah s1 (dinyatakan dalam satuan tegangan, MPa atau psi).
+
+Tension Cutoff, Sigma:C, m dan s: kriteria Hoek-Brown mendefinisikan kekuatan dalam bentuk tegangan utama sebagai berikut:
+
+#### Hoek-Brown
+
+![Figure from page 251](/images/page-251-img-2.png)
+
+Tension cutoff dan Sigma:C dinyatakan dalam satuan tegangan (MPa atau psi).
+
+Apply – membuat ulang plot kontur.
+
+Acc Dam – memplot kerusakan terakumulasi. Lihat Accumulated Damage
+
+#### Drucker-Prager
+
+![Figure from page 251](/images/page-251-img-7.png)
+
+Material # menentukan nomor material. Material #1 mewakili material host. Nomor material lainnya digunakan untuk mendefinisikan zona material alternatif seperti bijih, lempung sesar, timbunan kembali, dan sebagainya. Material Type menentukan tipe material: Mohr-Coulomb, Hoek-Brown, Drucker-Prager, atau None.
+
+Standard Deviation menentukan ketidakpastian pada kriteria keruntuhan yang diukur pada arah toct.
+
+Tension Cutoff, UCS, Friction Angle: kriteria Drucker-Prager mendefinisikan kekuatan dalam bentuk tegangan utama sebagai berikut:
+
+#### Drucker-Prager
+
+![Figure from page 252](/images/page-252-img-4.png)
+
+di mana
+
+toct = ¹/3 [(s1 - s2)² + (s2 - s3)² +(s3 - s1)²]<sup>½</sup>
+
+smean = ¹/3 (s1 + s2 + s3)
+
+Tension cutoff dan UCS dinyatakan dalam satuan tegangan (MPa atau psi). Sudut gesek dinyatakan dalam derajat.
+
+Perhatikan bahwa parameter kekuatan dipilih sedemikian rupa sehingga kriteria ini menyederhana menjadi kriteria MohrCoulomb ketika s2 sama dengan s3.
+
+Apply – membuat ulang plot kontur.
+
+Acc Dam – memplot kerusakan terakumulasi. Lihat Accumulated Damage
+
+#### Topik terkait:
+
+Plot > Strength Factor > Probability N-distribution
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > dTmax - Excess Stress
+
+Plot > Strength Factors > dToct - Excess Stress
+
+Plot > Strength Factors > In-plane Parameters
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.2 Kerusakan terakumulasi
+
+Memplot kerusakan terakumulasi.
+
+Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Bilah alat ini dapat diubah menjadi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan menjadi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Jika Acc tidak diaktifkan, tegangan berlebih, probabilitas keruntuhan, faktor kekuatan, dan RCF diplot untuk nilai tegangan saat ini.
+
+Jika Acc diaktifkan, kerusakan dilacak dari tahap 1 hingga tahap saat ini sepanjang riwayat pembebanan model, sehingga kasus terburuk untuk tegangan berlebih, probabilitas keruntuhan, faktor kekuatan, atau RCF yang diplot.
+
+Hal ini memungkinkan hasil analisis tegangan elastis digunakan dengan cara yang serupa dengan regangan terakumulasi pada model plastisitas.
+
+Pelacakan kerusakan dilakukan secara terpisah untuk 5 kasus berikut:
+
+1. Keruntuhan massa batuan (tegangan S1 berlebih, probabilitas, faktor kekuatan) 2. Keruntuhan geser dalam bidang (tegangan geser berlebih, probabilitas, faktor kekuatan) 3. Keruntuhan geser bidang ubiquitous (tegangan geser berlebih, probabilitas, faktor kekuatan)
+
+4. Tegangan dinding berlebih dalam bidang (tegangan berlebih, RCF)
+
+5. Tegangan dinding berlebih bidang ubiquitous (tegangan berlebih, RCF)
+
+Perhatikan bahwa baik tahap saat luluh pertama terjadi (MStep 1st Yield) maupun tahap saat tegangan berlebih maksimum terjadi (MStep Max Yield) dilacak dan dapat ditampilkan sebagai label trajektori.
+
+### 5.3.6.1.3 Tegangan berlebih S1
+
+Membuat kontur tegangan utama mayor berlebih dan faktor kekuatan menggunakan metode "A". Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Bilah alat ini dapat diubah menjadi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan menjadi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol
+
+pada bilah alat Contours akan mengaktifkan bilah alat Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Dalam analisis elastis, tegangan utama mayor dan minor dapat digunakan dengan kriteria kekuatan Mohr-Coulomb atau HoekBrown
+
+#### Plot > Strength Factors > Strength Parameters
+
+untuk memperkirakan besarnya kerusakan akibat tegangan berlebih. Karena tidak ada parameter yang peka terhadap orientasi, kriteria ini representatif untuk stabilitas massa batuan yang homogen.
+
+Sebaliknya, dalam analisis nonlinear, tegangan tidak pernah dapat melebihi kekuatan kecuali jika digunakan rayapan. Dalam kasus terakhir ini, rayapan viskos dapat memungkinkan keadaan tegangan di atas kriteria keruntuhan, yang menunjukkan tidak adanya kesetimbangan statis. Oleh karena itu, untuk analisis nonlinear, biasanya langsung ditinjau besarnya regangan nonlinear atau laju regangan yang diprediksi oleh model
+
+Mohr-Coulomb in 3D FF blocks.
+
+Metode "A" mengasumsikan bahwa jalur tegangan menuju keruntuhan terjadi melalui peningkatan s1 tanpa kehilangan pengekangan. Hal ini mewakili keruntuhan pilar yang s1-nya dianggap sebagai gaya penggerak.
+
+#### Mohr-Coulomb
+
+![Figure from page 255](/images/page-255-img-2.png)
+
+Plot > Strength Factors > SF-A   Kekuatan/Tegangan dapat ditentukan sebagai ( _UCS_ + _q_ s3 )/ s1 Plot > Strength Factors > SF/A   Tegangan/Kekuatan dapat ditentukan sebagai s1 / ( _UCS_ + _q_ s3 ) Plot > Strength Factors > Ds1   tegangan berlebih dapat ditentukan sebagai Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   Probabilitas menggunakan distribusi normal.
+
+sama seperti pada metode "B".
+
+#### Hoek-Brown
+
+![Figure from page 255](/images/page-255-img-11.png)
+
+Plot > Strength Factors > SF-A   Kekuatan/Tegangan dapat ditentukan sebagai [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+Plot > Strength Factors > SF/A   Tegangan/Kekuatan dapat ditentukan sebagai s1 / [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > Ds1   tegangan berlebih dapat ditentukan sebagai Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   Probabilitas menggunakan distribusi normal.
+
+sama seperti pada metode "B".
+
+Drucker-Prager hanya didefinisikan menggunakan metode "C".
+
+Parameter kekuatan diatur menggunakan
+
+Plot > Strength Factors > Strength Parameters
+
+Topik terkait:
+
+Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.4 Tegangan berlebih Tmax
+
+Membuat kontur tegangan geser berlebih atau faktor kekuatan menggunakan metode "C". Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Bilah alat ini dapat diubah menjadi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan menjadi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Strength Factor Components.
+
+![Figure from page 256](/images/page-256-img-24.png)
+
+Dalam analisis elastis, tegangan utama mayor dan minor dapat digunakan dengan kriteria kekuatan Mohr-Coulomb atau HoekBrown
+
+Plot > Strength Factors > Strength Parameters
+
+untuk memperkirakan besarnya kerusakan akibat tegangan berlebih. Karena tidak ada parameter yang peka terhadap orientasi, kriteria ini representatif untuk stabilitas massa batuan yang homogen.
+
+Sebaliknya, dalam analisis nonlinear, tegangan tidak pernah dapat melebihi kekuatan kecuali jika digunakan rayapan. Dalam kasus terakhir ini, rayapan viskos dapat memungkinkan keadaan tegangan di atas kriteria keruntuhan, yang menunjukkan tidak adanya kesetimbangan statis. Oleh karena itu, untuk analisis nonlinear, biasanya langsung ditinjau besarnya regangan nonlinear atau laju regangan yang diprediksi oleh model
+
+Mohr-Coulomb in 3D FF blocks.
+
+Metode "C" mengasumsikan bahwa jalur tegangan menuju keruntuhan terjadi melalui peningkatan s1 disertai hilangnya pengekangan. Hal ini mewakili keruntuhan abutmen yang s1 - s3-nya dianggap sebagai gaya penggerak.
+
+![Figure from page 257](/images/page-257-img-6.png)
+
+Plot > Strength Factors > SF-C   Kekuatan/Tegangan dapat ditentukan sebagai [ _UCS_ + ½(s1+s3) ( _q_ - 1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+Plot > Strength Factors > SF/C   Tegangan/Kekuatan dapat ditentukan sebagai [ ½(s1 - s3)( _q_ +1) ]/ [ _UCS_ + ½(s1+s3) ( _q_ -1) ]
+
+Plot > Strength Factors > Dtmax   tegangan berlebih dapat ditentukan sebagai
+
+Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1)
+
+= [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+#### Hoek-Brown
+
+![Figure from page 258](/images/page-258-img-2.png)
+
+Plot > Strength Factors > SF-C   Kekuatan/Tegangan dapat ditentukan sebagai &#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+Plot > Strength Factors > SF/C   Tegangan/Kekuatan dapat ditentukan sebagai (s1 - s3)/&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+Plot > Strength Factors > Dtmax   tegangan berlebih dapat ditentukan sebagai
+
+Dtmax = ½(s1 - s3) - ½&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+#### Drucker-Prager
+
+![Figure from page 258](/images/page-258-img-9.png)
+
+SF-C Kekuatan/Tegangan   dapat ditentukan sebagai [ _UCS_ + ( _q_ –1) smean ] Ö(2) /[ toct ( _q_ +2) ]
+
+SF-C Tegangan/Kekuatan   dapat ditentukan sebagai toct /[ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2) Dtoct berlebih   dapat ditentukan sebagai toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+di mana
+
+_q_ = tan²(45+j/2) toct = ¹/3 Ö[( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²] smean = ¹/3 ( s1 + s2 + s3 )
+
+Perhatikan bahwa parameter kekuatan dipilih sedemikian rupa sehingga kriteria ini menyederhana menjadi kriteria MohrCoulomb ketika s2 sama dengan s3.
+
+Parameter kekuatan diatur menggunakan
+
+Plot > Strength Factors > Strength Parameters
+
+Topik terkait:
+
+Plot > Strength Factor > SF-A - Stress/Strength Plot > Strength Factors > SF-B - Stress/Strength Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+5.3.6.1.6  Probabilitas normal NS1
+
+Membuat kontur tegangan utama mayor berlebih dan faktor kekuatan menggunakan metode "A". Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Bilah alat ini dapat diubah menjadi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan menjadi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Dalam analisis elastis, tegangan utama mayor dan minor dapat digunakan dengan kriteria kekuatan Mohr-Coulomb atau HoekBrown
+
+Plot > Strength Factors > Strength Parameters
+
+untuk memperkirakan besarnya kerusakan akibat tegangan berlebih. Karena tidak ada parameter yang peka terhadap orientasi, kriteria ini representatif untuk stabilitas massa batuan yang homogen.
+
+Sebaliknya, dalam analisis nonlinear, tegangan tidak pernah dapat melebihi kekuatan kecuali jika digunakan rayapan. Dalam kasus terakhir ini, rayapan viskos dapat memungkinkan keadaan tegangan di atas kriteria keruntuhan, yang menunjukkan tidak adanya kesetimbangan statis. Oleh karena itu, untuk analisis nonlinear, biasanya langsung ditinjau besarnya regangan nonlinear atau laju regangan yang diprediksi oleh model
+
+Mohr-Coulomb in 3D FF blocks.
+
+Metode "A" mengasumsikan bahwa jalur tegangan menuju keruntuhan terjadi melalui peningkatan s1 tanpa kehilangan pengekangan. Hal ini mewakili keruntuhan pilar yang s1-nya dianggap sebagai gaya penggerak.
+
+![Figure from page 260](/images/page-260-img-5.png)
+
+Plot > Strength Factors > SF-A   Kekuatan/Tegangan dapat ditentukan sebagai ( _UCS_ + _q_ s3 )/ s1 Plot > Strength Factors > SF/A   Tegangan/Kekuatan dapat ditentukan sebagai s1 / ( _UCS_ + _q_ s3 ) Plot > Strength Factors > Ds1   tegangan berlebih dapat ditentukan sebagai Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   Probabilitas menggunakan distribusi normal.
+
+sama seperti pada metode "B".
+
+#### Hoek-Brown
+
+![Figure from page 261](/images/page-261-img-2.png)
+
+Plot > Strength Factors > SF-A   Kekuatan/Tegangan dapat ditentukan sebagai [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+Plot > Strength Factors > SF/A   Tegangan/Kekuatan dapat ditentukan sebagai s1 / [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > Ds1   tegangan berlebih dapat ditentukan sebagai Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   Probabilitas menggunakan distribusi normal.
+
+sama seperti pada metode "B".
+
+Drucker-Prager hanya didefinisikan menggunakan metode "C".
+
+Parameter kekuatan diatur menggunakan
+
+Plot > Strength Factors > Strength Parameters
+
+Topik terkait:
+
+Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.8 SF-B Kekuatan/Tegangan
+
+Membuat kontur tegangan utama mayor berlebih dan faktor kekuatan menggunakan metode "B". Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Bilah alat ini dapat diubah menjadi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan menjadi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol
+
+pada bilah alat Contours akan mengaktifkan bilah alat Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Dalam analisis elastis, tegangan utama mayor dan minor dapat digunakan dengan kriteria kekuatan Mohr-Coulomb atau HoekBrown
+
+#### Plot > Strength Factors > Strength Parameters
+
+untuk memperkirakan besarnya kerusakan akibat tegangan berlebih. Karena tidak ada parameter yang peka terhadap orientasi, kriteria ini representatif untuk stabilitas massa batuan yang homogen.
+
+Sebaliknya, dalam analisis nonlinear, tegangan tidak pernah dapat melebihi kekuatan kecuali jika digunakan rayapan. Dalam kasus terakhir ini, rayapan viskos dapat memungkinkan keadaan tegangan di atas kriteria keruntuhan, yang menunjukkan tidak adanya kesetimbangan statis. Oleh karena itu, untuk analisis nonlinear, biasanya langsung ditinjau besarnya regangan nonlinear atau laju regangan yang diprediksi oleh model
+
+Mohr-Coulomb in 3D FF blocks.
+
+Metode "B" mengasumsikan bahwa jalur tegangan menuju keruntuhan terjadi melalui peningkatan s1 tanpa kehilangan pengekangan. Hal ini mewakili keruntuhan pilar yang s1 - s3-nya dianggap sebagai gaya penggerak.
+
+#### Mohr-Coulomb
+
+![Figure from page 263](/images/page-263-img-2.png)
+
+Plot > Strength Factors > SF-B   Kekuatan/Tegangan dapat ditentukan sebagai ( _UCS_ + _q_ s3 - s3 )/(s1 - s3)
+
+Plot > Strength Factors > SF/B   Tegangan/Kekuatan dapat ditentukan sebagai (s1 - s3)/( _UCS_ + _q_ s3 - s3 )
+
+Plot > Strength Factors > Ds1   tegangan berlebih dapat ditentukan sebagai Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   Probabilitas menggunakan distribusi normal.
+
+sama seperti pada metode "A".
+
+#### Hoek-Brown
+
+![Figure from page 263](/images/page-263-img-11.png)
+
+Plot > Strength Factors > SF-B   Kekuatan/Tegangan dapat ditentukan sebagai Ö( _m_ scs3 + _s_ sc²)/(s1 - s3) Plot > Strength Factors > SF/B   Tegangan/Kekuatan dapat ditentukan sebagai (s1 - s3)/Ö( _m_ scs3 + _s_ sc²) Plot > Strength Factors > Ds1   tegangan berlebih dapat ditentukan sebagai Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   Probabilitas menggunakan distribusi normal.
+
+sama seperti pada metode "A".
+
+Drucker-Prager hanya didefinisikan menggunakan metode "C".
+
+Parameter kekuatan diatur menggunakan
+
+Plot > Strength Factors > Strength Parameters
+
+Topik terkait:
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.9 SF-C Kekuatan/Tegangan
+
+Membuat kontur tegangan geser berlebih atau faktor kekuatan menggunakan metode "C". Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Bilah alat ini dapat diubah menjadi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan menjadi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Dalam analisis elastis, tegangan utama mayor dan minor dapat digunakan dengan kriteria kekuatan Mohr-Coulomb atau HoekBrown
+
+#### Plot > Strength Factors > Strength Parameters
+
+untuk memperkirakan besarnya kerusakan akibat tegangan berlebih. Karena tidak ada parameter yang peka terhadap orientasi, kriteria ini representatif untuk stabilitas massa batuan yang homogen.
+
+Sebaliknya, dalam analisis nonlinear, tegangan tidak pernah dapat melebihi kekuatan kecuali jika digunakan rayapan. Dalam kasus terakhir ini, rayapan viskos dapat memungkinkan keadaan tegangan di atas kriteria keruntuhan, yang menunjukkan tidak adanya kesetimbangan statis. Oleh karena itu, untuk analisis nonlinear, biasanya langsung ditinjau besarnya regangan nonlinear atau laju regangan yang diprediksi oleh model
+
+Mohr-Coulomb in 3D FF blocks.
+
+Metode "C" mengasumsikan bahwa jalur tegangan menuju keruntuhan terjadi melalui peningkatan s1 disertai hilangnya pengekangan. Hal ini mewakili keruntuhan abutmen yang s1 - s3-nya dianggap sebagai gaya penggerak.
+
+![Figure from page 265](/images/page-265-img-7.png)
+
+Plot > Strength Factors > SF-C   Kekuatan/Tegangan dapat ditentukan sebagai [ _UCS_ + ½(s1+s3) ( _q_ - 1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+Plot > Strength Factors > SF/C   Tegangan/Kekuatan dapat ditentukan sebagai [ ½(s1 - s3)( _q_ +1) ]/ [ _UCS_ + ½(s1+s3) ( _q_ -1) ]
+
+Plot > Strength Factors > Dtmax   tegangan berlebih dapat ditentukan sebagai
+
+Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1)
+
+= [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+#### Hoek-Brown
+
+![Figure from page 258](/images/page-258-img-2.png)
+
+Plot > Strength Factors > SF-C   Kekuatan/Tegangan dapat ditentukan sebagai &#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+Plot > Strength Factors > SF/C   Tegangan/Kekuatan dapat ditentukan sebagai (s1 - s3)/&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+Plot > Strength Factors > Dtmax   tegangan berlebih dapat ditentukan sebagai
+
+Dtmax = ½(s1 - s3) - ½&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+#### Drucker-Prager
+
+![Figure from page 258](/images/page-258-img-9.png)
+
+SF-C Kekuatan/Tegangan   dapat ditentukan sebagai [ _UCS_ + ( _q_ –1) smean ] Ö(2) /[ toct ( _q_ +2) ]
+
+SF-C Tegangan/Kekuatan   dapat ditentukan sebagai toct /[ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2) Dtoct berlebih   dapat ditentukan sebagai toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+di mana
+
+_q_ = tan²(45+j/2) toct = ¹/3 Ö[( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²] smean = ¹/3 ( s1 + s2 + s3 )
+
+Perhatikan bahwa parameter kekuatan dipilih sedemikian rupa sehingga kriteria ini menyederhana menjadi kriteria MohrCoulomb ketika s2 sama dengan s3.
+
+Parameter kekuatan diatur menggunakan
+
+Plot > Strength Factors > Strength Parameters
+
+Topik terkait:
+
+Plot > Strength Factor > SF-A - Stress/Strength Plot > Strength Factors > SF-B - Stress/Strength Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.10 SF/A Tegangan/Kekuatan
+
+Membuat kontur tegangan utama mayor berlebih dan faktor kekuatan menggunakan metode "A". Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Bilah alat ini dapat diubah menjadi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan menjadi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Dalam analisis elastis, tegangan utama mayor dan minor dapat digunakan dengan kriteria kekuatan Mohr-Coulomb atau HoekBrown
+
+Plot > Strength Factors > Strength Parameters
+
+untuk memperkirakan besarnya kerusakan akibat tegangan berlebih. Karena tidak ada parameter yang peka terhadap orientasi, kriteria ini representatif untuk stabilitas massa batuan yang homogen.
+
+Sebaliknya, dalam analisis nonlinear, tegangan tidak pernah dapat melebihi kekuatan kecuali jika digunakan rayapan. Dalam kasus terakhir ini, rayapan viskos dapat memungkinkan keadaan tegangan di atas kriteria keruntuhan, yang menunjukkan tidak adanya kesetimbangan statis. Oleh karena itu, untuk analisis nonlinear, biasanya langsung ditinjau besarnya regangan nonlinear atau laju regangan yang diprediksi oleh model
+
+Mohr-Coulomb in 3D FF blocks.
+
+Metode "A" mengasumsikan bahwa jalur tegangan menuju keruntuhan terjadi melalui peningkatan s1 tanpa kehilangan pengekangan. Hal ini mewakili keruntuhan pilar yang s1-nya dianggap sebagai gaya penggerak.
+
+![Figure from page 260](/images/page-260-img-5.png)
+
+Plot > Strength Factors > SF-A   Kekuatan/Tegangan dapat ditentukan sebagai ( _UCS_ + _q_ s3 )/ s1 Plot > Strength Factors > SF/A   Tegangan/Kekuatan dapat ditentukan sebagai s1 / ( _UCS_ + _q_ s3 ) Plot > Strength Factors > Ds1   tegangan berlebih dapat ditentukan sebagai Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   Probabilitas menggunakan distribusi normal.
+
+sama seperti pada metode "B".
+
+#### Hoek-Brown
+
+![Figure from page 261](/images/page-261-img-2.png)
+
+Plot > Strength Factors > SF-A   Kekuatan/Tegangan dapat ditentukan sebagai [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+Plot > Strength Factors > SF/A   Tegangan/Kekuatan dapat ditentukan sebagai s1 / [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > Ds1   tegangan berlebih dapat ditentukan sebagai Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   Probabilitas menggunakan distribusi normal.
+
+sama seperti pada metode "B".
+
+Drucker-Prager hanya didefinisikan menggunakan metode "C".
+
+Parameter kekuatan diatur menggunakan
+
+Plot > Strength Factors > Strength Parameters
+
+Topik terkait:
+
+Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.11 SF/B Tegangan/Kekuatan
+
+Membuat kontur tegangan utama mayor berlebih dan faktor kekuatan menggunakan metode "B". Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Bilah alat ini dapat diubah menjadi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan menjadi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol
+
+pada bilah alat Contours akan mengaktifkan bilah alat Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Dalam analisis elastis, tegangan utama mayor dan minor dapat digunakan dengan kriteria kekuatan Mohr-Coulomb atau HoekBrown
+
+#### Plot > Strength Factors > Strength Parameters
+
+untuk memperkirakan besarnya kerusakan akibat tegangan berlebih. Karena tidak ada parameter yang peka terhadap orientasi, kriteria ini representatif untuk stabilitas massa batuan yang homogen.
+
+Sebaliknya, dalam analisis nonlinear, tegangan tidak pernah dapat melebihi kekuatan kecuali jika digunakan rayapan. Dalam kasus terakhir ini, rayapan viskos dapat memungkinkan keadaan tegangan di atas kriteria keruntuhan, yang menunjukkan tidak adanya kesetimbangan statis. Oleh karena itu, untuk analisis nonlinear, biasanya langsung ditinjau besarnya regangan nonlinear atau laju regangan yang diprediksi oleh model
+
+Mohr-Coulomb in 3D FF blocks.
+
+Metode "B" mengasumsikan bahwa jalur tegangan menuju keruntuhan terjadi melalui peningkatan s1 tanpa kehilangan pengekangan. Hal ini mewakili keruntuhan pilar yang s1 - s3-nya dianggap sebagai gaya penggerak.
+
+#### Mohr-Coulomb
+
+![Figure from page 263](/images/page-263-img-2.png)
+
+Plot > Strength Factors > SF-B   Kekuatan/Tegangan dapat ditentukan sebagai ( _UCS_ + _q_ s3 - s3 )/(s1 - s3)
+
+Plot > Strength Factors > SF/B   Tegangan/Kekuatan dapat ditentukan sebagai (s1 - s3)/( _UCS_ + _q_ s3 - s3 )
+
+Plot > Strength Factors > Ds1   tegangan berlebih dapat ditentukan sebagai Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   Probabilitas menggunakan distribusi normal.
+
+sama seperti pada metode "A".
+
+#### Hoek-Brown
+
+![Figure from page 263](/images/page-263-img-11.png)
+
+Plot > Strength Factors > SF-B   Kekuatan/Tegangan dapat ditentukan sebagai Ö( _m_ scs3 + _s_ sc²)/(s1 - s3) Plot > Strength Factors > SF/B   Tegangan/Kekuatan dapat ditentukan sebagai (s1 - s3)/Ö( _m_ scs3 + _s_ sc²) Plot > Strength Factors > Ds1   tegangan berlebih dapat ditentukan sebagai Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   Probabilitas menggunakan distribusi normal.
+
+sama seperti pada metode "A".
+
+Drucker-Prager hanya didefinisikan menggunakan metode "C".
+
+Parameter kekuatan diatur menggunakan
+
+Plot > Strength Factors > Strength Parameters
+
+Topik terkait:
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.12 SF/C Tegangan/Kekuatan
+
+Membuat kontur tegangan geser berlebih atau faktor kekuatan menggunakan metode "C". Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Bilah alat ini dapat diubah menjadi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan menjadi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Dalam analisis elastis, tegangan utama mayor dan minor dapat digunakan dengan kriteria kekuatan Mohr-Coulomb atau HoekBrown
+
+#### Plot > Strength Factors > Strength Parameters
+
+untuk memperkirakan besarnya kerusakan akibat tegangan berlebih. Karena tidak ada parameter yang peka terhadap orientasi, kriteria ini representatif untuk stabilitas massa batuan yang homogen.
+
+Sebaliknya, dalam analisis nonlinear, tegangan tidak pernah dapat melebihi kekuatan kecuali jika digunakan rayapan. Dalam kasus terakhir ini, rayapan viskos dapat memungkinkan keadaan tegangan di atas kriteria keruntuhan, yang menunjukkan tidak adanya kesetimbangan statis. Oleh karena itu, untuk analisis nonlinear, biasanya langsung ditinjau besarnya regangan nonlinear atau laju regangan yang diprediksi oleh model
+
+Mohr-Coulomb in 3D FF blocks.
+
+Metode "C" mengasumsikan bahwa jalur tegangan menuju keruntuhan terjadi melalui peningkatan s1 disertai hilangnya pengekangan. Hal ini mewakili keruntuhan abutmen yang s1 - s3-nya dianggap sebagai gaya penggerak.
+
+![Figure from page 265](/images/page-265-img-7.png)
+
+Plot > Strength Factors > SF-C   Kekuatan/Tegangan dapat ditentukan sebagai [ _UCS_ + ½(s1+s3) ( _q_ - 1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+Plot > Strength Factors > SF/C   Tegangan/Kekuatan dapat ditentukan sebagai [ ½(s1 - s3)( _q_ +1) ]/ [ _UCS_ + ½(s1+s3) ( _q_ -1) ]
+
+Plot > Strength Factors > Dtmax   tegangan berlebih dapat ditentukan sebagai
+
+Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1)
+
+= [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+#### Hoek-Brown
+
+![Figure from page 258](/images/page-258-img-2.png)
+
+Plot > Strength Factors > SF-C   Kekuatan/Tegangan dapat ditentukan sebagai &#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+Plot > Strength Factors > SF/C   Tegangan/Kekuatan dapat ditentukan sebagai (s1 - s3)/&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+Plot > Strength Factors > Dtmax   tegangan berlebih dapat ditentukan sebagai
+
+Dtmax = ½(s1 - s3) - ½&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+#### Drucker-Prager
+
+![Figure from page 258](/images/page-258-img-9.png)
+
+SF-C Kekuatan/Tegangan   dapat ditentukan sebagai [ _UCS_ + ( _q_ –1) smean ] Ö(2) /[ toct ( _q_ +2) ]
+
+SF-C Tegangan/Kekuatan   dapat ditentukan sebagai toct /[ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2) Dtoct berlebih   dapat ditentukan sebagai toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+di mana
+
+_q_ = tan²(45+j/2) toct = ¹/3 Ö[( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²] smean = ¹/3 ( s1 + s2 + s3 )
+
+Perhatikan bahwa parameter kekuatan dipilih sedemikian rupa sehingga kriteria ini menyederhana menjadi kriteria MohrCoulomb ketika s2 sama dengan s3.
+
+Parameter kekuatan diatur menggunakan
+
+Plot > Strength Factors > Strength Parameters
+
+Topik terkait:
+
+Plot > Strength Factor > SF-A - Stress/Strength Plot > Strength Factors > SF-B - Stress/Strength Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+## 5.3.6.2 Parameter dalam bidang
+
+5.3.6.2.1  Parameter dalam bidang
+
+Mengatur parameter kekuatan untuk membuat plot kontur faktor kekuatan berdasarkan komponen tegangan dalam bidang.
+
+Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Bilah alat ini dapat diubah menjadi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan menjadi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Strength Factor Components.
+
+![Figure from page 275](/images/page-275-img-26.png)
+
+Untuk menghitung tegangan geser dan tegangan normal dalam bidang, keadaan tegangan pada setiap titik di bidang grid diorientasikan ulang untuk menentukan tegangan geser maksimum yang sejajar dengan bidang grid dan tegangan yang tegak lurus terhadap bidang grid.
+
+![Figure from page 276](/images/page-276-img-2.png)
+
+Dalam analisis elastis, tegangan geser dan tegangan normal dalam bidang maksimum dapat digunakan dengan kriteria kekuatan MohrCoulomb untuk memperkirakan besarnya slip akibat tegangan berlebih pada sesar, set kekar, atau bidang perlapisan yang orientasinya sama dengan bidang grid. Karena parameter ini bergantung pada orientasi, kriteria ini representatif untuk stabilitas massa batuan yang anisotropik.
+
+Sebaliknya, dalam analisis nonlinear, tegangan tidak pernah dapat melebihi kekuatan kecuali jika digunakan rayapan. Dalam kasus terakhir ini, rayapan viskos dapat memungkinkan keadaan tegangan di atas kriteria keruntuhan, yang menunjukkan tidak adanya kesetimbangan statis. Oleh karena itu, untuk analisis nonlinear, biasanya langsung ditinjau besarnya regangan nonlinear atau laju regangan yang diprediksi oleh model
+
+Mohr-Coulomb in DD planes Fault-Gouge in DD planes Backfill-Hyperbolic in DD planes
+
+![Figure from page 277](/images/page-277-img-1.png)
+
+Kriteria Mohr-Coulomb mendefinisikan kekuatan geser dalam bentuk tegangan geser dan tegangan normal sebagai berikut:
+
+#### Mohr-Coulomb
+
+![Figure from page 277](/images/page-277-img-4.png)
+
+Tension cutoff, UCS, dan Cohesion dinyatakan dalam satuan tegangan (MPa atau psi).
+
+Sudut gesek dinyatakan dalam derajat.
+
+Standard Deviation menentukan ketidakpastian pada kriteria keruntuhan yang diukur pada arah tip (dinyatakan dalam satuan tegangan, MPa atau psi).
+
+Acc Dam – memplot kerusakan terakumulasi. Lihat Accumulated Damage
+
+Apply – membuat ulang plot kontur.
+
+Topik terkait:
+
+Plot > Strength Factor > Probability N-distribution Plot > Strength Factor > SF-ip - Stress/Strength Plot > Strength Factors > SF-ub - Stress/Strength Plot > Strength Factors > dTip - Excess Stress Plot > Strength Factors > dTub - Excess Stress Plot > Strength Factors > Rockmass Strength Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.2.2 Kerusakan terakumulasi
+
+Memplot kerusakan terakumulasi.
+
+Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Bilah alat ini dapat diubah menjadi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan menjadi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Jika Acc tidak diaktifkan, tegangan berlebih, probabilitas keruntuhan, faktor kekuatan, dan RCF diplot untuk nilai tegangan saat ini.
+
+Jika Acc diaktifkan, kerusakan dilacak dari tahap 1 hingga tahap saat ini sepanjang riwayat pembebanan model, sehingga kasus terburuk untuk tegangan berlebih, probabilitas keruntuhan, faktor kekuatan, atau RCF yang diplot.
+
+Hal ini memungkinkan hasil analisis tegangan elastis digunakan dengan cara yang serupa dengan regangan terakumulasi pada model plastisitas.
+
+Pelacakan kerusakan dilakukan secara terpisah untuk 5 kasus berikut:
+
+1. Keruntuhan massa batuan (tegangan S1 berlebih, probabilitas, faktor kekuatan) 2. Keruntuhan geser dalam bidang (tegangan geser berlebih, probabilitas, faktor kekuatan) 3. Keruntuhan geser bidang ubiquitous (tegangan geser berlebih, probabilitas, faktor kekuatan)
+
+4. Tegangan dinding berlebih dalam bidang (tegangan berlebih, RCF)
+
+5. Tegangan dinding berlebih bidang ubiquitous (tegangan berlebih, RCF)
+
+Perhatikan bahwa baik tahap saat luluh pertama terjadi (MStep 1st Yield) maupun tahap saat tegangan berlebih maksimum terjadi (MStep Max Yield) dilacak dan dapat ditampilkan sebagai label trajektori.
+
+### 5.3.6.2.3 Tegangan geser berlebih dalam bidang
+
+Membuat kontur kekuatan untuk geser dalam bidang.
+
+Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Bilah alat ini dapat diubah menjadi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan menjadi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol
+
+pada bilah alat Contours akan mengaktifkan bilah alat Strength Factor Components.
+
+![Figure from page 279](/images/page-279-img-10.png)
+
+Untuk menghitung tegangan geser dan tegangan normal dalam bidang, keadaan tegangan pada setiap titik di bidang grid diorientasikan ulang untuk menentukan tegangan geser maksimum yang sejajar dengan bidang grid dan tegangan yang tegak lurus terhadap bidang grid.
+
+![Figure from page 229](/images/page-229-img-14.png)
+
+Dalam analisis elastis, tegangan geser dan tegangan normal dalam bidang maksimum dapat digunakan dengan kriteria kekuatan MohrCoulomb
+
+#### Plot > Strength Factors > In-plane Parameters
+
+untuk memperkirakan besarnya slip akibat tegangan berlebih pada sesar, set kekar, atau bidang perlapisan yang orientasinya sama dengan bidang grid. Karena parameter ini bergantung pada orientasi, kriteria ini representatif untuk stabilitas massa batuan yang anisotropik.
+
+Sebaliknya, dalam analisis nonlinear, tegangan tidak pernah dapat melebihi kekuatan kecuali jika digunakan rayapan. Dalam kasus terakhir ini, rayapan viskos dapat memungkinkan keadaan tegangan di atas kriteria keruntuhan, yang menunjukkan tidak adanya kesetimbangan statis. Oleh karena itu, untuk analisis nonlinear, biasanya langsung ditinjau besarnya regangan nonlinear atau laju regangan yang diprediksi oleh model
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes
+
+Di sini diasumsikan bahwa jalur tegangan menuju keruntuhan terjadi melalui peningkatan tip tanpa kehilangan pengekangan.
+
+#### Mohr-Coulomb
+
+![Figure from page 280](/images/page-280-img-6.png)
+
+SF-ip Kekuatan/Tegangan   dapat ditentukan sebagai [ Cohesion + sip tan(j) ] / tip SF-ip Tegangan/Kekuatan   dapat ditentukan sebagai tip / [ Cohesion + sip tan(j) ] dTip berlebih   dapat ditentukan sebagai Dtip = tip - [ Cohesion + sip tan(j) ]
+
+NTip Probabilitas   dapat ditentukan sebagai N(Dtip /std)
+
+Parameter kekuatan diatur menggunakan
+
+Plot > Strength Factors > In-plane Parameters
+
+Topik terkait:
+
+Plot > Stress > Tip - In-plane Shear Plot > Stress > Sip - In-plane Normal Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTub Excess
+
+Plot > Strength Factors > NSub Probability
+
+### 5.3.6.2.4 Tegangan dinding berlebih dalam bidang
+
+Membuat kontur kekuatan untuk tegangan dinding dalam bidang. Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Bilah alat ini dapat diubah menjadi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan menjadi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol
+
+pada bilah alat Contours akan mengaktifkan bilah alat Strength Factor Components.
+
+![Figure from page 279](/images/page-279-img-10.png)
+
+Untuk menghitung tegangan dinding dalam bidang, keadaan tegangan pada setiap titik di bidang grid diorientasikan ulang untuk menentukan tegangan tangensial maksimum dan minimum yang sejajar dengan bidang grid.
+
+Tegangan dinding maksimum untuk galian melingkar virtual yang tegak lurus terhadap bidang grid kemudian dapat ditentukan sebagai [ 3 s1i - s3i ].
+
+Perhatikan bahwa sip tegak lurus terhadap bidang grid dan sejajar dengan arah garis grid. Perhatikan juga bahwa sip, s1i, dan s3i saling tegak lurus.
+
+![Figure from page 219](/images/page-219-img-2.png)
+
+- arah kemiringan (dip direction) diukur positif searah jarum jam dari sumbu y.
+
+- kemiringan (dip) bidang diukur positif ke bawah dari bidang horizontal (yaitu arah kemiringan).
+
+- penunjaman (plunge) garis normal diukur positif ke bawah (yaitu negatif ke atas) dari bidang horizontal.
+
+dSip berlebih   dapat ditentukan sebagai Dsip = [ 3 s1i - s3i ] - UCS
+
+RCFip   dapat ditentukan sebagai RCFip = [ 3 s1i - s3i ]/UCS
+
+Parameter kekuatan diatur menggunakan
+
+Plot > Strength Factors > In-plane Parameters
+
+Topik terkait:
+
+Plot > Stress > Tip - In-plane Shear Plot > Stress > Sip - In-plane Normal Plot > Stress > S1i - In-plane Maximum Plot > Stress > S3i - In-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTub Excess Plot > Strength Factors > dSub Excess Plot > Strength Factors > NSub Probability
+
+### 5.3.6.2.6 Probabilitas normal NTip
+
+Membuat kontur kekuatan untuk geser dalam bidang. Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Bilah alat ini dapat diubah menjadi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan menjadi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Strength Factor Components.
+
+![Figure from page 279](/images/page-279-img-10.png)
+
+Untuk menghitung tegangan geser dan tegangan normal dalam bidang, keadaan tegangan pada setiap titik di bidang grid diorientasikan ulang untuk menentukan tegangan geser maksimum yang sejajar dengan bidang grid dan tegangan yang tegak lurus terhadap bidang grid.
+
+![Figure from page 283](/images/page-283-img-2.png)
+
+Dalam analisis elastis, tegangan geser dan tegangan normal dalam bidang maksimum dapat digunakan dengan kriteria kekuatan MohrCoulomb
+
+#### Plot > Strength Factors > In-plane Parameters
+
+untuk memperkirakan besarnya slip akibat tegangan berlebih pada sesar, set kekar, atau bidang perlapisan yang orientasinya sama dengan bidang grid. Karena parameter ini bergantung pada orientasi, kriteria ini representatif untuk stabilitas massa batuan yang anisotropik.
+
+Sebaliknya, dalam analisis nonlinear, tegangan tidak pernah dapat melebihi kekuatan kecuali jika digunakan rayapan. Dalam kasus terakhir ini, rayapan viskos dapat memungkinkan keadaan tegangan di atas kriteria keruntuhan, yang menunjukkan tidak adanya kesetimbangan statis. Oleh karena itu, untuk analisis nonlinear, biasanya langsung ditinjau besarnya regangan nonlinear atau laju regangan yang diprediksi oleh model
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes
+
+Di sini diasumsikan bahwa jalur tegangan menuju keruntuhan terjadi melalui peningkatan tip tanpa kehilangan pengekangan.
+
+#### Mohr-Coulomb
+
+![Figure from page 280](/images/page-280-img-6.png)
+
+SF-ip Kekuatan/Tegangan   dapat ditentukan sebagai [ Cohesion + sip tan(j) ] / tip SF-ip Tegangan/Kekuatan   dapat ditentukan sebagai tip / [ Cohesion + sip tan(j) ] dTip berlebih   dapat ditentukan sebagai Dtip = tip - [ Cohesion + sip tan(j) ]
+
+NTip Probabilitas   dapat ditentukan sebagai N(Dtip /std)
+
+Parameter kekuatan diatur menggunakan
+
+Plot > Strength Factors > In-plane Parameters
+
+Topik terkait:
+
+Plot > Stress > Tip - In-plane Shear Plot > Stress > Sip - In-plane Normal Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTub Excess
+
+Plot > Strength Factors > NSub Probability
+
+## 5.3.6.3 Parameter bidang ubiquitous
+
+5.3.6.3.1  Parameter ubiquitous
+
+Mengatur parameter kekuatan untuk membuat plot kontur faktor kekuatan berdasarkan komponen tegangan bidang ubiquitous.
+
+Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Bilah alat ini dapat diubah menjadi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan menjadi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol
+
+pada bilah alat Contours akan mengaktifkan bilah alat Strength Factor Components.
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+Untuk menghitung tegangan geser dan tegangan normal ubiquitous, keadaan tegangan pada setiap titik di bidang grid diorientasikan ulang untuk menentukan tegangan geser maksimum yang sejajar dengan bidang geser ubiquitous dan tegangan yang tegak lurus terhadap bidang geser ubiquitous.
+
+![Figure from page 285](/images/page-285-img-10.png)
+
+Dalam analisis elastis, tegangan geser dan tegangan normal bidang ubiquitous maksimum dapat digunakan dengan kriteria kekuatan Mohr-Coulomb untuk memperkirakan besarnya slip akibat tegangan berlebih pada sesar, set kekar, atau bidang perlapisan dengan orientasi yang ditentukan. Karena parameter ini bergantung pada orientasi, kriteria ini representatif untuk stabilitas massa batuan yang anisotropik.
+
+Sebaliknya, dalam analisis nonlinear, tegangan tidak pernah dapat melebihi kekuatan kecuali jika digunakan rayapan. Dalam kasus terakhir ini, rayapan viskos dapat memungkinkan keadaan tegangan di atas kriteria keruntuhan, yang menunjukkan tidak adanya kesetimbangan statis. Oleh karena itu, untuk analisis nonlinear, biasanya langsung ditinjau besarnya regangan nonlinear atau laju regangan yang diprediksi oleh model
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes
+
+![Figure from page 286](/images/page-286-img-1.png)
+
+Cohesion dan Friction Angle: kriteria Mohr-Coulomb mendefinisikan kekuatan dalam bentuk tegangan utama sebagai berikut:
+
+#### Mohr-Coulomb
+
+![Figure from page 286](/images/page-286-img-4.png)
+
+Tension cutoff, UCS, dan Cohesion dinyatakan dalam satuan tegangan (MPa atau psi). Sudut gesek dinyatakan dalam derajat.
+
+Standard Deviation menentukan ketidakpastian pada kriteria keruntuhan yang diukur pada arah tip (dinyatakan dalam satuan tegangan, MPa atau psi).
+
+Dip of plane – menentukan kemiringan (dip) bidang ubiquitous (dalam derajat). Kemiringan garis normal disesuaikan secara otomatis mengikuti perubahan nilai ini.
+
+Dip Direction – menentukan arah kemiringan bidang ubiquitous (dalam derajat).
+
+Dip of Normal – menentukan kemiringan garis normal terhadap bidang ubiquitous (dalam derajat). Kemiringan bidang disesuaikan secara otomatis mengikuti perubahan nilai ini.
+
+Grid Normal – mengatur bidang ubiquitous sejajar dengan bidang grid yang sedang dipilih. Dalam kasus ini, semua hasil dalam bidang akan identik dengan hasil bidang ubiquitous.
+
+Acc Dam – memplot kerusakan terakumulasi. Lihat Accumulated Damage
+
+Plot UB DIsks – mengalihkan tampilan antara plot kontur planar dan disk yang mewakili orientasi bidang UB.
+
+Scaled Size – menskalakan ukuran disk UB sesuai besarnya nilai.
+
+UB DIsk Radius – menentukan jari-jari disk UB.
+
+Apply – membuat ulang plot kontur.
+
+UB#2 & UB#3 – mengaktifkan parameter kekuatan untuk bidang ubiquitous #2 dan/atau #3. Jika dicentang,
+
+nilai minimum dari semua bidang ubiquitous aktif ditampilkan untuk semua parameter kekuatan ( Plot > Strength Factor > Probability N-distribution, Plot > Strength Factors > SF-ub - Stress/Strength dan Plot > Strength Factors > dTub - Excess Stress). Untuk menentukan bidang ubiquitous mana yang memiliki kekuatan minimum, Anda dapat memplot Plot > Strength Factors > UB# with minimum strength) atau mengklik kiri pada plot parameter kekuatan.
+
+Topik terkait:
+
+Plot > Strength Factor > Probability N-distribution Plot > Strength Factors > SF-ub - Stress/Strength Plot > Strength Factor > SF-ip - Stress/Strength Plot > Strength Factors > dTub - Excess Stress Plot > Strength Factors > dTip - Excess Stress Plot > Strength Factors > UB# with minimum strength Plot > Strength Factors > Rockmass Strength Parameters
+
+Plot > Strength Factors > In-plane Parameters
+
+### 5.3.6.3.2 Kerusakan terakumulasi
+
+Memplot kerusakan terakumulasi. Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Bilah alat ini dapat diubah menjadi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan menjadi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Jika Acc tidak diaktifkan, tegangan berlebih, probabilitas keruntuhan, faktor kekuatan, dan RCF diplot untuk nilai tegangan saat ini.
+
+Jika Acc diaktifkan, kerusakan dilacak dari tahap 1 hingga tahap saat ini sepanjang riwayat pembebanan model, sehingga kasus terburuk untuk tegangan berlebih, probabilitas keruntuhan, faktor kekuatan, atau RCF yang diplot.
+
+Hal ini memungkinkan hasil analisis tegangan elastis digunakan dengan cara yang serupa dengan regangan terakumulasi pada model plastisitas.
+
+Pelacakan kerusakan dilakukan secara terpisah untuk 5 kasus berikut:
+
+1. Keruntuhan massa batuan (tegangan S1 berlebih, probabilitas, faktor kekuatan) 2. Keruntuhan geser dalam bidang (tegangan geser berlebih, probabilitas, faktor kekuatan) 3. Keruntuhan geser bidang ubiquitous (tegangan geser berlebih, probabilitas, faktor kekuatan)
+
+4. Tegangan dinding berlebih dalam bidang (tegangan berlebih, RCF)
+
+5. Tegangan dinding berlebih bidang ubiquitous (tegangan berlebih, RCF)
+
+Perhatikan bahwa baik tahap saat luluh pertama terjadi (MStep 1st Yield) maupun tahap saat tegangan berlebih maksimum terjadi (MStep Max Yield) dilacak dan dapat ditampilkan sebagai label trajektori.
+
+- 5.3.6.3.3  Tegangan geser berlebih ubiquitous
+
+Membuat kontur kekuatan untuk geser bidang ubiquitous. Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Bilah alat ini dapat diubah menjadi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan menjadi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Strength Factor Components.
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+Untuk menghitung tegangan geser dan tegangan normal ubiquitous, keadaan tegangan pada setiap titik di bidang grid diorientasikan ulang untuk menentukan tegangan geser maksimum yang sejajar dengan bidang geser ubiquitous dan tegangan yang tegak lurus terhadap bidang geser ubiquitous.
+
+![Figure from page 289](/images/page-289-img-2.png)
+
+Orientasi bidang geser ubiquitous diatur menggunakan
+
+#### Plot > Strength Factors > Ubiquitous Parameters
+
+Dalam analisis elastis, tegangan geser dan tegangan normal bidang ubiquitous maksimum dapat digunakan dengan kriteria kekuatan MohrCoulomb untuk memperkirakan besarnya slip akibat tegangan berlebih pada sesar, set kekar, atau bidang perlapisan dengan orientasi yang ditentukan. Karena parameter ini bergantung pada orientasi, kriteria ini representatif untuk stabilitas massa batuan yang anisotropik.
+
+Sebaliknya, dalam analisis nonlinear, tegangan tidak pernah dapat melebihi kekuatan kecuali jika digunakan rayapan. Dalam kasus terakhir ini, rayapan viskos dapat memungkinkan keadaan tegangan di atas kriteria keruntuhan, yang menunjukkan tidak adanya kesetimbangan statis. Oleh karena itu, untuk analisis nonlinear, biasanya langsung ditinjau besarnya regangan nonlinear atau laju regangan yang diprediksi oleh model
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes
+
+Di sini diasumsikan bahwa jalur tegangan menuju keruntuhan terjadi melalui peningkatan tub tanpa kehilangan pengekangan.
+
+#### Mohr-Coulomb
+
+![Figure from page 286](/images/page-286-img-4.png)
+
+SF-ub Kekuatan/Tegangan   dapat ditentukan sebagai [ Cohesion + sub tan(j) ] / tub SF-ub Tegangan/Kekuatan   dapat ditentukan sebagai tub / [ Cohesion + sub tan(j) ] dTub berlebih   dapat ditentukan sebagai Dtub = tub - [ Cohesion + sub tan(j) ] NTub Probabilitas   dapat ditentukan sebagai N(Dtub /std)
+
+Parameter kekuatan diatur menggunakan
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+Topik terkait:
+
+Plot > Stress > Tub - Ubiquitous-plane Shear Plot > Stress > Sub - Ubiquitous-plane Normal Plot > Stress > S1u - Ubiquitous-plane Maximum Plot > Stress > S3u - Ubiquitous-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTip Excess Plot > Strength Factors > dSip Excess Plot > Strength Factors > NTip Probability
+
+UB#2 & UB#3 – mengaktifkan parameter kekuatan untuk bidang ubiquitous #2 dan/atau #3. Jika dicentang, nilai minimum dari semua bidang ubiquitous aktif ditampilkan untuk semua parameter kekuatan ( Plot > Strength Factor > Probability N-distribution, Plot > Strength Factors > SF-ub - Stress/Strength dan
+
+Plot > Strength Factors > dTub - Excess Stress). Untuk menentukan bidang ubiquitous mana yang memiliki kekuatan minimum, Anda dapat memplot Plot > Strength Factors > UB# with minimum strength) atau mengklik kiri pada plot parameter kekuatan.
+
+### 5.3.6.3.4 Tegangan dinding berlebih bidang ubiquitous
+
+Membuat kontur kekuatan untuk tegangan dinding bidang ub.
+
+Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Bilah alat ini dapat diubah menjadi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan menjadi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Strength Factor Components.
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+Untuk menghitung tegangan dinding bidang ub, keadaan tegangan pada setiap titik di bidang grid diorientasikan ulang untuk menentukan tegangan tangensial maksimum dan minimum yang sejajar dengan bidang ub.
+
+Tegangan dinding maksimum untuk galian melingkar virtual yang tegak lurus terhadap bidang ub kemudian dapat ditentukan sebagai [ 3 s1u - s3u ].
+
+Perhatikan bahwa sub tegak lurus terhadap bidang ub. Perhatikan juga bahwa sub, s1, dan s3u saling tegak lurus.
+
+![Figure from page 291](/images/page-291-img-13.png)
+
+- arah kemiringan (dip direction) diukur positif searah jarum jam dari sumbu y.
+
+- kemiringan (dip) bidang diukur positif ke bawah dari bidang horizontal (yaitu arah kemiringan).
+
+- penunjaman (plunge) garis normal diukur positif ke bawah (yaitu negatif ke atas) dari bidang horizontal.
+
+dSub berlebih   dapat ditentukan sebagai Dsub = [ 3 s1u - s3u ] - UCS
+
+RCFub   dapat ditentukan sebagai RCFub = [ 3 s1u - s3u ]/UCS
+
+Orientasi bidang geser ubiquitous diatur menggunakan
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+Topik terkait:
+
+Plot > Stress > Tub - Ubiquitous-plane Shear Plot > Stress > Sub - Ubiquitous-plane Normal Plot > Stress > S1u - Ubiquitous-plane Maximum Plot > Stress > S3u - Ubiquitous-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTip Excess Plot > Strength Factors > dSip Excess Plot > Strength Factors > NTip Probability
+
+### 5.3.6.3.6 Probabilitas normal NTub
+
+Membuat kontur kekuatan untuk geser bidang ubiquitous. Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Bilah alat ini dapat diubah menjadi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan menjadi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Strength Factor Components.
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+Untuk menghitung tegangan geser dan tegangan normal ubiquitous, keadaan tegangan pada setiap titik di bidang grid diorientasikan ulang untuk menentukan tegangan geser maksimum yang sejajar dengan bidang geser ubiquitous dan tegangan yang tegak lurus terhadap bidang geser ubiquitous.
+
+![Figure from page 289](/images/page-289-img-2.png)
+
+Orientasi bidang geser ubiquitous diatur menggunakan
+
+#### Plot > Strength Factors > Ubiquitous Parameters
+
+Dalam analisis elastis, tegangan geser dan tegangan normal bidang ubiquitous maksimum dapat digunakan dengan kriteria kekuatan MohrCoulomb untuk memperkirakan besarnya slip akibat tegangan berlebih pada sesar, set kekar, atau bidang perlapisan dengan orientasi yang ditentukan. Karena parameter ini bergantung pada orientasi, kriteria ini representatif untuk stabilitas massa batuan yang anisotropik.
+
+Sebaliknya, dalam analisis nonlinear, tegangan tidak pernah dapat melebihi kekuatan kecuali jika digunakan rayapan. Dalam kasus terakhir ini, rayapan viskos dapat memungkinkan keadaan tegangan di atas kriteria keruntuhan, yang menunjukkan tidak adanya kesetimbangan statis. Oleh karena itu, untuk analisis nonlinear, biasanya langsung ditinjau besarnya regangan nonlinear atau laju regangan yang diprediksi oleh model
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes
+
+Di sini diasumsikan bahwa jalur tegangan menuju keruntuhan terjadi melalui peningkatan tub tanpa kehilangan pengekangan.
+
+#### Mohr-Coulomb
+
+![Figure from page 286](/images/page-286-img-4.png)
+
+SF-ub Kekuatan/Tegangan   dapat ditentukan sebagai [ Cohesion + sub tan(j) ] / tub SF-ub Tegangan/Kekuatan   dapat ditentukan sebagai tub / [ Cohesion + sub tan(j) ] dTub berlebih   dapat ditentukan sebagai Dtub = tub - [ Cohesion + sub tan(j) ] NTub Probabilitas   dapat ditentukan sebagai N(Dtub /std)
+
+Parameter kekuatan diatur menggunakan
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+Topik terkait:
+
+Plot > Stress > Tub - Ubiquitous-plane Shear Plot > Stress > Sub - Ubiquitous-plane Normal Plot > Stress > S1u - Ubiquitous-plane Maximum Plot > Stress > S3u - Ubiquitous-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTip Excess Plot > Strength Factors > dSip Excess Plot > Strength Factors > NTip Probability
+
+UB#2 & UB#3 – mengaktifkan parameter kekuatan untuk bidang ubiquitous #2 dan/atau #3. Jika dicentang, nilai minimum dari semua bidang ubiquitous aktif ditampilkan untuk semua parameter kekuatan ( Plot > Strength Factor > Probability N-distribution, Plot > Strength Factors > SF-ub - Stress/Strength dan
+
+Plot > Strength Factors > dTub - Excess Stress). Untuk menentukan bidang ubiquitous mana yang memiliki kekuatan minimum, Anda dapat memplot Plot > Strength Factors > UB# with minimum strength) atau mengklik kiri pada plot parameter kekuatan.

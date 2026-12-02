@@ -1,0 +1,17 @@
+---
+title: "Analisis > Opsi > Akurasi pengelompokan"
+---
+
+Jika opsi ini dicentang, pengelompokan hanya diizinkan antara elemen berdekatan yang memiliki sistem koordinat lokal yang sama (yaitu normal sejajar dan sisi sejajar). Hal ini menjamin akurasi zona terkelompok yang relatif baik.
+
+Jika opsi ini tidak dicentang, pengelompokan diizinkan antara semua elemen berdekatan tanpa memandang orientasinya. Prosedur ini menghasilkan pengelompokan yang lebih banyak sehingga ukuran matriks koefisien lebih kecil, tetapi dengan mengorbankan akurasi hasil yang berkurang.
+
+Metode elemen batas menghasilkan matriks koefisien terisi penuh berukuran 4•n² byte, dengan n adalah jumlah derajat kebebasan. Bahkan untuk masalah kecil, kebutuhan ruang disk dan waktu analisis dapat menjadi sangat besar (misalnya, 20.000 derajat kebebasan memerlukan 2 GByte ruang disk tanpa pengelompokan). Masalah besar dengan cepat menjadi tidak praktis untuk diselesaikan (misalnya, 200.000 derajat kebebasan memerlukan 160 GByte ruang disk tanpa pengelompokan). Untuk mengatasi masalah ini, Map3D melakukan prosedur yang disebut pengelompokan matriks. Prosedur ini biasanya mengurangi ukuran matriks koefisien sebesar 10 kali untuk masalah kecil dan lebih dari 100 kali untuk masalah yang lebih besar.
+
+Catatan
+
+Fungsi ini harus dicentang sebelum melakukan analisis diskretisasi
+
+#### Analysis > Discretization
+
+Lihat Analysis > Options > Lumping untuk informasi tentang pengelompokan.

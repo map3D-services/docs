@@ -1,0 +1,207 @@
+---
+title: "Plot Excel (Grid)"
+---
+
+Memplot komponen grid yang ditentukan di Excel.
+
+Anda harus membuat kontur hasil grid agar hasil tersebut dapat dipilih untuk pemplotan di Excel (misalnya Plot > Stress > s1 Major Principal Stress).
+
+Parameter pertama akan digunakan sebagai sumbu x plot (yaitu absis). Parameter tambahan akan menentukan sumbu y plot (yaitu seri atau ordinat). Beberapa parameter sumbu y plot dapat ditentukan.
+
+Dua jenis plot Excel dapat dibuat:
+
+- titik kontur terpilih.
+
+- serangkaian titik di sepanjang polyline.
+
+Jika Anda memplot "s3 s1", "si ti" atau "su tu", Map3D akan memberikan informasi tentang garis paling sesuai (best fit, menggunakan regresi linear), termasuk:
+
+- Intercept
+
+- Slope
+
+- sudut gesek
+
+- deviasi standar
+
+- koefisien variasi
+
+![Figure from page 335](/images/page-335-img-1.png)
+
+Fully populated   Menentukan bahwa semua titik kontur yang hilang akan dibuat melalui interpolasi.
+
+- Opsi ini hanya berlaku untuk pemplotan titik kontur terpilih (Points, Window, dan polyline tertutup).
+
+- Opsi ini tidak berlaku untuk pemplotan pada polyline terbuka.
+
+- Map3D menghitung hasil pada grid yang jarang titiknya untuk menghemat waktu analisis.
+
+- Untuk melihat lokasi titik kontur yang sebenarnya, aktifkan tampilan trajektori (Plot > Options > Trajectories).
+
+- Jika opsi ini tidak dicentang, hanya titik kontur yang sebenarnya yang disertakan dalam plot.
+
+- Jika opsi ini dicentang, semua titik kontur yang hilang disertakan dalam plot.
+
+Line interpolation width   Menentukan jarak yang diinginkan tempat titik kontur akan dibuat melalui interpolasi.
+
+- Opsi ini hanya berlaku untuk pemplotan pada polyline terbuka.
+
+- Opsi ini tidak berlaku untuk pemplotan titik kontur terpilih.
+
+- Jika Line interpolation width diatur ke nol, hanya ujung polyline terbuka yang akan diplot.
+
+- Jika tidak, titik akan dibuat di sepanjang polyline melalui interpolasi pada Line interpolation width yang ditentukan.
+
+Step # only   Menentukan bahwa hanya hasil untuk tahap # yang akan dibuang ke Excel (# adalah tahap penambangan yang sedang ditampilkan dan dimuat).
+
+Steps 1-5   Menentukan bahwa hasil untuk semua tahap akan dibuang ke Excel.
+
+   - Perhatikan bahwa proses ini dapat memakan waktu cukup lama untuk kumpulan data besar, sehingga Anda harus bersabar dan menunggu Map3D menyelesaikan semua tahap.
+
+- 1st/Last   Menentukan bahwa hasil untuk semua tahap, mulai dari 1st sampai Last, akan dibuang ke Excel.
+
+   - Perhatikan bahwa proses ini dapat memakan waktu cukup lama untuk kumpulan data besar, sehingga Anda harus bersabar dan menunggu Map3D menyelesaikan semua tahap.
+
+Use Commas   Menentukan bahwa hasil yang dibuang ke Excel akan menggunakan koma sebagai pengganti titik desimal pada format angka.
+
+Use Rows   Saat membuang beberapa tahap penambangan (lihat Steps 1-5 di atas), hasil akan muncul dalam baris yang terakumulasi.
+
+Use Columns   Saat membuang beberapa tahap penambangan (lihat Steps 1-5 di atas), hasil akan muncul dalam kolom yang terakumulasi.
+
+- Perhatikan bahwa Anda mungkin perlu menentukan All Points agar tidak ada titik yang hilang di antara baris yang bersesuaian.
+
+All Points   Menentukan bahwa semua titik dibuang ke Excel, termasuk titik di dalam galian.
+
+Restart Excel   Jika Map3D kehilangan komunikasi dengan Excel, Anda harus melakukan Restart Excel untuk membangun kembali komunikasi.
+
+Points   mengaktifkan pemilihan grafis titik individual.
+
+- Titik yang paling dekat dengan titik pilihan akan diplot.
+
+- Untuk melihat lokasi titik kontur yang sebenarnya, aktifkan tampilan trajektori (Plot > Options > Trajectories). Titik kontur terletak di tempat trajektori digambar.
+
+Window   mengaktifkan jendela pilihan persegi panjang.
+
+- Anda akan diminta memilih dua sudut jendela dengan mengklik masing-masing satu kali dengan mouse.
+
+- Hanya titik grid yang berada di dalam jendela yang akan disertakan dalam plot.
+
+- Untuk melihat lokasi titik kontur yang sebenarnya, aktifkan tampilan trajektori (Plot > Options > Trajectories). Titik kontur terletak di tempat trajektori digambar.
+
+Pline (open)   mengaktifkan poligon pilihan grafis.
+
+- Anda dapat memilih dua titik untuk menentukan satu segmen garis.
+
+- Jika Anda menahan tombol Shift, beberapa segmen garis dapat dipilih.
+
+- Anda dapat menentukan jarak yang diinginkan tempat titik kontur akan dibuat melalui interpolasi dengan menggunakan parameter Line interpolation width.
+
+- Pengguna mungkin merasa berguna untuk menumpangkan grid reguler di atas kontur (Plot > Options > Grid Lines) guna membantu memilih lokasi polyline.
+
+- Jika Line interpolation width diatur ke nol, hanya ujung polyline terbuka yang akan diplot.
+
+- Jika Anda menentukan bentuk polyline terbuka, serangkaian titik di sepanjang polyline akan diplot.
+
+- Jika Anda menentukan bentuk poligon tertutup, titik kontur yang berada di dalam poligon akan diplot.
+
+Pline (closed)   mengaktifkan poligon pilihan grafis.
+
+- Anda harus menahan tombol Shift agar beberapa segmen garis dapat dipilih.
+
+- Bentuk poligon tertutup ditentukan dengan menutup polyline melalui pemilihan titik awal.
+
+- Jika Anda menentukan bentuk poligon tertutup, titik kontur yang berada di dalam poligon akan diplot.
+
+- Jika Anda menentukan bentuk polyline terbuka, serangkaian titik di sepanjang polyline akan diplot.
+
+- Untuk melihat lokasi titik kontur yang sebenarnya, aktifkan tampilan trajektori (Plot > Options > Trajectories). Titik kontur terletak di tempat trajektori digambar.
+
+Ploop (closed)   sama dengan Pline (closed), kecuali polyline akan otomatis ditutup membentuk loop tertutup.
+
+- Anda harus menahan tombol Shift agar beberapa segmen garis dapat dipilih.
+
+#### Kontrol grafik Excel:
+
+New chart - membuat grafik Excel baru.
+
+Extend existing chart - menambahkan data ke grafik Excel yang sudah ada. Semua parameter plot harus sama dengan yang digunakan sebelumnya.
+
+Change series - mengubah atau menambahkan seri baru ke grafik Excel yang sudah ada. Hanya parameter plot pertama yang harus sama. Parameter plot tambahan dapat ditentukan sesuai kebutuhan.
+
+#### Tegangan:
+
+s1 ts1 ps1 tegangan utama mayor s1, arah (trend) dan penunjamannya.
+
+s2 ts2 ps2 tegangan utama menengah s2, arah (trend) dan penunjamannya. s3 ts3 ps3 tegangan utama minor s3, arah (trend) dan penunjamannya. sxx syy szz sxy syz sxz komponen tegangan Kartesius. tmax tegangan geser maksimum tmax = ½ ( s1 - s3 ) toct tegangan geser oktahedral toct = ¹/3 [( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²]<sup>½</sup> smean tegangan rata-rata smean = ¹/3 ( s1 + s2 + s3 ) ti tti pti tegangan geser maksimum pada bidang grid, arah (trend) dan penunjamannya. si tsi psi tegangan normal pada bidang grid, arah (trend) dan penunjamannya. s1i ts1i ps1i tegangan maksimum tangensial terhadap bidang grid, arah (trend) dan penunjamannya. s3i ts3i ps3i tegangan minimum tangensial terhadap bidang grid, arah (trend) dan penunjamannya. tu ttu ptu tegangan geser maksimum pada bidang ubiquitous, arah (trend) dan penunjamannya. su tsu psu tegangan normal terhadap bidang ubiquitous, arah (trend) dan penunjamannya. s1u ts1u ps1u tegangan maksimum tangensial terhadap bidang ubiquitous, arah (trend) dan penunjamannya. s3u ts3u ps3u tegangan minimum tangensial terhadap bidang ubiquitous, arah (trend) dan penunjamannya. Orientasi bidang ubiquitous ditentukan di
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+Effective/Total komponen tegangan efektif atau tegangan total. Opsi ini hanya digunakan di Map3D Thermal-Fluid Flow, karena kode tersebut memungkinkan perhitungan distribusi tekanan pori kondisi tunak. Induced/Absolute komponen tegangan terinduksi atau tegangan absolut (yaitu tegangan tanpa kontribusi tegangan pra-penambangan).
+
+#### Regangan:
+
+e1 te1 pe1 regangan utama mayor e1, arah (trend) dan penunjamannya. e2 te2 pe2 regangan utama menengah e2, arah (trend) dan penunjamannya. e3 te3 pe3 regangan utama minor e3, arah (trend) dan penunjamannya. exx eyy ezz exy eyz exz komponen regangan Kartesius. emax regangan geser maksimum emax = ½ ( e1 - e3 ) eoct regangan geser oktahedral eoct = ¹/3 [( e1 - e2 )² + ( e2 - e3 )² +( e3 - e1 )²]<sup>½</sup> evol regangan volumetrik evol = ( e1 + e2 + e3 ) esi tesi pesi regangan geser maksimum pada bidang grid, arah (trend) dan penunjamannya. eni teni peni regangan normal pada bidang grid, arah (trend) dan penunjamannya. e1i te1i pe1i regangan maksimum tangensial terhadap bidang grid, arah (trend) dan penunjamannya. e3i te3i pe3i regangan minimum tangensial terhadap bidang grid, arah (trend) dan penunjamannya. esu tesu pesu regangan geser maksimum pada bidang ubiquitous, arah (trend) dan penunjamannya. enu tenu penu regangan normal terhadap bidang ubiquitous, arah (trend) dan penunjamannya. e1u te1u pe1u regangan maksimum tangensial terhadap bidang ubiquitous, arah (trend) dan penunjamannya. e3u te3u pe3u regangan minimum tangensial terhadap bidang ubiquitous, arah (trend) dan penunjamannya. Elastic/Plastic/Total komponen regangan elastis, plastis, atau total. Opsi ini hanya digunakan di Map3D Non-Linear, karena kode tersebut memungkinkan perhitungan regangan nonlinear. Induced/Absolute komponen regangan terinduksi atau regangan absolut (yaitu tegangan tanpa kontribusi tegangan pra-penambangan).
+
+#### Perpindahan:
+
+ut tut put perpindahan total, arah (trend) dan penunjamannya. ux uy uz komponen perpindahan Kartesius. uni tuni puni perpindahan normal terhadap bidang grid, arah (trend) dan penunjamannya. umi tumi pumi perpindahan maksimum tangensial terhadap bidang grid, arah (trend) dan penunjamannya. unu tunu punu perpindahan normal terhadap bidang ubiquitous, arah (trend) dan penunjamannya. umu tumu pumu perpindahan maksimum tangensial terhadap bidang ubiquitous, arah (trend) dan penunjamannya.
+
+#### Aliran:
+
+t suhu/head.
+
+qt tqt pqt aliran total, arah (trend) dan penunjamannya. qx qy qz komponen aliran Kartesius. qni tqni pqni perpindahan normal terhadap bidang grid, arah (trend) dan penunjamannya. qmi tqmi pqmi perpindahan maksimum tangensial terhadap bidang grid, arah (trend) dan penunjamannya. qnu tqnu pqnu perpindahan normal terhadap bidang ubiquitous, arah (trend) dan penunjamannya. qmu tqmu pqmu perpindahan maksimum tangensial terhadap bidang ubiquitous, arah (trend) dan penunjamannya.
+
+#### Kekuatan:
+
+· ds1 tegangan utama mayor berlebih Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+- dtmax tegangan geser maksimum berlebih Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1) = [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+- dtoct tegangan geser oktahedral berlebih Dtoct = toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+- NS1 probabilitas menggunakan distribusi Normal N(Ds1 /std)
+
+- SF-A Strength/Stress dapat ditentukan sebagai ( _UCS_ + _q_ s3 )/ s1
+
+- SF-B Strength/Stress dapat ditentukan sebagai ( _UCS_ + _q_ s3 - s3 )/(s1 - s3)
+
+- SF-C Strength/Stress dapat ditentukan sebagai [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+- dTip tegangan geser dalam bidang berlebih Dtip = tip - [ Cohesion + sip tan(j) ]
+
+- NTip probabilitas menggunakan distribusi Normal N(Dtip /std)
+
+- SFip Strength/Stress dapat ditentukan sebagai [ Cohesion + sip tan(j) ] / tip
+
+- dSip tegangan dinding dalam bidang berlebih Dsip = [ 3 s1i - s3i ] - UCS
+
+- RCFip Faktor Kondisi Batuan (Rock Condition Factor) untuk tegangan dinding dalam bidang RCFip = [ 3 s1i - s3i ]/UCS
+
+- dTub tegangan geser bidang ubiquitous berlebih Dtub
+
+- NTub probabilitas menggunakan distribusi Normal N(Dtub /std)
+
+- SFub Strength/Stress dapat ditentukan sebagai [ Cohesion + sub tan(j) ] / tub
+
+- dSub tegangan dinding bidang ub berlebih Dsub = [ 3 s1ub - s3ub ] - UCS
+
+- RCFub Faktor Kondisi Batuan (Rock Condition Factor) untuk tegangan dinding bidang ub RCFip = [ 3 s1ub - s3ub ]/UCS
+
+- UB# Memplot nomor set UB (1, 2 atau 3) yang memiliki nilai Dtub terbesar
+
+#### Lain-lain:
+
+L  Panjang sepanjang garis. Gunakan perintah Polyline untuk memilih garis yang diinginkan.
+
+X  nilai koordinat. Y  nilai koordinat. Z  nilai koordinat. user Nilai yang ditentukan pengguna.
+
+grid# nomor grid tempat titik berada. col# nomor warna yang ditetapkan untuk grid tempat titik berada.
+
+matl# nomor material tempat titik berada. Material induk (host) adalah material nomor 1. Pada masalah dengan beberapa material, hasil dapat dihitung di zona material alternatif.
+
+step# nomor tahap penambangan. name nama yang ditetapkan untuk grid tempat titik berada.
+
+dof#   nomor unik yang menentukan lokasi penyimpanan titik dalam basis data Map3D. area luas segmen yang terkait dengan titik terpilih pada GPlane. dgrid jarak ke permukaan terdekat dari setiap titik grid. dol jarak ke grid terdekat _Dgrid_ dibagi jarak grid _Lgrid_ .
+
+f1 f2... parameter material yang ditentukan pengguna. Parameter ini dapat ditentukan menggunakan Plot > Properties > Material Properties > User defined Parameters.

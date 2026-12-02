@@ -1,0 +1,43 @@
+---
+title: "Membangun zona material alternatif"
+---
+
+Model yang menggunakan beberapa material dibangun dengan prinsip yang serupa dengan model bertipe galian biasa. Alih-alih mendefinisikan bagian dalam sebuah blok sebagai galian (yaitu kode material nol), Anda cukup menentukan nomor material yang ada di dalam blok tersebut.
+
+Secara default, material induk (host) adalah material nomor 1. Setiap wilayah yang memiliki set properti berbeda (tegangan awal, respons elastis, atau kekuatan) harus didefinisikan seperti halnya sebuah galian didefinisikan, yaitu menggunakan elemen batas tipe gaya fiktif. Alih-alih menetapkan kode material nol (untuk menyatakan tegangan permukaan nol) atau kode material negatif (untuk menyatakan keadaan tegangan tertentu) pada blok-blok ini, blok tersebut cukup diberi kode material positif untuk menyatakan properti yang terkait dengan setiap kelompok blok.
+
+Ingat bahwa bentuk galian yang kompleks dibangun dengan menggabungkan beberapa blok yang bernomor blok sama untuk membentuk bentuk yang diinginkan. Dengan cara yang persis sama, wilayah terpisah yang masing-masing memiliki set properti material berbeda dibentuk dengan membangun bentuk yang diinginkan dari banyak blok yang bernomor blok sama.
+
+Pertimbangan penting di sini adalah menggunakan nomor blok sesedikit mungkin, karena semua permukaan di antara kelompok blok yang bernomor blok berbeda akan dipertahankan dalam basis data.
+
+Ada dua metode untuk mendefinisikan wilayah yang akan diberi nomor material 2 atau lebih tinggi (yaitu nomor material yang berbeda dari material induk).
+
+![Figure from page 47](/images/page-47-img-4.png)
+
+Pada metode pertama, wilayah dengan nomor material berbeda dibangun dari blok yang tampak persis seperti galian.
+
+Teknik ini berguna untuk mendefinisikan detail, misalnya zona bermodulus lunak di sekeliling tepi galian. Teknik ini juga merupakan metode terbaik untuk mendefinisikan fitur terisolasi seperti retas yang kaku atau pilar yang rusak akibat peledakan.
+
+![Figure from page 47](/images/page-47-img-7.png)
+
+Metode kedua untuk mendefinisikan wilayah adalah pendekatan yang lebih global, yaitu seluruh sistem galian (atau sebagian darinya) dibungkus dalam sekumpulan blok yang mendefinisikan, misalnya, zona bijih. Satu selubung boleh dilingkupi selubung lain (seperti kulit bawang) dan selubung boleh saling tumpang tindih. Misalnya, drift boleh menembus zona bijih hingga masuk ke massa batuan induk. Map3D membangun perpotongan yang diperlukan.
+
+Kedua metode ini dapat digunakan secara bersamaan. Anda boleh menggunakan blok yang mendefinisikan wilayah global dengan metode kedua. Blok-blok ini dapat membungkus seluruhnya atau hanya sebagian galian lain yang didefinisikan dengan metode pertama.
+
+![Figure from page 48](/images/page-48-img-2.png)
+
+Satu-satunya pertimbangan yang harus dipatuhi dengan ketat saat mendefinisikan beberapa zona material adalah konvensi bahwa nomor material yang lebih tinggi diprioritaskan di atas nomor material yang lebih rendah. Konvensi ini diadopsi untuk mengatasi ambiguitas saat mempertimbangkan perpotongan dua fitur berbeda, seperti sesar dengan retas. Ketika sesar dan retas berpotongan, tidak jelas apakah sesar dianggap menerus melewati retas atau sebaliknya. Contoh lain adalah kasus ketika retas memotong zona bijih. Apakah retas dianggap menerus dan memotong bijih, ataukah bijih dianggap menerus dan memotong retas.
+
+Pada kedua kasus ini, fitur yang diberi nomor material lebih tinggi adalah fitur yang menerus. Jika sesar diberi nomor material 4, retas diberi nomor material 3, dan bijih diberi nomor material 2, sesar akan menerus di seluruh bagian. Karena memiliki nomor material tertinggi, sesar akan menerus melewati bijih dan retas, tetapi tentu saja tidak melewati galian. Karena bijih memiliki nomor material terendah, bijih tidak akan memotong retas, melainkan retas yang akan memotong bijih.
+
+Anda dapat menggunakan fungsi hide berikut untuk membantu menentukan material mana yang memotong material lain:
+
+#### View > Hide > Solids
+
+#### View > Hide > Unused
+
+Logika telah dibangun untuk mendukung perpotongan hingga lima fitur secara bersamaan (yaitu perpotongan blok dengan lima nomor blok berbeda). Jumlah blok yang berpotongan tidak dibatasi, tetapi paling banyak lima blok dapat berpotongan pada lokasi yang sama. Hal ini memungkinkan, misalnya, penentuan zona bijih berlapis banyak, dengan galian di kedua sisi kontak dan sebuah sesar yang memanjang di sepanjang kontak. Map3D secara otomatis mendeteksi blok yang terlingkupi sebagian atau seluruhnya di dalam blok lain, serta blok yang bersebelahan dengan blok lain, sehingga wilayah dengan jenis material berbeda dapat dipertimbangkan dalam jumlah yang praktis tidak terbatas pada setiap analisis.
+
+Saat melihat geometri galian dalam mode grafis, pengguna dapat menggerakkan kursor mouse ke atas blok yang diminati. Saat tombol mouse ditekan, nomor blok dan nama blok akan ditampilkan. Selain itu, kode material yang ditetapkan pada blok tersebut dan kode material wilayah yang bersebelahan dengan atau membungkus permukaan blok itu juga akan ditampilkan. Misalnya, untuk permukaan blok yang bersebelahan dengan material induk, "adjacent material code" akan bernilai satu (ingat bahwa material satu mewakili massa batuan induk). Jika permukaan blok bersebelahan dengan galian yang diberi kode material 2, "adjacent material code" akan bernilai 2.
+
+Selama analisis, hasil dihasilkan pada grid titik medan. Map3D secara otomatis mendeteksi apakah titik grid berada di dalam galian atau di dalam wilayah dengan properti material berbeda. Saat hasil kontur ditampilkan, pengguna dapat menggerakkan kursor mouse ke atas titik medan yang diminati. Saat tombol mouse ditekan, kode material yang ditetapkan pada wilayah tempat titik medan tersebut berada akan ditampilkan bersama koordinat, perpindahan, dan informasi keadaan tegangan. Perhatikan bahwa perhitungan faktor kekuatan akan dibuat menggunakan properti material yang ditentukan untuk wilayah tersebut. Fitur ini memungkinkan penilaian kekuatan yang mungkin berbeda dari satu wilayah ke wilayah lain.

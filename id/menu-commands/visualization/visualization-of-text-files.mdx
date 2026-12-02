@@ -1,0 +1,131 @@
+---
+title: "Visualisasi (file teks)"
+---
+
+Opsi ini memungkinkan visualisasi data titik dalam format file teks. Titik dapat ditampilkan sebagai bola yang diarsir dengan sumber cahaya, dengan diameter dan/atau warna yang bervariasi sesuai magnitudo, serta dikontur pada suatu bidang untuk menampilkan densitas, dan sebagainya.
+
+Map3D juga mendukung visualisasi file berformat EVP.
+
+Setiap titik dapat diberi tag berupa serangkaian:
+
+- nilai numerik (misalnya warna, magnitudo, orientasi, dan sebagainya)
+
+- pesan teks
+
+- nama file (misalnya file grafis, dokumen, spreadsheet, dan sebagainya)
+
+Saat mengeklik kiri pada sebuah titik, lokasi, magnitudo, dan pesan teks ditampilkan pada bilah status.
+
+Mengeklik kanan pada sebuah titik mengaktifkan Visual Database. Fitur ini dapat digunakan untuk menampilkan basis data informasi geologi yang berguna, seperti kadar, kualitas massa batuan, dan sebagainya. Setiap titik dapat diberi tag berupa serangkaian:
+
+- nilai numerik (misalnya warna, magnitudo, orientasi, dan sebagainya)
+
+- pesan teks
+
+- nama file (misalnya file grafis, dokumen, spreadsheet, dan sebagainya)
+
+![Figure from page 460](/images/page-460-img-1.png)
+
+#### Event File:
+
+Event file hanyalah sebuah file teks (*.txt).
+
+Format ini berguna untuk bertukar data model mentah dengan perangkat lunak CAD lain.
+
+Baris komentar harus diawali dengan tanda bintang "*" atau tanda pagar "#".
+
+Data seismik disimpan sebagai serangkaian titik sebagai berikut:
+
+**x1 y1 z1 f1 f2 f3 … "text message" "file name"... x2 y2 z2 f1 f2 f3 … "text message" "file name"... x3 y3 z3 f1 f2 f3 … "text message" "file name"...**
+
+dengan **xi yi zi** mewakili koordinat setiap titik,
+
+**f1 f2 f3…** menunjukkan serangkaian nilai numerik opsional (misalnya warna, magnitudo, orientasi, dan sebagainya), **text message** menunjukkan serangkaian string teks opsional yang harus diapit tanda kutip ganda. **file name** menunjukkan serangkaian nama file opsional yang harus diapit tanda kutip ganda.
+
+- Pesan teks dan nama file ditampilkan pada bilah status di bagian bawah layar dengan memilih suatu event menggunakan tombol kiri mouse.
+
+- Keduanya juga dapat diedit dengan memilih suatu event menggunakan tombol kanan mouse.
+
+- Memilih dengan tombol kanan mouse juga memungkinkan file ditampilkan jika nama file telah diasosiasikan dengan sebuah aplikasi (lihat dokumentasi Windows tentang cara "Associate a file with a program").
+
+#### Menggabungkan beberapa file menjadi satu basis data
+
+Anda dapat memilih beberapa file sekaligus dengan menahan tombol "shift" atau "ctrl" standar Windows untuk pemilihan ganda.
+
+File-file ini akan digabungkan menjadi satu basis data.
+
+Hal ini memungkinkan Anda menyimpan bagian data visualisasi yang berbeda dalam file terpisah, lalu menggabungkannya dengan mudah menjadi satu basis data.
+
+#### Plot Equation:
+
+Menentukan parameter yang akan diplot, misalnya **(f1-f2)/2** atau yang setara **(sig1-sig3)/2**
+
+- Jendela pull-down memungkinkan Anda menyimpan hingga 20 persamaan berbeda. Persamaan ini disimpan di antara sesi Map3D dalam file map3d.ini.
+
+#### Plot Variables:
+
+**f1 f2 f3…** bidang data dalam event file.
+
+Variabel yang ditentukan pengguna (misalnya **sig1 sig3 …** ) dapat didefinisikan untuk menunjukkan header kolom yang sesuai dengan **f1 f2 f3…**
+
+Variabel ini dapat didefinisikan pada baris komentar - baris apa pun yang diawali "*" atau "#" **.** Cukup tuliskan variabel plot yang ditentukan pengguna, misalnya sebagai berikut:
+
+*** x y z sig1 sig2 ...**
+
+#### Functions:
+
+**sin() cos() tan()** fungsi trigonometri sinus, kosinus, dan tangen **asin() acos() atan()** fungsi trigonometri invers **sqrt()** fungsi akar kuadrat **log()** fungsi logaritma natural **log10()** fungsi logaritma basis 10 **abs()** nilai absolut **exp()** fungsi eksponensial (antilogaritma) **n() t(,)** distribusi normal dan distribusi t **an() at(,)** distribusi normal dan distribusi t invers
+
+#### Location:
+
+**x y z** koordinat titik grid.
+
+#### Operators:
+
+- **+ - * /** ^   operator penjumlahan, pengurangan, perkalian, pembagian, dan eksponensiasi. Perhatikan bahwa eksponensial dihitung terlebih dahulu, diikuti perkalian dan pembagian, dan terakhir penjumlahan dan pengurangan.
+
+- **() [] &#123;&#125;** jenis tanda kurung. Pasangan tanda kurung harus cocok.
+
+- nilai maksimum. Misalnya jika plot equation ditentukan sebagai f1 > 10, nilai yang lebih besar antara f1 atau 10 yang akan diplot.
+
+- **&lt;** nilai minimum. Misalnya jika plot equation ditentukan sebagai f1 &lt; 10, nilai yang lebih kecil antara f1 atau 10 yang akan diplot.
+
+#### Point Plotting Options:
+
+**Filled** – titik diisi dengan warna yang ditentukan, warna kontur, dan/atau diarsir.
+
+**Contoured Colours** –warna isi disesuaikan menurut magnitudo yang ditentukan dari **Plot Equation** .
+
+**Dark** – warna isi diarsir agar tampak seperti bola yang diarsir dengan sumber cahaya menggunakan skema warna gelap yang pekat.
+
+**Light** – warna isi diarsir agar tampak seperti bola yang diarsir dengan sumber cahaya menggunakan skema warna cerah yang mengilap.
+
+**Outlined** – titik diberi garis tepi dengan warna yang ditentukan atau warna kontur.
+
+**Contoured Outline** – titik digambar dengan warna kontur yang disesuaikan menurut magnitudo yang ditentukan dari **Plot Equation** .
+
+**Contour Plane** – mengaktifkan atau menonaktifkan tampilan bidang kontur (lihat **Plane** ).
+
+**Fixed Radius** – titik akan diplot sebagai bola dengan parameter **Radius:** yang ditentukan.
+
+**Scaled Radius** – titik akan diplot sebagai bola dengan radius yang diskalakan terhadap magnitudo (ditentukan
+
+dari **Plot Equation** ) sehingga jika magnitudo kurang dari minimum rentang kontur, bola digambar dengan radius nol. Jika magnitudo sama dengan maksimum rentang kontur, vektor digambar dengan radius yang ditentukan oleh parameter **Radius:** .
+
+#### Other:
+
+**Persist** – jika dicentang, titik akan diplot ulang setiap kali model diorientasikan ulang, digeser, atau di-zoom. Karena hal ini dapat memakan waktu untuk model besar, opsi ini tidak selalu diinginkan.
+
+**Translucent** - menggambar titik sebagai bola tembus pandang.
+
+**Zero Contour** - jika tidak dicentang, kontur di bawah rentang kontur minimum tidak digambar. Hal ini
+
+berguna untuk menampilkan kontur ketika hanya bagian atas rentang kontur yang penting.
+
+**Make Point** - menambahkan titik baru.
+
+**Plane** – mengaktifkan pengaturan bidang kontur.
+
+**Range** – menentukan minimum, maksimum, dan interval untuk penskalaan radius dan pembuatan kontur.
+
+Plot membuat ulang plot. Tombol ini dapat ditempatkan pada View Toolbar (Tools > View Toolbar Configure) atau Contour Toolbar (Tools > Contour Toolbar Configure).

@@ -1,0 +1,53 @@
+---
+title: "Analisis > Opsi > Batch"
+---
+
+Menyiapkan antrean batch analisis.
+
+Jika pengguna memiliki beberapa model yang perlu dijalankan, model-model tersebut dapat ditentukan dalam antrean batch ini. Dengan memilih
+
+Analysis > Options > Batch > Execute Batch Queue
+
+semua model yang dicentang akan dijalankan tanpa meminta respons interaktif dari pengguna.
+
+Saat Anda mencentang file batch untuk dieksekusi, Anda akan diminta mencari nama, lokasi, dan format file model. Jika pencarian berhasil, model akan dicentang.
+
+Kolom kedua pada kotak dialog Batch File Setup memungkinkan Anda mengatur opsi analisis jika diinginkan. Pengaturan ini menimpa opsi apa pun yang diatur pada kotak dialog Analysis > Options.
+
+#### Console Mode:
+
+Map3D dapat dijalankan dari command prompt Windows atau dari file *.bat jika diinginkan. Opsi baris perintah dapat digunakan dalam skrip file teks atau dimasukkan dari Command Prompt. Prosedurnya cukup dengan membuat file *.bat sebagai berikut:
+
+**Map3D filename.inp -option1 - option2 ...** (dengan "filename.inp" adalah nama file model yang ingin Anda analisis).
+
+Opsinya adalah sebagai berikut:
+
+- **-analysis** (memberi tahu Map3D untuk menjalankan analisis - Anda juga harus menyertakan "filename.inp").
+
+- **-console** (hanya menampilkan "Analysis Dialog" saat Map3D berjalan).
+
+   - (tidak menampilkan apa pun saat Map3D berjalan dan berhenti setelah analisis selesai).
+
+- **-stop** (menghentikan Map3D setelah analisis selesai).
+
+Anda juga dapat membuka file hasil sebagai berikut:
+
+**Map3D filename.001** (dengan "filename.001" adalah nama file hasil yang ingin Anda tampilkan).
+
+Misalnya, jika Anda ingin menjalankan analisis Map3D dengan hanya menampilkan jendela log, mulailah sebagai berikut:
+
+#### Map3D filename.inp -console -analysis
+
+Misalnya, jika Anda ingin menjalankan analisis Map3D tanpa menampilkan jendela log, mulailah sebagai berikut:
+
+#### Map3D filename.inp -silent -analysis
+
+#### Catatan:
+
+Nama file model batch disimpan dan dipulihkan setiap kali Map3D dijalankan.
+
+File model yang tidak dicentang tidak akan dieksekusi dalam mode batch.
+
+Antrean batch dapat dihentikan kapan saja cukup dengan membatalkan analisis yang sedang berjalan
+
+Analysis > Abort

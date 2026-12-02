@@ -1,0 +1,671 @@
+---
+title: "Contoh penambangan tabular"
+---
+
+Contoh ini mendemonstrasikan pembuatan model untuk contoh penambangan tabular multi-tahap.
+
+Garis bantu digunakan untuk menentukan lokasi rinci fitur bawah tanah seperti galian, kontak, struktur, dan sebagainya. Model Map3D biasanya dibangun di atas data garis bantu ini.
+
+Rencana tambang telah didigitalkan sebelumnya menggunakan Map3D
+
+#### CAD > Digitizer Setup
+
+atau program CAD lainnya. Rencana ini dapat disimpan dalam salah satu format berikut:
+
+Format file titik (Point file) adalah file data ASCII universal dengan ekstensi ".PNT". Format ini berguna untuk bertukar data garis bantu mentah dengan perangkat lunak CAD lain.
+
+Format AutoCAD-DXF adalah file pertukaran gambar yang populer dengan ekstensi ".DXF". Format ini berguna untuk bertukar data garis bantu dengan perangkat lunak CAD lain.
+
+Kita ingin memulai dari awal, jadi kita akan memilih
+
+#### File > New Model
+
+Sebelum mulai, perhatikan bahwa Anda dapat mengarahkan kursor ke tombol mana pun untuk menampilkan tooltip yang menjelaskan fungsi tombol tersebut. Anda juga dapat mengklik kanan item mana pun untuk memperoleh bantuan rinci tentang fungsi itu.
+
+#### Mengimpor rencana tambang yang telah didigitalkan
+
+Pertama, kita harus membuka file yang berisi rencana tambang yang telah didigitalkan. Hal ini dilakukan menggunakan
+
+#### File > Open Construction Lines
+
+Dalam kasus ini, garis bantu telah disimpan dalam format PNT. File "TAB.pnt" disertakan dalam instalasi Map3D dan seharusnya dapat diimpor.
+
+![Figure from page 124](/images/page-124-img-1.png)
+
+#### Mengatur ulang tampilan
+
+Saat membangun blok atau kapan pun, Anda bebas mengatur ulang posisi (menggeser, memutar, atau memperbesar) geometri agar visualisasi lebih mudah. Hal ini dapat dilakukan dengan mudah melalui beberapa cara (lihat Rotating the Model dan Translating the Model). Cara termudah untuk memutar adalah dengan menahan tombol mouse kiri sambil menyeret kursor di layar. Penggeseran dilakukan dengan menahan tombol mouse kanan. Model dapat diperbesar atau diperkecil dengan menahan kedua tombol mouse.
+
+Atur tampilan sehingga garis bantu terlihat jelas.
+
+#### Membangun tahap penambangan #1
+
+Sekarang kita bangun tahap penambangan tabular #1. Tahap ini akan dibangun menggunakan elemen diskontinuitas perpindahan yang didefinisikan oleh keliling zona penambangan.
+
+Untuk membangun blok pertama, gunakan CAD > Build > DDLoop. Fungsi ini dapat dipilih dari bilah alat CAD sebagai berikut (aktifkan bilah alat CAD jika belum terlihat menggunakan Tools > CAD Toolbar):
+
+Pilih CAD > Build dari bilah alat CAD
+
+Submenu fungsi build akan ditampilkan
+
+Sekarang pilih
+
+#### CAD > Build > DDLoop
+
+Karena kita ingin melakukan snap ke garis bantu, kita harus mengatur mode snap. Hal ini dilakukan menggunakan CAD > Snap > Nearest Edge. Fungsi ini dapat dipilih dari bilah alat Build Entity
+
+![Figure from page 125](/images/page-125-img-10.png)
+
+Untuk mengaktifkan snap tepi terdekat, pilih
+
+#### CAD > Snap > Nearest Edge
+
+(hal ini hanya perlu dilakukan jika tombol snap tepi terdekat belum tersorot).
+
+Dalam mode ini, sebuah kotak pilih (pick-box) akan ditampilkan pada perpotongan garis silang kursor. Meskipun koordinat posisi kursor saat ini ditampilkan pada bilah status, jika kotak pilih berada di atas sudut sebuah garis bantu, sudut tersebut akan dipilih. Jika tidak, titik terdekat pada tepi garis bantu di bawah kotak pilih yang akan dipilih. Dalam kedua kasus, ketiga nilai koordinat (x, y, dan z) ditentukan secara unik.
+
+Anda akan melihat bahwa rutin pembuatan DDLoop meminta Anda memasukkan sudut pertama blok pada bilah status
+
+Input: Select Point 1
+
+![Figure from page 126](/images/page-126-img-1.png)
+
+Pilih titik 1 sampai 8 seperti yang ditunjukkan.
+
+Perhatikan bahwa di sini kita sebenarnya dapat menggunakan mode snap sudut
+
+#### CAD > Snap > Nearest Corner
+
+untuk semua titik kecuali nomor 2 dan 4.
+
+Jika Anda memilih lokasi yang salah untuk sebuah titik, cukup batalkan pemilihan tersebut
+
+#### CAD > Build > Undo Point
+
+lalu coba lagi.
+
+Titik 2 dan 4 bersifat opsional dan hanya dipilih agar model terlihat lebih rapi.
+
+Setelah titik #8 dipilih, denah lantai selesai. Untuk menyelesaikan pembuatan DDLoop, pilih titik #1 lagi atau klik tombol.
+
+Anda akan otomatis diminta memasukkan properti blok ( CAD > Build > DDLoop)
+
+![Figure from page 127](/images/page-127-img-3.png)
+
+Masukkan yang berikut:
+
+Block Name: Mining Step #1 Element Type: Displacement Discontinuity Block Colour: 2 DDPlane Thickness: 1
+
+DDPlane Thickness harus diatur sama dengan ketebalan penambangan.
+
+Penambangan tabular ini harus digali pada tahap penambangan 1. Hal ini ditunjukkan dengan menentukan
+
+Mining Step 1: 0
+
+Sekarang kita selesai dan dapat membangun (Build) blok ini dengan menekan tombol.
+
+#### Membangun tahap penambangan #2
+
+Sekarang kita bangun tahap penambangan tabular #2. Tahap ini juga akan dibangun menggunakan elemen diskontinuitas perpindahan yang didefinisikan oleh keliling zona penambangan. Untuk mulai membangun, pilih
+
+CAD > Build > DDLoop
+
+![Figure from page 128](/images/page-128-img-1.png)
+
+Pilih 4 titik seperti yang ditunjukkan.
+
+Setelah titik 4 dipilih, denah lantai selesai.  Untuk menyelesaikan pembuatan DDLoop, pilih titik #1 lagi atau klik tombol.
+
+Anda akan otomatis diminta memasukkan properti blok (
+
+![Figure from page 129](/images/page-129-img-1.png)
+
+Masukkan yang berikut:
+
+Block Name: Mining Step #2 Element Type: Displacement Discontinuity Block Colour: 3 DDPlane Thickness: 1
+
+DDPlane Thickness harus diatur sama dengan ketebalan penambangan.
+
+Penambangan tabular ini harus diberi properti bijih (material #2) pada tahap penambangan 1, lalu digali pada tahap penambangan 2. Hal ini ditunjukkan dengan menentukan
+
+Mining Step 1: 2 Mining Step 2: 0
+
+Sekarang kita selesai dan dapat membangun (Build) blok ini dengan menekan tombol.
+
+Sekarang bangun bagian lain dari tahap 2 menggunakan prosedur yang sama.
+
+![Figure from page 130](/images/page-130-img-1.png)
+
+#### Membangun tahap penambangan #3
+
+Penambangan ini dapat dibangun dengan cara yang sama seperti penambangan tahap 2, kecuali
+
+penambangan tabular ini harus diberi properti bijih (material #2) pada tahap penambangan 1 dan 2, lalu digali pada tahap penambangan 3.
+
+![Figure from page 131](/images/page-131-img-1.png)
+
+#### Memperoleh hasil
+
+Meskipun kita telah mendefinisikan geometri penambangan, kita tetap harus menentukan di mana kita ingin memperoleh prediksi tegangan. Secara default, prediksi ini diperoleh pada semua bidang DD yang belum ditambang. Jika kita juga menginginkan tegangan di luar reef, atau di depan zona penambangan, kita harus menempatkan bidang DD atau bidang grid pada lokasi tersebut. Bidang grid merupakan alternatif yang jauh lebih ekonomis (dalam hal waktu analisis).
+
+Dalam kasus ini kita memilih untuk hanya memperoleh hasil pada bidang DD. Kita ingin memaksa diskretisasi pada bidang ini ke ukuran elemen yang sesuai menggunakan parameter Fixed Element Width. Untuk melakukannya, gunakan CAD > Edit > Properties > Entity Properties. Fungsi ini dapat dipilih dari bilah alat CAD sebagai berikut (aktifkan bilah alat CAD jika belum terlihat menggunakan Tools > CAD Toolbar):
+
+Pilih CAD > Edit dari bilah alat CAD
+
+Submenu fungsi edit akan ditampilkan
+
+![Figure from page 87](/images/page-87-img-7.png)
+
+Sekarang pilih
+
+CAD > Edit > Entity Properties
+
+Langkah ini akan membuka bilah alat edit entitas
+
+![Figure from page 132](/images/page-132-img-1.png)
+
+Saat Anda memulai rutin ini, Anda akan terlebih dahulu diminta membuat daftar entitas yang ingin Anda edit. Tahan tombol Shift lalu pilih semua bidang DD yang mewakili tahap penambangan.
+
+Setelah Anda memilih seluruh penambangan, Anda dapat memilih
+
+#### CAD > Edit > Entity Properties
+
+lagi, atau mengklik dua kali entitas mana pun untuk membuka kotak dialog Entity Properties.
+
+Jika ada kolom pada kotak dialog yang bertuliskan "Variable", itu karena beberapa blok yang Anda pilih memiliki properti yang berbeda untuk kolom tersebut. Jika Anda ingin membiarkan properti ini apa adanya (yaitu berbeda untuk setiap blok), biarkan kolom tetap "Variable". Jika Anda ingin mengubah nilai kolom tersebut untuk semua blok yang dipilih, masukkan nilai yang diinginkan.
+
+![Figure from page 132](/images/page-132-img-8.png)
+
+Dalam kasus ini, satu-satunya kolom yang ingin kita ubah adalah
+
+Fixed Element Width:  20
+
+Atur nilai ini menjadi 20, lalu pilih OK.
+
+Hal ini akan memaksa Map3D membagi zona penambangan menjadi elemen seragam selebar 20 meter selama proses diskretisasi. Parameter ini dapat diatur lebih kecil nanti jika diinginkan diskretisasi yang lebih halus.
+
+#### Menyimpan geometri
+
+Untuk contoh ini, diasumsikan bahwa geometri yang telah didefinisikan sejauh ini sudah memuaskan. Karena geometri akhir dan urutan penambangan kini telah lengkap, kita sebaiknya menyimpan model. Untuk melakukannya, kita pilih
+
+#### File > Save Model As
+
+Mari kita simpan dengan nama "TAB.INP"
+
+#### Membangun retas
+
+Sebagai komplikasi tambahan, sekarang kita bangun retas. Untuk membangun retas, gunakan CAD > Build > FFLoop. Fungsi ini dapat dipilih dari bilah alat CAD sebagai berikut (aktifkan bilah alat CAD jika belum terlihat menggunakan Tools > CAD Toolbar):
+
+Pilih CAD > Build dari bilah alat CAD
+
+Submenu fungsi build akan ditampilkan
+
+Sekarang pilih
+
+#### CAD > Build > FFLoop
+
+Karena kita ingin melakukan snap ke sudut garis bantu, kita harus mengatur mode snap. Hal ini dilakukan menggunakan CAD > Snap > Nearest Corner. Fungsi ini dapat dipilih dari bilah alat Build Entity
+
+![Figure from page 133](/images/page-133-img-15.png)
+
+Untuk mengaktifkan snap sudut terdekat, pilih
+
+#### CAD > Snap > Nearest Corner
+
+(hal ini hanya perlu dilakukan jika tombol Nearest Corner Snap belum tersorot).
+
+Di sini kita sebenarnya dapat menggunakan mode snap tepi
+
+#### CAD > Snap > Nearest Edge
+
+karena sudut garis bantu akan tetap terpilih (selama sudut tersebut berada di dalam kotak pilih). Namun, snap sudut memungkinkan kita memilih dengan lebih longgar karena hanya sudut yang akan dipilih.
+
+Pilih keempat titik seperti yang ditunjukkan pada gambar.
+
+![Figure from page 134](/images/page-134-img-1.png)
+
+Jika Anda memilih lokasi yang salah untuk sebuah titik, cukup batalkan pemilihan tersebut menggunakan tombol undo
+
+#### CAD > Build > Undo Point lalu coba lagi.
+
+Terakhir, pilih ulang titik pertama (yaitu titik #1).
+
+Setelah titik pertama dipilih ulang, dasar blok telah terbentuk sepenuhnya. Anda akan melihat pesan
+
+#### Loop complete: Start next loop.
+
+Untuk menyelesaikan pembuatan blok, kita akan menghasilkan 4 titik sisanya dari 4 sudut pertama dengan menambahkan offset pada sudut-sudut tersebut. Untuk menggunakan prosedur ini, pilih fungsi offset dari bilah alat Build Entity
+
+#### CAD > Build > Extrude/Offset Remaining
+
+Anda akan diminta memasukkan vektor offset sebagai berikut
+
+![Figure from page 135](/images/page-135-img-1.png)
+
+Masukkan offset sebagai:
+
+X-offset > 0 Y-offset > 50 Z-offset > 200
+
+Titik 5, 6, 7, dan 8 akan dihasilkan berturut-turut dari titik 1, 2, 3, dan 4 dengan menambahkan nilai offset pada koordinatnya.
+
+![Figure from page 79](/images/page-79-img-16.png)
+
+Setelah pembuatan blok selesai, Anda akan otomatis diminta memasukkan properti blok ( CAD > Build > FFLoop)
+
+![Figure from page 136](/images/page-136-img-1.png)
+
+Masukkan yang berikut:
+
+Block Name: Dyke Element Type: Fictitious Force Block Colour: 9
+
+Fixed Element Width harus tidak dicentang untuk menonaktifkan fitur ini
+
+Retas ini harus diberi material #3 pada tahap penambangan 1. Hal ini ditunjukkan dengan menentukan
+
+Mining Step 1: 3
+
+Sekarang kita selesai dan dapat membangun (Build) blok ini dengan menekan
+
+tombol.
+
+Kita juga perlu memperpanjang retas hingga ke bawah penambangan. Untuk itu kita dapat menyalin blok ini ke bawah penambangan. Untuk melakukannya, pilih
+
+CAD > Edit dari bilah alat CAD
+
+Langkah ini akan membuka bilah alat edit
+
+![Figure from page 87](/images/page-87-img-7.png)
+
+Untuk menyalin entitas, pilih
+
+CAD > Edit > Copy Entities
+
+Langkah ini akan membuka bilah alat salin entitas
+
+![Figure from page 137](/images/page-137-img-3.png)
+
+Saat Anda memulai rutin ini, Anda akan terlebih dahulu diminta membuat daftar entitas yang ingin Anda edit. Klik retas. Langkah ini akan membuka kotak dialog vektor offset salin
+
+![Figure from page 137](/images/page-137-img-5.png)
+
+Mari kita pilih lokasi ini secara grafis menggunakan fungsi Pick.
+
+![Figure from page 137](/images/page-137-img-7.png)
+
+Langkah ini akan menentukan vektor offset
+
+X - offset: 0
+
+Y - offset: -50
+
+Z - offset: -200
+
+Sekarang klik OK. Langkah ini akan menyalin retas ke bawah penambangan.
+
+![Figure from page 138](/images/page-138-img-5.png)
+
+Dengan ini pembuatan model selesai.
+
+#### Menentukan properti material untuk massa batuan induk
+
+Sekarang kita harus menentukan properti untuk material induk. Properti ini dimasukkan menggunakan fungsi properti material
+
+#### CAD > Properties > Material Properties
+
+Memilih item ini akan membuka submenu berisi item yang terkait dengan pengeditan properti material. Perhatikan bahwa material nomor 1 menurut definisi adalah material induk. Nomor material lainnya digunakan untuk mendefinisikan zona material alternatif seperti bijih, lempung sesar, timbunan kembali, dan sebagainya. Anda terlebih dahulu diminta memasukkan nomor material yang akan diedit. Pertama, mari kita definisikan properti untuk material induk
+
+![Figure from page 139](/images/page-139-img-1.png)
+
+Masukkan yang berikut:
+
+Material Name: Granite Host Material #: 1 Young's (deformation) Modulus: 60000 MPa Poisson's Ratio: 0.25
+
+Viscous Moduli dapat diatur ke nol karena hanya digunakan untuk mensimulasikan respons rayapan pada analisis non-linear.
+
+Kita ingin menggunakan kriteria Mohr-Coulomb di sini. Untuk itu, atur
+
+Material Type: Mohr-Coulomb UCS: 60 MPa
+
+Parameter kohesi tidak digunakan dalam kasus ini sehingga dapat diatur ke nol.
+
+Friction angle: 30°
+
+Sudut dilatasi tidak digunakan dalam kasus ini sehingga dapat diatur ke nol.
+
+Klik Stress State untuk membuka kotak dialog stress state
+
+![Figure from page 119](/images/page-119-img-1.png)
+
+Keadaan tegangan medan jauh yang sesuai untuk model ini adalah
+
+sa constant:  30 MPa sb constant:  20 MPa sc constant:  20 MPa
+
+Kita akan mengatur variasi tegangan terhadap kedalaman menjadi nol
+
+Dsa variation:  -0.027 MPa/m Dsb variation:  -0.013 MPa/m Dsc variation:  -0.013 MPa/m
+
+Selain itu, orientasi tegangan (arah (trend) dan penunjaman (plunge)) harus diatur ke nol, sehingga sa dan sb didefinisikan horizontal dan sc vertikal.
+
+Datum dapat diatur ke 1000 meter untuk mendefinisikan variasi terhadap kedalaman sebagai
+
+s + Ds ( _z_ - _Datum_ )
+
+Dengan definisi ini, tegangan sa sama dengan 30 MPa pada kedalaman z sama dengan 1000 m, dan meningkat dengan laju 0.027 MPa/m kedalaman.
+
+#### Menentukan properti material untuk bijih
+
+Sekarang kita harus menentukan properti untuk bijih. Properti ini dimasukkan menggunakan fungsi properti material
+
+#### CAD > Properties > Material Properties
+
+Memilih item ini akan membuka submenu berisi item yang terkait dengan pengeditan properti material. Perhatikan bahwa material nomor 1 menurut definisi adalah material induk. Nomor material lainnya digunakan untuk mendefinisikan zona material alternatif seperti bijih, lempung sesar, timbunan kembali, dan sebagainya. Anda terlebih dahulu diminta memasukkan nomor material yang akan diedit. Pertama, mari kita definisikan properti untuk material induk
+
+Mari kita atur Material # ke 2.
+
+![Figure from page 141](/images/page-141-img-4.png)
+
+Semua parameter dapat diatur sesuai keinginan. Anda harus sangat berhati-hati dalam kasus ini karena material ini dimasukkan ke dalam bidang DD. Fitur ini dapat berperilaku secara non-linear dengan luluh pada kompresi dan geser (lihat bagian tentang Mohr-Coulomb in DD Planes).
+
+Klik Stress State untuk membuka kotak dialog stress state
+
+![Figure from page 119](/images/page-119-img-1.png)
+
+Kita ingin tegangan awal pada bijih sama dengan pada material induk, jadi mari kita gunakan Copy from material 1.
+
+#### Menentukan properti material untuk retas
+
+Sekarang kita harus menentukan properti untuk retas. Properti ini dimasukkan menggunakan fungsi properti material
+
+#### CAD > Properties > Material Properties
+
+Memilih item ini akan membuka submenu berisi item yang terkait dengan pengeditan properti material. Perhatikan bahwa material nomor 1 menurut definisi adalah material induk. Nomor material lainnya digunakan untuk mendefinisikan zona material alternatif seperti bijih, lempung sesar, timbunan kembali, dan sebagainya. Anda terlebih dahulu diminta memasukkan nomor material yang akan diedit. Pertama, mari kita definisikan properti untuk material induk
+
+Mari kita atur Material # ke 3.
+
+Semua parameter dapat diatur sesuai keinginan. Jika Map3D Non-Linear digunakan, Anda harus sangat berhati-hati dalam kasus ini karena fitur ini dapat berperilaku secara non-linear dengan luluh pada kompresi dan geser (lihat bagian tentang Mohr-Coulomb in 3D FF Blocks).
+
+Pastikan untuk mengklik Stress State untuk membuka kotak dialog stress state, lalu atur keadaan tegangan pada retas agar sama dengan pada material induk (Copy from material 1).
+
+#### Menentukan parameter kontrol
+
+Sekarang kita harus menentukan parameter yang mengontrol diskretisasi dan solusi model. Parameter ini dimasukkan menggunakan fungsi parameter kontrol
+
+#### CAD > Properties > Control Parameters
+
+Memilih item ini akan membuka kotak dialog berisi item yang terkait dengan parameter kontrol
+
+![Figure from page 143](/images/page-143-img-5.png)
+
+Masukkan yang berikut:
+
+Job Title: Tabular Mining
+
+Semua parameter dapat dibiarkan pada nilai defaultnya kecuali toleransi tegangan, panjang elemen, dan jarak grid.
+
+Stress Tolerance: 0.03 MPa
+
+harus diatur sekitar 0.1% dari keadaan tegangan medan jauh. Hal ini memastikan bahwa selama penyelesaian, tegangan permukaan akan dihitung dengan akurasi numerik 0.03 MPa.
+
+Element Length: 20
+
+harus diatur sama dengan dua kali ketebalan retas (retas setebal 10 meter) karena ini adalah fitur tersempit yang digunakan dalam model ini. Parameter ini digunakan untuk mengontrol ukuran elemen batas minimum yang akan digunakan pada lokasi dengan lapisan atau pilar yang sempit. Hal ini memastikan bahwa masalah yang terumuskan berkondisi baik dan mudah diselesaikan.
+
+Grid Spacing tidak digunakan karena kita belum mendefinisikan grid titik medan.
+
+Nilai yang disarankan untuk parameter diskretisasi dan pengelompokan adalah sebagai berikut:
+
+_DON_ =0.5, _DOL_ = _DOC_ =1, _DOE_ = _DOG_ =2 untuk galat 10-20% _DON_ =0.5, _DOL_ = _DOC_ =2, _DOE_ = _DOG_ =4 untuk galat 5-10% _DON_ =1.0, _DOL_ =DOC=4, _DOE_ = _DOG_ =8 untuk galat &lt; 5%
+
+Hasil analisis kasar direkomendasikan untuk semua masalah kecuali yang memerlukan akurasi lebih tinggi. Pada pengaturan ini, galat numerik 10-20% pada prediksi tegangan dapat diperkirakan. Pengaturan untuk hasil analisis rinci memberikan galat numerik 5-10%. Pengaturan untuk hasil berakurasi tinggi memberikan galat numerik kurang dari 5%. Anda bebas menentukan pengaturan akurasi yang lebih tinggi untuk parameter ini, tetapi hal ini akan menghasilkan ukuran masalah yang lebih besar dan waktu proses yang lebih lama.
+
+#### Menjalankan analisis Map3D
+
+Pada titik ini kita telah menyelesaikan pembuatan model dan siap memulai analisis. Jika Anda menggunakan Map3D Fault-Slip, Anda akan memperoleh solusi elastis untuk masalah ini. Jika Anda menggunakan Map3D Non-Linear, analisis non-linear lengkap akan dilakukan.
+
+Analisis dijalankan dari menu utama.
+
+![Figure from page 144](/images/page-144-img-5.png)
+
+Anda dapat menjalankan seluruh analisis dengan memilih
+
+#### BEM Analysis
+
+di sini kita akan melakukannya secara bertahap. Jadi pilih terlebih dahulu
+
+#### Discretization
+
+Jika Anda telah memodifikasi model dengan cara apa pun sejak terakhir kali menyimpan, Anda akan diminta menyimpan modifikasi tersebut.
+
+Setelah analisis Intersections dan Discretization selesai, pilih
+
+#### Analysis > Graphics
+
+Dalam mode grafis, Anda harus memilih opsi tampilan terdiskretisasi
+
+#### View > Render > Discretize
+
+Langkah ini memungkinkan Anda melihat bagaimana permukaan blok telah didiskretisasi menjadi elemen batas. Anda harus mengaktifkan outline agar elemen individual terlihat
+
+#### View > Render > Block Outlines
+
+Untuk melihat bagaimana grid telah didiskretisasi, Anda harus memilih
+
+#### Plot > Grid Selection > Grid #1
+
+Jika semuanya memuaskan, Anda sekarang dapat melanjutkan ke BEM Analysis (perakitan matriks dan penyelesaian) dengan memilih
+
+#### Analysis
+
+dari menu utama, lalu memilih
+
+#### BEM Analysis
+
+Setelah analisis selesai, pilih
+
+#### Analysis > Graphics
+
+Dalam mode grafis, Anda dapat mengonturkan parameter apa pun yang diinginkan. Misalnya, untuk menampilkan perpindahan normal (penutupan) pada penambangan tabular, pilih
+
+#### Plot > Surface Components > Dn Normal Displacement (Closure)
+
+Langkah ini akan menghasilkan plot kontur pada bidang DD.
+
+#### Membangun akses utama
+
+Akses ini akan dibangun dengan menggambar denah lantai menggunakan DDLoop, lalu mengekstrusinya menjadi blok 3D.
+
+Untuk melakukannya, kita harus kembali ke tahap CAD pada analisis Map3D dengan memilih
+
+#### Analysis > Go to CAD
+
+dari kotak dialog analisis. Kemudian pilih
+
+#### Analysis > Graphics
+
+Untuk memulai, pilih fungsi menu pembuatan DDLoop
+
+#### CAD > Build > DD Loop
+
+Atur mode snap ke tepi terdekat (atau sudut terdekat)
+
+#### CAD > Snap > Nearest Edge
+
+hal ini hanya perlu dilakukan jika tombol snap tepi belum tersorot
+
+).
+
+Anda akan melihat bahwa rutin pembuatan DDLoop meminta Anda memasukkan sudut pertama blok pada bilah status
+
+Input: Select Point 1
+
+Pilih dua titik pertama seperti yang ditunjukkan pada gambar.
+
+![Figure from page 146](/images/page-146-img-1.png)
+
+Titik 3 dan 4 akan dihasilkan dengan mengoffset keduanya dari garis yang ditentukan oleh titik 1 dan 2. Untuk melakukannya, pilih
+
+#### CAD > Build > Offset Remaining
+
+dari bilah alat build.
+
+Anda akan diminta memasukkan vektor offset.
+
+![Figure from page 146](/images/page-146-img-7.png)
+
+Masukkan offset sebagai
+
+X - offset: 0
+
+Y - offset: 2
+
+#### Z - offset: 0
+
+Langkah ini akan menghasilkan titik 3 dan 4 serta menyelesaikan pembuatan DDLoop.
+
+Anda akan otomatis diminta memasukkan properti blok
+
+![Figure from page 147](/images/page-147-img-5.png)
+
+Masukkan yang berikut:
+
+#### Block Name: Main Access
+
+#### Element Type: Fictitious Force
+
+Saat Anda melakukannya, Anda akan diminta memasukkan vektor offset yang akan digunakan untuk mengekstrusi blok.
+
+![Figure from page 147](/images/page-147-img-10.png)
+
+![Figure from page 148](/images/page-148-img-2.png)
+
+Masukkan offset sebagai:
+
+X - offset: 0 Y - offset: 0 Z - offset: -2
+
+Block Colour: 1 Fixed Element Width:   (biarkan tidak dicentang)
+
+Akses ini harus digali pada tahap penambangan 1. Hal ini ditunjukkan dengan menentukan
+
+Mining Step 1: 0
+
+Sekarang kita selesai dan dapat membangun (Build) blok ini.
+
+#### Membangun gully
+
+Sekarang bangun gully menggunakan prosedur yang sama seperti yang dijelaskan di atas.
+
+Pilih dua titik pertama seperti yang ditunjukkan pada gambar.
+
+![Figure from page 149](/images/page-149-img-1.png)
+
+Titik 3 dan 4 akan dihasilkan dengan mengoffset keduanya dari garis yang ditentukan oleh titik 1 dan 2. Untuk melakukannya, pilih
+
+CAD > Build > Offset Remaining
+
+dari bilah alat build.
+
+Anda akan diminta memasukkan vektor offset.
+
+![Figure from page 149](/images/page-149-img-7.png)
+
+Masukkan offset sebagai:
+
+- X - offset: 1
+
+- Y - offset: 0
+
+- Z - offset: 0
+
+Langkah ini akan menghasilkan titik 3 dan 4 serta menyelesaikan pembuatan DDLoop.
+
+Anda akan otomatis diminta memasukkan properti blok
+
+![Figure from page 147](/images/page-147-img-5.png)
+
+#### Masukkan yang berikut:
+
+#### Block Name: Gully
+
+#### Element Type: Fictitious Force
+
+Saat Anda melakukannya, Anda akan diminta memasukkan vektor offset yang akan digunakan untuk mengekstrusi blok.
+
+![Figure from page 150](/images/page-150-img-12.png)
+
+![Figure from page 148](/images/page-148-img-2.png)
+
+Masukkan offset sebagai:
+
+X - offset: 0 Y - offset: 0 Z - offset: -1
+
+Block Colour: 1
+
+Fixed Element Width:   (biarkan tidak dicentang)
+
+Akses ini harus digali pada tahap penambangan 1. Hal ini ditunjukkan dengan menentukan
+
+Mining Step 1: 0
+
+Sekarang kita selesai dan dapat membangun (Build) blok ini.
+
+#### Pembahasan
+
+Sebelum melanjutkan analisis, kita harus memodifikasi parameter kontrol Element Length ( _AL_ ) agar penambahan baru pada model ini terakomodasi dengan baik
+
+#### CAD > Properties > Control Parameters
+
+AL harus diatur sama dengan dua kali ketebalan gully (gully setebal 1 meter) karena ini adalah fitur tersempit yang digunakan dalam model ini.
+
+Jika sekarang kita mendiskretisasi model
+
+#### Analysis > Discretization
+
+pengamatan yang cermat menunjukkan bahwa sejumlah besar elemen batas digunakan dalam mendiskretisasi area di sekitar gully dan akses utama. Fitur ini jelas akan mahal dari segi waktu analisis. Jika fitur ini bukan faktor kontribusi yang penting, penghematan upaya analisis yang cukup besar dapat dicapai dengan menghapusnya dari analisis. Hal ini dapat dicapai dengan menjadikan fitur ini tidak aktif.
+
+Untuk melakukannya, pilih
+
+#### Analysis > Go to CAD
+
+dari kotak dialog analisis. Kemudian pilih
+
+Analysis > Graphics
+
+Sekarang pilih
+
+dari bilah alat CAD
+
+Langkah ini akan membuka bilah alat edit
+
+![Figure from page 87](/images/page-87-img-7.png)
+
+Untuk mengedit entitas, pilih
+
+CAD > Edit > Entity Properties
+
+Langkah ini akan membuka bilah alat edit entitas
+
+![Figure from page 152](/images/page-152-img-12.png)
+
+Saat Anda memulai rutin ini, Anda akan terlebih dahulu diminta membuat daftar entitas yang ingin Anda edit. Tahan tombol Shift lalu pilih Gully dan Main Access. Jangan pilih penambangan tabular atau retas.
+
+Setelah Anda memilih fitur-fitur ini, Anda dapat memilih
+
+CAD > Edit > Entity Properties
+
+lagi, atau mengklik dua kali Gully atau Main Access untuk membuka kotak dialog Entity Properties.
+
+Jika ada kolom pada kotak dialog yang bertuliskan "Variable", itu karena beberapa blok yang Anda pilih memiliki properti yang berbeda untuk kolom tersebut. Jika Anda ingin membiarkan properti ini apa adanya (yaitu berbeda untuk setiap blok), biarkan kolom tetap "Variable". Jika Anda ingin mengubah nilai kolom tersebut untuk semua blok yang dipilih, masukkan nilai yang diinginkan.
+
+![Figure from page 147](/images/page-147-img-5.png)
+
+Dalam kasus ini, satu-satunya kolom yang ingin kita ubah adalah parameter Element Type. Atur ini menjadi Inactive Fictitious Force
+
+Element Type: Inactive Fictitious Force
+
+lalu pilih OK.
+
+Sekarang Anda dapat memulai analisis BEM lagi dengan memilih
+
+BEM Analysis
+
+![Figure from page 144](/images/page-144-img-5.png)

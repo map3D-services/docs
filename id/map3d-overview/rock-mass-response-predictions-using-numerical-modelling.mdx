@@ -1,0 +1,157 @@
+---
+title: "Prediksi respons massa batuan menggunakan pemodelan numerik"
+---
+
+Tujuan sederhana pemodelan numerik adalah memprediksi (secara akurat dan andal) bagaimana massa batuan akan merespons penambangan. Kita menentukan kondisi pembebanan, menentukan geometri (termasuk retas, sesar, perlapisan, dan sebagainya), mensyaratkan keseimbangan dan kontinuitas, mengasumsikan bahwa elastisitas dan/atau non-linearitas berlaku, lalu menyelesaikan persamaan tersebut untuk memperoleh tegangan, regangan, perpindahan, dan sebagainya di seluruh massa batuan.
+
+Dengan memeriksa hasil analisis tegangan, kita dapat mengidentifikasi lokasi yang, misalnya, mengalami tegangan berlebih atau luluh. Kita dapat menentukan lokasi mana yang memerlukan penyangga dan jenis penyangga yang sesuai, dan sebagainya.
+
+Tujuan akhirnya adalah mengetahui masalah apa yang akan terjadi, serta waktu dan lokasinya. Hal ini memungkinkan Anda membandingkan alternatif tata letak dan urutan penambangan, serta menyusun strategi untuk menangani masalah saat terjadi. Pemodelan juga menghindari gangguan produksi yang tidak terduga. Pemodelan memungkinkan Anda menetapkan angka desain yang pasti untuk kebutuhan penyangga, lebar pilar tertentu, tinggi stope yang dapat diterima, dan sebagainya. Singkatnya, pemodelan menyediakan alat yang membantu Anda merancang tambang. Meskipun pemodelan numerik cukup mudah dilakukan, menginterpretasikan hasilnya jauh lebih menantang. Pemodelan numerik untuk prediksi massa batuan bukanlah ilmu pasti. Akan selalu ada fitur massa batuan yang tidak diantisipasi atau tidak dipahami.
+
+Kutipan berikut dari Starfield dan Cundall (1988) menyarankan beberapa alasan mengapa hal ini terjadi.
+
+_Model mekanika batuan termasuk dalam kelas "masalah dengan data terbatas": jarang sekali kita cukup mengetahui fitur dan perilaku massa batuan untuk memodelkannya tanpa ambiguitas. Akibatnya, model dalam mekanika batuan tidak dapat digunakan dengan cara konvensional (misalnya seperti dalam teknik elektro atau dirgantara), dan diperlukan metodologi yang khas dan sesuai untuk pemodelan mekanika batuan._
+
+![Figure from page 32](/images/page-32-img-4.png)
+
+Masalah sering kali tidak terdefinisi dengan baik (ill posed), sehingga menyulitkan interpretasi hasil dan menimbulkan pertanyaan yang terus mengganjal: apakah masalah yang tepat sudah dimodelkan. Rancangan model sebaiknya didorong oleh pertanyaan yang seharusnya dijawab oleh model, bukan oleh detail sistem yang dimodelkan. Hal ini membantu menyederhanakan dan mengendalikan model.
+
+Model adalah penyederhanaan realitas, bukan tiruan realitas. Model merupakan alat intelektual yang harus dirancang atau dipilih untuk tugas tertentu. Masalah mendasarnya adalah resolusi. Orang cenderung khawatir menyederhanakan masalah secara berlebihan.
+
+Sia-sia mengharapkan data yang cukup untuk memodelkan massa batuan dengan cara konvensional (misalnya dalam teknik elektro atau dirgantara). Semakin banyak detail yang dimasukkan, kendali intelektual atas model semakin berkurang sehingga model menjadi kurang efektif, bukan lebih efektif.
+
+#### Apa pendekatan konvensional untuk menerapkan pemodelan numerik pada desain tambang?
+
+Pada sebagian besar disiplin teknik lain (teknik elektro atau dirgantara), pemodelan numerik biasanya didasarkan pada prediksi respons berdasarkan properti material yang diukur di laboratorium. Pendekatan ini umumnya berhasil dengan baik jika material, geometri, dan kondisi pembebanan diketahui dengan baik.
+
+Sebaliknya, metode konvensional untuk menerapkan pemodelan numerik pada desain tambang didasarkan pada "Pendekatan Observasional Terzaghi untuk Desain".
+
+Pada tahap awal (yaitu sebelum penambangan), Anda dapat melakukan studi parametrik. Anda dapat membandingkan desain alternatif dan mengidentifikasi faktor penting yang memengaruhi stabilitas. Anda mungkin menemukan bahwa orientasi tertentu lebih menguntungkan daripada yang lain, atau bahwa urutan tertentu merupakan pilihan yang lebih baik. Anda dapat membuat perkiraan kasar mengenai rasio biaya-manfaat antara peningkatan produksi dan peningkatan kebutuhan pemeliharaan serta penyangga.
+
+Mengetahui jenis masalah yang akan terjadi dan lokasi yang sangat rentan tentu merupakan informasi yang berguna karena memungkinkan Anda menyusun strategi untuk menangani masalah jika dan ketika terjadi. Namun, jika Anda ingin menggunakan pemodelan untuk menetapkan angka desain yang pasti untuk kebutuhan penyangga, lebar pilar tertentu, tinggi stope yang dapat diterima, dan biaya aktual, Anda perlu yakin akan akurasi prediksi Anda.
+
+Misalnya, tidak ada gunanya menetapkan lebar pilar 1,2 m berdasarkan prediksi model jika Anda tidak tahu seberapa andal prediksi tersebut. Anda tidak akan pernah mengizinkan personel berjalan di bawah brow berdasarkan hasil pemodelan yang menunjukkan bahwa brow tersebut aman, kecuali Anda juga yakin bahwa prediksinya andal.
+
+Pengetahuan tentang keandalan suatu prediksi sangat diperlukan untuk menilai risiko dan menjadi dasar keputusan biaya-manfaat.
+
+Luangkan waktu sejenak untuk merenungkan pernyataan ini. Saya tidak dapat memikirkan contoh di mana prediksi dengan keandalan yang tidak diketahui bernilai. Anda mungkin mengakui bahwa keandalan prediksi Anda rendah dan prediksi Anda dapat memiliki galat ±100%; atau sebaliknya, Anda mungkin memiliki bukti bahwa keandalan prediksi Anda sangat tinggi dan galatnya kurang dari ±10%. Siapa pun yang berada dalam posisi pengambil keputusan perlu mengetahui hal ini agar dapat mempertimbangkannya dalam perhitungan biaya-manfaat.
+
+Pertimbangkan dua pertanyaan berikut:
+
+Jika Anda memiliki bukti yang dapat didemonstrasikan bahwa prediksi model 99% andal (galat ±1%), mengapa Anda tidak menggunakannya?
+
+Jika Anda memiliki bukti yang dapat didemonstrasikan bahwa prediksi model hanya 1% andal (galat ±99%), mengapa Anda menggunakannya?
+
+Inti persoalannya adalah keandalan! Kita harus mengetahui seberapa andal prediksi kita, atau kita tidak memiliki apa pun (Wiles 2006 dan Wiles 2007).
+
+Lalu bagaimana memperoleh desain yang andal? Solusinya adalah pendekatan desain yang sudah teruji dan digunakan oleh semua insinyur. Prosedur yang digunakan untuk menetapkan keandalan disebut "Pendekatan Observasional Terzaghi untuk Desain" (Terzaghi dan Peck, 1967):
+
+- Tentukan tata letak awal tambang - studi parametrik.
+
+- Mulai menambang.
+
+- Pantau respons massa batuan – biasanya secara visual.
+
+- Desain ulang berdasarkan perilaku yang diamati - kalibrasi model.
+
+Proses ini merupakan kalibrasi model. Baik kita menggunakan pemodelan maupun tidak, pada dasarnya inilah pendekatan yang kita semua gunakan untuk merancang tambang.
+
+![Figure from page 33](/images/page-33-img-15.png)
+
+_Desain berdasarkan asumsi yang paling tidak menguntungkan pasti tidak ekonomis, tetapi tidak ada prosedur lain yang memberi perancang, sebelum konstruksi, jaminan bahwa struktur yang ditopang tanah tidak akan mengalami cacat yang tidak terantisipasi. Namun, jika proyek memungkinkan modifikasi desain selama konstruksi, penghematan penting dapat diperoleh dengan merancang berdasarkan kemungkinan yang paling mungkin terjadi, bukan yang paling tidak menguntungkan. Kesenjangan informasi yang tersedia diisi dengan merancang selama konstruksi, dan desain dimodifikasi sesuai dengan temuan. Dasar desain ini dapat disebut prosedur observasional._
+
+![Figure from page 34](/images/page-34-img-3.png)
+
+_Agar prosedur observasional dapat digunakan dalam rekayasa pekerjaan tanah, dua persyaratan harus dipenuhi. Pertama, keberadaan dan karakteristik umum zona lemah harus diungkap oleh hasil eksplorasi bawah permukaan sebelum konstruksi. Kedua, ketentuan khusus harus dibuat untuk memperoleh informasi kuantitatif tentang karakteristik yang tidak diinginkan dari zona tersebut selama konstruksi, sebelum terlambat untuk memodifikasi desain sesuai dengan temuan. Persyaratan ini tidak dapat dipenuhi sampai mekanika interaksi antara tanah dan air dipahami dengan jelas dan sarana pengamatan yang memadai dikembangkan. Bergantung pada sifat proyek, data yang diperlukan untuk menerapkan prosedur observasional diperoleh dengan mengukur tekanan pori dan level piezometrik; beban dan tegangan; perpindahan horizontal, vertikal, dan sudut; serta jumlah rembesan._
+
+Meskipun teks ini sudah lama, gagasannya tetap sahih. Penerapan gagasan ini untuk menentukan prediksi respons massa batuan menggunakan pemodelan numerik menghasilkan rekomendasi berikut:
+
+1) Pastikan sebelum memulai bahwa Anda memahami dengan jelas mengapa Anda membangun model dan pertanyaan apa yang ingin dijawab. Buat hipotesis mengenai kemungkinan hasil pemodelan dan keputusan yang akan diambil berdasarkan hasil tersebut. Jika Anda tidak dapat membuat keputusan ini sebelum memodelkan, kemungkinan besar Anda juga tidak akan dapat membuatnya setelah memodelkan. Beberapa contoh pendekatannya adalah sebagai berikut:
+
+   - Lebar pilar akan dipilih berdasarkan luluh maksimum 50% pada penampang pilar.
+
+   - Timbunan kembali harus selesai sebelum dilusi 10% diprediksi terjadi.
+
+   - Perbaikan kondisi massa batuan (ground reconditioning) akan diperlukan ketika deformasi non-linear melebihi regangan 1%.
+
+   - Ketidakstabilan massa batuan jangka panjang akan terjadi ketika tegangan berlebih elastis melebihi 1,6 kali kekuatan.
+
+2) Gunakan model pada tahap sedini mungkin dalam suatu proyek untuk menghasilkan data sekaligus pemahaman. Model sering kali dapat digunakan untuk membantu Anda memahami apa yang sedang terjadi.
+
+![Figure from page 35](/images/page-35-img-9.png)
+
+3) Cari mekanika pengendali masalah. Coba identifikasi mekanisme penting, mode deformasi, dan mode keruntuhan yang mungkin terjadi. Gunakan model untuk melakukan "eksperimen numerik" guna memperjelas gagasan yang saling bertentangan tentang apa yang terjadi di lapangan. Beberapa contoh mekanika pengendali adalah sebagai berikut:
+
+- Luluh tekan pada pilar dinding gantung (hangingwall) yang terbentuk antara stope dan sesar dinding gantung merupakan penyebab dilusi.
+
+- Kurangnya kekangan pada dinding gantung merupakan penyebab dilusi.
+
+- Bentang yang berlebihan merupakan penyebab dilusi.
+
+4) Gunakan model paling sederhana yang memungkinkan mekanisme penting terjadi (2D, 3D, elastis, plastis, sesar, air, panas, dinamika, dan sebagainya). Terapkan model ini dan verifikasi bahwa hasilnya sesuai dengan ekspektasi Anda; jika tidak, identifikasi kelemahannya (pada model atau pada ekspektasi Anda) dan sesuaikan.
+
+- Meskipun analisis dua dimensi dapat berlaku pada awal penambangan dengan rasio ekstraksi yang sangat rendah, dan pada akhir penambangan dengan rasio ekstraksi yang sangat tinggi, analisis tiga dimensi biasanya diperlukan.
+
+- Slip pada sesar yang lemah dapat mendominasi redistribusi tegangan sehingga memerlukan simulasi slip sesar.
+
+- Luluh pada pilar dapat menjadi penyebab redistribusi tegangan yang signifikan sehingga memerlukan analisis non-linear.
+
+5) Setelah Anda mempelajari semua yang dapat dipelajari dari model sederhana, Anda mungkin ingin menjalankan model yang lebih kompleks dan rinci untuk menyempurnakan akurasi dan menelaah aspek geologi dan respons massa batuan yang diabaikan dalam model sederhana.
+
+6) Kembangkan tren sederhana dari hasil untuk digunakan sebagai keperluan desain. Nilai sensitivitas tren ini terhadap berbagai parameter yang diasumsikan dalam model. Statistik dapat berguna di sini untuk menentukan keandalan prediksi. Beberapa tren yang berguna dan dapat disajikan adalah:
+
+- Volume dilusi terhadap bentang.
+
+![Figure from page 36](/images/page-36-img-13.png)
+
+- % pilar utuh terhadap lebar pilar.
+
+![Figure from page 36](/images/page-36-img-15.png)
+
+- Stabilitas massa batuan terhadap kondisi tegangan yang diprediksi.
+
+![Figure from page 37](/images/page-37-img-2.png)
+
+7) Pantau respons massa batuan seiring kemajuan galian. Verifikasi bahwa respons yang diamati cukup sesuai dengan hasil prediksi. Modelkan ulang sesuai kebutuhan seiring bertambahnya informasi baru dan pemahaman tentang mekanikanya. Seberapa baik pendekatan ini bekerja?
+
+Nilai pendekatan ini adalah seiring berjalannya penambangan, Anda mempelajari seberapa andal (atau tidak andal) model Anda. Perhatikan bahwa secara tradisional pengamatan respons massa batuan dilakukan secara visual dan sering dilengkapi dengan instrumen yang jarang ditempatkan. Dengan mengamati respons massa batuan dari waktu ke waktu, Anda benar-benar dapat melihat kapan model berfungsi dan kapan tidak. Anda mempelajari fitur apa yang perlu dimasukkan dalam model (misalnya bidang sesar, litologi, kondisi pembebanan, dan sebagainya). Anda tidak hanya belajar cara menggunakan model untuk memprediksi respons massa batuan, tetapi juga memperoleh keyakinan terhadap prediksi dan mengenali situasi ketika prediksi model patut diragukan.
+
+Singkatnya, Anda mempelajari seberapa andal (atau tidak andal) prediksi Anda.
+
+Setelah keandalan ditetapkan, Anda berada dalam posisi untuk menyempurnakan desain. Model yang terkalibrasi dengan baik memberi Anda gambaran tentang masa depan: memprediksi bagaimana massa batuan akan merespons.
+
+Jika diterapkan dengan benar, prosedur ini sangat berharga. Anda dapat memangkas pilar dan memodifikasi desain dengan percaya diri, dengan meninggalkan bijih hanya di tempat yang diperlukan. Anda menghindari gangguan produksi yang tidak terduga. Anda dapat menambang dengan percaya diri.
+
+Untuk memperkuat konsep ini, mari kita pertimbangkan contoh nyata. Perhatikan beberapa kegagalan pilar yang bersifat keras (violent) yang terjadi selama beberapa tahun penambangan. Untuk setiap kegagalan, model numerik dijalankan untuk menentukan kondisi tegangan pada waktu dan lokasi kegagalan. Jika semua prediksi tegangan ini diplot pada sumbu s1 terhadap s3, kita memperoleh yang berikut:
+
+![Figure from page 37](/images/page-37-img-9.png)
+
+Gambar ini menunjukkan adanya korelasi yang kuat antara kondisi tegangan pada saat setiap kegagalan dan kriteria kekuatan linear. Koefisien korelasi data ini adalah 0,90. Mari kita nyatakan dengan cara lain. Jika Anda menghitung selisih antara kondisi tegangan setiap pilar dan garis kecocokan terbaik (best fit), lalu mengambil rata-rata galat tersebut, Anda mendapati bahwa galat rata-rata dalam prediksi s1 sekitar 17 MPa. Hal ini menghasilkan koefisien variasi hanya sebesar ±9%.
+
+Jelas bahwa untuk contoh khusus ini pendekatan tersebut dapat bekerja dengan sangat baik: kondisi tegangan yang diprediksi dari pemodelan numerik merupakan prediktor yang sangat andal untuk waktu dan lokasi kegagalan pilar. Tentu saja, Anda tidak akan mengharapkan pilar dengan kondisi tegangan jauh di bawah garis kecocokan terbaik (lebih dari 17 MPa) mengalami kegagalan. Anda juga akan mengharapkan pilar yang berada jauh di atas garis kecocokan terbaik (lebih dari 17 MPa) telah gagal pada tahap penambangan sebelumnya.
+
+Perlu ditanyakan apakah ini benar-benar penerapan Pendekatan Observasional Terzaghi untuk desain? Ya, memang demikian. Operator tambang mencoba berbagai modifikasi tata letak selama bertahun-tahun studi ini. Perubahan yang mereka coba dipandu oleh jenis respons yang mereka amati di bawah tanah. Pada awalnya mereka menemukan bahwa meskipun kegagalan pilar tidak dapat dihindari, mereka dapat mengendalikan secara signifikan kapan hal itu terjadi dalam urutan penambangan. Pada akhirnya mereka menemukan bahwa dengan menerapkan ground conditioning, mereka dapat memicu kegagalan pilar pada waktu yang paling sesuai bagi mereka.
+
+Implementasi pemodelan ke dalam proses desain tambang
+
+#### Apa kelemahan pendekatan ini?
+
+Ada beberapa kelemahan signifikan pada pendekatan ini. Pertama, diperlukan banyak putaran siklus menambang/memantau/mendesain ulang untuk mengetahui seberapa andal prediksi model. Hal ini memerlukan waktu, tenaga kerja, dan dedikasi berkelanjutan (banyak perjalanan ke bawah tanah). Memantau respons massa batuan bukanlah tugas yang mudah. Mungkin diperlukan beberapa tahun sebelum Anda dapat menetapkan keandalan dengan keyakinan yang memadai. Hanya Anda yang dapat memutuskan apakah upaya tersebut dapat dibenarkan, yaitu apakah layak diteruskan.
+
+Ada keterbatasan lain yang kurang jelas. Mungkin ada fitur geologi yang tidak dapat dikarakterisasi secara memadai untuk pemodelan. Misalnya, sering kali detail lokasi, bentuk, luas, dan kondisi berbagai sesar tidak cukup diketahui untuk dimasukkan ke dalam model numerik secara akurat. Pengecualian fitur tersebut dapat membuat hasil model tidak valid. Melalui penerapan Pendekatan Observasional Terzaghi untuk Desain yang tepat, Anda dapat menetapkan bahwa prediksi model tidak memiliki keandalan, dan Anda dibiarkan dengan situasi yang tidak dapat diprediksi (setidaknya tidak dapat diprediksi menurut model Anda yang ada). "Geology in: geology out"
+
+Terakhir, jika kondisi lokal seperti tegangan sebelum penambangan, litologi, atau kekar berubah dengan cepat dari satu tempat ke tempat lain, mungkin tidak praktis untuk memantau dengan resolusi yang cukup untuk mengidentifikasi pengaruh fitur yang berubah-ubah tersebut. Ada contoh pemodelan yang telah memperhitungkan kondisi yang berubah-ubah ini. Analisis tegangan yang dihasilkan menghasilkan prediksi dengan kesesuaian yang luar biasa terhadap deformasi yang diamati. Setidaknya dalam kasus ini, hal tersebut menunjukkan bahwa variabilitas hasil disebabkan oleh perubahan kondisi lokal, bukan oleh galat model.
+
+Variasi semacam ini biasanya tidak diperhitungkan dan muncul sebagai sebaran yang besar pada prediksi Anda sehingga mengurangi keandalan.
+
+Meskipun Pendekatan Observasional Terzaghi sahih, pendekatan ini mungkin hanya menunjukkan kurangnya keandalan yang sebenarnya Anda miliki.
+
+Jelas kita ingin menemukan cara untuk mengatasi masalah ini:
+
+- Kita ingin mempersingkat siklus kalibrasi.
+
+- Kita juga ingin dapat mengkarakterisasi fitur geologi dengan cukup baik untuk dimasukkan ke dalam pemodelan numerik.
+
+- Terakhir, kita ingin mengurangi sebaran dan mengembangkan model dengan keandalan tinggi.
+
+Bagaimana kita akan memperbaiki kelemahan ini? Salah satu jalur penelitian yang menjanjikan adalah integrasi pemodelan numerik dengan pemantauan seismik Map3Di.

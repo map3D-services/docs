@@ -1,0 +1,119 @@
+---
+title: "Analisis > Opsi > MSCALC"
+---
+
+Menghitung hasil pada titik yang ditentukan pengguna selama analisis BEM Map3D.
+
+Hasil analisis dapat dihitung pada lokasi koordinat yang ditentukan pengguna.
+
+Saat Anda memilih MSCALC, Anda akan diminta memasukkan nama file data dan format keluaran yang diinginkan, sebagai berikut.
+
+#### Format file data:
+
+File data hanyalah file teks (*.txt) yang berisi daftar lokasi koordinat tempat hasil akan dihitung.
+
+Format file ini memerlukan satu set koordinat per baris
+
+x1 y1 z1 x2 y2 z2 x3 y3 z3 x4 y4 z4 ...
+
+dengan x y z mewakili koordinat setiap titik.
+
+Jika diinginkan, Anda dapat menentukan x y z dipub ddrub Selain itu, Anda juga dapat menentukan x y z dipub ddrub so phi
+
+Di sini dipub ddrub masing-masing mewakili kemiringan (dip) dan arah kemiringan (dip direction) bidang UB yang diinginkan
+
+- nilai ini hanya digunakan jika Anda menghitung komponen UB tertentu seperti su tu
+
+so dan phi masing-masing mewakili kohesi dan sudut gesek
+
+- nilai ini hanya digunakan jika Anda menghitung parameter kekuatan UB tertentu seperti sfu rcfu dsu ntu
+
+#### Format file keluaran:
+
+Hasil ditulis kembali ke file data yang sama dengan koordinat x y z diikuti parameter yang ditentukan pengguna.
+
+![Figure from page 490](/images/page-490-img-10.png)
+
+#### Tegangan:
+
+s1 ts1 ps1 tegangan utama mayor s1, arah (trend) dan penunjamannya. s2 ts2 ps2 tegangan utama menengah s2, arah (trend) dan penunjamannya. s3 ts3 ps3 tegangan utama minor s3, arah (trend) dan penunjamannya. user Nilai yang ditentukan pengguna. sxx syy szz sxy syz sxz komponen tegangan kartesius. tmax tegangan geser maksimum tmax=½ ( s1 - s3 ) toct tegangan geser oktahedral toct=¹/3 [( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²]1/2 smean tegangan rata-rata smean=¹/3 ( s1 + s2 + s3 ) ti tti pti tegangan geser maksimum pada bidang grid, arah (trend) dan penunjamannya. si tsi psi tegangan normal pada bidang grid, arah (trend) dan penunjamannya. s1i ts1i ps1i tegangan maksimum yang tangensial terhadap bidang grid, arah (trend) dan penunjamannya. s3i ts3i ps3i tegangan minimum yang tangensial terhadap bidang grid, arah (trend) dan penunjamannya. tu ttu ptu tegangan geser maksimum pada bidang ubiquitous, arah (trend) dan penunjamannya. su tsu psu tegangan normal terhadap bidang ubiquitous, arah (trend) dan penunjamannya. s1u ts1u ps1u tegangan maksimum yang tangensial terhadap bidang ubiquitous, arah (trend) dan penunjamannya. s3u ts3u ps3u tegangan minimum yang tangensial terhadap bidang ubiquitous, arah (trend) dan penunjamannya. Orientasi bidang ubiquitous ditentukan pada
+
+Plot > Strength Factors > Ubiquitous Parameters Effective/Total komponen tegangan efektif atau tegangan total. Opsi ini hanya digunakan pada Map3D Thermal-Fluid Flow, karena program ini memungkinkan perhitungan distribusi tekanan pori pada kondisi tunak. Induced/Absolute Tegangan induksi adalah tegangan tanpa kontribusi tegangan sebelum penambangan. Tegangan ini menyatakan perubahan tegangan sejak kondisi sebelum penambangan. Tegangan absolut adalah tegangan termasuk kontribusi tegangan sebelum penambangan.
+
+#### Regangan:
+
+e1 te1 pe1 regangan utama mayor e1, arah (trend) dan penunjamannya. e2 te2 pe2 regangan utama menengah e2, arah (trend) dan penunjamannya. e3 te3 pe3 regangan utama minor e3, arah (trend) dan penunjamannya. exx eyy ezz exy eyz exz komponen regangan kartesius. emax regangan geser maksimum emax=½ ( e1 - e3 ) eoct regangan geser oktahedral eoct=¹/3 [( e1 - e2 )² + ( e2 - e3 )² +( e3 - e1 )²]1/2 evol regangan volumetrik evol=( e1 + e2 + e3 ) esi tesi pesi regangan geser maksimum pada bidang grid, arah (trend) dan penunjamannya. eni teni peni regangan normal pada bidang grid, arah (trend) dan penunjamannya. e1i te1i pe1i regangan maksimum yang tangensial terhadap bidang grid, arah (trend) dan penunjamannya. e3i te3i pe3i regangan minimum yang tangensial terhadap bidang grid, arah (trend) dan penunjamannya. esu tesu pesu regangan geser maksimum pada bidang ubiquitous, arah (trend) dan penunjamannya. enu tenu penu regangan normal terhadap bidang ubiquitous, arah (trend) dan penunjamannya. e1u te1u pe1u regangan maksimum yang tangensial terhadap bidang ubiquitous, arah (trend) dan penunjamannya. e3u te3u pe3u regangan minimum yang tangensial terhadap bidang ubiquitous, arah (trend) dan penunjamannya. Elastic/Plastic/Total komponen regangan elastis, plastis, atau total. Opsi ini hanya digunakan pada Map3D Non-Linear, karena program ini memungkinkan perhitungan regangan nonlinier. Induced/Absolute Regangan induksi adalah regangan tanpa kontribusi sebelum penambangan. Regangan ini menyatakan perubahan regangan sejak kondisi sebelum penambangan. Regangan absolut adalah regangan termasuk kontribusi regangan sebelum penambangan.
+
+#### Perpindahan:
+
+ut tut put perpindahan total, arah (trend) dan penunjamannya. ux uy uz komponen perpindahan kartesius. uni tuni puni perpindahan normal terhadap bidang grid, arah (trend) dan penunjamannya. umi tumi pumi perpindahan maksimum yang tangensial terhadap bidang grid, arah (trend) dan penunjamannya. unu tunu punu perpindahan normal terhadap bidang ubiquitous, arah (trend) dan penunjamannya. umu tumu pumu perpindahan maksimum yang tangensial terhadap bidang ubiquitous, arah (trend) dan penunjamannya.
+
+#### Aliran:
+
+t suhu/head.
+
+qt tqt pqt aliran total, arah (trend) dan penunjamannya. qx qy qz komponen aliran kartesius.
+
+qni tqni pqni perpindahan normal terhadap bidang grid, arah (trend) dan penunjamannya.
+
+qmi tqmi pqmi perpindahan maksimum yang tangensial terhadap bidang grid, arah (trend) dan penunjamannya. qnu tqnu pqnu perpindahan normal terhadap bidang ubiquitous, arah (trend) dan penunjamannya. qmu tqmu pqmu perpindahan maksimum yang tangensial terhadap bidang ubiquitous, arah (trend) dan penunjamannya.
+
+#### Kekuatan:
+
+- ds1 kelebihan tegangan utama mayor Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+- dtmax kelebihan tegangan geser maksimum Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1) = [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+- dtoct kelebihan tegangan geser oktahedral Dtoct = toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+- NS1 probabilitas menggunakan distribusi Normal N(Ds1 /std)
+
+- SF-A Kekuatan/Tegangan dapat ditentukan sebagai ( _UCS_ + _q_ s3 )/ s1
+
+- SF-B Kekuatan/Tegangan dapat ditentukan sebagai ( _UCS_ + _q_ s3 - s3 )/(s1 - s3)
+
+- SF-C Kekuatan/Tegangan dapat ditentukan sebagai [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+- dTip kelebihan tegangan geser pada bidang Dtip = tip - [ Cohesion + sip tan(j) ]
+
+- NTip probabilitas menggunakan distribusi Normal N(Dtip /std)
+
+- SFip Kekuatan/Tegangan dapat ditentukan sebagai [ Cohesion + sip tan(j) ] / tip
+
+- dSip kelebihan tegangan dinding pada bidang Dsip = [ 3 s1i - s3i ] - UCS
+
+- RCFip Faktor Kondisi Batuan (Rock Condition Factor) untuk tegangan dinding pada bidang RCFip = [ 3 s1i - s3i ]/UCS
+
+- dTub kelebihan tegangan geser pada bidang ubiquitous Dtub
+
+- NTub probabilitas menggunakan distribusi Normal N(Dtub /std)
+
+- SFub Kekuatan/Tegangan dapat ditentukan sebagai [ Cohesion + sub tan(j) ] / tub
+
+- dSub kelebihan tegangan dinding pada bidang ub Dsub = [ 3 s1ub - s3ub ] - UCS
+
+- RCFub Faktor Kondisi Batuan (Rock Condition Factor) untuk tegangan dinding pada bidang ub RCFip = [ 3 s1ub - s3ub ]/UCS
+
+- UB# Memplot nomor set UB (1, 2 atau 3) yang memiliki nilai Dtub terbesar
+
+#### Lain-lain:
+
+matl# nomor material tempat titik berada. Material induk adalah material nomor 1. Pada masalah yang menggunakan beberapa material, hasil dapat dihitung pada zona material alternatif.
+
+step# nomor tahap penambangan.
+
+ubd, ubt, ubn masing-masing mewakili kemiringan (dip), arah kemiringan (dip direction), dan normal bidang ubiquitous.
+
+#### Lainnya:
+
+Cartesian   mengatur keluaran komponen tegangan kartesius. Principal   mengatur keluaran komponen tegangan utama.
+
+#### Catatan:
+
+Fungsi ini harus dicentang sebelum melakukan analisis diskretisasi
+
+Analysis > Discretization.
+
+Sejumlah titik yang diinginkan dapat ditentukan.
+
+Model didiskretisasi sesuai dengan lokasi titik yang ditentukan.

@@ -1,0 +1,71 @@
+---
+title: "Material > Material Terlunakkan"
+---
+
+Material terlunakkan dapat digunakan untuk mensimulasikan keruntuhan (yielding) massa batuan dan efek redistribusi tegangan yang dihasilkannya. Meskipun pemodelan plastisitas tidak diragukan lagi merupakan metode terbaik untuk hal ini, pelunakan material juga dapat digunakan untuk mensimulasikan keruntuhan massa batuan, redistribusi tegangan, dan dengan demikian kemungkinan dampaknya terhadap area di sekitarnya. Keunggulan pendekatan ini adalah memungkinkan insinyur menyelidiki perilaku nonlinier dengan cepat dan mudah.
+
+Teori di balik pelunakan dijelaskan secara rinci dalam **Elastic softening to simulate plastic yielding.pdf** . Berikut adalah ringkasannya.
+
+Dalam pemodelan numerik, pelepasan tegangan (de-stressing) pada massa batuan elastis dicapai dengan mengizinkan regangan plastis. Regangan ini berfungsi melepaskan kelebihan tegangan yang ditunjukkan oleh respons elastis. Metode alternatif untuk menimbulkan deformasi plastis ditunjukkan pada gambar di bawah. Di sini, besarnya modulus tegangan-regangan dikurangi secara bertahap. Dapat diamati bahwa meskipun secara teknis hal ini mengurangi kekakuan respons tegangan-regangan elastis, hal ini dapat diartikan setara dengan penambahan (De<sup>p</sup> ) regangan plastis.
+
+![Figure from page 569](/images/page-569-img-1.png)
+
+Keruntuhan batuan umumnya dipahami sebagai akibat keruntuhan geser dan dapat disimulasikan dengan pengurangan modulus geser, sedangkan perubahan volume berkaitan dengan dilatasi atau kompaksi bergantung pada kondisi tegangan dan sifat batuan itu sendiri. Pengurangan modulus geser dapat digunakan untuk mengurangi selisih tegangan (s1-s3), dan pengurangan modulus bulk dapat digunakan untuk mengendalikan regangan volumetrik
+
+(evolume=e1+e2+e3). Hal ini memungkinkan pengendalian proses keruntuhan geser dan respons dilatasi secara independen. Baik pelunakan dilakukan secara otomatis maupun manual, jelas harus dijaga agar pelepasan tegangan dilakukan dalam jumlah yang realistis sehingga kondisi tegangan akhir pada pilar yang terpengaruh memenuhi kriteria kekuatan yang terkalibrasi dengan baik.
+
+Modulus bulk tak terlunakkan **_B_** dan modulus geser **_G_** dapat ditentukan dari modulus Young **_E_** dan rasio Poisson sebagai berikut:
+
+**_B = E/3/(1-2_** n **_) G = E/2/(1+_** n **_)_**
+
+Modulus bulk terlunakkan **_Bs_** dan modulus geser terlunakkan **_Gs_** ditentukan menggunakan parameter Volume Softening **_b_** dan parameter Shear Softening **_g_** pada tabel di bawah sehingga
+
+**_Bs = B×b Gs = G×g_**
+
+![Figure from page 570](/images/page-570-img-1.png)
+
+Misalnya, pelunakan geser dengan **_g=1_** berarti tidak ada pelunakan, sedangkan pelunakan geser dengan **_g=0.5_** berarti pengurangan modulus geser sebesar 50%...
+
+Untuk menunjukkan kesederhanaan prosedur pelunakan, berikut adalah contoh terowongan bertegangan berlebih dengan keruntuhan dinding samping. Perhatikan bahwa tujuan contoh ini bukan untuk menduplikasi hasil pemodelan plastis, dan juga tidak seharusnya diharapkan demikian. Namun, contoh ini akan menunjukkan pelunakan dinding samping, pelepasan tegangan, transfer tegangan, dan keruntuhan. Di sini ingin ditunjukkan bahwa dengan pelunakan:
+
+- tegangan dapat dilepaskan ke abutmen di sekitarnya,
+
+- regangan dan perpindahan yang lebih besar yang berkaitan dengan plastisitas dapat dihasilkan.
+
+#### Hasil model plastis
+
+Tinjau terowongan melingkar berjari-jari 1 m dengan tegangan sebelum penambangan homogen sebesar 30 MPa. Kriteria keruntuhan Mohr-Coulomb digunakan di seluruh model dengan UCS 11.9 MPa, sudut gesek 30°, modulus Young 6780 MPa, dan rasio Poisson 0.21. Model ini dianalisis menggunakan Map3D Visco-Plastic. Perilaku elastis/plastis sempurna digunakan dengan laju dilatasi diatur ke nol. Di bawah, tegangan utama mayor ditampilkan di sebelah kiri, dan perpindahan ditampilkan di sebelah kanan.
+
+![Figure from page 571](/images/page-571-img-1.png)
+
+![Figure from page 571](/images/page-571-img-2.png)
+
+Hasil model Map3D Visco-Plastic ini sangat sesuai dengan solusi analitik bentuk tertutup untuk tegangan dan perpindahan plastis. Sebagai acuan, solusi analitik elastis juga ditampilkan.
+
+![Figure from page 571](/images/page-571-img-4.png)
+
+![Figure from page 571](/images/page-571-img-5.png)
+
+#### Hasil model terlunakkan
+
+Untuk memodelkan hal di atas dengan pelunakan, zona di sekitar dinding samping terowongan dilunakkan seperti ditunjukkan di bawah, dengan drive berwarna biru dan zona terlunakkan berwarna ungu. Zona terlunakkan ini dipilih dengan ukuran yang sama dengan zona plastis yang ditentukan di atas (jari-jari 1.74 m).
+
+![Figure from page 571](/images/page-571-img-8.png)
+
+Dalam kasus ini, ingin ditunjukkan bahwa penutupan (closure) plastis dapat ditiru dengan model terlunakkan yang sederhana.
+
+Di sini, modulus geser elastis dilunakkan dengan faktor **_g=0.2_** , sementara modulus bulk dijaga konstan. Di bawah, tegangan utama mayor ditampilkan di sebelah kiri, dan perpindahan ditampilkan di sebelah kanan.
+
+![Figure from page 572](/images/page-572-img-1.png)
+
+![Figure from page 572](/images/page-572-img-2.png)
+
+Hasil terlunakkan menunjukkan kecocokan yang sangat baik untuk tegangan utama minor dan perpindahan plastis. Perhatikan bahwa meskipun nilai tegangan utama mayor terlunakkan yang sebenarnya tidak sesuai secara rinci dengan hasil plastis di zona keruntuhan, rata-ratanya memiliki besaran yang kurang lebih benar. Selain itu, tegangan telah didistribusikan ulang ke "abutmen" elastis dengan cukup akurat, menunjukkan konsentrasi tegangan yang hampir persis sesuai dengan yang diharapkan.
+
+![Figure from page 572](/images/page-572-img-4.png)
+
+![Figure from page 572](/images/page-572-img-5.png)
+
+Meskipun hasil pelunakan tidak sepenuhnya sesuai dengan hasil analisis plastis, hasil tersebut jelas telah mensimulasikan keruntuhan material dinding samping dan membuat hasil elastis jauh lebih mendekati hasil model plastis. Tampaknya pelunakan material dapat digunakan untuk mensimulasikan keruntuhan massa batuan, redistribusi tegangan, dan dengan demikian kemungkinan dampaknya terhadap area di sekitarnya. Keunggulan pendekatan ini adalah memungkinkan insinyur menyelidiki perilaku nonlinier dengan cepat dan mudah dibandingkan dengan pemodelan plastis. Model terlunakkan membutuhkan tambahan waktu analisis yang sangat sedikit dibandingkan dengan model elastis sederhana.
+
+Deskripsi dan contoh yang lebih rinci tersedia dalam **Elastic softening to simulate plastic yielding.pdf** .

@@ -1,0 +1,131 @@
+---
+title: "Visualisasi (file EVP)"
+---
+
+Opsi ini memungkinkan visualisasi data titik dalam format file EVP (dari sistem seismik IMS). Titik dapat ditampilkan sebagai bola dengan bayangan sumber cahaya yang diameter dan/atau warnanya bervariasi menurut magnitudo, serta dikonturkan pada suatu bidang untuk menampilkan densitas dan sebagainya.
+
+Map3D juga mendukung visualisasi file berformat teks.
+
+Setiap titik dapat diberi tag berupa serangkaian:
+
+- nilai numerik (misalnya warna, magnitudo, orientasi, dan sebagainya)
+
+- pesan teks
+
+- nama file (misalnya file grafis, dokumen, spreadsheet, dan sebagainya)
+
+Saat Anda mengklik kiri sebuah titik, lokasi, magnitudo, dan pesan teks ditampilkan pada bilah status.
+
+Klik kanan pada sebuah titik akan mengaktifkan Visual Database. Fitur ini dapat digunakan untuk menampilkan basis data informasi geologi yang berguna, seperti kadar, kualitas massa batuan, dan sebagainya. Setiap titik dapat diberi tag berupa serangkaian:
+
+- nilai numerik (misalnya warna, magnitudo, orientasi, dan sebagainya)
+
+- pesan teks
+
+- nama file (misalnya file grafis, dokumen, spreadsheet, dan sebagainya)
+
+![Figure from page 464](/images/page-464-img-1.png)
+
+#### Event File:
+
+File event berformat *.EVP.
+
+File event EVP dihasilkan oleh sistem seismik IMS.
+
+Data seismik disimpan sebagai serangkaian titik sebagai berikut:
+
+**date time le x1 y1 z1 M  E Mp Ep Ms Es trigs... "text message" "file name"... date time le x2 y2 z2 M  E Mp Ep Ms Es trigs... "text message" "file name"... date time le x3 y3 z3 M  E Mp Ep Ms Es trigs... "text message" "file name"...**
+
+dengan **xi yi zi** menyatakan koordinat setiap titik,
+
+**M** menyatakan momen seismik, **E** menyatakan energi yang dipancarkan, **trigs** menyatakan jumlah pemicu (trigger),
+
+**text message** menunjukkan serangkaian string teks opsional yang harus diapit tanda kutip ganda. **file name** menunjukkan serangkaian nama file opsional yang harus diapit tanda kutip ganda.
+
+- Pesan teks dan nama file ditampilkan pada bilah status di bagian bawah layar dengan memilih sebuah event menggunakan tombol mouse kiri.
+
+- Keduanya juga dapat diedit dengan memilih sebuah event menggunakan tombol mouse kanan.
+
+- Memilih dengan tombol mouse kanan juga memungkinkan file ditampilkan jika nama file telah dikaitkan dengan sebuah aplikasi (lihat dokumentasi Windows tentang cara "Associate a file with a program").
+
+#### Menggabungkan beberapa file menjadi satu basis data
+
+Anda dapat memilih beberapa file sekaligus dengan menahan tombol "shift" atau "ctrl" standar Windows.
+
+File-file ini akan digabungkan menjadi satu basis data.
+
+Dengan demikian, Anda dapat menyimpan bagian-bagian data visualisasi dalam file terpisah, lalu menggabungkannya dengan mudah menjadi satu basis data.
+
+#### Magnitude Equation:
+
+Menentukan parameter yang akan diplot, misalnya **(0.516*log10(M) + 0.344*log10(E) - 6.572**
+
+Jendela tarik-turun memungkinkan Anda menyimpan hingga 20 persamaan berbeda. Persamaan ini disimpan di antara sesi Map3D dalam file map3d.ini.
+
+#### Plot Variables:
+
+**E M** adalah bidang data dalam file event.
+
+#### Functions:
+
+**sin() cos() tan()** fungsi trigonometri sinus, kosinus, dan tangen **asin() acos() atan()** fungsi trigonometri invers **sqrt()** fungsi akar kuadrat
+
+**log()** fungsi logaritma natural **log10()** fungsi logaritma basis 10 **abs()** nilai absolut **exp()** fungsi eksponensial (antilogaritma) **n() t(,)** distribusi normal dan distribusi t **an() at(,)** invers distribusi normal dan distribusi t
+
+#### Location:
+
+**x y z** koordinat titik grid.
+
+#### Operators:
+
+- **+ - * /** ^   operator penjumlahan, pengurangan, perkalian, pembagian, dan perpangkatan. Perhatikan bahwa perpangkatan dihitung lebih dahulu, diikuti perkalian dan pembagian, dan terakhir penjumlahan dan pengurangan.
+
+- **() [] &#123;&#125;** jenis tanda kurung. Pasangan tanda kurung harus sesuai.
+
+- nilai maksimum. Misalnya, jika persamaan plot ditentukan sebagai f1 > 10, nilai yang lebih besar antara f1 atau 10 yang akan diplot.
+
+- **&lt;** nilai minimum. Misalnya, jika persamaan plot ditentukan sebagai f1 &lt; 10, nilai yang lebih kecil antara f1 atau 10 yang akan diplot.
+
+#### Filters:
+
+**Start/End Time** – batas bawah dan atas filter tanggal/waktu. **Mag Min/Max** – batas bawah dan atas filter magnitudo. **Trig Min/Max** – batas bawah dan atas filter jumlah pemicu (# triggers).
+
+**Polygon File** – nama file yang berisi filter poligon. File ini harus berformat *.pnt. Untuk membantu membuat file ini, fungsi **Plane** memungkinkan Anda mengatur UDCS (sistem koordinat yang ditentukan pengguna) ke bidang terbaik (best fit).
+
+**Offset Z-/Z+** – batas bawah dan atas offset Z dari filter Polygon.
+
+#### Point Plotting Options:
+
+**Filled** – titik diisi dengan warna yang ditentukan, warna kontur, dan/atau diberi bayangan. **Contoured Colours** – warna isian disesuaikan menurut magnitudo yang ditentukan dari **Plot Equation** .
+
+- **Dark** – warna isian diberi bayangan sehingga tampak seperti bola dengan bayangan sumber cahaya, menggunakan skema warna gelap yang pekat.
+
+- **Light** – warna isian diberi bayangan sehingga tampak seperti bola dengan bayangan sumber cahaya, menggunakan skema warna cerah yang mengilap.
+
+**Outlined** – titik diberi garis tepi dengan warna yang ditentukan atau warna kontur.
+
+**Contoured Outline** – titik digambar dengan warna kontur yang disesuaikan menurut magnitudo yang ditentukan dari **Plot Equation** .
+
+**Contour Plane** – mengaktifkan atau menonaktifkan tampilan bidang kontur (lihat **Plane** ).
+
+**Fixed Radius** – titik akan diplot sebagai bola dengan jari-jari sesuai parameter **Radius:** yang ditentukan.
+
+**Magnitude Scaled Radius** – titik akan diplot sebagai bola dengan jari-jari yang diskalakan menurut magnitudo (ditentukan dari **Magnitude Equation** ) sedemikian rupa sehingga jika magnitudo kurang dari minimum rentang kontur, bola digambar dengan jari-jari Min yang ditentukan oleh parameter **Radius:** . Jika magnitudo melebihi maksimum rentang kontur, bola digambar dengan jari-jari Max yang ditentukan oleh parameter **Radius:** .
+
+#### Other:
+
+- **Persist** – jika dicentang, titik akan diplot ulang setiap kali model diubah orientasinya, digeser, atau di-zoom. Karena proses ini dapat memakan waktu untuk model besar, opsi ini tidak selalu diinginkan.
+
+**Translucent** - menggambar titik sebagai bola tembus pandang.
+
+**Min Contour** - jika tidak dicentang, kontur di bawah batas minimum rentang kontur tidak digambar. Opsi ini berguna untuk menampilkan kontur ketika hanya bagian atas rentang kontur yang penting.
+
+**Max Contour** - jika tidak dicentang, kontur di atas batas maksimum rentang kontur tidak digambar. Opsi ini
+
+berguna untuk menampilkan kontur ketika hanya bagian bawah rentang kontur yang penting. **Make Point** - menambahkan titik baru.
+
+**Plane** – memungkinkan pengaturan bidang kontur.
+
+**Range** – menentukan nilai minimum, maksimum, dan interval untuk penskalaan jari-jari dan pembuatan kontur.
+
+Plot membuat ulang plot. Tombol ini dapat ditempatkan pada View Toolbar (Tools > View Toolbar Configure) atau Contour Toolbar (Tools > Contour Toolbar Configure).

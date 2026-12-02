@@ -1,0 +1,59 @@
+---
+title: "Mendefinisikan bidang sesar dan zona penambangan tabular"
+---
+
+![Figure from page 52](/images/page-52-img-7.png)
+
+Model dapat dibangun dari tambalan permukaan individual. Tambalan ini didefinisikan oleh poligon bersisi 3 atau 4 yang tidak harus planar. Sudut-sudutnya dapat dimasukkan dalam orientasi searah jarum jam maupun berlawanan arah jarum jam. Sudut mana pun dapat diulang untuk mendefinisikan bentuk bersisi 3 dan baji.
+
+#### CAD > Build > DD Loop
+
+Bentuk-bentuk ini dapat dibuat menggunakan fungsi CAD bawaan Map3D atau diimpor dari paket CAD lain dalam format:
+
+- Format AutoCAD-DXF. Ini adalah file pertukaran gambar yang populer dengan ekstensi ".DXF".
+
+- Format file titik, yaitu file data ASCII universal dengan ekstensi ".PNT".
+
+![Figure from page 53](/images/page-53-img-1.png)
+
+Berbeda dengan program analisis lain (metode elemen batas isoparametrik serta metode elemen hingga atau beda hingga), pelat-pelat ini tidak harus berbagi titik sudut yang sama. Pengguna bebas mendefinisikan elemen dengan pembagian di tengah sisinya, asalkan tidak ada celah.
+
+Bidang sesar dan penambangan tabular dibangun dengan prinsip yang sama seperti model bertipe galian biasa. Fitur-fitur ini cukup ditentukan bersama galian lain dan beberapa zona material, serta dapat digunakan secara bersamaan dengan semua fitur Map3D lainnya.
+
+![Figure from page 53](/images/page-53-img-4.png)
+
+Bidang sesar dan zona penambangan tabular didefinisikan menggunakan elemen diskontinuitas perpindahan. Elemen ini hanya dapat ditentukan dalam bentuk definisi pelat. Keempat sudut pelat menentukan ujung-ujung diskontinuitas perpindahan. Diskontinuitas perpindahan dapat memotong galian di lokasi mana pun, karena Map3D membangun perpotongan tepi secara internal.
+
+Seperti pada bagian di atas, satu-satunya pertimbangan yang harus dipatuhi secara ketat saat mendefinisikan bidang sesar adalah konvensi bahwa nomor material yang lebih tinggi diprioritaskan daripada nomor material yang lebih rendah. Saat mempertimbangkan perpotongan dua fitur berbeda, seperti sesar dengan retas, fitur yang diberi nomor material lebih tinggi akan menerus menembus fitur lainnya.
+
+Satu hal yang perlu diperhatikan saat menggunakan pemodelan nonlinear (baik slip sesar maupun leleh umum di Map3D Non-Linear) adalah bahwa tegangan medan jauh tidak boleh melebihi kekuatan. Jika tegangan medan jauh melebihi kekuatan massa batuan, massa batuan itu sendiri akan tidak stabil. Meskipun hal ini mungkin dapat diterima dalam beberapa masalah rayapan, umumnya hal ini tidak dapat diterima, dan solusi kondisi tunak (yaitu tanpa rayapan) tidak mungkin diperoleh.
+
+![Figure from page 54](/images/page-54-img-4.png)
+
+Keterbatasan ini lebih serius saat mensimulasikan sesar. Setiap sesar dapat berada pada atau sangat dekat dengan keseimbangan statis (yaitu tegangan sama dengan kekuatan) terhadap keadaan tegangan medan jauh. Untuk sesar lemah pada rasio tegangan tinggi, tegangan utama harus berorientasi hampir tegak lurus atau sejajar dengan bidang sesar. Jika tidak, sesar akan tidak stabil dan tergelincir bahkan tanpa penambangan. Kondisi ini umumnya tidak dapat diterima karena solusi kondisi tunak (yaitu tanpa rayapan) tidak mungkin diperoleh.
+
+Untuk kasus ketika s1 berorientasi pada sudut J dari bidang sesar, tegangan geser dan tegangan normal yang bekerja pada sesar dinyatakan oleh
+
+ts = ( s1 - s2 ) sin(J) cos(J)
+
+sn = s1 sin² (J) +  s2 cos² (J)
+
+Dengan mensubstitusikan nilai-nilai ini ke dalam hubungan kekuatan geser
+
+|ts| = Cohesion + sn tan(j)
+
+dapat diperoleh bahwa keadaan tegangan harus memenuhi
+
+|( s1 - s2 ) sin(J) cos(J)| = Cohesion + [ s1 sin² (J) +  s2 cos² (J) ] tan(j)
+
+Sebagai contoh, dengan
+
+s1 = 32 MPa s2 = 16 MPa Cohesion = 0 j = 10°
+
+maka J harus kurang dari 11° atau berada di antara 69° dan 90°.
+
+Dengan
+
+s1 = 60 MPa s2 = 16 MPa Cohesion = 0 j = 30°
+
+maka J harus kurang dari 15° atau berada di antara 45° dan 90°.

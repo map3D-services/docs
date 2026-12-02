@@ -1,0 +1,201 @@
+---
+title: "Material > Quadratic-Backfill pada Bidang DD"
+---
+
+Material Quadratic-Backfill dapat digunakan untuk menggambarkan respons non-linear pada bidang DD, baik di Map3D Fault-Slip, Map3D Non-Linear, maupun Map3D Visco-Plastic.
+
+![Figure from page 578](/images/page-578-img-6.png)
+
+Material Name - menentukan nama deskriptif untuk material.
+
+Material # - menentukan nomor material.
+
+- Material #1 dicadangkan untuk material induk (host).
+
+- Nomor material lainnya digunakan untuk mendefinisikan zona material alternatif, seperti bijih, lempung sesar, timbunan kembali, dan sebagainya.
+
+Material Type - menentukan tipe material (Mohr-Coulomb, Hoek-Brown, Drucker-Prager, Fault-Gouge, Hyperbolic-Backfill, Quadratic-Backfill, Equilibrated-Gouge, Yielding-Pillar atau none).
+
+- Quadratic-Backfill - mendefinisikan selubung keruntuhan sebagai garis lurus, sama seperti Mohr-Coulomb pada bidang DD tetapi tanpa _UCS_ .
+
+- Kekuatan didefinisikan dalam bentuk tegangan geser dan tegangan normal pada bidang sebagai berikut:
+
+![Figure from page 579](/images/page-579-img-1.png)
+
+- Tension Cutoff dan Cohesion dinyatakan dalam satuan tegangan (MPa atau psi).
+
+- Sudut gesek dan sudut dilatasi dinyatakan dalam derajat.
+
+- Kohesi dan sudut gesek menentukan respons geser.
+
+- Batas tarik (tension cutoff) menentukan respons pada arah tegak lurus bidang geser.
+
+- Nilai puncak parameter ini digunakan hingga terjadi keruntuhan.
+
+- Setelah luluh, nilai residual digunakan untuk memberikan respons pelunakan regangan.
+
+- Nilai residual diabaikan dalam analisis elastis.
+
+- Jika tekanan fluida ditentukan sebagai bagian dari Stress State, tegangan normal efektif (sn-p) digunakan (di sini p adalah tekanan fluida).
+
+B, et - untuk bidang DD, kriteria Backfill-Hyperbolic mendefinisikan respons normal hiperbolik sebagai berikut:
+
+**Quadratic-Backfill pada bidang DD**
+
+![Figure from page 579](/images/page-579-img-12.png)
+
+- Tegangan normal bervariasi menurut hubungan hiperbolik.
+
+- Saat regangan mendekati nilai _B_, tegangan normal dengan cepat menjadi tak terhingga sehingga membatasi besar perpindahan normal (penutupan) yang dapat terjadi.
+
+Normal and Shear Modulus - menentukan modulus dalam satuan tegangan (MPa atau psi).
+
+- Respons normal didefinisikan di atas. _N_ menyatakan nilai tegangan normal (untuk s<sup>f</sup> =0) pada en=(e<sup>t</sup> -½)+v( _B-_ e<sup>t</sup> +¼).
+
+- Tegangan geser yang bekerja pada permukaan elemen berhubungan dengan bagian elastis dari perpindahan geser (ride) melalui modulus geser, seperti pada model Fault-Gouge.
+
+Standard Deviation - menentukan standar deviasi dalam satuan tegangan (MPa atau psi).
+
+- Parameter ini menggambarkan ketidakpastian pada parameter kekuatan.
+
+- Parameter ini hanya digunakan untuk memplot probabilitas keruntuhan geser Plot > Strength Factors > InPlane Probability N-distribution.
+
+Viscous Modulus ( _Gn_ dan _Gs_ ) - Parameter ini hanya digunakan dalam analisis non-linear (blok 3D FF di Map3D Non-Linear dan bidang DD di Map3D Fault-Slip).
+
+- Modulus viskos menggambarkan respons rayapan, dengan resistansi rayapan ditentukan sebagai koefisien rayapan _C_ dikalikan laju regangan plastis. Perhatikan bahwa pengguna harus memilih koefisien rayapan _C_ dan ukuran langkah waktu D _t_, lalu menentukan hasil bagi keduanya sebagai modulus viskos _G_ .
+
+- _Gn_ tidak digunakan dalam model hiperbolik.
+
+- Tentukan modulus viskos dalam satuan tegangan (MPa atau psi).
+
+Expansion Coefficient dan Conductivity hanya digunakan dalam Map3D Thermal-Fluid Flow.
+
+- Map3D Thermal-Fluid Flow dapat digunakan untuk menyelesaikan secara simultan aliran panas/fluida kondisi tunak yang digabungkan dengan analisis tegangan.
+
+Elastic only - jika dicentang, material ini hanya merespons secara elastis, yaitu parameter kekuatan tidak akan digunakan.
+
+- Opsi ini dapat digunakan untuk mendefinisikan zona dengan sifat elastis dan/atau kondisi tegangan awal yang berbeda. Contohnya retas yang kaku, zona bijih yang lunak, timbunan kembali, atau elemen penyangga.
+
+Elasto-Plastic - jika dicentang, material ini akan merespons secara elasto-visko-plastis, yaitu parameter kekuatan akan digunakan sebagai aturan aliran.
+
+- Opsi ini dapat digunakan untuk mendefinisikan zona dengan sifat elastis maupun parameter kekuatan yang berbeda.
+
+- Perhatikan bahwa di Map3D Fault-Slip, hanya elemen DD (yaitu lempung sesar) yang diizinkan merespons secara non-linear.
+
+- Di Map3D Non-Linear, massa batuan 3D juga dapat luluh secara plastis.
+
+Inactive - jika dicentang, material ini tidak akan digunakan dalam analisis tegangan sehingga tidak memengaruhi tegangan, regangan, atau perpindahan yang diprediksi.
+
+- Opsi ini dapat digunakan untuk mendefinisikan zona dengan parameter kekuatan berbeda yang digunakan saat membuat kontur faktor kekuatan.
+
+User Defined - memungkinkan penentuan parameter yang ditentukan pengguna untuk digunakan dalam pengonturan.
+
+- Parameter yang berbeda didefinisikan untuk setiap nomor material.
+
+Plot > Stress > User
+
+   - Parameter ini digunakan dengan
+
+- Opsi ini dapat digunakan untuk mendefinisikan zona dengan parameter kekuatan berbeda yang digunakan saat membuat kontur faktor kekuatan.
+
+Dump to File - memungkinkan Anda menyimpan (dump) semua data properti material ke file untuk dilihat di Notepad atau Excel.
+
+Copy from material - memungkinkan Anda menyalin properti material dari satu nomor material ke nomor material lain. Semua properti, termasuk stress state, ikut disalin.
+
+Stress State - menentukan kondisi tegangan awal (medan jauh) untuk material.
+
+- Sebagian besar material dimasukkan ke dalam blok dengan kondisi tegangan (medan jauh) yang sama.
+
+- Material seperti penyangga (props) atau timbunan kembali ditempatkan pada tegangan awal mendekati nol.
+
+Tegangan berlebih dapat disajikan dengan beberapa cara, antara lain:
+
+Plot > Strength Factors > dTip In-Plane excess shear stress
+
+Plot > Strength Factors > dTub Ubiquitous-plane excess shear stress
+
+Plot > Strength Factors > SF-ip Strength/Stress
+
+Plot > Strength Factors > SF-ub Strength/Stress
+
+Sebaliknya, pada analisis non-linear tegangan tidak pernah dapat melebihi kekuatan kecuali jika digunakan rayapan (pada kasus terakhir ini, rayapan viskos dapat menghasilkan kondisi tegangan di atas kriteria keruntuhan sehingga menunjukkan tidak adanya keseimbangan statis). Oleh karena itu, pada analisis non-linear, regangan plastis atau laju regangan plastis yang diprediksi model biasanya langsung ditinjau sebagai indikator kerusakan.
+
+Pada bidang DD, regangan elastis ditentukan dari tegangan melalui
+
+ts = t<sup>f</sup> + _Shear Modulus_ eselastic
+
+sn = s<sup>f</sup> + _Normal Modulus_ (enelastic- et )2/( _B_ - enelastic)
+
+dengan _Shear Modulus_ dan _Normal Modulus_ masing-masing menyatakan modulus elastis material lempung sesar pada arah geser dan normal, serta tf dan sf menyatakan kondisi tegangan awal pada arah geser dan normal, dan
+
+> elastic / _Thickness_ eselastic =  ds
+
+> elastic / _Thickness_ enelastic =  dn
+
+dengan dselastic dan dnelastic masing-masing menyatakan komponen elastis perpindahan geser (ride) dan perpindahan normal (penutupan), serta _Thickness_ menyatakan ketebalan bidang DD (yaitu lempung sesar, lebar seam, lebar penambangan, atau tinggi pilar). Ketebalan bidang DD diatur menggunakan
+
+CAD > Build > DDLoop
+
+dan dapat dimodifikasi menggunakan
+
+CAD > Edit > Entity Properties
+
+Pada elemen DD, jika tegangan geser melampaui kekuatan, regangan plastis dapat ditentukan dengan membatasi tegangan
+
+ts - ts° - _C_ Desplastic /D _t_ = _Cohesion_ + tan(j) ( sn - sn° - _C_ Denplastic /D _t_ )
+
+dengan
+
+ts° = _Shear Modulus_ esplastic sn° = _Normal Modulus_ enplastic
+
+Regangan plastis terakumulasi e<sup>plastic</sup> ditentukan sebagai jumlah pertambahan rayapan plastis De<sup>plastic</sup> untuk semua langkah rayapan.
+
+Jika tegangan normal turun di bawah batas tarik (tension cutoff), regangan plastis dapat ditentukan dengan membatasi tegangan
+
+sn - sn° - _C_ Denplastic /D _t_ = _To_
+
+Pada kasus keruntuhan geser, regangan normal plastis juga dapat memiliki komponen dilatasi
+
+plastic enplastic = tan( _dilation angle_ ) es
+
+Regangan total sama dengan jumlah bagian elastis dan bagian plastis.
+
+Respons rayapan disimulasikan menggunakan model rayapan linear (Bingham).
+
+![Figure from page 556](/images/page-556-img-3.png)
+
+Pada setiap langkah rayapan, kondisi tegangan pada semua elemen yang luluh (elemen yang tegangannya melampaui kekuatan) dihitung sebagai kekuatan ditambah resistansi rayapan
+
+_Strength_ + _C_ Denplastic /D _t_
+
+_C_ = _G_ D _t_
+
+dengan resistansi rayapan ditentukan sebagai koefisien rayapan _C_ dikalikan laju regangan plastis. Perhatikan bahwa pengguna harus memilih koefisien rayapan _C_ dan ukuran langkah waktu D _t_, lalu menentukan hasil bagi keduanya sebagai modulus viskos _G_ . Resistansi rayapan dapat digunakan hanya sebagai teknik untuk meredam deformasi non-linear atau untuk simulasi rayapan bergantung waktu yang sebenarnya
+
+Analysis > Options > Creep
+
+Regangan, perpindahan geser (ride), dan perpindahan normal (penutupan) dapat disajikan dengan beberapa cara, antara lain:
+
+Plot > Surface > Value > Elastic Plot > Surface > Value > Plastic Plot > Surface > Value > Total
+
+Plot > Strain > E1 - Major principal strain
+
+Plot > Surface > Es Shear Strain
+
+Plot > Surface > En Normal Strain Plot > Surface > ds Shear Displacement (Ride)
+
+Plot > Surface > dn Normal Displacement (Closure)
+
+Yang juga menarik adalah pertambahan rayapan plastis Deplastic, yaitu kontribusi elemen viskos terhadap resistansi geser
+
+Dts   = _C_ Desplastic /D _t_
+
+Plot > Surface > dEs Incremental Shear Strain
+
+Plot > Surface > dTs Excess Shear Stress
+
+Topik Terkait:
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes

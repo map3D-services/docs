@@ -1,0 +1,1275 @@
+---
+title: "Edit"
+---
+
+## 5.5.4.1 Properti entitas
+
+Mengedit tipe blok, warna, urutan penambangan, dan sebagainya.
+
+Rutin ini dapat dijalankan dengan mengklik tombolnya atau cukup dengan mengklik kanan pada entitas mana pun. Saat Anda menjalankan rutin ini, Anda akan diminta terlebih dahulu untuk membuat daftar entitas yang ingin Anda edit
+
+![Figure from page 406](/images/page-406-img-14.png)
+
+- Jika Tools > Shift-key Selection dicentang, Anda harus menahan tombol Shift untuk melakukan pemilihan ganda.
+
+- Secara default, entitas yang dipilih ditambahkan ke daftar, tetapi jika tombol Ctrl ditahan, entitas yang dipilih akan dihapus dari daftar.
+
+- Sambil menahan tombol Shift atau Ctrl, Anda dapat menyeret untuk membuka jendela silang (crossing window).
+
+- Penggunaan bilah alat ini dijelaskan secara rinci dalam Membuat Daftar Entitas untuk Diedit
+
+- Menekan tombol spasi akan otomatis mengaktifkan fungsi edit yang terakhir digunakan.
+
+- Menahan tombol Alt saat mengklik kanan akan otomatis mengulang fungsi edit yang terakhir digunakan.
+
+Setelah memilih entitas yang diinginkan, Anda dapat mengklik salah satu tombol edit:
+
+CAD > Edit > Entity Properties Mengedit tipe blok, warna, urutan penambangan, CAD > Edit > Erase Entities Menghapus entitas terpilih, CAD > Edit > Move Entities Memindahkan entitas terpilih, CAD > Edit > Copy Entities Menyalin entitas terpilih, CAD > Edit > Scale Entities Menskalakan entitas terpilih, CAD > Edit > Rotate Azimuth Memutar azimut entitas terpilih, CAD > Edit > Rotate Dip Memutar kemiringan (dip) entitas terpilih,
+
+CAD > Edit > Dump to File Membuang (dump) entitas terpilih ke file,
+
+CAD > Edit > Group Mengelompokkan entitas terpilih menjadi satu blok,
+
+- klik ganda pada verteks mana pun untuk menjalankan fungsi yang disorot,
+
+- klik kanan untuk melihat daftar opsi.
+
+Jika ada kolom pada kotak dialog yang berisi "Variable", itu berarti sebagian blok yang Anda pilih memiliki properti yang berbeda untuk kolom tersebut. Jika Anda ingin membiarkan properti ini apa adanya (yaitu berbeda untuk setiap blok), biarkan kolom tetap "Variable". Jika Anda ingin mengubah nilai kolom tersebut untuk semua blok terpilih, masukkan nilai yang diinginkan.
+
+![Figure from page 407](/images/page-407-img-6.png)
+
+Block Volume - Jika Anda memilih semua blok FF, volume gabungan total blok akan ditampilkan. Jika Anda memilih semua blok FF, volume gabungan total blok akan ditampilkan.
+
+DDPlane Area - Jika Anda memilih semua blok DD, menampilkan luas gabungan semua DDPlane yang termasuk dalam DDLoop.
+
+Block Name - menentukan nama deskriptif untuk blok.
+
+Element Type - menentukan tipe elemen batas yang akan digunakan untuk blok.
+
+- Displacement Discontinuity - elemen tipe DD sebaiknya digunakan untuk galian penambangan tabular, rekahan, dan bidang sesar.
+
+- Fictitious Force - elemen tipe FF sebaiknya digunakan untuk fitur tiga dimensi seperti galian, zona material alternatif, stope yang ditimbun kembali, dan sebagainya.
+
+- Elemen Inactive dapat digunakan untuk menampilkan fitur yang disertakan hanya untuk keperluan visualisasi dan tidak digunakan dalam analisis tegangan yang sebenarnya.
+
+- Perhatikan bahwa elemen tipe DD dapat diubah menjadi GPlane.
+
+Block Colour - menentukan nomor warna yang akan digunakan untuk menampilkan blok.
+
+- Menentukan nomor warna yang akan ditetapkan pada setiap tombol. Tersedia total 10 warna untuk tampilan. Warna-warna ini masing-masing bernomor
+
+- 1 sampai 10,
+
+11 sampai 20,
+
+21 sampai 30, dan seterusnya,
+
+- sehingga warna yang sama ditampilkan untuk nomor 1, 11, 21...,
+
+- 2, 22, 32...,
+
+- 3, 23, 33..., dan seterusnya.
+
+Fixed Element Width - menentukan lebar elemen yang ditentukan pengguna.
+
+- Parameter ini dapat digunakan untuk memaksakan diskretisasi seragam pada entitas terpilih. Berhati-hatilah secara ekstrem saat menentukan nilai ini karena nilai yang kecil dapat dengan mudah menyebabkan ukuran masalah yang sangat besar.
+
+- Pada umumnya opsi ini sebaiknya tidak digunakan (tidak dicentang) dan diskretisasi diserahkan kepada parameter _AL_ dan _AG_. Kedua parameter tersebut akan memusatkan elemen hanya pada lokasi yang hasil analisisnya diminta sehingga penggunaan elemen optimal dan ukuran masalah minimal. Untuk pembahasan lebih lanjut, lihat
+
+CAD > Properties Control Parameters
+
+- Parameter ini juga dapat digunakan untuk menghindari pembuatan permukaan dengan sisi yang lebih besar dari nilai ini selama analisis perpotongan. Setiap permukaan yang panjang sisinya melebihi dimensi ini tidak akan di-collapse
+
+#### Analysis > Options > Collapse
+
+- Selama proses diskretisasi, setiap permukaan yang panjang sisinya melebihi dimensi ini akan dibagi lagi agar tidak ada permukaan dengan sisi yang lebih besar dari nilai ini.
+
+- Untuk contoh penggunaan parameter ini, lihat Contoh Penambangan Tabular
+
+Matl_Code LERD/MStep - menentukan kode material yang akan disubstitusikan ke dalam blok untuk perhitungan LERD/LSS.
+
+Kotak pertama untuk kode material.
+
+Kotak kedua untuk menentukan nomor tahap penambangan saat perhitungan dilakukan. Jika kotak ini dikosongkan, perhitungan LERD akan dilakukan untuk semua tahap.
+
+#### Analysis > Options > LERD/LSS.
+
+DDPlane Thickness - menentukan ketebalan material yang disisipkan ke dalam elemen DD (yaitu lempung sesar, lebar lapisan, lebar penambangan, atau tinggi pilar).
+
+- Perpindahan normal (closure) fitur saat terisi akan dibatasi hingga ketebalan ini. Selain itu, perpindahan normal (closure) dan perpindahan geser (ride) dibagi dengan ketebalan untuk menentukan regangan yang terjadi pada material pengisi
+
+Mohr-Coulomb dalam bidang DD
+
+Fault-Gouge dalam bidang DD Backfill-Hyperbolic dalam bidang DD
+
+- Parameter ini harus ditentukan dalam satuan yang sama dengan satuan yang digunakan untuk menentukan posisi koordinat (misalnya meter atau kaki).
+
+Mining Step n - menentukan kode material yang akan digunakan untuk blok ini pada tahap penambangan n.
+
+- Pada contoh di atas, blok belum ada pada tahap 1, diisi material #2 (Ore) pada tahap 2, digali pada tahap 3 (kode material 0 berarti digali), dan akhirnya pada tahap 4 diisi material #5 (timbunan kembali).
+
+- Jika Anda menggunakan nomor material positif, material ditempatkan ke dalam blok pada keadaan tegangan awal yang ditentukan, lalu dibiarkan berdeformasi sesuai properti elastis/plastis yang Anda tetapkan untuk nomor material tersebut.
+
+- Jika Anda menggunakan nomor material negatif, material ditempatkan ke dalam blok pada keadaan tegangan awal yang ditentukan, tetapi keadaan tegangan dipertahankan pada nilai tersebut terlepas dari deformasi yang terjadi, sehingga menjadi kondisi batas tegangan.
+
+Extrude DD into FF blocks - memungkinkan Anda mengekstrusi bidang DD menjadi blok FF. Anda akan diminta memasukkan vektor ekstrusi
+
+More Steps - memungkinkan penentuan tahap penambangan tambahan.
+
+Clear All Steps - menghapus semua tahap penambangan (1-100).
+
+Copy From… - memungkinkan Anda memilih blok lain untuk menyalin properti entitasnya.
+
+OK - menyelesaikan pengeditan blok dan memodifikasi semua properti yang telah diubah.
+
+Cancel - membatalkan pengeditan blok.
+
+Setelah menyelesaikan operasi edit apa pun, Anda memiliki satu kesempatan untuk membatalkan modifikasi dengan memilih
+
+#### Undo
+
+Anda juga dapat memulihkan himpunan pilihan yang sama dan memodifikasi kumpulan entitas yang sama lagi dengan memilih
+
+#### Redo
+
+Blok DD dapat diekstrusi menjadi blok FF 3D hanya dengan mengubah tipe elemen dari Displacement Discontinuity menjadi Fictitious Force.
+
+![Figure from page 409](/images/page-409-img-18.png)
+
+Dalam kasus ini sudut 1 sampai 4 mendefinisikan dasar blok. Bagian atas dan sisi-sisinya dibuat secara otomatis selama proses ekstrusi. Blok FF dapat dikolaps menjadi bidang DD dengan mengubah tipe elemen dari Fictitious Force menjadi Displacement Discontinuity. Dalam kasus ini dasar blok (sisi yang didefinisikan oleh sudut 1, 2, 3 dan 4) akan menjadi bidang DD dan sisi-sisi blok lainnya akan dibuang.
+
+Perhatikan bahwa blok bervolume nol dapat dibuat, misalnya dengan menentukan vektor offset sepanjang nol. Hal ini memungkinkan pengguna membuat permukaan FF individual jika diinginkan. Meskipun diperbolehkan, hal ini tidak disarankan karena dapat menghasilkan volume yang tidak tertutup.
+
+Catatan
+
+Nomor warna yang berbeda sebaiknya digunakan untuk mewakili pengelompokan logis blok (misalnya untuk level, seksi, atau unit penambangan logis yang berbeda seperti pengembangan (development), stoping, dan sebagainya). Warna-warna ini dapat ditentukan pengguna
+
+#### Tools > Custom Colours
+
+Semua blok dengan nomor warna yang sama akan digabungkan secara otomatis oleh Map3D menjadi satu bentuk kompleks.
+
+Karena tampilan nomor warna blok tertentu mudah diaktifkan dan dinonaktifkan
+
+#### View > Hide Block Colours
+
+Hal ini menyediakan cara yang efisien untuk bekerja dengan data model yang kompleks.
+
+Anda dapat mengatur waktu klik ganda menggunakan
+
+#### Tools > Double Click Time
+
+Untuk pembahasan aspek pembuatan model, lihat:
+
+#### Pembuatan dan Pengeditan Model
+
+Untuk tutorial pembuatan model, lihat:
+
+Tutorial Pembuatan Model
+
+## 5.5.4.2 Hapus entitas
+
+Menghapus entitas terpilih.
+
+Rutin ini dapat dijalankan dengan mengklik tombolnya atau cukup dengan mengklik kanan pada entitas mana pun. Saat Anda menjalankan rutin ini, Anda akan diminta terlebih dahulu untuk membuat daftar entitas yang ingin Anda edit
+
+![Figure from page 410](/images/page-410-img-17.png)
+
+- Jika Tools > Shift-key Selection dicentang, Anda harus menahan tombol Shift untuk melakukan pemilihan ganda.
+
+- Secara default, entitas yang dipilih ditambahkan ke daftar, tetapi jika tombol Ctrl ditahan, entitas yang dipilih akan dihapus dari daftar.
+
+- Sambil menahan tombol Shift atau Ctrl, Anda dapat menyeret untuk membuka jendela silang (crossing window).
+
+- Penggunaan bilah alat ini dijelaskan secara rinci dalam Membuat Daftar Entitas untuk Diedit
+
+- Menekan tombol spasi akan otomatis mengaktifkan fungsi edit yang terakhir digunakan.
+
+- Menahan tombol Alt saat mengklik kanan akan otomatis mengulang fungsi edit yang terakhir digunakan.
+
+Setelah memilih entitas yang diinginkan, Anda dapat mengklik salah satu tombol edit:
+
+CAD > Edit > Entity Properties Mengedit tipe blok, warna, urutan penambangan, CAD > Edit > Erase Entities Menghapus entitas terpilih, CAD > Edit > Move Entities Memindahkan entitas terpilih, CAD > Edit > Copy Entities Menyalin entitas terpilih,
+
+CAD > Edit > Scale Entities Menskalakan entitas terpilih,
+
+CAD > Edit > Rotate Azimuth Memutar azimut entitas terpilih, CAD > Edit > Rotate Dip Memutar kemiringan (dip) entitas terpilih, CAD > Edit > Dump to File Membuang (dump) entitas terpilih ke file,
+
+CAD > Edit > Group Mengelompokkan entitas terpilih menjadi satu blok,
+
+- klik ganda pada verteks mana pun untuk menjalankan fungsi yang disorot,
+
+- klik kanan untuk melihat daftar opsi.
+
+Setelah menyelesaikan operasi edit apa pun, Anda memiliki satu kesempatan untuk membatalkan modifikasi dengan memilih
+
+#### Undo
+
+Anda juga dapat memulihkan himpunan pilihan yang sama dan memodifikasi kumpulan entitas yang sama lagi dengan memilih
+
+#### Redo
+
+Anda dapat mengatur waktu klik ganda menggunakan
+
+Tools > Double Click Time
+
+## 5.5.4.3 Pindahkan entitas
+
+Memindahkan entitas terpilih.
+
+Rutin ini dapat dijalankan dengan mengklik tombolnya atau cukup dengan mengklik kanan pada entitas mana pun. Saat Anda menjalankan rutin ini, Anda akan diminta terlebih dahulu untuk membuat daftar entitas yang ingin Anda edit
+
+![Figure from page 411](/images/page-411-img-22.png)
+
+- Jika Tools > Shift-key Selection dicentang, Anda harus menahan tombol Shift untuk melakukan pemilihan ganda.
+
+- Secara default, entitas yang dipilih ditambahkan ke daftar, tetapi jika tombol Ctrl ditahan, entitas yang dipilih akan dihapus dari daftar.
+
+- Sambil menahan tombol Shift atau Ctrl, Anda dapat menyeret untuk membuka jendela silang (crossing window).
+
+- Penggunaan bilah alat ini dijelaskan secara rinci dalam Membuat Daftar Entitas untuk Diedit
+
+- Menekan tombol spasi akan otomatis mengaktifkan fungsi edit yang terakhir digunakan.
+
+- Menahan tombol Alt saat mengklik kanan akan otomatis mengulang fungsi edit yang terakhir digunakan.
+
+Setelah memilih entitas yang diinginkan, Anda dapat mengklik salah satu tombol edit:
+
+CAD > Edit > Entity Properties Mengedit tipe blok, warna, urutan penambangan, CAD > Edit > Erase Entities Menghapus entitas terpilih, CAD > Edit > Move Entities Memindahkan entitas terpilih, CAD > Edit > Copy Entities Menyalin entitas terpilih,
+
+CAD > Edit > Scale Entities Menskalakan entitas terpilih, CAD > Edit > Rotate Azimuth Memutar azimut entitas terpilih, CAD > Edit > Rotate Dip Memutar kemiringan (dip) entitas terpilih, CAD > Edit > Dump to File Membuang (dump) entitas terpilih ke file, CAD > Edit > Group Mengelompokkan entitas terpilih menjadi satu blok,
+
+- klik ganda pada verteks mana pun untuk menjalankan fungsi yang disorot,
+
+- klik kanan untuk melihat daftar opsi.
+
+![Figure from page 412](/images/page-412-img-9.png)
+
+X, Y dan Z – offset menentukan komponen vektor offset. Semua entitas terpilih akan dipindahkan sejauh nilai ini.
+
+Pick - mengaktifkan garis silang kursor sehingga vektor offset dapat dipilih secara interaktif dari model. Untuk itu Anda harus memilih dua titik guna mendefinisikan vektor ini.
+
+Length, Plunge dan Direction - menentukan komponen vektor offset. Semua entitas terpilih akan dipindahkan sejauh nilai ini.
+
+Norm - mengaktifkan kursor sehingga permukaan dapat dipilih secara interaktif agar vektor offset tegak lurus terhadapnya.
+
+Untuk membantu pemilihan titik dari model secara visual, semua fungsi snap tersedia.
+
+#### CAD > Snap
+
+Setelah dipilih, komponen vektor offset ditampilkan pada kotak dialog.
+
+Edit - menyelesaikan pengeditan dan memanggil pengeditan properti entitas untuk blok terpilih.
+
+OK - menyelesaikan pengeditan vektor offset dan memindahkan blok terpilih.
+
+Cancel - membatalkan pemindahan entitas.
+
+Setelah menyelesaikan operasi edit apa pun, Anda memiliki satu kesempatan untuk membatalkan modifikasi dengan memilih
+
+#### Undo
+
+Anda juga dapat memulihkan himpunan pilihan yang sama dan memodifikasi kumpulan entitas yang sama lagi dengan memilih
+
+#### Redo
+
+Anda dapat mengatur waktu klik ganda menggunakan
+
+Tools > Double Click Time
+
+## 5.5.4.4 Salin entitas
+
+Menyalin entitas terpilih.
+
+Rutin ini dapat dijalankan dengan mengklik tombolnya atau cukup dengan mengklik kanan pada entitas mana pun. Saat Anda menjalankan rutin ini, Anda akan diminta terlebih dahulu untuk membuat daftar entitas yang ingin Anda edit
+
+![Figure from page 87](/images/page-87-img-12.png)
+
+- Jika Tools > Shift-key Selection dicentang, Anda harus menahan tombol Shift untuk melakukan pemilihan ganda.
+
+- Secara default, entitas yang dipilih ditambahkan ke daftar, tetapi jika tombol Ctrl ditahan, entitas yang dipilih akan dihapus dari daftar.
+
+- Sambil menahan tombol Shift atau Ctrl, Anda dapat menyeret untuk membuka jendela silang (crossing window).
+
+- Penggunaan bilah alat ini dijelaskan secara rinci dalam Membuat Daftar Entitas untuk Diedit
+
+- Menekan tombol spasi akan otomatis mengaktifkan fungsi edit yang terakhir digunakan.
+
+- Menahan tombol Alt saat mengklik kanan akan otomatis mengulang fungsi edit yang terakhir digunakan.
+
+Setelah memilih entitas yang diinginkan, Anda dapat mengklik salah satu tombol edit:
+
+CAD > Edit > Entity Properties Mengedit tipe blok, warna, urutan penambangan, CAD > Edit > Erase Entities Menghapus entitas terpilih, CAD > Edit > Move Entities Memindahkan entitas terpilih, CAD > Edit > Copy Entities Menyalin entitas terpilih, CAD > Edit > Scale Entities Menskalakan entitas terpilih, CAD > Edit > Rotate Azimuth Memutar azimut entitas terpilih, CAD > Edit > Rotate Dip Memutar kemiringan (dip) entitas terpilih, CAD > Edit > Dump to File Membuang (dump) entitas terpilih ke file, CAD > Edit > Group Mengelompokkan entitas terpilih menjadi satu blok,
+
+- klik ganda pada verteks mana pun untuk menjalankan fungsi yang disorot,
+
+- klik kanan untuk melihat daftar opsi.
+
+![Figure from page 414](/images/page-414-img-1.png)
+
+X, Y dan Z – offset menentukan komponen vektor offset. Semua entitas terpilih akan disalin ke lokasi yang ditentukan oleh offset ini.
+
+Pick - mengaktifkan garis silang kursor sehingga vektor offset dapat dipilih secara interaktif dari model. Untuk itu Anda harus memilih dua titik guna mendefinisikan vektor ini.
+
+Length, Plunge dan Direction - menentukan komponen vektor offset. Semua entitas terpilih akan disalin ke lokasi yang ditentukan oleh offset ini.
+
+Norm - mengaktifkan kursor sehingga permukaan dapat dipilih secara interaktif agar vektor offset tegak lurus terhadapnya.
+
+Untuk membantu pemilihan titik dari model secara visual, semua fungsi snap tersedia.
+
+#### CAD > Snap
+
+Setelah dipilih, komponen vektor offset ditampilkan pada kotak dialog.
+
+Edit - menyelesaikan pengeditan dan memanggil pengeditan properti entitas untuk blok terpilih.
+
+OK - menyelesaikan pengeditan vektor offset dan memindahkan blok terpilih.
+
+Cancel - membatalkan pemindahan entitas.
+
+Setelah menyelesaikan operasi edit apa pun, Anda memiliki satu kesempatan untuk membatalkan modifikasi dengan memilih
+
+#### Undo
+
+Anda juga dapat memulihkan himpunan pilihan yang sama dan memodifikasi kumpulan entitas yang sama lagi dengan memilih
+
+#### Redo
+
+Anda dapat mengatur waktu klik ganda menggunakan
+
+Tools > Double Click Time
+
+## 5.5.4.5 Skalakan entitas
+
+Menskalakan entitas terpilih.
+
+Rutin ini dapat dijalankan dengan mengklik tombolnya atau cukup dengan mengklik kanan pada entitas mana pun. Saat Anda menjalankan rutin ini, Anda akan diminta terlebih dahulu untuk membuat daftar entitas yang ingin Anda edit
+
+![Figure from page 415](/images/page-415-img-2.png)
+
+- Jika Tools > Shift-key Selection dicentang, Anda harus menahan tombol Shift untuk melakukan pemilihan ganda.
+
+- Secara default, entitas yang dipilih ditambahkan ke daftar, tetapi jika tombol Ctrl ditahan, entitas yang dipilih akan dihapus dari daftar.
+
+- Sambil menahan tombol Shift atau Ctrl, Anda dapat menyeret untuk membuka jendela silang (crossing window).
+
+- Penggunaan bilah alat ini dijelaskan secara rinci dalam Membuat Daftar Entitas untuk Diedit
+
+- Menekan tombol spasi akan otomatis mengaktifkan fungsi edit yang terakhir digunakan.
+
+- Menahan tombol Alt saat mengklik kanan akan otomatis mengulang fungsi edit yang terakhir digunakan.
+
+Setelah memilih entitas yang diinginkan, Anda dapat mengklik salah satu tombol edit:
+
+CAD > Edit > Entity Properties Mengedit tipe blok, warna, urutan penambangan, CAD > Edit > Erase Entities Menghapus entitas terpilih, CAD > Edit > Move Entities Memindahkan entitas terpilih, CAD > Edit > Copy Entities Menyalin entitas terpilih, CAD > Edit > Scale Entities Menskalakan entitas terpilih,
+
+CAD > Edit > Rotate Azimuth Memutar azimut entitas terpilih, CAD > Edit > Rotate Dip Memutar kemiringan (dip) entitas terpilih, CAD > Edit > Dump to File Membuang (dump) entitas terpilih ke file, CAD > Edit > Group Mengelompokkan entitas terpilih menjadi satu blok,
+
+- klik ganda pada verteks mana pun untuk menjalankan fungsi yang disorot,
+
+- klik kanan untuk melihat daftar opsi.
+
+![Figure from page 415](/images/page-415-img-23.png)
+
+X, Y dan Z – koordinat menentukan koordinat pusat penskalaan. Selama penskalaan, titik ini tetap diam. Semua titik lain akan dipindahkan untuk mencapai skala yang diinginkan.
+
+Pick - mengaktifkan garis silang kursor sehingga pusat penskalaan atau rotasi dapat dipilih secara interaktif dari model.
+
+Untuk membantu pemilihan titik dari model secara visual, semua fungsi snap tersedia.
+
+CAD > Snap
+
+Setelah dipilih, komponen pusat penskalaan ditampilkan pada kotak dialog.
+
+Centroid - menghitung pusat (sentroid) semua entitas terpilih.
+
+OK - menyelesaikan pengeditan koordinat dan meminta Anda memasukkan faktor skala.
+
+![Figure from page 416](/images/page-416-img-4.png)
+
+X, Y dan Z - scale menentukan besar penskalaan entitas. Pada contoh di bawah, blok diskalakan 1.5 kali pada arah y.
+
+![Figure from page 416](/images/page-416-img-6.png)
+
+Edit - menyelesaikan pengeditan dan memanggil pengeditan properti entitas untuk blok terpilih.
+
+OK - menyelesaikan pengeditan faktor skala dan menskalakan entitas terpilih.
+
+Cancel - membatalkan penskalaan entitas.
+
+Setelah menyelesaikan operasi edit apa pun, Anda memiliki satu kesempatan untuk membatalkan modifikasi dengan memilih
+
+#### Undo
+
+Anda juga dapat memulihkan himpunan pilihan yang sama dan memodifikasi kumpulan entitas yang sama lagi dengan memilih
+
+Redo
+
+Anda dapat mengatur waktu klik ganda menggunakan
+
+Tools > Double Click Time
+
+## 5.5.4.6 Putar azimut
+
+Memutar azimut entitas terpilih.
+
+Rutin ini dapat dijalankan dengan mengklik tombolnya atau cukup dengan mengklik kanan pada entitas mana pun. Saat Anda menjalankan rutin ini, Anda akan diminta terlebih dahulu untuk membuat daftar entitas yang ingin Anda edit
+
+![Figure from page 417](/images/page-417-img-2.png)
+
+- Jika Tools > Shift-key Selection dicentang, Anda harus menahan tombol Shift untuk melakukan pemilihan ganda.
+
+- Secara default, entitas yang dipilih ditambahkan ke daftar, tetapi jika tombol Ctrl ditahan, entitas yang dipilih akan dihapus dari daftar.
+
+- Sambil menahan tombol Shift atau Ctrl, Anda dapat menyeret untuk membuka jendela silang (crossing window).
+
+- Penggunaan bilah alat ini dijelaskan secara rinci dalam Membuat Daftar Entitas untuk Diedit
+
+- Menekan tombol spasi akan otomatis mengaktifkan fungsi edit yang terakhir digunakan.
+
+- Menahan tombol Alt saat mengklik kanan akan otomatis mengulang fungsi edit yang terakhir digunakan.
+
+Setelah memilih entitas yang diinginkan, Anda dapat mengklik salah satu tombol edit:
+
+CAD > Edit > Entity Properties Mengedit tipe blok, warna, urutan penambangan, CAD > Edit > Erase Entities Menghapus entitas terpilih, CAD > Edit > Move Entities Memindahkan entitas terpilih, CAD > Edit > Copy Entities Menyalin entitas terpilih, CAD > Edit > Scale Entities Menskalakan entitas terpilih, CAD > Edit > Rotate Azimuth Memutar azimut entitas terpilih, CAD > Edit > Rotate Dip Memutar kemiringan (dip) entitas terpilih, CAD > Edit > Dump to File Membuang (dump) entitas terpilih ke file, CAD > Edit > Group Mengelompokkan entitas terpilih menjadi satu blok,
+
+- klik ganda pada verteks mana pun untuk menjalankan fungsi yang disorot,
+
+- klik kanan untuk melihat daftar opsi.
+
+![Figure from page 417](/images/page-417-img-22.png)
+
+X, Y dan Z – koordinat menentukan koordinat pusat rotasi.
+
+Pick - mengaktifkan garis silang kursor sehingga pusat penskalaan atau rotasi dapat dipilih secara interaktif dari model.
+
+Untuk membantu pemilihan titik dari model secara visual, semua fungsi snap tersedia.
+
+#### CAD > Snap
+
+Setelah dipilih, komponen pusat penskalaan ditampilkan pada kotak dialog.
+
+Centroid - menghitung pusat (sentroid) semua entitas terpilih.
+
+OK - menyelesaikan pengeditan koordinat dan meminta Anda memasukkan faktor skala.
+
+![Figure from page 418](/images/page-418-img-3.png)
+
+- Azimuth - menentukan sudut (dalam derajat) tempat entitas terpilih akan diputar. · Rotasi terjadi pada bidang X-Y sehingga semua garis vertikal tetap vertikal.
+
+![Figure from page 418](/images/page-418-img-5.png)
+
+Edit - menyelesaikan pengeditan dan memanggil pengeditan properti entitas untuk blok terpilih.
+
+OK - menyelesaikan pengeditan azimut dan memutar entitas terpilih.
+
+Cancel - membatalkan rotasi entitas.
+
+Setelah menyelesaikan operasi edit apa pun, Anda memiliki satu kesempatan untuk membatalkan modifikasi dengan memilih
+
+Undo
+
+Anda juga dapat memulihkan himpunan pilihan yang sama dan memodifikasi kumpulan entitas yang sama lagi dengan memilih
+
+Redo
+
+Anda dapat mengatur waktu klik ganda menggunakan
+
+Tools > Double Click Time
+
+## 5.5.4.7 Putar kemiringan (dip)
+
+Memutar kemiringan (dip) entitas terpilih.
+
+Rutin ini dapat dijalankan dengan mengklik tombolnya atau cukup dengan mengklik kanan pada entitas mana pun. Saat Anda menjalankan rutin ini, Anda akan diminta terlebih dahulu untuk membuat daftar entitas yang ingin Anda edit
+
+![Figure from page 419](/images/page-419-img-2.png)
+
+- Jika Tools > Shift-key Selection dicentang, Anda harus menahan tombol Shift untuk melakukan pemilihan ganda.
+
+- Secara default, entitas yang dipilih ditambahkan ke daftar, tetapi jika tombol Ctrl ditahan, entitas yang dipilih akan dihapus dari daftar.
+
+- Sambil menahan tombol Shift atau Ctrl, Anda dapat menyeret untuk membuka jendela silang (crossing window).
+
+- Penggunaan bilah alat ini dijelaskan secara rinci dalam Membuat Daftar Entitas untuk Diedit
+
+- Menekan tombol spasi akan otomatis mengaktifkan fungsi edit yang terakhir digunakan.
+
+- Menahan tombol Alt saat mengklik kanan akan otomatis mengulang fungsi edit yang terakhir digunakan.
+
+Setelah memilih entitas yang diinginkan, Anda dapat mengklik salah satu tombol edit:
+
+CAD > Edit > Entity Properties Mengedit tipe blok, warna, urutan penambangan, CAD > Edit > Erase Entities Menghapus entitas terpilih, CAD > Edit > Move Entities Memindahkan entitas terpilih, CAD > Edit > Copy Entities Menyalin entitas terpilih, CAD > Edit > Scale Entities Menskalakan entitas terpilih, CAD > Edit > Rotate Azimuth Memutar azimut entitas terpilih, CAD > Edit > Rotate Dip Memutar kemiringan (dip) entitas terpilih,
+
+CAD > Edit > Slice Entities Memotong (slice) entitas terpilih,
+
+CAD > Edit > Dump to File Membuang (dump) entitas terpilih ke file, CAD > Edit > Group Mengelompokkan entitas terpilih menjadi satu blok,
+
+- klik ganda pada verteks mana pun untuk menjalankan fungsi yang disorot,
+
+- klik kanan untuk melihat daftar opsi.
+
+![Figure from page 419](/images/page-419-img-25.png)
+
+X, Y dan Z – koordinat menentukan koordinat pusat rotasi.
+
+Pick - mengaktifkan garis silang kursor sehingga pusat penskalaan atau rotasi dapat dipilih secara interaktif dari model.
+
+Untuk membantu pemilihan titik dari model secara visual, semua fungsi snap tersedia.
+
+#### CAD > Snap
+
+Setelah dipilih, komponen pusat penskalaan ditampilkan pada kotak dialog.
+
+Centroid - menghitung pusat (sentroid) semua entitas terpilih.
+
+OK - menyelesaikan pengeditan koordinat dan meminta Anda memasukkan faktor skala.
+
+![Figure from page 420](/images/page-420-img-4.png)
+
+Dip - menentukan sudut (dalam derajat) tempat entitas terpilih akan diputar.
+
+Dip Direction - menentukan azimut (dalam derajat) tempat kemiringan terjadi. Arah kemiringan (dip direction) tegak lurus 90° terhadap jurus (strike) bidang miring.
+
+![Figure from page 420](/images/page-420-img-7.png)
+
+Edit - menyelesaikan pengeditan dan memanggil pengeditan properti entitas untuk blok terpilih.
+
+OK - menyelesaikan pengeditan dip dan dip direction serta memutar entitas terpilih.
+
+Cancel - membatalkan rotasi entitas.
+
+Setelah menyelesaikan operasi edit apa pun, Anda memiliki satu kesempatan untuk membatalkan modifikasi dengan memilih
+
+#### Undo
+
+Anda juga dapat memulihkan himpunan pilihan yang sama dan memodifikasi kumpulan entitas yang sama lagi dengan memilih
+
+#### Redo
+
+Anda dapat mengatur waktu klik ganda menggunakan
+
+#### Tools > Double Click Time
+
+## 5.5.4.8 Potong (slice) entitas
+
+Memotong (slice) entitas.
+
+Semua entitas dapat dipotong, termasuk blok FF, bidang DD, bidang grid, garis grid, dan garis bantu.
+
+Demo Video Model_Simplification_Using_Slicing
+
+Rutin ini dapat dijalankan dengan mengklik tombolnya atau cukup dengan mengklik kanan pada entitas mana pun. Saat Anda menjalankan rutin ini, Anda akan diminta terlebih dahulu untuk membuat daftar entitas yang ingin Anda edit
+
+![Figure from page 419](/images/page-419-img-2.png)
+
+- Jika Tools > Shift-key Selection dicentang, Anda harus menahan tombol Shift untuk melakukan pemilihan ganda.
+
+- Secara default, entitas yang dipilih ditambahkan ke daftar, tetapi jika tombol Ctrl ditahan, entitas yang dipilih akan dihapus dari daftar.
+
+- Sambil menahan tombol Shift atau Ctrl, Anda dapat menyeret untuk membuka jendela silang (crossing window).
+
+- Penggunaan bilah alat ini dijelaskan secara rinci dalam Membuat Daftar Entitas untuk Diedit
+
+- Menekan tombol spasi akan otomatis mengaktifkan fungsi edit yang terakhir digunakan.
+
+- Menahan tombol Alt saat mengklik kanan akan otomatis mengulang fungsi edit yang terakhir digunakan.
+
+![Figure from page 421](/images/page-421-img-13.png)
+
+X, Y dan Z – koordinat menentukan sebuah titik pada bidang pemotongan.
+
+Pick - mengaktifkan garis silang kursor sehingga titik dapat dipilih secara interaktif.
+
+Dip of Plane, Dip Direction dan Normal - menentukan orientasi bidang pemotongan.
+
+Norm - mengaktifkan kursor sehingga permukaan dapat dipilih secara interaktif agar bidang pemotongan sejajar dengannya. Dip dan dip direction bidang akan diatur tegak lurus terhadap permukaan yang dipilih.
+
+Apply Slice Colour - jika dicentang, opsi ini menentukan nomor warna yang akan ditetapkan pada CLine yang dibuat selama pemotongan; jika tidak, warna objek yang dipotong akan digunakan.
+
+Multiple Slices - menentukan bahwa beberapa irisan dibuat pada jarak irisan yang ditentukan.
+
+Require Loops - irisan dapat berupa garis tunggal atau, secara opsional, dibentuk menjadi loop tertutup.
+
+Slice Spacing - menentukan jarak antar irisan secara opsional untuk irisan ganda.
+
+Show Slices (hide other CLines) - akan otomatis menyembunyikan semua CLine yang sudah ada dan menampilkan irisan Cline yang baru dibuat.
+
+Slice Spacing (hide all Geometry) - akan otomatis menyembunyikan semua geometri yang sudah ada dan menampilkan irisan Cline yang baru dibuat.
+
+Slice Spacing (translucent Geometry) - akan otomatis mengatur semua geometri yang sudah ada menjadi tembus cahaya dan menampilkan irisan Cline yang baru dibuat.
+
+- Tersedia beberapa opsi "View > Hide" untuk mengontrol tampilan berbagai entitas, antara lain:
+
+![Figure from page 422](/images/page-422-img-13.png)
+
+Untuk membantu pemilihan titik dari model secara visual, semua fungsi snap tersedia.
+
+#### CAD > Snap
+
+Setelah dipilih, komponen vektor offset ditampilkan pada kotak dialog.
+
+Slice - menjalankan operasi pemotongan untuk blok terpilih.
+
+Cancel - membatalkan pemotongan entitas.
+
+Setelah menyelesaikan operasi edit apa pun, Anda memiliki satu kesempatan untuk membatalkan modifikasi dengan memilih
+
+Undo
+
+Anda juga dapat memulihkan himpunan pilihan yang sama dan memodifikasi kumpulan entitas yang sama lagi dengan memilih
+
+Redo
+
+Anda dapat mengatur waktu klik ganda menggunakan
+
+Tools > Double Click Time
+
+## 5.5.4.9 Dump ke file
+
+Membuang (dump) entitas terpilih ke sebuah file.
+
+Rutin ini dapat dijalankan dengan mengklik tombolnya atau cukup dengan mengklik kanan pada entitas mana pun. Saat Anda menjalankan rutin ini, Anda akan diminta terlebih dahulu untuk membuat daftar entitas yang ingin Anda dump
+
+![Figure from page 423](/images/page-423-img-14.png)
+
+- Jika Tools > Shift-key Selection dicentang, Anda harus menahan tombol Shift untuk melakukan pemilihan ganda.
+
+- Secara default, entitas yang dipilih ditambahkan ke daftar, tetapi jika tombol Ctrl ditahan, entitas yang dipilih akan dihapus dari daftar.
+
+- Sambil menahan tombol Shift atau Ctrl, Anda dapat menyeret untuk membuka jendela silang (crossing window).
+
+- Penggunaan bilah alat ini dijelaskan secara rinci dalam Membuat Daftar Entitas untuk Diedit
+
+- Menekan tombol spasi akan otomatis mengaktifkan fungsi edit yang terakhir digunakan.
+
+- Menahan tombol Alt saat mengklik kanan akan otomatis mengulang fungsi edit yang terakhir digunakan.
+
+Setelah memilih entitas yang diinginkan, Anda dapat mengklik salah satu tombol edit:
+
+CAD > Edit > Entity Properties Mengedit tipe blok, warna, urutan penambangan, CAD > Edit > Erase Entities Menghapus entitas terpilih, CAD > Edit > Move Entities Memindahkan entitas terpilih, CAD > Edit > Copy Entities Menyalin entitas terpilih, CAD > Edit > Scale Entities Menskalakan entitas terpilih, CAD > Edit > Rotate Azimuth Memutar azimut entitas terpilih, CAD > Edit > Rotate Dip Memutar kemiringan (dip) entitas terpilih, CAD > Edit > Dump to File Membuang (dump) entitas terpilih ke file,
+
+CAD > Edit > Group Mengelompokkan entitas terpilih menjadi satu blok,
+
+- klik ganda pada verteks mana pun untuk menjalankan fungsi yang disorot,
+
+- klik kanan untuk melihat daftar opsi.
+
+Anda dapat mengatur waktu klik ganda menggunakan
+
+Tools > Double Click Time
+
+## 5.5.4.10 Kelompokkan entitas
+
+Mengelompokkan entitas terpilih menjadi satu blok. Ini adalah opsi lanjutan yang hanya boleh digunakan oleh pengguna berpengalaman.
+
+Kadang Anda perlu menghapus atau membuat permukaan individual, lalu mengelompokkannya menjadi satu blok. Fungsi ini mengelompokkan entitas untuk membentuk blok tertutup yang mulus dari permukaan individual. Perhatikan bahwa saat menggunakan operasi ini, pengguna harus memastikan bahwa permukaan yang dikelompokkan membentuk selubung permukaan tertutup yang mulus tanpa permukaan internal. Keberadaan permukaan internal dapat menyebabkan galat.
+
+Fungsi pengelompokan ini dibuat agar pengguna tingkat lanjut dapat menghapus beberapa elemen permukaan dan membangunnya kembali. Fungsi ini juga berguna untuk menggabungkan permukaan yang dibawa dari paket CAD. Perhatikan bahwa pengguna wajib memastikan tidak ada permukaan internal dan permukaan yang Anda kelompokkan benar-benar membentuk selubung permukaan tertutup yang mulus.
+
+Rutin ini dapat dijalankan dengan mengklik tombolnya atau cukup dengan mengklik kanan pada entitas mana pun. Saat Anda menjalankan rutin ini, Anda akan diminta terlebih dahulu untuk membuat daftar entitas yang ingin Anda kelompokkan
+
+![Figure from page 424](/images/page-424-img-11.png)
+
+- Jika Tools > Shift-key Selection dicentang, Anda harus menahan tombol Shift untuk melakukan pemilihan ganda.
+
+- Secara default, entitas yang dipilih ditambahkan ke daftar, tetapi jika tombol Ctrl ditahan, entitas yang dipilih akan dihapus dari daftar.
+
+- Sambil menahan tombol Shift atau Ctrl, Anda dapat menyeret untuk membuka jendela silang (crossing window).
+
+- Penggunaan bilah alat ini dijelaskan secara rinci dalam Membuat Daftar Entitas untuk Diedit
+
+- Menekan tombol spasi akan otomatis mengaktifkan fungsi edit yang terakhir digunakan.
+
+- Menahan tombol Alt saat mengklik kanan akan otomatis mengulang fungsi edit yang terakhir digunakan.
+
+Setelah memilih entitas yang diinginkan, Anda dapat mengklik salah satu tombol edit:
+
+CAD > Edit > Entity Properties Mengedit tipe blok, warna, urutan penambangan, CAD > Edit > Erase Entities Menghapus entitas terpilih, CAD > Edit > Move Entities Memindahkan entitas terpilih, CAD > Edit > Copy Entities Menyalin entitas terpilih, CAD > Edit > Scale Entities Menskalakan entitas terpilih, CAD > Edit > Rotate Azimuth Memutar azimut entitas terpilih, CAD > Edit > Rotate Dip Memutar kemiringan (dip) entitas terpilih,
+
+CAD > Edit > Dump to File Membuang (dump) entitas terpilih ke file,
+
+CAD > Edit > Group Mengelompokkan entitas terpilih menjadi satu blok,
+
+- klik ganda pada verteks mana pun untuk menjalankan fungsi yang disorot,
+
+- klik kanan untuk melihat daftar opsi.
+
+Jika ada kolom pada kotak dialog yang berisi "Variable", itu berarti sebagian permukaan yang Anda pilih memiliki properti yang berbeda untuk kolom tersebut. Untuk mengelompokkan entitas terpilih menjadi satu blok, semua permukaan harus memiliki pengaturan yang sama untuk semua kolom. Gunakan CAD > Edit > Entity Properties untuk melakukannya.
+
+![Figure from page 147](/images/page-147-img-5.png)
+
+Setelah menyelesaikan operasi edit apa pun, Anda memiliki satu kesempatan untuk membatalkan modifikasi dengan memilih
+
+#### Undo
+
+Anda juga dapat memulihkan himpunan pilihan yang sama dan memodifikasi kumpulan entitas yang sama lagi dengan memilih
+
+#### Redo
+
+Anda dapat mengatur waktu klik ganda menggunakan
+
+#### Tools > Double Click Time
+
+## 5.5.4.11 Tarik verteks
+
+Menambahkan offset pada verteks terpilih.
+
+Rutin ini dapat dijalankan dengan mengklik tombolnya atau cukup dengan mengklik kanan pada verteks mana pun. Saat Anda menjalankan rutin ini, Anda akan diminta terlebih dahulu untuk membuat daftar verteks yang ingin Anda tarik
+
+![Figure from page 426](/images/page-426-img-5.png)
+
+- Jika Tools > Shift-key Selection dicentang, Anda harus menahan tombol Shift untuk melakukan pemilihan ganda.
+
+- Secara default, entitas yang dipilih ditambahkan ke daftar, tetapi jika tombol Ctrl ditahan, entitas yang dipilih akan dihapus dari daftar.
+
+- Sambil menahan tombol Shift atau Ctrl, Anda dapat menyeret untuk membuka jendela silang (crossing window).
+
+- Penggunaan bilah alat ini dijelaskan secara rinci dalam Membuat Daftar Verteks untuk Diedit
+
+- Menekan tombol spasi akan otomatis mengaktifkan fungsi edit yang terakhir digunakan.
+
+- Menahan tombol Alt saat mengklik kanan akan otomatis mengulang fungsi edit yang terakhir digunakan.
+
+Setelah memilih entitas yang diinginkan, Anda dapat mengklik salah satu tombol edit:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- klik ganda pada verteks mana pun untuk menjalankan fungsi yang disorot,
+
+- klik kanan untuk melihat daftar opsi.
+
+![Figure from page 427](/images/page-427-img-2.png)
+
+X, Y dan Z – offset menentukan komponen vektor tarik.
+
+- Semua verteks terpilih akan dipindahkan ke lokasi yang ditentukan oleh offset ini.
+
+- Untuk itu Anda harus memilih dua titik guna mendefinisikan vektor ini.
+
+- Setelah dipilih, komponen vektor offset ditampilkan pada kotak dialog.
+
+Pick mengaktifkan garis silang kursor sehingga vektor offset dapat dipilih secara interaktif dari model. Untuk itu Anda harus memilih dua titik guna mendefinisikan vektor ini.
+
+Length, Plunge dan Direction - menentukan komponen vektor offset. Semua verteks terpilih akan dipindahkan sejauh nilai ini.
+
+Norm - mengaktifkan kursor sehingga permukaan dapat dipilih secara interaktif agar vektor offset tegak lurus terhadapnya.
+
+Untuk membantu pemilihan titik dari model secara visual, semua fungsi snap tersedia.
+
+#### CAD > Snap
+
+Setelah dipilih, komponen vektor offset ditampilkan pada kotak dialog.
+
+OK - menyelesaikan pengeditan vektor offset dan menarik verteks terpilih.
+
+Cancel - membatalkan penarikan verteks.
+
+Setelah menyelesaikan operasi edit apa pun, Anda memiliki satu kesempatan untuk membatalkan modifikasi dengan memilih
+
+#### Undo
+
+Anda juga dapat memulihkan himpunan pilihan yang sama dan memodifikasi kumpulan entitas yang sama lagi dengan memilih
+
+#### Redo
+
+Anda dapat mengatur waktu klik ganda menggunakan
+
+#### Tools > Double Click Time
+
+## 5.5.4.12 Pindahkan verteks ke titik
+
+Memindahkan verteks terpilih ke sebuah titik.
+
+Rutin ini dapat dijalankan dengan mengklik tombolnya atau cukup dengan mengklik kanan pada verteks mana pun. Saat Anda menjalankan rutin ini, Anda akan diminta terlebih dahulu untuk membuat daftar verteks yang ingin Anda pindahkan.
+
+![Figure from page 428](/images/page-428-img-5.png)
+
+- Jika Tools > Shift-key Selection dicentang, Anda harus menahan tombol Shift untuk melakukan pemilihan ganda.
+
+- Secara default, entitas yang dipilih ditambahkan ke daftar, tetapi jika tombol Ctrl ditahan, entitas yang dipilih akan dihapus dari daftar.
+
+- Sambil menahan tombol Shift atau Ctrl, Anda dapat menyeret untuk membuka jendela silang (crossing window).
+
+- Penggunaan bilah alat ini dijelaskan secara rinci dalam Membuat Daftar Verteks untuk Diedit
+
+- Menekan tombol spasi akan otomatis mengaktifkan fungsi edit yang terakhir digunakan.
+
+- Menahan tombol Alt saat mengklik kanan akan otomatis mengulang fungsi edit yang terakhir digunakan.
+
+Setelah memilih entitas yang diinginkan, Anda dapat mengklik salah satu tombol edit:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- klik ganda pada verteks mana pun untuk menjalankan fungsi yang disorot,
+
+- klik kanan untuk melihat daftar opsi.
+
+![Figure from page 428](/images/page-428-img-25.png)
+
+X, Y dan Z – koordinat menentukan koordinat titik. Semua verteks terpilih akan dipindahkan ke titik ini.
+
+Pick - mengaktifkan garis silang kursor sehingga titik dapat dipilih secara interaktif dari model.
+
+Untuk membantu pemilihan titik dari model secara visual, semua fungsi snap tersedia.
+
+#### CAD > Snap
+
+Setelah dipilih, komponen vektor offset ditampilkan pada kotak dialog.
+
+OK - menyelesaikan pengeditan vektor offset dan menarik verteks terpilih.
+
+Cancel - membatalkan penarikan verteks.
+
+Setelah menyelesaikan operasi edit apa pun, Anda memiliki satu kesempatan untuk membatalkan modifikasi dengan memilih
+
+#### Undo
+
+Anda juga dapat memulihkan himpunan pilihan yang sama dan memodifikasi kumpulan entitas yang sama lagi dengan memilih
+
+Redo
+
+Anda dapat mengatur waktu klik ganda menggunakan
+
+#### Tools > Double Click Time
+
+## 5.5.4.13 Pindahkan verteks ke X
+
+Memindahkan koordinat X verteks terpilih.
+
+Rutin ini dapat dijalankan dengan mengklik tombolnya atau cukup dengan mengklik kanan pada verteks mana pun. Saat Anda menjalankan rutin ini, Anda akan diminta terlebih dahulu untuk membuat daftar verteks yang ingin Anda pindahkan.
+
+![Figure from page 429](/images/page-429-img-20.png)
+
+- Jika Tools > Shift-key Selection dicentang, Anda harus menahan tombol Shift untuk melakukan pemilihan ganda.
+
+- Secara default, entitas yang dipilih ditambahkan ke daftar, tetapi jika tombol Ctrl ditahan, entitas yang dipilih akan dihapus dari daftar.
+
+- Sambil menahan tombol Shift atau Ctrl, Anda dapat menyeret untuk membuka jendela silang (crossing window).
+
+- Penggunaan bilah alat ini dijelaskan secara rinci dalam Membuat Daftar Verteks untuk Diedit
+
+- Menekan tombol spasi akan otomatis mengaktifkan fungsi edit yang terakhir digunakan.
+
+- Menahan tombol Alt saat mengklik kanan akan otomatis mengulang fungsi edit yang terakhir digunakan.
+
+Setelah memilih entitas yang diinginkan, Anda dapat mengklik salah satu tombol edit:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z
+
+CAD > Edit > Move Vertices to Plane
+
+CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines
+
+CAD > Edit > Remove Construction Vertex
+
+- klik ganda pada verteks mana pun untuk menjalankan fungsi yang disorot,
+
+- klik kanan untuk melihat daftar opsi.
+
+![Figure from page 430](/images/page-430-img-11.png)
+
+X – coordinate menentukan koordinat X titik. Koordinat X semua verteks terpilih (yaitu verteks dalam daftar) akan dipindahkan ke nilai ini.
+
+Search width semua koordinat dalam jarak search width dari nilai koordinat x yang ditentukan akan dipindahkan meskipun tidak ada dalam daftar.
+
+Pick mengaktifkan garis silang kursor sehingga titik dapat dipilih secara interaktif dari model. Untuk membantu pemilihan titik dari model secara visual, semua fungsi snap tersedia
+
+Untuk membantu pemilihan titik dari model secara visual, semua fungsi snap tersedia.
+
+#### CAD > Snap
+
+Setelah dipilih, komponen vektor offset ditampilkan pada kotak dialog.
+
+OK - menyelesaikan pengeditan vektor offset dan menarik verteks terpilih.
+
+Cancel - membatalkan penarikan verteks.
+
+Setelah menyelesaikan operasi edit apa pun, Anda memiliki satu kesempatan untuk membatalkan modifikasi dengan memilih
+
+#### Undo
+
+Anda juga dapat memulihkan himpunan pilihan yang sama dan memodifikasi kumpulan entitas yang sama lagi dengan memilih
+
+#### Redo
+
+Anda dapat mengatur waktu klik ganda menggunakan
+
+#### Tools > Double Click Time
+
+## 5.5.4.14 Pindahkan verteks ke Y
+
+Memindahkan koordinat Y verteks terpilih.
+
+Rutin ini dapat dijalankan dengan mengklik tombolnya atau cukup dengan mengklik kanan pada verteks mana pun. Saat Anda menjalankan rutin ini, Anda akan diminta terlebih dahulu untuk membuat daftar verteks yang ingin Anda pindahkan.
+
+![Figure from page 431](/images/page-431-img-4.png)
+
+- Jika Tools > Shift-key Selection dicentang, Anda harus menahan tombol Shift untuk melakukan pemilihan ganda.
+
+- Secara default, entitas yang dipilih ditambahkan ke daftar, tetapi jika tombol Ctrl ditahan, entitas yang dipilih akan dihapus dari daftar.
+
+- Sambil menahan tombol Shift atau Ctrl, Anda dapat menyeret untuk membuka jendela silang (crossing window).
+
+- Penggunaan bilah alat ini dijelaskan secara rinci dalam Membuat Daftar Verteks untuk Diedit
+
+- Menekan tombol spasi akan otomatis mengaktifkan fungsi edit yang terakhir digunakan.
+
+- Menahan tombol Alt saat mengklik kanan akan otomatis mengulang fungsi edit yang terakhir digunakan.
+
+Setelah memilih entitas yang diinginkan, Anda dapat mengklik salah satu tombol edit:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- klik ganda pada verteks mana pun untuk menjalankan fungsi yang disorot,
+
+- klik kanan untuk melihat daftar opsi.
+
+![Figure from page 431](/images/page-431-img-24.png)
+
+Y – coordinate menentukan koordinat Y titik. Koordinat Y semua verteks terpilih (yaitu verteks dalam daftar) akan dipindahkan ke nilai ini.
+
+Search width semua koordinat dalam jarak search width dari nilai koordinat y yang ditentukan akan dipindahkan meskipun tidak ada dalam daftar.
+
+Pick mengaktifkan garis silang kursor sehingga titik dapat dipilih secara interaktif dari model. Untuk membantu pemilihan titik dari model secara visual, semua fungsi snap tersedia
+
+Untuk membantu pemilihan titik dari model secara visual, semua fungsi snap tersedia.
+
+#### CAD > Snap
+
+Setelah dipilih, komponen vektor offset ditampilkan pada kotak dialog.
+
+OK - menyelesaikan pengeditan vektor offset dan menarik verteks terpilih.
+
+Cancel - membatalkan penarikan verteks.
+
+Setelah menyelesaikan operasi edit apa pun, Anda memiliki satu kesempatan untuk membatalkan modifikasi dengan memilih
+
+#### Undo
+
+Anda juga dapat memulihkan himpunan pilihan yang sama dan memodifikasi kumpulan entitas yang sama lagi dengan memilih
+
+Redo
+
+Anda dapat mengatur waktu klik ganda menggunakan
+
+Tools > Double Click Time
+
+## 5.5.4.15 Pindahkan verteks ke Z
+
+Memindahkan koordinat Z verteks terpilih.
+
+Rutin ini dapat dijalankan dengan mengklik tombolnya atau cukup dengan mengklik kanan pada verteks mana pun. Saat Anda menjalankan rutin ini, Anda akan diminta terlebih dahulu untuk membuat daftar verteks yang ingin Anda pindahkan.
+
+![Figure from page 432](/images/page-432-img-19.png)
+
+- Jika Tools > Shift-key Selection dicentang, Anda harus menahan tombol Shift untuk melakukan pemilihan ganda.
+
+- Secara default, entitas yang dipilih ditambahkan ke daftar, tetapi jika tombol Ctrl ditahan, entitas yang dipilih akan dihapus dari daftar.
+
+- Sambil menahan tombol Shift atau Ctrl, Anda dapat menyeret untuk membuka jendela silang (crossing window).
+
+- Penggunaan bilah alat ini dijelaskan secara rinci dalam Membuat Daftar Verteks untuk Diedit
+
+- Menekan tombol spasi akan otomatis mengaktifkan fungsi edit yang terakhir digunakan.
+
+- Menahan tombol Alt saat mengklik kanan akan otomatis mengulang fungsi edit yang terakhir digunakan.
+
+Setelah memilih entitas yang diinginkan, Anda dapat mengklik salah satu tombol edit:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y
+
+CAD > Edit > Move Vertices to Z
+
+CAD > Edit > Move Vertices to Plane
+
+CAD > Edit > Subdivide Construction Lines
+
+CAD > Edit > Smooth Construction Lines
+
+CAD > Edit > Remove Construction Vertex
+
+- klik ganda pada verteks mana pun untuk menjalankan fungsi yang disorot,
+
+- klik kanan untuk melihat daftar opsi.
+
+![Figure from page 433](/images/page-433-img-14.png)
+
+Z – coordinate menentukan koordinat Z titik. Koordinat Z semua verteks terpilih (yaitu verteks dalam daftar) akan dipindahkan ke nilai ini.
+
+Search width semua koordinat dalam jarak search width dari nilai koordinat z yang ditentukan akan dipindahkan meskipun tidak ada dalam daftar.
+
+Pick mengaktifkan garis silang kursor sehingga titik dapat dipilih secara interaktif dari model. Untuk membantu pemilihan titik dari model secara visual, semua fungsi snap tersedia
+
+Untuk membantu pemilihan titik dari model secara visual, semua fungsi snap tersedia.
+
+#### CAD > Snap
+
+Setelah dipilih, komponen vektor offset ditampilkan pada kotak dialog.
+
+OK - menyelesaikan pengeditan vektor offset dan menarik verteks terpilih.
+
+Cancel - membatalkan penarikan verteks.
+
+Setelah menyelesaikan operasi edit apa pun, Anda memiliki satu kesempatan untuk membatalkan modifikasi dengan memilih
+
+#### Undo
+
+Anda juga dapat memulihkan himpunan pilihan yang sama dan memodifikasi kumpulan entitas yang sama lagi dengan memilih
+
+#### Redo
+
+Anda dapat mengatur waktu klik ganda menggunakan
+
+#### Tools > Double Click Time
+
+## 5.5.4.16 Pindahkan verteks ke bidang
+
+Memindahkan verteks terpilih ke sebuah bidang. Verteks dipindahkan pada arah tegak lurus (atau arah yang ditentukan pengguna) terhadap bidang.
+
+Rutin ini dapat dijalankan dengan mengklik tombolnya atau cukup dengan mengklik kanan pada verteks mana pun. Saat Anda menjalankan rutin ini, Anda akan diminta terlebih dahulu untuk membuat daftar verteks yang ingin Anda pindahkan.
+
+![Figure from page 434](/images/page-434-img-4.png)
+
+- Jika Tools > Shift-key Selection dicentang, Anda harus menahan tombol Shift untuk melakukan pemilihan ganda.
+
+- Secara default, entitas yang dipilih ditambahkan ke daftar, tetapi jika tombol Ctrl ditahan, entitas yang dipilih akan dihapus dari daftar.
+
+- Sambil menahan tombol Shift atau Ctrl, Anda dapat menyeret untuk membuka jendela silang (crossing window).
+
+- Penggunaan bilah alat ini dijelaskan secara rinci dalam Membuat Daftar Verteks untuk Diedit
+
+- Menekan tombol spasi akan otomatis mengaktifkan fungsi edit yang terakhir digunakan.
+
+- Menahan tombol Alt saat mengklik kanan akan otomatis mengulang fungsi edit yang terakhir digunakan.
+
+Setelah memilih entitas yang diinginkan, Anda dapat mengklik salah satu tombol edit:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- klik ganda pada verteks mana pun untuk menjalankan fungsi yang disorot,
+
+- klik kanan untuk melihat daftar opsi.
+
+![Figure from page 435](/images/page-435-img-1.png)
+
+X Y Z – coordinate menentukan koordinat titik mana pun pada bidang.
+
+Pick mengaktifkan garis silang kursor sehingga koordinat x y z titik pada bidang dapat dipilih secara interaktif dari model. Untuk membantu pemilihan titik dari model secara visual, semua fungsi snap tersedia
+
+Dip of Plane menentukan kemiringan (dip) bidang (positif ke bawah, dalam derajat).
+
+Dip Direction menentukan azimut vektor kemiringan (derajat).
+
+Norm - mengaktifkan kursor sehingga permukaan dapat dipilih secara interaktif agar bidang sejajar dengannya. Dip dan dip direction bidang akan diatur tegak lurus terhadap permukaan yang dipilih.
+
+Search width semua koordinat dalam jarak search width dari bidang yang ditentukan akan dipindahkan meskipun tidak ada dalam daftar.
+
+Alternate projection direction - jika tidak dicentang, semua titik akan diproyeksikan ke bidang terpilih pada arah tegak lurus bidang. Jika dicentang, pengguna dapat menentukan arah proyeksi yang diinginkan sendiri.
+
+Plunge - arah proyeksi yang ditentukan pengguna.
+
+Direction - arah proyeksi yang ditentukan pengguna.
+
+Untuk membantu pemilihan titik dari model secara visual, semua fungsi snap tersedia.
+
+#### CAD > Snap
+
+Setelah dipilih, komponen vektor offset ditampilkan pada kotak dialog.
+
+OK - menyelesaikan pengeditan vektor offset dan menarik verteks terpilih.
+
+Cancel - membatalkan penarikan verteks.
+
+Setelah menyelesaikan operasi edit apa pun, Anda memiliki satu kesempatan untuk membatalkan modifikasi dengan memilih
+
+#### Undo
+
+Anda juga dapat memulihkan himpunan pilihan yang sama dan memodifikasi kumpulan entitas yang sama lagi dengan memilih
+
+Redo
+
+Anda dapat mengatur waktu klik ganda menggunakan
+
+Tools > Double Click Time
+
+## 5.5.4.17 Bagi tepi
+
+#### CAD > Edit > Remove
+
+Menyisipkan verteks pada tepi blok atau tepi garis bantu (lihat juga Construction Vertex).
+
+Rutin ini dapat dijalankan dengan mengklik tombolnya atau cukup dengan mengklik kanan pada tepi mana pun. Saat Anda menjalankan rutin ini, Anda akan diminta terlebih dahulu untuk membuat daftar lokasi tempat Anda ingin menyisipkan verteks.
+
+![Figure from page 436](/images/page-436-img-20.png)
+
+- Jika Tools > Shift-key Selection dicentang, Anda harus menahan tombol Shift untuk melakukan pemilihan ganda.
+
+- Secara default, entitas yang dipilih ditambahkan ke daftar, tetapi jika tombol Ctrl ditahan, entitas yang dipilih akan dihapus dari daftar.
+
+- Sambil menahan tombol Shift atau Ctrl, Anda dapat menyeret untuk membuka jendela silang (crossing window).
+
+- Penggunaan bilah alat ini dijelaskan secara rinci dalam Membuat Daftar Verteks untuk Diedit
+
+- Menekan tombol spasi akan otomatis mengaktifkan fungsi edit yang terakhir digunakan.
+
+- Menahan tombol Alt saat mengklik kanan akan otomatis mengulang fungsi edit yang terakhir digunakan.
+
+Setelah memilih entitas yang diinginkan, Anda dapat mengklik salah satu tombol edit:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y
+
+#### CAD > Edit > Move Vertices to Z
+
+CAD > Edit > Move Vertices to Plane
+
+CAD > Edit > Subdivide Construction Lines
+
+CAD > Edit > Smooth Construction Lines
+
+CAD > Edit > Remove Construction Vertex
+
+- klik ganda pada verteks mana pun untuk menjalankan fungsi yang disorot,
+
+- klik kanan untuk melihat daftar opsi.
+
+Setelah menyelesaikan operasi edit apa pun, Anda memiliki satu kesempatan untuk membatalkan modifikasi dengan memilih
+
+#### Undo
+
+Anda juga dapat memulihkan himpunan pilihan yang sama dan memodifikasi kumpulan entitas yang sama lagi dengan memilih
+
+#### Redo
+
+Anda dapat mengatur waktu klik ganda menggunakan
+
+#### Tools > Double Click Time
+
+Catatan:
+
+- Lokasi semua titik sepanjang garis bantu dapat dilihat dengan mengatur parameter View > Render > Cline dot radius.
+
+- Sebelum menggunakan fungsi penghalusan lintasan ini, garis bantu sebaiknya dirapikan menggunakan fungsi CAD > Pack and Renumber Clines.
+
+- Anda dapat mengatur waktu klik ganda menggunakan Tools > Double Click Time.
+
+## 5.5.4.18 Haluskan garis bantu
+
+Menghaluskan garis bantu dengan menghilangkan titik sudut (lihat juga Construction Vertex).
+
+#### CAD > Edit > Remove
+
+Rutin ini dapat dijalankan dengan mengklik tombolnya atau cukup dengan mengklik kanan pada verteks mana pun. Saat Anda menjalankan rutin ini, Anda akan diminta terlebih dahulu untuk membuat daftar verteks yang ingin Anda haluskan.
+
+![Figure from page 437](/images/page-437-img-31.png)
+
+- Jika Tools > Shift-key Selection dicentang, Anda harus menahan tombol Shift untuk melakukan pemilihan ganda.
+
+- Secara default, entitas yang dipilih ditambahkan ke daftar, tetapi jika tombol Ctrl ditahan, entitas yang dipilih akan dihapus dari daftar.
+
+- Sambil menahan tombol Shift atau Ctrl, Anda dapat menyeret untuk membuka jendela silang (crossing window).
+
+- Penggunaan bilah alat ini dijelaskan secara rinci dalam Membuat Daftar Verteks untuk Diedit
+
+- Menekan tombol spasi akan otomatis mengaktifkan fungsi edit yang terakhir digunakan.
+
+- Menahan tombol Alt saat mengklik kanan akan otomatis mengulang fungsi edit yang terakhir digunakan.
+
+Setelah memilih entitas yang diinginkan, Anda dapat mengklik salah satu tombol edit:
+
+CAD > Edit > Stretch Vertices
+
+CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- klik ganda pada verteks mana pun untuk menjalankan fungsi yang disorot,
+
+- klik kanan untuk melihat daftar opsi.
+
+![Figure from page 438](/images/page-438-img-17.png)
+
+Nilai Spacing membatasi jarak minimum antar titik. Misalnya, jika Spacing ditentukan 2m dan panjang lintasan antara titik 4 dan 5 pada gambar berikut adalah 1.5m, titik 4 akan dihapus dan diganti dengan garis lurus antara titik 3 dan 5.
+
+![Figure from page 438](/images/page-438-img-19.png)
+
+Nilai nol untuk parameter ini menandakan bahwa parameter tidak digunakan.
+
+Nilai Angle membatasi sudut minimum antara segmen garis yang berurutan. Misalnya, jika Angle ditentukan 10° dan arah segmen garis 3-4 berbeda 7° dari arah segmen garis
+
+4-5 pada gambar berikut, titik 4 akan dihapus dan diganti dengan garis lurus antara titik 3 dan 5.
+
+![Figure from page 439](/images/page-439-img-3.png)
+
+Nilai nol untuk parameter ini menandakan bahwa parameter tidak digunakan.
+
+OK - menyelesaikan pengeditan vektor offset dan menarik verteks terpilih.
+
+Cancel - membatalkan penarikan verteks.
+
+Setelah menyelesaikan operasi edit apa pun, Anda memiliki satu kesempatan untuk membatalkan modifikasi dengan memilih
+
+#### Undo
+
+Anda juga dapat memulihkan himpunan pilihan yang sama dan memodifikasi kumpulan entitas yang sama lagi dengan memilih
+
+#### Redo
+
+Anda dapat mengatur waktu klik ganda menggunakan
+
+#### Tools > Double Click Time
+
+Catatan:
+
+- Lokasi semua titik sepanjang garis bantu dapat dilihat dengan mengatur parameter View > Render > Cline dot radius.
+
+- Sebelum menggunakan fungsi penghalusan lintasan ini, garis bantu sebaiknya dirapikan menggunakan fungsi CAD > Pack and Renumber Clines.
+
+- Anda dapat mengatur waktu klik ganda menggunakan Tools > Double Click Time.
+
+## 5.5.4.19 Hapus verteks garis bantu
+
+Menghaluskan garis bantu dengan menghilangkan titik sudut individual (lihat juga Construction Lines).
+
+#### CAD > Edit > Smooth
+
+Rutin ini dapat dijalankan dengan mengklik tombolnya atau cukup dengan mengklik kanan pada verteks mana pun. Saat Anda menjalankan rutin ini, Anda akan diminta terlebih dahulu untuk membuat daftar verteks yang ingin Anda hapus.
+
+![Figure from page 440](/images/page-440-img-1.png)
+
+- Jika Tools > Shift-key Selection dicentang, Anda harus menahan tombol Shift untuk melakukan pemilihan ganda.
+
+- Secara default, entitas yang dipilih ditambahkan ke daftar, tetapi jika tombol Ctrl ditahan, entitas yang dipilih akan dihapus dari daftar.
+
+- Sambil menahan tombol Shift atau Ctrl, Anda dapat menyeret untuk membuka jendela silang (crossing window).
+
+- Penggunaan bilah alat ini dijelaskan secara rinci dalam Membuat Daftar Verteks untuk Diedit
+
+- Menekan tombol spasi akan otomatis mengaktifkan fungsi edit yang terakhir digunakan.
+
+- Menahan tombol Alt saat mengklik kanan akan otomatis mengulang fungsi edit yang terakhir digunakan.
+
+Setelah memilih entitas yang diinginkan, Anda dapat mengklik salah satu tombol edit:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- klik ganda pada verteks mana pun untuk menjalankan fungsi yang disorot,
+
+- klik kanan untuk melihat daftar opsi.
+
+Setelah menyelesaikan operasi edit apa pun, Anda memiliki satu kesempatan untuk membatalkan modifikasi dengan memilih
+
+#### Undo
+
+Anda juga dapat memulihkan himpunan pilihan yang sama dan memodifikasi kumpulan entitas yang sama lagi dengan memilih
+
+#### Redo
+
+Anda dapat mengatur waktu klik ganda menggunakan
+
+#### Tools > Double Click Time
+
+Catatan:
+
+- Lokasi semua titik sepanjang garis bantu dapat dilihat dengan mengatur parameter View > Render > Cline dot radius.
+
+- Sebelum menggunakan fungsi penghalusan lintasan ini, garis bantu sebaiknya dirapikan menggunakan fungsi CAD > Pack and Renumber Clines.
+
+- Anda dapat mengatur waktu klik ganda menggunakan Tools > Double Click Time.

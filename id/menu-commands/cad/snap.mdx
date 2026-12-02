@@ -1,0 +1,341 @@
+---
+title: "Snap"
+---
+
+## 5.5.2.1 None
+
+Menonaktifkan snap. Tidak ada pick-box yang ditampilkan pada perpotongan garis silang kursor.
+
+Titik akan dipilih pada lokasi yang ditunjukkan oleh garis silang. Mode ini berguna untuk sketsa bebas atau digitalisasi. Saat digitalisasi, ketiga nilai koordinat diambil dari gambar. Namun, pada sketsa bebas, hanya dua koordinat yang dapat ditentukan lokasinya dan koordinat ketiga harus diberikan dari basis snap
+
+CAD > Snap > Cursor/Grid Base
+
+Ini adalah pengaturan yang direkomendasikan saat digitalisasi.
+
+## 5.5.2.2 Nearest Edge
+
+Snap ke tepi terdekat.
+
+![Figure from page 386](/images/page-386-img-3.png)
+
+Jika pick-box berada di atas sudut suatu entitas, sudut tersebut akan dipilih.
+
+Jika tidak, titik terdekat pada tepi terdekat akan dipilih.
+
+Pick-box harus berada di atas entitas atau garis bantu.
+
+## 5.5.2.3 Nearest Corner
+
+Snap ke sudut terdekat.
+
+![Figure from page 386](/images/page-386-img-9.png)
+
+Sudut yang paling dekat dengan pick-box akan dipilih.
+
+Pick-box harus berada di atas entitas atau garis bantu.
+
+## 5.5.2.4 Nearest Surface
+
+Snap ke permukaan.
+
+Jika pick-box berada di atas sudut suatu entitas, sudut tersebut akan dipilih.
+
+Jika pick-box berada di atas tepi, titik terdekat pada tepi tersebut akan dipilih.
+
+Jika tidak, titik terdekat pada permukaan akan dipilih.
+
+Pick-box harus berada di atas entitas atau garis bantu.
+
+## 5.5.2.5 Midpoint of Line
+
+Snap ke titik tengah tepi yang dipilih.
+
+![Figure from page 387](/images/page-387-img-3.png)
+
+Jika pick-box berada di atas sudut suatu entitas, sudut tersebut akan dipilih.
+
+Jika tidak, titik tengah pada tepi terdekat akan dipilih.
+
+Pick-box harus berada di atas entitas atau garis bantu.
+
+## 5.5.2.6 Tangent Snap
+
+Paksa kursor menyinggung tepi yang dipilih.
+
+![Figure from page 387](/images/page-387-img-9.png)
+
+Tepi yang paling dekat dengan pick-box akan dipilih. Pick-box harus berada di atas entitas atau garis bantu.
+
+Setelah dipilih, semua pergerakan kursor akan dibatasi pada garis singgung yang ditentukan oleh tepi yang dipilih. Titik kini dapat dipilih di mana saja sepanjang garis singgung ini.
+
+Setelah satu titik dipilih, tangent snap otomatis dibatalkan. Tangent snap dapat dibatalkan kapan saja dengan menekan tombol Esc atau mengeklik kanan mouse.
+
+Untuk memilih titik dengan jarak yang sama sepanjang garis singgung, tangent snap dapat digunakan bersama salah satu dari:
+
+CAD > Snap > Grid Snap Snap ke grid persegi.
+
+CAD > Snap > X-Gird Snap Snap ke tepi yang dipilih dengan jarak grid X yang sama.
+
+CAD > Snap > Y-Grid Snap Snap ke tepi yang dipilih dengan jarak grid Y yang sama.
+
+CAD > Snap > Z-Grid Snap Snap ke tepi yang dipilih dengan jarak grid Z yang sama.
+
+## 5.5.2.7 Intersection Snap
+
+Snap ke perpotongan antara tepi yang dipilih dan garis singgung.
+
+![Figure from page 388](/images/page-388-img-3.png)
+
+Karena fungsi ini beroperasi dalam 3D penuh, garis singgung dapat melewati di atas atau di bawah tepi yang dipilih sehingga tidak benar-benar berpotongan. Dalam kasus ini, titik pada tepi yang dipilih yang paling dekat dengan garis singgung akan dipilih.
+
+Konvensi ini perlu ditekankan. Titik perpotongan tidak akan dipilih pada garis singgung, melainkan pada garis perpotongan.
+
+Penggunaan fitur ini melalui dua langkah. Saat Anda mengklik tombol Intersect Snap, Anda akan mendapat perintah berikut:
+
+1. Pertama, pilih garis singgung.
+
+2. Kemudian pilih tepi yang ingin Anda potongkan dengan garis singgung. Titik akan dipilih pada garis ini.
+
+Tepi yang paling dekat dengan pick-box akan dipilih.
+
+Pick-box harus berada di atas entitas atau garis bantu.
+
+Fungsi ini dapat digunakan untuk menentukan titik pada perpotongan garis singgung dan proyeksi tepi yang dipilih.
+
+![Figure from page 388](/images/page-388-img-12.png)
+
+Setelah satu titik dipilih, intersection snap otomatis dibatalkan. Intersection snap dapat dibatalkan kapan saja dengan menekan tombol Esc atau mengeklik kanan mouse.
+
+Untuk contoh penggunaan intersection snap dalam pembuatan model, lihat
+
+Tabular Mining
+
+## 5.5.2.8 Trace Cline Snap
+
+Snap ke sudut-sudut terpilih sepanjang segmen garis bantu. Mode snap ini dapat digunakan sebagai cara cepat untuk membuat DDLoop ( CAD > Build > DDLoop), FFLoop ( CAD > Build >
+
+FFLoop), dan Tunnel ( CAD > Build > Tunnel dan CAD > Build > GPlanes).
+
+Untuk menggunakan mode snap ini, cukup pilih titik awal dan titik akhir sepanjang segmen garis bantu yang diinginkan, dan semua titik di antaranya akan dipilih secara otomatis. Misalnya, jika Anda memilih titik 4 dan 9, titik 5, 6, 7, dan 8 akan dipilih secara otomatis. Perhatikan bahwa jika Anda memilih titik yang sama dua kali, seluruh loop akan dipilih.
+
+**6**
+
+![Figure from page 389](/images/page-389-img-9.png)
+
+Catatan:
+
+Lokasi semua titik sepanjang garis bantu dapat dilihat dengan mengatur parameter View > Render > Cline dot radius.
+
+Sebelum menggunakan mode trace snap ini, garis bantu sebaiknya dirapikan menggunakan fungsi CAD > Pack and Renumber Clines.
+
+Fungsi CAD > Edit > Smooth Construction Lines juga dapat digunakan untuk membantu merapikan garis bantu.
+
+## 5.5.2.9 Trace Cloop Snap
+
+Snap ke semua sudut sepanjang segmen garis bantu. Mode snap ini dapat digunakan sebagai cara cepat untuk membuat DDLoop ( CAD > Build > DDLoop), FFLoop ( CAD > Build > FFLoop), dan Tunnel ( CAD > Build > Tunnel dan CAD > Build > GPlanes).
+
+Untuk menggunakan mode snap ini, cukup pilih satu titik pada segmen garis bantu yang diinginkan, dan semua titik pada garis ini akan dipilih secara otomatis. Misalnya, jika Anda memilih titik 4, titik 5, 6, 7, 8, 1, 2, dan 3 akan dipilih secara otomatis.
+
+![Figure from page 390](/images/page-390-img-1.png)
+
+Catatan:
+
+Lokasi semua titik sepanjang garis bantu dapat dilihat dengan mengatur parameter View > Render > Cline dot radius.
+
+Sebelum menggunakan mode trace snap ini, garis bantu sebaiknya dirapikan menggunakan fungsi CAD > Pack and Renumber Clines.
+
+Fungsi CAD > Edit > Smooth Construction Lines juga dapat digunakan untuk membantu merapikan garis bantu.
+
+## 5.5.2.10 Points Window
+
+Pilih sudut menggunakan jendela.
+
+Mode snap ini dapat digunakan sebagai cara cepat untuk membuat DDLoop ( CAD > Build > DDLoop), FFLoop ( CAD > Build > FFLoop), Tunnel ( CAD > Build > Tunnel), CLine ( CAD >
+
+Build > CLines), dan GLine ( CAD > Build > GLines).
+
+Meskipun mode snap ini paling sering digunakan untuk memilih beberapa titik sepanjang CLine, sudut dapat berada pada semua jenis elemen, termasuk: elemen FF, elemen DD, GPlane, GLine, dan CLine.
+
+- Video Demo of FFLoop Model Building
+
+- Video Demo of DDLoop model buiding
+
+- Video Demo of Model_Simplification_Using_Slicing
+
+![Figure from page 390](/images/page-390-img-1.png)
+
+Pada gambar di atas, jika Anda memilih satu atau beberapa titik sebelum memilih jendela, titik-titik dalam jendela akan ditambahkan ke titik-titik yang sudah ada, dimulai dari titik terpilih sebelumnya yang paling dekat. Misalnya, jika Anda memilih titik 3 sebelum memilih jendela, lalu menggunakan jendela yang mencakup titik 4, 5, dan 6, titik-titik tersebut akan ditambahkan dalam urutan itu.
+
+Sebagai alternatif, jika Anda memilih titik 3 sebelum memilih jendela, lalu menggunakan jendela yang mencakup titik 1, 2, dan 10, titik-titik tersebut akan ditambahkan dengan urutan 2, 1, lalu 10.
+
+Pada gambar di atas, jika Anda tidak memilih satu atau beberapa titik sebelum memilih jendela, titik-titik dalam jendela akan dipilih mulai dari lokasi yang berjarak sejauh mungkin satu sama lain.
+
+Misalnya, jika Anda memilih jendela yang mencakup semua titik, karena titik 2 dan 6 berjarak paling jauh, titik-titik akan dipilih sebagai 2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 2.
+
+Karena contoh ini membentuk loop tertutup, titik-titik dipilih demikian.
+
+CAD > Build > DDLoop).
+
+Hal ini membentuk loop yang sesuai untuk pembuatan DDLoop (
+
+![Figure from page 352](/images/page-352-img-2.png)
+
+Pada gambar di atas, jika Anda memilih titik 1 sebelum memilih jendela, lalu menggunakan jendela yang mencakup semua titik, semua titik akan dipilih seperti yang ditunjukkan: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 1, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 12.
+
+Hal ini membentuk dua loop yang sesuai untuk pembuatan FFLoop ( CAD > Build > FFLoop). Sebagai alternatif, jika Anda memilih titik 3 sebelum memilih jendela, lalu menggunakan jendela yang mencakup titik 1, 2, dan 10, titik-titik tersebut akan ditambahkan dengan urutan 2, 1, lalu 10.
+
+Catatan:
+
+Lokasi semua titik sepanjang garis bantu dapat dilihat dengan mengatur parameter View > Render > Cline dot radius.
+
+Sebelum menggunakan mode trace snap ini, garis bantu sebaiknya dirapikan menggunakan fungsi CAD > Pack and Renumber Clines.
+
+Fungsi CAD > Edit > Smooth Construction Lines juga dapat digunakan untuk membantu merapikan garis bantu.
+
+## 5.5.2.11 Rectangular Grid Snap
+
+Snap ke grid persegi. Tidak ada pick-box yang ditampilkan pada perpotongan garis silang kursor.
+
+Semua pergerakan kursor akan dibatasi pada titik-titik grid.
+
+Grid dapat diorientasikan pada bidang X-Y, Y-Z, atau X-Z dengan jarak dan lokasi yang diinginkan. Untuk mengatur parameter ini, gunakan
+
+CAD > Snap > Cursor/Grid Setup mengatur jarak dan orientasi kursor/grid.
+
+Untuk contoh penggunaan mode grid snap dalam pembuatan model, lihat
+
+Freehand Sketching - Room and Pillar.
+
+## 5.5.2.12 Circular Grid Snap
+
+Snap ke grid silinder. Tidak ada pick-box yang ditampilkan pada perpotongan garis silang kursor.
+
+Semua pergerakan kursor akan dibatasi pada titik-titik grid.
+
+Grid dapat diorientasikan pada bidang X-Y, Y-Z, atau X-Z dengan jarak dan lokasi yang diinginkan. Untuk mengatur parameter ini, gunakan
+
+CAD > Snap > Cursor/Grid Setup mengatur jarak dan orientasi kursor/grid.
+
+## 5.5.2.13 X-Grid Snap
+
+Snap ke jarak grid x.
+
+![Figure from page 392](/images/page-392-img-20.png)
+
+Jika pick-box berada di atas sudut suatu entitas, sudut tersebut akan dipilih.
+
+Jika tidak, titik terdekat pada jarak grid x pada tepi terdekat akan dipilih.
+
+Pick-box harus berada di atas entitas atau garis bantu.
+
+Karena nilai koordinat x dibatasi pada jarak grid X yang ditentukan, nilai koordinat y dan z dihitung dari persamaan garis yang dipilih.
+
+Jarak dan lokasi grid ditentukan dengan mengeklik tombol X-Grid Snap untuk kedua kalinya atau dengan menggunakan
+
+CAD > Snap > Cursor/Grid Setup mengatur jarak dan orientasi kursor/grid.
+
+X-grid snap dapat digunakan bersama salah satu dari:
+
+CAD > Snap > None Menonaktifkan snap.
+
+CAD > Snap > Edge Snap ke tepi terdekat.
+
+CAD > Snap > Tangent Snap Paksa kursor menyinggung tepi yang dipilih.
+
+## 5.5.2.14 Y-Grid Snap
+
+Snap ke jarak grid y.
+
+![Figure from page 393](/images/page-393-img-17.png)
+
+Jika pick-box berada di atas sudut suatu entitas, sudut tersebut akan dipilih.
+
+Jika tidak, titik terdekat pada jarak grid y pada tepi terdekat akan dipilih.
+
+Pick-box harus berada di atas entitas atau garis bantu.
+
+Karena nilai koordinat y dibatasi pada jarak grid y yang ditentukan, nilai koordinat x dan z dihitung dari persamaan garis yang dipilih.
+
+Jarak dan lokasi grid ditentukan dengan mengeklik tombol Y-Grid Snap untuk kedua kalinya atau dengan menggunakan
+
+CAD > Snap > Cursor/Grid Setup mengatur jarak dan orientasi kursor/grid.
+
+Y-grid snap dapat digunakan bersama salah satu dari:
+
+CAD > Snap > None Menonaktifkan snap.
+
+CAD > Snap > Edge Snap ke tepi terdekat.
+
+CAD > Snap > Tangent Snap Paksa kursor menyinggung tepi yang dipilih.
+
+## 5.5.2.15 Z-Grid Snap
+
+Snap ke jarak grid z.
+
+![Figure from page 394](/images/page-394-img-7.png)
+
+Jika pick-box berada di atas sudut suatu entitas, sudut tersebut akan dipilih.
+
+Jika tidak, titik terdekat pada jarak grid y pada tepi terdekat akan dipilih.
+
+Pick-box harus berada di atas entitas atau garis bantu.
+
+Karena nilai koordinat z dibatasi pada jarak grid Z yang ditentukan, nilai koordinat x dan y dihitung dari persamaan garis yang dipilih.
+
+Jarak dan lokasi grid ditentukan dengan mengeklik tombol Z-Grid Snap untuk kedua kalinya atau dengan menggunakan
+
+CAD > Snap > Cursor/Grid Setup mengatur jarak dan orientasi kursor/grid.
+
+Z-grid snap dapat digunakan bersama salah satu dari:
+
+CAD > Snap > None Menonaktifkan snap.
+
+CAD > Snap > Edge Snap ke tepi terdekat.
+
+CAD > Snap > Tangent Snap Paksa kursor menyinggung tepi yang dipilih.
+
+## 5.5.2.16 Cursor/Grid Setup
+
+Mengatur lokasi, jarak, dan orientasi kursor/grid.
+
+![Figure from page 395](/images/page-395-img-3.png)
+
+X, Y and Z Origin - menentukan koordinat pusat grid.
+
+Pick - mengaktifkan garis silang kursor sehingga basis kursor/grid dapat dipilih secara interaktif dari
+
+model.
+
+Spacing - menentukan jarak antartitik grid.
+
+Angle - menentukan sudut (dalam derajat) antarjari-jari grid silinder.
+
+#### Intervals - menentukan jumlah titik grid yang akan ditampilkan.
+
+CAD > Snap > XY Cursor - membatasi garis silang kursor dan grid snap pada bidang X-Y.
+
+CAD > Snap > YZ Cursor - membatasi garis silang kursor dan grid snap pada bidang Y-Z.
+
+CAD > Snap > XZ Cursor - membatasi garis silang kursor dan grid snap pada bidang X-Z.
+
+CAD > Snap > User defined Cursor - membatasi garis silang kursor dan grid snap pada bidang yang ditentukan pengguna.
+
+Sistem koordinat yang ditentukan pengguna hanya aktif pada snap grid persegi dan melingkar ( CAD > Snap > Grid Snap dan CAD > Snap > Cylinder Snap).
+
+Bidang yang ditentukan pengguna dinyatakan oleh dip (j), arah dip (J), dan rake (a) sehingga:
+
+- Pnt on X - Sumbu x lokal ( _x'_ ) didefinisikan sepanjang strike bidang. Sebuah titik pada sumbu ini dapat dipilih menggunakan fungsi ini.
+
+- Pnt on Y - Sumbu y lokal ( _y'_ ) didefinisikan sebagai arah kemiringan (down dip). Sebuah titik pada sumbu ini dapat dipilih menggunakan fungsi ini.
+
+- Sumbu z lokal tegak lurus terhadap bidang.
+
+- Norm - mengaktifkan kursor sehingga permukaan dapat dipilih secara interaktif untuk menjadikan bidang UCS lokal sejajar dengannya. Dip dan arah dip bidang akan ditetapkan normal terhadap permukaan yang dipilih.
+
+- Rake - memungkinkan rotasi X' di sekitar sumbu z lokal.
+
+![Figure from page 396](/images/page-396-img-2.png)
+
+![Figure from page 396](/images/page-396-img-4.png)
+
+Untuk contoh penggunaan mode grid snap dalam pembuatan model, lihat Freehand Sketching - Room and Pillar.

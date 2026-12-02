@@ -1,0 +1,69 @@
+---
+title: "Analisis > Opsi > Drive #"
+---
+
+Tentukan drive scratch untuk matriks koefisien – selama analisis BEM Map3D.
+
+Jika beberapa drive disk terpasang, opsi ini dapat digunakan untuk mengarahkan Map3D ke tempat penyimpanan matriks koefisien. Ketika drive pertama penuh, Map3D akan menulis sisa matriks ke drive scratch berikutnya.
+
+Jika matriks solusi terlalu besar untuk dimuat ke dalam RAM (lihat Analysis > Options > VRAM dan Analysis > Options > PRAM) , penyelesaian matriks menjadi operasi yang padat I/O dan hanya bergantung pada laju I/O komputer Anda. Dalam kasus ini, sebagian besar waktu analisis dapat dihabiskan pada tahap penyelesaian karena kinerja disk yang lambat.
+
+Untuk mengatasi masalah ini, pengguna harus memasang beberapa disk berkecepatan tinggi.
+
+Map3D mendukung sepenuhnya pemrosesan paralel dan I/O disk paralel dengan opsi multi-prosesor/multi-drive.
+
+Jika Anda memiliki lisensi untuk menggunakan opsi multi-prosesor/multi-drive, Map3D menyiapkan drive tersebut menjadi susunan RAID sehingga I/O dilakukan secara tumpang tindih ke semua drive, paralel dengan perhitungan.
+
+Dengan pengaturan ini, performa I/O dapat ditingkatkan sebanding dengan jumlah drive dalam susunan.
+
+Pada uji tolok ukur berikut, model yang sama dijalankan dengan 1, 2, dan 4 disk.
+
+||1 disk|2 disk|4 disk|8GB PRAM|
+|---|---|---|---|---|
+|Throughput disk terukur (MB/detik)|55|112|206|3000 setara|
+|Penyelesaian matriks (jam)|0.546|0.282|0.163|0.033|
+|Peningkatan kecepatan penyelesaian|1x|1.9x|3.3x|16x|
+|Total waktu analisis (4 core)|0.640|0.376|0.257|0.107|
+|Peningkatan kecepatan total|1x|1.7x|2.5x|6x|
+
+Disk yang digunakan dalam uji tolok ukur ini adalah drive lama dengan kecepatan 50-60 MB/detik (Seagate Barracuda 7200.7). Drive mekanis yang lebih baru berkinerja 100 MB/detik (Seagate Momentus 7200.4). SSD SATA2 dapat memberikan lebih dari 250 MB/detik per drive. SSD SATA3 dapat memberikan lebih dari 500 MB/detik per drive. Beberapa SSD dan/atau drive NVMe diharapkan berkinerja hampir secepat PRAM. Perhatikan bahwa beberapa motherboard memiliki batasan pada throughput gabungan total dan mungkin memerlukan adaptor pengendali tambahan.
+
+Untuk menentukan apakah Anda berlisensi menggunakan opsi multi-prosesor/multi-drive, periksa Analysis > Options > #Threads.
+
+Jika Anda berlisensi menggunakan opsi multi-prosesor/multi-drive, laju disk yang lebih cepat dapat dicapai jika Anda mengatur hak istimewa SE_MANAGE_VOLUME_NAME.
+
+Kemampuan ini tersedia pada versi Windows berikut:
+
+- Windows NT 4.0, Windows 2000 Professional dan Server (maksimum 4 GB).
+
+- Windows 2000 Advanced Server (maksimum 8 GB).
+
+- Windows 2000 Datacenter Server (maksimum 32 GB).
+
+- Windows XP Professional dan Windows Server 2003 (maksimum 4 GB).
+
+- Windows Server 2003 Enterprise Edition (maksimum 32 GB).
+
+- Windows Server 2003 Datacenter Edition (maksimum 64 GB).
+
+- Windows 10 & 11 Pro (versi home tidak mendukung hal ini).
+
+Untuk mengatur hak istimewa "SE_MANAGE_VOLUME_NAME", ikuti langkah berikut:
+
+Control Panel > Administrative Tools > Local Security Policies
+
+Kemudian atur
+
+Local Policies > User Rights Assignment > Perform Volume Maintenance Tasks > Add User or Group > Everyone
+
+Anda harus melakukan reboot agar pengaturan ini berlaku.
+
+Catatan:
+
+Fungsi ini harus dicentang sebelum melakukan analisis BEM Map3D
+
+#### Analysis > BEM Analysis
+
+Anda sebaiknya menentukan drive tercepat dalam sistem Anda. Anda dapat menguji kinerja drive menggunakan
+
+Tools > Disk Performance Test

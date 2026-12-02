@@ -1,0 +1,107 @@
+---
+title: "File > Format File Model DXF"
+---
+
+Format DXF adalah file pertukaran gambar AutoCAD dengan ekstensi ".DXF".
+
+Format ini berguna untuk bertukar data model dengan perangkat lunak CAD lain.
+
+#### Entitas AutoCAD tipe blok tiga dimensi
+
+Metode yang paling andal untuk menghasilkan data yang kompatibel dengan Map3D adalah menggunakan entitas AutoCAD tiga dimensi. Entitas jenis ini menghasilkan blok yang strukturnya identik dengan blok 3D FF Map3D sehingga dapat langsung diteruskan ke Map3D. Penutupan semua permukaan dijamin saat menggunakan perintah ini karena setiap entitas tiga dimensi mendefinisikan satu blok tertutup. Ada banyak cara untuk menghasilkan objek semacam itu dari dalam AutoCAD, seperti dijelaskan di bawah.
+
+#### 3DMESH
+
+![Figure from page 527](/images/page-527-img-13.png)
+
+Metode yang direkomendasikan untuk mendefinisikan entitas AutoCAD tiga dimensi adalah menggunakan perintah 3DMESH, dengan AutoCAD THICKNESS dan WIDTH diatur sama dengan nol. 3DMESH ini dapat ditentukan dengan nilai M dan N sesuai keinginan. Jika N diatur sama dengan 3 atau 4, entitas ini akan masuk ke Map3D sebagai blok. Pendekatan ini adalah yang paling umum, tetapi juga yang paling rumit untuk ditentukan karena tata letak lantai dan atap drift harus didefinisikan sepanjang drift.
+
+#### PLINE, POLYLINE atau ELLIPSE dengan WIDTH dan THICKNESS
+
+![Figure from page 528](/images/page-528-img-1.png)
+
+Teknik yang paling sederhana untuk membuat drift atau stope dengan penampang persegi panjang beraturan dan tinggi seragam adalah menggunakan perintah AutoCAD PLINE. Pengguna cukup mendefinisikan UCS (sistem koordinat pengguna) AutoCAD untuk drift, lalu mendefinisikan garis tengah elevasi lantai drift menggunakan perintah AutoCAD PLINE. Lebar drift kemudian ditentukan menggunakan perintah AutoCAD PEDIT. Lebar konstan maupun lebar yang berubah pada setiap vertex dapat ditentukan. AutoCAD COLOUR (nomor blok Map3D) dan AutoCAD THICKNESS (tinggi drift) ditentukan menggunakan perintah AutoCAD CHANGE PROPERTIES. Perintah AutoCAD POLYLINE dan ELLIPSE juga dapat digunakan untuk membuat drift dengan AutoCAD WIDTH dan THICKNESS tertentu.
+
+#### PLINE, POLYLINE atau SOLID dengan THICKNESS saja
+
+![Figure from page 528](/images/page-528-img-4.png)
+
+Metode sederhana lain untuk mendefinisikan drift atau stope dengan penampang persegi panjang adalah menggunakan salah satu perintah AutoCAD PLINE, POLYLINE atau SOLID dengan AutoCAD THICKNESS tertentu (tinggi drift), dan AutoCAD WIDTH diatur sama dengan nol (lihat Gambar 32). Meskipun pendekatan ini lebih umum daripada PLINE, pendekatan ini juga lebih rumit untuk ditentukan karena denah lantai drift harus didefinisikan sepanjang drift. Jika perintah AutoCAD PLINE atau POLYLINE digunakan, Anda harus membentuk loop tertutup dengan 3 atau 4 segmen garis.
+
+#### Entitas AutoCAD tiga dimensi lainnya
+
+AutoCAD menyediakan rutin untuk menghasilkan beberapa objek tiga dimensi, termasuk bola, torus, kotak, kerucut, dan sebagainya. Semuanya dapat digunakan jika diinginkan. Pengguna bertanggung jawab menutup ujung terbuka dari bentuk seperti belahan bola dan kerucut.
+
+#### Entitas AutoCAD tipe pelat dua dimensi
+
+Data yang kompatibel dengan Map3D juga dapat ditentukan dalam bentuk entitas AutoCAD dua dimensi. Teknik ini tidak seandal metode yang dijelaskan di atas karena penutupan semua permukaan tidak lagi dijamin. Pengguna harus mendefinisikan galian dengan serangkaian pelat permukaan (semuanya diberi nomor warna AutoCAD yang sama), yang harus bertemu di sepanjang tepinya dan menyelubungi galian sepenuhnya dengan kulit permukaan yang menerus. Permukaan ini strukturnya identik dengan pelat permukaan Map3D. Penutupan semua permukaan tidak dijamin saat menggunakan metode ini karena pengguna mungkin melewatkan satu bidang permukaan sehingga terbentuk lubang pada permukaan galian. Pengguna harus berhati-hati menempatkan semua pelat sehingga semua permukaan tertutup dengan sempurna.
+
+#### LINE, PLINE, 3DPOLY, POLYLINE dan ELLIPSE - THICKNESS saja
+
+![Figure from page 529](/images/page-529-img-3.png)
+
+Entitas ini dapat digunakan untuk mendefinisikan pelat dua dimensi. Pengguna cukup mendefinisikan UCS (sistem koordinat pengguna) AutoCAD untuk pelat, lalu mendefinisikan tepi pelat menggunakan salah satu perintah AutoCAD LINE, PLINE, 3DPOLY, POLYLINE atau ELLIPSE. AutoCAD COLOUR (nomor blok Map3D) dan AutoCAD THICKNESS (lebar pelat) ditentukan menggunakan perintah AutoCAD CHANGE PROPERTIES. AutoCAD WIDTH harus diatur sama dengan nol.
+
+#### LINE, PLINE, 3DPOLY, POLYLINE dan ELLIPSE dengan WIDTH saja
+
+![Figure from page 529](/images/page-529-img-6.png)
+
+Dengan entitas ini, pengguna mendefinisikan garis tengah pelat menggunakan salah satu perintah AutoCAD LINE, PLINE, 3DPOLY, POLYLINE atau ELLIPSE. Lebar kemudian ditentukan menggunakan perintah AutoCAD PEDIT. Lebar konstan maupun lebar yang berubah pada setiap vertex dapat ditentukan. AutoCAD THICKNESS harus diatur sama dengan nol.
+
+#### 3DFACE, POLYLINE atau LWPOLYLINE
+
+![Figure from page 529](/images/page-529-img-9.png)
+
+Permukaan dua dimensi juga dapat dibuat menggunakan perintah AutoCAD 3DFACE. Metode ini lebih umum, tetapi karena semua sudut AutoCAD 3DFACE harus ditentukan, metode ini juga lebih rumit.
+
+#### 3DMESH
+
+![Figure from page 530](/images/page-530-img-4.png)
+
+Permukaan dua dimensi yang kompleks dapat dibuat menggunakan jenis 3DMESH dengan N lebih besar dari 4 (misalnya Rulesurf, Tabsurf, Revsurf, dan sebagainya). Untuk bentuk ini, rutin konversi DXF membuat serangkaian 3DFACE untuk menggambarkan permukaan galian. Permukaan ini strukturnya identik dengan pelat permukaan Map3D. Penutupan permukaan relatif mudah dipastikan pada kasus ini karena konstruksinya yang beraturan.
+
+#### Entitas AutoCAD yang tidak didukung
+
+Ada sejumlah entitas AutoCAD yang tidak didukung, artinya Map3D tidak dirancang untuk merekonstruksinya sebagaimana tampil di dalam AutoCAD. Entitas ini meliputi entitas CIRCLE, ARC dan DOUGHNUT. Entitas ini mungkin didukung pada pembaruan Map3D di masa mendatang. Perhatikan bahwa sebagian besar bentuk dapat dibuat dengan cara lain menggunakan perintah AutoCAD ELLIPSE atau perintah 3DMESH.
+
+#### AutoCAD DXF EXTENDED ENTITY DATA
+
+DXF EXTENDED ENTITY DATA (EED) merupakan bagian dari spesifikasi DXF. EED memungkinkan Anda memberi tag pada setiap DXF ENTITY dengan atribut data khusus. Berikut daftar EED yang didukung oleh Map3D.
+
+Sebagian besar sistem CAD memungkinkan Anda menambahkan EED ini ke DXF Anda. Misalnya, Deswik menyebutnya "atribut", sehingga dari dalam Deswik Anda kini dapat membuat geometri Map3D, termasuk penentuan nama blok, warna, dan urutan penambangan Map3D:
+
+- Ekspor setiap blok menggunakan DXF-POLYLINE/POLYFACEMESH - ini adalah pengaturan default Deswik.
+
+- Disarankan agar Anda tidak menggunakan DXF-3DFACE.
+
+- Di Deswik, atribut diekspor ke DXF sebagai AutoCAD Extended Entity Data.
+
+- Nama atribut (nama atribut tidak peka huruf besar/kecil) didefinisikan sebagai berikut: `o` MAP3D_BLOCKNAME - nama blok (default kosong).
+
+   - MAP3D_BLOCKCOLOR atau MAP3D_BLOCKCOLOUR - nomor warna Map3D (default adalah nomor warna yang ditentukan Deswik).
+
+   - MAP3D_BLOCKTYPE - 1 untuk FF, 2 untuk DD, 98 untuk FF tidak aktif, 99 untuk DD tidak aktif, 0 untuk bidang grid (default adalah 1 untuk FF).
+
+   - MAP3D_MSTEP# - # adalah nomor tahap penambangan (default adalah digali pada tahap 1).
+
+   - Ø Misalnya, untuk menggali pada tahap penambangan 2, buat atribut bernama MAP3D_MSTEP2 lalu tentukan 0 (galian) sebagai nilai atribut.
+
+   - Ø Misalnya, untuk melakukan timbunan kembali pada tahap penambangan 3, buat atribut bernama MAP3D_MSTEP3 lalu tentukan 4 (dengan 4 adalah nomor material yang mewakili timbunan kembali) sebagai nilai atribut.
+
+   - MAP3D_BLOCKNUMBER - nomor pengenal blok yang unik (default adalah nomor unik yang berbeda untuk setiap DXF-POLYLINE/POLYFACEMESH atau setiap DXF-3DFACE).
+
+- Nama atribut tidak peka huruf besar/kecil.
+
+- Semua atribut dapat didefinisikan sebagai string (kode grup 1000), bilangan bulat (kode grup 1070 atau 1071) atau bilangan real (kode grup 1040).
+
+- Semua atribut bersifat opsional - default disediakan seperti ditentukan di atas.
+
+- Perhatikan bahwa jika tidak ada atribut yang ditentukan Map3D, DXF akan terbaca dengan sukses asalkan Anda menggunakan DXF-POLYLINE/POLYFACEMESH.
+
+- Map3D akan menganggap setiap DXF-POLYLINE/POLYFACEMESH sebagai blok tersendiri.
+
+- Jika Anda menggunakan beberapa DXF-3DFACE, Map3D mungkin kesulitan mengelompokkannya menjadi blok.
+
+- Masalah ini hanya terjadi jika blok yang bersebelahan memiliki sudut yang sama dan nama yang sama.
+
+- MAP3D_BLOCKNUMBER dapat digunakan untuk mengidentifikasi DXF-3DFACE yang termasuk dalam blok yang terpisah.

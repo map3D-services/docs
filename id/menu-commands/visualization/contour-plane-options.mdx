@@ -1,0 +1,125 @@
+---
+title: "Opsi bidang kontur"
+---
+
+Memungkinkan pengaturan bidang yang digunakan untuk membuat kontur data titik visualisasi (lihat Visualization).
+
+![Figure from page 469](/images/page-469-img-3.png)
+
+**X-centre** – nilai koordinat x pusat bidang kontur.
+
+**Y-centre** – nilai koordinat y pusat bidang kontur. **Z-centre** – nilai koordinat z pusat bidang kontur. **Dip of plane** – dip bidang kontur.
+
+**Dip direction** – arah dip bidang kontur.
+
+**Dip of normal** – dip normal terhadap bidang kontur (nilai ini berbeda 90° dari dip bidang).
+
+**Pick Normal** - mengaktifkan kursor sehingga permukaan dapat dipilih secara interaktif. Pusat, dip, dan arah dip bidang kontur akan ditetapkan sejajar dengan permukaan yang dipilih.
+
+**Copy from Grid#** – menyalin parameter lokasi dan orientasi dari bidang grid model. **Linear regression** – menemukan bidang yang paling sesuai melalui data seismik dengan meminimalkan
+
+jarak normal dari semua titik ke bidang tersebut.
+
+**Make Grid** – membuat bidang grid model dari bidang kontur.
+
+**Make Map3Di file** – menghasilkan file data dari data berkontur yang akan digunakan untuk pembebanan seismik pada analisis **Map3Di** (dijelaskan lebih lanjut di bawah).
+
+#### Contour Plane Options:
+
+**Num in voxel** – jumlah titik di dalam setiap voxel dikonturkan. **Sum in voxel** – jumlah nilai persamaan plot untuk semua titik yang berada dalam voxel dikonturkan.
+
+**Sum/Num in voxel** – hasil bagi kedua nilai tersebut dikonturkan.
+
+![Figure from page 470](/images/page-470-img-3.png)
+
+![Figure from page 470](/images/page-470-img-4.png)
+
+- **Grid spacing** – jarak grid yang digunakan untuk membuat kontur data seismik. Karena voxel berpusat pada setiap sudut grid, parameter ini mengendalikan kerapatan voxel. Perhatikan bahwa jika jarak grid lebih kecil daripada lebar voxel, voxel yang berdekatan akan saling tumpang tindih.
+
+**Voxel width** – lebar voxel diukur sejajar dengan tepi bidang grid.
+
+**Voxel height** – tinggi voxel diukur tegak lurus terhadap bidang grid. Hal ini memungkinkan pengguna untuk
+
+membatasi jarak dari bidang grid yang datanya akan disertakan dalam pembuatan kontur.
+
+**Outlines** – menggambar garis tepi voxel yang sebenarnya.
+
+- **Persist** – jika dicentang, titik akan diplot ulang setiap kali model diorientasikan ulang, digeser, atau di-zoom. Karena proses ini dapat memakan waktu untuk model yang besar, opsi ini tidak selalu diinginkan.
+
+**Translucent** - menggambar titik sebagai bola tembus pandang.
+
+**Zero Contour** - jika tidak dicentang, kontur di bawah rentang kontur minimum tidak digambar. Hal ini
+
+berguna untuk menampilkan kontur ketika hanya bagian atas dari rentang kontur yang penting. **Range** – menentukan nilai minimum, maksimum, dan interval untuk penskalaan radius dan pembuatan kontur.
+
+- Plot membuat ulang plot. Tombol ini dapat ditempatkan pada View Toolbar (Tools >
+
+- View Toolbar Configure) atau Contour Toolbar (Tools > Contour Toolbar Configure).
+
+#### Linear Regression:
+
+Regresi linear dilakukan dengan mencari bidang yang memiliki nilai **_rms_** minimum (root mean square, atau jarak rata-rata semua titik ke bidang hasil fitting).
+
+Teori standar tentang koefisien korelasi tidak sesuai sebagai ukuran kesesuaian dalam kasus ini. Hal ini karena kita tidak tertarik pada "ukuran derajat asosiasi antarvariabel", melainkan ingin mengetahui seberapa baik bidang hasil fitting merepresentasikan data kita. Perhatikan bahwa jika semua data terletak pada satu bidang horizontal, kita memperoleh kesesuaian bidang yang sempurna. Namun, menurut definisi, korelasinya nol
+
+(sehingga koefisien korelasi sama dengan nol) karena nilai z tidak bergantung pada nilai x atau y. Ini bukan yang kita inginkan.
+
+Di sini didefinisikan parameter yang mirip dengan koefisien variasi (ukuran variabilitas dibagi besarannya). **_Cv_** didefinisikan secara sederhana sebagai nilai **_rms_** (jarak rata-rata semua titik ke bidang hasil fitting) dibagi jarak rata-rata semua titik ke titik pusat (centroid). Parameter ini mengukur seberapa baik bidang tersebut merepresentasikan data. Rasio ini biasanya dinyatakan dalam persen. Dengan definisi ini, data acak memberikan **Cv** =100% (variabilitas 100%). Kesesuaian sempurna memberikan **_Cv_** =0 (variabilitas 0%). Perhatikan bahwa **_Cv_** dapat melebihi 100%. Anda dapat menganggap parameter ini sebagai rasio variabilitas di sekitar bidang dibagi lebar fisik kumpulan data.
+
+Hal ini sangat mirip dengan definisi formal koefisien variasi, yaitu deviasi standar dibagi rata-rata. Sebagian besar material geologi memiliki sifat dengan **_Cv_** sekitar 20 hingga 30%. **_Cv_** dapat diubah menjadi koefisien korelasi yang setara menggunakan
+
+**_r_ = (1-** **_Cv_ ²)**<sup>**½**</sup>
+
+tetapi ini sebenarnya bukan parameter yang tepat untuk digunakan, dan terdapat masalah dalam definisi untuk kasus ketika **_Cv_** melebihi 1.
+
+Baik **rms** maupun **_Cv_** ditampilkan untuk bidang saat ini setiap kali data diplot.
+
+#### Make Map3Di file:
+
+Untuk membuat file pembebanan Map3Di, seseorang harus menentukan distribusi perpindahan geser (ride) yang ditunjukkan oleh seismisitas. Hal ini memerlukan beberapa asumsi (lihat A. McGarr, "Some Applications of Seismic Source Mechanism Studies to Assessing Underground Hazard", Proc. 1st International Symposium on Rockbursts and Seismicity in Mines, SAIMM, Johannesburg, 1984, pp. 199-208, dan Hoffman, G, R. Sewjee and G. van Aswegan, "First steps in the integration of numerical modelling and seismic monitoring", 5th International Symposium on Rockburst and Seismicity in Mines, SAIMM, Johannesburg, 2000, pp. 397-404.) yang diuraikan di sini:
+
+1) Mengasumsikan model slip. Di sini kita dapat mempertimbangkan model retakan elips (Brune) atau model asperitas dengan tepi lunak akibat rayapan (Walsh, J.J. dan J. Waterson, "Distribution of cumulative displacements and seismic slip on a single normal fault surface", J. Struct. Geol., V. 9, 1987, pp. 1039-1046). Umumnya bentuk lingkaran (penny) akan digunakan kecuali pengguna memiliki cara untuk mendefinisikan bentuk alternatif.
+
+2) Nilai rata-rata slip dapat ditentukan dari momen seismik **_Mo_ =** m **_AD_** dengan m adalah modulus rigiditas, **_A_** adalah luas sumber (ditentukan dari radius sumber), dan **_D_** adalah slip rata-rata sepanjang sesar. Nilai ini juga dapat ditentukan dari penurunan regangan seismik ("Seismic Strain Drop").
+
+3) Radius permukaan slip dapat diperkirakan dari radius Brune sebagai kecepatan gelombang geser dan **_fo_** adalah frekuensi sudut (corner frequency). Untuk model asperitas, radius **_a_ = 2.34** b **/(2** p **_fo_ )** , dengan b ditentukan dari radius "Apparent Volume" mungkin lebih tepat.
+
+4) Orientasi slip dapat ditentukan dari tensor momen seismik jika tersedia, atau dari kondisi tegangan hasil pemodelan.
+
+Dari keempat butir ini, Anda dapat menentukan profil slip yang ditunjukkan oleh kejadian seismik.
+
+Untuk profil elips, distribusi perpindahan geser (ride) dinyatakan oleh
+
+**1.50** **_D_ (1-** **_r_ ²/** **_a_ ²)**<sup>**½**</sup>
+
+Untuk profil asperitas, distribusi perpindahan geser (ride) dinyatakan oleh
+
+#### 2.89 _D_ (1- _r_ / _a_ )(1+2 _r_ / _a_ -3 _r_ ²/ _a_ ²)<sup>½</sup>
+
+File pembebanan seismik dapat dibuat untuk Map3Di sebagai berikut:
+
+- 1) Buat file data seismik berupa serangkaian titik:
+
+**x1 y1 z1 f1 f2 … x2 y2 z2 f1 f2 … x3 y3 z3 f1 f2 … ...**
+
+dengan **xi yi zi** menyatakan koordinat setiap titik,
+
+**f1** menyatakan slip rata-rata **_D_**, dan **f2** menyatakan radius sumber **_a_** .
+
+- 2) Dengan menggunakan rutin Visualization, untuk profil elips tentukan persamaan plot sebagai
+
+   - **1.50*f1*sqrt(1-rip^2/f2^2)**
+
+Untuk profil asperitas gunakan
+
+#### 2.89*f1*(1-rip/f2)*sqrt(1+2*rip/f2-3*rip^2/f2^2)
+
+3) Pilih bidang yang diinginkan, jarak grid, lalu atur tinggi dan lebar voxel yang diinginkan. Tinggi voxel dapat digunakan untuk memangkas kejadian di luar bidang. Lebar voxel penting dipilih sama dengan radius kejadian terbesar yang diinginkan agar perpindahan geser (ride) terdistribusi ke seluruh voxel yang terpengaruh.
+
+- 4) Atur Plotting Options ke "Sum in Voxel" lalu Plot.
+
+- 5) Make Map3Di file.
+
+- 6) Lihat file Map3Di menggunakan CAD > Properties > Map3Di Setup dan lihat parameter f2.
+
+Lihat **CAD > Properties > Map3Di** untuk detail mengenai format data.

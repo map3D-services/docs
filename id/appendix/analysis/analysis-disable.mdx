@@ -1,0 +1,39 @@
+---
+title: "Analisis > Nonaktifkan"
+---
+
+Menonaktifkan elemen batas yang memiliki galat tegangan permukaan ( _Serr_ ) lebih besar dari sepuluh kali nilai akar rata-rata kuadrat ( _Rms_ ) untuk semua elemen.
+
+Selama penyelesaian matriks, Map3D berupaya menyelesaikan secara progresif persamaan simultan yang tersimpan dalam matriks koefisien, bersama persamaan lain yang menggambarkan zona material alternatif, slip sesar, rayapan, dan sebagainya. Solusi dianggap telah konvergen ketika galat tegangan permukaan maksimum dan galat kriteria keruntuhan maksimum turun di bawah toleransi tegangan yang ditentukan pengguna, _STOL_
+
+Analysis > CParams > STOL
+
+Pada beberapa masalah, elemen tertentu tidak akan konvergen ke suatu solusi karena kondisi numerik yang sangat buruk. Jika pengguna puas dengan tingkat akurasi saat ini, solusi dapat dipaksakan dengan mencentang opsi ini.
+
+Fungsi ini memerintahkan Map3D untuk menonaktifkan semua elemen dengan nilai _Serr_ > 10 _Rms_. Beberapa iterasi setelah fungsi ini dijalankan, elemen tambahan dapat muncul dengan masalah yang sama sehingga fungsi ini perlu dijalankan lagi. Setelah beberapa kali, semua elemen akan dinonaktifkan dan solusi dapat dilanjutkan hingga konvergen.
+
+Berhati-hatilah secara ekstrem saat menggunakan fungsi ini karena hasilnya akan mengandung galat numerik yang mungkin signifikan.
+
+Catatan:
+
+Distribusi galat tegangan permukaan dapat ditampilkan dengan memilih
+
+Plot > Surface Components > Serr Stress Error
+
+dari bilah alat solve.
+
+Distribusi galat kriteria keruntuhan dapat ditampilkan dengan memilih
+
+Plot > Surface Components > Ferr Failure Error
+
+dari bilah alat solve.
+
+Selama analisis, bilah alat solve akan ditampilkan saat analisis ditangguhkan dengan
+
+Analysis > Suspend
+
+hanya jika
+
+#### Tools > Solve Toolbar
+
+telah dicentang.

@@ -1,0 +1,337 @@
+---
+title: "Properti"
+---
+
+## 5.3.12.1 Control Parameters
+
+Spesifikasi parameter kontrol analisis.
+
+![Figure from page 324](/images/page-324-img-7.png)
+
+**Job Title** - menentukan judul proyek yang deskriptif.
+
+**Maximum # of Time Steps (** **_NLD_ )** - menentukan jumlah langkah maksimum yang akan digunakan selama analisis. Parameter ini hanya relevan jika Anda melakukan analisis rayapan non-linear
+
+#### Analysis > Options > Creep
+
+yang membatasi jumlah langkah waktu sebenarnya.
+
+Jika parameter ini terlampaui, program berhenti dan pengguna diminta memberikan instruksi untuk melanjutkan. Parameter ini dapat dimodifikasi selama penyelesaian.
+
+Kecuali pengguna memiliki alasan khusus untuk membatasi jumlah langkah waktu, parameter ini sebaiknya diatur ke angka yang sangat besar.
+
+**Maximum # of Iterations (** **_NIT_ )** - menentukan jumlah iterasi maksimum yang akan digunakan selama penyelesaian matriks.
+
+Jika parameter ini terlampaui, program berhenti dan pengguna diminta memberikan instruksi untuk melanjutkan. Parameter ini dapat dimodifikasi selama penyelesaian.
+
+Kecuali pengguna memiliki alasan khusus untuk membatasi jumlah langkah waktu, parameter ini sebaiknya diatur ke angka yang sangat besar.
+
+**Stress Tolerance (** **_STOL_ )** - menentukan akurasi yang diperlukan untuk penyelesaian matriks.
+
+Selama penyelesaian matriks, akurasi ditingkatkan secara bertahap pada setiap iterasi. Ketika galat tegangan maksimum turun di bawah nilai ini, matriks dapat dianggap telah terselesaikan.
+
+Nilai yang disarankan untuk parameter ini adalah 0,1% dari kondisi tegangan medan jauh pada kedalaman yang diminati. _STOL_ harus ditentukan dalam satuan yang sama dengan kondisi tegangan medan jauh (misalnya MPa atau psi).
+
+**Relaxation Parameter (** **_RPAR_ )** - menentukan nilai relaksasi maksimum yang akan digunakan selama penyelesaian matriks.
+
+Selama penyelesaian matriks, program terus memodifikasi parameter relaksasi untuk mencapai konvergensi dengan iterasi sesedikit mungkin. Parameter ini membatasi nilai maksimum yang akan digunakan.
+
+Nilai 1.2 direkomendasikan untuk masalah dengan kondisi yang baik. Untuk masalah dengan kondisi yang buruk, gunakan nilai 0.8.
+
+**Element Length (** **_AL_ )** - menentukan panjang elemen minimum.
+
+Selama proses diskretisasi, semua permukaan model (permukaan blok FF dan bidang DD) dibagi menjadi elemen batas dengan panjang sisi
+
+_Lelem = Delem/DON_
+
+dengan _Delem_ ditentukan oleh Map3D sebagai jarak terkecil antara permukaan model yang berdekatan. Karena pada beberapa lokasi jarak _Delem_ dapat bernilai nol, panjang sisi elemen minimum _AL_ harus ditentukan.
+
+_AL_ harus ditetapkan sama dengan dua kali lebar pilar atau stope terkecil. Gunakan satuan yang sama dengan satuan yang digunakan untuk menentukan koordinat (misalnya meter atau kaki).
+
+Setelah diskretisasi selesai, jarak _Delem_ dapat diplot menggunakan
+
+Plot > Miscellaneous > Delem distance to nearest element on surfaces.
+
+Perhatikan bahwa jika diinginkan, perilaku ini dapat ditimpa untuk setiap elemen dengan menentukan lebar maksimum untuk setiap elemen
+
+#### CAD > Edit > Entity Properties > Maximum Width
+
+Hal ini memungkinkan pengguna memaksakan diskretisasi yang halus dan seragam pada permukaan di area yang tidak memiliki bidang grid.
+
+**Grid Spacing (** **_AG_ )** - menentukan jarak grid minimum.
+
+Selama proses diskretisasi, semua grid titik medan dan permukaan model dibagi menjadi elemen dengan panjang sisi
+
+_Lgrid = Dgrid/DOL_
+
+dengan _Dgrid_ ditentukan oleh Map3D sebagai jarak terkecil antara permukaan model dan bidang grid. Karena pada beberapa lokasi jarak _Dgrid_ dapat bernilai nol, jarak grid minimum _AG_ harus ditentukan. Proses yang sama digunakan untuk mendiskretisasi permukaan model (permukaan blok FF dan bidang DD) yang berada di dekat grid titik medan.
+
+_AG_ harus ditetapkan sama dengan dimensi terkecil yang diminati. Misalnya, jika pengguna perlu melihat distribusi tegangan pada pilar selebar 2 m, nilai _AG_ sebesar 0.5 akan memberikan jumlah titik medan yang cukup untuk pembuatan kontur yang akurat. Gunakan satuan yang sama dengan satuan yang digunakan untuk menentukan koordinat (misalnya meter atau kaki).
+
+Setelah diskretisasi selesai, jarak _Dgrid_ dapat diplot pada permukaan model menggunakan
+
+Plot > Surface Components > Dgird distance to nearest grid
+
+atau pada grid menggunakan
+
+Plot > Miscellaneous > Delem distance to nearest element on grids.
+
+Perhatikan bahwa jika diinginkan, perilaku ini dapat ditimpa untuk setiap grid dengan menentukan jarak maksimum untuk setiap grid
+
+#### CAD > Edit > Entity Properties > Maximum Width
+
+Hal ini memungkinkan pengguna memaksakan diskretisasi yang halus dan seragam pada grid.
+
+**Grid Discretize (** **_DOL_ ) -** menentukan rasio jarak terhadap panjang elemen yang diinginkan, yang digunakan untuk menentukan jarak grid dari
+
+_Lgrid = Dgrid/DOL_
+
+dengan _Dgrid_ ditentukan oleh Map3D sebagai jarak terkecil antara permukaan model dan bidang grid.
+
+Nilai _DOL_ sebesar 1.0 umumnya memadai dan diperkirakan menghasilkan solusi dengan galat 10-20%. Jika akurasi yang lebih tinggi diperlukan, nilai _DOL_ sebesar 2.0 akan menghasilkan galat 5-10%. Gunakan nilai 4.0 untuk galat kurang dari 5%. Meskipun nilai _DOL_ yang lebih tinggi menghasilkan lebih banyak elemen batas sehingga waktu proses lebih lama, hal ini diperlukan untuk memperoleh akurasi yang lebih tinggi.
+
+Setelah diskretisasi selesai, rasio _Dgrid/Lelem_ dapat diplot pada permukaan model menggunakan
+
+Plot > Miscellaneous > Dgrid/Lelem _DOL_ ratio on surfaces
+
+atau rasio _Dgrid/Lgrid_ pada grid menggunakan
+
+Plot > Miscellaneous > Dgrid/Lgrid _DOL_ ratio on grids.
+
+**Element Discretize (** **_DON_ ) -** menentukan rasio jarak terhadap panjang elemen yang diinginkan, yang digunakan untuk menentukan panjang sisi elemen
+
+_Lelem = Delem/DON_
+
+dengan _Delem_ menyatakan jarak ke permukaan model terdekat.
+
+Nilai _DON_ sebesar 0.5 umumnya memadai untuk semua masalah, kecuali yang memiliki galian atau pilar yang sangat sempit. Pada kasus terakhir ini, nilai _DON_ sebesar 1.0 direkomendasikan. Meskipun nilai _DON_ yang lebih tinggi menghasilkan lebih banyak elemen batas sehingga waktu proses lebih lama, hal ini diperlukan untuk memperoleh masalah yang berkondisi baik dan dapat diselesaikan pada galian atau pilar yang sangat sempit.
+
+Setelah diskretisasi selesai, rasio _Delem/Lelem_ dapat diplot menggunakan
+
+Plot > Miscellaneous > Delem/Lelem _DON_ ratio on surfaces.
+
+**Matrix Lumping (** **_DOC_ ) -** menentukan rasio jarak terhadap panjang elemen yang diinginkan. Selama perakitan matriks, semua elemen yang muat dalam dimensi
+
+#### _Delem/DOC_
+
+akan dikelompokkan (lumped) menjadi satu. _Delem_ menyatakan jarak ke permukaan model terdekat.
+
+Sama seperti untuk _DOL_, nilai _DOC_ sebesar 1.0 umumnya memadai dan diperkirakan menghasilkan solusi dengan galat 10-20%. Jika akurasi yang lebih tinggi diperlukan, nilai _DOC_ sebesar 2.0 akan menghasilkan galat 5-10%. Gunakan nilai 4.0 untuk galat kurang dari 5%. Meskipun nilai _DOC_ yang lebih tinggi menghasilkan matriks koefisien yang lebih besar sehingga waktu proses lebih lama, hal ini diperlukan untuk memperoleh akurasi yang lebih tinggi.
+
+Setelah diskretisasi selesai, jarak _Delem_ dapat diplot menggunakan
+
+Plot > Miscellaneous > Delem distance to nearest element on surfaces.
+
+**Element Lumping (** **_DOE_ ) -** menentukan rasio jarak terhadap panjang elemen yang diinginkan. Selama perakitan grid, semua elemen yang muat dalam dimensi
+
+#### _Dgrid/DOE_
+
+akan dikelompokkan (lumped) menjadi satu. _Dgrid_ menyatakan jarak ke permukaan grid titik medan terdekat.
+
+Nilai _DOE_ sebesar 2.0 umumnya memadai dan diperkirakan menghasilkan solusi dengan galat 10-20%. Jika akurasi yang lebih tinggi diperlukan, nilai _DOE_ sebesar 4.0 akan menghasilkan galat 5-10%. Gunakan nilai 8.0 untuk galat kurang dari 5%. Meskipun nilai _DOE_ yang lebih tinggi menghasilkan waktu proses yang lebih lama, hal ini diperlukan untuk memperoleh akurasi yang lebih tinggi.
+
+Setelah diskretisasi selesai, jarak _Dgrid_ dapat diplot pada grid menggunakan
+
+Plot > Miscellaneous > Delem distance to nearest element on grids.
+
+**Grid Lumping (** **_DOG_ ) -** menentukan rasio jarak terhadap panjang elemen yang diinginkan. Selama perakitan grid, semua titik grid yang muat dalam dimensi
+
+#### _Dgrid/DOG_
+
+akan dikelompokkan (lumped) menjadi satu. _Dgrid_ menyatakan jarak ke permukaan grid titik medan terdekat.
+
+Nilai _DOG_ sebesar 2.0 umumnya memadai dan diperkirakan menghasilkan solusi dengan galat 10-20%. Jika akurasi yang lebih tinggi diperlukan, nilai _DOG_ sebesar 4.0 akan menghasilkan galat 5-10%. Gunakan nilai 8.0 untuk galat kurang dari 5%. Meskipun nilai _DOG_ yang lebih tinggi menghasilkan waktu proses yang lebih lama, hal ini diperlukan untuk memperoleh akurasi yang lebih tinggi.
+
+Setelah diskretisasi selesai, jarak _Dgrid_ dapat diplot pada grid menggunakan
+
+Plot > Miscellaneous > Delem distance to nearest element on grids.
+
+**Aspect Ratio (** **_DOR_ ) -** menentukan rasio aspek elemen yang diinginkan. Nilai _DOR_ sebesar 5.0 direkomendasikan untuk semua masalah, kecuali jika pengguna menginginkan elemen sempit dibagi menjadi bentuk yang lebih seragam.
+
+Menetapkan _DON_ =0.5, _DOL=DOC_ =1, _DOE=DOG_ =2 untuk galat 10-20%. Menetapkan _DON_ =0.5, _DOL=DOC_ =2, _DOE=DOG_ =4 untuk galat 5-10%. Menetapkan _DON_ =1, _DOL=DOC_ =4, _DOE=DOG_ =8 untuk galat &lt; 5%.
+
+**Comments -** memungkinkan Anda menentukan komentar yang akan disimpan bersama proses analisis.
+
+#### Ringkasan:
+
+- _STOL_ harus ditetapkan sama dengan 0,1% dari kondisi tegangan medan jauh pada kedalaman yang diminati. Gunakan satuan yang sama dengan kondisi tegangan medan jauh (misalnya MPa atau psi).
+
+- _AL_ harus ditetapkan sama dengan dua kali lebar pilar atau stope terkecil. Gunakan satuan yang sama dengan satuan yang digunakan untuk menentukan koordinat (misalnya meter atau kaki).
+
+- _AG_ harus ditetapkan sama dengan dimensi terkecil yang diminati. Gunakan satuan yang sama dengan satuan yang digunakan untuk menentukan koordinat (misalnya meter atau kaki).
+
+- Elemen didiskretisasi hingga panjang sisi yang merupakan nilai yang lebih kecil antara _Delem/DON_ dan _Dgrid/DOL_, sehingga tidak boleh kurang dari _AL_ dan tidak boleh lebih besar dari lebar maksimum.
+
+- Grid didiskretisasi dengan jarak yang ditentukan dari _Dgrid/DOL_ sehingga tidak boleh kurang dari _AG_ dan tidak boleh lebih besar dari jarak maksimum.
+
+- Selama perakitan matriks, semua elemen yang muat dalam dimensi _Delem/DOC_ akan dikelompokkan (lumped) menjadi satu.
+
+- Selama perakitan grid, semua elemen yang muat dalam dimensi _Dgrid/DOE_ akan dikelompokkan (lumped) menjadi satu.
+
+- Selama perakitan grid, semua titik grid yang muat dalam dimensi _Dgrid/DOG_ akan dikelompokkan (lumped) menjadi satu.
+
+#### Catatan:
+
+Untuk pembahasan yang lebih rinci tentang diskretisasi dan pengelompokan, lihat
+
+- Discretization and Lumping.
+
+## 5.3.12.2 Mining Step Titles
+
+Spesifikasi judul deskriptif untuk setiap tahap penambangan.
+
+![Figure from page 329](/images/page-329-img-3.png)
+
+## 5.3.12.3 Material Properties
+
+Spesifikasi properti material.
+
+Beberapa kotak dialog yang berbeda akan muncul tergantung pada jenis material yang dipilih: Mohr-Coulomb, Hoek-Brown, Drucker-Prager, Backfill Hyperbolic, dan None.
+
+Mohr-Coulomb pada blok 3D FF dapat digunakan sebagai aturan aliran untuk perilaku material non-linear di Map3D Non-Linear dan Map3D Visco-Plastic. Dapat juga digunakan sebagai kriteria keruntuhan pada blok 3D FF atau pada material host di Map3D Fault-Slip.
+
+Hoek-Brown pada blok 3D FF dapat digunakan sebagai kriteria keruntuhan pada blok 3D FF atau pada material host di Map3D Fault-Slip.
+
+Drucker-Prager pada blok 3D FF dapat digunakan sebagai kriteria keruntuhan pada blok 3D FF atau pada material host di Map3D Fault-Slip.
+
+Fault-Gouge pada bidang DD dapat digunakan sebagai aturan aliran pada bidang DD di Map3D Fault-Slip, Map3D NonLinear, atau Map3D Visco-Plastic.
+
+Equilibrated-Gouge pada bidang DD dapat digunakan sebagai aturan aliran pada bidang DD di Map3D Fault-Slip, Map3D Non-Linear, atau Map3D Visco-Plastic.
+
+Yielding-Pillar pada bidang DD dapat digunakan sebagai aturan aliran pada bidang DD di Map3D Fault-Slip, Map3D NonLinear, atau Map3D Visco-Plastic.
+
+Hyperbolic-Backfill pada bidang DD dapat digunakan sebagai aturan aliran pada bidang DD di Map3D Fault-Slip, Map3D Non-Linear, atau Map3D Visco-Plastic.
+
+Quadratic-Backfill pada bidang DD dapat digunakan sebagai aturan aliran pada bidang DD di Map3D Fault-Slip, Map3D Non-Linear, atau Map3D Visco-Plastic.
+
+Softened Material pada blok 3D FF atau bidang DD dapat digunakan untuk melunakkan material elastis guna mensimulasikan luluhnya massa batuan dan efek redistribusi tegangan yang dihasilkannya.
+
+Stress State menentukan kondisi tegangan sebelum penambangan.
+
+Dalam analisis elastis, kriteria keruntuhan hanya digunakan untuk perhitungan faktor kekuatan dan pembuatan plot kontur, dan tidak memengaruhi hasil analisis.
+
+Dalam analisis non-linear (blok 3D FF di Map3D Non-Linear, blok 3D FF di Map3D Visco-Plastic, dan bidang DD di Map3D Fault-Slip), kriteria keruntuhan digunakan sebagai aturan aliran untuk mengendalikan luluh dan deformasi non-linear.
+
+## 5.3.12.4 Map3Di Setup
+
+Menyiapkan analisis Map3Di.
+
+Map3Di memungkinkan pengguna menumpangkan efek pembebanan medan eksternal ke dalam model Map3D. Untuk detail tentang fitur ini, lihat Map3Di.
+
+Saat Anda mencentang file pembebanan Map3Di untuk digunakan, Anda akan diminta mencari nama dan lokasi file. Jika pencarian berhasil, file akan diperiksa.
+
+File pembebanan Map3Di ditentukan dalam format file polyline. Lihat Contour Plane Options untuk detail tentang cara membuat file pembebanan Map3Di.
+
+Baris komentar harus diawali dengan tanda bintang "*" pada kolom 1.
+
+Bidang 2D disimpan sebagai serangkaian polyline segitiga atau segi empat sebagai berikut:
+
+x1 y1 z1 3 values1 x2 y2 z2 2 values2 x3 y3 z3 2 values3 x4 y4 z4 2 values4 ...
+
+Blok 3D disimpan sebagai serangkaian polyline tetrahedral atau heksahedral sebagai berikut:
+
+x1 y1 z1 3 values1 x2 y2 z2 2 values2 x3 y3 z3 2 values3 x4 y4 z4 2 values4 x5 y5 z5 1 values5 x6 y6 z6 1 values6
+
+x7 y7 z7 1 values7
+
+x8 y8 z8 1 values8
+
+dengan **xi yi zi** menyatakan koordinat setiap titik.
+
+- 3 menunjukkan bahwa titik ini adalah awal dari polyline baru.
+
+- 2 menunjukkan bahwa titik ini merupakan bagian dari alas blok.
+
+- 1 menunjukkan bahwa titik ini merupakan bagian dari bagian atas blok. Item ini hanya digunakan untuk mendefinisikan bentuk blok 3D.
+
+Polyline tambahan ditentukan dengan mengulangi urutan tersebut (yaitu memulai polyline baru dengan angka **3** ).
+
+Titik mana pun dapat diulang atau dilewati untuk menentukan sisi berbentuk segitiga atau tetrahedron.
+
+- valuesi menentukan besar pembebanan medan pada pusat, atau pada setiap sudut. Jika hanya values1 yang ditentukan (yaitu values2 … dibiarkan kosong), nilai tersebut diterapkan secara merata pada seluruh entitas.
+
+- Jika valuesi ditentukan untuk semua sudut, pembebanan medan diterapkan menurut distribusi polinomial orde yang lebih tinggi.
+
+Untuk segitiga permukaan 2D digunakan distribusi linear
+
+_a_ + _b x_ + _c y_
+
+Untuk segi empat 2D digunakan distribusi berikut
+
+_a_ + _b x_ + _c y_ + _d x y_
+
+Untuk bentuk blok 3D, digunakan sebanyak mungkin suku distribusi
+
+_a_ + _b x_ + _c y_ + _d z_ + _e x y_ + _f y z_ + _g z x_ + _h x y z_
+
+Efek pembebanan medan yang sebenarnya dapat ditentukan dengan beberapa cara.
+
+#### 2D Planes
+
+Bidang 2D mendefinisikan Displacement Discontinuity dengan perpindahan normal (closure) dn dan perpindahan geser (ride) ds yang ditentukan, sehingga valuesi dapat ditentukan sebagai
+
+dn ds atau dn ds1 ds2
+
+Jika hanya dn ds yang ditentukan, perpindahan geser (ride) diterapkan sejajar dengan tegangan geser maksimum pada bidang 2D.
+
+Jika dn ds1 ds2 semuanya ditentukan, komponen perpindahan geser (ride) ds1 diterapkan sejajar dengan sisi pertama (yaitu sisi yang didefinisikan oleh x1 y1 z1 – x2 y2 z2). ds2 diterapkan tegak lurus terhadap ds1 pada arah sisi kedua (yaitu sisi yang didefinisikan oleh x2 y2 z2 - x3 y3 z3).
+
+Perpindahan geser (ride) dan perpindahan normal (closure) ditentukan dalam satuan perpindahan (yaitu satuan yang sama dengan satuan yang digunakan untuk menentukan geometri (meter).
+
+Perpindahan geser (ride) dan perpindahan normal (closure) dapat ditentukan dari pengukuran in situ atau laboratorium terhadap geser, closure, dan/atau bukaan rekahan, atau dari program pemodelan numerik lain seperti simulator reservoir atau rekahan hidraulik. Nilai ini juga dapat diperkirakan dari data pemantauan seismik.
+
+#### 3D Blocks
+
+Blok 3D mendefinisikan zona dengan regangan e yang ditentukan, sebagai
+
+e1 e2 e3 atau exx eyy ezz exy eyz ezx
+
+Jika hanya e1 e2 e3 yang ditentukan, regangan utama ini diterapkan sejajar dengan tegangan utama. Regangan tersebut digunakan untuk menentukan tegangan awal s° menggunakan
+
+s1° = [ ( _1-_ n) e1 + n ( e2 + e3 ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] s2° = [ ( _1-_ n) e2 + n ( e3 + e1 ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] s3° = [ ( _1-_ n) e3 + n ( e1 + e2 ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ]
+
+Jika exx eyy ezz exy eyz ezx semuanya ditentukan, regangan ini diterapkan sebagai komponen Kartesius. Regangan tersebut digunakan untuk menentukan tegangan awal s° menggunakan
+
+sxx°  = [ ( _1-_ n) exx + n ( eyy + ezz ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] syy° = [ ( _1-_ n) eyy + n ( ezz + exx ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] szz°  = [ ( _1-_ n) ezz + n ( exx + eyy ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] txy° = exy _E_ / ( _1+_ n) tyz° = eyz _E_ / ( _1+_ n) tzx° = ezx _E_ / ( _1+_ n)
+
+Regangan ditentukan dalam satuan regangan tak berdimensi (yaitu 0.001 menyatakan 1000 regangan mikro).
+
+_E_ dan n masing-masing menyatakan modulus Young (skala massa batuan - deformasi) dan rasio Poisson. Map3D secara otomatis menentukan material tempat sudut blok 3D berada dan menggunakan properti material yang sesuai.
+
+Regangan dapat ditentukan dari pengukuran suhu atau tekanan fluida in situ atau laboratorium, atau dari program pemodelan numerik lain seperti kode analisis termal. Nilai ini juga dapat diperkirakan dari data pemantauan seismik.
+
+Regangan yang harus diterapkan dapat ditentukan dari suhu melalui koefisien ekspansi _A_, dengan perubahan suhu atau perubahan tekanan fluida (dari nilai latar) menginduksi tegangan awal
+
+s1° **=** s2° **=** s3° = _A_ D _T_
+
+Untuk masalah aliran fluida, koefisien ekspansi _A_ harus ditetapkan sama dengan satu (positif satu) untuk media jenuh. Untuk masalah termal, koefisien ekspansi harus ditentukan sebagai besaran negatif yang dinyatakan oleh
+
+_A_ = a _E /(1-2_ n _)_
+
+dengan a menyatakan koefisien ekspansi termal (yaitu ekspansivitas linear).
+
+#### Notes
+
+Fungsi ini harus disiapkan sebelum menjalankan analisis BEM Map3D
+
+Analysis > BEM Analysis.
+
+CAD > Properties > Map3Di Setup > View memungkinkan Anda melihat data Map3Di.
+
+## 5.3.12.5 Model Information
+
+Menampilkan jumlah saat ini untuk parameter model berikut:
+
+- jumlah permukaan yang digunakan untuk mendefinisikan geometri,
+
+- jumlah koordinat yang digunakan untuk mendefinisikan permukaan,
+
+- jumlah tahap penambangan.
+
+Parameter berikut hanya ditampilkan setelah analisis diskretisasi (Analysis > Discretization) selesai:
+
+- jumlah elemen batas,
+
+- jumlah node batas (hanya digunakan untuk elemen orde lebih tinggi (Analysis > Options > Linear),
+
+- jumlah titik medan pada grid yang ditentukan pengguna.

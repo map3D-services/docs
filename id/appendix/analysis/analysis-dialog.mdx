@@ -1,0 +1,71 @@
+---
+title: "Dialog analisis"
+---
+
+Menampilkan dialog yang dapat digulir berisi aktivitas analisis, termasuk:
+
+INFO: pesan yang menjelaskan operasi yang sedang berjalan. WARNING: pesan yang menjelaskan kemungkinan inkonsistensi yang dapat menimbulkan masalah.
+
+ERROR: pesan yang menjelaskan kesalahan yang akan menyebabkan eksekusi program dihentikan.
+
+Selama penyelesaian matriks, Map3D berusaha menyelesaikan secara progresif persamaan simultan yang tersimpan dalam matriks koefisien, bersama persamaan lain yang menggambarkan zona material alternatif, slip sesar, rayapan, dan sebagainya. Solusi konvergen dianggap telah diperoleh ketika galat tegangan permukaan maksimum
+
+Plot > Surface Components > Serr Stress Error
+
+dan galat kriteria keruntuhan maksimum
+
+Plot > Surface Components > Ferr Failure Error
+
+berkurang hingga di bawah toleransi tegangan _STOL_ yang ditentukan pengguna
+
+Analysis > CParams > STOL
+
+Seiring kemajuan solusi, informasi ringkasan mengenai solusi ditampilkan:
+
+is=1   it=3   ser=-1.29E+01   fer= 0.00E+00   rms=5.85E+00   ratio=0.414   converging
+
+is - nomor tahap waktu saat ini.
+
+- Penghitung ini hanya digunakan untuk analisis rayapan non-linear (termasuk slip sesar dan non-linearitas material 3D).
+
+- Map3D menggunakan metode solusi implisit untuk menyelesaikan bagian visko-plastis dari masalah rayapan.
+
+- Setiap kali Map3D mencapai solusi rayapan yang setimbang, inkremen regangan rayapan ditambahkan ke total regangan plastis, lalu tahap waktu baru dimulai (yaitu, penghitung is dinaikkan).
+
+it - jumlah iterasi saat ini.
+
+- Map3D menggunakan metode solusi iteratif untuk menyelesaikan persamaan simultan yang tersimpan dalam matriks koefisien.
+
+- Penghitung ini merujuk pada jumlah kumulatif iterasi yang telah dijalankan.
+
+ser - galat tegangan permukaan maksimum.
+
+- Solver iteratif bekerja dengan menentukan galat pada solusi saat ini untuk setiap persamaan simultan, lalu mengurangi galat tersebut melalui proses aproksimasi berturut-turut.
+
+- Parameter ini menunjukkan galat maksimum untuk semua persamaan.
+
+fer - galat kriteria keruntuhan maksimum.
+
+- Parameter ini hanya digunakan untuk analisis rayapan non-linear (termasuk slip sesar dan non-linearitas material 3D).
+
+- Parameter ini seharusnya selalu mendekati nol, kecuali jika viskositas telah ditentukan dan masalahnya menjadi non-linear.
+
+- Dalam kasus terakhir ini, rayapan viskos dapat memungkinkan kondisi tegangan di atas kriteria keruntuhan, yang menandakan tidak adanya keseimbangan statis.
+
+- Parameter ini menunjukkan tegangan viskos maksimum untuk semua persamaan.
+
+rms - akar rata-rata kuadrat dari semua galat tegangan permukaan.
+
+ratio - rasio nilai rms saat ini terhadap nilai rms pada iterasi sebelumnya.
+
+- Rasio ini memberikan indikasi seberapa cepat solusi berkembang.
+
+converging - indikator bahwa masalah sedang konvergen.
+
+- Indikator ini juga dapat menunjukkan diverging jika rasio lebih besar dari satu.
+
+Catatan:
+
+Karena pengguliran halus (smooth scrolling) membatasi laju penulisan informasi ke area informasi, fitur ini dapat memperlambat analisis Map3D secara signifikan. Disarankan agar pengguliran halus tidak digunakan
+
+Tools > Smooth Scroll

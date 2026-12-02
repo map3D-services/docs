@@ -1,0 +1,169 @@
+---
+title: "Material > Mohr-Coulomb dalam Blok FF 3D"
+---
+
+Material Mohr-Coulomb dapat digunakan untuk menggambarkan respons nonlinear pada blok FF 3D di Map3D NonLinear. Material ini juga dapat digunakan sebagai kriteria keruntuhan untuk analisis elastis di Map3D Fault-Slip.
+
+![Figure from page 542](/images/page-542-img-4.png)
+
+Material Name - menentukan nama deskriptif untuk material.
+
+Material # - menentukan nomor material.
+
+- Material #1 dicadangkan untuk material induk (host).
+
+- Nomor material lainnya digunakan untuk mendefinisikan zona material alternatif seperti bijih, lempung sesar, timbunan kembali, material yang dilunakkan, dan sebagainya.
+
+Material Type - menentukan jenis material (Mohr-Coulomb, Hoek-Brown, Drucker-Prager, Fault-Gouge, Equilibrated-Gouge, Yielding-Pillar, Hyperbolic-Backfill, Quadratic-Backfill, Softened-Material, atau none).
+
+- Mohr-Coulomb - mendefinisikan selubung keruntuhan sebagai garis lurus.
+
+- Untuk blok FF 3D, kriteria Mohr-Coulomb mendefinisikan kekuatan dalam bentuk tegangan utama sebagai berikut:
+
+#### Mohr-Coulomb dalam blok FF 3D
+
+![Figure from page 543](/images/page-543-img-2.png)
+
+- Tension cutoff dan _UCS_ - ditentukan dalam satuan tegangan (MPa atau psi).
+
+- Sudut gesek dan sudut dilatasi ditentukan dalam derajat.
+
+- Kohesi berhubungan dengan _UCS_ dan sudut gesek melalui hubungan _UCS_ =2 _Coh_ tan(45+j/2). Jika kohesi ditentukan, _UCS_ ditentukan dari hubungan ini.
+
+- Nilai puncak parameter ini digunakan hingga terjadi keruntuhan. Setelah leleh, nilai residual digunakan untuk menghasilkan respons pelunakan regangan.
+
+- Nilai residual diabaikan dalam analisis elastis.
+
+Young's Modulus and Poisson's Ratio - menentukan modulus Young (skala massa batuan - deformasi) dalam satuan tegangan (MPa atau psi).
+
+- Nilai puncak parameter ini digunakan hingga terjadi keruntuhan.
+
+- Setelah leleh, nilai residual digunakan. Nilai residual diabaikan dalam analisis elastis.
+
+Standard Deviation - menentukan deviasi standar dalam satuan tegangan (MPa atau psi).
+
+- Parameter ini menggambarkan ketidakpastian pada parameter kekuatan.
+
+- Parameter ini hanya digunakan untuk memplot probabilitas keruntuhan geser Plot > Strength Factors > Rockmass Probability N-distribution.
+
+Viscous Modulus ( _Gn_ dan _Gs_ ) - Parameter ini hanya digunakan dalam analisis nonlinear (blok FF 3D di Map3D Non-Linear dan bidang DD di Map3D Fault-Slip). Untuk blok FF 3D, hanya _Gs_ yang digunakan.
+
+- Modulus viskos menggambarkan respons rayapan, dengan ketahanan rayapan ditentukan sebagai koefisien rayapan _C_ dikalikan laju regangan plastis. Perhatikan bahwa pengguna harus memilih koefisien rayapan _C_ dan ukuran langkah waktu D _t_, lalu menentukan hasil bagi keduanya sebagai modulus viskos _G_.
+
+- Tentukan modulus viskos dalam satuan tegangan (MPa atau psi).
+
+Expansion Coefficient and Conductivity hanya digunakan dalam Map3D Thermal-Fluid Flow.
+
+- Map3D Thermal-Fluid Flow dapat digunakan untuk menyelesaikan secara bersamaan aliran panas/fluida kondisi tunak yang digabungkan dengan analisis tegangan.
+
+Elastic only - jika dicentang, material ini hanya merespons secara elastis, yaitu parameter kekuatan tidak akan digunakan.
+
+- Opsi ini dapat digunakan untuk mendefinisikan zona dengan sifat elastis dan/atau kondisi tegangan awal yang berbeda, misalnya retas (dyke) yang kaku, zona bijih yang lunak, timbunan kembali, atau elemen penyangga.
+
+Elasto-Plastic - jika dicentang, material ini merespons secara elasto-visko-plastis, yaitu parameter kekuatan akan digunakan sebagai aturan aliran.
+
+- Opsi ini dapat digunakan untuk mendefinisikan zona dengan sifat elastis dan parameter kekuatan yang berbeda.
+
+- Perhatikan bahwa di Map3D Fault-Slip, hanya elemen DD (yaitu lempung sesar) yang diizinkan merespons secara nonlinear.
+
+- Di Map3D Non-Linear, massa batuan 3D juga dapat mengalami leleh plastis.
+
+Inactive - jika dicentang, material ini tidak akan digunakan dalam analisis tegangan sehingga tidak memengaruhi tegangan, regangan, atau perpindahan yang diprediksi.
+
+- Opsi ini dapat digunakan untuk mendefinisikan zona dengan parameter kekuatan yang berbeda untuk digunakan saat membuat kontur faktor kekuatan.
+
+User Defined - memungkinkan penentuan parameter yang ditentukan pengguna untuk digunakan dalam pembuatan kontur.
+
+- Parameter yang berbeda didefinisikan untuk setiap nomor material.
+
+   - Plot > Stress > User
+
+- Parameter ini digunakan dengan
+
+- Opsi ini dapat digunakan untuk mendefinisikan zona dengan parameter kekuatan yang berbeda untuk digunakan saat membuat kontur faktor kekuatan.
+
+Dump to File - memungkinkan Anda membuang semua data properti material ke sebuah file untuk dilihat di Notepad atau Excel.
+
+Copy from material - memungkinkan Anda menyalin properti material dari satu nomor material ke nomor material lain. Semua properti, termasuk keadaan tegangan, ikut disalin.
+
+Stress State - menentukan keadaan tegangan awal (medan jauh) untuk material.
+
+- Sebagian besar material dimasukkan ke dalam blok dengan keadaan tegangan (medan jauh) yang sama.
+
+- Material seperti penyangga atau timbunan kembali ditempatkan pada tegangan awal mendekati nol.
+
+Dalam analisis elastis, tegangan utama biasanya digunakan bersama kriteria kekuatan Mohr-Coulomb atau Hoek-Brown untuk memperkirakan besarnya kerusakan akibat tegangan berlebih. Tegangan berlebih yang lebih besar dalam analisis elastis umumnya akan berkorelasi dengan regangan plastis yang lebih besar dalam analisis nonlinear. Karena tidak ada parameter yang peka terhadap orientasi, kriteria ini mewakili kestabilan massa batuan yang homogen.
+
+#### Mohr-Coulomb dalam blok FF 3D
+
+![Figure from page 544](/images/page-544-img-21.png)
+
+Tegangan berlebih dapat ditampilkan dengan beberapa cara, antara lain:
+
+Plot > Strength Factors > dS1 - Excess Stress
+
+Plot > Strength Factors > dTmax - Excess Stress
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factor > SF-B - Strength/Stress
+
+Plot > Strength Factors > SF-C - Strength/Stress
+
+Sebaliknya, dalam analisis nonlinear, tegangan tidak pernah dapat melebihi kekuatan kecuali jika digunakan rayapan (dalam kasus ini, rayapan viskos dapat memungkinkan keadaan tegangan di atas kriteria keruntuhan, yang menandakan tidak adanya keseimbangan statis). Oleh karena itu, untuk analisis nonlinear, regangan plastis atau laju regangan plastis yang diprediksi model biasanya langsung dipertimbangkan sebagai indikator kerusakan.
+
+Pada blok FF 3D, regangan elastis ditentukan dari tegangan dengan
+
+sxx   = sxxf  + [ (1-n) exxelastic + n ( eyyelastic + ezzelastic ) ] _E_ / [ (1+n) (1-2n) ] syy  = syyf + [ (1-n) eyyelastic + n ( ezzelastic + exxelastic  ) ] _E_ / [ (1+n) (1-2n) ] szz   = szzf  + [ (1-n) ezzelastic  + n ( exxelastic + eyyelastic ) ] _E_ / [ (1+n) (1-2n) ] txy  = txyf +  exyelastic _E_ / (1+n) tyz  = tyzf  +  eyzelastic _E_ / (1+n) txz  = txzf  +  exzelastic _E_ / (1+n)
+
+di mana _E_ dan n masing-masing mewakili modulus Young (skala massa batuan - deformasi) dan rasio Poisson, serta sf dan tf mewakili keadaan tegangan awal (sebelum penambangan)
+
+Di Map3D Non-Linear, jika tegangan melebihi kekuatan, regangan plastis dapat ditentukan dengan membatasi tegangan
+
+di mana
+
+s1 - s1° - _C_ De1plastic /D _t_ = _UCS_ + _q_ ( s3 - s3° - _C_ De3plastic /D _t_ ) s1°  = [ (1-n) e1plastic + n ( e2plastic + e3plastic ) ] _E_ / [ (1+n) (1-2n) ] s2°  = [ (1-n) e2plastic + n ( e3plastic + e1plastic ) ] _E_ / [ (1+n) (1-2n) ] s3°  = [ (1-n) e3plastic + n ( e1plastic + e2plastic ) ] _E_ / [ (1+n) (1-2n) ]
+
+Regangan plastis akumulatif eplastic ditentukan sebagai jumlah penambahan rayapan plastis Deplastic untuk semua langkah rayapan.
+
+Jika tegangan turun di bawah tension cutoff, regangan plastis dapat ditentukan dengan membatasi tegangan
+
+s3 - s3° - _C_ De3plastic /D _t_ = _To_
+
+Regangan volumetrik plastis juga dapat memiliki komponen dilatasi
+
+evolume = ( e1plastic + e2plastic + e3plastic ) = tan( _dilation angle_ ) e1plastic
+
+Regangan total sama dengan jumlah bagian elastis dan plastis.
+
+Respons rayapan disimulasikan menggunakan model rayapan linear (Bingham).
+
+![Figure from page 546](/images/page-546-img-1.png)
+
+Pada setiap langkah rayapan, keadaan tegangan pada semua elemen yang mengalami leleh (elemen yang tegangannya melebihi kekuatan) dihitung sebagai kekuatan ditambah ketahanan rayapan
+
+s = _Strength_ + _C_ Deplastic /D _t_
+
+_C_ = _G_ D _t_
+
+di mana ketahanan rayapan ditentukan sebagai koefisien rayapan _C_ dikalikan laju regangan plastis. Perhatikan bahwa pengguna harus memilih koefisien rayapan _C_ dan ukuran langkah waktu D _t_, lalu menentukan hasil bagi keduanya sebagai modulus viskos _G_. Ketahanan rayapan dapat digunakan semata-mata sebagai teknik untuk meredam deformasi nonlinear atau untuk simulasi rayapan yang bergantung pada waktu nyata
+
+#### Analysis > Options > Creep
+
+Regangan dapat ditampilkan dengan beberapa cara, antara lain:
+
+Plot > Strain > Value > Elastic
+
+Plot > Strain > Value > Plastic Plot > Strain > Value > Total
+
+Plot > Strain > E1 - Major principal strain Plot > Strain > E2 - Intermediate principal strain
+
+Plot > Strain > E3 - Minor principal strain
+
+Plot > Strain > Emax - Maximum shear strain
+
+Plot > Strain > Evolume - Volumetric shear strain
+
+Topik Terkait:
+
+Hoek-Brown dalam blok FF 3D
+
+Drucker-Prager dalam blok FF 3D

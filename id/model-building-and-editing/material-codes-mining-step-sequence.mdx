@@ -1,0 +1,45 @@
+---
+title: "Kode material - urutan tahap penambangan"
+---
+
+Urutan tahap penambangan ditentukan dengan menetapkan kode material yang sesuai pada tahap penambangan yang diinginkan. Kode material menyatakan nomor material yang berada di dalam blok. Secara default, material induk adalah material nomor 1. Setiap wilayah yang memiliki sifat (tegangan awal, respons elastis, atau kekuatan) yang berbeda dari material induk cukup diberi nomor kode material positif untuk menunjukkan sifat yang dikaitkan dengan masing-masing kelompok blok tersebut.
+
+Kode material 0 menentukan bahwa elemen memiliki tegangan permukaan nol. Ini adalah nilai default dan biasanya digunakan untuk permukaan galian, permukaan tanah, dan dinding tambang terbuka.
+
+Kode material -M (misalnya -2) menentukan bahwa elemen memiliki tegangan permukaan yang sama dengan kondisi tegangan yang dikaitkan dengan material nomor M. Kode ini berguna untuk memodelkan bukaan bertekanan atau tegangan yang bervariasi terhadap kedalaman (misalnya timbunan kembali).
+
+Kode material +M (misalnya 2) menentukan bahwa wilayah yang tercakup berperilaku dengan sifat yang dikaitkan dengan material nomor M. Kode ini digunakan untuk menentukan wilayah yang memiliki sifat berbeda dari material induk (misalnya bijih, retas, timbunan kembali, dan sebagainya).
+
+Kode material ditetapkan saat pembuatan model menggunakan
+
+CAD > Build > Block
+
+CAD > Build > DD Loop
+
+CAD > Build > FF Loop
+
+Kode material dapat ditetapkan kapan saja menggunakan
+
+CAD > Edit > Entity Properties
+
+Anda akan diminta sebagai berikut
+
+![Figure from page 50](/images/page-50-img-1.png)
+
+Dalam contoh ini, blok yang dipilih tidak digunakan pada tahap 1. Properti material nomor 2 ditetapkan pada tahap penambangan 2. Pada tahap penambangan 3 blok digali. Terakhir, pada tahap penambangan 4, blok ditimbun kembali dengan material nomor 4.
+
+Prosedur ini dapat digunakan dengan elemen tipe gaya fiktif (FF) untuk mendefinisikan zona tiga dimensi dengan tegangan dan sifat material yang berbeda (misalnya retas kaku, zona bijih lunak, atau zona luluh). Prosedur ini juga dapat digunakan dengan elemen tipe diskontinuitas perpindahan (DD) untuk mendefinisikan zona planar dengan tegangan dan sifat material yang berbeda (misalnya sesar berisi lempung sesar, pilar luluh pada penambangan tabular).
+
+Kode material dapat ditentukan dengan nilai yang berbeda pada setiap tahap penambangan. Jika tidak ada kode material yang ditetapkan (yaitu kode material dibiarkan kosong), blok tetap tidak aktif.
+
+Penting untuk diingat konvensi bahwa nomor material (kode material) yang lebih tinggi lebih diprioritaskan daripada nomor material yang lebih rendah. Konvensi ini digunakan untuk mengatasi ambiguitas saat mempertimbangkan perpotongan beberapa fitur berbeda, seperti sesar dengan retas, atau timbunan kembali yang ditempatkan pada sebagian stope. Agar terhindar dari masalah, sebaiknya gunakan nomor material tertinggi untuk timbunan kembali.
+
+Saat mensimulasikan sistem penyangga kaku seperti lengkung, rangka baja, tiang penyangga, lapisan tebal, chalk, timbunan kembali yang kuat, dan sebagainya, perlu memodelkan pergerakan massa batuan hingga titik pemasangan penyangga, kemudian memasukkan elemen penyangga dalam kondisi bebas tegangan/regangan atau dengan pra-tegangan yang ditentukan. Untuk melakukannya, Anda harus terlebih dahulu menggali elemen penyangga yang diinginkan (baik blok FF 3D maupun bidang DD) hingga kondisi pra-tegangan yang diinginkan (gunakan kode material nol untuk tegangan nol atau nomor material negatif untuk kondisi tegangan yang ditentukan), kemudian pada tahap penambangan berikutnya masukkan material penyangga (gunakan nomor material positif untuk ini). Dengan opsi Analysis > Options > Zero Strain Support Placement dicentang, Map3D melakukan perhitungan yang diperlukan untuk menempatkan elemen penyangga dalam kondisi bebas tegangan/regangan atau dengan pra-tegangan yang ditentukan pada tahap penambangan saat ini. Tindakan menggali hingga kondisi tegangan nol atau yang ditentukan, diikuti dengan pemasukan material lain, memberi sinyal kepada Map3D untuk melakukan perhitungan yang diperlukan.
+
+Prosedur ini sangat berguna untuk mensimulasikan elemen penyangga struktural dan dapat mengakomodasi penempatan, modifikasi properti, dan pelepasan berikutnya jika diinginkan. Opsi ini telah diaktifkan untuk digunakan dengan blok FF 3D dan/atau bidang DD.
+
+Tanpa opsi ini, semua material ditempatkan pada kondisi deformasi pra-penambangan. Hal ini dapat menimbulkan tegangan besar yang keliru, terutama pada elemen penyangga yang kaku.
+
+Urutan penambangan yang dihasilkan dapat dilihat dalam mode grafik Map3D hanya dengan berpindah antar tahap penambangan menggunakan
+
+File > Mining Step

@@ -1,0 +1,749 @@
+---
+title: "Komponen permukaan"
+---
+
+## 5.3.7.1 Kontur permukaan nonaktif
+
+Menonaktifkan kontur.
+
+Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 295](/images/page-295-img-6.png)
+
+Bilah alat ini dapat diubah ke orientasi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan ke orientasi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Surface Components.
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+## 5.3.7.2 Serr Galat tegangan
+
+Membuat kontur galat tegangan permukaan.
+
+Komponen-komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 295](/images/page-295-img-14.png)
+
+Bilah alat ini dapat diubah ke orientasi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan ke orientasi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Surface Components.
+
+![Figure from page 295](/images/page-295-img-18.png)
+
+Selama penyelesaian matriks, Map3D berusaha menyelesaikan secara bertahap persamaan simultan yang tersimpan dalam matriks koefisien, beserta persamaan lain yang menggambarkan zona material alternatif, slip sesar, rayapan, dan sebagainya. Solver iteratif bekerja dengan menentukan galat pada solusi saat ini dari setiap
+
+persamaan simultan (galat tegangan permukaan), lalu memperkecil galat tersebut melalui proses aproksimasi berturut-turut.
+
+Stress Error membuat kontur galat tegangan saat ini pada semua permukaan.
+
+Maximum Stress Error membuat kontur lokasi terjadinya galat tegangan maksimum.
+
+Solusi konvergen dianggap telah diperoleh ketika galat tegangan permukaan maksimum dan galat kriteria keruntuhan maksimum turun di bawah toleransi tegangan yang ditentukan pengguna, STOL
+
+Analysis > CParams
+
+#### Topik terkait:
+
+Plot > Surface Components > Ferr - Failure Error
+
+Analysis Dialog
+
+## 5.3.7.3 Ferr Galat keruntuhan
+
+Membuat kontur galat kriteria keruntuhan permukaan.
+
+Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 295](/images/page-295-img-14.png)
+
+Bilah alat ini dapat diubah ke orientasi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan ke orientasi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Surface Components.
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+Selama penyelesaian matriks, Map3D berusaha menyelesaikan secara bertahap persamaan simultan yang tersimpan dalam matriks koefisien, beserta persamaan lain yang menggambarkan zona material alternatif, slip sesar, rayapan, dan sebagainya. Solver iteratif bekerja dengan menentukan galat pada solusi saat ini dari setiap persamaan simultan (galat tegangan permukaan), lalu memperkecil galat tersebut melalui proses aproksimasi berturut-turut.
+
+Solusi konvergen dianggap telah diperoleh ketika galat tegangan permukaan maksimum dan galat kriteria keruntuhan maksimum turun di bawah toleransi tegangan yang ditentukan pengguna, STOL
+
+Analysis > CParams
+
+Galat kriteria keruntuhan hanya digunakan untuk analisis rayapan nonlinear (termasuk slip sesar dan nonlinearitas material 3D). Parameter ini harus selalu mendekati nol kecuali jika viskositas telah ditentukan dan masalahnya menjadi nonlinear. Pada kasus terakhir ini, rayapan viskos dapat menghasilkan kondisi tegangan di atas kriteria keruntuhan, yang menunjukkan tidak adanya kesetimbangan statis.
+
+#### Topik terkait:
+
+Plot > Surface Components > Serr - Stress Error
+
+Analysis > Options > Creep Analysis Dialog
+
+## 5.3.7.4 Tegangan geser
+
+Membuat kontur tegangan geser maksimum pada bidang permukaan. Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 295](/images/page-295-img-14.png)
+
+Bilah alat ini dapat diubah ke orientasi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan ke orientasi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Surface Components.
+
+![Figure from page 295](/images/page-295-img-18.png)
+
+Pada analisis elastis, tegangan geser maksimum dalam bidang biasanya digunakan bersama tegangan normal dalam bidang dan kriteria kekuatan Mohr-Coulomb untuk memperkirakan besarnya slip akibat tegangan berlebih pada sesar, set kekar, atau bidang perlapisan.
+
+Sebaliknya, pada analisis nonlinear, tegangan geser maksimum dalam bidang tidak pernah dapat melebihi kekuatan kecuali jika digunakan rayapan. Pada kasus terakhir ini, rayapan viskos dapat menghasilkan kondisi tegangan di atas kriteria keruntuhan, yang menunjukkan tidak adanya kesetimbangan statis. Oleh karena itu, pada analisis nonlinear biasanya besarnya slip hasil prediksi model dipertimbangkan secara langsung
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes
+
+Rentang kontur diatur menggunakan
+
+Plot > Range
+
+Komponen ini dapat ditambahkan ke bilah alat kontur jika diinginkan
+
+Tools > Configure Contouring Toolbar
+
+#### Topik terkait:
+
+Plot > Surface Components > Sn Normal Stress Plot > Surface Components > dTs - Excess Shear Stress Plot > Surface Components > dEs - Incremental Shear Strain Plot > Surface Components > Es - Shear Strain Plot > Surface Components > ds - Shear Displacement (Ride)
+
+## 5.3.7.5 Tegangan normal
+
+Membuat kontur tegangan yang tegak lurus terhadap permukaan.
+
+Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 295](/images/page-295-img-14.png)
+
+Bilah alat ini dapat diubah ke orientasi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan ke orientasi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Surface Components.
+
+![Figure from page 295](/images/page-295-img-18.png)
+
+Pada analisis elastis, tegangan geser maksimum dalam bidang biasanya digunakan bersama tegangan normal dalam bidang dan kriteria kekuatan Mohr-Coulomb untuk memperkirakan besarnya slip akibat tegangan berlebih pada sesar, set kekar, atau bidang perlapisan.
+
+Sebaliknya, pada analisis nonlinear, tegangan geser maksimum dalam bidang tidak pernah dapat melebihi kekuatan kecuali jika digunakan rayapan. Pada kasus terakhir ini, rayapan viskos dapat menghasilkan kondisi tegangan di atas kriteria keruntuhan, yang menunjukkan tidak adanya kesetimbangan statis. Oleh karena itu, pada analisis nonlinear biasanya besarnya slip hasil prediksi model dipertimbangkan secara langsung
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes
+
+Rentang kontur diatur menggunakan
+
+Plot > Range
+
+Komponen ini dapat ditambahkan ke bilah alat kontur jika diinginkan
+
+Tools > Configure Contouring Toolbar
+
+#### Topik terkait:
+
+Plot > Surface Components > Ts Shear Stress
+
+Plot > Surface Components > dTs - Excess Shear Stress
+
+Plot > Surface Components > dEs - Incremental Shear Strain
+
+Plot > Surface Components > Es - Shear Strain
+
+Plot > Surface Components > ds - Shear Displacement (Ride)
+
+## 5.3.7.6 Tegangan tangensial maksimum
+
+Membuat kontur tegangan yang tangensial terhadap permukaan. Komponen-komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 295](/images/page-295-img-14.png)
+
+Bilah alat ini dapat diubah ke orientasi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan ke orientasi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Surface Components.
+
+![Figure from page 295](/images/page-295-img-18.png)
+
+Pada analisis elastis, tegangan tangensial tidak dihitung kecuali diminta. Hal ini karena nilai tersebut tidak diperlukan dalam proses penyelesaian dan memerlukan waktu analisis tambahan. Perhitungan ini diminta dengan mencentang Analysis > Options > Calculate Tangential Stress Components.
+
+Nilai-nilai ini dihitung secara bawaan selama analisis plastis.
+
+Pada analisis elastis, tegangan tangensial maksimum sering disebut tegangan serat ekstrem. Tegangan ini berguna untuk menentukan lokasi tempat tegangan melebihi kuat tekan tak terkekang atau kuat tarik massa batuan.
+
+Rentang kontur diatur menggunakan
+
+#### Plot > Range
+
+Komponen ini dapat ditambahkan ke bilah alat kontur jika diinginkan
+
+Tools > Configure Contouring Toolbar
+
+## 5.3.7.8 Regangan geser
+
+Membuat kontur regangan geser yang terjadi pada material pengisi elemen DD. Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 295](/images/page-295-img-6.png)
+
+Bilah alat ini dapat diubah ke orientasi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan ke orientasi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Surface Components.
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+Regangan geser ditentukan dengan membagi perpindahan geser (ride) dengan ketebalan bidang DD.
+
+CAD > Edit > Entity Properties > DDplane Thickess
+
+Perhatikan bahwa ada tiga komponen regangan yang dapat dikontur:
+
+Plot > Surface Components > Value > Elastic Plot > Surface Components > Value > Plastic Plot > Surface Components > Value > Total
+
+Terdapat pula dua cara berbeda untuk menyajikan regangan:
+
+Plot > Strain > Value > Induced Strain Plot > Strain > Value > Absolute Strain
+
+Perhatikan bahwa ini adalah tingkat regangan geser saat ini yang bekerja pada permukaan DD.
+
+Karena perpindahan dapat berubah arah dan bahkan berbalik selama slip, regangan geser total yang terakumulasi dapat memberikan nilai yang berbeda.
+
+Rentang kontur diatur menggunakan
+
+Plot > Range
+
+Komponen ini dapat ditambahkan ke bilah alat kontur jika diinginkan
+
+Tools > Configure Contouring Toolbar
+
+#### Topik terkait:
+
+Plot > Surface Components > dEs - Incremental Shear Strain
+
+Plot > Surface Components > ds - Shear Displacement (Ride)
+
+## 5.3.7.10 Regangan normal
+
+Membuat kontur regangan normal yang terjadi pada material pengisi elemen DD. Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 295](/images/page-295-img-14.png)
+
+Bilah alat ini dapat diubah ke orientasi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan ke orientasi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Surface Components.
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+Regangan normal ditentukan dengan membagi perpindahan normal (closure) dengan ketebalan bidang DD
+
+#### CAD > Edit > Entity Properties > DDplane Thickess
+
+Perhatikan bahwa ada tiga komponen regangan yang dapat dikontur:
+
+Plot > Surface Components > Value > Elastic Plot > Surface Components > Value > Plastic Plot > Surface Components > Value > Total
+
+Rentang kontur diatur menggunakan
+
+#### Plot > Range
+
+Komponen ini dapat ditambahkan ke bilah alat kontur jika diinginkan
+
+Tools > Configure Contouring Toolbar
+
+#### Topik terkait:
+
+Plot > Surface Components > dn - Normal Displacement (Closure)
+
+## 5.3.7.11 Perpindahan geser (Ride)
+
+Membuat kontur ride atau perpindahan geser yang terjadi pada elemen DD. Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 295](/images/page-295-img-6.png)
+
+Bilah alat ini dapat diubah ke orientasi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan ke orientasi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Surface Components.
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+Perhatikan bahwa ada tiga komponen perpindahan geser yang dapat dikontur:
+
+Plot > Surface Components > Value > Elastic Plot > Surface Components > Value > Plastic Plot > Surface Components > Value > Total
+
+Terdapat pula dua cara berbeda untuk menyajikan perpindahan:
+
+Plot > Strain > Value > Induced Strain Plot > Strain > Value > Absolute Strain
+
+Rentang kontur diatur menggunakan
+
+Plot > Range
+
+Komponen ini dapat ditambahkan ke bilah alat kontur jika diinginkan
+
+Tools > Configure Contouring Toolbar
+
+#### Topik terkait:
+
+Plot > Surface Components > dEs - Incremental Shear Strain Plot > Surface Components > Es - Shear Strain
+
+## 5.3.7.12 Perpindahan normal (Closure)
+
+Membuat kontur closure atau perpindahan normal yang terjadi pada elemen DD. Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 295](/images/page-295-img-6.png)
+
+Bilah alat ini dapat diubah ke orientasi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan ke orientasi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Surface Components.
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+Perhatikan bahwa ada tiga komponen closure yang dapat dikontur:
+
+Plot > Surface Components > Value > Elastic Plot > Surface Components > Value > Plastic Plot > Surface Components > Value > Total
+
+Rentang kontur diatur menggunakan
+
+Plot > Range
+
+Komponen ini dapat ditambahkan ke bilah alat kontur jika diinginkan
+
+Tools > Configure Contouring Toolbar
+
+#### Topik terkait:
+
+Plot > Surface Components > ds - Shear Displacement (Ride)
+
+## 5.3.7.13 ERR
+
+Menghitung laju pelepasan energi.
+
+Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 295](/images/page-295-img-14.png)
+
+Bilah alat ini dapat diubah ke orientasi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan ke orientasi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Surface Components.
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+Rutin ini memungkinkan pengguna menghitung laju pelepasan energi ( _ERR_ ) di depan muka galian. Tersedia metode alternatif yang memungkinkan _ERR_ dihitung pada lokasi mana pun yang diinginkan, Analysis > Options > LERD/LSS
+
+#### Formulasi ujung retakan
+
+Tinjau retakan planar dalam medium elastis homogen tak hingga. Telah diketahui bahwa di dekat ujung retakan, bukaan d menunjukkan respons Ö _r_ di dekat muka
+
+dan tegangan s menunjukkan respons 1/Ö _r_
+
+dengan _r_ menyatakan jarak dari ujung retakan.
+
+Energi total yang dilepaskan dapat ditentukan untuk kemajuan muka yang kecil sebesar a dengan menumpangkan perpindahan normal (closure) dengan tegangan pada daerah a. Hal ini mengharuskan kita menggeser sistem koordinat untuk d sejauh a sehingga diperoleh
+
+Energi total yang dilepaskan kemudian dapat dihitung dari (integral diambil dari 0 sampai a)
+
+- _W_ = ½ ò s d _dr_
+
+[4] = ½ _p_ d _p_ s ò Ö(a- _r_ )/Ö _r dr_ = ¼ p a _p_ d _p_ s
+
+Laju pelepasan energi sekarang dapat ditentukan dengan mendiferensialkan terhadap a sehingga diperoleh
+
+Persamaan ini hanya mengasumsikan bahwa d menunjukkan respons Ö _r_ di dekat muka dan s menunjukkan respons 1/Ö _r_ di dekat muka. Tidak ada asumsi mengenai geometri. Tidak ada keharusan agar _p_ d berhubungan dengan _p_ s dengan cara apa pun. Perhatikan bahwa asumsi ini hanya benar dalam medium elastis homogen tak hingga. Di dekat antarmuka dua material atau permukaan galian lainnya, asumsi ini tidak berlaku.
+
+#### Solusi analitis untuk retakan planar
+
+Tinjau retakan planar dengan lebar 2 _c_ dan panjang delapan kali lebarnya.
+
+![Figure from page 305](/images/page-305-img-3.png)
+
+Untuk bentuk seperti itu, bukaan (perpindahan normal atau closure) dapat ditentukan secara analitis sebagai (pada bagian tengah)
+
+#### d = 4(1-n²)/ _E p_ Ö( _c_ ²- _x_ ²) [6]
+
+dengan _E_ dan n masing-masing menyatakan modulus Young (skala massa batuan - deformasi) dan rasio Poisson, dan _p_ menyatakan kondisi tegangan pra-penambangan yang homogen. Tegangan di depan ujung retakan juga dapat ditentukan secara analitis sebagai
+
+Usaha yang dilakukan dalam mendeformasi permukaan retakan setara dengan energi total yang dilepaskan dan dapat ditentukan sebagai berikut (integral diambil dari - _c_ sampai + _c_ )
+
+- _W_ = ½ ò _p_ d _dx_
+
+[8] = 2p (1-n²) _p_ ²/ _E_ ò Ö( _c_ ²- _x_ ²) _dx_
+
+- = p (1-n²) _p_ ² _c_ ²/ _E_
+
+Seiring bertambahnya panjang retakan, pelepasan energi per satuan panjang perpanjangan retakan dapat ditentukan melalui diferensiasi sebagai
+
+Untuk perpanjangan salah satu ujung retakan saja, laju pelepasan energi diperoleh sebagai setengah dari nilai ini
+
+_ERR_ = p (1-n²) _p_ ² _c_ / _E_ [10]
+
+#### Perbandingan dengan solusi retakan planar
+
+Jika sekarang kita membandingkan geometri retakan planar dengan formulasi ujung retakan, dapat diamati bahwa untuk retakan planar (membandingkan persamaan [1] dan [2] dengan [6] dan [7])
+
+_p_ d = 4(1-n²)/ _E p_ Ö(2 _c_ ) [11] _p_ s = _p_ Ö(c/2) [12]
+
+Pengamatan terhadap persamaan ini menunjukkan bahwa kedua parameter tersebut dapat dihubungkan pada kasus geometri retakan planar melalui
+
+_p_ d = 8(1-n²)/ _E p_ s [13]
+
+Substitusi ini ke dalam persamaan [5] untuk _ERR_ menghasilkan
+
+_ERR_ = p (1-n²) _p_ ² _c_ / _E_ [14]
+
+hasil yang sama dengan yang ditentukan untuk retakan planar (persamaan [10]).
+
+Berbagai substitusi untuk _p_ d dan _p_ s dapat dilakukan untuk menentukan
+
+_ERR_ = 2p (1-n²) p _p_ s²/ _E_ [15] and _ERR_ = 1/32 p _p_ d² _E_ /(1-n²) [16]
+
+Persamaan terakhir ini sama dengan ekspresi yang diturunkan oleh Ryder dan Jager (persamaan [11] mereka, hlm. 236, Rock Mechanics for Tabular Hard Rock Mines, 2002). Mereka menyatakan bahwa persamaan ini digunakan untuk menghitung _ERR_ pada MINSIM. Tampaknya semacam koreksi tepi-a (Ryder dan Napier, Numerical Methods in Geomechanics, Nagoya, 1985) juga diterapkan, tetapi rincian tepatnya tidak jelas.
+
+#### Perhitungan _ERR_ di Map3D
+
+Baik _p_ d maupun _p_ s dapat ditentukan dari pemodelan numerik.
+
+![Figure from page 307](/images/page-307-img-1.png)
+
+Misalnya, dengan perpindahan normal (closure) dm yang ditentukan pada jarak _a_ di belakang muka yang maju, _p_ d dapat ditentukan menggunakan persamaan [1] sebagai
+
+Demikian pula, dengan tegangan sm pada jarak _b_ di depan muka yang maju, _p_ s dapat ditentukan menggunakan persamaan [2] sebagai
+
+Perhatikan bahwa tidak ada alasan agar _a_ sama dengan _b_ sehingga tidak ada keharusan untuk menggunakan ukuran elemen batas yang seragam.
+
+Setelah salah satu atau kedua _p_ d dan _p_ s ditentukan, _ERR_ dapat dengan mudah dihitung dari persamaan [5], [15] atau [16].
+
+Studi rinci terhadap distribusi tegangan dan perpindahan di dekat ujung retakan menunjukkan bahwa untuk elemen DD konstan, baik bukaan maupun tegangan secara konsisten ditaksir terlalu besar. Untungnya, tingkat penaksiran berlebih ini berkaitan erat dengan ukuran elemen, dan ditemukan bahwa jika _a_ dikalikan 3/2 dan _b_ dikalikan 2/3, hasil yang jauh lebih akurat dapat diperoleh. Dengan substitusi ini, dan menggunakan persamaan [17] dan [18], _ERR_ dapat ditentukan dari
+
+- _ERR_ = 1/6 p dm sm Ö(2/3 _b)_ / Ö(3/2 _a)_
+
+- = 1/6 p dm sm Ö( _b_ / _a)_ [19]
+
+Persamaan ini digunakan untuk menghitung _ERR_ di Map3D.
+
+#### Contoh
+
+Dengan _E_ sebesar 60000 MPa, n sebesar 0.25, _p_ sebesar 100 MPa, dan _c_ sebesar 100 m, kita menghitung nilai teoretis _p_ s sebesar 707.11, _p_ d sebesar 0.088388, dan _ERR_ sebesar 49.1 MN/m
+
+Hal ini dapat dimodelkan menggunakan Map3D dengan elemen seragam berlebar _w_ , untuk memberikan hasil berikut:
+
+|_w_(m)|_b_=_a_(m)|sm (MPa)|dm (m)|_ERR _(MN/m)|galat|
+|---|---|---|---|---|---|
+|50|25|197.567|0.5209|53.9|+9.8%|
+|25|12.5|262.669|0.3754|51.6|+5.2%|
+|12.5|6.25|358.943|0.2679|50.3|+2.5%|
+|10|5|398.56|0.2402|50.1|+2.1%|
+|6.25|3.125|498.323|0.1903|49.6|+1.0%|
+|5|2.5|554.58|0.1705|49.5|+0.9%|
+|3.125|1.5625|697.764|0.1349|49.3|+0.4%|
+
+Perhatikan bahwa tegangan sm dan perpindahan normal (closure) dm ditentukan pada pusat elemen. Karena digunakan lebar elemen yang seragam, _a_ sama dengan _b_ sama dengan ½ _w_
+
+## 5.3.7.14 SF-D Rasio kekuatan/tegangan
+
+Membuat kontur rasio kekuatan/tegangan pada elemen DD. Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 295](/images/page-295-img-6.png)
+
+Bilah alat ini dapat diubah ke orientasi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan ke orientasi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Surface Components.
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+Pada analisis elastis, tegangan geser maksimum dalam bidang biasanya digunakan bersama tegangan normal dalam bidang dan kriteria kekuatan Mohr-Coulomb untuk memperkirakan besarnya slip akibat tegangan berlebih pada sesar, set kekar, atau bidang perlapisan.
+
+Sebaliknya, pada analisis nonlinear, tegangan geser maksimum dalam bidang tidak pernah dapat melebihi kekuatan kecuali jika digunakan rayapan. Pada kasus terakhir ini, rayapan viskos dapat menghasilkan kondisi tegangan di atas kriteria keruntuhan, yang menunjukkan tidak adanya kesetimbangan statis. Oleh karena itu, pada analisis nonlinear biasanya besarnya slip hasil prediksi model dipertimbangkan secara langsung
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes
+
+#### Mohr-Coulomb
+
+![Figure from page 309](/images/page-309-img-7.png)
+
+Strength/Stress   dapat ditentukan sebagai  [ Cohesion + (sn-p) tan(j) ] / ts
+
+dTs   Excess Shear Stress  dapat ditentukan sebagai Dts = ts - [ Cohesion + (sn-p) tan(j) ]
+
+Jika tekanan fluida ditentukan sebagai bagian dari Stress State, tegangan normal efektif (sn-p) yang digunakan (p adalah tekanan fluida).
+
+Rentang kontur diatur menggunakan
+
+Plot > Range
+
+Komponen ini dapat ditambahkan ke bilah alat kontur jika diinginkan
+
+Tools > Configure Contouring Toolbar
+
+#### Topik terkait:
+
+Plot > Surface Components > dTs - Excess Shear Stress
+
+## 5.3.7.15 Tegangan geser berlebih
+
+Membuat kontur tegangan berlebih Dts pada elemen DD.
+
+Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 295](/images/page-295-img-6.png)
+
+Bilah alat ini dapat diubah ke orientasi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan ke orientasi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Surface Components.
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+Fitur ini hanya digunakan dalam analisis nonlinear (blok FF 3D pada Map3D Non-Linear dan bidang DD pada Map3D Fault-Slip). Untuk rincian, lihat
+
+CAD > Properties > Material Properties
+
+Pada setiap langkah rayapan, kondisi tegangan pada semua elemen yang meleleh (elemen yang tegangannya melebihi kekuatan) dihitung sebagai kekuatan ditambah tahanan rayapan. Hal ini membatasi ukuran inkremen rayapan plastis Deplastic pada setiap elemen yang meleleh
+
+- ts = Strength + _C_ Deplastic /D _t_
+
+- _C_ = _G_ D _t_
+
+dengan tahanan rayapan ditentukan sebagai koefisien rayapan _C_ dikalikan laju regangan plastis. Perhatikan bahwa pengguna harus memilih koefisien rayapan _C_ dan ukuran langkah waktu D _t_ , lalu menentukan hasil baginya sebagai modulus viskos _G_ . Kontribusi inkremen rayapan terhadap tegangan ts adalah tegangan berlebih yang diberikan oleh
+
+Dts   = _C_ Deplastic /D _t_
+
+Regangan plastis akumulatif eplastic ditentukan sebagai jumlah inkremen rayapan plastis Deplastic untuk semua langkah rayapan.
+
+#### Topik terkait:
+
+Plot > Surface Components > dEs - Incremental Shear Strain Plot > Surface Components > Ts - Shear Stress Plot > Surface Components > Es - Shear Strain
+
+Analysis > Options > Creep
+
+## 5.3.7.16 Regangan geser inkremental
+
+Membuat kontur inkremen rayapan plastis Deplastic pada elemen DD.
+
+Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 295](/images/page-295-img-6.png)
+
+Bilah alat ini dapat diubah ke orientasi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan ke orientasi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Surface Components.
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+Fitur ini hanya digunakan dalam analisis nonlinear (blok FF 3D pada Map3D Non-Linear dan bidang DD pada Map3D Fault-Slip). Untuk rincian, lihat
+
+CAD > Properties > Material Properties
+
+Pada setiap langkah rayapan, kondisi tegangan pada semua elemen yang meleleh (elemen yang tegangannya melebihi kekuatan) dihitung sebagai kekuatan ditambah tahanan rayapan. Hal ini membatasi ukuran inkremen rayapan plastis \plastic pada setiap elemen yang meleleh
+
+- ts = Strength + _C_ Deplastic /D _t_
+
+- _C_ = _G_ D _t_
+
+dengan tahanan rayapan ditentukan sebagai koefisien rayapan _C_ dikalikan laju regangan plastis. Perhatikan bahwa pengguna harus memilih koefisien rayapan _C_ dan ukuran langkah waktu D _t_ , lalu menentukan hasil baginya sebagai modulus viskos _G_ . Kontribusi inkremen rayapan terhadap tegangan ts adalah tegangan berlebih yang diberikan oleh
+
+Dts   = _C_ Deplastic /D _t_
+
+Regangan plastis akumulatif eplastic ditentukan sebagai jumlah inkremen rayapan plastis Deplastic untuk semua langkah rayapan.
+
+Perhatikan bahwa karena pengguna harus memilih ukuran langkah waktu D _t_ untuk menentukan modulus viskos _G_ , laju regangan geser dapat dengan mudah ditentukan dari regangan geser inkremental Deplastic, cukup dengan membaginya dengan ukuran langkah waktu.
+
+#### Topik terkait:
+
+Plot > Surface Components > dTs - Excess Shear Stress
+
+Plot > Surface Components > Ts - Shear Stress
+
+Plot > Surface Components > Es - Shear Strain
+
+Analysis > Options > Creep
+
+## 5.3.7.17 Laju tegangan/regangan
+
+Membuat kontur tegangan berlebih dibagi inkremen rayapan plastis Dts / Deplastic pada elemen DD. Komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 295](/images/page-295-img-14.png)
+
+Bilah alat ini dapat diubah ke orientasi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan ke orientasi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Surface Components.
+
+![Figure from page 295](/images/page-295-img-18.png)
+
+Fitur ini hanya digunakan dalam analisis nonlinear (blok FF 3D pada Map3D Non-Linear dan bidang DD pada Map3D Fault-Slip). Untuk rincian, lihat
+
+#### CAD > Properties > Material Properties
+
+Pada setiap langkah rayapan, kondisi tegangan pada semua elemen yang meleleh (elemen yang tegangannya melebihi kekuatan) dihitung sebagai kekuatan ditambah tahanan rayapan. Hal ini membatasi ukuran inkremen rayapan plastis Deplastic pada setiap elemen yang meleleh
+
+- ts = Strength + _C_ Deplastic /D _t_
+
+- _C_ = _G_ D _t_
+
+dengan tahanan rayapan ditentukan sebagai koefisien rayapan _C_ dikalikan laju regangan plastis. Perhatikan bahwa pengguna harus memilih koefisien rayapan _C_ dan ukuran langkah waktu D _t_ , lalu menentukan hasil baginya sebagai modulus viskos _G_ . Kontribusi inkremen rayapan terhadap tegangan ts adalah tegangan berlebih yang diberikan oleh
+
+Dts   = _C_ Deplastic /D _t_
+
+Regangan plastis akumulatif eplastic ditentukan sebagai jumlah inkremen rayapan plastis Deplastic untuk semua langkah rayapan.
+
+#### Topik terkait:
+
+Plot > Surface Components > dTs - Excess Shear Stress Plot > Surface Components > dEs - Incremental Shear Strain Plot > Surface Components > Ts - Shear Stress Plot > Surface Components > Es - Shear Strain
+
+#### Analysis > Options > Creep
+
+## 5.3.7.18 Kohesi
+
+Membuat kontur Cohesion dan Friction angle material lempung sesar. Komponen-komponen ini dapat diakses melalui bilah alat Strength Factor Components sebagai berikut:
+
+![Figure from page 295](/images/page-295-img-14.png)
+
+Bilah alat ini dapat diubah ke orientasi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan ke orientasi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Surface Components.
+
+![Figure from page 295](/images/page-295-img-18.png)
+
+Hal ini sangat penting saat Anda menggunakan jenis material Equilibrated-Gouge karena kohesi dan sudut gesek dapat bervariasi dari satu tempat ke tempat lain.
+
+## 5.3.7.20 Suhu/head
+
+Membuat kontur suhu atau head.
+
+Map3D Thermal-Fluid Flow dapat digunakan untuk menyelesaikan aliran panas/fluida kondisi tunak secara simultan yang terkopel dengan analisis tegangan. Program ini diatur sehingga pengguna hanya perlu menentukan kondisi batas suhu/head, kemudian masalah tegangan aliran termal/fluida terkopel diselesaikan secara simultan. Fitur ini berguna untuk simulasi efek pemanasan atau pendinginan serta respons tanah terdrainase atau tak terdrainase.
+
+Untuk rincian lebih lanjut, lihat
+
+#### Expansion Coefficient and Conductivity
+
+Rentang kontur diatur menggunakan
+
+#### Plot > Range
+
+Komponen ini dapat ditambahkan ke bilah alat kontur jika diinginkan
+
+Tools > Configure Contouring Toolbar
+
+## 5.3.7.21 Fluks normal
+
+Membuat kontur laju aliran yang tegak lurus terhadap permukaan.
+
+Map3D Thermal-Fluid Flow dapat digunakan untuk menyelesaikan aliran panas/fluida kondisi tunak secara simultan yang terkopel dengan analisis tegangan. Program ini diatur sehingga pengguna hanya perlu menentukan kondisi batas suhu/head, kemudian masalah tegangan aliran termal/fluida terkopel diselesaikan secara simultan. Fitur ini berguna untuk simulasi efek pemanasan atau pendinginan serta respons tanah terdrainase atau tak terdrainase.
+
+Untuk rincian lebih lanjut, lihat
+
+Expansion Coefficient and Conductivity
+
+Rentang kontur diatur menggunakan
+
+Plot > Range
+
+Komponen ini dapat ditambahkan ke bilah alat kontur jika diinginkan
+
+Tools > Configure Contouring Toolbar
+
+## 5.3.7.22 Nilai
+
+5.3.7.22.1  Regangan elastis
+
+Memilih komponen regangan elastis, plastis, atau total. Komponen-komponen ini dapat diakses melalui bilah alat Strain Components sebagai berikut:
+
+![Figure from page 226](/images/page-226-img-12.png)
+
+Bilah alat ini dapat diubah ke orientasi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan ke orientasi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Stress Components.
+
+Anda dapat menambahkan tombol ini ke bilah alat Contours menggunakan tombol konfigurasi.
+
+![Figure from page 227](/images/page-227-img-4.png)
+
+Untuk rincian, lihat
+
+Mohr-Coulomb in 3D FF blocks.
+
+### 5.3.7.22.4 Regangan absolut
+
+Memplot komponen regangan terinduksi atau absolut.
+
+Komponen ini dapat diakses melalui bilah alat Strain Components sebagai berikut:
+
+![Figure from page 226](/images/page-226-img-12.png)
+
+Bilah alat ini dapat diubah ke orientasi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan ke orientasi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Stress Components.
+
+Anda dapat menambahkan tombol ini ke bilah alat Contours menggunakan tombol konfigurasi.
+
+![Figure from page 227](/images/page-227-img-4.png)
+
+Regangan terinduksi adalah regangan tanpa kontribusi regangan pra-penambangan. Regangan ini menyatakan perubahan regangan sejak kondisi pra-penambangan.
+
+Regangan absolut adalah regangan termasuk kontribusi regangan pra-penambangan.
+
+Lihat juga:
+
+Plot > Stress > Value > Induced Strain Plot > Stress > Value > Absolute Strain
+
+### 5.3.7.22.6 Tegangan terinduksi
+
+Memplot komponen tegangan terinduksi atau absolut. Komponen-komponen ini dapat diakses melalui bilah alat Stress Components sebagai berikut:
+
+![Figure from page 214](/images/page-214-img-14.png)
+
+Bilah alat ini dapat diubah ke orientasi vertikal dengan menyeretnya ke tepi kanan atau kiri jendela utama.
+
+Bilah alat ini dapat dikembalikan ke orientasi horizontal dengan menyeretnya ke tepi atas atau bawah jendela utama.
+
+Memilih tombol pada bilah alat Contours akan mengaktifkan bilah alat Stress Components.
+
+![Figure from page 214](/images/page-214-img-18.png)
+
+Tegangan terinduksi adalah tegangan tanpa kontribusi tegangan pra-penambangan. Tegangan ini menyatakan perubahan tegangan sejak kondisi pra-penambangan.
+
+Tegangan absolut adalah tegangan termasuk kontribusi tegangan pra-penambangan.
+
+Lihat juga:
+
+Plot > Strain > Value > Induced Strain
+
+Plot > Strain > Value > Absolute Strain
