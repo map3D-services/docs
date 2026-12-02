@@ -1,0 +1,361 @@
+---
+title: "Dosya > INP model dosya biçimi"
+---
+
+INP biçimi, uzantısı ".INP" olan, düzenlenebilir bir ASCII veri dosyasıdır.
+
+Bu, önerilen Map3D model biçimidir. Bu biçimle Map3D'nin tüm işlevleri desteklenir.
+
+Dosya 7 bölümden oluşur:
+
+1. İş başlığı (Job Title)
+
+2. Kontrol parametreleri (Control Parameters)
+
+3. Blok tanımı (Block Specification)
+
+4. Koordinat tanımı (Coordinate Specification)
+
+5. Malzeme özellikleri tanımı (Material Property Specification)
+
+6. Izgara tanımı (Grid Specification)
+
+7. Üretim adımı tanımı (Mining Step Specification)
+
+Yorum satırları, 1. sütunda bir yıldız işaretiyle "*" başlamalıdır.
+
+Boş satırlar atlanır.
+
+En büyük satır uzunluğu 256 karakterdir.
+
+Veri alanlarını ayırmak için virgül veya boşluk kullanılabilir.
+
+#### 1. İş başlığı
+
+Bu bölüm, kullanıcının açıklayıcı bir proje başlığı belirtmesine olanak tanır: 1 satır veri belirtilmelidir. Tırnak işareti gerekmez. Yalnızca ilk 70 karakter kullanılır.
+
+#### 2. Kontrol parametreleri
+
+Bu bölüm, kullanıcının iş kontrol parametrelerini belirtmesine olanak tanır.
+
+#### _NLD,NIT,NPS RPAR,STOL AL,AG DOL,DON DOC,DOE,DOG,DOR_
+
+1 satır veri belirtilmelidir. Tüm parametreler tek bir satırda yer almalıdır.
+
+Yalnızca ilk 7 parametre ( **_NLD,NIT,NPS  RPAR,STOL  AL,AG_** ) belirtilmelidir. Kalan parametrelere, uygulamanız için uygun olabilecek veya olmayabilecek varsayılan değerler atanır.
+
+Parametrelerin ayrıntılı açıklaması için bkz. CAD > Properties > Control Parameters
+
+**_NPS_** Bu öğe, analizde kullanılacak simetri düzlemi sayısını belirtir. Normalde hiçbir simetri düzlemi kullanılmaz. Simetri kullanılırsa, uzak alan gerilmeleri (Stress State) simetri ekseniyle hizalı olmalıdır.
+
+**_NPS_** =0   simetri yok **_NPS_** =1 _x_ &lt;=> _-x_ , geometri _y-z_ düzleminde yansıtılır **_NPS_** =2 _x_ &lt;=> _-x_ ve _y_ &lt;=> _-y_ , geometri _y-z_ ve _x-z_ düzlemlerinde yansıtılır **_NPS_** =3 _x_ &lt;=> _-x, y_ &lt;=> _-y_ ve _z_ &lt;=> _-z_ , geometri _y-z_ , _x-z_ ve _x-y_ düzlemlerinde yansıtılır
+
+**_RPAR_** Matris çözümü sırasında gevşetme parametresi, mümkün olan en az yinelemeyle yakınsama elde etmek amacıyla program tarafından sürekli olarak değiştirilir. Bu parametre, kullanılacak en büyük değeri sınırlar. İyi koşullanmış problemler için önerilen 1,2 değeri tavsiye edilir. Çok kötü koşullanmış problemler için 0,8 değeri kullanılmalıdır.
+
+#### 3. Blok tanımı
+
+Bu bölüm, kullanıcının model geometrisini tanımlamasına olanak tanır. 3D FF blokları ve DD düzlemleri burada oluşturulur.
+
+**_N  'Block_Name' I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** **_Type  Thickness,Width_**
+
+Her blok için 1 satır veri belirtilmelidir.
+
+Tüm parametreler tek bir satırda yer almalıdır. Yalnızca ilk 5 parametre ( **_N I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** ) belirtilmelidir. Blok listesini sonlandırmak için **_N_** =0 kullanın. Parametrelerin ayrıntılı açıklaması için bkz.
+
+CAD > Build > Block
+
+CAD > Build > FF Loop
+
+#### CAD > Build > DD Loop
+
+- **_N_**, blok renk numarasını belirtir. Malzeme kodları ayarlanırken bu bloğu tanımlamak ve ayrıca grafik ekranında bloğun rengini belirlemek için kullanılır. Blokların mantıksal gruplarını (örneğin farklı seviyeler, kesitler veya galeri açma, üretim gibi mantıksal üretim birimleri) göstermek için farklı renk numaraları kullanılmalıdır. Mümkün olduğunca çok blok aynı blok tanımlama numarasını kullanmalıdır.
+
+Görüntüleme için toplam 10 renk kullanılabilir. Bunlar sırasıyla şu şekilde numaralandırılmıştır:
+
+1'den 10'a, 11'den 20'ye, 21'den 30'a vb.,
+
+öyle ki aynı renk şu numaralar için görüntülenir:
+
+1, 11, 21...,
+
+- 2, 22, 32...,
+
+3, 23, 33..., vb.
+
+- **_'Block_Name'_**, blok için açıklayıcı bir ad belirtir (örneğin 4540 üretim panosu). Program, blok hacmi, hatalar ve uyarılarla ilgili bilgi verirken bu adı kullanır. Blok adı isteğe bağlıdır, ancak kullanılırsa tek tırnak içinde yer almalıdır. Herhangi bir blok adının yalnızca ilk 20 karakteri kullanılır.
+
+- **_I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8**, blok köşelerini oluşturan koordinat noktalarının numaralarını temsil eder. Bunlar aşağıda ayrıntılı olarak açıklanmıştır.
+
+- **_Type_**, hangi tür sınır elemanının kullanılacağını belirtir. Etkin olmayan elemanlar (etkin olmayan FF için 98 ve etkin olmayan DD için 99), yalnızca görselleştirme amacıyla dahil edilecek ve gerçek gerilme analizinde kullanılmayacak özellikleri görüntülemek için kullanılabilir.
+
+- Kazılar, farklı malzeme bölgeleri, dolgulu üretim panoları vb. üç boyutlu özellikler için **_Type_** =1 (sanal kuvvet, Fictitious Force) türü elemanlar kullanılmalıdır.
+
+![Figure from page 533](/images/page-533-img-7.png)
+
+- İlk 4 köşe ( **_I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** ), 6 yüzlü bir bloğun bir yüzünü (örneğin tabanını) tanımlayan koordinat numaralarını temsil eder. Sonraki 4 köşe ( **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** ) bloğun karşı yüzünü (örneğin üstünü) tanımlar. Köşeler saat yönünde veya saat yönünün tersinde girilebilir. Köşelerden herhangi biri, 3 yüzlü şekilleri ve kamaları tanımlamak için tekrarlanabilir. Bloklar, bitişik blokları belirtmek için ortak koordinat numaraları kullanılarak birbirine bağlanıp daha büyük ve daha karmaşık kazı şekilleri oluşturabilir.
+
+![Figure from page 533](/images/page-533-img-9.png)
+
+- İstenirse, yalnızca ilk 4 köşe ( **_I1,I2,I3,I4_** ) kullanılarak 3 veya 4 kenarlı yüzeylerle yüzeyler oluşturulabilir. Sonraki 4 köşe ( **_I5,I6,I7,I8_** ) sıfır olarak belirtilmelidir. Köşeler saat yönünde veya saat yönünün tersinde girilebilir. Köşelerden herhangi biri, 3 kenarlı şekilleri ve kamaları tanımlamak için tekrarlanabilir.
+
+- Bu yüzeyler, bitişik plakaları belirtmek için ortak koordinat numaraları kullanılarak birbirine bağlanıp daha büyük ve daha karmaşık kazı şekilleri oluşturabilir. Kullanıcı, delik veya eksik plaka bırakmayan, tamamen kapalı yüzeyler oluşturulduğundan emin olmak için dikkatli olmalıdır.
+
+- Tabakalı madencilik kazıları, çatlaklar ve fay düzlemleri için **_Type_** =2 (yer değiştirme süreksizliği, Displacement Discontinuity) türü elemanlar kullanılmalıdır.
+
+![Figure from page 534](/images/page-534-img-1.png)
+
+- Yüzeyler, yalnızca ilk 4 köşe ( **_I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** ) kullanılarak 3 veya 4 kenarlı yüzeylerle oluşturulur. Sonraki 4 köşe ( **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** ) sıfır olarak belirtilmelidir. Köşeler saat yönünde veya saat yönünün tersinde girilebilir. Köşelerden herhangi biri, 3 kenarlı şekilleri ve kamaları tanımlamak için tekrarlanabilir.
+
+- Bu yüzeyler, bitişik yüzeyleri belirtmek için ortak koordinat numaraları kullanılarak birbirine bağlanıp daha büyük ve daha karmaşık şekiller oluşturabilir.
+
+- **_Thickness_**, yalnızca tip 2 (yer değiştirme süreksizliği) elemanları için kullanılır ve dolgu malzemesinin görünür kalınlığını belirtmek için kullanılır (yani fay kili, damar genişliği, üretim genişliği veya topuk yüksekliği). Süreksizlik dolgu malzemesiyle doldurulduğunda, normal yer değiştirme (kapanma) bu kalınlıkla sınırlandırılır. Ayrıca, dolgu malzemesinde oluşan birim şekil değiştirmeyi belirlemek için normal yer değiştirme (kapanma) ve kayma yer değiştirmesi (kayma hareketi) _Thickness_ değerine bölünür. Bu parametre, koordinat konumlarını belirtmek için kullanılan birimlerle (yani metre veya fit) aynı birimlerde belirtilmelidir.
+
+- **_Width_**, izin verilen en büyük genişliği belirtir.
+
+- Bu parametre, seçilen varlıklarda düzgün bir ayrıklaştırmayı zorlamak için kullanılabilir. Küçük bir değer, problem boyutunun kolayca çok büyümesine yol açabileceğinden, bu değer belirtilirken son derece dikkatli olunmalıdır.
+
+- Genel olarak bu parametre boş bırakılmalı (yani kullanılmamalı), ayrıklaştırma ise **_AL_** ve **_AG_** parametrelerine bırakılmalıdır. Bu son parametreler, elemanları yalnızca analiz sonuçlarının istendiği yerlerde yoğunlaştırır; böylece eleman kullanımını en iyi duruma getirir ve problem boyutunu en aza indirir.
+
+- Bu parametrenin kullanımına ilişkin bir örnek için bkz. Tabular Mining Example.
+
+#### Basit bir örnek
+
+![Figure from page 535](/images/page-535-img-1.png)
+
+Üç boyutlu yapı bloklarıyla model oluşturmayı göstermek için basit bir çekim noktası (drawpoint) düzeninin oluşturulmasını ele alalım. Bu model 7 bloktan oluşturulmuştur. 1, 2 ve 3 numaralı bloklar üretim galerisini, 4 numaralı blok kesme galerisini, 5 ve 6 numaralı bloklar çekim noktasını, 7 numaralı blok ise üretim panosunu temsil eder. Map3D, bitişik bloklar arasında ortak olan yüzeyleri tanır ve siler.
+
+Birçok blok aynı blok numarasını (rengi) paylaşabilir; böylece bir blok grubu, karmaşık kazı şekillerini oluşturmak için kullanılabilir. Burada önemli bir husus, farklı blok numaralarına sahip bloklar arasındaki tüm yüzeyler veritabanında korunacağından, mümkün olduğunca az blok numarası kullanılması gerektiğidir.
+
+![Figure from page 535](/images/page-535-img-4.png)
+
+Modeli Map3D girdi dosyası belirtimini kullanarak oluşturmak isterseniz, aynı çekim noktası düzeni için koordinat numaraları gereklidir. Bloklar şu şekilde numaralandırılır:
+
+- Block Specification
+
+- N 'Block Name' I1,I2,I3,I4 I5,I6,I7,I8 Type,Thic,Width
+
+- 1 'Block 1' 1 2 7 8 9 10 15 16 1 0 0
+
+- 1 'Block 2' 2 3 6 7 10 11 14 15 1 0 0
+
+- 1 'Block 3' 3 4 5 6 11 12 13 14 1 0 0
+
+- 1 'Block 4' 7 6 26 25 15 14 30 29 1 0 0
+
+- 2 'Block 5' 25 26 27 28 29 30 31 32 1 0 0
+
+- 2 'Block 6' 21 22 23 24 25 26 27 28 1 0 0
+
+- 2 'Block 7' 17 18 19 20 21 22 23 24 1 0 0
+
+0
+
+#### 4. Koordinat tanımı
+
+Bu bölüm, kullanıcının blokların, DD düzlemlerinin ve ızgara düzlemlerinin köşelerini tanımlamak için kullanılan koordinat konumlarını belirtmesine olanak tanır.
+
+#### _M X,Y,Z_
+
+Her koordinat noktası için 1 satır veri belirtilmelidir. Tüm parametreler tek bir satırda yer almalıdır. 4 parametrenin tümü ( **_M X,Y,Z_** ) belirtilmelidir. Koordinat listesini sonlandırmak için N=0 kullanın.
+
+**_M_** Bu parametre, koordinat numarasıdır. Koordinatlar istenen herhangi bir sırayla girilebilir.
+
+- **_X,Y,Z_** Bu parametreler koordinat konumunu temsil eder. **_X_** için doğu, **_Y_** için kuzey ve **_Z_** için kot (yukarı doğru pozitif) kullanılması önerilir. Değerler uzunluk birimleriyle (metre veya fit) belirtilmelidir.
+
+#### 5. Malzeme özellikleri tanımı
+
+Bu bölüm, kullanıcının modelde kullanılan her malzemenin özelliklerini belirtmesine olanak tanır. Her malzemenin özellikleri, sırasıyla gerilme durumunu, bünye (constitutive) parametrelerini ve dayanım parametrelerini belirten üçer satırlık gruplar halinde tanımlanır.
+
+**_M_ sa, sb, sc   Dsa, Dsb, Dsc** **_Ta,Pa,Tc   Datum   t/h_ ,D** **_t/h Mt   E_ p** **_,E_ r** **_v_ p** **_,v_ r** **_G_ n** **_,G_ s** **_A,C   'Material Name'_**
+
+#### _Mf T_ o p , _T_ o r _UCS_ p , _UCS_ r _Cohesion_ p , _Cohesion_ r fp , fr fi
+
+Parametrelerin ayrıntılı açıklaması için bkz. CAD > Properties > Material Properties
+
+- Her malzeme için 3 satır veri belirtilmelidir; listeyi sonlandırmak için _N=0_ kullanın.
+
+#### Malzeme özellikleri tanımı - 1. satır - gerilme durumu
+
+Bu veri satırı, **_N_** numaralı malzeme için başlangıç gerilme durumunu belirler. 1 numaralı malzeme, ana kaya kütlesi için ayrılmıştır.
+
+**_M_ sa, sb, sc   Dsa, Dsb, Dsc** **_Ta,Pa,Tc   Datum   t/h_ ,D** **_t/h_**
+
+Her malzeme için 1 satır sayısal veri belirtilmelidir. Tüm parametreler tek bir satırda yer almalıdır. Yalnızca ilk 4 parametre ( **_M_ sa, sb, sc** ) belirtilmelidir. Parametrelerin ayrıntılı açıklaması için bkz. Stress State
+
+#### Malzeme özellikleri tanımı - 2. satır - bünye özellikleri
+
+Bünye özellikleri beş farklı biçimde belirtilir,
+
+**_Mt_ =1** **_E_ p** **_,E_ r** **_v_ p** **_,v_ r** **_G_ n** **_,G_ s** **_0,0   A,C   'Material Name'_**
+
+- burada **_E_ p** **_,E_ r** **_v_ p** **_,v_ r**, sırasıyla Young modülünün (kaya kütlesi ölçeği - deformasyon) ve Poisson oranının tepe ve artık değerlerini temsil eder
+
+#### _E_ = 9 _BS_ /(3 _B_ + _S_ )
+
+#### _v_ = (3 _B_ -2 _S_ )/(6 _B_ +2 _S_ )
+
+**_G_ n** **_,G_ s**, sırasıyla normal ve kayma viskoz modüllerini temsil eder,
+
+- **_A,C_**, sırasıyla genleşme katsayısını ve iletkenliği temsil eder (yalnızca Map3D Thermal-Fluid Flow'da kullanılır).
+
+Daha fazla ayrıntı için bkz.
+
+**Mohr-Coulomb in 3D FF Blocks**
+
+**Mohr-Coulomb in DD Planes**
+
+- **_Mt_ =2** **_B_ p** **_,B_ r** **_S_ p** **_,S_ r** **_G_ n** **_,G_ s** **_0,0   A,C   'Material Name'_**
+
+   - burada **_B_ p** **_,B_ r** **_S_ p** **_,S_ r**, sırasıyla hacim ve kayma modüllerinin tepe ve artık değerlerini temsil eder,
+
+**_B_ =** **_E_ (1-2** **_v_ )/3**
+
+**_S_ =** **_E_ / [ 2(1+** **_v_ ) ]**
+
+**_G_ n** **_,G_ s**, sırasıyla normal ve kayma viskoz modüllerini temsil eder,
+
+   - **_A,C_**, sırasıyla genleşme katsayısını ve iletkenliği temsil eder (yalnızca Map3D Thermal-Fluid Flow'da kullanılır).
+
+- **_Mt_ =3** **_Kn_ p** **_,Kn_ r** **_Ks_ p** **_,Ks_ r** **_G_ n** **_,G_ s** **_0,0   A,C   'Material Name'_**
+
+   - burada **_Kn_ p** **_,Kn_ r** **_Ks_ p** **_,Ks_ r**, sırasıyla normal ve kayma rijitliğinin tepe ve artık değerlerini temsil eder,
+
+#### _K_ n = _N/Thickness K_ s = _S/Thickness_
+
+**_G_ n** **_,G_ s**, sırasıyla normal ve kayma viskoz modüllerini temsil eder,
+
+- **_A,C_**, sırasıyla genleşme katsayısını ve iletkenliği temsil eder (yalnızca Map3D Thermal-Fluid Flow'da kullanılır).
+
+Bu malzeme türü yalnızca DD düzlemlerinde kullanılabilir.
+
+**_Mt_ =4** **_N_ p** **_,N_ r** **_S_ p** **_,S_ r** **_G_ n** **_,G_ s** **_B,Et   A,C   'Material Name'_**
+
+- burada **_N_ p** **_,N_ r** **_S_ p** **_,S_ r**, sırasıyla normal ve kayma modüllerinin tepe ve artık değerlerini temsil eder,
+
+- **_G_ n** **_,G_ s**, sırasıyla normal ve kayma viskoz modüllerini temsil eder,
+
+- **_A,C_**, sırasıyla genleşme katsayısını ve iletkenliği temsil eder (yalnızca Map3D Thermal-Fluid Flow'da kullanılır).
+
+Bu malzeme türü yalnızca DD düzlemlerinde kullanılabilir.
+
+Daha fazla ayrıntı için bkz. **Fault-Gouge in DD planes**
+
+**_Mt_ =5** **_N_ p** **_,N_ r** **_S_ p** **_,S_ r** **_G_ n** **_,G_ s** **_B,Et   A,C   'Material Name'_**
+
+- burada **_N_ p** **_,N_ r** **_S_ p** **_,S_ r**, sırasıyla normal ve kayma modüllerinin tepe ve artık değerlerini temsil eder,
+
+- **_G_ n** **_,G_ s**, sırasıyla normal ve kayma viskoz modüllerini temsil eder,
+
+- **_B,Et_**, sırasıyla sıkışma sınırını ve geçiş birim şekil değiştirmesini temsil eder,
+
+- **_A,C_**, sırasıyla genleşme katsayısını ve iletkenliği temsil eder (yalnızca Map3D Thermal-Fluid Flow'da kullanılır).
+
+Bu malzeme türü yalnızca DD düzlemlerinde kullanılabilir. Daha fazla ayrıntı için bkz. **Backfill-Hyperbolic in DD planes**
+
+Ana kaya kütlesi ve FF elemanlarıyla çevrelenen homojen olmayan bölgeler için **_Mt_** değeri 1 veya 2 olmalıdır. DD elemanlarına yerleştirilen dolgu malzemesi için **_Mt_** değerlerinden herhangi biri kullanılabilir.
+
+Elastik analizde yalnızca tepe değeri kullanılır. Doğrusal olmayan analizde (Map3D Non-Linear'da fay kayması veya malzeme akması), artık değer yalnızca malzeme aktıktan sonra kullanılır.
+
+![Figure from page 538](/images/page-538-img-3.png)
+
+#### Malzeme özellikleri tanımı - 3. satır - dayanım parametreleri
+
+Her malzeme için 1 satır sayısal veri belirtilmelidir.
+
+Tüm parametreler tek bir satırda yer almalıdır.
+
+**_Mf_** sıfırdan farklıysa tüm parametreler belirtilmelidir. Dayanım parametreleri dört farklı biçimde belirtilebilir:
+
+#### _Mf_ =0
+
+Hiçbir yenilme ölçütü kullanılmaz.
+
+**_Mf_ =1** **_To_ p** **_,To_ r** **_UCS_ p** **_,UCS_ r** **_Cohesion_ p** **_,Cohesion_ r wp** **_,_ wr wi**
+
+Bu parametreler ayrıntılı olarak şurada tanımlanmıştır:
+
+**Mohr-Coulomb in 3D FF Blocks**
+
+**Mohr-Coulomb in DD Planes**
+
+**_Mf_ =2** **_To_ p** **_,To_ r sc p** **_,_ sc r** **_m_ p** **_,m_ r** **_s_ p** **_,s_ r** Bu parametreler ayrıntılı olarak şurada tanımlanmıştır:
+
+**Hoek-Brown in 3D FF Blocks**
+
+#### _Mf_ =3 _To_ p _,To_ r _UCS_ p _,UCS_ r _Cohesion_ p _,Cohesion_ r wp _,_ wr
+
+Bu parametreler ayrıntılı olarak şurada tanımlanmıştır:
+
+**Drucker-Prager in 3D FF Blocks**
+
+#### 6. Izgara tanımı
+
+Bu bölüm, kullanıcının analiz sonuçlarının hesaplanacağı ızgara düzlemlerinin konumunu tanımlamasına olanak tanır.
+
+**_N  'Gird_Name' I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** 0,0,0,0
+
+**_N  'Grid_Name' I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** **_Type  Thickness,Width_**
+
+Her blok için 1 satır veri belirtilmelidir.
+
+Tüm parametreler tek bir satırda yer almalıdır.
+
+Izgara listesini sonlandırmak için **_N_** =0 kullanın.
+
+- **_N_** Bu parametre, ızgara numarasıdır. Izgaralar 1'den başlayarak ardışık numaralandırılmalıdır, ancak istenen herhangi bir sırayla girilebilir.
+
+**_I3 I2_**
+
+**_I4 I1_**
+
+- **_'Grid_Name'_** Bu parametre, kullanıcının ızgara için açıklayıcı bir ad belirtmesine olanak tanır (örneğin 4540 üretim panosu boyunca HW ızgarası). Program, ızgarayla ilgili bilgi verirken bu adı kullanır. Izgara adı isteğe bağlıdır, ancak kullanılırsa tek tırnak içinde yer almalıdır. Herhangi bir ızgara adının yalnızca ilk 20 karakteri kullanılır.
+
+- **_I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** Bu parametreler, ızgara köşelerini oluşturan koordinat noktalarının numaralarını temsil eder.
+
+Izgaralar 4 kenarlı düzlemlerle oluşturulur. Köşeler saat yönünde veya saat yönünün tersinde girilebilir.
+
+**_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** Bu parametreler kullanılmaz ve sıfır olarak belirtilmelidir. **_Thickness_** Bu parametre kullanılmaz ve sıfır olarak belirtilmelidir. **_Spacing_**, izin verilen en büyük aralığı belirtir.
+
+- Bu parametre, ızgarada düzgün bir ayrıklaştırmayı zorlamak için kullanılabilir. Küçük bir değer, problem boyutunun kolayca çok büyümesine yol açabileceğinden, bu değer belirtilirken son derece dikkatli olunmalıdır.
+
+- Genel olarak bu parametre sıfır olarak ayarlanmalı (yani kullanılmamalı), ayrıklaştırma ise **_AL_** ve **_AG_** parametrelerine bırakılmalıdır. Bu son parametreler, elemanları yalnızca analiz sonuçlarının istendiği yerlerde yoğunlaştırır; böylece eleman kullanımını en iyi duruma getirir ve problem boyutunu en aza indirir.
+
+#### 7. Üretim adımı tanımı
+
+Bu öğe, kullanıcının her üretim adımında seçilen varlıklara atanacak malzeme kodunu belirtmesine olanak tanır.
+
+#### _'Mining_Step_Title'_
+
+#### _N, Mc_
+
+Her blok tanımı için 1 satır sayısal veri belirtilmelidir.
+
+Tüm parametreler tek bir satırda yer almalıdır.
+
+2 parametre ( **_N,Mc_** ) belirtilmelidir.
+
+Üretim sırası, bir malzeme kodu listesinin tekrar tekrar belirtilmesiyle tanımlanır. Her liste **_N_** =0 kullanılarak sonlandırılır. Her üretim adımında yalnızca değişen malzeme kodlarının belirtilmesi yeterlidir. Bloklar, bir malzeme kodu atanana kadar etkin olmayan durumda kalır.
+
+Hiçbir zaman malzeme kodu atanmayan bloklara 98 veya 99 blok türü (yani etkin olmayan) atanır; bu bloklar veritabanına yalnızca görselleştirme amacıyla dahil edilir, analizde kullanılmaz ve bu yüzeyler için kesişimler oluşturulmaz.
+
+- **_'Mining_Step_Title'_** Bu parametre, kullanıcının her üretim adımı için açıklayıcı bir ad belirtmesine olanak tanır. Program, üretim adımıyla ilgili bilgi verirken bu adı kullanır. Bu isteğe bağlıdır, ancak kullanılırsa tek tırnak içinde yer almalıdır.
+
+- **_N_** Bu parametre, belirtilen malzeme kodunun hangi bloklara atandığını belirlemek için kullanılan blok tanımlama numarasıdır. Bunlar istenen herhangi bir sırayla girilebilir. 0, her üretim adımı listesinin sonunu belirtir.
+
+**_Mc_** Bu parametre, blok için malzeme kodunu belirler. **_Mc_** _=0_ yüzey gerilmeleri sıfıra eşittir. Bu, normalde gerilmesiz kazı yüzeylerini belirtmek için kullanılır.
+
+**_Mc=-M_** Negatif bir malzeme numarası, malzemenin başlangıç gerilme durumunu sınır koşulu olarak ekler (uygular). Bu, istediğiniz herhangi bir yüzey yükleme koşulunu belirtmenize olanak tanır. Bu, aslında rijitliği sıfır olan, dolayısıyla gerilme biriktiremeyen veya gideremeyen bir malzemenin eklenmesine eşdeğerdir. Bu, normalde tahkimat, dolgu veya etkin basınçlandırma nedeniyle bir miktar iç gerilme durumu bulunan kazıları belirtmek için kullanılır.
+
+Çoğu analizde ana kaya, dolguya kıyasla o kadar rijittir ki gerilme birikim veya giderim miktarı önemsizdir. İstisna, doğrusal olmayan malzeme deformasyonu veya büyük kapanma alanları olacaktır.
+
+**_Mc=+M_** Pozitif bir **_M_** malzeme numarası, **_M_** numaralı malzemenin, o malzeme için belirtilen başlangıç gerilme durumunda eklenmesini belirtir. Malzeme, başlangıç gerilme durumu malzemenin başlangıç gerilme durumuna eşit olacak şekilde yerleştirilir, ardından deformasyonla birlikte gerilme biriktirmesine veya gidermesine izin verilir. Gerilme değişiminin miktarı, eklenen malzemenin rijitliğine bağlı olacaktır. Bu seçenek, tip 1 bloklarla tanımlanan bölgelere alternatif malzeme özellikleri atamak veya fayları ya da dolgulu tabakalı madencilik bölgelerini benzetmek için tip 2 elemanlara (yer değiştirme süreksizlikleri) fay kili veya dolgu malzemesi yerleştirmek amacıyla kullanılır.
+
+- Bu özelliği gösteren basit bir örnek aşağıdaki tabloda verilmiştir:
+
+* Mining Step Specification * Mining Step #1 * N,Mc
+
+'Block #1 is assigned properties of Ore Material #2' 1   2 0
+
+'Block #1 is excavated'
+
+1   0 0 'Block #1 is backfilled with Material #3' 1   3 0

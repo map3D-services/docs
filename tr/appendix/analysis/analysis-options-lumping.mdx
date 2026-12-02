@@ -1,0 +1,19 @@
+---
+title: "Analiz > Seçenekler > Kümeleme"
+---
+
+Ayrıklaştırma analizi sırasında katsayı matrisi boyutunu önceden hesaplar.
+
+Map3D BEM analizi sırasında katsayı matrisini depolamak için gereken geçici disk alanı miktarını doğru belirlemek amacıyla bir kümeleme işlemi yapmak gerekir. Bu seçenek, kümeleme işlemini ayrıklaştırma analizi sırasında (yani Map3D BEM analizinden önce) yürütür.
+
+Sınır elemanları yöntemi, 4•n² bayt boyutunda tam dolu bir katsayı matrisi oluşturur; burada n serbestlik derecesi sayısıdır. Küçük problemlerde bile disk alanı gereksinimleri ve analiz süresi oldukça büyüyebilir (örneğin 20.000 serbestlik derecesi, kümeleme olmadan 2 GB disk alanı gerektirir). Büyük problemlerin çözülmesi hızla pratik olmaktan çıkar (örneğin 200.000 serbestlik derecesi, kümeleme olmadan 160 GB disk alanı gerektirir). Bu sorunun üstesinden gelmek için Map3D'de matris kümeleme adı verilen bir yöntem uygulanır. Bu yöntem genellikle katsayı matrisi boyutunu küçük problemlerde yaklaşık 10 kat, daha büyük problemlerde ise 100 kattan fazla azaltır.
+
+Notlar
+
+Bu işlev, ayrıklaştırma analizi yapılmadan önce işaretlenmelidir
+
+#### Analysis > Discretization.
+
+Matris kümeleme işlemi, bu seçenek seçilsin ya da seçilmesin Map3D BEM analizi sırasında yürütülür.
+
+Bu, zaman alan bir işlemdir ve yalnızca Map3D BEM analizinden önce disk alanı gereksinimlerini doğru belirlemeniz gerekiyorsa yapılmalıdır.

@@ -1,0 +1,53 @@
+---
+title: "Analiz > Seçenekler > Toplu"
+---
+
+Analiz toplu iş kuyruğunu ayarlar.
+
+Kullanıcının çalıştırılması gereken birden çok modeli varsa, bunlar bu toplu iş kuyruğunda belirtilebilir. Şu seçenek seçildiğinde
+
+Analysis > Options > Batch > Execute Batch Queue
+
+işaretli tüm modeller, kullanıcıdan etkileşimli herhangi bir yanıt istenmeden çalıştırılır.
+
+Bir toplu iş dosyasını yürütmek üzere işaretlediğinizde, model dosyasının adını, konumunu ve dosya biçimini aramanız istenir. Arama başarılı olursa model işaretlenir.
+
+Batch File Setup iletişim kutusundaki ikinci sütun, isterseniz analiz seçeneklerini ayarlamanıza olanak tanır. Bu ayarlar, Analysis > Options iletişim kutusunda yapılan tüm seçenek ayarlarını geçersiz kılar.
+
+#### Konsol modu:
+
+Map3D, istenirse Windows komut isteminden veya bir *.bat dosyasından başlatılabilir. Komut satırı seçenekleri bir metin dosyası betiğinde kullanılabilir veya komut isteminden girilebilir. Yöntem, aşağıdaki gibi bir *.bat dosyası oluşturmaktan ibarettir:
+
+**Map3D filename.inp -option1 - option2 ...** (burada "filename.inp", analiz etmek istediğiniz model dosyasının adıdır).
+
+Seçenekler şunlardır:
+
+- **-analysis** (Map3D'ye bir analiz çalıştırmasını söyler - ayrıca "filename.inp" dosyasını da belirtmelisiniz).
+
+- **-console** (Map3D çalışırken yalnızca "Analysis Dialog" penceresini görüntüler).
+
+   - (Map3D çalışırken hiçbir şey görüntülemez ve analiz tamamlandığında durur).
+
+- **-stop** (analiz tamamlandığında Map3D'yi durdurur).
+
+Sonuç dosyalarını da şu şekilde açabilirsiniz:
+
+**Map3D filename.001** (burada "filename.001", görüntülemek istediğiniz sonuç dosyasının adıdır).
+
+Örneğin, yalnızca bir günlük penceresi gösterilen bir Map3D analizi çalıştırmak istiyorsanız, bunu şu şekilde başlatırsınız:
+
+#### Map3D filename.inp -console -analysis
+
+Örneğin, hiçbir günlük penceresi gösterilmeyen bir Map3D analizi çalıştırmak istiyorsanız, bunu şu şekilde başlatırsınız:
+
+#### Map3D filename.inp -silent -analysis
+
+#### Notlar:
+
+Toplu iş model dosyalarının adları, Map3D her çalıştırıldığında kaydedilir ve geri yüklenir.
+
+İşaretlenmeyen model dosyaları toplu modda çalıştırılmaz.
+
+Toplu iş kuyruğu, geçerli analiz iptal edilerek istenen her an kesilebilir
+
+Analysis > Abort

@@ -1,0 +1,71 @@
+---
+title: "Analiz iletişim kutusu"
+---
+
+Analiz etkinliğinin kaydırılabilir bir iletişim kutusunu görüntüler. Kutuda şunlar yer alır:
+
+INFO: Geçerli işlemleri açıklayan iletiler. WARNING: Sorunlara yol açabilecek olası tutarsızlıkları açıklayan iletiler.
+
+ERROR: Program yürütmesinin sonlanmasına yol açacak hataları açıklayan iletiler.
+
+Matris çözümü sırasında Map3D, katsayı matrisinde kayıtlı eşzamanlı denklemleri, alternatif malzeme bölgelerini, fay kaymasını, sünmeyi vb. tanımlayan diğer denklemlerle birlikte adım adım çözmeye çalışır. Maksimum yüzey gerilme hatası
+
+Plot > Surface Components > Serr Stress Error
+
+ve maksimum yenilme ölçütü hatası
+
+Plot > Surface Components > Ferr Failure Error
+
+kullanıcı tarafından belirtilen _STOL_ gerilme toleransının altına düştüğünde yakınsamış bir çözüme ulaşıldığı varsayılır
+
+Analysis > CParams > STOL
+
+Çözüm ilerledikçe, çözümle ilgili özet bilgiler görüntülenir:
+
+is=1   it=3   ser=-1.29E+01   fer= 0.00E+00   rms=5.85E+00   ratio=0.414   converging
+
+is - geçerli zaman adımı numarası.
+
+- Bu sayaç yalnızca doğrusal olmayan sünme analizlerinde (fay kayması ve 3B malzeme doğrusal olmamasını da içerir) kullanılır.
+
+- Map3D, sünme problemlerinin visko-plastik kısmını çözmek için örtük bir çözüm yöntemi kullanır.
+
+- Map3D dengeli bir sünme çözümüne her ulaştığında, sünme birim şekil değiştirme artışları toplam plastik birim şekil değiştirmelere eklenir ve yeni bir zaman adımı başlatılır (yani is sayacı bir artırılır).
+
+it - geçerli iterasyon sayısı.
+
+- Map3D, katsayı matrisinde kayıtlı eşzamanlı denklemleri çözmek için yinelemeli bir çözüm yöntemi kullanır.
+
+- Bu sayaç, yürütülen toplam iterasyon sayısını ifade eder.
+
+ser - maksimum yüzey gerilme hatası.
+
+- Yinelemeli çözücüler, her bir eşzamanlı denklemin geçerli çözümündeki hatayı belirleyerek ve ardından ardışık yaklaşımlarla bu hataları azaltarak çalışır.
+
+- Bu parametre, tüm denklemler için maksimum hatayı gösterir.
+
+fer - maksimum yenilme ölçütü hatası.
+
+- Bu parametre yalnızca doğrusal olmayan sünme analizlerinde (fay kayması ve 3B malzeme doğrusal olmamasını da içerir) kullanılır.
+
+- Bir miktar viskozite belirtilmedikçe ve problem doğrusal olmayan hale gelmedikçe bu parametre her zaman sıfıra yakın olmalıdır.
+
+- Bu son durumda, viskoz sünme yenilme ölçütünün üzerindeki gerilme durumlarına izin verebilir; bu da statik dengenin sağlanmadığını gösterir.
+
+- Bu parametre, tüm denklemler için maksimum viskoz gerilmeyi gösterir.
+
+rms - tüm yüzey gerilme hatalarının kök ortalama kare değeri.
+
+ratio - rms değerinin geçerli değerinin, önceki iterasyondaki rms değerine bölünmesiyle elde edilen oran.
+
+- Bu, çözümün ne kadar hızlı ilerlediğine dair bir gösterge sağlar.
+
+converging - problemin yakınsadığını gösteren gösterge.
+
+- Oran birden büyükse bu gösterge diverging (ıraksıyor) olarak da görünebilir.
+
+Notlar:
+
+Düzgün kaydırma, bilgi alanına yazılabilecek bilgi hızını sınırladığından Map3D analizini önemli ölçüde yavaşlatabilir. Düzgün kaydırmanın kullanılmaması önerilir
+
+Tools > Smooth Scroll

@@ -1,0 +1,119 @@
+---
+title: "Analiz > Seçenekler > MSCALC"
+---
+
+Map3D BEM analizi sırasında kullanıcı tanımlı noktalarda sonuçları hesaplar.
+
+Analiz sonuçları, kullanıcı tanımlı koordinat konumlarında hesaplanabilir.
+
+MSCALC seçeneğini işaretlediğinizde, sizden bir veri dosyası adı ve istenen çıktı biçimi istenir. Biçimler aşağıdaki gibidir.
+
+#### Veri dosyası biçimi:
+
+Veri dosyası, sonuçların hesaplanacağı koordinat konumlarının listesini içeren basit bir metin dosyasıdır (*.txt).
+
+Bu dosyanın biçimi, her satırda bir koordinat kümesi bulunmasını gerektirir
+
+x1 y1 z1 x2 y2 z2 x3 y3 z3 x4 y4 z4 ...
+
+Burada x y z her noktanın koordinatlarını gösterir.
+
+İsterseniz x y z dipub ddrub değerlerini belirtebilirsiniz. Ayrıca x y z dipub ddrub so phi değerlerini de belirtebilirsiniz
+
+Burada dipub ddrub sırasıyla istenen UB düzleminin eğimini ve eğim yönünü gösterir
+
+- bunlar yalnızca su tu gibi bazı UB bileşenlerini hesaplıyorsanız kullanılır
+
+so ve phi sırasıyla kohezyonu ve sürtünme açısını gösterir
+
+- bunlar yalnızca sfu rcfu dsu ntu gibi bazı UB dayanım parametrelerini hesaplıyorsanız kullanılır
+
+#### Çıktı dosyası biçimi:
+
+Sonuçlar, x y z koordinatları ve ardından kullanıcının belirttiği parametrelerle birlikte aynı veri dosyasına geri yazılır.
+
+![Figure from page 490](/images/page-490-img-10.png)
+
+#### Gerilmeler:
+
+s1 ts1 ps1 en büyük asal gerilme s1, yönelimi ve dalımı. s2 ts2 ps2 ara asal gerilme s2, yönelimi ve dalımı. s3 ts3 ps3 en küçük asal gerilme s3, yönelimi ve dalımı. user Kullanıcı tanımlı değer. sxx syy szz sxy syz sxz Kartezyen gerilme bileşenleri. tmax en büyük kayma gerilmesi tmax=½ ( s1 - s3 ) toct oktahedral kayma gerilmesi toct=¹/3 [( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²]1/2 smean ortalama gerilme smean=¹/3 ( s1 + s2 + s3 ) ti tti pti ızgara düzlemindeki en büyük kayma gerilmesi, yönelimi ve dalımı. si tsi psi ızgara düzlemine dik gerilme, yönelimi ve dalımı. s1i ts1i ps1i ızgara düzlemine teğet en büyük gerilme, yönelimi ve dalımı. s3i ts3i ps3i ızgara düzlemine teğet en küçük gerilme, yönelimi ve dalımı. tu ttu ptu yaygın düzlemdeki en büyük kayma gerilmesi, yönelimi ve dalımı. su tsu psu yaygın düzleme dik gerilme, yönelimi ve dalımı. s1u ts1u ps1u yaygın düzleme teğet en büyük gerilme, yönelimi ve dalımı. s3u ts3u ps3u yaygın düzleme teğet en küçük gerilme, yönelimi ve dalımı. Yaygın düzlemin yönelimi şurada belirtilir:
+
+Plot > Strength Factors > Ubiquitous Parameters Effective/Total efektif gerilme veya toplam gerilme bileşenleri. Bu seçenekler yalnızca Map3D Thermal-Fluid Flow'da kullanılır; çünkü bu kod, kararlı rejim boşluk suyu basıncı dağılımlarının hesaplanmasına olanak tanır. Induced/Absolute Induced gerilme, üretim öncesi gerilme katkısı olmayan gerilmedir. Bu, üretim öncesi koşuldan bu yana gerilmedeki değişimi gösterir. Absolute gerilme, üretim öncesi gerilme katkısını da içeren gerilmedir.
+
+#### Birim şekil değiştirmeler:
+
+e1 te1 pe1 en büyük asal birim şekil değiştirme e1, yönelimi ve dalımı. e2 te2 pe2 ara asal birim şekil değiştirme e2, yönelimi ve dalımı. e3 te3 pe3 en küçük asal birim şekil değiştirme e3, yönelimi ve dalımı. exx eyy ezz exy eyz exz Kartezyen birim şekil değiştirme bileşenleri. emax en büyük kayma birim şekil değiştirmesi emax=½ ( e1 - e3 ) eoct oktahedral kayma birim şekil değiştirmesi eoct=¹/3 [( e1 - e2 )² + ( e2 - e3 )² +( e3 - e1 )²]1/2 evol hacimsel birim şekil değiştirme evol=( e1 + e2 + e3 ) esi tesi pesi ızgara düzlemindeki en büyük kayma birim şekil değiştirmesi, yönelimi ve dalımı. eni teni peni ızgara düzlemine dik birim şekil değiştirme, yönelimi ve dalımı. e1i te1i pe1i ızgara düzlemine teğet en büyük birim şekil değiştirme, yönelimi ve dalımı. e3i te3i pe3i ızgara düzlemine teğet en küçük birim şekil değiştirme, yönelimi ve dalımı. esu tesu pesu yaygın düzlemdeki en büyük kayma birim şekil değiştirmesi, yönelimi ve dalımı. enu tenu penu yaygın düzleme dik birim şekil değiştirme, yönelimi ve dalımı. e1u te1u pe1u yaygın düzleme teğet en büyük birim şekil değiştirme, yönelimi ve dalımı. e3u te3u pe3u yaygın düzleme teğet en küçük birim şekil değiştirme, yönelimi ve dalımı. Elastic/Plastic/Total elastik, plastik veya toplam birim şekil değiştirme bileşenleri. Bu seçenekler yalnızca Map3D Non-Linear'da kullanılır; çünkü bu kod, doğrusal olmayan birim şekil değiştirmelerin hesaplanmasına olanak tanır. Induced/Absolute Induced birim şekil değiştirme, üretim öncesi katkı olmayan birim şekil değiştirmedir. Bu, üretim öncesi koşuldan bu yana birim şekil değiştirmedeki değişimi gösterir. Absolute birim şekil değiştirme, üretim öncesi birim şekil değiştirme katkısını da içeren birim şekil değiştirmedir.
+
+#### Yer değiştirmeler:
+
+ut tut put toplam yer değiştirme, yönelimi ve dalımı. ux uy uz Kartezyen yer değiştirme bileşenleri. uni tuni puni ızgara düzlemine dik yer değiştirme, yönelimi ve dalımı. umi tumi pumi ızgara düzlemine teğet en büyük yer değiştirme, yönelimi ve dalımı. unu tunu punu yaygın düzleme dik yer değiştirme, yönelimi ve dalımı. umu tumu pumu yaygın düzleme teğet en büyük yer değiştirme, yönelimi ve dalımı.
+
+#### Akış:
+
+t sıcaklık/hidrolik yük.
+
+qt tqt pqt toplam akış, yönelimi ve dalımı. qx qy qz Kartezyen akış bileşenleri.
+
+qni tqni pqni ızgara düzlemine dik yer değiştirme, yönelimi ve dalımı.
+
+qmi tqmi pqmi ızgara düzlemine teğet en büyük yer değiştirme, yönelimi ve dalımı. qnu tqnu pqnu yaygın düzleme dik yer değiştirme, yönelimi ve dalımı. qmu tqmu pqmu yaygın düzleme teğet en büyük yer değiştirme, yönelimi ve dalımı.
+
+#### Dayanım:
+
+- ds1 fazla en büyük asal gerilme Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+- dtmax fazla en büyük kayma gerilmesi Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1) = [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+- dtoct fazla oktahedral kayma gerilmesi Dtoct = toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+- NS1 Normal dağılım N(Ds1 /std) kullanılarak elde edilen olasılık
+
+- SF-A Dayanım/Gerilme oranı ( _UCS_ + _q_ s3 )/ s1 olarak belirlenebilir
+
+- SF-B Dayanım/Gerilme oranı ( _UCS_ + _q_ s3 - s3 )/(s1 - s3) olarak belirlenebilir
+
+- SF-C Dayanım/Gerilme oranı [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/[ ½(s1 - s3)( _q_ +1) ] olarak belirlenebilir
+
+- dTip fazla düzlem içi kayma gerilmesi Dtip = tip - [ Cohesion + sip tan(j) ]
+
+- NTip Normal dağılım N(Dtip /std) kullanılarak elde edilen olasılık
+
+- SFip Dayanım/Gerilme oranı [ Cohesion + sip tan(j) ] / tip olarak belirlenebilir
+
+- dSip fazla düzlem içi duvar gerilmesi Dsip = [ 3 s1i - s3i ] - UCS
+
+- RCFip düzlem içi duvar gerilmesi için Kaya Durumu Faktörü RCFip = [ 3 s1i - s3i ]/UCS
+
+- dTub fazla yaygın düzlem kayma gerilmesi Dtub
+
+- NTub Normal dağılım N(Dtub /std) kullanılarak elde edilen olasılık
+
+- SFub Dayanım/Gerilme oranı [ Cohesion + sub tan(j) ] / tub olarak belirlenebilir
+
+- dSub fazla ub düzlemi duvar gerilmesi Dsub = [ 3 s1ub - s3ub ] - UCS
+
+- RCFub ub düzlemi duvar gerilmesi için Kaya Durumu Faktörü RCFip = [ 3 s1ub - s3ub ]/UCS
+
+- UB# Dtub değeri en büyük olan UB kümesinin numarasını (1, 2 veya 3) çizer
+
+#### Çeşitli:
+
+matl# noktanın içinde bulunduğu malzemenin numarası. Ana malzeme 1 numaralı malzemedir. Birden fazla malzemenin kullanıldığı problemlerde sonuçlar farklı bir malzeme bölgesinde hesaplanabilir.
+
+step# üretim adımı numarası.
+
+ubd, ubt, ubn sırasıyla yaygın düzlemin eğimini, eğim yönünü ve normalini gösterir.
+
+#### Diğer:
+
+Cartesian   Kartezyen gerilme bileşenlerinin çıktısını verecek şekilde yapılandırır. Principal   asal gerilme bileşenlerinin çıktısını verecek şekilde yapılandırır.
+
+#### Notlar:
+
+Bu işlev, ayrıklaştırma analizi yapılmadan önce işaretlenmelidir.
+
+Analysis > Discretization.
+
+İstenen sayıda nokta belirtilebilir.
+
+Model, belirtilen noktaların konumlarına göre ayrıklaştırılır.

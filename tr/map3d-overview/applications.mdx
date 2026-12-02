@@ -1,0 +1,21 @@
+---
+title: "Uygulamalar"
+---
+
+Map3D, hem büyük tabakalı cevher kütlelerini hem de düzensiz masif kazıları içeren kaya mühendisliği tasarım problemlerinin modellenmesi için uygundur.
+
+Program, uygulamada çok yönlü olacak şekilde tasarlanmıştır. Basit tabakalı şekillerden ayrıntılı 3B kazı şekillerine ve maden genelindeki büyük ölçekli problemlere kadar her şeyi simüle edebilir. Modeller tünelleri, büyük düzensiz şekilli kazıları, cevher bölgelerini, masif ve tabakalı kazıları, açık ocakları, fayları, kırıkları ve daha fazlasını içerebilir. Kazıların, kayabilen veya açılabilen birden fazla fay ya da süreksizlik tarafından kesilmesi mümkündür. Problem boyutu ve karmaşıklığı yalnızca kullanıcının dahil etmek istediği ayrıntı miktarıyla sınırlıdır.
+
+Map3D; kemerler, çelik çerçeveler, direkler, kalın kaplamalar, takozlar, güçlü dolgu vb. tahkimat elemanlarını simüle edebilir. Kemerler, çelik çerçeveler, direkler, kalın kaplamalar, takozlar, güçlü dolgu vb. rijit tahkimat sistemlerini simüle ederken, zemin hareketini tahkimatın yerleştirildiği ana kadar modellemek, ardından tahkimat elemanlarını gerilmesiz/birim şekil değiştirmesiz bir durumda veya belirlenmiş bir ön gerilmeyle eklemek gerekir. Bu özellik, özellikle yapısal tahkimat elemanlarının simülasyonu için yararlıdır; yerleştirme, özelliklerin değiştirilmesi ve istenirse sonradan kaldırma işlemlerini destekler. Bu seçenek 3B FF blokları ve/veya DD düzlemleriyle kullanılmak üzere etkinleştirilmiştir.
+
+Bu özelliği etkinleştirmek için önce istenen tahkimat elemanında (3B FF bloğu veya DD düzlemi) istenen ön gerilmeli duruma kadar kazı yapmanız (sıfır gerilme için sıfır malzeme kodunu, belirlenmiş bir gerilme durumu için negatif malzeme numarasını kullanın), ardından sonraki bir üretim adımında tahkimat malzemesini eklemeniz gerekir (bunun için pozitif bir malzeme numarası kullanın). Analysis > Options > Zero Strain Support Placement seçeneği işaretliyken Map3D, tahkimat elemanlarını geçerli üretim adımında gerilmesiz/birim şekil değiştirmesiz bir durumda veya belirlenmiş bir ön gerilmeyle yerleştirmek için gerekli hesaplamaları yapar. Sıfır veya belirlenmiş bir gerilme durumuna kadar kazı yapılması ve ardından farklı bir malzemenin eklenmesi işlemi, Map3D'ye gerekli hesaplamaları yapması gerektiğini bildirir.
+
+Map3D; yeraltı yerleşimi ve üretim sırası problemlerinin analizine ve ayrıca topuk tasarımlarının, üretim panosu açıklığı duraylılığının ve fay duraylılığının değerlendirilmesine uygulanabilir. Kullanılan sürüme bağlı olarak topuklar, damarlar ve dayanaklar modellenirken doğrusal olmayan malzeme davranışı kullanılabilir.
+
+Dış saha yükleme etkilerini Map3D modeline bindirmek için bir olanak vardır Map3Di.
+
+Nokta verilerini görselleştirmek için de bir olanak vardır Sismik. Noktalar, çapı ve/veya rengi büyüklüğe göre değişen, ışık kaynağıyla gölgelendirilmiş küreler olarak görüntülenebilir. Her nokta bir dizi sayısal değerle (örn. renk, büyüklük, yönelim vb.) ve bir metin mesajıyla etiketlenebilir. Bir noktaya tıklandığında konum, büyüklük ve metin mesajı durum çubuğunda görüntülenir. Bu özellik, tenör, kaya kütlesi kalitesi gibi yararlı jeolojik bilgilerden oluşan bir veritabanını görüntülemek için kullanılabilir.
+
+Saha yüklemesi; ısıl ısınmadan, akışkan basıncından, doğrusal olmayan davranıştan ve sismisitenin gösterdiği deformasyonlardan kaynaklanabilir. Bu etkiler, jeolojik özellikleri karakterize etmek, değişen litolojiyi hesaba katmak ve sismik yükleme etkilerini Map3D modeline dahil etmek için kullanılabilir.
+
+Model oluşturmaya genel bakış

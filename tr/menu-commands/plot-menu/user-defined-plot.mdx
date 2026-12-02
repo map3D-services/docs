@@ -1,0 +1,205 @@
+---
+title: "Kullanıcı tanımlı çizim"
+---
+
+Kullanıcı tanımlı bir gerilme bileşenini kontur olarak çizer.
+
+![Figure from page 242](/images/page-242-img-18.png)
+
+#### Gerilmeler:
+
+- S1 S2 S3 asal gerilme bileşenleri s1 s2 s3
+
+- Sxx Syy Szz Sxy Syz Sxz kartezyen gerilme bileşenleri sxx syy szz txy tyz tzx
+
+- Tmax en büyük kayma gerilmesi ½(s1 - s3)
+
+- Toct oktahedral kayma gerilmesi toct = ¹/3 [(s1 - s2)² + (s2 - s3)² +(s3 - s1)²]<sup>½</sup>
+
+- Smean ortalama gerilme smean = ¹/3 (s1 + s2 + s3)
+
+- Ti Si ızgara düzlemindeki en büyük kayma ve normal gerilme tip sip
+
+- S1i S3i ızgara düzlemine teğet en büyük ve en küçük gerilme s1i s3i
+
+- Tu Su yaygın düzlemdeki en büyük kayma ve normal gerilme tub sub. Yaygın kayma düzleminin yönelimi şu komutla ayarlanır:
+
+- S1u S3u yaygın düzleme teğet en büyük ve en küçük gerilme s1u s3u \]
+
+- Effective/Total efektif gerilme veya toplam gerilme bileşenleri. Bu seçenekler yalnızca Map3D Thermal-Fluid Flow modülünde kullanılır; çünkü bu kod, kararlı hal boşluk suyu basıncı dağılımlarının hesaplanmasına olanak tanır.
+
+- Induced/Absolute indüklenmiş gerilme veya mutlak gerilme bileşenleri (yani, üretim öncesi gerilme katkısı olmayan gerilme).
+
+#### Birim şekil değiştirmeler:
+
+- e1 e2 e3 en büyük asal birim şekil değiştirme e1 e2 e3
+
+- exx eyy ezz exy eyz exz kartezyen birim şekil değiştirme bileşenleri exx eyy ezz exy eyz ezx
+
+- emax en büyük kayma birim şekil değiştirmesi ½(e1 - e3)
+
+- eoct oktahedral kayma birim şekil değiştirmesi eoct = ¹/3 [(e1 - e2)² + (e2 - e3)² +(e3 - e1)²]<sup>½</sup>
+
+- evol hacimsel birim şekil değiştirme evol = (e1 + e2 + e3)
+
+- esi eni ızgara düzlemindeki en büyük kayma ve normal birim şekil değiştirme esi eni
+
+- e1i e3i ızgara düzlemine teğet en büyük ve en küçük birim şekil değiştirme e1i e3i
+
+- esu enu yaygın düzlemdeki en büyük kayma ve normal birim şekil değiştirme esu enu
+
+- e1u e3u yaygın düzleme teğet en büyük ve en küçük birim şekil değiştirme e1u e3u
+
+- Elastic/Plastic/Total elastik, plastik veya toplam birim şekil değiştirme bileşenleri. Bu seçenekler yalnızca Map3D Non-Linear modülünde kullanılır; çünkü bu kod, doğrusal olmayan birim şekil değiştirmelerin hesaplanmasına olanak tanır.
+
+- Induced/Absolute indüklenmiş birim şekil değiştirme veya mutlak birim şekil değiştirme bileşenleri (yani, üretim öncesi gerilme katkısı olmayan gerilme).
+
+#### Yer değiştirmeler:
+
+- ut toplam yer değiştirme, yönelimi ve dalımı dt
+
+- · ux uy uz kartezyen yer değiştirme bileşenleri dx dy dz
+
+- uni ızgara düzlemine dik yer değiştirme dni
+
+- umi ızgara düzlemine teğet en büyük yer değiştirme dmi
+
+- unu yaygın düzleme dik yer değiştirme dnu
+
+- umu yaygın düzleme teğet en büyük yer değiştirme dmu
+
+#### Isıl/akışkan akışı:
+
+- t sıcaklık/yük
+
+- qt toplam akış, yönelimi ve dalımı.
+
+- qx qy qz kartezyen akış bileşenleri.
+
+- qni ızgara düzlemine dik yer değiştirme.
+
+- qmi ızgara düzlemine teğet en büyük yer değiştirme.
+
+- qnu yaygın düzleme dik yer değiştirme.
+
+- qmu yaygın düzleme teğet en büyük yer değiştirme.
+
+#### Fonksiyonlar:
+
+- sin() cos() tan()   sinüs, kosinüs ve tanjant trigonometrik fonksiyonları.
+
+- asin() acos() atan()   ters trigonometrik fonksiyonlar.
+
+- sqrt()   karekök fonksiyonu.
+
+- log()   doğal logaritma fonksiyonu.
+
+- log10()   10 tabanlı logaritma fonksiyonu.
+
+- exp()   üstel fonksiyon (antilogaritma).
+
+- abs()   mutlak değer.
+
+- n() an()   normal ve ters normal olasılık dağılımı. Normal dağılımla kullanılan bağımsız değişken, en büyük asal gerilme aşımının standart sapmaya bölünmesini temsil eden (Ds1/ _s_ ) ifadesidir (bkz. ).
+
+- t(,) at(,)   t ve ters t olasılık dağılımı. t dağılımıyla kullanılan bağımsız değişken (Ds1/ ( _sg),n_ -2) ifadesidir; burada Ds1 en büyük asal gerilme aşımını, _s_ standart sapmayı, _n_ veri noktası sayısını ve _g_ [1 + 1/ _n_ + (s3 - sm) ²/s3²/( _n_ -1)]<sup>½</sup> faktörünü temsil eder; sm, s3'ün ortalama değerini, s3 ise s3'ün standart sapmasını temsil eder.
+
+- sgn()   işaret fonksiyonu; pozitif değerler için +1, negatif değerler için -1 ve büyüklüğü 10<sup>-12</sup> değerinden küçük değerler için 0 döndürür.
+
+#### Dayanım:
+
+- ds1 en büyük asal gerilme aşımı Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+- dtmax en büyük kayma gerilmesi aşımı Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1) = [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+- dtoct oktahedral kayma gerilmesi aşımı Dtoct = toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+- NS1 Normal dağılım N(Ds1 /std) kullanılarak elde edilen olasılık
+
+- SFA Dayanım/gerilme oranı, Mohr-Coulomb için ( _UCS_ + _q_ s3 )/ s1 olarak belirlenebilir
+
+- veya Hoek-Brown için [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1 olarak belirlenebilir
+
+- SFB Dayanım/gerilme oranı, Mohr-Coulomb için ( _UCS_ + _q_ s3 - s3 )/(s1 - s3) veya Hoek-Brown için [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / (s1 - s3) olarak belirlenebilir
+
+- SFC Dayanım/gerilme oranı, Mohr-Coulomb için [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+veya Hoek-Brown için &#123;Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3) olarak belirlenebilir
+
+- dTip düzlem içi kayma gerilmesi aşımı Dtip = tip - [ Cohesion + sip tan(j) ]
+
+- NTip Normal dağılım N(Dtip /std) kullanılarak elde edilen olasılık
+
+- SFip Dayanım/gerilme oranı [ Cohesion + sip tan(j) ] / tip olarak belirlenebilir
+
+- dSip düzlem içi duvar gerilmesi aşımı Dsip = [ 3 s1i - s3i ] - UCS
+
+- RCFip düzlem içi duvar gerilmesi için kaya durum faktörü (Rock Condition Factor) RCFip = [ 3 s1i - s3i ]/UCS
+
+- dTub yaygın düzlem kayma gerilmesi aşımı Dtub
+
+- NTub Normal dağılım N(Dtub /std) kullanılarak elde edilen olasılık
+
+- SFub Dayanım/gerilme oranı [ Cohesion + sub tan(j) ] / tub olarak belirlenebilir
+
+- dSub ub düzlemi duvar gerilmesi aşımı Dsub = [ 3 s1ub - s3ub ] - UCS
+
+- RCFub ub düzlemi duvar gerilmesi için kaya durum faktörü (Rock Condition Factor) RCFip = [ 3 s1ub - s3ub ]/UCS
+
+- UB# Dtub değerinin en büyük olduğu UB takımı numarasını (1, 2 veya 3) çizer
+
+- _UCS phi q_ Plot > Strength Factors > Rockmass Strength Parameters kullanılarak tanımlanan Mohr-Coulomb dayanım parametreleri; bu parametrelerin yalnızca Mohr-Coulomb veya Druker-Prager dayanım ölçütünü belirttiyseniz tanımlandığını unutmayın
+
+- _RMa_ Mohr-Coulomb için ( _UCS_ + _q_ s3 ) olarak tanımlanan kaya kütlesi dayanımı
+
+veya Hoek-Brown için [ s3 + Ö( _m_ scs3 + _s_ sc²) ] olarak tanımlanır
+
+- _RMb_ Mohr-Coulomb için ( _UCS_ + _q_ s3 - s3 ) olarak tanımlanan kaya kütlesi dayanımı
+
+- veya Hoek-Brown için [ Ö( _m_ scs3 + _s_ sc²) ] olarak tanımlanır
+
+- _RMc_ Mohr-Coulomb için [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1) olarak tanımlanan kaya kütlesi dayanımı veya Hoek-Brown için &#123;Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/2 olarak tanımlanır
+
+- _IP_ Mohr-Coulomb kullanılarak [ Cohesion + sip tan(j) ] olarak tanımlanan düzlem içi dayanım
+
+- _UB_ Mohr-Coulomb kullanılarak [ Cohesion + sub tan(j) ] olarak tanımlanan yaygın düzlem dayanımı
+
+- _sc_ Plot > Strength Factors > Rockmass Strength Parameters kullanılarak tanımlanan Hoek-Brown dayanım parametresi; bu parametrenin yalnızca Hoek-Brown dayanım ölçütünü belirttiyseniz tanımlandığını unutmayın
+
+#### Konum:
+
+- x y z   ızgara noktasının koordinatı.
+
+#### Çeşitli:
+
+- Dgrid her ızgara noktasından en yakın yüzeye olan uzaklık.
+
+- Dol en yakın ızgaraya olan uzaklığın (_Dgrid_) ızgara aralığına (_Lgrid_) bölünmesiyle elde edilen değer.
+
+- f1 f2... kullanıcı tanımlı malzeme parametreleri. Bunlar Plot > Properties > Material Properties > User defined Parameters kullanılarak tanımlanabilir.
+
+#### İşleçler:
+
+- + - * / ^   toplama, çıkarma, çarpma, bölme ve üs alma işleçleri. Önce üs alma, ardından çarpma ve bölme, en son toplama ve çıkarma işlemlerinin hesaplandığını unutmayın.
+
+- () [] &#123;&#125;   parantez türleri. Parantez çiftleri eşleşmelidir.
+
+- >   en büyük değer. Örneğin çizim denklemi s1 > 10 olarak belirtilirse, s1 ve 10 değerlerinden büyük olanı çizilir.
+
+- &lt;   en küçük değer. Örneğin çizim denklemi s1 &lt; 10 olarak belirtilirse, s1 ve 10 değerlerinden küçük olanı çizilir.
+
+- " "   açıklama.
+
+#### Diğer:
+
+- phi:   atan(Ti/Si) ifadesi, ızgara düzlemiyle aynı yönelimdeki bir fay, çatlak takımı veya tabaka düzlemi üzerinde kaymaya direnmek için gereken sürtünme açısını çizer.
+
+- Mohr-Coulomb:   60 + S3*tan(45+30/2)^2   UCS değeri 60 ve sürtünme açısı 30° olan bir Mohr-Coulomb ölçütü için dayanımı çizer. Dayanım parametreleri daha önce Plot > Strength Factors > Rockmass Strength Parameters kullanılarak tanımlanmışsa, burada _UCS_ + S3* _q_ veya alternatif olarak _UCS_ +S3*tan(45+ _phi_ /2)^2 denklemi de kullanılabilir.
+
+- Hoek:     S3 + sqrt( 0.1*60*S3 + 0.005*60^2 )   sc değeri 60, m değeri 0.1 ve s değeri 0.005 olan bir Hoek-Brown ölçütü için dayanımı çizer.
+
+- Range – kontur aralığını ayarlar.
+
+- Plot – kontur grafiğini yeniden oluşturur.
+
+Açılır pencere, en fazla 20 farklı denklemi saklamanıza olanak tanır. Bu denklemler Map3D oturumları arasında map3d.ini dosyasında saklanır.

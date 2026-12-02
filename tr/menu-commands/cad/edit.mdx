@@ -1,0 +1,1275 @@
+---
+title: "Düzenle"
+---
+
+## 5.5.4.1 Entity Properties
+
+Blok türünü, rengini, üretim sırasını vb. düzenler.
+
+Bu rutin, düğmeye tıklanarak veya herhangi bir varlığa sağ tıklanarak başlatılabilir. Bu rutini başlattığınızda önce sizden, düzenlemek istediğiniz varlıkların bir listesini oluşturmanız istenir
+
+![Figure from page 406](/images/page-406-img-14.png)
+
+- Tools > Shift-key Selection işaretliyse, birden fazla seçim yapmak için Shift tuşunu basılı tutmanız gerekir.
+
+- Varsayılan olarak seçilen varlıklar listeye eklenir; ancak Ctrl tuşu basılı tutulursa seçilen varlıklar listeden çıkarılır.
+
+- Shift veya Ctrl tuşunu basılı tutarken bir kesen pencere sürükleyerek açabilirsiniz.
+
+- Bu araç çubuğunun kullanımı Düzenleme için varlık listesi oluşturma bölümünde ayrıntılı olarak açıklanmıştır
+
+- Boşluk tuşuna basmak, kullanılan son düzenleme işlevini otomatik olarak etkinleştirir.
+
+- Sağ tıklarken Alt tuşunu basılı tutmak, kullanılan son düzenleme işlevini otomatik olarak yineler.
+
+İstenen varlıkları seçtikten sonra düzenleme düğmelerinden herhangi birini seçebilirsiniz:
+
+CAD > Edit > Entity Properties Blok türünü, rengini, üretim sırasını düzenler, CAD > Edit > Erase Entities Seçilen varlıkları siler, CAD > Edit > Move Entities Seçilen varlıkları taşır, CAD > Edit > Copy Entities Seçilen varlıkları kopyalar, CAD > Edit > Scale Entities Seçilen varlıkları ölçekler, CAD > Edit > Rotate Azimuth Seçilen varlıkların azimutunu döndürür, CAD > Edit > Rotate Dip Seçilen varlıkların eğimini döndürür,
+
+CAD > Edit > Dump to File Seçilen varlıkları bir dosyaya döker,
+
+CAD > Edit > Group Seçilen varlıkları tek bir blokta gruplar,
+
+- vurgulanan işlevi yürütmek için herhangi bir köşe noktasına çift tıklayın,
+
+- seçenekler listesi için sağ tıklayın.
+
+İletişim kutusundaki alanlardan herhangi biri "Variable" gösteriyorsa, bunun nedeni seçtiğiniz bloklardan bazılarının o alan için farklı özelliklere sahip olmasıdır. Bu özellikleri olduğu gibi (yani her blok için farklı) bırakmak istiyorsanız alanı "Variable" olarak bırakın. O alanın değerini seçilen tüm bloklar için değiştirmek istiyorsanız istenen değeri girin.
+
+![Figure from page 407](/images/page-407-img-6.png)
+
+Block Volume - Tüm FF bloklarını seçtiyseniz, blokların toplam birleşik hacmi görüntülenir.
+
+DDPlane Area - Tüm DD bloklarını seçtiyseniz, DDLoop'a dahil edilen tüm DDPlane'lerin toplam alanını görüntüler.
+
+Block Name - blok için açıklayıcı bir ad belirtir.
+
+Element Type - blok için kullanılacak sınır elemanı türünü belirtir.
+
+- Displacement Discontinuity - DD türü elemanlar, tabakalı madencilik kazıları, kırıklar ve fay düzlemleri için kullanılmalıdır.
+
+- Fictitious Force - FF türü elemanlar, kazılar, farklı malzeme bölgeleri, dolgulu üretim panoları vb. üç boyutlu özellikler için kullanılmalıdır.
+
+- Inactive elemanlar, yalnızca görselleştirme amacıyla dahil edilecek ve gerçek gerilme analizinde kullanılmayacak özellikleri görüntülemek için kullanılabilir.
+
+- DD türü elemanların GPlane'lere dönüştürülebileceğine dikkat edin.
+
+Block Colour - bloğu görüntülemek için kullanılacak renk numarasını belirtir.
+
+- Her düğmeye atanacak renk numarasını belirtir. Görüntüleme için toplam 10 renk mevcuttur. Bunlar sırasıyla şu şekilde numaralandırılır
+
+- 1'den 10'a,
+
+11'den 20'ye,
+
+21'den 30'a vb.,
+
+- öyle ki aynı renk şu numaralar için görüntülenir: 1, 11, 21...,
+
+- 2, 22, 32...,
+
+- 3, 23, 33..., vb.
+
+Fixed Element Width - kullanıcı tanımlı eleman genişliğini belirtir.
+
+- Bu parametre, seçilen varlıklarda düzgün ayrıklaştırmayı zorlamak için kullanılabilir. Küçük bir değer kolayca çok büyük problem boyutuna yol açabileceğinden, bu değer belirtilirken azami dikkat gösterilmelidir.
+
+- Genel olarak bu seçenek kullanılmamalı (işareti kaldırılmış olmalı) ve ayrıklaştırma _AL_ ve _AG_ parametrelerine bırakılmalıdır. Bu son parametreler elemanları yalnızca analiz sonuçlarının istendiği yerlerde yoğunlaştırır; böylece eleman kullanımı en iyi duruma getirilir ve problem boyutu en aza indirilir. Daha fazla bilgi için şuraya bakın
+
+CAD > Properties Control Parameters
+
+- Bu parametre, kesişim analizi sırasında bu değerden daha büyük kenarlı yüzeyler oluşturulmasını önlemek için de kullanılabilir. Kenar uzunluğu bu boyutu aşan hiçbir yüzey daraltılmaz (collapse)
+
+#### Analysis > Options > Collapse
+
+- Ayrıklaştırma sürecinde, kenar uzunluğu bu boyutu aşan her yüzey, bundan daha büyük kenarlı yüzeylerin oluşmasını önlemek için bölünür.
+
+- Bu parametrenin kullanımına ilişkin bir örnek için Tabakalı madencilik örneğine bakın
+
+Matl_Code LERD/MStep - bloğa LERD/LSS hesabı için yerleştirilecek malzeme kodunu belirtir.
+
+İlk kutu malzeme kodu içindir.
+
+İkinci kutu, hesabın yapılacağı üretim adımı numarasını belirtmek içindir. Bu kutu boş bırakılırsa LERD hesabı tüm adımlar için yapılır.
+
+#### Analysis > Options > LERD/LSS.
+
+DDPlane Thickness - DD elemanına yerleştirilen malzemenin kalınlığını belirtir (yani fay kili, damar kalınlığı, üretim genişliği veya topuk yüksekliği).
+
+- Özellik dolgulu olduğunda normal yer değiştirmesi (kapanma) bu kalınlıkla sınırlanır. Ayrıca normal yer değiştirme (kapanma) ve kayma yer değiştirmesi (ride), dolgu malzemesinde oluşan birim şekil değiştirmeyi belirlemek için kalınlığa bölünür
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes Backfill-Hyperbolic in DD planes
+
+- Bu parametre, koordinat konumlarını belirtmek için kullanılan birimlerle aynı birimlerde belirtilmelidir (örn. metre veya feet).
+
+Mining Step n - üretim adımı n'de bu blok için kullanılacak malzeme kodunu belirtir.
+
+- Yukarıdaki örnekte blok 1. adımda mevcut değildir, 2. adımda içine 2 numaralı malzeme (Ore) yerleştirilir, 3. adımda kazılır (0 malzeme kodu kazı yapılacağı anlamına gelir) ve son olarak 4. adımda 5 numaralı malzeme (backfill) yerleştirilir.
+
+- Pozitif bir malzeme numarası kullandığınızda malzeme, belirtilen başlangıç gerilme durumunda bloğa yerleştirilir ve ardından o malzeme numarası için belirlediğiniz elastik/plastik özelliklere göre deforme olmasına izin verilir.
+
+- Negatif bir malzeme numarası kullandığınızda malzeme, belirtilen başlangıç gerilme durumunda bloğa yerleştirilir ancak gerilme durumu, deformasyonlardan bağımsız olarak bu değerlerde tutulur ve böylece bir gerilme sınır koşulu sağlanır.
+
+Extrude DD into FF blocks - bir DD düzlemini FF bloğuna ekstrüzyonla dönüştürmenize olanak tanır. Sizden ekstrüzyon vektörü istenir
+
+More Steps - ek üretim adımlarının belirtilmesine olanak tanır.
+
+Clear All Steps - tüm üretim adımlarını temizler (1-100).
+
+Copy From… - varlık özelliklerinin kopyalanacağı başka bir blok seçmenize olanak tanır.
+
+OK - blok düzenlemeyi tamamlar ve değiştirilmiş tüm özellikleri uygular.
+
+Cancel - blok düzenlemeyi iptal eder.
+
+Herhangi bir düzenleme işlemini tamamladıktan sonra, şunu seçerek değişiklikleri geri almak için bir şansınız vardır
+
+#### Undo
+
+Aynı seçim kümesini geri yükleyip aynı varlık kümesini yeniden değiştirmek için şunu da seçebilirsiniz
+
+#### Redo
+
+DD blokları, eleman türü Displacement Discontinuity'den Fictitious Force'a değiştirilerek 3B FF bloklarına ekstrüzyonla dönüştürülebilir.
+
+![Figure from page 409](/images/page-409-img-18.png)
+
+Bu durumda 1'den 4'e kadar olan köşeler bloğun tabanını tanımlar. Üst ve yan yüzler ekstrüzyon sürecinde otomatik olarak oluşturulur. FF blokları, eleman türü Fictitious Force'tan Displacement Discontinuity'ye değiştirilerek DD düzlemlerine daraltılabilir. Bu durumda bloğun tabanı (1, 2, 3 ve 4 numaralı köşelerle tanımlanan yüz) DD düzlemi olur ve blok yüzlerinin geri kalanı atılır.
+
+Örneğin sıfır uzunluklu bir ofset vektörü belirtilerek sıfır hacimli bloklar oluşturmanın mümkün olduğuna dikkat edin. Bu, kullanıcıların isterse tek tek FF yüzeyleri oluşturmasına olanak tanır. Buna izin verilse de kapalı olmayan hacimlere yol açabileceğinden önerilmez.
+
+Notlar
+
+Blokların mantıksal gruplamalarını (örn. farklı seviyeler, kesitler veya hazırlık ve üretim gibi mantıksal üretim birimleri) temsil etmek için farklı renk numaraları kullanılmalıdır. Bu renkler kullanıcı tarafından tanımlanabilir
+
+#### Tools > Custom Colours
+
+Aynı renk numarasına sahip tüm bloklar, Map3D tarafından otomatik olarak tek bir karmaşık şekilde birleştirilir.
+
+Belirli blok renk numaralarının görüntülenmesini açıp kapatmak kolay olduğundan
+
+#### View > Hide Block Colours
+
+Bu, karmaşık model verileriyle çalışmak için verimli bir yöntem sunar.
+
+Çift tıklama süresini şu komutla ayarlayabilirsiniz
+
+#### Tools > Double Click Time
+
+Model oluşturma yönleriyle ilgili tartışma için şuraya bakın:
+
+#### Model Oluşturma ve Düzenleme
+
+Model oluşturma eğitimleri için şuraya bakın:
+
+Model Oluşturma Eğitimleri
+
+## 5.5.4.2 Erase Entities
+
+Seçilen varlıkları siler.
+
+Bu rutin, düğmeye tıklanarak veya herhangi bir varlığa sağ tıklanarak başlatılabilir. Bu rutini başlattığınızda önce sizden, düzenlemek istediğiniz varlıkların bir listesini oluşturmanız istenir
+
+![Figure from page 410](/images/page-410-img-17.png)
+
+- Tools > Shift-key Selection işaretliyse, birden fazla seçim yapmak için Shift tuşunu basılı tutmanız gerekir.
+
+- Varsayılan olarak seçilen varlıklar listeye eklenir; ancak Ctrl tuşu basılı tutulursa seçilen varlıklar listeden çıkarılır.
+
+- Shift veya Ctrl tuşunu basılı tutarken bir kesen pencere sürükleyerek açabilirsiniz.
+
+- Bu araç çubuğunun kullanımı Düzenleme için varlık listesi oluşturma bölümünde ayrıntılı olarak açıklanmıştır
+
+- Boşluk tuşuna basmak, kullanılan son düzenleme işlevini otomatik olarak etkinleştirir.
+
+- Sağ tıklarken Alt tuşunu basılı tutmak, kullanılan son düzenleme işlevini otomatik olarak yineler.
+
+İstenen varlıkları seçtikten sonra düzenleme düğmelerinden herhangi birini seçebilirsiniz:
+
+CAD > Edit > Entity Properties Blok türünü, rengini, üretim sırasını düzenler, CAD > Edit > Erase Entities Seçilen varlıkları siler, CAD > Edit > Move Entities Seçilen varlıkları taşır, CAD > Edit > Copy Entities Seçilen varlıkları kopyalar,
+
+CAD > Edit > Scale Entities Seçilen varlıkları ölçekler,
+
+CAD > Edit > Rotate Azimuth Seçilen varlıkların azimutunu döndürür, CAD > Edit > Rotate Dip Seçilen varlıkların eğimini döndürür, CAD > Edit > Dump to File Seçilen varlıkları bir dosyaya döker,
+
+CAD > Edit > Group Seçilen varlıkları tek bir blokta gruplar,
+
+- vurgulanan işlevi yürütmek için herhangi bir köşe noktasına çift tıklayın,
+
+- seçenekler listesi için sağ tıklayın.
+
+Herhangi bir düzenleme işlemini tamamladıktan sonra, şunu seçerek değişiklikleri geri almak için bir şansınız vardır
+
+#### Undo
+
+Aynı seçim kümesini geri yükleyip aynı varlık kümesini yeniden değiştirmek için şunu da seçebilirsiniz
+
+#### Redo
+
+Çift tıklama süresini şu komutla ayarlayabilirsiniz
+
+Tools > Double Click Time
+
+## 5.5.4.3 Move Entities
+
+Seçilen varlıkları taşır.
+
+Bu rutin, düğmeye tıklanarak veya herhangi bir varlığa sağ tıklanarak başlatılabilir. Bu rutini başlattığınızda önce sizden, düzenlemek istediğiniz varlıkların bir listesini oluşturmanız istenir
+
+![Figure from page 411](/images/page-411-img-22.png)
+
+- Tools > Shift-key Selection işaretliyse, birden fazla seçim yapmak için Shift tuşunu basılı tutmanız gerekir.
+
+- Varsayılan olarak seçilen varlıklar listeye eklenir; ancak Ctrl tuşu basılı tutulursa seçilen varlıklar listeden çıkarılır.
+
+- Shift veya Ctrl tuşunu basılı tutarken bir kesen pencere sürükleyerek açabilirsiniz.
+
+- Bu araç çubuğunun kullanımı Düzenleme için varlık listesi oluşturma bölümünde ayrıntılı olarak açıklanmıştır
+
+- Boşluk tuşuna basmak, kullanılan son düzenleme işlevini otomatik olarak etkinleştirir.
+
+- Sağ tıklarken Alt tuşunu basılı tutmak, kullanılan son düzenleme işlevini otomatik olarak yineler.
+
+İstenen varlıkları seçtikten sonra düzenleme düğmelerinden herhangi birini seçebilirsiniz:
+
+CAD > Edit > Entity Properties Blok türünü, rengini, üretim sırasını düzenler, CAD > Edit > Erase Entities Seçilen varlıkları siler, CAD > Edit > Move Entities Seçilen varlıkları taşır, CAD > Edit > Copy Entities Seçilen varlıkları kopyalar,
+
+CAD > Edit > Scale Entities Seçilen varlıkları ölçekler, CAD > Edit > Rotate Azimuth Seçilen varlıkların azimutunu döndürür, CAD > Edit > Rotate Dip Seçilen varlıkların eğimini döndürür, CAD > Edit > Dump to File Seçilen varlıkları bir dosyaya döker, CAD > Edit > Group Seçilen varlıkları tek bir blokta gruplar,
+
+- vurgulanan işlevi yürütmek için herhangi bir köşe noktasına çift tıklayın,
+
+- seçenekler listesi için sağ tıklayın.
+
+![Figure from page 412](/images/page-412-img-9.png)
+
+X, Y and Z – offset ofset vektörünün bileşenlerini belirtir. Seçilen tüm varlıklar bu miktar kadar taşınır.
+
+Pick - imleç artı işaretini etkinleştirerek ofset vektörünün modelden etkileşimli olarak seçilmesini sağlar. Bu, bu vektörü tanımlamak için iki nokta seçmenizi gerektirir.
+
+Length, Plunge and Direction - ofset vektörünün bileşenlerini belirtir. Seçilen tüm varlıklar bu miktar kadar taşınır.
+
+Norm - imleci etkinleştirerek ofset vektörünün dik olacağı bir yüzeyin etkileşimli olarak seçilmesini sağlar.
+
+Noktaların modelden görsel olarak seçilmesine yardımcı olmak için tüm yakalama işlevleri kullanılabilir.
+
+#### CAD > Snap
+
+Seçim yapıldıktan sonra ofset vektörünün bileşenleri iletişim kutusunda görüntülenir.
+
+Edit - düzenlemeyi tamamlar ve seçilen blokların varlık özelliklerinin düzenlenmesini başlatır.
+
+OK - ofset vektörünün düzenlenmesini tamamlar ve seçilen blokları taşır.
+
+Cancel - varlıkların taşınmasını iptal eder.
+
+Herhangi bir düzenleme işlemini tamamladıktan sonra, şunu seçerek değişiklikleri geri almak için bir şansınız vardır
+
+#### Undo
+
+Aynı seçim kümesini geri yükleyip aynı varlık kümesini yeniden değiştirmek için şunu da seçebilirsiniz
+
+#### Redo
+
+Çift tıklama süresini şu komutla ayarlayabilirsiniz
+
+Tools > Double Click Time
+
+## 5.5.4.4 Copy Entities
+
+Seçilen varlıkları kopyalar.
+
+Bu rutin, düğmeye tıklanarak veya herhangi bir varlığa sağ tıklanarak başlatılabilir. Bu rutini başlattığınızda önce sizden, düzenlemek istediğiniz varlıkların bir listesini oluşturmanız istenir
+
+![Figure from page 87](/images/page-87-img-12.png)
+
+- Tools > Shift-key Selection işaretliyse, birden fazla seçim yapmak için Shift tuşunu basılı tutmanız gerekir.
+
+- Varsayılan olarak seçilen varlıklar listeye eklenir; ancak Ctrl tuşu basılı tutulursa seçilen varlıklar listeden çıkarılır.
+
+- Shift veya Ctrl tuşunu basılı tutarken bir kesen pencere sürükleyerek açabilirsiniz.
+
+- Bu araç çubuğunun kullanımı Düzenleme için varlık listesi oluşturma bölümünde ayrıntılı olarak açıklanmıştır
+
+- Boşluk tuşuna basmak, kullanılan son düzenleme işlevini otomatik olarak etkinleştirir.
+
+- Sağ tıklarken Alt tuşunu basılı tutmak, kullanılan son düzenleme işlevini otomatik olarak yineler.
+
+İstenen varlıkları seçtikten sonra düzenleme düğmelerinden herhangi birini seçebilirsiniz:
+
+CAD > Edit > Entity Properties Blok türünü, rengini, üretim sırasını düzenler, CAD > Edit > Erase Entities Seçilen varlıkları siler, CAD > Edit > Move Entities Seçilen varlıkları taşır, CAD > Edit > Copy Entities Seçilen varlıkları kopyalar, CAD > Edit > Scale Entities Seçilen varlıkları ölçekler, CAD > Edit > Rotate Azimuth Seçilen varlıkların azimutunu döndürür, CAD > Edit > Rotate Dip Seçilen varlıkların eğimini döndürür, CAD > Edit > Dump to File Seçilen varlıkları bir dosyaya döker, CAD > Edit > Group Seçilen varlıkları tek bir blokta gruplar,
+
+- vurgulanan işlevi yürütmek için herhangi bir köşe noktasına çift tıklayın,
+
+- seçenekler listesi için sağ tıklayın.
+
+![Figure from page 414](/images/page-414-img-1.png)
+
+X, Y and Z – offset ofset vektörünün bileşenlerini belirtir. Seçilen tüm varlıklar bu ofsetle belirtilen konuma kopyalanır.
+
+Pick - imleç artı işaretini etkinleştirerek ofset vektörünün modelden etkileşimli olarak seçilmesini sağlar. Bu, bu vektörü tanımlamak için iki nokta seçmenizi gerektirir.
+
+Length, Plunge and Direction - ofset vektörünün bileşenlerini belirtir. Seçilen tüm varlıklar bu ofsetle belirtilen konuma kopyalanır.
+
+Norm - imleci etkinleştirerek ofset vektörünün dik olacağı bir yüzeyin etkileşimli olarak seçilmesini sağlar.
+
+Noktaların modelden görsel olarak seçilmesine yardımcı olmak için tüm yakalama işlevleri kullanılabilir.
+
+#### CAD > Snap
+
+Seçim yapıldıktan sonra ofset vektörünün bileşenleri iletişim kutusunda görüntülenir.
+
+Edit - düzenlemeyi tamamlar ve seçilen blokların varlık özelliklerinin düzenlenmesini başlatır.
+
+OK - ofset vektörünün düzenlenmesini tamamlar ve seçilen blokları taşır.
+
+Cancel - varlıkların taşınmasını iptal eder.
+
+Herhangi bir düzenleme işlemini tamamladıktan sonra, şunu seçerek değişiklikleri geri almak için bir şansınız vardır
+
+#### Undo
+
+Aynı seçim kümesini geri yükleyip aynı varlık kümesini yeniden değiştirmek için şunu da seçebilirsiniz
+
+#### Redo
+
+Çift tıklama süresini şu komutla ayarlayabilirsiniz
+
+Tools > Double Click Time
+
+## 5.5.4.5 Scale Entities
+
+Seçilen varlıkları ölçekler.
+
+Bu rutin, düğmeye tıklanarak veya herhangi bir varlığa sağ tıklanarak başlatılabilir. Bu rutini başlattığınızda önce sizden, düzenlemek istediğiniz varlıkların bir listesini oluşturmanız istenir
+
+![Figure from page 415](/images/page-415-img-2.png)
+
+- Tools > Shift-key Selection işaretliyse, birden fazla seçim yapmak için Shift tuşunu basılı tutmanız gerekir.
+
+- Varsayılan olarak seçilen varlıklar listeye eklenir; ancak Ctrl tuşu basılı tutulursa seçilen varlıklar listeden çıkarılır.
+
+- Shift veya Ctrl tuşunu basılı tutarken bir kesen pencere sürükleyerek açabilirsiniz.
+
+- Bu araç çubuğunun kullanımı Düzenleme için varlık listesi oluşturma bölümünde ayrıntılı olarak açıklanmıştır
+
+- Boşluk tuşuna basmak, kullanılan son düzenleme işlevini otomatik olarak etkinleştirir.
+
+- Sağ tıklarken Alt tuşunu basılı tutmak, kullanılan son düzenleme işlevini otomatik olarak yineler.
+
+İstenen varlıkları seçtikten sonra düzenleme düğmelerinden herhangi birini seçebilirsiniz:
+
+CAD > Edit > Entity Properties Blok türünü, rengini, üretim sırasını düzenler, CAD > Edit > Erase Entities Seçilen varlıkları siler, CAD > Edit > Move Entities Seçilen varlıkları taşır, CAD > Edit > Copy Entities Seçilen varlıkları kopyalar, CAD > Edit > Scale Entities Seçilen varlıkları ölçekler,
+
+CAD > Edit > Rotate Azimuth Seçilen varlıkların azimutunu döndürür, CAD > Edit > Rotate Dip Seçilen varlıkların eğimini döndürür, CAD > Edit > Dump to File Seçilen varlıkları bir dosyaya döker, CAD > Edit > Group Seçilen varlıkları tek bir blokta gruplar,
+
+- vurgulanan işlevi yürütmek için herhangi bir köşe noktasına çift tıklayın,
+
+- seçenekler listesi için sağ tıklayın.
+
+![Figure from page 415](/images/page-415-img-23.png)
+
+X, Y and Z – coordinates ölçekleme merkezinin koordinatlarını belirtir. Ölçekleme sırasında bu nokta sabit kalır. Diğer tüm noktalar, istenen ölçeklemeyi sağlamak için taşınır.
+
+Pick - imleç artı işaretini etkinleştirerek merkezin veya dönme merkezinin modelden etkileşimli olarak seçilmesini sağlar.
+
+Noktaların modelden görsel olarak seçilmesine yardımcı olmak için tüm yakalama işlevleri kullanılabilir.
+
+CAD > Snap
+
+Seçim yapıldıktan sonra ölçekleme merkezinin bileşenleri iletişim kutusunda görüntülenir.
+
+Centroid - seçilen tüm varlıkların merkezini hesaplar.
+
+OK - koordinatların düzenlenmesini tamamlar ve sizden ölçek faktörlerini ister.
+
+![Figure from page 416](/images/page-416-img-4.png)
+
+X, Y and Z - scale varlıkların ölçekleneceği miktarı belirtir. Aşağıda blok, y yönünde 1.5 kat ölçeklenmiştir.
+
+![Figure from page 416](/images/page-416-img-6.png)
+
+Edit - düzenlemeyi tamamlar ve seçilen blokların varlık özelliklerinin düzenlenmesini başlatır.
+
+OK - ölçek faktörlerinin düzenlenmesini tamamlar ve seçilen varlıkları ölçekler.
+
+Cancel - varlıkların ölçeklenmesini iptal eder.
+
+Herhangi bir düzenleme işlemini tamamladıktan sonra, şunu seçerek değişiklikleri geri almak için bir şansınız vardır
+
+#### Undo
+
+Aynı seçim kümesini geri yükleyip aynı varlık kümesini yeniden değiştirmek için şunu da seçebilirsiniz
+
+Redo
+
+Çift tıklama süresini şu komutla ayarlayabilirsiniz
+
+Tools > Double Click Time
+
+## 5.5.4.6 Rotate Azimuth
+
+Seçilen varlıkların azimutunu döndürür.
+
+Bu rutin, düğmeye tıklanarak veya herhangi bir varlığa sağ tıklanarak başlatılabilir. Bu rutini başlattığınızda önce sizden, düzenlemek istediğiniz varlıkların bir listesini oluşturmanız istenir
+
+![Figure from page 417](/images/page-417-img-2.png)
+
+- Tools > Shift-key Selection işaretliyse, birden fazla seçim yapmak için Shift tuşunu basılı tutmanız gerekir.
+
+- Varsayılan olarak seçilen varlıklar listeye eklenir; ancak Ctrl tuşu basılı tutulursa seçilen varlıklar listeden çıkarılır.
+
+- Shift veya Ctrl tuşunu basılı tutarken bir kesen pencere sürükleyerek açabilirsiniz.
+
+- Bu araç çubuğunun kullanımı Düzenleme için varlık listesi oluşturma bölümünde ayrıntılı olarak açıklanmıştır
+
+- Boşluk tuşuna basmak, kullanılan son düzenleme işlevini otomatik olarak etkinleştirir.
+
+- Sağ tıklarken Alt tuşunu basılı tutmak, kullanılan son düzenleme işlevini otomatik olarak yineler.
+
+İstenen varlıkları seçtikten sonra düzenleme düğmelerinden herhangi birini seçebilirsiniz:
+
+CAD > Edit > Entity Properties Blok türünü, rengini, üretim sırasını düzenler, CAD > Edit > Erase Entities Seçilen varlıkları siler, CAD > Edit > Move Entities Seçilen varlıkları taşır, CAD > Edit > Copy Entities Seçilen varlıkları kopyalar, CAD > Edit > Scale Entities Seçilen varlıkları ölçekler, CAD > Edit > Rotate Azimuth Seçilen varlıkların azimutunu döndürür, CAD > Edit > Rotate Dip Seçilen varlıkların eğimini döndürür, CAD > Edit > Dump to File Seçilen varlıkları bir dosyaya döker, CAD > Edit > Group Seçilen varlıkları tek bir blokta gruplar,
+
+- vurgulanan işlevi yürütmek için herhangi bir köşe noktasına çift tıklayın,
+
+- seçenekler listesi için sağ tıklayın.
+
+![Figure from page 417](/images/page-417-img-22.png)
+
+X, Y and Z – coordinates dönme merkezinin koordinatlarını belirtir.
+
+Pick - imleç artı işaretini etkinleştirerek merkezin veya dönme merkezinin modelden etkileşimli olarak seçilmesini sağlar.
+
+Noktaların modelden görsel olarak seçilmesine yardımcı olmak için tüm yakalama işlevleri kullanılabilir.
+
+#### CAD > Snap
+
+Seçim yapıldıktan sonra ölçekleme merkezinin bileşenleri iletişim kutusunda görüntülenir.
+
+Centroid - seçilen tüm varlıkların merkezini hesaplar.
+
+OK - koordinatların düzenlenmesini tamamlar ve sizden ölçek faktörlerini ister.
+
+![Figure from page 418](/images/page-418-img-3.png)
+
+- Azimuth - seçilen varlıkların döndürülmesini istediğiniz açıyı (derece cinsinden) belirtir. · Dönme X-Y düzleminde gerçekleşir; bu nedenle tüm düşey çizgiler düşey kalır.
+
+![Figure from page 418](/images/page-418-img-5.png)
+
+Edit - düzenlemeyi tamamlar ve seçilen blokların varlık özelliklerinin düzenlenmesini başlatır.
+
+OK - azimut düzenlemesini tamamlar ve seçilen varlıkları döndürür.
+
+Cancel - varlıkların döndürülmesini iptal eder.
+
+Herhangi bir düzenleme işlemini tamamladıktan sonra, şunu seçerek değişiklikleri geri almak için bir şansınız vardır
+
+Undo
+
+Aynı seçim kümesini geri yükleyip aynı varlık kümesini yeniden değiştirmek için şunu da seçebilirsiniz
+
+Redo
+
+Çift tıklama süresini şu komutla ayarlayabilirsiniz
+
+Tools > Double Click Time
+
+## 5.5.4.7 Rotate Dip
+
+Seçilen varlıkların eğimini döndürür.
+
+Bu rutin, düğmeye tıklanarak veya herhangi bir varlığa sağ tıklanarak başlatılabilir. Bu rutini başlattığınızda önce sizden, düzenlemek istediğiniz varlıkların bir listesini oluşturmanız istenir
+
+![Figure from page 419](/images/page-419-img-2.png)
+
+- Tools > Shift-key Selection işaretliyse, birden fazla seçim yapmak için Shift tuşunu basılı tutmanız gerekir.
+
+- Varsayılan olarak seçilen varlıklar listeye eklenir; ancak Ctrl tuşu basılı tutulursa seçilen varlıklar listeden çıkarılır.
+
+- Shift veya Ctrl tuşunu basılı tutarken bir kesen pencere sürükleyerek açabilirsiniz.
+
+- Bu araç çubuğunun kullanımı Düzenleme için varlık listesi oluşturma bölümünde ayrıntılı olarak açıklanmıştır
+
+- Boşluk tuşuna basmak, kullanılan son düzenleme işlevini otomatik olarak etkinleştirir.
+
+- Sağ tıklarken Alt tuşunu basılı tutmak, kullanılan son düzenleme işlevini otomatik olarak yineler.
+
+İstenen varlıkları seçtikten sonra düzenleme düğmelerinden herhangi birini seçebilirsiniz:
+
+CAD > Edit > Entity Properties Blok türünü, rengini, üretim sırasını düzenler, CAD > Edit > Erase Entities Seçilen varlıkları siler, CAD > Edit > Move Entities Seçilen varlıkları taşır, CAD > Edit > Copy Entities Seçilen varlıkları kopyalar, CAD > Edit > Scale Entities Seçilen varlıkları ölçekler, CAD > Edit > Rotate Azimuth Seçilen varlıkların azimutunu döndürür, CAD > Edit > Rotate Dip Seçilen varlıkların eğimini döndürür,
+
+CAD > Edit > Slice Entities Seçilen varlıkları dilimler,
+
+CAD > Edit > Dump to File Seçilen varlıkları bir dosyaya döker, CAD > Edit > Group Seçilen varlıkları tek bir blokta gruplar,
+
+- vurgulanan işlevi yürütmek için herhangi bir köşe noktasına çift tıklayın,
+
+- seçenekler listesi için sağ tıklayın.
+
+![Figure from page 419](/images/page-419-img-25.png)
+
+X, Y and Z – coordinates dönme merkezinin koordinatlarını belirtir.
+
+Pick - imleç artı işaretini etkinleştirerek merkezin veya dönme merkezinin modelden etkileşimli olarak seçilmesini sağlar.
+
+Noktaların modelden görsel olarak seçilmesine yardımcı olmak için tüm yakalama işlevleri kullanılabilir.
+
+#### CAD > Snap
+
+Seçim yapıldıktan sonra ölçekleme merkezinin bileşenleri iletişim kutusunda görüntülenir.
+
+Centroid - seçilen tüm varlıkların merkezini hesaplar.
+
+OK - koordinatların düzenlenmesini tamamlar ve sizden ölçek faktörlerini ister.
+
+![Figure from page 420](/images/page-420-img-4.png)
+
+Dip - seçilen varlıkların döndürülmesini istediğiniz açıyı (derece cinsinden) belirtir.
+
+Dip Direction - eğimin gerçekleşeceği azimutu (derece cinsinden) belirtir. Eğim yönü, eğim düzleminin doğrultusundan 90° farklıdır.
+
+![Figure from page 420](/images/page-420-img-7.png)
+
+Edit - düzenlemeyi tamamlar ve seçilen blokların varlık özelliklerinin düzenlenmesini başlatır.
+
+OK - eğim ve eğim yönü düzenlemesini tamamlar ve seçilen varlıkları döndürür.
+
+Cancel - varlıkların döndürülmesini iptal eder.
+
+Herhangi bir düzenleme işlemini tamamladıktan sonra, şunu seçerek değişiklikleri geri almak için bir şansınız vardır
+
+#### Undo
+
+Aynı seçim kümesini geri yükleyip aynı varlık kümesini yeniden değiştirmek için şunu da seçebilirsiniz
+
+#### Redo
+
+Çift tıklama süresini şu komutla ayarlayabilirsiniz
+
+#### Tools > Double Click Time
+
+## 5.5.4.8 Slice Entities
+
+Varlıkları dilimler.
+
+FF blokları, DD düzlemleri, Izgara düzlemleri, Izgara çizgileri ve yardımcı çizgiler dahil tüm varlıklar dilimlenebilir.
+
+Dilimleme kullanarak model basitleştirme video gösterimi
+
+Bu rutin, düğmeye tıklanarak veya herhangi bir varlığa sağ tıklanarak başlatılabilir. Bu rutini başlattığınızda önce sizden, düzenlemek istediğiniz varlıkların bir listesini oluşturmanız istenir
+
+![Figure from page 419](/images/page-419-img-2.png)
+
+- Tools > Shift-key Selection işaretliyse, birden fazla seçim yapmak için Shift tuşunu basılı tutmanız gerekir.
+
+- Varsayılan olarak seçilen varlıklar listeye eklenir; ancak Ctrl tuşu basılı tutulursa seçilen varlıklar listeden çıkarılır.
+
+- Shift veya Ctrl tuşunu basılı tutarken bir kesen pencere sürükleyerek açabilirsiniz.
+
+- Bu araç çubuğunun kullanımı Düzenleme için varlık listesi oluşturma bölümünde ayrıntılı olarak açıklanmıştır
+
+- Boşluk tuşuna basmak, kullanılan son düzenleme işlevini otomatik olarak etkinleştirir.
+
+- Sağ tıklarken Alt tuşunu basılı tutmak, kullanılan son düzenleme işlevini otomatik olarak yineler.
+
+![Figure from page 421](/images/page-421-img-13.png)
+
+X, Y and Z – coordinate dilimleme/kesme düzlemi üzerindeki bir noktayı belirtir.
+
+Pick - imleç artı işaretini etkinleştirerek noktanın etkileşimli olarak seçilmesini sağlar.
+
+Dip of Plane, Dip Direction and Normal - dilimleme/kesme düzleminin yönelimini belirtir.
+
+Norm - imleci etkinleştirerek dilim düzleminin paralel olacağı bir yüzeyin etkileşimli olarak seçilmesini sağlar. Düzlemin eğimi ve eğim yönü, seçilen yüzeye dik olacak şekilde ayarlanır.
+
+Apply Slice Colour - işaretlendiğinde, dilimleme sırasında oluşturulan CLine'lara atanacak renk numarasını belirtir; aksi halde dilimlenen nesnenin rengi kullanılır.
+
+Multiple Slices - belirtilen dilim aralığında birden fazla dilim oluşturulması gerektiğini belirtir.
+
+Require Loops - dilimler tek çizgiler olabilir veya isteğe bağlı olarak kapalı döngüler biçiminde oluşturulabilir.
+
+Slice Spacing - isteğe bağlı çoklu dilim aralığını belirtir.
+
+Show Slices (hide other CLines) - önceden var olan tüm CLine'ları otomatik olarak gizler ve yeni oluşturulan CLine dilimlerini görüntüler.
+
+Slice Spacing (hide all Geometry) - önceden var olan tüm Geometry'yi otomatik olarak gizler ve yeni oluşturulan CLine dilimlerini görüntüler.
+
+Slice Spacing (translucent Geometry) - önceden var olan tüm Geometry'yi otomatik olarak yarı saydam yapar ve yeni oluşturulan CLine dilimlerini görüntüler.
+
+- Çeşitli varlıkların görüntülenmesini denetlemek için birden fazla "View > Hide" seçeneği mevcuttur, bunlar arasında:
+
+![Figure from page 422](/images/page-422-img-13.png)
+
+Noktaların modelden görsel olarak seçilmesine yardımcı olmak için tüm yakalama işlevleri kullanılabilir.
+
+#### CAD > Snap
+
+Seçim yapıldıktan sonra ofset vektörünün bileşenleri iletişim kutusunda görüntülenir.
+
+Slice - seçilen bloklar için dilimleme/kesme işlemini yürütür.
+
+Cancel - varlıkların dilimlenmesini iptal eder.
+
+Herhangi bir düzenleme işlemini tamamladıktan sonra, şunu seçerek değişiklikleri geri almak için bir şansınız vardır
+
+Undo
+
+Aynı seçim kümesini geri yükleyip aynı varlık kümesini yeniden değiştirmek için şunu da seçebilirsiniz
+
+Redo
+
+Çift tıklama süresini şu komutla ayarlayabilirsiniz
+
+Tools > Double Click Time
+
+## 5.5.4.9 Dump to File
+
+Seçilen varlıkları bir dosyaya döker.
+
+Bu rutin, düğmeye tıklanarak veya herhangi bir varlığa sağ tıklanarak başlatılabilir. Bu rutini başlattığınızda önce sizden, dökmek istediğiniz varlıkların bir listesini oluşturmanız istenir
+
+![Figure from page 423](/images/page-423-img-14.png)
+
+- Tools > Shift-key Selection işaretliyse, birden fazla seçim yapmak için Shift tuşunu basılı tutmanız gerekir.
+
+- Varsayılan olarak seçilen varlıklar listeye eklenir; ancak Ctrl tuşu basılı tutulursa seçilen varlıklar listeden çıkarılır.
+
+- Shift veya Ctrl tuşunu basılı tutarken bir kesen pencere sürükleyerek açabilirsiniz.
+
+- Bu araç çubuğunun kullanımı Düzenleme için varlık listesi oluşturma bölümünde ayrıntılı olarak açıklanmıştır
+
+- Boşluk tuşuna basmak, kullanılan son düzenleme işlevini otomatik olarak etkinleştirir.
+
+- Sağ tıklarken Alt tuşunu basılı tutmak, kullanılan son düzenleme işlevini otomatik olarak yineler.
+
+İstenen varlıkları seçtikten sonra düzenleme düğmelerinden herhangi birini seçebilirsiniz:
+
+CAD > Edit > Entity Properties Blok türünü, rengini, üretim sırasını düzenler, CAD > Edit > Erase Entities Seçilen varlıkları siler, CAD > Edit > Move Entities Seçilen varlıkları taşır, CAD > Edit > Copy Entities Seçilen varlıkları kopyalar, CAD > Edit > Scale Entities Seçilen varlıkları ölçekler, CAD > Edit > Rotate Azimuth Seçilen varlıkların azimutunu döndürür, CAD > Edit > Rotate Dip Seçilen varlıkların eğimini döndürür, CAD > Edit > Dump to File Seçilen varlıkları bir dosyaya döker,
+
+CAD > Edit > Group Seçilen varlıkları tek bir blokta gruplar,
+
+- vurgulanan işlevi yürütmek için herhangi bir köşe noktasına çift tıklayın,
+
+- seçenekler listesi için sağ tıklayın.
+
+Çift tıklama süresini şu komutla ayarlayabilirsiniz
+
+Tools > Double Click Time
+
+## 5.5.4.10 Group Entities
+
+Seçilen varlıkları tek bir blokta gruplar. Bu, yalnızca deneyimli kullanıcılar tarafından kullanılması gereken gelişmiş bir seçenektir.
+
+Bazen tek tek yüzeyleri silmeniz veya oluşturmanız, ardından bunları tek bir blok oluşturacak şekilde gruplamanız gerekebilir. Bu işlev, varlıkları tek tek yüzeylerden kesintisiz, kapalı bir blok oluşturacak şekilde gruplar. Bu işlem kullanılırken kullanıcının, gruplanan yüzeylerin iç yüzey içermeyen kesintisiz, kapalı bir yüzey zarfı oluşturduğundan emin olması gerektiğine dikkat edin. İç yüzeylerin bulunması hatalara neden olabilir.
+
+Gruplama işlevi, ileri düzey kullanıcıların birkaç yüzey elemanını silip yeniden oluşturmasına olanak tanımak için uygulanmıştır. Ayrıca CAD paketlerinden getirilen yüzeyleri birleştirmek için de yararlıdır. Kullanıcının, iç yüzey bulunmadığından ve birlikte grupladığı yüzeylerin gerçekten kesintisiz, kapalı bir yüzey zarfı oluşturduğundan emin olması gerektiğine dikkat edin.
+
+Bu rutin, düğmeye tıklanarak veya herhangi bir varlığa sağ tıklanarak başlatılabilir. Bu rutini başlattığınızda önce sizden, gruplamak istediğiniz varlıkların bir listesini oluşturmanız istenir
+
+![Figure from page 424](/images/page-424-img-11.png)
+
+- Tools > Shift-key Selection işaretliyse, birden fazla seçim yapmak için Shift tuşunu basılı tutmanız gerekir.
+
+- Varsayılan olarak seçilen varlıklar listeye eklenir; ancak Ctrl tuşu basılı tutulursa seçilen varlıklar listeden çıkarılır.
+
+- Shift veya Ctrl tuşunu basılı tutarken bir kesen pencere sürükleyerek açabilirsiniz.
+
+- Bu araç çubuğunun kullanımı Düzenleme için varlık listesi oluşturma bölümünde ayrıntılı olarak açıklanmıştır
+
+- Boşluk tuşuna basmak, kullanılan son düzenleme işlevini otomatik olarak etkinleştirir.
+
+- Sağ tıklarken Alt tuşunu basılı tutmak, kullanılan son düzenleme işlevini otomatik olarak yineler.
+
+İstenen varlıkları seçtikten sonra düzenleme düğmelerinden herhangi birini seçebilirsiniz:
+
+CAD > Edit > Entity Properties Blok türünü, rengini, üretim sırasını düzenler, CAD > Edit > Erase Entities Seçilen varlıkları siler, CAD > Edit > Move Entities Seçilen varlıkları taşır, CAD > Edit > Copy Entities Seçilen varlıkları kopyalar, CAD > Edit > Scale Entities Seçilen varlıkları ölçekler, CAD > Edit > Rotate Azimuth Seçilen varlıkların azimutunu döndürür, CAD > Edit > Rotate Dip Seçilen varlıkların eğimini döndürür,
+
+CAD > Edit > Dump to File Seçilen varlıkları bir dosyaya döker,
+
+CAD > Edit > Group Seçilen varlıkları tek bir blokta gruplar,
+
+- vurgulanan işlevi yürütmek için herhangi bir köşe noktasına çift tıklayın,
+
+- seçenekler listesi için sağ tıklayın.
+
+İletişim kutusundaki alanlardan herhangi biri "Variable" gösteriyorsa, bunun nedeni seçtiğiniz yüzeylerden bazılarının o alan için farklı özelliklere sahip olmasıdır. Seçilen varlıkları tek bir blokta gruplamak için tüm yüzeylerin tüm alanlar için aynı ayarlara sahip olması gerekir. Bunu yapmak için CAD > Edit > Entity Properties kullanın.
+
+![Figure from page 147](/images/page-147-img-5.png)
+
+Herhangi bir düzenleme işlemini tamamladıktan sonra, şunu seçerek değişiklikleri geri almak için bir şansınız vardır
+
+#### Undo
+
+Aynı seçim kümesini geri yükleyip aynı varlık kümesini yeniden değiştirmek için şunu da seçebilirsiniz
+
+#### Redo
+
+Çift tıklama süresini şu komutla ayarlayabilirsiniz
+
+#### Tools > Double Click Time
+
+## 5.5.4.11 Stretch Verticies
+
+Seçilen köşe noktalarına bir ofset ekler.
+
+Bu rutin, düğmeye tıklanarak veya herhangi bir köşe noktasına sağ tıklanarak başlatılabilir. Bu rutini başlattığınızda önce sizden, uzatmak istediğiniz köşe noktalarının bir listesini oluşturmanız istenir
+
+![Figure from page 426](/images/page-426-img-5.png)
+
+- Tools > Shift-key Selection işaretliyse, birden fazla seçim yapmak için Shift tuşunu basılı tutmanız gerekir.
+
+- Varsayılan olarak seçilen varlıklar listeye eklenir; ancak Ctrl tuşu basılı tutulursa seçilen varlıklar listeden çıkarılır.
+
+- Shift veya Ctrl tuşunu basılı tutarken bir kesen pencere sürükleyerek açabilirsiniz.
+
+- Bu araç çubuğunun kullanımı Düzenleme için köşe noktası listesi oluşturma bölümünde ayrıntılı olarak açıklanmıştır
+
+- Boşluk tuşuna basmak, kullanılan son düzenleme işlevini otomatik olarak etkinleştirir.
+
+- Sağ tıklarken Alt tuşunu basılı tutmak, kullanılan son düzenleme işlevini otomatik olarak yineler.
+
+İstenen varlıkları seçtikten sonra düzenleme düğmelerinden herhangi birini seçebilirsiniz:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- vurgulanan işlevi yürütmek için herhangi bir köşe noktasına çift tıklayın,
+
+- seçenekler listesi için sağ tıklayın.
+
+![Figure from page 427](/images/page-427-img-2.png)
+
+X, Y and Z – offset uzatma vektörünün bileşenlerini belirtir.
+
+- Seçilen tüm köşe noktaları bu ofsetle belirtilen konuma taşınır.
+
+- Bu, bu vektörü tanımlamak için iki nokta seçmenizi gerektirir.
+
+- Seçim yapıldıktan sonra ofset vektörünün bileşenleri iletişim kutusunda görüntülenir.
+
+Pick imleç artı işaretini etkinleştirerek ofset vektörünün modelden etkileşimli olarak seçilmesini sağlar. Bu, bu vektörü tanımlamak için iki nokta seçmenizi gerektirir.
+
+Length, Plunge and Direction - ofset vektörünün bileşenlerini belirtir. Seçilen tüm köşe noktaları bu miktar kadar taşınır.
+
+Norm - imleci etkinleştirerek ofset vektörünün dik olacağı bir yüzeyin etkileşimli olarak seçilmesini sağlar.
+
+Noktaların modelden görsel olarak seçilmesine yardımcı olmak için tüm yakalama işlevleri kullanılabilir.
+
+#### CAD > Snap
+
+Seçim yapıldıktan sonra ofset vektörünün bileşenleri iletişim kutusunda görüntülenir.
+
+OK - ofset vektörünün düzenlenmesini tamamlar ve seçilen köşe noktalarını uzatır.
+
+Cancel - köşe noktalarının uzatılmasını iptal eder.
+
+Herhangi bir düzenleme işlemini tamamladıktan sonra, şunu seçerek değişiklikleri geri almak için bir şansınız vardır
+
+#### Undo
+
+Aynı seçim kümesini geri yükleyip aynı varlık kümesini yeniden değiştirmek için şunu da seçebilirsiniz
+
+#### Redo
+
+Çift tıklama süresini şu komutla ayarlayabilirsiniz
+
+#### Tools > Double Click Time
+
+## 5.5.4.12 Move Verticies to point
+
+Seçilen köşe noktalarını bir noktaya taşır.
+
+Bu rutin, düğmeye tıklanarak veya herhangi bir köşe noktasına sağ tıklanarak başlatılabilir. Bu rutini başlattığınızda önce sizden, taşımak istediğiniz köşe noktalarının bir listesini oluşturmanız istenir.
+
+![Figure from page 428](/images/page-428-img-5.png)
+
+- Tools > Shift-key Selection işaretliyse, birden fazla seçim yapmak için Shift tuşunu basılı tutmanız gerekir.
+
+- Varsayılan olarak seçilen varlıklar listeye eklenir; ancak Ctrl tuşu basılı tutulursa seçilen varlıklar listeden çıkarılır.
+
+- Shift veya Ctrl tuşunu basılı tutarken bir kesen pencere sürükleyerek açabilirsiniz.
+
+- Bu araç çubuğunun kullanımı Düzenleme için köşe noktası listesi oluşturma bölümünde ayrıntılı olarak açıklanmıştır
+
+- Boşluk tuşuna basmak, kullanılan son düzenleme işlevini otomatik olarak etkinleştirir.
+
+- Sağ tıklarken Alt tuşunu basılı tutmak, kullanılan son düzenleme işlevini otomatik olarak yineler.
+
+İstenen varlıkları seçtikten sonra düzenleme düğmelerinden herhangi birini seçebilirsiniz:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- vurgulanan işlevi yürütmek için herhangi bir köşe noktasına çift tıklayın,
+
+- seçenekler listesi için sağ tıklayın.
+
+![Figure from page 428](/images/page-428-img-25.png)
+
+X, Y and Z – coordinate noktanın koordinatlarını belirtir. Seçilen tüm köşe noktaları bu noktaya taşınır.
+
+Pick - imleç artı işaretini etkinleştirerek noktanın modelden etkileşimli olarak seçilmesini sağlar.
+
+Noktaların modelden görsel olarak seçilmesine yardımcı olmak için tüm yakalama işlevleri kullanılabilir.
+
+#### CAD > Snap
+
+Seçim yapıldıktan sonra ofset vektörünün bileşenleri iletişim kutusunda görüntülenir.
+
+OK - ofset vektörünün düzenlenmesini tamamlar ve seçilen köşe noktalarını uzatır.
+
+Cancel - köşe noktalarının uzatılmasını iptal eder.
+
+Herhangi bir düzenleme işlemini tamamladıktan sonra, şunu seçerek değişiklikleri geri almak için bir şansınız vardır
+
+#### Undo
+
+Aynı seçim kümesini geri yükleyip aynı varlık kümesini yeniden değiştirmek için şunu da seçebilirsiniz
+
+Redo
+
+Çift tıklama süresini şu komutla ayarlayabilirsiniz
+
+#### Tools > Double Click Time
+
+## 5.5.4.13 Move Verticies to X
+
+Seçilen köşe noktalarının X koordinatını taşır.
+
+Bu rutin, düğmeye tıklanarak veya herhangi bir köşe noktasına sağ tıklanarak başlatılabilir. Bu rutini başlattığınızda önce sizden, taşımak istediğiniz köşe noktalarının bir listesini oluşturmanız istenir.
+
+![Figure from page 429](/images/page-429-img-20.png)
+
+- Tools > Shift-key Selection işaretliyse, birden fazla seçim yapmak için Shift tuşunu basılı tutmanız gerekir.
+
+- Varsayılan olarak seçilen varlıklar listeye eklenir; ancak Ctrl tuşu basılı tutulursa seçilen varlıklar listeden çıkarılır.
+
+- Shift veya Ctrl tuşunu basılı tutarken bir kesen pencere sürükleyerek açabilirsiniz.
+
+- Bu araç çubuğunun kullanımı Düzenleme için köşe noktası listesi oluşturma bölümünde ayrıntılı olarak açıklanmıştır
+
+- Boşluk tuşuna basmak, kullanılan son düzenleme işlevini otomatik olarak etkinleştirir.
+
+- Sağ tıklarken Alt tuşunu basılı tutmak, kullanılan son düzenleme işlevini otomatik olarak yineler.
+
+İstenen varlıkları seçtikten sonra düzenleme düğmelerinden herhangi birini seçebilirsiniz:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z
+
+CAD > Edit > Move Vertices to Plane
+
+CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines
+
+CAD > Edit > Remove Construction Vertex
+
+- vurgulanan işlevi yürütmek için herhangi bir köşe noktasına çift tıklayın,
+
+- seçenekler listesi için sağ tıklayın.
+
+![Figure from page 430](/images/page-430-img-11.png)
+
+X – coordinate noktanın X koordinatını belirtir. Seçilen tüm köşe noktalarının (yani listedeki köşe noktalarının) X koordinatı bu değere taşınır.
+
+Search width belirtilen x koordinatı değerine arama genişliği kadar uzaklıktaki tüm koordinatlar, listede olmasalar bile taşınır.
+
+Pick imleç artı işaretini etkinleştirerek noktanın modelden etkileşimli olarak seçilmesini sağlar. Noktaların modelden görsel olarak seçilmesine yardımcı olmak için tüm yakalama işlevleri kullanılabilir
+
+Noktaların modelden görsel olarak seçilmesine yardımcı olmak için tüm yakalama işlevleri kullanılabilir.
+
+#### CAD > Snap
+
+Seçim yapıldıktan sonra ofset vektörünün bileşenleri iletişim kutusunda görüntülenir.
+
+OK - ofset vektörünün düzenlenmesini tamamlar ve seçilen köşe noktalarını uzatır.
+
+Cancel - köşe noktalarının uzatılmasını iptal eder.
+
+Herhangi bir düzenleme işlemini tamamladıktan sonra, şunu seçerek değişiklikleri geri almak için bir şansınız vardır
+
+#### Undo
+
+Aynı seçim kümesini geri yükleyip aynı varlık kümesini yeniden değiştirmek için şunu da seçebilirsiniz
+
+#### Redo
+
+Çift tıklama süresini şu komutla ayarlayabilirsiniz
+
+#### Tools > Double Click Time
+
+## 5.5.4.14 Move Verticies to Y
+
+Seçilen köşe noktalarının Y koordinatını taşır.
+
+Bu rutin, düğmeye tıklanarak veya herhangi bir köşe noktasına sağ tıklanarak başlatılabilir. Bu rutini başlattığınızda önce sizden, taşımak istediğiniz köşe noktalarının bir listesini oluşturmanız istenir.
+
+![Figure from page 431](/images/page-431-img-4.png)
+
+- Tools > Shift-key Selection işaretliyse, birden fazla seçim yapmak için Shift tuşunu basılı tutmanız gerekir.
+
+- Varsayılan olarak seçilen varlıklar listeye eklenir; ancak Ctrl tuşu basılı tutulursa seçilen varlıklar listeden çıkarılır.
+
+- Shift veya Ctrl tuşunu basılı tutarken bir kesen pencere sürükleyerek açabilirsiniz.
+
+- Bu araç çubuğunun kullanımı Düzenleme için köşe noktası listesi oluşturma bölümünde ayrıntılı olarak açıklanmıştır
+
+- Boşluk tuşuna basmak, kullanılan son düzenleme işlevini otomatik olarak etkinleştirir.
+
+- Sağ tıklarken Alt tuşunu basılı tutmak, kullanılan son düzenleme işlevini otomatik olarak yineler.
+
+İstenen varlıkları seçtikten sonra düzenleme düğmelerinden herhangi birini seçebilirsiniz:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- vurgulanan işlevi yürütmek için herhangi bir köşe noktasına çift tıklayın,
+
+- seçenekler listesi için sağ tıklayın.
+
+![Figure from page 431](/images/page-431-img-24.png)
+
+Y – coordinate noktanın Y koordinatını belirtir. Seçilen tüm köşe noktalarının (yani listedeki köşe noktalarının) Y koordinatı bu değere taşınır.
+
+Search width belirtilen y koordinatı değerine arama genişliği kadar uzaklıktaki tüm koordinatlar, listede olmasalar bile taşınır.
+
+Pick imleç artı işaretini etkinleştirerek noktanın modelden etkileşimli olarak seçilmesini sağlar. Noktaların modelden görsel olarak seçilmesine yardımcı olmak için tüm yakalama işlevleri kullanılabilir
+
+Noktaların modelden görsel olarak seçilmesine yardımcı olmak için tüm yakalama işlevleri kullanılabilir.
+
+#### CAD > Snap
+
+Seçim yapıldıktan sonra ofset vektörünün bileşenleri iletişim kutusunda görüntülenir.
+
+OK - ofset vektörünün düzenlenmesini tamamlar ve seçilen köşe noktalarını uzatır.
+
+Cancel - köşe noktalarının uzatılmasını iptal eder.
+
+Herhangi bir düzenleme işlemini tamamladıktan sonra, şunu seçerek değişiklikleri geri almak için bir şansınız vardır
+
+#### Undo
+
+Aynı seçim kümesini geri yükleyip aynı varlık kümesini yeniden değiştirmek için şunu da seçebilirsiniz
+
+Redo
+
+Çift tıklama süresini şu komutla ayarlayabilirsiniz
+
+Tools > Double Click Time
+
+## 5.5.4.15 Move Verticies to Z
+
+Seçilen köşe noktalarının Z koordinatını taşır.
+
+Bu rutin, düğmeye tıklanarak veya herhangi bir köşe noktasına sağ tıklanarak başlatılabilir. Bu rutini başlattığınızda önce sizden, taşımak istediğiniz köşe noktalarının bir listesini oluşturmanız istenir.
+
+![Figure from page 432](/images/page-432-img-19.png)
+
+- Tools > Shift-key Selection işaretliyse, birden fazla seçim yapmak için Shift tuşunu basılı tutmanız gerekir.
+
+- Varsayılan olarak seçilen varlıklar listeye eklenir; ancak Ctrl tuşu basılı tutulursa seçilen varlıklar listeden çıkarılır.
+
+- Shift veya Ctrl tuşunu basılı tutarken bir kesen pencere sürükleyerek açabilirsiniz.
+
+- Bu araç çubuğunun kullanımı Düzenleme için köşe noktası listesi oluşturma bölümünde ayrıntılı olarak açıklanmıştır
+
+- Boşluk tuşuna basmak, kullanılan son düzenleme işlevini otomatik olarak etkinleştirir.
+
+- Sağ tıklarken Alt tuşunu basılı tutmak, kullanılan son düzenleme işlevini otomatik olarak yineler.
+
+İstenen varlıkları seçtikten sonra düzenleme düğmelerinden herhangi birini seçebilirsiniz:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y
+
+CAD > Edit > Move Vertices to Z
+
+CAD > Edit > Move Vertices to Plane
+
+CAD > Edit > Subdivide Construction Lines
+
+CAD > Edit > Smooth Construction Lines
+
+CAD > Edit > Remove Construction Vertex
+
+- vurgulanan işlevi yürütmek için herhangi bir köşe noktasına çift tıklayın,
+
+- seçenekler listesi için sağ tıklayın.
+
+![Figure from page 433](/images/page-433-img-14.png)
+
+Z – coordinate noktanın Z koordinatını belirtir. Seçilen tüm köşe noktalarının (yani listedeki köşe noktalarının) Z koordinatı bu değere taşınır.
+
+Search width belirtilen z koordinatı değerine arama genişliği kadar uzaklıktaki tüm koordinatlar, listede olmasalar bile taşınır.
+
+Pick imleç artı işaretini etkinleştirerek noktanın modelden etkileşimli olarak seçilmesini sağlar. Noktaların modelden görsel olarak seçilmesine yardımcı olmak için tüm yakalama işlevleri kullanılabilir
+
+Noktaların modelden görsel olarak seçilmesine yardımcı olmak için tüm yakalama işlevleri kullanılabilir.
+
+#### CAD > Snap
+
+Seçim yapıldıktan sonra ofset vektörünün bileşenleri iletişim kutusunda görüntülenir.
+
+OK - ofset vektörünün düzenlenmesini tamamlar ve seçilen köşe noktalarını uzatır.
+
+Cancel - köşe noktalarının uzatılmasını iptal eder.
+
+Herhangi bir düzenleme işlemini tamamladıktan sonra, şunu seçerek değişiklikleri geri almak için bir şansınız vardır
+
+#### Undo
+
+Aynı seçim kümesini geri yükleyip aynı varlık kümesini yeniden değiştirmek için şunu da seçebilirsiniz
+
+#### Redo
+
+Çift tıklama süresini şu komutla ayarlayabilirsiniz
+
+#### Tools > Double Click Time
+
+## 5.5.4.16 Move Verticies to Plane
+
+Seçilen köşe noktalarını bir düzleme taşır. Köşe noktaları düzleme dik yönde (veya kullanıcının belirlediği bir yönde) taşınır.
+
+Bu rutin, düğmeye tıklanarak veya herhangi bir köşe noktasına sağ tıklanarak başlatılabilir. Bu rutini başlattığınızda önce sizden, taşımak istediğiniz köşe noktalarının bir listesini oluşturmanız istenir.
+
+![Figure from page 434](/images/page-434-img-4.png)
+
+- Tools > Shift-key Selection işaretliyse, birden fazla seçim yapmak için Shift tuşunu basılı tutmanız gerekir.
+
+- Varsayılan olarak seçilen varlıklar listeye eklenir; ancak Ctrl tuşu basılı tutulursa seçilen varlıklar listeden çıkarılır.
+
+- Shift veya Ctrl tuşunu basılı tutarken bir kesen pencere sürükleyerek açabilirsiniz.
+
+- Bu araç çubuğunun kullanımı Düzenleme için köşe noktası listesi oluşturma bölümünde ayrıntılı olarak açıklanmıştır
+
+- Boşluk tuşuna basmak, kullanılan son düzenleme işlevini otomatik olarak etkinleştirir.
+
+- Sağ tıklarken Alt tuşunu basılı tutmak, kullanılan son düzenleme işlevini otomatik olarak yineler.
+
+İstenen varlıkları seçtikten sonra düzenleme düğmelerinden herhangi birini seçebilirsiniz:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- vurgulanan işlevi yürütmek için herhangi bir köşe noktasına çift tıklayın,
+
+- seçenekler listesi için sağ tıklayın.
+
+![Figure from page 435](/images/page-435-img-1.png)
+
+X Y Z – coordinate düzlem üzerindeki herhangi bir noktanın koordinatlarını belirtir.
+
+Pick imleç artı işaretini etkinleştirerek düzlem üzerindeki noktanın x y z koordinatlarının modelden etkileşimli olarak seçilmesini sağlar. Noktaların modelden görsel olarak seçilmesine yardımcı olmak için tüm yakalama işlevleri kullanılabilir
+
+Dip of Plane düzlemin eğimini belirtir (aşağı doğru pozitif, derece cinsinden).
+
+Dip Direction eğim vektörünün azimutunu belirtir (derece).
+
+Norm - imleci etkinleştirerek düzlemin paralel olacağı bir yüzeyin etkileşimli olarak seçilmesini sağlar. Düzlemin eğimi ve eğim yönü, seçilen yüzeye dik olacak şekilde ayarlanır.
+
+Search width belirtilen düzleme arama genişliği kadar uzaklıktaki tüm koordinatlar, listede olmasalar bile taşınır.
+
+Alternate projection direction - işaretli değilse tüm noktalar seçilen düzlem üzerine düzleme dik yönde izdüşürülür. İşaretliyse kullanıcı kendi istediği izdüşüm yönünü belirtebilir.
+
+Plunge - kullanıcı tarafından belirtilen izdüşüm yönü.
+
+Direction - kullanıcı tarafından belirtilen izdüşüm yönü.
+
+Noktaların modelden görsel olarak seçilmesine yardımcı olmak için tüm yakalama işlevleri kullanılabilir.
+
+#### CAD > Snap
+
+Seçim yapıldıktan sonra ofset vektörünün bileşenleri iletişim kutusunda görüntülenir.
+
+OK - ofset vektörünün düzenlenmesini tamamlar ve seçilen köşe noktalarını uzatır.
+
+Cancel - köşe noktalarının uzatılmasını iptal eder.
+
+Herhangi bir düzenleme işlemini tamamladıktan sonra, şunu seçerek değişiklikleri geri almak için bir şansınız vardır
+
+#### Undo
+
+Aynı seçim kümesini geri yükleyip aynı varlık kümesini yeniden değiştirmek için şunu da seçebilirsiniz
+
+Redo
+
+Çift tıklama süresini şu komutla ayarlayabilirsiniz
+
+Tools > Double Click Time
+
+## 5.5.4.17 Subdivide Edges
+
+#### CAD > Edit > Remove
+
+Blok kenarlarına veya yardımcı çizgi kenarlarına köşe noktaları ekler (bkz. ayrıca Construction Vertex).
+
+Bu rutin, düğmeye tıklanarak veya herhangi bir kenara sağ tıklanarak başlatılabilir. Bu rutini başlattığınızda önce sizden, köşe noktaları eklemek istediğiniz konumların bir listesini oluşturmanız istenir.
+
+![Figure from page 436](/images/page-436-img-20.png)
+
+- Tools > Shift-key Selection işaretliyse, birden fazla seçim yapmak için Shift tuşunu basılı tutmanız gerekir.
+
+- Varsayılan olarak seçilen varlıklar listeye eklenir; ancak Ctrl tuşu basılı tutulursa seçilen varlıklar listeden çıkarılır.
+
+- Shift veya Ctrl tuşunu basılı tutarken bir kesen pencere sürükleyerek açabilirsiniz.
+
+- Bu araç çubuğunun kullanımı Düzenleme için köşe noktası listesi oluşturma bölümünde ayrıntılı olarak açıklanmıştır
+
+- Boşluk tuşuna basmak, kullanılan son düzenleme işlevini otomatik olarak etkinleştirir.
+
+- Sağ tıklarken Alt tuşunu basılı tutmak, kullanılan son düzenleme işlevini otomatik olarak yineler.
+
+İstenen varlıkları seçtikten sonra düzenleme düğmelerinden herhangi birini seçebilirsiniz:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y
+
+#### CAD > Edit > Move Vertices to Z
+
+CAD > Edit > Move Vertices to Plane
+
+CAD > Edit > Subdivide Construction Lines
+
+CAD > Edit > Smooth Construction Lines
+
+CAD > Edit > Remove Construction Vertex
+
+- vurgulanan işlevi yürütmek için herhangi bir köşe noktasına çift tıklayın,
+
+- seçenekler listesi için sağ tıklayın.
+
+Herhangi bir düzenleme işlemini tamamladıktan sonra, şunu seçerek değişiklikleri geri almak için bir şansınız vardır
+
+#### Undo
+
+Aynı seçim kümesini geri yükleyip aynı varlık kümesini yeniden değiştirmek için şunu da seçebilirsiniz
+
+#### Redo
+
+Çift tıklama süresini şu komutla ayarlayabilirsiniz
+
+#### Tools > Double Click Time
+
+Notlar:
+
+- Yardımcı çizgiler boyunca tüm noktaların konumu, View > Render > Cline dot radius parametresi ayarlanarak görüntülenebilir.
+
+- Bu izleme düzeltme işlevini kullanmadan önce yardımcı çizgiler, CAD > Pack and Renumber Clines işlevi kullanılarak temizlenmelidir.
+
+- Çift tıklama süresini Tools > Double Click Time ile ayarlayabilirsiniz.
+
+## 5.5.4.18 Smooth Construction Lines
+
+Köşe noktalarını eleyerek yardımcı çizgileri yumuşatır (bkz. ayrıca Construction Vertex).
+
+#### CAD > Edit > Remove
+
+Bu rutin, düğmeye tıklanarak veya herhangi bir köşe noktasına sağ tıklanarak başlatılabilir. Bu rutini başlattığınızda önce sizden, yumuşatmak istediğiniz köşe noktalarının bir listesini oluşturmanız istenir.
+
+![Figure from page 437](/images/page-437-img-31.png)
+
+- Tools > Shift-key Selection işaretliyse, birden fazla seçim yapmak için Shift tuşunu basılı tutmanız gerekir.
+
+- Varsayılan olarak seçilen varlıklar listeye eklenir; ancak Ctrl tuşu basılı tutulursa seçilen varlıklar listeden çıkarılır.
+
+- Shift veya Ctrl tuşunu basılı tutarken bir kesen pencere sürükleyerek açabilirsiniz.
+
+- Bu araç çubuğunun kullanımı Düzenleme için köşe noktası listesi oluşturma bölümünde ayrıntılı olarak açıklanmıştır
+
+- Boşluk tuşuna basmak, kullanılan son düzenleme işlevini otomatik olarak etkinleştirir.
+
+- Sağ tıklarken Alt tuşunu basılı tutmak, kullanılan son düzenleme işlevini otomatik olarak yineler.
+
+İstenen varlıkları seçtikten sonra düzenleme düğmelerinden herhangi birini seçebilirsiniz:
+
+CAD > Edit > Stretch Vertices
+
+CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- vurgulanan işlevi yürütmek için herhangi bir köşe noktasına çift tıklayın,
+
+- seçenekler listesi için sağ tıklayın.
+
+![Figure from page 438](/images/page-438-img-17.png)
+
+Spacing değeri, noktalar arasındaki en küçük aralığı sınırlar. Örneğin Spacing 2 m olarak belirtilmişse ve aşağıdaki şekilde 4 ve 5 numaralı noktalar arasındaki izleme uzunluğu 1.5 m ise, 4 numaralı nokta kaldırılır ve yerine 3 ve 5 numaralı noktalar arasında düz bir çizgi konur.
+
+![Figure from page 438](/images/page-438-img-19.png)
+
+Bu parametre için sıfır değeri, parametrenin kullanılmayacağını belirtir.
+
+Angle değeri, ardışık çizgi segmentleri arasındaki en küçük açıyı sınırlar. Örneğin Angle 10° olarak belirtilmişse ve 3-4 çizgi segmentinin yönü, aşağıdaki şekilde 4-5 çizgi
+
+segmentinin yönünden 7° farklıysa, 4 numaralı nokta kaldırılır ve yerine 3 ve 5 numaralı noktalar arasında düz bir çizgi konur.
+
+![Figure from page 439](/images/page-439-img-3.png)
+
+Bu parametre için sıfır değeri, parametrenin kullanılmayacağını belirtir.
+
+OK - ofset vektörünün düzenlenmesini tamamlar ve seçilen köşe noktalarını uzatır.
+
+Cancel - köşe noktalarının uzatılmasını iptal eder.
+
+Herhangi bir düzenleme işlemini tamamladıktan sonra, şunu seçerek değişiklikleri geri almak için bir şansınız vardır
+
+#### Undo
+
+Aynı seçim kümesini geri yükleyip aynı varlık kümesini yeniden değiştirmek için şunu da seçebilirsiniz
+
+#### Redo
+
+Çift tıklama süresini şu komutla ayarlayabilirsiniz
+
+#### Tools > Double Click Time
+
+Notlar:
+
+- Yardımcı çizgiler boyunca tüm noktaların konumu, View > Render > Cline dot radius parametresi ayarlanarak görüntülenebilir.
+
+- Bu izleme düzeltme işlevini kullanmadan önce yardımcı çizgiler, CAD > Pack and Renumber Clines işlevi kullanılarak temizlenmelidir.
+
+- Çift tıklama süresini Tools > Double Click Time ile ayarlayabilirsiniz.
+
+## 5.5.4.19 Remove Construction Line Vertex
+
+Tek tek köşe noktalarını eleyerek yardımcı çizgileri yumuşatır (bkz. ayrıca Construction Lines).
+
+#### CAD > Edit > Smooth
+
+Bu rutin, düğmeye tıklanarak veya herhangi bir köşe noktasına sağ tıklanarak başlatılabilir. Bu rutini başlattığınızda önce sizden, kaldırmak istediğiniz köşe noktalarının bir listesini oluşturmanız istenir.
+
+![Figure from page 440](/images/page-440-img-1.png)
+
+- Tools > Shift-key Selection işaretliyse, birden fazla seçim yapmak için Shift tuşunu basılı tutmanız gerekir.
+
+- Varsayılan olarak seçilen varlıklar listeye eklenir; ancak Ctrl tuşu basılı tutulursa seçilen varlıklar listeden çıkarılır.
+
+- Shift veya Ctrl tuşunu basılı tutarken bir kesen pencere sürükleyerek açabilirsiniz.
+
+- Bu araç çubuğunun kullanımı Düzenleme için köşe noktası listesi oluşturma bölümünde ayrıntılı olarak açıklanmıştır
+
+- Boşluk tuşuna basmak, kullanılan son düzenleme işlevini otomatik olarak etkinleştirir.
+
+- Sağ tıklarken Alt tuşunu basılı tutmak, kullanılan son düzenleme işlevini otomatik olarak yineler.
+
+İstenen varlıkları seçtikten sonra düzenleme düğmelerinden herhangi birini seçebilirsiniz:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- vurgulanan işlevi yürütmek için herhangi bir köşe noktasına çift tıklayın,
+
+- seçenekler listesi için sağ tıklayın.
+
+Herhangi bir düzenleme işlemini tamamladıktan sonra, şunu seçerek değişiklikleri geri almak için bir şansınız vardır
+
+#### Undo
+
+Aynı seçim kümesini geri yükleyip aynı varlık kümesini yeniden değiştirmek için şunu da seçebilirsiniz
+
+#### Redo
+
+Çift tıklama süresini şu komutla ayarlayabilirsiniz
+
+#### Tools > Double Click Time
+
+Notlar:
+
+- Yardımcı çizgiler boyunca tüm noktaların konumu, View > Render > Cline dot radius parametresi ayarlanarak görüntülenebilir.
+
+- Bu izleme düzeltme işlevini kullanmadan önce yardımcı çizgiler, CAD > Pack and Renumber Clines işlevi kullanılarak temizlenmelidir.
+
+- Çift tıklama süresini Tools > Double Click Time ile ayarlayabilirsiniz.

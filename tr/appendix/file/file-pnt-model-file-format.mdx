@@ -1,0 +1,53 @@
+---
+title: "Dosya > PNT model dosyası biçimi"
+---
+
+PNT biçimi, uzantısı ".PNT" olan evrensel bir ASCII veri dosyasıdır.
+
+Bu biçim, ham model verilerini diğer CAD yazılımlarıyla paylaşmak için kullanışlıdır.
+
+Yorum satırları, 1. sütunda bir yıldız işaretiyle "*" başlamalıdır.
+
+Map3D FF blokları ve DD düzlemleri, aşağıdaki gibi bir dizi çoklu çizgi (polyline) olarak saklanır:
+
+**x1 y1 z1 3 colour mtype x2 y1 z1 2 x3 y3 z3 2 x4 y4 z4 2 x5 y5 z5 1 x6 y6 z6 1 x7 y7 z7 1 x8 y8 z8 1**
+
+burada **xi yi zi** her noktanın koordinatlarını temsil eder,
+
+- **3**, bu noktanın yeni bir çoklu çizginin başlangıcı olduğunu gösterir,
+
+**2**, bu noktanın bloğun tabanının bir parçasını oluşturduğunu gösterir,
+
+- **1**, bu noktanın bloğun üst kısmının bir parçasını oluşturduğunu gösterir. Bu öğe yalnızca 3D blok şekillerinin tanımlanması için kullanılır.
+
+**colour**, bloğu görüntülemek için kullanılacak renk numarasını belirtir.
+
+Görüntüleme için toplam 10 renk kullanılabilir.
+
+- Bunlar sırasıyla 1'den 10'a, 11'den 20'ye, 21'den 30'a vb. şekilde numaralandırılmıştır; böylece 1, 11, 21, 31..., 2, 22, 32..., vb. numaralar için aynı renk görüntülenir.
+
+**mtype**, blok için kullanılacak sınır elemanının türünü belirtir.
+
+Kazılar, farklı malzeme bölgeleri, dolgulu üretim panoları vb. üç boyutlu özellikler için sanal kuvvet tip 1 elemanları kullanılmalıdır
+
+Ayrıntılar için bkz. CAD > Build > Block ve CAD > Build > Block.
+
+- Tabakalı madencilik kazıları, çatlaklar ve fay düzlemleri için yer değiştirme süreksizliği tip 2 elemanları kullanılmalıdır
+
+Ayrıntılar için bkz. CAD > Build > DDLoop.
+
+Yalnızca görselleştirme amacıyla dahil edilecek ve gerçek gerilme analizinde kullanılmayacak özellikleri görüntülemek için etkin olmayan elemanlar (etkin olmayan 3D bloklar için 98, etkin olmayan DD düzlemleri için 99) kullanılabilir.
+
+Ek çoklu çizgiler, dizi tekrarlanarak belirtilir (yani **3** numarasıyla yeni bir çizgi başlatılarak).
+
+#### Notlar
+
+Blokların mantıksal gruplarını (örneğin farklı seviyeler, kesitler veya galeri açma, üretim gibi mantıksal üretim birimleri) göstermek için farklı renk numaraları kullanılmalıdır. Bu renkler şu komutla kullanıcı tarafından tanımlanabilir:
+
+#### Tools > Custom Colours
+
+Map3D, aynı renk numarasına sahip tüm blokları otomatik olarak tek bir karmaşık şekilde birleştirir.
+
+Belirli blok renk numaralarının görüntülenmesini açıp kapatmak kolay olduğundan, bu, karmaşık model verileriyle çalışmak için verimli bir yöntem sağlar
+
+#### View > Hide Block Colours

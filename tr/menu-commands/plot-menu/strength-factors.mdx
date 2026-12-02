@@ -1,0 +1,1131 @@
+---
+title: "Dayanım faktörleri"
+---
+
+## 5.3.6.1 Kaya kütlesi parametreleri
+
+### 5.3.6.1.1 Kaya kütlesi dayanım parametreleri
+
+Dayanım faktörü kontur grafiklerini asal gerilme bileşenleri cinsinden oluşturmak için dayanım parametrelerini ayarlar.
+
+Bu bileşenlere Strength Factor Components araç çubuğu üzerinden şu şekilde erişilebilir:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Bu araç çubuğu, ana pencerenin sağ veya sol kenarına sürüklenerek dikey yönlü hale getirilebilir.
+
+Ana pencerenin üst veya alt kenarına sürüklenerek yeniden yatay yönlü hale getirilebilir.
+
+Contours araç çubuğundaki düğmeyi seçmek, Strength Factor Components araç çubuğunu etkinleştirir.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Elastik analizde en büyük ve en küçük asal gerilmeler, aşırı gerilme nedeniyle oluşan hasar miktarını tahmin etmek için Mohr-Coulomb, Hoek-Brown veya Drucker-Prager dayanım ölçütleriyle birlikte kullanılabilir. Bu ölçütün parametrelerinden hiçbiri yönelime duyarlı olmadığından, ölçüt homojen kaya kütlesi stabilitesini temsil eder.
+
+Buna karşılık, doğrusal olmayan analizde gerilmeler, sünme kullanılmadıkça dayanımı hiçbir zaman aşamaz. Sünme kullanılan bu son durumda, viskoz sünme gerilme durumlarının yenilme ölçütünün üzerine çıkmasına izin verebilir ve bu da statik dengenin bulunmadığını gösterir. Bu nedenle doğrusal olmayan analizde genellikle doğrudan modelin öngördüğü doğrusal olmayan birim şekil değiştirme miktarı veya birim şekil değiştirme hızı dikkate alınır
+
+Mohr-Coulomb in 3D FF blocks.
+
+#### Mohr-Coulomb
+
+![Figure from page 249](/images/page-249-img-1.png)
+
+Material # malzeme numarasını belirtir. Material #1 ana malzemeyi temsil eder. Diğer malzeme numaraları, cevher, fay kili, dolgu gibi alternatif malzeme zonlarını tanımlamak için kullanılır.
+
+Standard Deviation, s1 yönünde ölçülen yenilme ölçütündeki belirsizliği belirtir.
+
+Material Type malzeme türünü belirtir: Mohr-Coulomb, Hoek-Brown, Drucker-Prager veya None.
+
+Tension Cutoff, UCS, Friction Angle: Mohr-Coulomb ölçütü, dayanımı asal gerilmeler cinsinden şu şekilde tanımlar:
+
+#### Mohr-Coulomb
+
+![Figure from page 249](/images/page-249-img-7.png)
+
+Tension cutoff ve UCS gerilme biriminde (MPa veya psi) belirtilir. Sürtünme açısı derece cinsinden belirtilir.
+
+Apply – kontur grafiğini yeniden oluşturur.
+
+Acc Dam – birikmiş hasarı çizer. Bkz. Accumulated Damage
+
+#### Hoek-Brown
+
+![Figure from page 250](/images/page-250-img-6.png)
+
+Material # malzeme numarasını belirtir. Material #1 ana malzemeyi temsil eder. Diğer malzeme numaraları, cevher, fay kili, dolgu gibi alternatif malzeme zonlarını tanımlamak için kullanılır.
+
+Material Type malzeme türünü belirtir: Mohr-Coulomb, Hoek-Brown, Drucker-Prager veya None.
+
+Standard Deviation, s1 yönünde ölçülen yenilme ölçütündeki belirsizliği belirtir (gerilme biriminde, MPa veya psi, belirtilir).
+
+Tension Cutoff, Sigma:C, m ve s: Hoek-Brown ölçütü, dayanımı asal gerilmeler cinsinden şu şekilde tanımlar:
+
+#### Hoek-Brown
+
+![Figure from page 251](/images/page-251-img-2.png)
+
+Tension cutoff ve Sigma:C gerilme biriminde (MPa veya psi) belirtilir.
+
+Apply – kontur grafiğini yeniden oluşturur.
+
+Acc Dam – birikmiş hasarı çizer. Bkz. Accumulated Damage
+
+#### Drucker-Prager
+
+![Figure from page 251](/images/page-251-img-7.png)
+
+Material # malzeme numarasını belirtir. Material #1 ana malzemeyi temsil eder. Diğer malzeme numaraları, cevher, fay kili, dolgu gibi alternatif malzeme zonlarını tanımlamak için kullanılır. Material Type malzeme türünü belirtir: Mohr-Coulomb, Hoek-Brown, Drucker-Prager veya None.
+
+Standard Deviation, toct yönünde ölçülen yenilme ölçütündeki belirsizliği belirtir.
+
+Tension Cutoff, UCS, Friction Angle: Drucker-Prager ölçütü, dayanımı asal gerilmeler cinsinden şu şekilde tanımlar:
+
+#### Drucker-Prager
+
+![Figure from page 252](/images/page-252-img-4.png)
+
+burada
+
+toct = ¹/3 [(s1 - s2)² + (s2 - s3)² +(s3 - s1)²]<sup>½</sup>
+
+smean = ¹/3 (s1 + s2 + s3)
+
+Tension cutoff ve UCS gerilme biriminde (MPa veya psi) belirtilir. Sürtünme açısı derece cinsinden belirtilir.
+
+Dayanım parametrelerinin, s2 değeri s3 değerine eşit olduğunda ölçüt Mohr-Coulomb ölçütüne sadeleşecek şekilde seçildiğini unutmayın.
+
+Apply – kontur grafiğini yeniden oluşturur.
+
+Acc Dam – birikmiş hasarı çizer. Bkz. Accumulated Damage
+
+#### İlgili konular:
+
+Plot > Strength Factor > Probability N-distribution
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > dTmax - Excess Stress
+
+Plot > Strength Factors > dToct - Excess Stress
+
+Plot > Strength Factors > In-plane Parameters
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.2 Birikmiş hasar
+
+Birikmiş hasarı çizer.
+
+Bu bileşene Strength Factor Components araç çubuğu üzerinden şu şekilde erişilebilir:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Bu araç çubuğu, ana pencerenin sağ veya sol kenarına sürüklenerek dikey yönlü hale getirilebilir.
+
+Ana pencerenin üst veya alt kenarına sürüklenerek yeniden yatay yönlü hale getirilebilir.
+
+Contours araç çubuğundaki düğmeyi seçmek, Strength Factor Components araç çubuğunu etkinleştirir.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Acc etkinleştirilmediğinde, gerilme aşımı, yenilme olasılığı, dayanım faktörü ve RCF geçerli gerilme değerleri için çizilir.
+
+Acc etkinleştirildiğinde, hasar model yükleme geçmişi boyunca 1. adımdan geçerli adıma kadar izlenir; dolayısıyla gerilme aşımı, yenilme olasılığı, dayanım faktörü veya RCF için en kötü durum çizilir.
+
+Bu, elastik gerilme analizi sonuçlarının, bir plastisite modelindeki birikmiş birim şekil değiştirmeye benzer biçimde kullanılmasına olanak tanır.
+
+Hasar izleme, aşağıdaki 5 durum için ayrı ayrı yapılır:
+
+1. Kaya kütlesi yenilmesi (Excess S1 Stress, Probability, Strength Factor) 2. Düzlem içi kayma yenilmesi (Excess Shear Stress, Probability, Strength Factor) 3. Ub düzlemi kayma yenilmesi (Excess Shear Stress, Probability, Strength Factor)
+
+4. Düzlem içi duvar gerilmesi aşımı (Excess Stress, RCF)
+
+5. Ub düzlemi duvar gerilmesi aşımı (Excess Stress, RCF)
+
+İlk akmanın gerçekleştiği adım (MStep 1st Yield) ile en büyük gerilme aşımının gerçekleştiği adımın (MStep Max Yield) izlendiğini ve bunların yörünge etiketleri olarak görüntülenebileceğini unutmayın.
+
+### 5.3.6.1.3 S1 gerilme aşımı
+
+En büyük asal gerilme aşımını ve dayanım faktörünü "A" yöntemini kullanarak çizer. Bu bileşenlere Strength Factor Components araç çubuğu üzerinden şu şekilde erişilebilir:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Bu araç çubuğu, ana pencerenin sağ veya sol kenarına sürüklenerek dikey yönlü hale getirilebilir.
+
+Ana pencerenin üst veya alt kenarına sürüklenerek yeniden yatay yönlü hale getirilebilir.
+
+Contours araç çubuğundaki düğmeyi seçmek, Strength Factor Components araç çubuğunu etkinleştirir.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Elastik analizde en büyük ve en küçük asal gerilmeler, aşırı gerilme nedeniyle oluşan hasar miktarını tahmin etmek için Mohr-Coulomb veya Hoek-Brown dayanım ölçütleriyle birlikte kullanılabilir
+
+#### Plot > Strength Factors > Strength Parameters
+
+aşırı gerilme nedeniyle oluşan hasar miktarını tahmin eder. Bu ölçütün parametrelerinden hiçbiri yönelime duyarlı olmadığından, ölçüt homojen kaya kütlesi stabilitesini temsil eder.
+
+Buna karşılık, doğrusal olmayan analizde gerilmeler, sünme kullanılmadıkça dayanımı hiçbir zaman aşamaz. Sünme kullanılan bu son durumda, viskoz sünme gerilme durumlarının yenilme ölçütünün üzerine çıkmasına izin verebilir ve bu da statik dengenin bulunmadığını gösterir. Bu nedenle doğrusal olmayan analizde genellikle doğrudan modelin öngördüğü doğrusal olmayan birim şekil değiştirme miktarı veya birim şekil değiştirme hızı dikkate alınır
+
+Mohr-Coulomb in 3D FF blocks.
+
+"A" yöntemi, yenilmeye giden gerilme yolunun, s1 sınırlama kaybı olmadan artırılarak gerçekleştiğini varsayar. Bu, s1'in itici kuvvet olarak kabul edildiği bir topuk yenilmesini temsil eder.
+
+#### Mohr-Coulomb
+
+![Figure from page 255](/images/page-255-img-2.png)
+
+Plot > Strength Factors > SF-A   Dayanım/gerilme oranı şu şekilde belirlenebilir: ( _UCS_ + _q_ s3 )/ s1 Plot > Strength Factors > SF/A   Gerilme/dayanım oranı şu şekilde belirlenebilir: s1 / ( _UCS_ + _q_ s3 ) Plot > Strength Factors > Ds1   gerilme aşımı şu şekilde belirlenebilir: Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   Normal dağılım kullanılarak elde edilen olasılık.
+
+Yukarıdaki "B" yönteminde olduğu gibidir.
+
+#### Hoek-Brown
+
+![Figure from page 255](/images/page-255-img-11.png)
+
+Plot > Strength Factors > SF-A   Dayanım/gerilme oranı şu şekilde belirlenebilir: [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+Plot > Strength Factors > SF/A   Gerilme/dayanım oranı şu şekilde belirlenebilir: s1 / [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > Ds1   gerilme aşımı şu şekilde belirlenebilir: Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   Normal dağılım kullanılarak elde edilen olasılık.
+
+Yukarıdaki "B" yönteminde olduğu gibidir.
+
+Drucker-Prager yalnızca "C" yöntemiyle tanımlanır.
+
+Dayanım parametreleri şu komutla ayarlanır:
+
+Plot > Strength Factors > Strength Parameters
+
+İlgili konular:
+
+Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.4 Tmax gerilme aşımı
+
+Kayma gerilmesi aşımını veya dayanım faktörünü "C" yöntemini kullanarak çizer. Bu bileşenlere Strength Factor Components araç çubuğu üzerinden şu şekilde erişilebilir:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Bu araç çubuğu, ana pencerenin sağ veya sol kenarına sürüklenerek dikey yönlü hale getirilebilir.
+
+Ana pencerenin üst veya alt kenarına sürüklenerek yeniden yatay yönlü hale getirilebilir.
+
+Contours araç çubuğundaki düğmeyi seçmek, Strength Factor Components araç çubuğunu etkinleştirir.
+
+![Figure from page 256](/images/page-256-img-24.png)
+
+Elastik analizde en büyük ve en küçük asal gerilmeler, aşırı gerilme nedeniyle oluşan hasar miktarını tahmin etmek için Mohr-Coulomb veya Hoek-Brown dayanım ölçütleriyle birlikte kullanılabilir
+
+Plot > Strength Factors > Strength Parameters
+
+aşırı gerilme nedeniyle oluşan hasar miktarını tahmin eder. Bu ölçütün parametrelerinden hiçbiri yönelime duyarlı olmadığından, ölçüt homojen kaya kütlesi stabilitesini temsil eder.
+
+Buna karşılık, doğrusal olmayan analizde gerilmeler, sünme kullanılmadıkça dayanımı hiçbir zaman aşamaz. Sünme kullanılan bu son durumda, viskoz sünme gerilme durumlarının yenilme ölçütünün üzerine çıkmasına izin verebilir ve bu da statik dengenin bulunmadığını gösterir. Bu nedenle doğrusal olmayan analizde genellikle doğrudan modelin öngördüğü doğrusal olmayan birim şekil değiştirme miktarı veya birim şekil değiştirme hızı dikkate alınır
+
+Mohr-Coulomb in 3D FF blocks.
+
+"C" yöntemi, yenilmeye giden gerilme yolunun, s1 artırılırken sınırlamanın kaybedilmesiyle gerçekleştiğini varsayar. Bu, s1 - s3'ün itici kuvvet olarak kabul edildiği bir yan topuk (abutment) yenilmesini temsil eder.
+
+![Figure from page 257](/images/page-257-img-6.png)
+
+Plot > Strength Factors > SF-C   Dayanım/gerilme oranı şu şekilde belirlenebilir: [ _UCS_ + ½(s1+s3) ( _q_ - 1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+Plot > Strength Factors > SF/C   Gerilme/dayanım oranı şu şekilde belirlenebilir: [ ½(s1 - s3)( _q_ +1) ]/ [ _UCS_ + ½(s1+s3) ( _q_ -1) ]
+
+Plot > Strength Factors > Dtmax   gerilme aşımı şu şekilde belirlenebilir:
+
+Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1)
+
+= [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+#### Hoek-Brown
+
+![Figure from page 258](/images/page-258-img-2.png)
+
+Plot > Strength Factors > SF-C   Dayanım/gerilme oranı şu şekilde belirlenebilir: &#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+Plot > Strength Factors > SF/C   Gerilme/dayanım oranı şu şekilde belirlenebilir: (s1 - s3)/&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+Plot > Strength Factors > Dtmax   gerilme aşımı şu şekilde belirlenebilir:
+
+Dtmax = ½(s1 - s3) - ½&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+#### Drucker-Prager
+
+![Figure from page 258](/images/page-258-img-9.png)
+
+SF-C Strength/Stress   şu şekilde belirlenebilir: [ _UCS_ + ( _q_ –1) smean ] Ö(2) /[ toct ( _q_ +2) ]
+
+SF-C Stress/Strength   şu şekilde belirlenebilir: toct /[ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2) Dtoct Excess   şu şekilde belirlenebilir: toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+burada
+
+_q_ = tan²(45+j/2) toct = ¹/3 Ö[( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²] smean = ¹/3 ( s1 + s2 + s3 )
+
+Dayanım parametrelerinin, s2 değeri s3 değerine eşit olduğunda ölçüt Mohr-Coulomb ölçütüne sadeleşecek şekilde seçildiğini unutmayın.
+
+Dayanım parametreleri şu komutla ayarlanır:
+
+Plot > Strength Factors > Strength Parameters
+
+İlgili konular:
+
+Plot > Strength Factor > SF-A - Stress/Strength Plot > Strength Factors > SF-B - Stress/Strength Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+5.3.6.1.6  NS1 normal olasılık
+
+En büyük asal gerilme aşımını ve dayanım faktörünü "A" yöntemini kullanarak çizer. Bu bileşenlere Strength Factor Components araç çubuğu üzerinden şu şekilde erişilebilir:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Bu araç çubuğu, ana pencerenin sağ veya sol kenarına sürüklenerek dikey yönlü hale getirilebilir.
+
+Ana pencerenin üst veya alt kenarına sürüklenerek yeniden yatay yönlü hale getirilebilir.
+
+Contours araç çubuğundaki düğmeyi seçmek, Strength Factor Components araç çubuğunu etkinleştirir.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Elastik analizde en büyük ve en küçük asal gerilmeler, aşırı gerilme nedeniyle oluşan hasar miktarını tahmin etmek için Mohr-Coulomb veya Hoek-Brown dayanım ölçütleriyle birlikte kullanılabilir
+
+Plot > Strength Factors > Strength Parameters
+
+aşırı gerilme nedeniyle oluşan hasar miktarını tahmin eder. Bu ölçütün parametrelerinden hiçbiri yönelime duyarlı olmadığından, ölçüt homojen kaya kütlesi stabilitesini temsil eder.
+
+Buna karşılık, doğrusal olmayan analizde gerilmeler, sünme kullanılmadıkça dayanımı hiçbir zaman aşamaz. Sünme kullanılan bu son durumda, viskoz sünme gerilme durumlarının yenilme ölçütünün üzerine çıkmasına izin verebilir ve bu da statik dengenin bulunmadığını gösterir. Bu nedenle doğrusal olmayan analizde genellikle doğrudan modelin öngördüğü doğrusal olmayan birim şekil değiştirme miktarı veya birim şekil değiştirme hızı dikkate alınır
+
+Mohr-Coulomb in 3D FF blocks.
+
+"A" yöntemi, yenilmeye giden gerilme yolunun, s1 sınırlama kaybı olmadan artırılarak gerçekleştiğini varsayar. Bu, s1'in itici kuvvet olarak kabul edildiği bir topuk yenilmesini temsil eder.
+
+![Figure from page 260](/images/page-260-img-5.png)
+
+Plot > Strength Factors > SF-A   Dayanım/gerilme oranı şu şekilde belirlenebilir: ( _UCS_ + _q_ s3 )/ s1 Plot > Strength Factors > SF/A   Gerilme/dayanım oranı şu şekilde belirlenebilir: s1 / ( _UCS_ + _q_ s3 ) Plot > Strength Factors > Ds1   gerilme aşımı şu şekilde belirlenebilir: Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   Normal dağılım kullanılarak elde edilen olasılık.
+
+Yukarıdaki "B" yönteminde olduğu gibidir.
+
+#### Hoek-Brown
+
+![Figure from page 261](/images/page-261-img-2.png)
+
+Plot > Strength Factors > SF-A   Dayanım/gerilme oranı şu şekilde belirlenebilir: [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+Plot > Strength Factors > SF/A   Gerilme/dayanım oranı şu şekilde belirlenebilir: s1 / [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > Ds1   gerilme aşımı şu şekilde belirlenebilir: Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   Normal dağılım kullanılarak elde edilen olasılık.
+
+Yukarıdaki "B" yönteminde olduğu gibidir.
+
+Drucker-Prager yalnızca "C" yöntemiyle tanımlanır.
+
+Dayanım parametreleri şu komutla ayarlanır:
+
+Plot > Strength Factors > Strength Parameters
+
+İlgili konular:
+
+Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.8 SF-B Strength/Stress
+
+En büyük asal gerilme aşımını ve dayanım faktörünü "B" yöntemini kullanarak çizer. Bu bileşenlere Strength Factor Components araç çubuğu üzerinden şu şekilde erişilebilir:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Bu araç çubuğu, ana pencerenin sağ veya sol kenarına sürüklenerek dikey yönlü hale getirilebilir.
+
+Ana pencerenin üst veya alt kenarına sürüklenerek yeniden yatay yönlü hale getirilebilir.
+
+Contours araç çubuğundaki düğmeyi seçmek, Strength Factor Components araç çubuğunu etkinleştirir.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Elastik analizde en büyük ve en küçük asal gerilmeler, aşırı gerilme nedeniyle oluşan hasar miktarını tahmin etmek için Mohr-Coulomb veya Hoek-Brown dayanım ölçütleriyle birlikte kullanılabilir
+
+#### Plot > Strength Factors > Strength Parameters
+
+aşırı gerilme nedeniyle oluşan hasar miktarını tahmin eder. Bu ölçütün parametrelerinden hiçbiri yönelime duyarlı olmadığından, ölçüt homojen kaya kütlesi stabilitesini temsil eder.
+
+Buna karşılık, doğrusal olmayan analizde gerilmeler, sünme kullanılmadıkça dayanımı hiçbir zaman aşamaz. Sünme kullanılan bu son durumda, viskoz sünme gerilme durumlarının yenilme ölçütünün üzerine çıkmasına izin verebilir ve bu da statik dengenin bulunmadığını gösterir. Bu nedenle doğrusal olmayan analizde genellikle doğrudan modelin öngördüğü doğrusal olmayan birim şekil değiştirme miktarı veya birim şekil değiştirme hızı dikkate alınır
+
+Mohr-Coulomb in 3D FF blocks.
+
+"B" yöntemi, yenilmeye giden gerilme yolunun, s1 sınırlama kaybı olmadan artırılarak gerçekleştiğini varsayar. Bu, s1 - s3'ün itici kuvvet olarak kabul edildiği bir topuk yenilmesini temsil eder.
+
+#### Mohr-Coulomb
+
+![Figure from page 263](/images/page-263-img-2.png)
+
+Plot > Strength Factors > SF-B   Dayanım/gerilme oranı şu şekilde belirlenebilir: ( _UCS_ + _q_ s3 - s3 )/(s1 - s3)
+
+Plot > Strength Factors > SF/B   Gerilme/dayanım oranı şu şekilde belirlenebilir: (s1 - s3)/( _UCS_ + _q_ s3 - s3 )
+
+Plot > Strength Factors > Ds1   gerilme aşımı şu şekilde belirlenebilir: Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   Normal dağılım kullanılarak elde edilen olasılık.
+
+Yukarıdaki "A" yönteminde olduğu gibidir.
+
+#### Hoek-Brown
+
+![Figure from page 263](/images/page-263-img-11.png)
+
+Plot > Strength Factors > SF-B   Dayanım/gerilme oranı şu şekilde belirlenebilir: Ö( _m_ scs3 + _s_ sc²)/(s1 - s3) Plot > Strength Factors > SF/B   Gerilme/dayanım oranı şu şekilde belirlenebilir: (s1 - s3)/Ö( _m_ scs3 + _s_ sc²) Plot > Strength Factors > Ds1   gerilme aşımı şu şekilde belirlenebilir: Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   Normal dağılım kullanılarak elde edilen olasılık.
+
+Yukarıdaki "A" yönteminde olduğu gibidir.
+
+Drucker-Prager yalnızca "C" yöntemiyle tanımlanır.
+
+Dayanım parametreleri şu komutla ayarlanır:
+
+Plot > Strength Factors > Strength Parameters
+
+İlgili konular:
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.9 SF-C Strength/Stress
+
+Kayma gerilmesi aşımını veya dayanım faktörünü "C" yöntemini kullanarak çizer. Bu bileşenlere Strength Factor Components araç çubuğu üzerinden şu şekilde erişilebilir:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Bu araç çubuğu, ana pencerenin sağ veya sol kenarına sürüklenerek dikey yönlü hale getirilebilir.
+
+Ana pencerenin üst veya alt kenarına sürüklenerek yeniden yatay yönlü hale getirilebilir.
+
+Contours araç çubuğundaki düğmeyi seçmek, Strength Factor Components araç çubuğunu etkinleştirir.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Elastik analizde en büyük ve en küçük asal gerilmeler, aşırı gerilme nedeniyle oluşan hasar miktarını tahmin etmek için Mohr-Coulomb veya Hoek-Brown dayanım ölçütleriyle birlikte kullanılabilir
+
+#### Plot > Strength Factors > Strength Parameters
+
+aşırı gerilme nedeniyle oluşan hasar miktarını tahmin eder. Bu ölçütün parametrelerinden hiçbiri yönelime duyarlı olmadığından, ölçüt homojen kaya kütlesi stabilitesini temsil eder.
+
+Buna karşılık, doğrusal olmayan analizde gerilmeler, sünme kullanılmadıkça dayanımı hiçbir zaman aşamaz. Sünme kullanılan bu son durumda, viskoz sünme gerilme durumlarının yenilme ölçütünün üzerine çıkmasına izin verebilir ve bu da statik dengenin bulunmadığını gösterir. Bu nedenle doğrusal olmayan analizde genellikle doğrudan modelin öngördüğü doğrusal olmayan birim şekil değiştirme miktarı veya birim şekil değiştirme hızı dikkate alınır
+
+Mohr-Coulomb in 3D FF blocks.
+
+"C" yöntemi, yenilmeye giden gerilme yolunun, s1 artırılırken sınırlamanın kaybedilmesiyle gerçekleştiğini varsayar. Bu, s1 - s3'ün itici kuvvet olarak kabul edildiği bir yan topuk (abutment) yenilmesini temsil eder.
+
+![Figure from page 265](/images/page-265-img-7.png)
+
+Plot > Strength Factors > SF-C   Dayanım/gerilme oranı şu şekilde belirlenebilir: [ _UCS_ + ½(s1+s3) ( _q_ - 1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+Plot > Strength Factors > SF/C   Gerilme/dayanım oranı şu şekilde belirlenebilir: [ ½(s1 - s3)( _q_ +1) ]/ [ _UCS_ + ½(s1+s3) ( _q_ -1) ]
+
+Plot > Strength Factors > Dtmax   gerilme aşımı şu şekilde belirlenebilir:
+
+Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1)
+
+= [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+#### Hoek-Brown
+
+![Figure from page 258](/images/page-258-img-2.png)
+
+Plot > Strength Factors > SF-C   Dayanım/gerilme oranı şu şekilde belirlenebilir: &#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+Plot > Strength Factors > SF/C   Gerilme/dayanım oranı şu şekilde belirlenebilir: (s1 - s3)/&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+Plot > Strength Factors > Dtmax   gerilme aşımı şu şekilde belirlenebilir:
+
+Dtmax = ½(s1 - s3) - ½&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+#### Drucker-Prager
+
+![Figure from page 258](/images/page-258-img-9.png)
+
+SF-C Strength/Stress   şu şekilde belirlenebilir: [ _UCS_ + ( _q_ –1) smean ] Ö(2) /[ toct ( _q_ +2) ]
+
+SF-C Stress/Strength   şu şekilde belirlenebilir: toct /[ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2) Dtoct Excess   şu şekilde belirlenebilir: toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+burada
+
+_q_ = tan²(45+j/2) toct = ¹/3 Ö[( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²] smean = ¹/3 ( s1 + s2 + s3 )
+
+Dayanım parametrelerinin, s2 değeri s3 değerine eşit olduğunda ölçüt Mohr-Coulomb ölçütüne sadeleşecek şekilde seçildiğini unutmayın.
+
+Dayanım parametreleri şu komutla ayarlanır:
+
+Plot > Strength Factors > Strength Parameters
+
+İlgili konular:
+
+Plot > Strength Factor > SF-A - Stress/Strength Plot > Strength Factors > SF-B - Stress/Strength Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.10 SF/A Stress/Strength
+
+En büyük asal gerilme aşımını ve dayanım faktörünü "A" yöntemini kullanarak çizer. Bu bileşenlere Strength Factor Components araç çubuğu üzerinden şu şekilde erişilebilir:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Bu araç çubuğu, ana pencerenin sağ veya sol kenarına sürüklenerek dikey yönlü hale getirilebilir.
+
+Ana pencerenin üst veya alt kenarına sürüklenerek yeniden yatay yönlü hale getirilebilir.
+
+Contours araç çubuğundaki düğmeyi seçmek, Strength Factor Components araç çubuğunu etkinleştirir.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Elastik analizde en büyük ve en küçük asal gerilmeler, aşırı gerilme nedeniyle oluşan hasar miktarını tahmin etmek için Mohr-Coulomb veya Hoek-Brown dayanım ölçütleriyle birlikte kullanılabilir
+
+Plot > Strength Factors > Strength Parameters
+
+aşırı gerilme nedeniyle oluşan hasar miktarını tahmin eder. Bu ölçütün parametrelerinden hiçbiri yönelime duyarlı olmadığından, ölçüt homojen kaya kütlesi stabilitesini temsil eder.
+
+Buna karşılık, doğrusal olmayan analizde gerilmeler, sünme kullanılmadıkça dayanımı hiçbir zaman aşamaz. Sünme kullanılan bu son durumda, viskoz sünme gerilme durumlarının yenilme ölçütünün üzerine çıkmasına izin verebilir ve bu da statik dengenin bulunmadığını gösterir. Bu nedenle doğrusal olmayan analizde genellikle doğrudan modelin öngördüğü doğrusal olmayan birim şekil değiştirme miktarı veya birim şekil değiştirme hızı dikkate alınır
+
+Mohr-Coulomb in 3D FF blocks.
+
+"A" yöntemi, yenilmeye giden gerilme yolunun, s1 sınırlama kaybı olmadan artırılarak gerçekleştiğini varsayar. Bu, s1'in itici kuvvet olarak kabul edildiği bir topuk yenilmesini temsil eder.
+
+![Figure from page 260](/images/page-260-img-5.png)
+
+Plot > Strength Factors > SF-A   Dayanım/gerilme oranı şu şekilde belirlenebilir: ( _UCS_ + _q_ s3 )/ s1 Plot > Strength Factors > SF/A   Gerilme/dayanım oranı şu şekilde belirlenebilir: s1 / ( _UCS_ + _q_ s3 ) Plot > Strength Factors > Ds1   gerilme aşımı şu şekilde belirlenebilir: Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   Normal dağılım kullanılarak elde edilen olasılık.
+
+Yukarıdaki "B" yönteminde olduğu gibidir.
+
+#### Hoek-Brown
+
+![Figure from page 261](/images/page-261-img-2.png)
+
+Plot > Strength Factors > SF-A   Dayanım/gerilme oranı şu şekilde belirlenebilir: [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+Plot > Strength Factors > SF/A   Gerilme/dayanım oranı şu şekilde belirlenebilir: s1 / [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > Ds1   gerilme aşımı şu şekilde belirlenebilir: Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   Normal dağılım kullanılarak elde edilen olasılık.
+
+Yukarıdaki "B" yönteminde olduğu gibidir.
+
+Drucker-Prager yalnızca "C" yöntemiyle tanımlanır.
+
+Dayanım parametreleri şu komutla ayarlanır:
+
+Plot > Strength Factors > Strength Parameters
+
+İlgili konular:
+
+Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.11 SF/B Stress/Strength
+
+En büyük asal gerilme aşımını ve dayanım faktörünü "B" yöntemini kullanarak çizer. Bu bileşenlere Strength Factor Components araç çubuğu üzerinden şu şekilde erişilebilir:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Bu araç çubuğu, ana pencerenin sağ veya sol kenarına sürüklenerek dikey yönlü hale getirilebilir.
+
+Ana pencerenin üst veya alt kenarına sürüklenerek yeniden yatay yönlü hale getirilebilir.
+
+Contours araç çubuğundaki düğmeyi seçmek, Strength Factor Components araç çubuğunu etkinleştirir.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Elastik analizde en büyük ve en küçük asal gerilmeler, aşırı gerilme nedeniyle oluşan hasar miktarını tahmin etmek için Mohr-Coulomb veya Hoek-Brown dayanım ölçütleriyle birlikte kullanılabilir
+
+#### Plot > Strength Factors > Strength Parameters
+
+aşırı gerilme nedeniyle oluşan hasar miktarını tahmin eder. Bu ölçütün parametrelerinden hiçbiri yönelime duyarlı olmadığından, ölçüt homojen kaya kütlesi stabilitesini temsil eder.
+
+Buna karşılık, doğrusal olmayan analizde gerilmeler, sünme kullanılmadıkça dayanımı hiçbir zaman aşamaz. Sünme kullanılan bu son durumda, viskoz sünme gerilme durumlarının yenilme ölçütünün üzerine çıkmasına izin verebilir ve bu da statik dengenin bulunmadığını gösterir. Bu nedenle doğrusal olmayan analizde genellikle doğrudan modelin öngördüğü doğrusal olmayan birim şekil değiştirme miktarı veya birim şekil değiştirme hızı dikkate alınır
+
+Mohr-Coulomb in 3D FF blocks.
+
+"B" yöntemi, yenilmeye giden gerilme yolunun, s1 sınırlama kaybı olmadan artırılarak gerçekleştiğini varsayar. Bu, s1 - s3'ün itici kuvvet olarak kabul edildiği bir topuk yenilmesini temsil eder.
+
+#### Mohr-Coulomb
+
+![Figure from page 263](/images/page-263-img-2.png)
+
+Plot > Strength Factors > SF-B   Dayanım/gerilme oranı şu şekilde belirlenebilir: ( _UCS_ + _q_ s3 - s3 )/(s1 - s3)
+
+Plot > Strength Factors > SF/B   Gerilme/dayanım oranı şu şekilde belirlenebilir: (s1 - s3)/( _UCS_ + _q_ s3 - s3 )
+
+Plot > Strength Factors > Ds1   gerilme aşımı şu şekilde belirlenebilir: Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   Normal dağılım kullanılarak elde edilen olasılık.
+
+Yukarıdaki "A" yönteminde olduğu gibidir.
+
+#### Hoek-Brown
+
+![Figure from page 263](/images/page-263-img-11.png)
+
+Plot > Strength Factors > SF-B   Dayanım/gerilme oranı şu şekilde belirlenebilir: Ö( _m_ scs3 + _s_ sc²)/(s1 - s3) Plot > Strength Factors > SF/B   Gerilme/dayanım oranı şu şekilde belirlenebilir: (s1 - s3)/Ö( _m_ scs3 + _s_ sc²) Plot > Strength Factors > Ds1   gerilme aşımı şu şekilde belirlenebilir: Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   Normal dağılım kullanılarak elde edilen olasılık.
+
+Yukarıdaki "A" yönteminde olduğu gibidir.
+
+Drucker-Prager yalnızca "C" yöntemiyle tanımlanır.
+
+Dayanım parametreleri şu komutla ayarlanır:
+
+Plot > Strength Factors > Strength Parameters
+
+İlgili konular:
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.12 SF/C Stress/Strength
+
+Kayma gerilmesi aşımını veya dayanım faktörünü "C" yöntemini kullanarak çizer. Bu bileşenlere Strength Factor Components araç çubuğu üzerinden şu şekilde erişilebilir:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Bu araç çubuğu, ana pencerenin sağ veya sol kenarına sürüklenerek dikey yönlü hale getirilebilir.
+
+Ana pencerenin üst veya alt kenarına sürüklenerek yeniden yatay yönlü hale getirilebilir.
+
+Contours araç çubuğundaki düğmeyi seçmek, Strength Factor Components araç çubuğunu etkinleştirir.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Elastik analizde en büyük ve en küçük asal gerilmeler, aşırı gerilme nedeniyle oluşan hasar miktarını tahmin etmek için Mohr-Coulomb veya Hoek-Brown dayanım ölçütleriyle birlikte kullanılabilir
+
+#### Plot > Strength Factors > Strength Parameters
+
+aşırı gerilme nedeniyle oluşan hasar miktarını tahmin eder. Bu ölçütün parametrelerinden hiçbiri yönelime duyarlı olmadığından, ölçüt homojen kaya kütlesi stabilitesini temsil eder.
+
+Buna karşılık, doğrusal olmayan analizde gerilmeler, sünme kullanılmadıkça dayanımı hiçbir zaman aşamaz. Sünme kullanılan bu son durumda, viskoz sünme gerilme durumlarının yenilme ölçütünün üzerine çıkmasına izin verebilir ve bu da statik dengenin bulunmadığını gösterir. Bu nedenle doğrusal olmayan analizde genellikle doğrudan modelin öngördüğü doğrusal olmayan birim şekil değiştirme miktarı veya birim şekil değiştirme hızı dikkate alınır
+
+Mohr-Coulomb in 3D FF blocks.
+
+"C" yöntemi, yenilmeye giden gerilme yolunun, s1 artırılırken sınırlamanın kaybedilmesiyle gerçekleştiğini varsayar. Bu, s1 - s3'ün itici kuvvet olarak kabul edildiği bir yan topuk (abutment) yenilmesini temsil eder.
+
+![Figure from page 265](/images/page-265-img-7.png)
+
+Plot > Strength Factors > SF-C   Dayanım/gerilme oranı şu şekilde belirlenebilir: [ _UCS_ + ½(s1+s3) ( _q_ - 1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+Plot > Strength Factors > SF/C   Gerilme/dayanım oranı şu şekilde belirlenebilir: [ ½(s1 - s3)( _q_ +1) ]/ [ _UCS_ + ½(s1+s3) ( _q_ -1) ]
+
+Plot > Strength Factors > Dtmax   gerilme aşımı şu şekilde belirlenebilir:
+
+Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1)
+
+= [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+#### Hoek-Brown
+
+![Figure from page 258](/images/page-258-img-2.png)
+
+Plot > Strength Factors > SF-C   Dayanım/gerilme oranı şu şekilde belirlenebilir: &#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+Plot > Strength Factors > SF/C   Gerilme/dayanım oranı şu şekilde belirlenebilir: (s1 - s3)/&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+Plot > Strength Factors > Dtmax   gerilme aşımı şu şekilde belirlenebilir:
+
+Dtmax = ½(s1 - s3) - ½&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+#### Drucker-Prager
+
+![Figure from page 258](/images/page-258-img-9.png)
+
+SF-C Strength/Stress   şu şekilde belirlenebilir: [ _UCS_ + ( _q_ –1) smean ] Ö(2) /[ toct ( _q_ +2) ]
+
+SF-C Stress/Strength   şu şekilde belirlenebilir: toct /[ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2) Dtoct Excess   şu şekilde belirlenebilir: toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+burada
+
+_q_ = tan²(45+j/2) toct = ¹/3 Ö[( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²] smean = ¹/3 ( s1 + s2 + s3 )
+
+Dayanım parametrelerinin, s2 değeri s3 değerine eşit olduğunda ölçüt Mohr-Coulomb ölçütüne sadeleşecek şekilde seçildiğini unutmayın.
+
+Dayanım parametreleri şu komutla ayarlanır:
+
+Plot > Strength Factors > Strength Parameters
+
+İlgili konular:
+
+Plot > Strength Factor > SF-A - Stress/Strength Plot > Strength Factors > SF-B - Stress/Strength Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+## 5.3.6.2 Düzlem içi parametreler
+
+5.3.6.2.1  Düzlem içi parametreler
+
+Dayanım faktörü kontur grafiklerini düzlem içi gerilme bileşenleri cinsinden oluşturmak için dayanım parametrelerini ayarlar.
+
+Bu bileşenlere Strength Factor Components araç çubuğu üzerinden şu şekilde erişilebilir:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Bu araç çubuğu, ana pencerenin sağ veya sol kenarına sürüklenerek dikey yönlü hale getirilebilir.
+
+Ana pencerenin üst veya alt kenarına sürüklenerek yeniden yatay yönlü hale getirilebilir.
+
+Contours araç çubuğundaki düğmeyi seçmek, Strength Factor Components araç çubuğunu etkinleştirir.
+
+![Figure from page 275](/images/page-275-img-26.png)
+
+Düzlem içi kayma ve normal gerilmeleri hesaplamak için, ızgara düzlemindeki her noktadaki gerilme durumu yeniden yönlendirilerek ızgara düzlemine paralel en büyük kayma gerilmesi ile ızgara düzlemine dik gerilme belirlenir.
+
+![Figure from page 276](/images/page-276-img-2.png)
+
+Elastik analizde en büyük düzlem içi kayma ve normal gerilmeler, ızgara düzlemiyle aynı yönelimdeki bir fay, çatlak takımı veya tabaka düzlemi üzerinde aşırı gerilme nedeniyle oluşan kayma miktarını tahmin etmek için Mohr-Coulomb dayanım ölçütüyle birlikte kullanılabilir. Bu parametreler yönelime bağlı olduğundan, ölçüt anizotrop kaya kütlesi stabilitesini temsil eder.
+
+Buna karşılık, doğrusal olmayan analizde gerilmeler, sünme kullanılmadıkça dayanımı hiçbir zaman aşamaz. Sünme kullanılan bu son durumda, viskoz sünme gerilme durumlarının yenilme ölçütünün üzerine çıkmasına izin verebilir ve bu da statik dengenin bulunmadığını gösterir. Bu nedenle doğrusal olmayan analizde genellikle doğrudan modelin öngördüğü doğrusal olmayan birim şekil değiştirme miktarı veya birim şekil değiştirme hızı dikkate alınır
+
+Mohr-Coulomb in DD planes Fault-Gouge in DD planes Backfill-Hyperbolic in DD planes
+
+![Figure from page 277](/images/page-277-img-1.png)
+
+Mohr-Coulomb ölçütü, kayma dayanımını kayma gerilmesi ve normal gerilme cinsinden şu şekilde tanımlar:
+
+#### Mohr-Coulomb
+
+![Figure from page 277](/images/page-277-img-4.png)
+
+Tension cutoff, UCS ve Cohesion gerilme biriminde (MPa veya psi) belirtilir.
+
+Sürtünme açısı derece cinsinden belirtilir.
+
+Standard Deviation, tip yönünde ölçülen yenilme ölçütündeki belirsizliği belirtir (gerilme biriminde, MPa veya psi, belirtilir).
+
+Acc Dam – birikmiş hasarı çizer. Bkz. Accumulated Damage
+
+Apply – kontur grafiğini yeniden oluşturur.
+
+İlgili konular:
+
+Plot > Strength Factor > Probability N-distribution Plot > Strength Factor > SF-ip - Stress/Strength Plot > Strength Factors > SF-ub - Stress/Strength Plot > Strength Factors > dTip - Excess Stress Plot > Strength Factors > dTub - Excess Stress Plot > Strength Factors > Rockmass Strength Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.2.2 Birikmiş hasar
+
+Birikmiş hasarı çizer.
+
+Bu bileşene Strength Factor Components araç çubuğu üzerinden şu şekilde erişilebilir:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Bu araç çubuğu, ana pencerenin sağ veya sol kenarına sürüklenerek dikey yönlü hale getirilebilir.
+
+Ana pencerenin üst veya alt kenarına sürüklenerek yeniden yatay yönlü hale getirilebilir.
+
+Contours araç çubuğundaki düğmeyi seçmek, Strength Factor Components araç çubuğunu etkinleştirir.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Acc etkinleştirilmediğinde, gerilme aşımı, yenilme olasılığı, dayanım faktörü ve RCF geçerli gerilme değerleri için çizilir.
+
+Acc etkinleştirildiğinde, hasar model yükleme geçmişi boyunca 1. adımdan geçerli adıma kadar izlenir; dolayısıyla gerilme aşımı, yenilme olasılığı, dayanım faktörü veya RCF için en kötü durum çizilir.
+
+Bu, elastik gerilme analizi sonuçlarının, bir plastisite modelindeki birikmiş birim şekil değiştirmeye benzer biçimde kullanılmasına olanak tanır.
+
+Hasar izleme, aşağıdaki 5 durum için ayrı ayrı yapılır:
+
+1. Kaya kütlesi yenilmesi (Excess S1 Stress, Probability, Strength Factor) 2. Düzlem içi kayma yenilmesi (Excess Shear Stress, Probability, Strength Factor) 3. Ub düzlemi kayma yenilmesi (Excess Shear Stress, Probability, Strength Factor)
+
+4. Düzlem içi duvar gerilmesi aşımı (Excess Stress, RCF)
+
+5. Ub düzlemi duvar gerilmesi aşımı (Excess Stress, RCF)
+
+İlk akmanın gerçekleştiği adım (MStep 1st Yield) ile en büyük gerilme aşımının gerçekleştiği adımın (MStep Max Yield) izlendiğini ve bunların yörünge etiketleri olarak görüntülenebileceğini unutmayın.
+
+### 5.3.6.2.3 Düzlem içi kayma gerilmesi aşımı
+
+Düzlem içi kayma dayanımını çizer.
+
+Bu bileşenlere Strength Factor Components araç çubuğu üzerinden şu şekilde erişilebilir:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Bu araç çubuğu, ana pencerenin sağ veya sol kenarına sürüklenerek dikey yönlü hale getirilebilir.
+
+Ana pencerenin üst veya alt kenarına sürüklenerek yeniden yatay yönlü hale getirilebilir.
+
+Contours araç çubuğundaki düğmeyi seçmek, Strength Factor Components araç çubuğunu etkinleştirir.
+
+![Figure from page 279](/images/page-279-img-10.png)
+
+Düzlem içi kayma ve normal gerilmeleri hesaplamak için, ızgara düzlemindeki her noktadaki gerilme durumu yeniden yönlendirilerek ızgara düzlemine paralel en büyük kayma gerilmesi ile ızgara düzlemine dik gerilme belirlenir.
+
+![Figure from page 229](/images/page-229-img-14.png)
+
+Elastik analizde en büyük düzlem içi kayma ve normal gerilmeler, aşırı gerilme nedeniyle oluşan kayma miktarını tahmin etmek için Mohr-Coulomb dayanım ölçütüyle birlikte kullanılabilir
+
+#### Plot > Strength Factors > In-plane Parameters
+
+ızgara düzlemiyle aynı yönelimdeki bir fay, çatlak takımı veya tabaka düzlemi üzerinde oluşan kayma miktarını tahmin eder. Bu parametreler yönelime bağlı olduğundan, ölçüt anizotrop kaya kütlesi stabilitesini temsil eder.
+
+Buna karşılık, doğrusal olmayan analizde gerilmeler, sünme kullanılmadıkça dayanımı hiçbir zaman aşamaz. Sünme kullanılan bu son durumda, viskoz sünme gerilme durumlarının yenilme ölçütünün üzerine çıkmasına izin verebilir ve bu da statik dengenin bulunmadığını gösterir. Bu nedenle doğrusal olmayan analizde genellikle doğrudan modelin öngördüğü doğrusal olmayan birim şekil değiştirme miktarı veya birim şekil değiştirme hızı dikkate alınır
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes
+
+Burada, yenilmeye giden gerilme yolunun tip değerinin sınırlama kaybı olmadan artırılarak gerçekleştiği varsayılır.
+
+#### Mohr-Coulomb
+
+![Figure from page 280](/images/page-280-img-6.png)
+
+SF-ip Strength/Stress   şu şekilde belirlenebilir: [ Cohesion + sip tan(j) ] / tip SF-ip Stress/Strength   şu şekilde belirlenebilir: tip / [ Cohesion + sip tan(j) ] dTip Excess   şu şekilde belirlenebilir: Dtip = tip - [ Cohesion + sip tan(j) ]
+
+NTip Probability   şu şekilde belirlenebilir: N(Dtip /std)
+
+Dayanım parametreleri şu komutla ayarlanır:
+
+Plot > Strength Factors > In-plane Parameters
+
+İlgili konular:
+
+Plot > Stress > Tip - In-plane Shear Plot > Stress > Sip - In-plane Normal Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTub Excess
+
+Plot > Strength Factors > NSub Probability
+
+### 5.3.6.2.4 Düzlem içi duvar gerilmesi aşımı
+
+Düzlem içi duvar gerilmesi dayanımını çizer. Bu bileşenlere Strength Factor Components araç çubuğu üzerinden şu şekilde erişilebilir:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Bu araç çubuğu, ana pencerenin sağ veya sol kenarına sürüklenerek dikey yönlü hale getirilebilir.
+
+Ana pencerenin üst veya alt kenarına sürüklenerek yeniden yatay yönlü hale getirilebilir.
+
+Contours araç çubuğundaki düğmeyi seçmek, Strength Factor Components araç çubuğunu etkinleştirir.
+
+![Figure from page 279](/images/page-279-img-10.png)
+
+Düzlem içi duvar gerilmesini hesaplamak için, ızgara düzlemindeki her noktadaki gerilme durumu yeniden yönlendirilerek ızgara düzlemine paralel en büyük ve en küçük teğetsel gerilme belirlenir.
+
+Izgara düzlemine dik yönlendirilmiş sanal dairesel bir kazı için en büyük duvar gerilmesi bu durumda [ 3 s1i - s3i ] olarak belirlenebilir.
+
+sip değerinin ızgara düzlemine dik ve çizgi ızgaranın doğrultusuna paralel olarak yönlendirildiğini unutmayın. Ayrıca sip, s1i ve s3i değerlerinin birbirine dik olduğunu unutmayın.
+
+![Figure from page 219](/images/page-219-img-2.png)
+
+- Eğim yönü (dip direction), y ekseninden saat yönünde pozitif olarak ölçülür.
+
+- Düzlemin eğimi (dip), yataydan (yani eğim yönünden) aşağı doğru pozitif olarak ölçülür.
+
+- Normalin dalımı (plunge), yataydan aşağı doğru pozitif (yani yukarı doğru negatif) olarak ölçülür.
+
+dSip Excess   şu şekilde belirlenebilir: Dsip = [ 3 s1i - s3i ] - UCS
+
+RCFip   şu şekilde belirlenebilir: RCFip = [ 3 s1i - s3i ]/UCS
+
+Dayanım parametreleri şu komutla ayarlanır:
+
+Plot > Strength Factors > In-plane Parameters
+
+İlgili konular:
+
+Plot > Stress > Tip - In-plane Shear Plot > Stress > Sip - In-plane Normal Plot > Stress > S1i - In-plane Maximum Plot > Stress > S3i - In-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTub Excess Plot > Strength Factors > dSub Excess Plot > Strength Factors > NSub Probability
+
+### 5.3.6.2.6 NTip normal olasılık
+
+Düzlem içi kayma dayanımını çizer. Bu bileşenlere Strength Factor Components araç çubuğu üzerinden şu şekilde erişilebilir:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Bu araç çubuğu, ana pencerenin sağ veya sol kenarına sürüklenerek dikey yönlü hale getirilebilir.
+
+Ana pencerenin üst veya alt kenarına sürüklenerek yeniden yatay yönlü hale getirilebilir.
+
+Contours araç çubuğundaki düğmeyi seçmek, Strength Factor Components araç çubuğunu etkinleştirir.
+
+![Figure from page 279](/images/page-279-img-10.png)
+
+Düzlem içi kayma ve normal gerilmeleri hesaplamak için, ızgara düzlemindeki her noktadaki gerilme durumu yeniden yönlendirilerek ızgara düzlemine paralel en büyük kayma gerilmesi ile ızgara düzlemine dik gerilme belirlenir.
+
+![Figure from page 283](/images/page-283-img-2.png)
+
+Elastik analizde en büyük düzlem içi kayma ve normal gerilmeler, aşırı gerilme nedeniyle oluşan kayma miktarını tahmin etmek için Mohr-Coulomb dayanım ölçütüyle birlikte kullanılabilir
+
+#### Plot > Strength Factors > In-plane Parameters
+
+ızgara düzlemiyle aynı yönelimdeki bir fay, çatlak takımı veya tabaka düzlemi üzerinde oluşan kayma miktarını tahmin eder. Bu parametreler yönelime bağlı olduğundan, ölçüt anizotrop kaya kütlesi stabilitesini temsil eder.
+
+Buna karşılık, doğrusal olmayan analizde gerilmeler, sünme kullanılmadıkça dayanımı hiçbir zaman aşamaz. Sünme kullanılan bu son durumda, viskoz sünme gerilme durumlarının yenilme ölçütünün üzerine çıkmasına izin verebilir ve bu da statik dengenin bulunmadığını gösterir. Bu nedenle doğrusal olmayan analizde genellikle doğrudan modelin öngördüğü doğrusal olmayan birim şekil değiştirme miktarı veya birim şekil değiştirme hızı dikkate alınır
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes
+
+Burada, yenilmeye giden gerilme yolunun tip değerinin sınırlama kaybı olmadan artırılarak gerçekleştiği varsayılır.
+
+#### Mohr-Coulomb
+
+![Figure from page 280](/images/page-280-img-6.png)
+
+SF-ip Strength/Stress   şu şekilde belirlenebilir: [ Cohesion + sip tan(j) ] / tip SF-ip Stress/Strength   şu şekilde belirlenebilir: tip / [ Cohesion + sip tan(j) ] dTip Excess   şu şekilde belirlenebilir: Dtip = tip - [ Cohesion + sip tan(j) ]
+
+NTip Probability   şu şekilde belirlenebilir: N(Dtip /std)
+
+Dayanım parametreleri şu komutla ayarlanır:
+
+Plot > Strength Factors > In-plane Parameters
+
+İlgili konular:
+
+Plot > Stress > Tip - In-plane Shear Plot > Stress > Sip - In-plane Normal Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTub Excess
+
+Plot > Strength Factors > NSub Probability
+
+## 5.3.6.3 UB düzlemi parametreleri
+
+5.3.6.3.1  Yaygın düzlem parametreleri
+
+Dayanım faktörü kontur grafiklerini yaygın düzlem gerilme bileşenleri cinsinden oluşturmak için dayanım parametrelerini ayarlar.
+
+Bu bileşenlere Strength Factor Components araç çubuğu üzerinden şu şekilde erişilebilir:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Bu araç çubuğu, ana pencerenin sağ veya sol kenarına sürüklenerek dikey yönlü hale getirilebilir.
+
+Ana pencerenin üst veya alt kenarına sürüklenerek yeniden yatay yönlü hale getirilebilir.
+
+Contours araç çubuğundaki düğmeyi seçmek, Strength Factor Components araç çubuğunu etkinleştirir.
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+Yaygın düzlem kayma ve normal gerilmelerini hesaplamak için, ızgara düzlemindeki her noktadaki gerilme durumu yeniden yönlendirilerek yaygın kayma düzlemine paralel en büyük kayma gerilmesi ile yaygın kayma düzlemine dik gerilme belirlenir.
+
+![Figure from page 285](/images/page-285-img-10.png)
+
+Elastik analizde en büyük yaygın düzlem kayma ve normal gerilmeleri, belirtilen yönelimdeki bir fay, çatlak takımı veya tabaka düzlemi üzerinde aşırı gerilme nedeniyle oluşan kayma miktarını tahmin etmek için Mohr-Coulomb dayanım ölçütüyle birlikte kullanılabilir. Bu parametreler yönelime bağlı olduğundan, ölçüt anizotrop kaya kütlesi stabilitesini temsil eder.
+
+Buna karşılık, doğrusal olmayan analizde gerilmeler, sünme kullanılmadıkça dayanımı hiçbir zaman aşamaz. Sünme kullanılan bu son durumda, viskoz sünme gerilme durumlarının yenilme ölçütünün üzerine çıkmasına izin verebilir ve bu da statik dengenin bulunmadığını gösterir. Bu nedenle doğrusal olmayan analizde genellikle doğrudan modelin öngördüğü doğrusal olmayan birim şekil değiştirme miktarı veya birim şekil değiştirme hızı dikkate alınır
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes
+
+![Figure from page 286](/images/page-286-img-1.png)
+
+Cohesion ve Friction Angle: Mohr-Coulomb ölçütü, dayanımı asal gerilmeler cinsinden şu şekilde tanımlar:
+
+#### Mohr-Coulomb
+
+![Figure from page 286](/images/page-286-img-4.png)
+
+Tension cutoff, UCS ve Cohesion gerilme biriminde (MPa veya psi) belirtilir. Sürtünme açısı derece cinsinden belirtilir.
+
+Standard Deviation, tip yönünde ölçülen yenilme ölçütündeki belirsizliği belirtir (gerilme biriminde, MPa veya psi, belirtilir).
+
+Dip of plane – yaygın düzlemin eğimini (derece cinsinden) belirtir. Normalin eğimi, bu değerdeki değişiklikleri yansıtacak şekilde otomatik olarak ayarlanır.
+
+Dip Direction – yaygın düzlemin eğim yönünü (derece cinsinden) belirtir.
+
+Dip of Normal – yaygın düzleme dik normalin eğimini (derece cinsinden) belirtir. Düzlemin eğimi, bu değerdeki değişiklikleri yansıtacak şekilde otomatik olarak ayarlanır.
+
+Grid Normal – yaygın düzlemi, o anda seçili ızgara düzlemine paralel olarak ayarlar. Bu durumda tüm düzlem içi sonuçlar yaygın düzlem sonuçlarıyla aynı olur.
+
+Acc Dam – birikmiş hasarı çizer. Bkz. Accumulated Damage
+
+Plot UB DIsks – UB düzleminin yöneliminin gösterildiği düzlemsel kontur grafiği veya disklerin görüntülenmesini açar/kapatır.
+
+Scaled Size – UB diskinin boyutunu büyüklüğe göre ölçekler.
+
+UB DIsk Radius – UB disklerinin yarıçapını belirtir.
+
+Apply – kontur grafiğini yeniden oluşturur.
+
+UB#2 & UB#3 – yaygın düzlem #2 ve/veya #3 için dayanım parametrelerini etkinleştirir. İşaretlendiğinde, tüm dayanım parametreleri için etkin tüm yaygın düzlemler arasındaki
+
+en küçük değer sunulur ( Plot > Strength Factor > Probability N-distribution, Plot > Strength Factors > SF-ub - Stress/Strength ve Plot > Strength Factors > dTub - Excess Stress). En küçük dayanıma sahip yaygın düzlemi belirlemek için Plot > Strength Factors > UB# with minimum strength komutunu çizebilir veya bir dayanım parametresi grafiğine sol tıklayabilirsiniz.
+
+İlgili konular:
+
+Plot > Strength Factor > Probability N-distribution Plot > Strength Factors > SF-ub - Stress/Strength Plot > Strength Factor > SF-ip - Stress/Strength Plot > Strength Factors > dTub - Excess Stress Plot > Strength Factors > dTip - Excess Stress Plot > Strength Factors > UB# with minimum strength Plot > Strength Factors > Rockmass Strength Parameters
+
+Plot > Strength Factors > In-plane Parameters
+
+### 5.3.6.3.2 Birikmiş hasar
+
+Birikmiş hasarı çizer. Bu bileşene Strength Factor Components araç çubuğu üzerinden şu şekilde erişilebilir:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Bu araç çubuğu, ana pencerenin sağ veya sol kenarına sürüklenerek dikey yönlü hale getirilebilir.
+
+Ana pencerenin üst veya alt kenarına sürüklenerek yeniden yatay yönlü hale getirilebilir.
+
+Contours araç çubuğundaki düğmeyi seçmek, Strength Factor Components araç çubuğunu etkinleştirir.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Acc etkinleştirilmediğinde, gerilme aşımı, yenilme olasılığı, dayanım faktörü ve RCF geçerli gerilme değerleri için çizilir.
+
+Acc etkinleştirildiğinde, hasar model yükleme geçmişi boyunca 1. adımdan geçerli adıma kadar izlenir; dolayısıyla gerilme aşımı, yenilme olasılığı, dayanım faktörü veya RCF için en kötü durum çizilir.
+
+Bu, elastik gerilme analizi sonuçlarının, bir plastisite modelindeki birikmiş birim şekil değiştirmeye benzer biçimde kullanılmasına olanak tanır.
+
+Hasar izleme, aşağıdaki 5 durum için ayrı ayrı yapılır:
+
+1. Kaya kütlesi yenilmesi (Excess S1 Stress, Probability, Strength Factor) 2. Düzlem içi kayma yenilmesi (Excess Shear Stress, Probability, Strength Factor) 3. Ub düzlemi kayma yenilmesi (Excess Shear Stress, Probability, Strength Factor)
+
+4. Düzlem içi duvar gerilmesi aşımı (Excess Stress, RCF)
+
+5. Ub düzlemi duvar gerilmesi aşımı (Excess Stress, RCF)
+
+İlk akmanın gerçekleştiği adım (MStep 1st Yield) ile en büyük gerilme aşımının gerçekleştiği adımın (MStep Max Yield) izlendiğini ve bunların yörünge etiketleri olarak görüntülenebileceğini unutmayın.
+
+- 5.3.6.3.3  Yaygın düzlem kayma gerilmesi aşımı
+
+Yaygın düzlem kayma dayanımını çizer. Bu bileşenlere Strength Factor Components araç çubuğu üzerinden şu şekilde erişilebilir:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Bu araç çubuğu, ana pencerenin sağ veya sol kenarına sürüklenerek dikey yönlü hale getirilebilir.
+
+Ana pencerenin üst veya alt kenarına sürüklenerek yeniden yatay yönlü hale getirilebilir.
+
+Contours araç çubuğundaki düğmeyi seçmek, Strength Factor Components araç çubuğunu etkinleştirir.
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+Yaygın düzlem kayma ve normal gerilmelerini hesaplamak için, ızgara düzlemindeki her noktadaki gerilme durumu yeniden yönlendirilerek yaygın kayma düzlemine paralel en büyük kayma gerilmesi ile yaygın kayma düzlemine dik gerilme belirlenir.
+
+![Figure from page 289](/images/page-289-img-2.png)
+
+Yaygın kayma düzleminin yönelimi şu komutla ayarlanır:
+
+#### Plot > Strength Factors > Ubiquitous Parameters
+
+Elastik analizde en büyük yaygın düzlem kayma ve normal gerilmeleri, belirtilen yönelimdeki bir fay, çatlak takımı veya tabaka düzlemi üzerinde aşırı gerilme nedeniyle oluşan kayma miktarını tahmin etmek için Mohr-Coulomb dayanım ölçütüyle birlikte kullanılabilir. Bu parametreler yönelime bağlı olduğundan, ölçüt anizotrop kaya kütlesi stabilitesini temsil eder.
+
+Buna karşılık, doğrusal olmayan analizde gerilmeler, sünme kullanılmadıkça dayanımı hiçbir zaman aşamaz. Sünme kullanılan bu son durumda, viskoz sünme gerilme durumlarının yenilme ölçütünün üzerine çıkmasına izin verebilir ve bu da statik dengenin bulunmadığını gösterir. Bu nedenle doğrusal olmayan analizde genellikle doğrudan modelin öngördüğü doğrusal olmayan birim şekil değiştirme miktarı veya birim şekil değiştirme hızı dikkate alınır
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes
+
+Burada, yenilmeye giden gerilme yolunun tub değerinin sınırlama kaybı olmadan artırılarak gerçekleştiği varsayılır.
+
+#### Mohr-Coulomb
+
+![Figure from page 286](/images/page-286-img-4.png)
+
+SF-ub Strength/Stress   şu şekilde belirlenebilir: [ Cohesion + sub tan(j) ] / tub SF-ub Stress/Strength   şu şekilde belirlenebilir: tub / [ Cohesion + sub tan(j) ] dTub Excess   şu şekilde belirlenebilir: Dtub = tub - [ Cohesion + sub tan(j) ] NTub Probability   şu şekilde belirlenebilir: N(Dtub /std)
+
+Dayanım parametreleri şu komutla ayarlanır:
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+İlgili konular:
+
+Plot > Stress > Tub - Ubiquitous-plane Shear Plot > Stress > Sub - Ubiquitous-plane Normal Plot > Stress > S1u - Ubiquitous-plane Maximum Plot > Stress > S3u - Ubiquitous-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTip Excess Plot > Strength Factors > dSip Excess Plot > Strength Factors > NTip Probability
+
+UB#2 & UB#3 – yaygın düzlem #2 ve/veya #3 için dayanım parametrelerini etkinleştirir. İşaretlendiğinde, tüm dayanım parametreleri için etkin tüm yaygın düzlemler arasındaki en küçük değer sunulur ( Plot > Strength Factor > Probability N-distribution, Plot > Strength Factors > SF-ub - Stress/Strength ve
+
+Plot > Strength Factors > dTub - Excess Stress). En küçük dayanıma sahip yaygın düzlemi belirlemek için Plot > Strength Factors > UB# with minimum strength komutunu çizebilir veya bir dayanım parametresi grafiğine sol tıklayabilirsiniz.
+
+### 5.3.6.3.4 Yaygın düzlem duvar gerilmesi aşımı
+
+Ub düzlemi duvar gerilmesi dayanımını çizer.
+
+Bu bileşenlere Strength Factor Components araç çubuğu üzerinden şu şekilde erişilebilir:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Bu araç çubuğu, ana pencerenin sağ veya sol kenarına sürüklenerek dikey yönlü hale getirilebilir.
+
+Ana pencerenin üst veya alt kenarına sürüklenerek yeniden yatay yönlü hale getirilebilir.
+
+Contours araç çubuğundaki düğmeyi seçmek, Strength Factor Components araç çubuğunu etkinleştirir.
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+Ub düzlemi duvar gerilmesini hesaplamak için, ızgara düzlemindeki her noktadaki gerilme durumu yeniden yönlendirilerek ub düzlemine paralel en büyük ve en küçük teğetsel gerilme belirlenir.
+
+Ub düzlemine dik yönlendirilmiş sanal dairesel bir kazı için en büyük duvar gerilmesi bu durumda [ 3 s1u - s3u ] olarak belirlenebilir.
+
+sub değerinin ub düzlemine dik olarak yönlendirildiğini unutmayın. Ayrıca sub, s1 ve s3u değerlerinin birbirine dik olduğunu unutmayın.
+
+![Figure from page 291](/images/page-291-img-13.png)
+
+- Eğim yönü (dip direction), y ekseninden saat yönünde pozitif olarak ölçülür.
+
+- Düzlemin eğimi (dip), yataydan (yani eğim yönünden) aşağı doğru pozitif olarak ölçülür.
+
+- Normalin dalımı (plunge), yataydan aşağı doğru pozitif (yani yukarı doğru negatif) olarak ölçülür.
+
+dSub Excess   şu şekilde belirlenebilir: Dsub = [ 3 s1u - s3u ] - UCS
+
+RCFub   şu şekilde belirlenebilir: RCFub = [ 3 s1u - s3u ]/UCS
+
+Yaygın kayma düzleminin yönelimi şu komutla ayarlanır:
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+İlgili konular:
+
+Plot > Stress > Tub - Ubiquitous-plane Shear Plot > Stress > Sub - Ubiquitous-plane Normal Plot > Stress > S1u - Ubiquitous-plane Maximum Plot > Stress > S3u - Ubiquitous-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTip Excess Plot > Strength Factors > dSip Excess Plot > Strength Factors > NTip Probability
+
+### 5.3.6.3.6 NTub normal olasılık
+
+Yaygın düzlem kayma dayanımını çizer. Bu bileşenlere Strength Factor Components araç çubuğu üzerinden şu şekilde erişilebilir:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Bu araç çubuğu, ana pencerenin sağ veya sol kenarına sürüklenerek dikey yönlü hale getirilebilir.
+
+Ana pencerenin üst veya alt kenarına sürüklenerek yeniden yatay yönlü hale getirilebilir.
+
+Contours araç çubuğundaki düğmeyi seçmek, Strength Factor Components araç çubuğunu etkinleştirir.
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+Yaygın düzlem kayma ve normal gerilmelerini hesaplamak için, ızgara düzlemindeki her noktadaki gerilme durumu yeniden yönlendirilerek yaygın kayma düzlemine paralel en büyük kayma gerilmesi ile yaygın kayma düzlemine dik gerilme belirlenir.
+
+![Figure from page 289](/images/page-289-img-2.png)
+
+Yaygın kayma düzleminin yönelimi şu komutla ayarlanır:
+
+#### Plot > Strength Factors > Ubiquitous Parameters
+
+Elastik analizde en büyük yaygın düzlem kayma ve normal gerilmeleri, belirtilen yönelimdeki bir fay, çatlak takımı veya tabaka düzlemi üzerinde aşırı gerilme nedeniyle oluşan kayma miktarını tahmin etmek için Mohr-Coulomb dayanım ölçütüyle birlikte kullanılabilir. Bu parametreler yönelime bağlı olduğundan, ölçüt anizotrop kaya kütlesi stabilitesini temsil eder.
+
+Buna karşılık, doğrusal olmayan analizde gerilmeler, sünme kullanılmadıkça dayanımı hiçbir zaman aşamaz. Sünme kullanılan bu son durumda, viskoz sünme gerilme durumlarının yenilme ölçütünün üzerine çıkmasına izin verebilir ve bu da statik dengenin bulunmadığını gösterir. Bu nedenle doğrusal olmayan analizde genellikle doğrudan modelin öngördüğü doğrusal olmayan birim şekil değiştirme miktarı veya birim şekil değiştirme hızı dikkate alınır
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes
+
+Burada, yenilmeye giden gerilme yolunun tub değerinin sınırlama kaybı olmadan artırılarak gerçekleştiği varsayılır.
+
+#### Mohr-Coulomb
+
+![Figure from page 286](/images/page-286-img-4.png)
+
+SF-ub Strength/Stress   şu şekilde belirlenebilir: [ Cohesion + sub tan(j) ] / tub SF-ub Stress/Strength   şu şekilde belirlenebilir: tub / [ Cohesion + sub tan(j) ] dTub Excess   şu şekilde belirlenebilir: Dtub = tub - [ Cohesion + sub tan(j) ] NTub Probability   şu şekilde belirlenebilir: N(Dtub /std)
+
+Dayanım parametreleri şu komutla ayarlanır:
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+İlgili konular:
+
+Plot > Stress > Tub - Ubiquitous-plane Shear Plot > Stress > Sub - Ubiquitous-plane Normal Plot > Stress > S1u - Ubiquitous-plane Maximum Plot > Stress > S3u - Ubiquitous-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTip Excess Plot > Strength Factors > dSip Excess Plot > Strength Factors > NTip Probability
+
+UB#2 & UB#3 – yaygın düzlem #2 ve/veya #3 için dayanım parametrelerini etkinleştirir. İşaretlendiğinde, tüm dayanım parametreleri için etkin tüm yaygın düzlemler arasındaki en küçük değer sunulur ( Plot > Strength Factor > Probability N-distribution, Plot > Strength Factors > SF-ub - Stress/Strength ve
+
+Plot > Strength Factors > dTub - Excess Stress). En küçük dayanıma sahip yaygın düzlemi belirlemek için Plot > Strength Factors > UB# with minimum strength komutunu çizebilir veya bir dayanım parametresi grafiğine sol tıklayabilirsiniz.

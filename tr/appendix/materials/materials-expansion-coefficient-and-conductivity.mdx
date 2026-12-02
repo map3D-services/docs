@@ -1,0 +1,35 @@
+---
+title: "Malzemeler > Genleşme katsayısı ve iletkenlik"
+---
+
+Map3D Thermal-Fluid Flow, gerilme analiziyle eşleşik daimi durum ısı/sıvı akışını eş zamanlı çözmek için kullanılabilir. Program, kullanıcının yalnızca sıcaklık/yük yüksekliği sınır koşullarını belirtmesi yeterli olacak şekilde ayarlanmıştır; ardından eşleşik termal/sıvı akışı gerilme problemi eş zamanlı olarak çözülür. Bu özellik, ısıtma veya soğutma etkilerinin ve zeminlerin drenajlı veya drenajsız tepkisinin simülasyonu için yararlıdır.
+
+Daimi durum termal/sıvı akışı problemi, üç boyutlu Laplace denklemine göre çözülür. Bu, bir genleşme katsayısı A aracılığıyla gerilme analiziyle doğrudan eşleştirilir; burada sıcaklık değişimi veya sıvı basıncı değişimi (arka plan değerinden) başlangıç gerilmelerini oluşturur
+
+s° = _A_ D _T_
+
+Gerilmeler, başlangıç gerilmeleri s° olmadan veya bunlarla birlikte sunulabilir.
+
+Plot > Stress > Value > Seff Effective Stress
+
+Plot > Stress > Value > Stotal Total Stress
+
+Sıvı akışı problemlerinde, doygun ortamlar için genleşme katsayısı bire (pozitif bir) eşitlenmelidir
+
+_A_ = 1
+
+Termal problemlerde genleşme katsayısı, aşağıdaki ifadeyle verilen negatif bir nicelik olarak belirtilmelidir
+
+_A_ = -a _E_ /(1-2n)
+
+Burada a, _E_ ve n sırasıyla termal genleşme katsayısını (yani doğrusal genleşmeyi), Young modülünü (kaya kütlesi ölçeği - deformasyon) ve Poisson oranını temsil eder.
+
+İletkenlik _C_ değerinin de belirtilmesi gerekir. Bu parametre, gradyanı _q_ x akısıyla şu şekilde ilişkilendirir
+
+_q_ x = - _C_ ¶ _T_ /¶ _x_
+
+_C_ için önerilen birim J/(m s 8C)'dir.
+
+Çeşitli akış parametreleri şu komutla çizilebilir
+
+Plot > Flow

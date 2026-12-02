@@ -1,0 +1,469 @@
+---
+title: "Toplu üretim örneği"
+---
+
+Sayısallaştırılmış maden planlarını kullanarak model oluşturmayı göstermek için basit bir VRM toplu üretim geometrisi oluşturalım.
+
+Yardımcı çizgiler; kazılar, kontaklar, yapılar gibi yeraltı unsurlarının ayrıntılı konumlarını tanımlamak için kullanılır. Bir Map3D modeli normalde bu yardımcı çizgi verilerinin üzerine oluşturulur.
+
+Maden planları daha önce Map3D ile
+
+#### CAD > Digitizer Setup
+
+veya başka bir CAD programı ile sayısallaştırılmıştır. Bu planlar aşağıdaki biçimlerden biriyle kaydedilebilir:
+
+Point dosya biçimi, ".PNT" uzantılı evrensel bir ASCII veri dosyasıdır. Bu biçim, ham yardımcı çizgi verilerini diğer CAD yazılımlarıyla paylaşmak için kullanışlıdır.
+
+AutoCAD-DXF biçimi, ".DXF" uzantılı, yaygın kullanılan bir çizim değişim dosyasıdır. Bu biçim, yardımcı çizgi verilerini diğer CAD yazılımlarıyla paylaşmak için kullanışlıdır.
+
+Temiz bir başlangıç yapmak istediğimizden aşağıdaki komutu seçeceğiz:
+
+#### File > New (Model)
+
+Başlamadan önce, herhangi bir düğmenin üzerine gelindiğinde o düğmenin işlevini belirten bir ipucu görüntülendiğini unutmayın. Ayrıca herhangi bir öğeye sağ tıklayarak o işlev hakkında ayrıntılı yardım alabilirsiniz.
+
+#### Sayısallaştırılmış maden planlarını içe aktarma
+
+Önce sayısallaştırılmış maden planlarını içeren bir dosya açılmalıdır. Bu işlem şu komutla yapılır:
+
+#### File > Open (Construction Lines)
+
+Bu örnekte yardımcı çizgiler DXF biçiminde kaydedildiğinden, "Files of Type" ayarını *.dxf olarak değiştirin.
+
+"BULK.dxf" dosyası Map3D kurulumuyla birlikte gelir ve içe aktarmaya hazır olmalıdır.
+
+![Figure from page 102](/images/page-102-img-12.png)
+
+Erişim galerilerinin ölçüleri yaklaşık 5 m genişlik ve 5 m yüksekliktir; seviyeler arasındaki mesafe 25 m'dir.
+
+#### Görünümü yeniden konumlandırma
+
+Blok oluşturma sırasında veya başka herhangi bir zamanda, görselleştirmeyi kolaylaştırmak için geometriyi yeniden konumlandırabilirsiniz (kaydırma, döndürme veya yakınlaştırma). Bu işlem çeşitli yollarla kolayca yapılabilir (bkz. Modeli Döndürme ve Modeli Kaydırma). Döndürmenin en kolay yolu, imleci ekran üzerinde sürüklerken farenin sol düğmesini basılı tutmaktır. Kaydırma, farenin sağ düğmesi basılı tutularak yapılır. Her iki fare düğmesi basılı tutularak model yakınlaştırılabilir veya uzaklaştırılabilir.
+
+Görünümü, yardımcı çizgiler kolayca görülecek şekilde konumlandırın.
+
+#### Taban tarafı erişim galerilerini ve kesme galerilerini oluşturma
+
+Bu varlıkları oluşturmak için kullanılabilecek çok sayıda yöntem vardır. Bu öğreticide birkaç farklı teknik gösterilecektir.
+
+#### Blokları tek tek oluşturma
+
+En basit (ancak en çok zaman alan) yaklaşım, 8 köşeli blokları tek tek oluşturmaktır.
+
+![Figure from page 103](/images/page-103-img-10.png)
+
+İlk bloğu oluşturmak için CAD > Build > FFLoop komutunu kullanın. Bu işlev, CAD araç çubuğundan şu şekilde seçilebilir (CAD araç çubuğu görünmüyorsa Tools > CAD Toolbar ile etkinleştirin):
+
+CAD araç çubuğundan CAD > Build öğesini seçin
+
+Oluşturma işlevlerinin alt menüsü görüntülenir
+
+Şimdi şunu seçin:
+
+#### CAD > Build > FFLoop
+
+Yardımcı çizgilere yakalama yapmak istediğimizden yakalama modunu ayarlamamız gerekir. Bu, CAD > Snap > Nearest Edge komutuyla yapılır. Bu işlev Build Entity araç çubuğundan seçilebilir
+
+![Figure from page 104](/images/page-104-img-2.png)
+
+En yakın kenara yakalamayı etkinleştirmek için şunu seçin:
+
+#### CAD > Snap > Nearest Edge
+
+(Bu işlem yalnızca en yakın kenar yakalama düğmesi henüz vurgulanmamışsa gereklidir).
+
+Bu modda, artı imlecinin kesişim noktasında bir seçim kutusu görüntülenir.
+
+**Bu kenar üzerindeki en yakın nokta seçilir**
+
+İmlecin geçerli konumunun koordinatları durum çubuğunda gösterilse de, seçim kutusu bir yardımcı çizginin köşesinin üzerindeyse o köşe seçilir; aksi durumda seçim kutusunun altındaki yardımcı çizginin kenarı üzerindeki en yakın nokta seçilir. Her iki durumda da 3 koordinat değerinin (x, y ve z) tümü benzersiz olarak belirlenir.
+
+FFLoop oluşturma yordamının durum çubuğunda bloğun ilk köşesini girmenizi istediğini göreceksiniz
+
+Input: Select Point 1
+
+![Figure from page 105](/images/page-105-img-1.png)
+
+İmleci hareket ettirerek 1 numaralı noktayı bulun. Fare sol düğmesine bir kez tıklayarak bu noktayı seçin.
+
+Şimdi bloğun bir sonraki köşesi istenir
+
+#### Input: Select Point 2
+
+İmleci hareket ettirdikçe, ekranın sol alt köşesinde yalnızca imlecin geçerli konumunun değil, aynı zamanda geçerli noktanın son seçilen noktadan farkının da (yani 1. noktadan 2. noktaya ofset vektörünün) gösterildiğini göreceksiniz. 2 numaralı noktayı seçin. Bu seçim işlemini 3 ve 4 numaralı noktalar için de tekrarlayın.
+
+Bir noktayı yanlış konumda seçerseniz, geri alma düğmesini kullanarak bu seçimi geri alın
+
+CAD > Build > Undo Point ve ardından yeniden deneyin.
+
+Son olarak ilk noktayı (yani 1 numaralı noktayı) yeniden seçin.
+
+İlk nokta yeniden seçildiğinde bloğun tabanı tamamen oluşturulmuş olur. Şu ileti görüntülenir:
+
+Loop complete: Start next loop.
+
+Bloğu tamamlamak için kalan 4 noktayı, ilk 4 köşeye bir ofset ekleyerek oluşturacağız. Bu yöntemi kullanmak için Build Entity araç çubuğundan ofset işlevini seçin
+
+#### CAD > Build > Extrude/Offset Remaining
+
+Ofset vektörü şu şekilde istenir
+
+![Figure from page 106](/images/page-106-img-1.png)
+
+Ofseti şu şekilde girin:
+
+X-offset > 0 Y-offset > 0 Z-offset > 5
+
+5, 6, 7 ve 8 numaralı noktalar, ofset değerleri sırasıyla 1, 2, 3 ve 4 numaralı noktaların koordinatlarına eklenerek oluşturulur.
+
+![Figure from page 106](/images/page-106-img-5.png)
+
+Blok oluşturma tamamlandığında, blok özelliklerini girmeniz otomatik olarak istenir ( CAD > Build > FFLoop)
+
+![Figure from page 80](/images/page-80-img-3.png)
+
+Şunları girin:
+
+Block Name: Intersection Element Type: Fictitious Force Block Colour: 1
+
+Bu kesişim bloğu 1. üretim adımında kazılmalıdır. Bu, Mining Step 1: 0 belirtilerek gösterilir.
+
+Artık işimiz bitti ve düğmesine basarak bu bloğu Build edebiliriz.
+
+düğmesi.
+
+![Figure from page 108](/images/page-108-img-1.png)
+
+Yukarıdaki FFLoop oluşturma yöntemi tekrarlanarak seviyenin tamamı bir dizi blok olarak oluşturulabilir.
+
+#### Karmaşık blokları oluşturma
+
+Şimdi daha karmaşık şekilli blokları oluşturalım.
+
+![Figure from page 108](/images/page-108-img-5.png)
+
+Bu işlem yukarıda anlatılan FFLoop oluşturma tekniğiyle yapılabilir; ancak bu kez taban planı olarak 14 noktanın tümünü seçeceğiz. 14 numaralı nokta seçildikten sonra bloğun tabanını tamamlamak için 1 numaralı noktayı yeniden seçmelisiniz. Şu ileti görüntülenir:
+
+#### Loop complete: Start next loop.
+
+Bloğu tamamlamak için, daha önce olduğu gibi Build Entity araç çubuğundan ofset işlevini seçin.
+
+#### CAD > Build > Extrude/Offset Remaining
+
+Bu oluşturma yöntemi, taban planının tamamını kaplayan tek ve sürekli bir blok oluşturur. İsterseniz 1-2-3-4-5-6-9-10-13-14-1 nokta dizisini kullanarak tavan tarafı galerisini tek bir blok olarak, ardından 13-10-11-12 ve 9-6-7-8 dizilerini kullanarak kesme galerilerini ayrı bloklar olarak oluşturabilirsiniz. Kesme galerileri tavan tarafı galerisinden farklı bir üretim adımında açılacaksa bu ikinci yöntem tercih edilmelidir.
+
+Şimdi aynı yöntemi kullanarak alt seviyedeki erişim galerilerini oluşturun.
+
+#### VRM panolarını oluşturma
+
+Artık VRM panoları oluşturulabilir. Bunlar, 8 köşeli FFLoop blokları kullanılarak oluşturulacaktır.
+
+![Figure from page 109](/images/page-109-img-9.png)
+
+Oluşturmaya başlamak için şunu seçin:
+
+#### CAD > Build > FFLoop
+
+Daha önce oluşturulmuş blokların köşelerine yakalama yapmak istediğimizden yakalama modunu CAD > Snap > Nearest Corner olarak ayarlamamız gerekir. Bu işlev Build Entity araç çubuğundan seçilebilir
+
+![Figure from page 109](/images/page-109-img-14.png)
+
+En yakın köşeye yakalamayı etkinleştirmek için şunu seçin:
+
+#### CAD > Snap > Nearest Corner
+
+(Bu işlem yalnızca en yakın köşe yakalama düğmesi henüz vurgulanmamışsa gereklidir).
+
+![Figure from page 109](/images/page-109-img-19.png)
+
+Köşe yakalama modunda, artı imlecinin kesişim noktasında bir seçim kutusu görüntülenir. Seçim kutusunun altındaki varlık veya yardımcı çizgi üzerindeki en yakın köşe seçilir (yakalanır); böylece 3 koordinat değerinin (x, y ve z) tümü benzersiz olarak belirlenir.
+
+Burada kenar yakalama modunu da kullanabilirdik:
+
+#### CAD > Snap > Nearest Edge
+
+Çünkü köşe seçim kutusunun içinde kaldığı sürece blokların köşeleri zaten seçilecektir. Ancak köşe yakalamayı kullanmak, yalnızca köşeler seçileceğinden seçimimizde daha rahat davranmamıza olanak tanır.
+
+İlk 4 noktayı aşağıda gösterildiği gibi seçin. Taban planı döngüsünü tamamlamak için 1 numaralı noktayı yeniden seçmeyi unutmayın.
+
+![Figure from page 110](/images/page-110-img-7.png)
+
+5 ila 8 numaralı noktaları seçmek için modeli, aşağıdan yukarı bakacak şekilde döndürmemiz gerekir. Bu işlem, farenin sol düğmesi basılı tutulurken fare imlecini ekranda yukarı doğru sürükleyerek kolayca yapılır.
+
+5 ila 8 numaralı noktaları aşağıda gösterildiği gibi seçin. Üst plan döngüsünü tamamlamak için 5 numaralı noktayı yeniden seçmeyi unutmayın.
+
+![Figure from page 111](/images/page-111-img-2.png)
+
+Daha önce olduğu gibi şu ileti görüntülenir:
+
+Loop complete: Start next loop.
+
+Bloğu tamamlamak için Build Entity araç çubuğundan build düğmesini seçin
+
+![Figure from page 109](/images/page-109-img-14.png)
+
+Blok oluşturma tamamlandığında, blok özelliklerini girmeniz otomatik olarak istenir ( CAD > Build > FFLoop)
+
+![Figure from page 112](/images/page-112-img-1.png)
+
+Şunları girin:
+
+Block Name: VRM Panel Element Type: Fictitious Force Block Colour: 4
+
+Bu bloğu 1. adımda üretilmemiş, 2. adımda kazılmış olarak bırakacağız. Bu, şu şekilde belirtilir:
+
+Mining Step 1: (bu alanı boş bırakın) Mining Step 2: 0
+
+Artık işimiz bitti ve bu bloğu Build edebiliriz. Komşu pano da aynı yöntemle oluşturulabilir ve nihai geometri elde edilir.
+
+![Figure from page 113](/images/page-113-img-1.png)
+
+#### Geometriyi kaydetme
+
+Bu aşamada taban tarafı erişim galerilerini ve iki VRM panosunu oluşturmuş olduk. Devam etmeden önce modeli şu ana kadar oluşturulduğu hâliyle kaydetmek iyi bir fikirdir. Bunun için şunu seçin:
+
+File > Save Model As
+
+Modeli "VRM.INP" adıyla kaydedelim.
+
+#### Izgara düzlemlerini oluşturma
+
+Şimdi sonuçların nerede hesaplanmasını istediğimize karar vermeliyiz. Bu örnekte, iki VRM panosu arasında kalan topuktaki gerilmeyle ilgileniyoruz. Bu nedenle topuğun orta yüksekliğinden geçen yatay bir ızgara düzlemi tanımlayacağız.
+
+Yakalama ızgarası işlevini kullanacağız. Bu ayar şimdi veya ızgara düzlemi oluşturma işlevi başlatıldıktan sonra yapılabilir. Şimdi ayarlamak için CAD araç çubuğundan ilgili düğmeyi seçin
+
+Serbest çizim yapacağımızdan yakalama ızgarasını ayarlamamız gerekir. Bu, CAD > Snap > Rectangular Grid Snap komutuyla yapılır. Bu işlev Snap araç çubuğundan seçilebilir
+
+Yakalama ızgarasını etkinleştirmek için şunu seçin:
+
+#### CAD > Snap > Rectangular Grid Snap
+
+(Bu işlem yalnızca ızgara yakalama düğmesi henüz vurgulanmamışsa gereklidir).
+
+İmlecin geçerli konumunun koordinatları durum çubuğunda gösterilir. İmleci hareket ettirdikçe x ve y değerlerinin değiştiğini, ancak z değerinin değişmediğini fark edeceksiniz. Geçerli z değerini ayarlamak için CAD > Snap > Cursor/Grid Setup öğesine tıklayın; aşağıdaki iletişim kutusu görüntülenir:
+
+![Figure from page 78](/images/page-78-img-1.png)
+
+Bu konumu Pick işlevini kullanarak grafik olarak seçelim.
+
+Yakalama tabanını VRM panolarının orta yüksekliğine yerleştirmek istediğimizden yakalama modunu çizginin orta noktasına ayarlayın
+
+#### CAD > Snap > Midpoint of Line
+
+Devam etmeden önce, ya CAD > Snap > Midpoint of Line menü öğesinin işaretli olduğunu doğrulayarak ya da orta nokta yakalama düğmesinin vurgulanmış olduğunu görerek doğru yakalama modunun ayarlandığından emin olmalısınız.
+
+Cursor/Snap Base Origin noktasını VRM panosunun dikey kenarı üzerinde seçin.
+
+![Figure from page 115](/images/page-115-img-1.png)
+
+Bu kenarın orta yüksekliğindeki nokta seçilir. z değeri şu şekilde okunmalıdır:
+
+Z Origin: 1012.5
+
+Daha kolay nokta seçimi için ayrıca şunu da ayarlamalıyız:
+
+Snap Spacing: 10
+
+İmleç artı işareti x-y düzleminde hareket etmiyorsa şu düğmeyi seçin:
+
+düğmesi.
+
+Izgara düzlemini oluşturmaya başlamadan önce geometriyi plan görünümüne yeniden yönlendirmeliyiz. Bu işlem şu komutla yapılabilir:
+
+#### View > View XY Plane
+
+Şimdi ızgara düzlemini oluşturalım.
+
+![Figure from page 116](/images/page-116-img-1.png)
+
+Bu düzlem 4 köşeli olarak oluşturulacaktır. Bu düzlemi oluşturmak için ızgara oluşturma menü işlevini seçin
+
+#### CAD > Build > Grid Plane
+
+Bu işlev CAD araç çubuğundan da şu şekilde seçilebilir:
+
+CAD araç çubuğundan CAD > Build öğesini seçin
+
+Oluşturma işlevlerinin alt menüsü görüntülenir
+
+Şimdi şunu seçin:
+
+![Figure from page 116](/images/page-116-img-10.png)
+
+#### CAD > Build > Grid Plane
+
+Serbest çizim yapacağımızdan CAD > Snap > Rectangular Grid Snap seçeneğinin etkin olduğundan emin olmalıyız. Bu işlev Build Entity araç çubuğundan seçilebilir
+
+![Figure from page 91](/images/page-91-img-14.png)
+
+Yakalama ızgarasını etkinleştirmek için şunu seçin:
+
+#### CAD > Snap > Rectangular Grid Snap
+
+(Bu işlem yalnızca ızgara yakalama düğmesi henüz vurgulanmamışsa gereklidir).
+
+Izgara düzlemi oluşturma yordamının, düzlemin ilk köşesini girmenizi istediğini göreceksiniz
+
+Input: Select Point 1
+
+Düzlemin dört köşesini seçin.
+
+**3**
+
+![Figure from page 117](/images/page-117-img-2.png)
+
+4. nokta seçildiğinde, ızgara düzlemi özelliklerini belirtmeniz otomatik olarak istenir (
+
+![Figure from page 116](/images/page-116-img-10.png)
+
+#### CAD > Build > Grid Plane).
+
+![Figure from page 117](/images/page-117-img-6.png)
+
+Izgara düzlemi için açıklayıcı bir Name girin, Grid Type değerinin Active olduğundan emin olun ve Fixed Grid Spacing kutusunun işaretini kaldırılmış olarak bırakın.
+
+#### Ana kaya kütlesi için malzeme özelliklerini belirleme
+
+Şimdi ana malzemenin özelliklerini belirlememiz gerekir. Bunlar, malzeme özellikleri işlevi kullanılarak girilir
+
+#### CAD > Properties > Material Properties
+
+Bu öğe seçildiğinde, malzeme özelliklerinin düzenlenmesiyle ilgili öğelerin bulunduğu bir alt menü açılır. 1 numaralı malzemenin tanım gereği ana malzeme olduğuna dikkat edin. Diğer malzeme numaraları; cevher, fay kili, dolgu gibi alternatif malzeme bölgelerini tanımlamak için kullanılır. Kullanıcıdan önce düzenlenecek malzeme numarasını girmesi istenir. Önce ana malzemenin özelliklerini tanımlayalım
+
+![Figure from page 118](/images/page-118-img-3.png)
+
+Şunları girin:
+
+Material Name: Sandstone Host Material # : 1 Young's (deformation) Modulus: 60000 MPa Poisson's Ratio: 0.25
+
+Viscous Moduli sıfır olarak ayarlanabilir; çünkü bunlar yalnızca doğrusal olmayan analizde sünme davranışını simüle etmek için kullanılır.
+
+Burada Mohr-Coulomb ölçütünü kullanmak istiyoruz. Bunun için şunları ayarlayın:
+
+Material Type: Mohr-Coulomb UCS: 60 MPa
+
+Kohezyon parametresi bu durumda kullanılmaz; dolayısıyla sıfır olarak ayarlanabilir.
+
+Friction Angle: 30°
+
+Dilatasyon açısı bu durumda kullanılmaz; dolayısıyla sıfır olarak ayarlanabilir.
+
+Üretim öncesi gerilme durumu artık belirtilebilir
+
+CAD > Properties > Material Properties > Stress State
+
+![Figure from page 119](/images/page-119-img-1.png)
+
+Bu model için uygun uzak alan gerilme durumu şöyledir:
+
+sa constant:  30 MPa sb constant:  20 MPa sc constant:  20 MPa
+
+Gerilmenin derinlikle değişimini sıfır olarak ayarlayacağız
+
+Dsa variation:  -0.027 MPa/m Dsb variation:  -0.013 MPa/m Dsc variation:  -0.013 MPa/m
+
+Ayrıca gerilme yönelimleri (yönelim ve dalım) sıfır olarak ayarlanmalıdır; böylece sa ve sb yatay, sc ise düşey olarak tanımlanmış olur.
+
+Derinlikle değişimi
+
+s + Ds ( _z_ - _Datum_ )
+
+şeklinde tanımlamak için Datum 1000 metre olarak ayarlanabilir.
+
+Bu şekilde tanımlandığında, sa gerilmesi z = 1000 m derinliğinde 30 MPa'a eşittir ve derinliğin her metresi için 0.027 MPa oranında artar.
+
+#### Kontrol parametrelerini belirleme
+
+Şimdi modelin ayrıklaştırılmasını ve çözümünü kontrol edecek parametreleri belirlememiz gerekir. Bunlar, kontrol parametreleri işlevi kullanılarak girilir
+
+#### CAD > Properties > Control Parameters
+
+Bu öğe seçildiğinde, kontrol parametreleriyle ilgili öğelerin bulunduğu bir iletişim kutusu açılır
+
+![Figure from page 120](/images/page-120-img-5.png)
+
+Şunları girin:
+
+Job Title: VRM Mining
+
+Stress Tolerance, Element Length ve Grid Spacing dışındaki tüm parametreler varsayılan değerlerinde bırakılabilir.
+
+Stress Tolerance: 0.03 MPa
+
+uzak alan gerilme durumunun yaklaşık %0.1'i olarak ayarlanmalıdır. Bu, çözüm sırasında yüzey gerilmelerinin 0.03 MPa sayısal doğrulukla hesaplanmasını sağlar.
+
+#### Element Length: 10
+
+galeri yüksekliğinin iki katına veya topuk genişliğinin iki katına eşit olarak ayarlanmalıdır. Bu parametre, dar damarların veya topukların bulunduğu konumlarda kullanılacak en küçük sınır elemanı boyutunu kontrol etmek için kullanılır. Bu, iyi koşullandırılmış, kolay çözülebilir bir problemin oluşturulmasını sağlar.
+
+#### Grid Spacing: 2
+
+topuk genişliğinin yaklaşık yarısı olarak ayarlanmalıdır. Bu parametre, ızgara düzleminin modele yakın geçtiği veya modeli kestiği konumlarda kullanılacak en küçük sınır elemanı boyutunu ve ızgara düzlemindeki en küçük aralığı kontrol etmek için kullanılır. Model yüzeylerine bu aralığın yarısı kadar yakınlığa kadar doğru sonuçlar elde edilebilir. Bu parametre ayrıca, düzgün konturlar oluşturmak için topuk içinde yeterli sayıda gerilme noktasının hesaplanmasını sağlar.
+
+Izgara aralığı için daha büyük bir değer seçebilirsiniz. Bu, daha küçük bir problem boyutu ve dolayısıyla daha kısa çalışma süreleri sağlar. Ancak daha büyük sınır elemanlarıyla sonuçlar, özellikle model yüzeylerinin yakınında, daha az doğru olur; ayrıca daha geniş ızgara aralığında düzgün konturlar oluşturulamaz.
+
+Ayrıklaştırma ve kümeleme parametreleri için önerilen değerler aşağıdaki gibidir:
+
+%10-20 hata için _DON_ =0.5, _DOL_ = _DOC_ =1, _DOE_ = _DOG_ =2
+
+%5-10 hata için _DON_ =0.5, _DOL_ = _DOC_ =2, _DOE_ = _DOG_ =4 &lt; %5 hata için _DON_ =1.0, _DOL_ =DOC=4, _DOE_ = _DOG_ =8
+
+Daha yüksek doğruluğun gerektiği problemler dışında tüm problemler için kaba analiz sonuçları önerilir. Bu ayarda gerilme tahminlerinde %10-20 sayısal hata beklenebilir. Ayrıntılı analiz sonuçları için kullanılan ayarlar %5-10 sayısal hata sağlar. Yüksek doğruluklu sonuçlar için kullanılan ayarlar %5'ten az sayısal hata sağlar. Bu parametreler için daha yüksek doğruluk ayarları belirleyebilirsiniz; ancak bu, daha büyük bir problem boyutuna ve dolayısıyla daha uzun çalışma sürelerine yol açar.
+
+#### Map3D analizini çalıştırma
+
+Bu aşamada modelin oluşturulması tamamlanmıştır ve analize başlamaya hazırız. Map3D Fault-Slip kullanıyorsanız bu problem için elastik bir çözüm elde edersiniz. Map3D NonLinear kullanıyorsanız tam bir doğrusal olmayan analiz yapılır.
+
+Analiz ana menüden çalıştırılır.
+
+![Figure from page 100](/images/page-100-img-6.png)
+
+Analizin tamamını şunu seçerek çalıştırabilirsiniz:
+
+#### BEM Analysis
+
+Burada bunu aşamalar hâlinde yapacağız. Bu nedenle önce şunu seçin:
+
+#### Discretization
+
+Son kaydetmeden bu yana modelde herhangi bir değişiklik yaptıysanız, bu değişiklikleri kaydetmeniz istenir.
+
+Intersections ve Discretization analizleri tamamlandığında şunu seçin:
+
+#### Analysis > Graphics
+
+Grafik modundayken ayrıklaştırılmış görünüm seçeneğini seçmelisiniz
+
+#### View > Render > Discretize
+
+Bu, blok yüzeylerinin sınır elemanlarına nasıl ayrıklaştırıldığını görmenizi sağlar. Tek tek elemanları görebilmek için ana hatların açık olması gerekir
+
+#### View > Render > Block Outlines
+
+Izgaranın nasıl ayrıklaştırıldığını görmek için (Contour araç çubuğu görünmüyorsa Tools > CAD Toolbar ile etkinleştirin), contour araç çubuğundan şunu seçmelisiniz:
+
+#### Plot > Grid Selection > Grid #1
+
+Ayrıklaştırma analizi, sınır elemanlarının ve ızgara noktalarının istenen yoğunluğuna ulaşılana kadar ızgara aralığı, ayrıklaştırma ve kümeleme parametreleri için farklı değerler belirtilerek istenildiği kadar tekrarlanabilir.
+
+Sonuçtan memnun kaldığınızda, ana menüden
+
+#### Analysis
+
+öğesini, ardından
+
+#### BEM Analysis
+
+öğesini seçerek BEM analizine (matris oluşturma ve çözüm) geçebilirsiniz.
+
+Analiz tamamlandığında şunu seçin:
+
+#### Analysis > Graphics
+
+Grafik modundayken istediğiniz herhangi bir parametrenin konturunu çizebilirsiniz. Örneğin en büyük asal gerilme konturlarını görüntülemek için şunu seçin:
+
+#### Plot > Stress > S1 Major Principal Stress
+
+Bu, ızgara düzleminde bir kontur grafiği oluşturur.
+
+Sonuçların yorumlanması burada ele alınmayacaktır.

@@ -1,0 +1,107 @@
+---
+title: "Dosya > DXF model dosya biçimi"
+---
+
+DXF biçimi, uzantısı ".DXF" olan bir AutoCAD çizim değişim dosyasıdır.
+
+Bu biçim, model verilerini diğer CAD yazılımlarıyla paylaşmak için kullanışlıdır.
+
+#### Üç boyutlu blok türü AutoCAD varlıkları
+
+Map3D ile uyumlu veri üretmenin en güvenilir yöntemi, üç boyutlu AutoCAD varlıklarını kullanmaktır. Bu tür varlıklar, Map3D 3D FF bloklarıyla aynı yapıda olan bloklar oluşturur ve bu nedenle doğrudan Map3D'ye aktarılabilir. Her üç boyutlu varlık kapalı bir blok tanımladığından, bu komut kullanıldığında tüm yüzeylerin kapalı olması garanti edilir. Bu tür nesneleri AutoCAD içinde üretmenin aşağıda açıklanan birçok yolu vardır.
+
+#### 3DMESH
+
+![Figure from page 527](/images/page-527-img-13.png)
+
+Üç boyutlu AutoCAD varlıklarını tanımlamak için önerilen yöntem, AutoCAD THICKNESS ve WIDTH değerleri sıfıra eşitlenmiş olarak 3DMESH komutunu kullanmaktır. Bu 3DMESH'ler, M ve N için istenen herhangi bir değerle tanımlanabilir. N değeri 3 veya 4 olarak ayarlanırsa, bu varlıklar Map3D'ye blok olarak aktarılır. Bu yaklaşım en genel olanıdır, ancak galerinin hem tabanının hem de tavanının uzunluğu boyunca yerleşiminin tanımlanması gerektiğinden belirtilmesi en karmaşık olanıdır.
+
+#### WIDTH ve THICKNESS ile PLINE, POLYLINE veya ELLIPSE
+
+![Figure from page 528](/images/page-528-img-1.png)
+
+Düzenli dikdörtgen kesitli ve tekdüze yükseklikli bir galeri veya üretim panosu oluşturmanın en basit tekniği, AutoCAD PLINE komutunu kullanmaktır. Önce galeri için bir AutoCAD UCS (kullanıcı koordinat sistemi) tanımlanır, ardından AutoCAD PLINE komutuyla galerinin taban kotundaki eksen çizgisi tanımlanır. Galerinin genişliği daha sonra AutoCAD PEDIT komutuyla belirtilir. Sabit bir genişlik veya her köşede değişen bir genişlik belirtilebilir. Galerinin AutoCAD COLOUR (Map3D blok numarası) ve AutoCAD THICKNESS (galeri yüksekliği) değerleri, AutoCAD CHANGE PROPERTIES komutuyla belirtilir. Belirtilen AutoCAD WIDTH ve THICKNESS değerleriyle galeri oluşturmak için AutoCAD POLYLINE ve ELLIPSE komutları da kullanılabilir.
+
+#### Yalnızca THICKNESS ile PLINE, POLYLINE veya SOLID
+
+![Figure from page 528](/images/page-528-img-4.png)
+
+Dikdörtgen kesitli galeri veya üretim panolarını tanımlamanın bir başka basit yöntemi, AutoCAD THICKNESS (galeri yüksekliği) belirtilerek ve AutoCAD WIDTH sıfıra eşitlenerek AutoCAD PLINE, POLYLINE veya SOLID komutlarından birini kullanmaktır (bkz. Figure 32). Bu yaklaşım PLINE'a göre daha genel olmakla birlikte, galerinin taban planının uzunluğu boyunca tanımlanması gerektiğinden belirtilmesi de daha karmaşıktır. AutoCAD PLINE veya POLYLINE komutlarından biri kullanılırsa, 3 veya 4 doğru parçasından oluşan kapalı bir döngü oluşturulmalıdır.
+
+#### Diğer üç boyutlu AutoCAD varlıkları
+
+AutoCAD; küre, simit (torus), kutu, koni gibi çeşitli üç boyutlu nesneleri üretmek için rutinler sağlar. İstenirse bunların tümü kullanılabilir. Yarım küre ve koni gibi şekillerin açık uçlarını kapatmak kullanıcının sorumluluğundadır.
+
+#### İki boyutlu plaka türü AutoCAD varlıkları
+
+Map3D ile uyumlu veriler iki boyutlu AutoCAD varlıkları cinsinden de belirtilebilir. Tüm yüzeylerin kapalı olması artık garanti edilmediğinden bu teknik, yukarıda açıklanan yöntemler kadar güvenilir değildir. Kullanıcı kazıları, kenarları boyunca birleşmesi ve kazıyı sürekli bir yüzey kabuğuyla tamamen sarması gereken (hepsine aynı AutoCAD renk numarası atanmış) bir dizi yüzey plakasıyla tanımlamalıdır. Bu yüzeyler, Map3D yüzey plakalarıyla aynı yapıdadır. Kullanıcı bir yüzey parçasını atlayıp kazı yüzeyinde delik oluşturabileceğinden, bu yöntem kullanıldığında tüm yüzeylerin kapalı olması garanti edilmez. Kullanıcı, tüm yüzeylerin kusursuz biçimde kapanması için tüm plakaları dikkatle yerleştirmelidir.
+
+#### Yalnızca THICKNESS ile LINE, PLINE, 3DPOLY, POLYLINE ve ELLIPSE
+
+![Figure from page 529](/images/page-529-img-3.png)
+
+Bu varlıklar iki boyutlu plakaları tanımlamak için kullanılabilir. Önce plaka için bir AutoCAD UCS (kullanıcı koordinat sistemi) tanımlanır, ardından plakanın kenarı AutoCAD LINE, PLINE, 3DPOLY, POLYLINE veya ELLIPSE komutlarından biriyle tanımlanır. AutoCAD COLOUR (Map3D blok numarası) ve AutoCAD THICKNESS (plaka genişliği), AutoCAD CHANGE PROPERTIES komutuyla belirtilir. AutoCAD WIDTH değeri sıfıra eşitlenmelidir.
+
+#### Yalnızca WIDTH ile LINE, PLINE, 3DPOLY, POLYLINE ve ELLIPSE
+
+![Figure from page 529](/images/page-529-img-6.png)
+
+Bu varlıklar kullanılarak plakanın eksen çizgisi, AutoCAD LINE, PLINE, 3DPOLY, POLYLINE veya ELLIPSE komutlarından biriyle tanımlanır. Genişlik daha sonra AutoCAD PEDIT komutuyla belirtilir. Sabit bir genişlik veya her köşede değişen bir genişlik belirtilebilir. AutoCAD THICKNESS değeri sıfıra eşitlenmelidir.
+
+#### 3DFACE, POLYLINE veya LWPOLYLINE
+
+![Figure from page 529](/images/page-529-img-9.png)
+
+İki boyutlu yüzeyler AutoCAD 3DFACE komutuyla da oluşturulabilir. Bu yöntem daha geneldir, ancak AutoCAD 3DFACE'in tüm köşelerinin belirtilmesi gerektiğinden daha karmaşıktır.
+
+#### 3DMESH
+
+![Figure from page 530](/images/page-530-img-4.png)
+
+Karmaşık iki boyutlu yüzeyler, N değeri 4'ten büyük 3DMESH türleri kullanılarak oluşturulabilir (örneğin Rulesurf, Tabsurf, Revsurf vb.). Bu şekiller için DXF dönüştürme rutini, kazı yüzeyini tanımlamak üzere bir dizi 3DFACE oluşturur. Bu yüzeyler, Map3D yüzey plakalarıyla aynı yapıdadır. Yapının düzenli doğası nedeniyle, bu durumlarda yüzeyin kapalı olmasını sağlamak oldukça kolaydır.
+
+#### Desteklenmeyen AutoCAD varlıkları
+
+Desteklenmeyen bazı AutoCAD varlıkları vardır; yani Map3D, bunları AutoCAD içinde göründükleri şekilde yeniden oluşturmak üzere tasarlanmamıştır. Bu varlıklar arasında CIRCLE, ARC ve DOUGHNUT varlıkları bulunur. Bu varlıklar Map3D'nin gelecekteki güncellemelerinde desteklenebilir. Çoğu şeklin, AutoCAD ELLIPSE komutu veya 3DMESH komutu kullanılarak alternatif yollarla üretilebileceğini unutmayın.
+
+#### AutoCAD DXF EXTENDED ENTITY DATA
+
+DXF EXTENDED ENTITY DATA (EED), DXF belirtiminin bir parçasıdır. EED, her DXF ENTITY'yi özel veri öznitelikleriyle etiketlemenize olanak tanır. Aşağıda Map3D tarafından desteklenen EED'lerin bir listesi verilmiştir.
+
+Çoğu CAD sistemi, bu EED'leri DXF dosyanıza eklemenize izin verir. Örneğin Deswik bunlara "öznitelik" adını verir; dolayısıyla Deswik içinden artık Map3D blok adları, renkleri ve üretim sırası belirtimi dahil Map3D geometrileri oluşturabilirsiniz:
+
+- Her bloğu DXF-POLYLINE/POLYFACEMESH kullanarak dışa aktarın - bu, Deswik varsayılanıdır.
+
+- DXF-3DFACE kullanmamanız önerilir.
+
+- Deswik'te öznitelikler, DXF'e AutoCAD Extended Entity Data olarak aktarılır.
+
+- Öznitelik adları (öznitelik adlarında büyük/küçük harf ayrımı yapılmaz) şu şekilde tanımlanır: `o` MAP3D_BLOCKNAME - bloğun adı (varsayılan boştur).
+
+   - MAP3D_BLOCKCOLOR veya MAP3D_BLOCKCOLOUR - Map3D renk numarası (varsayılan, Deswik'te tanımlı renk numarasıdır).
+
+   - MAP3D_BLOCKTYPE - FF için 1, DD için 2, etkin olmayan FF için 98, etkin olmayan DD için 99, ızgara düzlemi için 0 (varsayılan, FF için 1'dir).
+
+   - MAP3D_MSTEP# - #, üretim adımı numarasıdır (varsayılan, 1. adımda kazılmaktır).
+
+   - Ø Örneğin 2. üretim adımında kazı yapmak için MAP3D_MSTEP2 adında bir öznitelik oluşturun, ardından öznitelik değeri olarak 0 (kazı) belirtin.
+
+   - Ø Örneğin 3. üretim adımında dolgu yapmak için MAP3D_MSTEP3 adında bir öznitelik oluşturun, ardından öznitelik değeri olarak 4 belirtin (dolguyu temsil eden malzeme numarasıdır).
+
+   - MAP3D_BLOCKNUMBER - benzersiz blok tanımlayıcı numarası (varsayılan, her DXF-POLYLINE/POLYFACEMESH veya her DXF-3DFACE için farklı bir benzersiz numaradır).
+
+- Öznitelik adlarında büyük/küçük harf ayrımı yapılmaz.
+
+- Tüm öznitelikler dize (grup kodu 1000), tam sayı (grup kodu 1070 veya 1071) veya gerçek sayı (grup kodu 1040) olarak tanımlanabilir.
+
+- Tüm öznitelikler isteğe bağlıdır - varsayılanlar yukarıda belirtildiği gibi sağlanır.
+
+- DXF-POLYLINE/POLYFACEMESH kullanıyorsanız, Map3D tarafından tanımlanan hiçbir öznitelik belirtilmese bile DXF başarıyla okunur.
+
+- Map3D, her DXF-POLYLINE/POLYFACEMESH'in ayrı bir blok olduğunu varsayar.
+
+- Birden fazla DXF-3DFACE kullanıyorsanız, Map3D bunları bloklar halinde gruplamakta zorlanabilir.
+
+- Bu sorunlar yalnızca bitişik blokların köşelerini paylaştığı ve aynı ada sahip olduğu durumlarda ortaya çıkar.
+
+- MAP3D_BLOCKNUMBER, ayrı bloklara ait DXF-3DFACE'leri belirlemek için kullanılabilir.

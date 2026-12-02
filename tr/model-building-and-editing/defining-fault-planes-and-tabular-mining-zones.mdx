@@ -1,0 +1,59 @@
+---
+title: "Fay düzlemlerini ve tabakalı üretim bölgelerini tanımlama"
+---
+
+![Figure from page 52](/images/page-52-img-7.png)
+
+Modeller, tek tek yüzey yamalarından oluşturulabilir. Bunlar, düzlemsel olması gerekmeyen 3 veya 4 kenarlı çokgenlerle tanımlanır. Köşeler saat yönünde veya saat yönünün tersine girilebilir. 3 kenarlı şekilleri ve kamaları tanımlamak için köşelerden herhangi biri tekrarlanabilir.
+
+#### CAD > Build > DD Loop
+
+Bu şekiller, Map3D'ye yerleşik CAD işlevleri kullanılarak oluşturulabilir veya diğer CAD paketlerinden aşağıdaki biçimlerden biriyle içe aktarılabilir:
+
+- AutoCAD-DXF biçimi. Bu, ".DXF" uzantılı yaygın bir çizim değişim dosyasıdır.
+
+- Point dosya biçimi, ".PNT" uzantılı evrensel bir ASCII veri dosyasıdır.
+
+![Figure from page 53](/images/page-53-img-1.png)
+
+Diğer analiz programlarından (izoparametrik sınır elemanı yöntemleri ile sonlu elemanlar ve sonlu farklar yöntemleri) farklı olarak, bu plakaların ortak köşe noktalarını paylaşması gerekmez. Boşluk bulunmadığı sürece kullanıcılar, kenarlarının ortasında alt bölümlemeler bulunan elemanlar tanımlamakta serbesttir.
+
+Fay düzlemleri ve tabakalı üretim, normal kazı türü modellerle aynı ilkeler kullanılarak oluşturulur. Bu özellikler diğer kazılar ve çoklu malzeme bölgeleriyle birlikte belirtilir ve Map3D'nin diğer tüm özellikleriyle aynı anda kullanılabilir.
+
+![Figure from page 53](/images/page-53-img-4.png)
+
+Fay düzlemleri ve tabakalı üretim bölgeleri, yer değiştirme süreksizliği elemanları kullanılarak tanımlanır. Bunlar yalnızca plaka tanımları cinsinden belirtilebilir. Plakanın dört köşesi, yer değiştirme süreksizliğinin uç noktalarını tanımlar. Map3D kenar kesişimlerini dahili olarak oluşturduğundan, yer değiştirme süreksizlikleri kazılarla herhangi bir konumda kesişebilir.
+
+Yukarıdaki bölümde olduğu gibi, fay düzlemleri tanımlanırken kesinlikle uyulması gereken tek husus, yüksek malzeme numaralarının düşük malzeme numaralarına göre öncelikli olduğu kuraldır. Bir fayın bir dayk ile kesişmesi gibi iki farklı özelliğin kesişimi ele alınırken, daha yüksek malzeme numarası atanan özellik diğerinin içinden devam eder.
+
+Doğrusal olmayan modelleme kullanılırken (ister fay kayması ister Map3D Non-Linear'daki genelleştirilmiş yenilme olsun) dikkate alınması gereken bir husus, uzak alan gerilmesinin dayanımı aşmamasıdır. Uzak alan gerilmeleri kaya kütlesi dayanımını aşarsa kaya kütlesinin kendisi duraysız olur. Bu durum bazı sünme problemlerinde kabul edilebilir olsa da genellikle kabul edilemez ve kararlı durum (yani sünmesiz) çözümler mümkün olmaz.
+
+![Figure from page 54](/images/page-54-img-4.png)
+
+Bu sınırlama faylar benzeştirilirken daha ciddidir. Herhangi bir fay, uzak alan gerilme durumuyla statik dengede (yani gerilmeler dayanıma eşit) veya buna çok yakın olabilir. Yüksek gerilme oranları altındaki zayıf faylar için asal gerilmelerin fay düzlemine neredeyse dik veya paralel yönelmesi gerekir; aksi takdirde fay duraysız olur ve herhangi bir üretim yapılmasa bile kayar. Kararlı durum (yani sünmesiz) çözümler mümkün olmadığından bu durum genellikle kabul edilemez.
+
+s1'in fay düzleminden J açısıyla yöneldiği durumda, faya etkiyen kayma gerilmesi ve normal gerilme şu şekilde verilir
+
+ts = ( s1 - s2 ) sin(J) cos(J)
+
+sn = s1 sin² (J) +  s2 cos² (J)
+
+bunlar kayma dayanımı bağıntısında yerine konulduğunda
+
+|ts| = Cohesion + sn tan(j)
+
+gerilme durumunun şunu sağlaması gerektiği bulunur
+
+|( s1 - s2 ) sin(J) cos(J)| = Cohesion + [ s1 sin² (J) +  s2 cos² (J) ] tan(j)
+
+Örneğin,
+
+s1 = 32 MPa s2 = 16 MPa Cohesion = 0 j = 10°
+
+için J, 11°'den küçük veya 69° ile 90° arasında olmalıdır.
+
+Şu değerlerle
+
+s1 = 60 MPa s2 = 16 MPa Cohesion = 0 j = 30°
+
+J, 15°'den küçük veya 45° ile 90° arasında olmalıdır.

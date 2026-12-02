@@ -1,0 +1,131 @@
+---
+title: "Görselleştirme (EVP dosyaları)"
+---
+
+Bu seçenek, EVP dosya biçimindeki (IMS sismik sistemlerinden gelen) nokta verilerinin görselleştirilmesini sağlar. Noktalar, çapı ve/veya rengi büyüklüğe göre değişen, ışık kaynağıyla gölgelendirilmiş küreler olarak görüntülenebilir ve yoğunluk vb. değerleri göstermek için bir düzlem üzerinde konturlanabilir.
+
+Map3D ayrıca metin biçimli dosyaların görselleştirilmesini de destekler.
+
+Her nokta, aşağıdakilerden oluşan bir dizi ile etiketlenebilir:
+
+- sayısal değerler (örn. renk, büyüklük, yönelim vb.)
+
+- metin iletileri
+
+- dosya adları (örn. grafik dosyaları, belgeler, elektronik tablolar vb.)
+
+Bir noktaya sol tıklandığında konum, büyüklük ve metin iletisi durum çubuğunda görüntülenir.
+
+Bir noktaya sağ tıklamak görselleştirme veritabanını etkinleştirir. Bu özellik, tenör, kaya kütlesi kalitesi gibi yararlı jeolojik bilgilerden oluşan bir veritabanını görüntülemek için kullanılabilir. Her nokta, aşağıdakilerden oluşan bir dizi ile etiketlenebilir:
+
+- sayısal değerler (örn. renk, büyüklük, yönelim vb.)
+
+- metin iletileri
+
+- dosya adları (örn. grafik dosyaları, belgeler, elektronik tablolar vb.)
+
+![Figure from page 464](/images/page-464-img-1.png)
+
+#### Olay dosyası
+
+Olay dosyası *.EVP dosya biçimindedir.
+
+EVP olay dosyaları IMS sismik sistemleri tarafından üretilir.
+
+Sismik veriler, aşağıdaki gibi bir dizi nokta olarak saklanır:
+
+**date time le x1 y1 z1 M  E Mp Ep Ms Es trigs... "text message" "file name"... date time le x2 y2 z2 M  E Mp Ep Ms Es trigs... "text message" "file name"... date time le x3 y3 z3 M  E Mp Ep Ms Es trigs... "text message" "file name"...**
+
+burada **xi yi zi** her noktanın koordinatlarını temsil eder,
+
+**M** sismik momenti, **E** yayılan enerjiyi, **trigs** ise tetikleyici sayısını temsil eder,
+
+**text message**, çift tırnak içine alınması gereken isteğe bağlı bir metin dizeleri serisini gösterir. **file name**, çift tırnak içine alınması gereken isteğe bağlı bir dosya adları serisini gösterir.
+
+- Metin iletisi ve dosya adı, sol fare düğmesiyle bir olay seçildiğinde ekranın altındaki durum çubuğunda görüntülenir.
+
+- Bunlar, sağ fare düğmesiyle bir olay seçilerek de düzenlenebilir.
+
+- Sağ fare düğmesiyle seçim yapmak, dosya adı bir uygulamayla ilişkilendirilmişse dosyanın görüntülenmesine de olanak tanır ("Bir dosyayı bir programla ilişkilendirme" konusunda Windows belgelerine bakın).
+
+#### Birden çok dosyayı tek bir veritabanında birleştirme
+
+Standart Windows "shift" veya "ctrl" tuşlarını basılı tutarak birden çok dosyayı aynı anda seçebilirsiniz.
+
+Bu dosyalar tek bir veritabanında birleştirilir.
+
+Bu sayede görselleştirme verilerinizin farklı bölümlerini ayrı dosyalarda tutabilir, ardından bunları kolayca tek bir veritabanında birleştirebilirsiniz.
+
+#### Büyüklük denklemi
+
+Çizilecek parametreyi tanımlar, örn. **(0.516*log10(M) + 0.344*log10(E) - 6.572**
+
+Açılır pencere en fazla 20 farklı denklemi saklamanıza olanak tanır. Bunlar Map3D oturumları arasında map3d.ini dosyasında saklanır.
+
+#### Çizim değişkenleri
+
+**E M** olay dosyasındaki veri alanları.
+
+#### Fonksiyonlar
+
+**sin() cos() tan()** sinüs, kosinüs ve tanjant trigonometrik fonksiyonları **asin() acos() atan()** ters trigonometrik fonksiyonlar **sqrt()** karekök fonksiyonu
+
+**log()** doğal logaritma fonksiyonu **log10()** 10 tabanlı logaritma fonksiyonu **abs()** mutlak değer **exp()** üstel fonksiyon (ters logaritma) **n() t(,)** normal ve t dağılımı **an() at(,)** ters normal ve ters t dağılımı
+
+#### Konum
+
+**x y z** ızgara noktasının koordinatı.
+
+#### İşleçler
+
+- **+ - * /** ^   toplama, çıkarma, çarpma, bölme ve üs alma işleçleri. Üs almanın önce, ardından çarpma ve bölmenin, en son da toplama ve çıkarmanın hesaplandığına dikkat edin.
+
+- **() [] &#123;&#125;** parantez türleri. Parantez çiftleri eşleşmelidir.
+
+- en büyük değer. Örneğin çizim denklemi f1 > 10 olarak belirtilirse, f1 ile 10 değerlerinden büyük olan çizilir.
+
+- **&lt;** en küçük değer. Örneğin çizim denklemi f1 &lt; 10 olarak belirtilirse, f1 ile 10 değerlerinden küçük olan çizilir.
+
+#### Filtreler
+
+**Start/End Time** – tarih/saat filtresinin alt ve üst sınırları. **Mag Min/Max** – büyüklük filtresinin alt ve üst sınırları. **Trig Min/Max** – tetikleyici sayısı filtresinin alt ve üst sınırları.
+
+**Polygon File** – çokgen filtresini içeren dosyanın adı. Bu dosya *.pnt dosya biçiminde olmalıdır. Bu dosyanın oluşturulmasına yardımcı olmak için **Plane** işlevi, UDCS'yi (kullanıcı tanımlı koordinat sistemi) en uygun düzleme ayarlamanıza olanak tanır.
+
+**Offset Z-/Z+** – çokgen filtresinden Z ofsetinin alt ve üst sınırları.
+
+#### Nokta çizim seçenekleri
+
+**Filled** – noktalar belirtilen renk, konturlanmış renk ve/veya gölgelendirme ile doldurulur. **Contoured Colours** – dolgu rengi, **Plot Equation** ile belirlenen büyüklüğe göre ayarlanır.
+
+- **Dark** – dolgu rengi, koyu ve zengin bir renk düzeni kullanılarak ışık kaynağıyla gölgelendirilmiş küreler gibi görünecek şekilde gölgelendirilir.
+
+- **Light** – dolgu rengi, parlak ve canlı bir renk düzeni kullanılarak ışık kaynağıyla gölgelendirilmiş küreler gibi görünecek şekilde gölgelendirilir.
+
+**Outlined** – noktalar belirtilen renkle veya konturlanmış renkle anahatlandırılır.
+
+**Contoured Outline** – noktalar, **Plot Equation** ile belirlenen büyüklüğe göre ayarlanan kontur renkleriyle çizilir.
+
+**Contour Plane** – kontur düzleminin görüntülenmesini etkinleştirir veya devre dışı bırakır (bkz. **Plane** ).
+
+**Fixed Radius** – noktalar, belirtilen **Radius:** parametresiyle küreler olarak çizilir.
+
+**Magnitude Scaled Radius** – noktalar, yarıçapı büyüklüğe (**Magnitude Equation** ile belirlenir) göre ölçeklenen küreler olarak çizilir; büyüklük kontur aralığının en küçük değerinden azsa küre, **Radius:** parametresiyle belirtilen Min yarıçapıyla çizilir. Büyüklük kontur aralığının en büyük değerini aşarsa vektör, **Radius:** parametresiyle belirtilen Max yarıçapıyla çizilir.
+
+#### Diğer
+
+- **Persist** – işaretlendiğinde, model yeniden yönlendirildiğinde, ötelendiğinde veya yakınlaştırıldığında noktalar her seferinde yeniden çizilir. Büyük modellerde bu işlem zaman alabileceğinden bu seçenek her zaman istenmeyebilir.
+
+**Translucent** - noktaları yarı saydam küreler olarak çizer.
+
+**Min Contour** - işareti kaldırıldığında, en küçük kontur aralığının altındaki konturlar çizilmez. Bu özellik, yalnızca kontur aralığının üst kısmının önemli olduğu durumlarda konturları görüntülemek için kullanışlıdır.
+
+**Max Contour** - işareti kaldırıldığında, en büyük kontur aralığının üzerindeki konturlar çizilmez. Bu
+
+özellik, yalnızca kontur aralığının alt kısmının önemli olduğu durumlarda konturları görüntülemek için kullanışlıdır. **Make Point** - yeni bir nokta ekler.
+
+**Plane** – kontur düzleminin ayarlanmasını sağlar.
+
+**Range** – yarıçap ölçekleme ve konturlama için en küçük, en büyük ve aralık değerlerini belirtir.
+
+Plot, çizimi yeniden oluşturur. Bu düğme, View Toolbar (Tools > View Toolbar Configure) veya Contour Toolbar (Tools > Contour Toolbar Configure) üzerine yerleştirilebilir.

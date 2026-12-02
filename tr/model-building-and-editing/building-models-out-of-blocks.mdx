@@ -1,0 +1,21 @@
+---
+title: "Bloklardan model oluşturma"
+---
+
+![Figure from page 45](/images/page-45-img-6.png)
+
+Birçok problemde, topuk, dayanak veya tavan bloğu koşulları gibi daha genel bir duraylılık değerlendirmesi yapıldığından kazı yüzeylerinin kesin şeklinin ayrıntıları önemli değildir. Her yüzeyin konumunu ve bağlantılarını tanımlamak çok zahmetli olduğundan, Map3D'de modeller üç boyutlu yapı bloklarından da oluşturulabilir.
+
+CAD > Build > Block
+
+CAD > Build > DD Loop CAD > Build > FF Loop
+
+#### CAD > Build > Tunnel
+
+Bu bloklar; üç boyutlu kazıların, alternatif malzeme bölgelerinin ve dolgu yapılmış bölgelerin oluşturulmasında kullanılır. Her biri 4 köşeli bir üst ve alt yüzey ile tanımlanırlar. Köşeler, üst ve alt yüzeyler birbiriyle hizalandığı sürece saat yönünde veya saat yönünün tersine girilebilir (yani 5. köşe 1. köşenin, 2. köşe ise 6. köşenin karşısında olmalıdır vb.). Kenarların paralel veya düzlemsel olması gerekmez ve 3 kenarlı şekilleri ve kamaları tanımlamak için köşelerden herhangi biri tekrarlanabilir.
+
+Bu bloklar, karmaşık kazı şekilleri veya cevher zonu sınırları oluşturmak üzere üst üste dizilebilir. Bloklar, ortak köşeleri paylaşarak veya kesişmeleri sayesinde birbirine bağlanır. Birden fazla bloğa ortak olan veya diğer bloklara nüfuz eden yüzeyler otomatik olarak kesilir ve silinir. Blok yapısının içinde kalan hacim; bir kazıyı, cevher zonunu, akma bölgesini, dolgu yapılmış bölgeleri vb. tanımlar.
+
+![Figure from page 46](/images/page-46-img-2.png)
+
+Bunu açıklamak için, 4 bloktan oluşturulmuş basit bir çekim noktası yapılandırmasını ele alalım. 1. blok üretim galerisini, 2. blok kesme galerisini, 3. blok çekim noktasını ve 4. blok üretim panosunu temsil eder. Map3D'deki ön işlemci bu bloklar arasındaki bağlantıları belirler, bunları keser ve komşu bloklara ortak olan yüzeyleri siler.

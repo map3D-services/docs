@@ -1,0 +1,69 @@
+---
+title: "Analiz > Seçenekler > Sürücü #"
+---
+
+Katsayı matrisi için geçici sürücüleri belirtir – Map3D BEM analizi sırasında.
+
+Birden çok disk sürücüsü kuruluysa bu seçenek, Map3D'ye katsayı matrisini nerede saklayacağını bildirmek için kullanılabilir. İlk sürücü dolduğunda Map3D, matrisin geri kalanını bir sonraki geçici sürücüye yazar.
+
+Çözüm matrisi RAM'e sığmayacak kadar büyük olduğunda (bkz. Analysis > Options > VRAM ve Analysis > Options > PRAM), matris çözümü yalnızca bilgisayarınızın G/Ç hızına bağlı, G/Ç yoğun bir işlem haline gelir. Bu durumda, yavaş disk performansı nedeniyle analiz süresinin büyük bir bölümü çözüm aşamasında harcanabilir.
+
+Bu sorunun üstesinden gelmek için kullanıcının birden çok yüksek hızlı disk kurması şarttır.
+
+Map3D, çok işlemcili/çok sürücülü seçenekle paralel işlemeyi ve paralel disk G/Ç'yi tam olarak destekler.
+
+Çok işlemcili/çok sürücülü seçeneği kullanma lisansına sahipseniz Map3D, bu sürücüleri bir RAID dizisi olarak kurar; böylece G/Ç, hesaplamalara paralel olarak tüm sürücülere üst üste binen biçimde yapılır.
+
+Bu şekilde kurulduğunda G/Ç performansını dizideki sürücü sayısıyla orantılı olarak artırabilirsiniz.
+
+Aşağıdaki kıyaslamada aynı model 1, 2 ve 4 diskle çalıştırılmıştır.
+
+||1 disk|2 disk|4 disk|8GB PRAM|
+|---|---|---|---|---|
+|Ölçülen disk verimi (MB/sn)|55|112|206|3000 eşdeğer|
+|Matris çözümü (saat)|0.546|0.282|0.163|0.033|
+|Çözüm hızı artışı|1x|1.9x|3.3x|16x|
+|Toplam analiz süresi (4 çekirdek)|0.640|0.376|0.257|0.107|
+|Toplam hız artışı|1x|1.7x|2.5x|6x|
+
+Bu kıyaslamada kullanılan diskler, 50-60 MB/sn hızındaki eski sürücülerdir (Seagate Barracuda 7200.7). Daha yeni mekanik sürücüler 100 MB/sn hızında çalışır (Seagate Momentus 7200.4). SATA2 SSD'ler sürücü başına 250 MB/sn üzerinde, SATA3 SSD'ler ise sürücü başına 500 MB/sn üzerinde hız sağlayabilir. Birden çok SSD ve/veya NVMe sürücüsünün PRAM'e yakın hızda çalışması beklenebilir. Bazı anakartların toplam birleşik veri aktarım hızında sınırlamaları olduğunu ve ek denetleyici kartları gerektirebileceğini unutmayın.
+
+Çok işlemcili/çok sürücülü seçeneği kullanma lisansına sahip olup olmadığınızı belirlemek için Analysis > Options > #Threads öğesine bakın.
+
+Çok işlemcili/çok sürücülü seçeneği kullanma lisansına sahipseniz, SE_MANAGE_VOLUME_NAME ayrıcalığını ayarlarsanız daha yüksek disk hızlarına ulaşılabilir.
+
+Bu özellik Windows'un aşağıdaki sürümlerinde kullanılabilir:
+
+- Windows NT 4.0, Windows 2000 Professional ve Server (en fazla 4 GB).
+
+- Windows 2000 Advanced Server (en fazla 8 GB).
+
+- Windows 2000 Datacenter Server (en fazla 32 GB).
+
+- Windows XP Professional ve Windows Server 2003 (en fazla 4 GB).
+
+- Windows Server 2003 Enterprise Edition (en fazla 32 GB).
+
+- Windows Server 2003 Datacenter Edition (en fazla 64 GB).
+
+- Windows 10 ve 11 Pro (Home sürümü bunu desteklemez).
+
+"SE_MANAGE_VOLUME_NAME" ayrıcalığını ayarlamak için şu adımları izleyin:
+
+Control Panel > Administrative Tools > Local Security Policies
+
+Ardından şunu ayarlayın
+
+Local Policies > User Rights Assignment > Perform Volume Maintenance Tasks > Add User or Group > Everyone
+
+Bu ayarın etkili olması için bilgisayarı yeniden başlatmanız gerekir.
+
+Notlar:
+
+Bu işlev, Map3D BEM analizi yürütülmeden önce işaretlenmelidir
+
+#### Analysis > BEM Analysis
+
+Sisteminizdeki en hızlı sürücüyü belirtmelisiniz. Sürücü performansınızı şunu kullanarak test edebilirsiniz
+
+Tools > Disk Performance Test

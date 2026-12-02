@@ -1,0 +1,109 @@
+---
+title: "Analiz > Seçenekler > LERD/LSS"
+---
+
+Map3D BEM analizi sırasında enerji salınım oranını ve yükleme sistemi rijitliğini hesaplar.
+
+Bu yordam, kullanıcının istediği herhangi bir konumda enerji salınım oranını ( _ERR_ ) hesaplamasını sağlar ve hesaplamanın nasıl yürütüleceğini denetlemek için geniş bir esneklik sunar. Alternatif bir
+
+method is available where _ERR_ is calculated ahead of an excavation face only Plot > Surface Components > ERR
+
+LERD/LSS seçeneğini işaretlediğinizde, LERD/LSS hesaplamalarının sonuçlarının yazılacağı bir veri dosyası adı istenir. Bu dosyanın varsayılan uzantısı ".ERR" olur.
+
+Sonuçlar bu dosyaya aşağıdaki biçimde yazılır:
+
+Test bloğu 3 boyutlu bir blok olarak (FF elemanları kullanılarak) oluşturulmuşsa
+
+**Block# Volume Area   Wk  Wf  Ev  LSS   x y z** s **1  t1  p1** s **2  t2  p2** s **3  t3  p3**
+
+Burada s **i  ti  pi** bir asal gerilme bileşenini, yönelimini ve dalımını gösterir.
+
+Test bloğu düzlemsel bir özellik olarak (DD elemanları kullanılarak) oluşturulmuşsa
+
+**Block# Volume Area   Wk  Wf  Ev  LSS   x y z** t **s  ts  ps** s **n  tn  pn**
+
+Burada t **s  ts  ps** düzlem içindeki en büyük kayma gerilmesini, yönelimini ve dalımını; s **n  tn  pn** ise normal gerilmeyi, yönelimini ve dalımını gösterir.
+
+Her iki durumda da **x y z**, gerilmelerin hesaplandığı test bloğunun merkezinin koordinatlarıdır.
+
+**Wk  Wf** ve **LSS** aşağıda tanımlanmıştır.
+
+**Ev**, LERD/ERR hesaplaması sırasında oluşan hacim değişimidir.
+
+Ayrıca, geçerli üretim adımı için yapılan yeni kazılarla ilişkili toplam enerji salınımı da hesaplanır. Bu hesaplamanın yapılması için herhangi bir test bloğu belirtilmesi gerekmediğini unutmayın. Sonuçlar aşağıdaki biçimde raporlanır:
+
+#### Stp# Volume Area Wk Wf Ev LSS
+
+Akma sırasında beklenen davranışın doğasının yararlı göstergeleri yükleme sistemi rijitliği ( _LSS_ ) ve yerel enerji salınım yoğunluğudur ( _LERD_ ). Bir modelin farklı konumlarında bu göstergelerin geometrik etkiler nedeniyle
+
+değişmesi beklenebilir. _LSS_ değerinin akan kayacın tepe sonrası davranışından daha rijit olduğu konumlarda, ilerleyen üretimle birlikte sırayla gelişen kontrollü bir yenilme beklenebilir. Buna karşılık _LSS_ değerinin akan kayacın tepe sonrası davranışından daha yumuşak olduğu konumlarda kontrolsüz yenilmeler beklenebilir. Açığa çıkabilecek fazla enerji miktarının olayın büyüklüğüyle ilişkili olması beklenebilir.
+
+Sayısal bir modelde _LSS_ veya _LERD_ değerini belirlemek için modeli esnetmek ve yükleme sisteminin tepkisini gözlemlemek gerekir. Bu, LERD/LSS hesaplaması için Malzeme Kodunun şu yolla belirtilmesiyle yapılır
+
+#### CAD > Edit > Entity Properties > Matl Code LERD/LSS
+
+Bu özel Malzeme Kodu, modelin bir şekilde deforme olmasını sağlamak amacıyla test alanındaki malzeme özelliklerini veya sınır koşullarını geçici olarak değiştirmek için kullanılır.
+
+_LSS_ değerinin bir konumdan diğerine değişmesi beklendiğinden, bu işlemin ilgilenilen tüm konumlarda yapılması gerekir. Bu deformasyon sırasında yükleme sisteminin tepkisi dikkatle izlenerek _LSS_ ve aktarılan çeşitli enerji miktarları hesaplanabilir.
+
+Bir üretim bölgesinden geçen bir fay düzlemi örneğini düşünün ve "Bu fay akacak olsaydı nasıl tepki verirdi?" sorusunu sorun. Daha düşük bir sürtünme açısı kullanıp kaya kütlesinin nasıl deforme olduğunu gözlemlemek yeterlidir. Fayın normal sürtünme açısında olduğu modele "Aşama I", aynı modelin fayın azaltılmış bir sürtünme açısında olduğu haline ise "Aşama II" diyelim. Fay düzlemi üzerindeki herhangi bir konumda aşağıdaki türde bir tepki beklenebilir.
+
+![Figure from page 495](/images/page-495-img-8.png)
+
+_LSS_, yük-deformasyon tepki eğrisinin eğimidir. Kinetik enerji olarak serbest kalabilecek en büyük enerji miktarı, Wk olarak etiketlenen üst üçgenin alanıdır (bunun gözlenen olay büyüklüğüyle ilişkili olması beklenmelidir). Fayın sürtünmeli deformasyonunda harcanabilecek en küçük enerji miktarı ise Wf olarak etiketlenen alt dikdörtgenin alanıdır (bunun olay kaynağında gözlenen hasar miktarıyla ilişkili olması beklenmelidir). Sürtünme açısındaki azalmanın sonucunda aktarılan toplam enerjiyi elde etmek için bu hesaplamanın fay düzlemi üzerindeki tüm konumlarda yapılması gerekir. Malzeme özelliklerinin nasıl ayarlandığına bağlı olarak normal deformasyonların da (kayma tepkisiyle birlikte oluşan dilatasyon) bulunabileceğini ve bunların enerji hesaplamalarına dahil edilmesi gerektiğini unutmayın.
+
+Aynı hesaplamalar iki galeri arasındaki bir topuk için de yapılabilir. Bu durumda topuğun sağlam olduğu modele "Aşama I" diyelim. Modeli esnetmek için topuğa farklı bir malzeme atayabilir ve bunu "Aşama II" olarak adlandırabiliriz. Wk ve Wf için yukarıdaki tüm hesaplamalar ve yorumlar bu durumda da yinelenebilir. Yukarıdaki gibi, enerji hesaplamalarına hem normal hem de kayma bileşenlerinin katkıları dahil olacaktır.
+
+Map3D sınır elemanlarına etkiyen gerilmeleri hesapladığından, toplam enerji aktarımı, gerilmelerin deformasyonları üzerinden tüm elemanlar boyunca integrali olarak hesaplanabilir. Yukarıdaki topuk örneğinde, Aşama II'yi elde etmek için topuğu gerçekten kazarsak ve Wk değerini topuğun hacmine bölersek, yerel enerji salınım yoğunluğunu ( _LERD_ ) elde ederiz. Bunun şiddetli yenilme olaylarıyla çok iyi ilişkili olduğu görülmüştür. (Tabakalı üretim durumunda, Wk değerini alana (üretim düzleminde) bölerseniz klasik enerji salınım oranını ( _ERR_ ) elde edersiniz.)
+
+Bu kavramı pekiştirmek için gerçek bir örneği ele alalım. Birkaç yıllık üretim boyunca meydana gelen çok sayıda topuk patlaması düşünün. Her yenilme için, yenilmenin olduğu zamandaki ve konumdaki gerilme durumunu belirlemek amacıyla bir sayısal model çalıştırılmıştır. Tüm bu gerilme tahminlerini s **1** ile s **3** eksenleri üzerinde çizersek aşağıdakini elde ederiz:
+
+![Figure from page 496](/images/page-496-img-3.png)
+
+Bu şekil, her patlama anındaki gerilme durumu ile doğrusal bir dayanım ölçütü arasında güçlü bir ilişki olduğunu göstermektedir. Bu verinin korelasyon katsayısı 0,90'dır. Başka bir deyişle, s **1** tahmin hatasının ortalaması yaklaşık 17 MPa'dır. Bu, yalnızca %9'luk bir değişim katsayısı verir.
+
+![Figure from page 496](/images/page-496-img-5.png)
+
+Her konumda patlama anındaki _LERD_ değeri de, her patlama anındaki gerilme durumu ile doğrusal bir ölçüt arasında güçlü bir ilişki göstermektedir. Bu verinin korelasyon katsayısı 0,88'dir.
+
+Başka bir deyişle, _LERD_ tahmin hatasının ortalaması yaklaşık 0,045 MPa/mª'tür. Bu, yalnızca %14'lük bir değişim katsayısı verir.
+
+Wk ve Wf bileşenleri bu yolla kolayca hesaplanabilse de, _LSS_ tanımı o kadar basit değildir. Ancak temsili bir _LSS_ değeri şu şekilde belirlenebilir:
+
+_LSS_ değerinin belirleneceği temsili bir alan belirleyin. Bu, beklenen akma bölgesini kapsaması gereken bir test bloğu oluşturularak yapılır.
+
+Test bloğunu diğer özellikler gibi oluşturursunuz; ancak bu bloğu, LERD/LSS hesaplaması için istenen Malzeme Kodunu şu yolla belirterek "test bloğu" olarak tanımlarsınız
+
+#### CAD > Edit > Entity Properties > Matl Code LERD/LSS
+
+Üretim adımları için Malzeme Kodu, bu bölgenin üretim sırası boyunca nasıl ele alınmasını istediğinize göre ayarlanmalıdır. Bu bloklar alternatif malzeme bölgeleri olarak kullanılabilir ve istenirse kazılabilir.
+
+Bu test bloğunun, tepe sonrası rijitliği yükleme sisteminin tepkisiyle tam olarak örtüşen sanal bir malzemeyle doldurulduğunu ve test bloğunun davranışının şu şekilde tanımlanabileceğini varsayalım
+
+s **1 =** **_LSS_** e **1** s **2 =** **_LSS_** e **2** s **3 =** **_LSS_** e **3**
+
+Enerji yoğunluğu şu şekilde hesaplanabilir
+
+**½ (** s **1** e **1 +** s **2** e **2 +** s **3** e **3 )**
+
+Ortalama enerji yoğunluğu şu şekilde tahmin edilebilir
+
+**( Wk + Wf ) /** **_Volume_**
+
+Dolayısıyla yükleme sistemi rijitliği şuradan belirlenebilir
+
+**_LSS_ = ½ (** s **1² +** s **2² +** s **3² )** **_Volume_ / ( Wk + Wf )**
+
+Bu hesaplamayı yukarıda sunulan veriler için yaparsak aşağıdaki grafiği elde ederiz.
+
+![Figure from page 497](/images/page-497-img-17.png)
+
+Her konumda patlama anındaki _LSS_ değeri, gerilmeden bağımsız ve tutarlı bir değer göstermektedir. _LSS_ tahmin hatasının ortalaması yaklaşık 4730 MPa'dır. Bu, yalnızca %7'lik bir değişim katsayısı verir.
+
+Bu _LSS_ hesaplaması yalnızca gerilmelerin test bloğu boyunca düzgün dağıldığı durumlarda temsilidir. Bunun geçerli olmadığı durumlarda _LSS_ ile zayıf bir korelasyon bulunur.
+
+#### Notlar
+
+Bu işlev, ayrıklaştırma analizi yapılmadan önce işaretlenmelidir
+
+Analysis > Discretization

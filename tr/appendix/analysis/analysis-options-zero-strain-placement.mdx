@@ -1,0 +1,21 @@
+---
+title: "Analiz > Seçenekler > Sıfır birim şekil değiştirme yerleşimi"
+---
+
+Map3D BEM analizi sırasında sıfır birim şekil değiştirmeli tahkimat yerleşimini kullanır.
+
+Bu seçenek, tahkimat elemanlarının simülasyonunu sağlar. Kemerler, çelik çerçeveler, direkler, kalın kaplamalar, takozlar, dayanımlı dolgu vb. rijit tahkimat sistemlerinin simülasyonunda,
+
+zemin hareketini tahkimatın yerleştirildiği ana kadar modellemek, ardından tahkimat elemanlarını ya gerilmesiz/birim şekil değiştirmesiz bir durumda ya da belirlenmiş bir ön gerilmeyle eklemek gerekir. Bu özellik özellikle yapısal tahkimat elemanlarının simülasyonu için yararlıdır; yerleştirmeyi, özelliklerin değiştirilmesini ve istenirse sonradan kaldırılmasını destekler. Bu seçenek, 3D FF blokları ve/veya DD düzlemleriyle kullanılabilmesi için etkinleştirilmiştir.
+
+Bu özelliği etkinleştirmek için önce istenen tahkimat elemanını (3D FF bloğu veya DD düzlemi) istenen ön gerilmeli duruma kadar kazmanız (sıfır gerilme için sıfır malzeme kodunu, belirlenmiş bir gerilme durumu için negatif malzeme numarasını kullanın), ardından sonraki bir üretim adımında tahkimat malzemesini eklemeniz (bunun için pozitif bir malzeme numarası kullanın) gerekir. Analysis > Options > Zero Strain Support Placement seçeneği işaretliyken Map3D, tahkimat elemanlarını geçerli üretim adımında gerilmesiz/birim şekil değiştirmesiz bir durumda veya belirlenmiş bir ön gerilmeyle yerleştirmek için gerekli hesaplamaları yapar. Sıfır veya belirlenmiş gerilme durumuna kadar kazı yapılması ve ardından alternatif bir malzemenin eklenmesi, Map3D'ye gerekli hesaplamaları yapması için sinyal verir.
+
+Bu seçenek olmadan tüm malzemeler üretim öncesi deformasyon durumunda yerleştirilir. Bu, özellikle rijit tahkimat elemanlarında hatalı biçimde büyük gerilmelere yol açabilir.
+
+Notlar:
+
+Bu işlev, Map3D BEM analizi yapılmadan önce işaretlenmelidir.
+
+Analysis > BEM Analysis
+
+Bu seçenek ek hesaplama gerektirir; bu nedenle analiz süresini uzatır.

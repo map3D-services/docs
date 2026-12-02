@@ -1,0 +1,31 @@
+---
+title: "Model oluşturmaya genel bakış"
+---
+
+Map3D, sınır elemanları formülasyonuna dayanır. Bu yöntemde, sonsuz, homojen, elastik bir ortamla (kaya kütlesi) başlanır. Model oluşturma süreci, kazıların yapılmasından, homojen olmayan bölgelerin (dayklar, cevher bölgeleri veya akma bölgeleri) ve kayma meydana gelebilecek fayların ya da eklemlerin bunun üzerine bindirilmesinden oluşur. Sonsuz bir ortamla başlandığı için uzak alan sınırları otomatik olarak karşılanır.
+
+Bu durum, boş uzayla başlanan sonlu elemanlar veya sonlu farklar gibi bölge formülasyonlarından farklıdır. Bu yöntemlerde model oluşturma, tüm kaya kütlesinin ve tüm bileşenlerinin bir araya getirilmesinden oluşur. Elemanlar, kazılardan kazı çaplarının birçok katı uzaklıktaki bir uzak alan sınırına kadar oluşturulmalıdır.
+
+Bu temel farklar, sınır elemanları yöntemini kaya kütlesi problemleri için (analiz süresi açısından) çok daha uygun ve ekonomik kılar.
+
+Map3D'de birkaç tür sınır elemanı bulunur:
+
+Sanal kuvvet (FF) elemanları, kazı yüzeylerinin konumunu ve farklı malzeme özelliklerine sahip bölgeler arasındaki sınırları belirtmek için kullanılır.
+
+Yer değiştirme süreksizliği (DD) elemanları, eklemlerin, fayların, kırıkların, ocak duvarlarının ve yer yüzeyinin konumunu belirtmek için kullanılır. Map3D kenar kesişimlerini dahili olarak oluşturduğundan, bu elemanlar kazılarla herhangi bir konumda kesişebilir.
+
+Etkin olmayan elemanlar, görüntülenebilen ancak gerilme analizinde kullanılmayan kazı yüzeylerini oluşturmak için kullanılır.
+
+Termal ve doğrusal olmayan analiz sürümleri için özel, tescilli sınır elemanları kullanılmıştır.
+
+#### Sınır elemanı formülasyonu
+
+Model oluşturmanın amacı, bir araya geldiklerinde kazıların konumunu, farklı modüllere sahip bölgelerin sınırlarını, fayları vb. tanımlayan, kesintisiz, örtüşmeyen ve sürekli bir yüzey kabuğu oluşturan bir dizi yüzey parçası meydana getirmektir. Bu yüzeyler, gerçek etki fonksiyonlarının hesaplandığı ve çözüldüğü daha küçük sınır elemanlarına ayrıca bölünmelidir. Bu yaklaşıma yüzey modelleme denir.
+
+Kullanıcı yüzey modelleri oluşturmakta ve bu temel girdi verilerini Map3D'ye sağlamakta serbesttir. Bu yaklaşım cevher sınırlarını veya yapıldığı haliyle modelleri tanımlamak için idealdir; ancak maden yerleşimlerini oluştururken zahmetli olduğu ve hataya açık olduğu görülmüştür. Model oluşturmayı basitleştirmek için programda, daha yüksek dereceli üç boyutlu varlıkları kabul edip işleyebilen güçlü bir ön işlemci yer alır. Bu yaklaşıma katı modelleme denir.
+
+Katı modelleme, kullanıcıların bir dizi üç boyutlu yapı bloğu kullanarak model oluşturmasına olanak tanır. İstenen herhangi bir şekil ve boyutta olabilen bu bloklar, kazıları ve erişim yollarını oluşturmak ile homojen olmayan bölgeleri (cevher bölgeleri, dayklar ve akma bölgeleri) tanımlamak için kullanılır.
+
+Program; kazılar, faylar ve çoklu malzeme bölgeleri arasındaki kesişimleri otomatik olarak oluşturur. Bu yetenek yerleşik Boolean işlemleriyle birleştirildiğinde, karmaşık çok adımlı üretim sıraları kolaylıkla oluşturulabilir. Map3D, gerekli yüzey tanımını oluşturur ve bu yüzeyleri sınır elemanları gerilme analizi için otomatik olarak elemanlara ayrıklaştırır.
+
+#### Sayısal modelleme kullanılarak kaya kütlesi tepki tahminleri

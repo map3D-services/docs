@@ -1,0 +1,71 @@
+---
+title: "Malzemeler > Yumuşatılmış malzeme"
+---
+
+Yumuşatılmış malzemeler, zeminin akmasını ve bunun sonucunda ortaya çıkan gerilme yeniden dağılımı etkilerini simüle etmek için kullanılabilir. Plastisite modellemesi bunu yapmanın kuşkusuz en iyi yöntemi olsa da malzeme yumuşatma da zeminin akmasını, gerilme yeniden dağılımını ve dolayısıyla çevre alanlar üzerindeki olası etkiyi simüle etmek için kullanılabilir. Bu yaklaşımın avantajı, mühendisin doğrusal olmayan davranışı hızlı ve kolay biçimde incelemesine olanak tanımasıdır.
+
+Yumuşatmanın ardındaki teori **Elastic softening to simulate plastic yielding.pdf** belgesinde ayrıntılı olarak açıklanmıştır. Aşağıda kısa bir özet verilmiştir.
+
+Sayısal modellemede, elastik bir kaya kütlesinin gerilmesinin azaltılması plastik birim şekil değiştirmelere izin verilerek sağlanır. Bu birim şekil değiştirmeler, elastik tepkinin gösterdiği fazla gerilmeyi dağıtır. Plastik şekil değiştirmeleri oluşturmanın alternatif bir yöntemi aşağıdaki şekilde gösterilmiştir. Burada gerilme-birim şekil değiştirme modülünün büyüklüğü kademeli olarak azaltılır. Teknik olarak bunun elastik gerilme-birim şekil değiştirme tepkisinin rijitliğini azalttığı, ancak bunun plastik birim şekil değiştirmenin artımlarına (De<sup>p</sup> ) eşdeğer olarak yorumlanabileceği görülmektedir.
+
+![Figure from page 569](/images/page-569-img-1.png)
+
+Kaya yenilmesinin genel olarak kayma yenilmesinin sonucu olduğu kabul edilir ve kayma modülünün azaltılmasıyla simüle edilebilir; hacim değişimleri ise gerilme koşullarına ve kayacın kendi doğasına bağlı olarak dilatasyon veya sıkışma ile ilişkilidir. Kayma modülünün azaltılması gerilme farkını (s1-s3) azaltmak için, hacim modülünün azaltılması ise hacimsel birim şekil değiştirmeyi
+
+(ehacim=e1+e2+e3) denetlemek için kullanılabilir. Bu, kayma yenilmesi sürecinin ve dilatasyon tepkisinin bağımsız denetlenmesine olanak tanır. Yumuşatma ister otomatik ister elle yapılsın, etkilenen topuklardaki nihai gerilme durumunun iyi kalibre edilmiş bir dayanım ölçütünü sağlamasını güvence altına almak için gerilmenin gerçekçi bir miktarda azaltılmasına özen gösterilmelidir.
+
+Yumuşatılmamış hacim modülü **_B_** ve kayma modülü **_G_**, Young modülü **_E_** ve Poisson oranından aşağıdaki şekilde belirlenebilir:
+
+**_B = E/3/(1-2_** n **_) G = E/2/(1+_** n **_)_**
+
+Yumuşatılmış hacim modülü **_Bs_** ve yumuşatılmış kayma modülü **_Gs_**, aşağıdaki tabloda yer alan Volume Softening parametresi **_b_** ve Shear Softening parametresi **_g_** kullanılarak şu şekilde belirlenir:
+
+**_Bs = B×b Gs = G×g_**
+
+![Figure from page 570](/images/page-570-img-1.png)
+
+Örneğin **_g=1_** ile kayma yumuşatması yumuşatma olmadığını, **_g=0.5_** ile kayma yumuşatması ise kayma modülünde %50'lik bir azalmayı temsil eder...
+
+Yumuşatma yönteminin basitliğini göstermek için, yan duvarı akan, aşırı gerilmiş bir tünel örneği verilmiştir. Bu örneğin amacının plastik modelleme sonuçlarını yeniden üretmek olmadığını, bunun beklenmemesi gerektiğini unutmayın. Bununla birlikte bu örnek, yan duvar yumuşatmasını, gerilmenin azaltılmasını, gerilme aktarımını ve akmayı gösterecektir. Burada, yumuşatma ile şunların gösterilmesi istenmektedir:
+
+- gerilmeler çevredeki ayaklara dağıtılabilir,
+
+- plastisiteyle ilişkili daha büyük birim şekil değiştirmeler ve yer değiştirmeler oluşturulabilir.
+
+#### Plastik model sonuçları
+
+Üretim öncesi gerilmelerin homojen ve 30 MPa olduğu, 1 m yarıçaplı dairesel bir tüneli ele alın. Tümünde Mohr-Coulomb yenilme ölçütü kullanılmış olup tek eksenli basınç dayanımı (UCS) 11,9 MPa, sürtünme açısı 30°, Young modülü 6780 MPa ve Poisson oranı 0,21'dir. Bu model Map3D Visco-Plastic kullanılarak analiz edilmiştir. Elastik/tam plastik davranış kullanılmış ve dilatasyon oranı sıfıra ayarlanmıştır. Aşağıda solda en büyük asal gerilme, sağda ise yer değiştirme gösterilmiştir.
+
+![Figure from page 571](/images/page-571-img-1.png)
+
+![Figure from page 571](/images/page-571-img-2.png)
+
+Bu Map3D Visco-Plastic model sonuçları, plastik gerilmeler ve yer değiştirme için kapalı biçimli analitik çözümle yakından örtüşmektedir. Karşılaştırma için elastik analitik çözüm de gösterilmiştir.
+
+![Figure from page 571](/images/page-571-img-4.png)
+
+![Figure from page 571](/images/page-571-img-5.png)
+
+#### Yumuşatılmış model sonuçları
+
+Yukarıdakini yumuşatma ile modellemek için tünelin yan duvarlarının çevresindeki bir zon, aşağıda gösterildiği gibi yumuşatılmıştır; burada galeri mavi, yumuşatılmış zon ise mor renkte gösterilmiştir. Bu yumuşatılmış zon, yukarıda belirlenen plastik zonla aynı boyutta (1,74 m yarıçap) seçilmiştir.
+
+![Figure from page 571](/images/page-571-img-8.png)
+
+Bu durumda, plastik kapanmanın basit bir yumuşatılmış modelle taklit edilebileceğinin gösterilmesi istenmektedir.
+
+Burada elastik kayma modülü **_g=0.2_** katsayısıyla yumuşatılmış, hacim modülü ise sabit tutulmuştur. Aşağıda solda en büyük asal gerilme, sağda ise yer değiştirme gösterilmiştir.
+
+![Figure from page 572](/images/page-572-img-1.png)
+
+![Figure from page 572](/images/page-572-img-2.png)
+
+Yumuşatılmış sonuçlar, hem plastik en küçük asal gerilme hem de yer değiştirme ile mükemmel bir uyum göstermektedir. Gerçek yumuşatılmış en büyük asal gerilme değerleri akma zonunda plastik sonuçlarla ayrıntılı olarak örtüşmese de ortalamada yaklaşık olarak doğru büyüklüktedir. Ayrıca gerilme, elastik "ayağa" oldukça doğru biçimde yeniden dağılmış olup beklenen gerilme yoğunlaşması miktarı neredeyse tam olarak elde edilmiştir.
+
+![Figure from page 572](/images/page-572-img-4.png)
+
+![Figure from page 572](/images/page-572-img-5.png)
+
+Yumuşatma sonuçları plastik analiz sonuçlarıyla tam olarak örtüşmese de yan duvar malzemesinin akmasını açıkça simüle etmiş ve elastik sonuçları plastik modelin sonuçlarına çok daha yaklaştırmıştır. Malzeme yumuşatmanın zeminin akmasını, gerilme yeniden dağılımını ve dolayısıyla çevre alanlar üzerindeki olası etkiyi simüle etmek için kullanılabileceği anlaşılmaktadır. Bu yaklaşımın avantajı, plastik modellemeyle karşılaştırıldığında mühendisin doğrusal olmayan davranışı hızlı ve kolay biçimde incelemesine olanak tanımasıdır. Yumuşatılmış modeller, basit elastik modellere kıyasla çok az ek analiz süresi gerektirir.
+
+Daha ayrıntılı bir açıklama ve örnekler **Elastic softening to simulate plastic yielding.pdf** belgesinde verilmiştir.

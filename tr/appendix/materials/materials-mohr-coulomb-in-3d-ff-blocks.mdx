@@ -1,0 +1,169 @@
+---
+title: "Malzemeler > 3D FF bloklarında Mohr-Coulomb"
+---
+
+Mohr-Coulomb malzemesi, Map3D Non-Linear'da 3D FF bloklarındaki doğrusal olmayan tepkiyi tanımlamak için kullanılabilir. Ayrıca Map3D Fault-Slip'te elastik analizler için bir yenilme ölçütü olarak da kullanılabilir.
+
+![Figure from page 542](/images/page-542-img-4.png)
+
+Material Name - malzeme için açıklayıcı bir ad belirtir.
+
+Material # - malzeme numarasını belirtir.
+
+- 1 numaralı malzeme, ana kütle malzemesi için ayrılmıştır.
+
+- Diğer malzeme numaraları, cevher, fay kili, dolgu, yumuşatılmış malzemeler vb. alternatif malzeme zonlarını tanımlamak için kullanılır.
+
+Material Type - malzeme türünü belirtir (Mohr-Coulomb, Hoek-Brown, Drucker-Prager, Fault-Gouge, Equilibrated-Gouge, Yielding-Pillar, Hyperbolic-Backfill, Quadratic-Backfill, Softened-Material veya none).
+
+- Mohr-Coulomb - yenilme zarfını düz bir çizgi olarak tanımlar.
+
+- 3D FF bloklar için Mohr-Coulomb ölçütü, dayanımı asal gerilmeler cinsinden şu şekilde tanımlar:
+
+#### 3D FF bloklarında Mohr-Coulomb
+
+![Figure from page 543](/images/page-543-img-2.png)
+
+- Çekme kesme sınırı ve _UCS_ gerilme birimlerinde (MPa veya psi) belirtilir.
+
+- Sürtünme açısı ve dilatasyon açısı derece cinsinden belirtilir.
+
+- Kohezyon, _UCS_ ve sürtünme açısıyla _UCS_ =2 _Coh_ tan(45+j/2) bağıntısı ile ilişkilidir. Kohezyon belirtilirse _UCS_ bu bağıntıdan belirlenir.
+
+- Bu parametrelerin tepe değerleri yenilmeye kadar kullanılır. Akmadan sonra, birim şekil değiştirme yumuşaması tepkisi sağlamak için artık değerler kullanılır.
+
+- Artık değerler elastik analizlerde dikkate alınmaz.
+
+Young's Modulus and Poisson's Ratio - Young modülünü (kaya kütlesi ölçeği - deformasyon) gerilme birimlerinde (MPa veya psi) belirtin.
+
+- Bu parametrelerin tepe değerleri yenilmeye kadar kullanılır.
+
+- Akmadan sonra artık değerler kullanılır. Artık değerler elastik analizlerde dikkate alınmaz.
+
+Standard Deviation - standart sapmayı gerilme birimlerinde (MPa veya psi) belirtin.
+
+- Bu parametre, dayanım parametrelerindeki belirsizliği tanımlar.
+
+- Bu parametre yalnızca kayma yenilmesi olasılığını çizmek için kullanılır: Plot > Strength Factors > Rockmass Probability N-distribution.
+
+Viscous Modulus ( _Gn_ and _Gs_ ) - Bu parametreler yalnızca doğrusal olmayan analizlerde kullanılır (Map3D Non-Linear'daki 3D FF bloklar ve Map3D Fault-Slip'teki DD düzlemleri). 3D FF bloklar için yalnızca _Gs_ kullanılır.
+
+- Viskoz modül sünme tepkisini tanımlar; burada sünme direnci, sünme katsayısı _C_ ile plastik birim şekil değiştirme hızının çarpımı olarak belirlenir. Kullanıcının hem sünme katsayısı _C_ hem de zaman adımı büyüklüğü D _t_ değerini seçmesi, ardından bunların bölümünü viskoz modül _G_ olarak belirtmesi gerektiğine dikkat edin.
+
+- Viskoz modülü gerilme birimlerinde (MPa veya psi) belirtin.
+
+Expansion Coefficient and Conductivity yalnızca Map3D Thermal-Fluid Flow'da kullanılır.
+
+- Map3D Thermal-Fluid Flow, gerilme analiziyle eşleşik daimi durum ısı/sıvı akışını eş zamanlı çözmek için kullanılabilir.
+
+Elastic only - işaretlendiğinde bu malzeme yalnızca elastik tepki verir, yani dayanım parametreleri kullanılmaz.
+
+- Bu, farklı elastik özelliklere ve/veya başlangıç gerilme durumlarına sahip zonları tanımlamak için kullanılabilir. Buna örneğin rijit daykler, yumuşak cevher zonları, dolgu veya tahkimat elemanları dahil olabilir.
+
+Elasto-Plastic - işaretlendiğinde bu malzeme elasto-visko-plastik tepki verir, yani dayanım parametreleri akış kuralı olarak kullanılır.
+
+- Bu, hem farklı elastik özelliklere hem de dayanım parametrelerine sahip zonları tanımlamak için kullanılabilir.
+
+- Map3D Fault-Slip'te yalnızca DD elemanlarının (yani fay kilinin) doğrusal olmayan tepki vermesine izin verildiğini unutmayın.
+
+- Map3D Non-Linear'da 3D kaya kütlesi de plastik olarak akabilir.
+
+Inactive - işaretlendiğinde bu malzeme gerilme analizinde kullanılmaz ve dolayısıyla tahmin edilen gerilmeleri, birim şekil değiştirmeleri veya yer değiştirmeleri etkilemez.
+
+- Bu, dayanım faktörü konturları oluşturulurken kullanılacak farklı dayanım parametrelerine sahip zonları tanımlamak için kullanılabilir.
+
+User Defined - konturlamada kullanılacak kullanıcı tanımlı parametrelerin belirtilmesine olanak tanır.
+
+- Her malzeme numarası için farklı parametreler tanımlanır.
+
+   - Plot > Stress > User
+
+- Bu parametreler şunlarla birlikte kullanılır
+
+- Bu, dayanım faktörü konturları oluşturulurken kullanılacak farklı dayanım parametrelerine sahip zonları tanımlamak için kullanılabilir.
+
+Dump to File - tüm malzeme özelliği verilerini Notepad veya Excel'de görüntülemek üzere bir dosyaya dökmenizi sağlar.
+
+Copy from material - malzeme özelliklerini bir malzeme numarasından diğerine kopyalamanızı sağlar. Gerilme durumu dahil tüm özellikler kopyalanır.
+
+Stress State - malzeme için başlangıç (uzak alan) gerilme durumunu belirtir.
+
+- Çoğu malzeme, aynı (uzak alan) gerilme durumuna sahip bloklara yerleştirilir.
+
+- Direk veya dolgu gibi malzemeler sıfıra yakın başlangıç gerilmeleriyle yerleştirilir.
+
+Elastik analizde, aşırı gerilmeden kaynaklanan hasar miktarını tahmin etmek için asal gerilmeler normalde Mohr-Coulomb veya Hoek-Brown dayanım ölçütüyle birlikte kullanılır. Elastik analizdeki fazla gerilmenin artmasının, doğrusal olmayan analizdeki plastik birim şekil değiştirme miktarının artmasıyla genel olarak ilişkili olması beklenebilir. Parametrelerin hiçbiri yönelime duyarlı olmadığından bu ölçüt, homojen kaya kütlesi stabilitesini temsil eder.
+
+#### 3D FF bloklarında Mohr-Coulomb
+
+![Figure from page 544](/images/page-544-img-21.png)
+
+Aşırı gerilme çeşitli şekillerde sunulabilir; bunlar arasında şunlar vardır:
+
+Plot > Strength Factors > dS1 - Excess Stress
+
+Plot > Strength Factors > dTmax - Excess Stress
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factor > SF-B - Strength/Stress
+
+Plot > Strength Factors > SF-C - Strength/Stress
+
+Buna karşılık, doğrusal olmayan analizde bir miktar sünme kullanılmadıkça gerilmeler dayanımı asla aşamaz (bu ikinci durumda viskoz sünme, yenilme ölçütünün üzerindeki gerilme durumlarına izin verebilir ve böylece statik dengenin sağlanmadığını gösterir). Bu nedenle doğrusal olmayan analizde, hasarın göstergesi olarak normalde modelin öngördüğü plastik birim şekil değiştirme veya plastik birim şekil değiştirme hızı doğrudan dikkate alınır.
+
+3D FF bloklarda elastik birim şekil değiştirmeler gerilmelerden şu şekilde belirlenir
+
+sxx   = sxxf  + [ (1-n) exxelastic + n ( eyyelastic + ezzelastic ) ] _E_ / [ (1+n) (1-2n) ] syy  = syyf + [ (1-n) eyyelastic + n ( ezzelastic + exxelastic  ) ] _E_ / [ (1+n) (1-2n) ] szz   = szzf  + [ (1-n) ezzelastic  + n ( exxelastic + eyyelastic ) ] _E_ / [ (1+n) (1-2n) ] txy  = txyf +  exyelastic _E_ / (1+n) tyz  = tyzf  +  eyzelastic _E_ / (1+n) txz  = txzf  +  exzelastic _E_ / (1+n)
+
+burada _E_ ve n sırasıyla Young modülünü (kaya kütlesi ölçeği - deformasyon) ve Poisson oranını, sf ve tf ise başlangıç (üretim öncesi) gerilme durumunu temsil eder
+
+Map3D Non-Linear'da gerilme dayanımın üzerine çıkarsa, plastik birim şekil değiştirme gerilme sınırlandırılarak belirlenebilir
+
+burada
+
+s1 - s1° - _C_ De1plastic /D _t_ = _UCS_ + _q_ ( s3 - s3° - _C_ De3plastic /D _t_ ) s1°  = [ (1-n) e1plastic + n ( e2plastic + e3plastic ) ] _E_ / [ (1+n) (1-2n) ] s2°  = [ (1-n) e2plastic + n ( e3plastic + e1plastic ) ] _E_ / [ (1+n) (1-2n) ] s3°  = [ (1-n) e3plastic + n ( e1plastic + e2plastic ) ] _E_ / [ (1+n) (1-2n) ]
+
+Birikmiş plastik birim şekil değiştirme eplastic, tüm sünme adımları için plastik sünme artımlarının Deplastic toplamı olarak belirlenir.
+
+Gerilme çekme kesme sınırının altına inerse, plastik birim şekil değiştirme gerilme sınırlandırılarak belirlenebilir
+
+s3 - s3° - _C_ De3plastic /D _t_ = _To_
+
+Plastik hacimsel birim şekil değiştirme bir dilatasyon bileşeni de içerebilir
+
+evolume = ( e1plastic + e2plastic + e3plastic ) = tan( _dilation angle_ ) e1plastic
+
+Toplam birim şekil değiştirme, elastik ve plastik kısımların toplamına eşittir.
+
+Sünme tepkisi doğrusal (Bingham) bir sünme modeli kullanılarak simüle edilir.
+
+![Figure from page 546](/images/page-546-img-1.png)
+
+Her sünme adımında, tüm akan elemanlar (gerilmenin dayanımı aştığı elemanlar) üzerindeki gerilme durumu, dayanım ile sünme direncinin toplamı olarak hesaplanır
+
+s = _Strength_ + _C_ Deplastic /D _t_
+
+_C_ = _G_ D _t_
+
+burada sünme direnci, sünme katsayısı _C_ ile plastik birim şekil değiştirme hızının çarpımı olarak belirlenir. Kullanıcının hem sünme katsayısı _C_ hem de zaman adımı büyüklüğü D _t_ değerini seçmesi, ardından bunların bölümünü viskoz modül _G_ olarak belirtmesi gerektiğine dikkat edin. Sünme direnci, yalnızca doğrusal olmayan deformasyonları sönümlemek için bir teknik olarak veya gerçek zamana bağlı sünme simülasyonu için kullanılabilir
+
+#### Analysis > Options > Creep
+
+Birim şekil değiştirmeler çeşitli şekillerde sunulabilir; bunlar arasında şunlar vardır:
+
+Plot > Strain > Value > Elastic
+
+Plot > Strain > Value > Plastic Plot > Strain > Value > Total
+
+Plot > Strain > E1 - Major principal strain Plot > Strain > E2 - Intermediate principal strain
+
+Plot > Strain > E3 - Minor principal strain
+
+Plot > Strain > Emax - Maximum shear strain
+
+Plot > Strain > Evolume - Volumetric shear strain
+
+İlgili konular:
+
+Hoek-Brown in 3D FF blocks
+
+Drucker-Prager in 3D FF blocks

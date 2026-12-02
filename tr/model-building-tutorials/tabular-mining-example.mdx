@@ -1,0 +1,673 @@
+---
+title: "Tabakalı üretim örneği"
+---
+
+Bu örnek, çok adımlı bir tabakalı üretim için model oluşturmayı göstermektedir.
+
+Yardımcı çizgiler; kazılar, kontaklar, yapılar gibi yeraltı unsurlarının ayrıntılı konumlarını tanımlamak için kullanılır. Bir Map3D modeli normalde bu yardımcı çizgi verilerinin üzerine oluşturulur.
+
+Maden planları daha önce Map3D ile
+
+#### CAD > Digitizer Setup
+
+veya başka bir CAD programı ile sayısallaştırılmıştır. Bu planlar aşağıdaki biçimlerden biriyle kaydedilebilir:
+
+Point dosya biçimi, ".PNT" uzantılı evrensel bir ASCII veri dosyasıdır. Bu biçim, ham yardımcı çizgi verilerini diğer CAD yazılımlarıyla paylaşmak için kullanışlıdır.
+
+AutoCAD-DXF biçimi, ".DXF" uzantılı, yaygın kullanılan bir çizim değişim dosyasıdır. Bu biçim, yardımcı çizgi verilerini diğer CAD yazılımlarıyla paylaşmak için kullanışlıdır.
+
+Temiz bir başlangıç yapmak istediğimizden aşağıdaki komutu seçeceğiz:
+
+#### File > New Model
+
+Başlamadan önce, herhangi bir düğmenin üzerine gelindiğinde o düğmenin işlevini belirten bir ipucu görüntülendiğini unutmayın. Ayrıca herhangi bir öğeye sağ tıklayarak o işlev hakkında ayrıntılı yardım alabilirsiniz.
+
+#### Sayısallaştırılmış maden planlarını içe aktarma
+
+Önce sayısallaştırılmış maden planlarını içeren bir dosya açılmalıdır. Bu işlem şu komutla yapılır:
+
+#### File > Open Construction Lines
+
+Bu örnekte yardımcı çizgiler PNT biçiminde kaydedilmiştir. "TAB.pnt" dosyası Map3D kurulumuyla birlikte gelir ve içe aktarmaya hazır olmalıdır.
+
+![Figure from page 124](/images/page-124-img-1.png)
+
+#### Görünümü yeniden konumlandırma
+
+Blok oluşturma sırasında veya başka herhangi bir zamanda, görselleştirmeyi kolaylaştırmak için geometriyi yeniden konumlandırabilirsiniz (kaydırma, döndürme veya yakınlaştırma). Bu işlem çeşitli yollarla kolayca yapılabilir (bkz. Modeli Döndürme ve Modeli Kaydırma). Döndürmenin en kolay yolu, imleci ekran üzerinde sürüklerken farenin sol düğmesini basılı tutmaktır. Kaydırma, farenin sağ düğmesi basılı tutularak yapılır. Her iki fare düğmesi basılı tutularak model yakınlaştırılabilir veya uzaklaştırılabilir.
+
+Görünümü, yardımcı çizgiler kolayca görülecek şekilde konumlandırın.
+
+#### 1. üretim adımını oluşturma
+
+Şimdi tabakalı üretimin 1. adımını oluşturalım. Bu adım, üretim bölgesinin çevresi tarafından tanımlanan yer değiştirme süreksizliği elemanları kullanılarak oluşturulacaktır.
+
+İlk bloğu oluşturmak için CAD > Build > DDLoop komutunu kullanın. Bu işlev, CAD araç çubuğundan şu şekilde seçilebilir (CAD araç çubuğu görünmüyorsa Tools > CAD Toolbar ile etkinleştirin):
+
+CAD araç çubuğundan CAD > Build öğesini seçin
+
+Oluşturma işlevlerinin alt menüsü görüntülenir
+
+Şimdi şunu seçin:
+
+#### CAD > Build > DDLoop
+
+Yardımcı çizgilere yakalama yapmak istediğimizden yakalama modunu ayarlamamız gerekir. Bu, CAD > Snap > Nearest Edge komutuyla yapılır. Bu işlev Build Entity araç çubuğundan seçilebilir
+
+![Figure from page 125](/images/page-125-img-10.png)
+
+En yakın kenara yakalamayı etkinleştirmek için şunu seçin:
+
+#### CAD > Snap > Nearest Edge
+
+(Bu işlem yalnızca en yakın kenar yakalama düğmesi henüz vurgulanmamışsa gereklidir).
+
+Bu modda, artı imlecinin kesişim noktasında bir seçim kutusu görüntülenir. İmlecin geçerli konumunun koordinatları durum çubuğunda gösterilse de, seçim kutusu bir yardımcı çizginin köşesinin üzerindeyse o köşe seçilir; aksi durumda seçim kutusunun altındaki yardımcı çizginin kenarı üzerindeki en yakın nokta seçilir. Her iki durumda da 3 koordinat değerinin (x, y ve z) tümü benzersiz olarak belirlenir.
+
+DDLoop oluşturma yordamının durum çubuğunda bloğun ilk köşesini girmenizi istediğini göreceksiniz
+
+Input: Select Point 1
+
+![Figure from page 126](/images/page-126-img-1.png)
+
+1'den 8'e kadar olan noktaları gösterildiği gibi seçin.
+
+Burada, 2 ve 4 numaralı noktalar dışındaki tüm noktalar için köşe yakalama modunu da kullanabileceğimizi unutmayın
+
+#### CAD > Snap > Nearest Corner
+
+Bir noktayı yanlış konumda seçerseniz, bu seçimi geri alın
+
+#### CAD > Build > Undo Point
+
+ve yeniden deneyin.
+
+2 ve 4 numaralı noktalar isteğe bağlıdır ve yalnızca daha düzgün görünen bir model elde etmek için seçilmiştir.
+
+8 numaralı nokta seçildiğinde taban planı tamamlanmış olur. DDLoop'un oluşturulmasını tamamlamak için 1 numaralı noktayı yeniden seçin veya düğmesine tıklayın.
+
+Blok özelliklerini girmeniz otomatik olarak istenir ( CAD > Build > DDLoop)
+
+![Figure from page 127](/images/page-127-img-3.png)
+
+Şunları girin:
+
+Block Name: Mining Step #1 Element Type: Displacement Discontinuity Block Colour: 2 DDPlane Thickness: 1
+
+DDPlane Thickness, üretim kalınlığına eşit olarak ayarlanmalıdır.
+
+Bu tabakalı üretim 1. üretim adımında kazılmalıdır. Bu, şu şekilde belirtilir:
+
+Mining Step 1: 0
+
+Artık işimiz bitti ve düğmesine basarak bu bloğu Build edebiliriz.
+
+#### 2. üretim adımını oluşturma
+
+Şimdi tabakalı üretimin 2. adımını oluşturalım. Bu adım da üretim bölgesinin çevresi tarafından tanımlanan yer değiştirme süreksizliği elemanları kullanılarak oluşturulacaktır. Oluşturmaya başlamak için şunu seçin:
+
+CAD > Build > DDLoop
+
+![Figure from page 128](/images/page-128-img-1.png)
+
+4 noktayı gösterildiği gibi seçin.
+
+4 numaralı nokta seçildiğinde taban planı tamamlanmış olur. DDLoop'un oluşturulmasını tamamlamak için 1 numaralı noktayı yeniden seçin veya düğmesine tıklayın.
+
+Blok özelliklerini girmeniz otomatik olarak istenir (
+
+![Figure from page 129](/images/page-129-img-1.png)
+
+Şunları girin:
+
+Block Name: Mining Step #2 Element Type: Displacement Discontinuity Block Colour: 3 DDPlane Thickness: 1
+
+DDPlane Thickness, üretim kalınlığına eşit olarak ayarlanmalıdır.
+
+Bu tabakalı üretime 1. üretim adımında cevher özellikleri (2 numaralı malzeme) atanmalı, ardından 2. üretim adımında kazılmalıdır. Bu, şu şekilde belirtilir:
+
+Mining Step 1: 2 Mining Step 2: 0
+
+Artık işimiz bitti ve düğmesine basarak bu bloğu Build edebiliriz.
+
+Şimdi 2. adımın diğer bölümünü aynı yöntemle oluşturun.
+
+![Figure from page 130](/images/page-130-img-1.png)
+
+#### 3. üretim adımını oluşturma
+
+Bu üretim, 2. adım üretimiyle aynı şekilde oluşturulabilir; tek fark,
+
+bu tabakalı üretime hem 1. hem de 2. üretim adımında cevher özelliklerinin (2 numaralı malzeme) atanması, ardından 3. üretim adımında kazılmasıdır.
+
+![Figure from page 131](/images/page-131-img-1.png)
+
+#### Sonuçları elde etme
+
+Üretim geometrisini tanımlamış olsak da, gerilme tahminlerini nerede elde etmek istediğimizi yine de belirtmemiz gerekir. Varsayılan olarak bunlar, üretilmemiş tüm DD düzlemlerinde elde edilir. Damar dışında veya üretim bölgesinin önünde de gerilmeleri görmek istiyorsak, bu konumlara DD düzlemleri veya ızgara düzlemleri yerleştirmemiz gerekir. Izgara düzlemleri (analiz süresi açısından) çok daha ekonomik bir alternatif sunar.
+
+Bu örnekte sonuçları yalnızca DD düzlemlerinde almayı seçiyoruz. Bu düzlemlerdeki ayrıklaştırmayı Fixed Element Width parametresini kullanarak uygun bir eleman boyutuna zorlamak isteyeceğiz. Bunun için CAD > Edit > Properties > Entity Properties komutunu kullanın. Bu işlev, CAD araç çubuğundan şu şekilde seçilebilir (CAD araç çubuğu görünmüyorsa Tools > CAD Toolbar ile etkinleştirin):
+
+CAD araç çubuğundan CAD > Edit öğesini seçin
+
+Düzenleme işlevlerinin alt menüsü görüntülenir
+
+![Figure from page 87](/images/page-87-img-7.png)
+
+Şimdi şunu seçin:
+
+CAD > Edit > Entity Properties
+
+Bu, varlıkları düzenleme araç çubuğunu açar
+
+![Figure from page 132](/images/page-132-img-1.png)
+
+Bu yordamı başlattığınızda önce düzenlemek istediğiniz varlıkların bir listesini oluşturmanız istenir. Shift tuşunu basılı tutun ve üretim adımlarını temsil eden tüm DD düzlemlerini seçin.
+
+Tüm üretim alanlarını seçtikten sonra yeniden
+
+#### CAD > Edit > Entity Properties
+
+komutunu seçebilir ya da Entity Properties iletişim kutusunu açmak için herhangi bir varlığa çift tıklayabilirsiniz.
+
+İletişim kutusundaki alanlardan herhangi biri "Variable" olarak görünüyorsa, bunun nedeni seçtiğiniz blokların bazılarının o alan için farklı özelliklere sahip olmasıdır. Bu özellikleri olduğu gibi bırakmak istiyorsanız (yani her blok için farklı), alanı "Variable" olarak bırakın. O alanın değerini seçili tüm bloklar için değiştirmek istiyorsanız, istenen değeri girin.
+
+![Figure from page 132](/images/page-132-img-8.png)
+
+Bu örnekte değiştirmek istediğimiz tek alan
+
+Fixed Element Width:  20
+
+alanıdır. Bu değeri 20 olarak ayarlayın, ardından OK düğmesini seçin.
+
+Bu, Map3D'yi ayrıklaştırma sırasında üretim bölgesini 20 metre genişliğinde düzgün elemanlara bölmeye zorlar. Daha ince bir ayrıklaştırma isteniyorsa bu parametre daha sonra daha küçük bir değere ayarlanabilir.
+
+#### Geometriyi kaydetme
+
+Bu örnekte, şu ana kadar tanımlanan geometrinin yeterli olduğu varsayılacaktır. Hem nihai geometri hem de üretim sırası tamamlandığından modeli kaydetmeliyiz. Bunun için şunu seçin:
+
+#### File > Save Model As
+
+Modeli "TAB.INP" adıyla kaydedelim.
+
+#### Daykı oluşturma
+
+İşi biraz karmaşıklaştırmak için şimdi daykı oluşturalım. Daykı oluşturmak için CAD > Build > FFLoop komutunu kullanın. Bu işlev, CAD araç çubuğundan şu şekilde seçilebilir (CAD araç çubuğu görünmüyorsa Tools > CAD Toolbar ile etkinleştirin):
+
+CAD araç çubuğundan CAD > Build öğesini seçin
+
+Oluşturma işlevlerinin alt menüsü görüntülenir
+
+Şimdi şunu seçin:
+
+#### CAD > Build > FFLoop
+
+Yardımcı çizgilerin köşelerine yakalama yapmak istediğimizden yakalama modunu ayarlamamız gerekir. Bu, CAD > Snap > Nearest Corner komutuyla yapılır. Bu işlev Build Entity araç çubuğundan seçilebilir
+
+![Figure from page 133](/images/page-133-img-15.png)
+
+En yakın köşeye yakalamayı etkinleştirmek için şunu seçin:
+
+#### CAD > Snap > Nearest Corner
+
+(Bu işlem yalnızca Nearest Corner Snap düğmesi henüz vurgulanmamışsa gereklidir).
+
+Burada kenar yakalama modunu da kullanabilirdik:
+
+#### CAD > Snap > Nearest Edge
+
+Çünkü köşe seçim kutusunun içinde kaldığı sürece yardımcı çizgilerin köşeleri zaten seçilecektir. Ancak köşe yakalamayı kullanmak, yalnızca köşeler seçileceğinden seçimimizde daha rahat davranmamıza olanak tanır.
+
+Şekilde gösterildiği gibi dört noktanın tümünü seçin.
+
+![Figure from page 134](/images/page-134-img-1.png)
+
+Bir noktayı yanlış konumda seçerseniz, geri alma düğmesini kullanarak bu seçimi geri alın
+
+#### CAD > Build > Undo Point ve ardından yeniden deneyin.
+
+Son olarak ilk noktayı (yani 1 numaralı noktayı) yeniden seçin.
+
+İlk nokta yeniden seçildiğinde bloğun tabanı tamamen oluşturulmuş olur. Şu ileti görüntülenir:
+
+#### Loop complete: Start next loop.
+
+Bloğu tamamlamak için kalan 4 noktayı, ilk 4 köşeye bir ofset ekleyerek oluşturacağız. Bu yöntemi kullanmak için Build Entity araç çubuğundan ofset işlevini seçin
+
+#### CAD > Build > Extrude/Offset Remaining
+
+Ofset vektörü şu şekilde istenir
+
+![Figure from page 135](/images/page-135-img-1.png)
+
+Ofseti şu şekilde girin:
+
+X-offset > 0 Y-offset > 50 Z-offset > 200
+
+5, 6, 7 ve 8 numaralı noktalar, ofset değerleri sırasıyla 1, 2, 3 ve 4 numaralı noktaların koordinatlarına eklenerek oluşturulur.
+
+![Figure from page 79](/images/page-79-img-16.png)
+
+Blok oluşturma tamamlandığında, blok özelliklerini girmeniz otomatik olarak istenir ( CAD > Build > FFLoop)
+
+![Figure from page 136](/images/page-136-img-1.png)
+
+Şunları girin:
+
+Block Name: Dyke Element Type: Fictitious Force Block Colour: 9
+
+Bu özelliği devre dışı bırakmak için Fixed Element Width işareti kaldırılmalıdır
+
+Bu dayka 1. üretim adımında 3 numaralı malzeme atanmalıdır. Bu, şu şekilde belirtilir:
+
+Mining Step 1: 3
+
+Artık işimiz bitti ve düğmesine basarak bu bloğu Build edebiliriz.
+
+düğmesi.
+
+Daykı üretimin altına doğru da uzatmamız gerekir. Bunun için bu bloğu üretimin altına kopyalayabiliriz. Bunun için şunu seçin:
+
+CAD araç çubuğundan CAD > Edit
+
+Bu, düzenleme araç çubuğunu açar
+
+![Figure from page 87](/images/page-87-img-7.png)
+
+Varlıkları kopyalamak için şunu seçin:
+
+CAD > Edit > Copy Entities
+
+Bu, varlıkları kopyalama araç çubuğunu açar
+
+![Figure from page 137](/images/page-137-img-3.png)
+
+Bu yordamı başlattığınızda önce düzenlemek istediğiniz varlıkların bir listesini oluşturmanız istenir. Daykı tıklayın. Bu, kopyalama ofset vektörü iletişim kutusunu açar
+
+![Figure from page 137](/images/page-137-img-5.png)
+
+Bu konumu Pick işlevini kullanarak grafik olarak seçelim.
+
+![Figure from page 137](/images/page-137-img-7.png)
+
+Bu, ofset vektörünü tanımlar
+
+X - offset: 0
+
+Y - offset: -50
+
+Z - offset: -200
+
+Şimdi OK düğmesine tıklayın. Bu, daykı üretimin altına kopyalar.
+
+![Figure from page 138](/images/page-138-img-5.png)
+
+Bu, model oluşturma işlemini tamamlar.
+
+#### Ana kaya kütlesi için malzeme özelliklerini belirleme
+
+Şimdi ana malzemenin özelliklerini belirlememiz gerekir. Bunlar, malzeme özellikleri işlevi kullanılarak girilir
+
+#### CAD > Properties > Material Properties
+
+Bu öğe seçildiğinde, malzeme özelliklerinin düzenlenmesiyle ilgili öğelerin bulunduğu bir alt menü açılır. 1 numaralı malzemenin tanım gereği ana malzeme olduğuna dikkat edin. Diğer malzeme numaraları; cevher, fay kili, dolgu gibi alternatif malzeme bölgelerini tanımlamak için kullanılır. Kullanıcıdan önce düzenlenecek malzeme numarasını girmesi istenir. Önce ana malzemenin özelliklerini tanımlayalım
+
+![Figure from page 139](/images/page-139-img-1.png)
+
+Şunları girin:
+
+Material Name: Granite Host Material #: 1 Young's (deformation) Modulus: 60000 MPa Poisson's Ratio: 0.25
+
+Viscous Moduli sıfır olarak ayarlanabilir; çünkü bunlar yalnızca doğrusal olmayan analizde sünme davranışını simüle etmek için kullanılır.
+
+Burada Mohr-Coulomb ölçütünü kullanmak istiyoruz. Bunun için şunları ayarlayın:
+
+Material Type: Mohr-Coulomb UCS: 60 MPa
+
+Kohezyon parametresi bu durumda kullanılmaz; dolayısıyla sıfır olarak ayarlanabilir.
+
+Friction angle: 30°
+
+Dilatasyon açısı bu durumda kullanılmaz; dolayısıyla sıfır olarak ayarlanabilir.
+
+Gerilme durumu iletişim kutusunu açmak için Stress State düğmesini seçin
+
+![Figure from page 119](/images/page-119-img-1.png)
+
+Bu model için uygun uzak alan gerilme durumu şöyledir:
+
+sa constant:  30 MPa sb constant:  20 MPa sc constant:  20 MPa
+
+Gerilmenin derinlikle değişimini sıfır olarak ayarlayacağız
+
+Dsa variation:  -0.027 MPa/m Dsb variation:  -0.013 MPa/m Dsc variation:  -0.013 MPa/m
+
+Ayrıca gerilme yönelimleri (yönelim ve dalım) sıfır olarak ayarlanmalıdır; böylece sa ve sb yatay, sc ise düşey olarak tanımlanmış olur.
+
+Derinlikle değişimi
+
+s + Ds ( _z_ - _Datum_ )
+
+şeklinde tanımlamak için Datum 1000 metre olarak ayarlanabilir.
+
+Bu şekilde tanımlandığında, sa gerilmesi z = 1000 m derinliğinde 30 MPa'a eşittir ve derinliğin her metresi için 0.027 MPa oranında artar.
+
+#### Cevher için malzeme özelliklerini belirleme
+
+Şimdi cevherin özelliklerini belirlememiz gerekir. Bunlar, malzeme özellikleri işlevi kullanılarak girilir
+
+#### CAD > Properties > Material Properties
+
+Bu öğe seçildiğinde, malzeme özelliklerinin düzenlenmesiyle ilgili öğelerin bulunduğu bir alt menü açılır. 1 numaralı malzemenin tanım gereği ana malzeme olduğuna dikkat edin. Diğer malzeme numaraları; cevher, fay kili, dolgu gibi alternatif malzeme bölgelerini tanımlamak için kullanılır. Kullanıcıdan önce düzenlenecek malzeme numarasını girmesi istenir. Önce ana malzemenin özelliklerini tanımlayalım
+
+Material # değerini 2 olarak ayarlayalım.
+
+![Figure from page 141](/images/page-141-img-4.png)
+
+Tüm parametreler istenen şekilde ayarlanabilir. Bu malzeme DD düzlemlerine eklendiğinden kullanıcı bu konuda özellikle dikkatli olmalıdır. Bu unsurlar, basınç ve kayma altında akarak doğrusal olmayan biçimde davranabilir (bkz. DD Düzlemlerinde Mohr-Coulomb bölümü).
+
+Gerilme durumu iletişim kutusunu açmak için Stress State düğmesini seçin
+
+![Figure from page 119](/images/page-119-img-1.png)
+
+Cevherdeki başlangıç gerilmesinin ana kayaçtakiyle aynı olmasını istiyoruz; bu nedenle Copy from material 1 seçeneğini kullanalım.
+
+#### Dayk için malzeme özelliklerini belirleme
+
+Şimdi daykın özelliklerini belirlememiz gerekir. Bunlar, malzeme özellikleri işlevi kullanılarak girilir
+
+#### CAD > Properties > Material Properties
+
+Bu öğe seçildiğinde, malzeme özelliklerinin düzenlenmesiyle ilgili öğelerin bulunduğu bir alt menü açılır. 1 numaralı malzemenin tanım gereği ana malzeme olduğuna dikkat edin. Diğer malzeme numaraları; cevher, fay kili, dolgu gibi alternatif malzeme bölgelerini tanımlamak için kullanılır. Kullanıcıdan önce düzenlenecek malzeme numarasını girmesi istenir. Önce ana malzemenin özelliklerini tanımlayalım
+
+Material # değerini 3 olarak ayarlayalım.
+
+Tüm parametreler istenen şekilde ayarlanabilir. Map3D Non-Linear kullanılıyorsa, bu unsur basınç ve kayma altında akarak doğrusal olmayan biçimde davranabileceğinden kullanıcı bu konuda özellikle dikkatli olmalıdır (bkz. 3B FF Bloklarında Mohr-Coulomb bölümü).
+
+Gerilme durumu iletişim kutusunu açmak için Stress State düğmesini seçmeyi ve daykın gerilme durumunu ana kayaçtakiyle aynı olacak şekilde ayarlamayı (Copy from material 1) unutmayın.
+
+#### Kontrol parametrelerini belirleme
+
+Şimdi modelin ayrıklaştırılmasını ve çözümünü kontrol edecek parametreleri belirlememiz gerekir. Bunlar, kontrol parametreleri işlevi kullanılarak girilir
+
+#### CAD > Properties > Control Parameters
+
+Bu öğe seçildiğinde, kontrol parametreleriyle ilgili öğelerin bulunduğu bir iletişim kutusu açılır
+
+![Figure from page 143](/images/page-143-img-5.png)
+
+Şunları girin:
+
+Job Title: Tabular Mining
+
+Stress Tolerance, Element Length ve Grid Spacing dışındaki tüm parametreler varsayılan değerlerinde bırakılabilir.
+
+Stress Tolerance: 0.03 MPa
+
+uzak alan gerilme durumunun yaklaşık %0.1'i olarak ayarlanmalıdır. Bu, çözüm sırasında yüzey gerilmelerinin 0.03 MPa sayısal doğrulukla hesaplanmasını sağlar.
+
+Element Length: 20
+
+bu modelde kullanılan en dar unsur olduğundan, daykın kalınlığının (dayk 10 metre kalınlığındadır) iki katına eşit olarak ayarlanmalıdır. Bu parametre, dar damarların veya topukların bulunduğu konumlarda kullanılacak en küçük sınır elemanı boyutunu kontrol etmek için kullanılır. Bu, iyi koşullandırılmış, kolay çözülebilir bir problemin oluşturulmasını sağlar.
+
+Herhangi bir alan noktası ızgarası tanımlamadığımızdan Grid Spacing kullanılmaz.
+
+Ayrıklaştırma ve kümeleme parametreleri için önerilen değerler aşağıdaki gibidir:
+
+%10-20 hata için _DON_ =0.5, _DOL_ = _DOC_ =1, _DOE_ = _DOG_ =2 %5-10 hata için _DON_ =0.5, _DOL_ = _DOC_ =2, _DOE_ = _DOG_ =4 &lt; %5 hata için _DON_ =1.0, _DOL_ =DOC=4, _DOE_ = _DOG_ =8
+
+Daha yüksek doğruluğun gerektiği problemler dışında tüm problemler için kaba analiz sonuçları önerilir. Bu ayarda gerilme tahminlerinde %10-20 sayısal hata beklenebilir. Ayrıntılı analiz sonuçları için kullanılan ayarlar %5-10 sayısal hata sağlar. Yüksek doğruluklu sonuçlar için kullanılan ayarlar %5'ten az sayısal hata sağlar. Bu parametreler için daha yüksek doğruluk ayarları belirleyebilirsiniz; ancak bu, daha büyük bir problem boyutuna ve dolayısıyla daha uzun çalışma sürelerine yol açar.
+
+#### Map3D analizini çalıştırma
+
+Bu aşamada modelin oluşturulması tamamlanmıştır ve analize başlamaya hazırız. Map3D Fault-Slip kullanıyorsanız bu problem için elastik bir çözüm elde edersiniz. Map3D NonLinear kullanıyorsanız tam bir doğrusal olmayan analiz yapılır.
+
+Analiz ana menüden çalıştırılır.
+
+![Figure from page 144](/images/page-144-img-5.png)
+
+Analizin tamamını şunu seçerek çalıştırabilirsiniz:
+
+#### BEM Analysis
+
+Burada bunu aşamalar hâlinde yapacağız. Bu nedenle önce şunu seçin:
+
+#### Discretization
+
+Son kaydetmeden bu yana modelde herhangi bir değişiklik yaptıysanız, bu değişiklikleri kaydetmeniz istenir.
+
+Intersections ve Discretization analizleri tamamlandığında şunu seçin:
+
+#### Analysis > Graphics
+
+Grafik modundayken ayrıklaştırılmış görünüm seçeneğini seçmelisiniz
+
+#### View > Render > Discretize
+
+Bu, blok yüzeylerinin sınır elemanlarına nasıl ayrıklaştırıldığını görmenizi sağlar. Tek tek elemanları görebilmek için ana hatların açık olması gerekir
+
+#### View > Render > Block Outlines
+
+Izgaranın nasıl ayrıklaştırıldığını görmek için şunu seçmelisiniz
+
+#### Plot > Grid Selection > Grid #1
+
+Her şey yolundaysa, şunu seçerek BEM analizine (matris oluşturma ve çözüm) geçebilirsiniz:
+
+#### Analysis
+
+ana menüden, ardından
+
+#### BEM Analysis
+
+öğesini seçin.
+
+Analiz tamamlandığında şunu seçin:
+
+#### Analysis > Graphics
+
+Grafik modundayken istediğiniz herhangi bir parametrenin konturunu çizebilirsiniz. Örneğin tabakalı üretim üzerindeki normal yer değiştirmeyi (kapanma) görüntülemek için şunu seçin:
+
+#### Plot > Surface Components > Dn Normal Displacement (Closure)
+
+Bu, DD düzlemleri üzerinde bir kontur grafiği oluşturur.
+
+#### Ana erişimi oluşturma
+
+Bu, DDLoop ile bir taban planı çizilip ardından bunun 3B bir bloğa ekstrüzyonuyla oluşturulacaktır.
+
+Bunun için analiz iletişim kutusundan şunu seçerek Map3D analizinin CAD aşamasına dönmemiz gerekir:
+
+#### Analysis > Go to CAD
+
+Ardından şunu seçin:
+
+#### Analysis > Graphics
+
+Başlamak için DDLoop oluşturma menü işlevini seçin
+
+#### CAD > Build > DD Loop
+
+Yakalama modunu en yakın kenara (veya en yakın köşeye) ayarlayın
+
+#### CAD > Snap > Nearest Edge
+
+bu işlem yalnızca kenar yakalama düğmesi henüz vurgulanmamışsa gereklidir
+
+).
+
+DDLoop oluşturma yordamının durum çubuğunda bloğun ilk köşesini girmenizi istediğini göreceksiniz
+
+Input: Select Point 1
+
+İlk iki noktayı şekilde gösterildiği gibi seçin.
+
+![Figure from page 146](/images/page-146-img-1.png)
+
+3 ve 4 numaralı noktalar, 1 ve 2 numaralı noktalarla tanımlanan çizgiden ofsetlenerek oluşturulur. Bunun için şunu seçin
+
+#### CAD > Build > Offset Remaining
+
+oluşturma araç çubuğundan.
+
+Ofset vektörünü girmeniz istenir.
+
+![Figure from page 146](/images/page-146-img-7.png)
+
+Ofseti şu şekilde girin
+
+X - offset: 0
+
+Y - offset: 2
+
+#### Z - offset: 0
+
+Bu, 3 ve 4 numaralı noktaları oluşturur ve DDLoop'un oluşturulmasını tamamlar.
+
+Blok özelliklerini girmeniz otomatik olarak istenir
+
+![Figure from page 147](/images/page-147-img-5.png)
+
+Şunları girin:
+
+#### Block Name: Main Access
+
+#### Element Type: Fictitious Force
+
+Bunu yaptığınızda, bloğu ekstrüzyonla oluşturmak için kullanılacak ofset vektörünü girmeniz istenir.
+
+![Figure from page 147](/images/page-147-img-10.png)
+
+![Figure from page 148](/images/page-148-img-2.png)
+
+Ofseti şu şekilde girin:
+
+X - offset: 0 Y - offset: 0 Z - offset: -2
+
+Block Colour: 1 Fixed Element Width:   (bunu işaretsiz bırakın)
+
+Bu erişim 1. üretim adımında kazılmalıdır. Bu, şu şekilde belirtilir:
+
+Mining Step 1: 0
+
+Artık işimiz bitti ve bu bloğu Build edebiliriz.
+
+#### Oluğu oluşturma
+
+Şimdi yukarıda anlatılan yöntemi kullanarak oluğu oluşturun.
+
+İlk iki noktayı şekilde gösterildiği gibi seçin.
+
+![Figure from page 149](/images/page-149-img-1.png)
+
+3 ve 4 numaralı noktalar, 1 ve 2 numaralı noktalarla tanımlanan çizgiden ofsetlenerek oluşturulur. Bunun için şunu seçin
+
+CAD > Build > Offset Remaining
+
+oluşturma araç çubuğundan.
+
+Ofset vektörünü girmeniz istenir.
+
+![Figure from page 149](/images/page-149-img-7.png)
+
+Ofseti şu şekilde girin:
+
+- X - offset: 1
+
+- Y - offset: 0
+
+- Z - offset: 0
+
+Bu, 3 ve 4 numaralı noktaları oluşturur ve DDLoop'un oluşturulmasını tamamlar.
+
+Blok özelliklerini girmeniz otomatik olarak istenir
+
+![Figure from page 147](/images/page-147-img-5.png)
+
+#### Şunları girin:
+
+#### Block Name: Gully
+
+#### Element Type: Fictitious Force
+
+Bunu yaptığınızda, bloğu ekstrüzyonla oluşturmak için kullanılacak ofset vektörünü girmeniz istenir.
+
+![Figure from page 150](/images/page-150-img-12.png)
+
+![Figure from page 148](/images/page-148-img-2.png)
+
+Ofseti şu şekilde girin:
+
+X - offset: 0 Y - offset: 0 Z - offset: -1
+
+Block Colour: 1
+
+Fixed Element Width:   (bunu işaretsiz bırakın)
+
+Bu erişim 1. üretim adımında kazılmalıdır. Bu, şu şekilde belirtilir:
+
+Mining Step 1: 0
+
+Artık işimiz bitti ve bu bloğu Build edebiliriz.
+
+#### Tartışma
+
+Analize devam etmeden önce, modelimize eklenen bu yeni unsurları doğru biçimde kapsayacak şekilde Element Length (_AL_) kontrol parametresini değiştirmemiz gerekir
+
+#### CAD > Properties > Control Parameters
+
+AL, bu modelde kullanılan en dar unsur olduğundan, oluğun kalınlığının (oluk 1 metre kalınlığındadır) iki katına eşit olarak ayarlanmalıdır.
+
+Şimdi modeli ayrıklaştırırsak
+
+#### Analysis > Discretization
+
+dikkatli bir inceleme, oluğa ve ana erişime komşu alanların ayrıklaştırılmasında çok sayıda sınır elemanı kullanıldığını gösterir. Bu unsurların analiz süresi açısından pahalı olacağı açıktır. Bu unsurlar önemli katkı sağlayan etkenler değilse, bunlar analizden çıkarılarak analiz çabasında hatırı sayılır bir tasarruf sağlanabilir. Bu, bu unsurların etkin olmayan hâle getirilmesiyle yapılabilir.
+
+Bunun için analiz iletişim kutusundan
+
+#### Analysis > Go to CAD
+
+komutunu seçin. Ardından şunu seçin:
+
+Analysis > Graphics
+
+Şimdi CAD araç çubuğundan
+
+öğesini seçin
+
+Bu, düzenleme araç çubuğunu açar
+
+![Figure from page 87](/images/page-87-img-7.png)
+
+Varlıkları düzenlemek için şunu seçin:
+
+CAD > Edit > Entity Properties
+
+Bu, varlıkları düzenleme araç çubuğunu açar
+
+![Figure from page 152](/images/page-152-img-12.png)
+
+Bu yordamı başlattığınızda önce düzenlemek istediğiniz varlıkların bir listesini oluşturmanız istenir. Shift tuşunu basılı tutun ve Gully ile Main Access öğelerini seçin. Tabakalı üretimi veya daykı seçmeyin.
+
+Bu unsurları seçtikten sonra yeniden
+
+CAD > Edit > Entity Properties
+
+komutunu seçebilir ya da Entity Properties iletişim kutusunu açmak için Gully veya Main Access öğesine çift tıklayabilirsiniz.
+
+İletişim kutusundaki alanlardan herhangi biri "Variable" olarak görünüyorsa, bunun nedeni seçtiğiniz blokların bazılarının o alan için farklı özelliklere sahip olmasıdır. Bu özellikleri olduğu gibi bırakmak istiyorsanız (yani her blok için farklı), alanı "Variable" olarak bırakın. O alanın değerini seçili tüm bloklar için değiştirmek istiyorsanız, istenen değeri girin.
+
+![Figure from page 147](/images/page-147-img-5.png)
+
+Bu örnekte değiştirmek istediğimiz tek alan Element Type parametresidir. Bunu Inactive Fictitious Force olarak ayarlayın
+
+Element Type: Inactive Fictitious Force
+
+ardından OK düğmesini seçin.
+
+Şimdi şunu seçerek BEM analizini yeniden başlatabilirsiniz:
+
+BEM Analysis
+
+![Figure from page 144](/images/page-144-img-5.png)
