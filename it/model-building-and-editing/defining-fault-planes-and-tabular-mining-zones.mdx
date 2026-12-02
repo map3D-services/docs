@@ -1,0 +1,59 @@
+---
+title: "Definizione dei piani di faglia e delle zone di coltivazione tabulare"
+---
+
+![Figure from page 52](/images/page-52-img-7.png)
+
+I modelli possono essere costruiti a partire da singole porzioni di superficie. Queste sono definite da poligoni a 3 o 4 lati che non devono necessariamente essere planari. Gli angoli possono essere inseriti con orientamento sia orario sia antiorario. Qualsiasi angolo può essere ripetuto per definire forme a 3 lati e cunei.
+
+#### CAD > Build > DD Loop
+
+Queste forme possono essere costruite con le funzioni CAD integrate in Map3D oppure importate da altri pacchetti CAD in uno dei seguenti formati:
+
+- Formato AutoCAD-DXF. È un diffuso file di scambio di disegni con l'estensione ".DXF".
+
+- Il formato Point file è un file di dati ASCII universale con l'estensione ".PNT".
+
+![Figure from page 53](/images/page-53-img-1.png)
+
+A differenza di altri programmi di analisi (metodi degli elementi al contorno isoparametrici e metodi agli elementi finiti o alle differenze finite), non è necessario che queste piastre condividano vertici in comune. Gli utenti sono liberi di definire elementi con suddivisioni a metà dei loro bordi, purché non esistano lacune.
+
+I piani di faglia e la coltivazione tabulare vengono costruiti secondo gli stessi principi dei normali modelli di scavo. Queste caratteristiche vengono semplicemente specificate insieme agli altri scavi e alle zone a più materiali e possono essere utilizzate contemporaneamente a tutte le altre funzionalità di Map3D.
+
+![Figure from page 53](/images/page-53-img-4.png)
+
+I piani di faglia e le zone di coltivazione tabulare vengono definiti mediante elementi di discontinuità di spostamento. Questi possono essere specificati solo tramite definizioni di piastre. I quattro angoli della piastra definiscono gli estremi della discontinuità di spostamento. Le discontinuità di spostamento possono intersecare gli scavi in qualsiasi posizione, poiché Map3D costruisce internamente le intersezioni dei bordi.
+
+Come nella sezione precedente, l'unica considerazione che deve essere rigorosamente osservata nella definizione dei piani di faglia è la convenzione secondo cui i numeri di materiale più alti hanno priorità su quelli più bassi. Quando si considera l'intersezione di due caratteristiche diverse, come una faglia con un dicco, è la caratteristica a cui è stato assegnato il numero di materiale più alto a prevalere sull'altra.
+
+Un aspetto da tenere presente quando si utilizza la modellazione non lineare (sia per lo scorrimento di faglia sia per la plasticizzazione generalizzata in Map3D Non-Linear) è che la tensione a grande distanza non deve superare la resistenza. Se le tensioni a grande distanza superano la resistenza dell'ammasso roccioso, l'ammasso roccioso stesso sarà instabile. Sebbene ciò possa essere ammissibile in alcuni problemi di scorrimento viscoso, in generale non è accettabile e non sono possibili soluzioni in regime stazionario (cioè senza scorrimento viscoso).
+
+![Figure from page 54](/images/page-54-img-4.png)
+
+Questa limitazione è più severa quando si simulano le faglie. Qualsiasi faglia può trovarsi in equilibrio statico (cioè con tensioni pari alla resistenza) o molto vicino ad esso rispetto allo stato di tensione a grande distanza. Per faglie deboli con rapporti di tensione elevati, le tensioni principali devono essere orientate quasi perpendicolarmente o parallelamente al piano di faglia; in caso contrario la faglia sarà instabile e scorrerà anche senza alcuna coltivazione. Questa condizione in generale non è accettabile, poiché non sono possibili soluzioni in regime stazionario (cioè senza scorrimento viscoso).
+
+Nel caso in cui s1 sia orientata con un angolo J rispetto al piano di faglia, la tensione di taglio e la tensione normale agenti sulla faglia sono date da
+
+ts = ( s1 - s2 ) sin(J) cos(J)
+
+sn = s1 sin² (J) +  s2 cos² (J)
+
+sostituendo queste espressioni nella relazione di resistenza al taglio
+
+|ts| = Cohesion + sn tan(j)
+
+si ottiene che lo stato di tensione deve soddisfare
+
+|( s1 - s2 ) sin(J) cos(J)| = Cohesion + [ s1 sin² (J) +  s2 cos² (J) ] tan(j)
+
+Ad esempio, con
+
+s1 = 32 MPa s2 = 16 MPa Cohesion = 0 j = 10°
+
+J deve essere inferiore a 11° oppure compreso tra 69° e 90°.
+
+Con
+
+s1 = 60 MPa s2 = 16 MPa Cohesion = 0 j = 30°
+
+J deve essere inferiore a 15° oppure compreso tra 45° e 90°.

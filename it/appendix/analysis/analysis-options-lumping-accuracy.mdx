@@ -1,0 +1,17 @@
+---
+title: "Analisi > Opzioni > Accuratezza del raggruppamento"
+---
+
+Quando questa opzione è selezionata, il raggruppamento sarà consentito solo tra elementi adiacenti che condividono lo stesso sistema di coordinate locale (ovvero normali parallele e lati paralleli). Ciò garantisce un'accuratezza relativamente buona delle zone raggruppate.
+
+Quando questa opzione non è selezionata, il raggruppamento sarà consentito tra tutti gli elementi adiacenti indipendentemente dall'orientamento. Questa procedura comporta un maggiore raggruppamento e quindi una matrice dei coefficienti di dimensioni inferiori, ma a scapito di una ridotta accuratezza dei risultati.
+
+Il metodo degli elementi al contorno genera una matrice dei coefficienti completamente piena di dimensioni 4•n² byte, dove n è il numero di gradi di libertà. Anche per problemi di piccole dimensioni, i requisiti di spazio su disco e il tempo di analisi possono diventare molto elevati (ad es. 20.000 gradi di libertà richiedono 2 GByte di spazio su disco senza raggruppamento). I problemi di grandi dimensioni diventano rapidamente impraticabili da risolvere (ad es. 200.000 gradi di libertà richiedono 160 GByte di spazio su disco senza raggruppamento). Per superare questo problema, in Map3D viene eseguita una procedura denominata raggruppamento della matrice. Essa consente in genere di ridurre le dimensioni della matrice dei coefficienti di un fattore 10 per i problemi di piccole dimensioni e di oltre 100 volte per i problemi più grandi.
+
+Note
+
+Questa funzione deve essere selezionata prima di eseguire l'analisi di discretizzazione
+
+#### Analysis > Discretization
+
+Per informazioni sul raggruppamento, fare riferimento a Analysis > Options > Lumping.

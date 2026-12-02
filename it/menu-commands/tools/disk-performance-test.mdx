@@ -1,0 +1,27 @@
+---
+title: "Test delle prestazioni del disco"
+---
+
+Verifica le prestazioni del sistema del disco rigido.
+
+Questo test simula il comportamento di Map3D durante la fase di soluzione dell'analisi BEM.
+
+Buffer Size - Dimensione del buffer utilizzato per le letture e le scritture su disco. Map3D utilizza un buffer da 256K per le letture e le scritture dei file.
+
+Write Through - Indica al sistema di scrivere saltando qualsiasi cache intermedia e passando direttamente al disco. Map3D utilizza "Write Through" per le scritture dei file.
+
+No Buffering - Indica al sistema di scrivere sul file senza alcun buffering o caching intermedio. Map3D utilizza "No Buffering" per le scritture dei file.
+
+Asynchronous I/O - Indica al sistema di consentire l'esecuzione simultanea di più operazioni di lettura e/o scrittura. Questa opzione è supportata solo con Windows NT/2000. È possibile impostare Map3D per utilizzare questa funzione con
+
+#### Analysis > Options > Async I/O
+
+Size MB - Dimensione del file utilizzato per il test. Si consiglia di eseguire questo test con un file di grandi dimensioni (considerevolmente maggiore della quantità di RAM). Drive - Unità disco utilizzata per il test.
+
+I risultati importanti sono:
+
+Write rate - il numero di MByte scritti su disco al secondo. È lecito aspettarsi più di 5-10 MB/secondo.
+
+Read rate - il numero di MByte letti dal disco al secondo. È lecito aspettarsi più di 5-10 MB/secondo.
+
+Multiply/sec - il numero di moltiplicazioni in virgola mobile eseguite al secondo. È lecito aspettarsi più di 50 MFLOPS.

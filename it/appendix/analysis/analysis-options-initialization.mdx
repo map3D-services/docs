@@ -1,0 +1,25 @@
+---
+title: "Analisi > Opzioni > Inizializzazione"
+---
+
+Inizializza il modello in modo che l'analisi prosegua dal punto in cui si era conclusa un'analisi precedente.
+
+Questa opzione consente di avviare una nuova analisi dal punto in cui si era conclusa l'analisi di un modello precedente. Tutte le componenti non lineari, a deformazione nulla e di carico sismico (il carico sismico solo in Map3Di) vengono trasferite al nuovo modello dall'analisi precedente.
+
+Perché questa funzione operi correttamente, il nuovo modello deve contenere tutti i dati (geometria) del modello di inizializzazione, oltre a eventuali nuovi dati, fasi di coltivazione o griglie. Non è necessario utilizzare la stessa discretizzazione o gli stessi piani della griglia.
+
+Per eseguire l'inizializzazione, i seguenti file devono essere integri:
+
+file.00n, dove n rappresenta il numero della fase di coltivazione in cui si è conclusa l'analisi precedente. file.dms: questo file viene utilizzato solo con l'opzione di deformazione nulla (Analysis > Options > Zero Strain Support Placement).
+
+file.hms: questo file viene utilizzato solo da Map3Di e serve ad accumulare il carico di campo man mano che l'analisi procede.
+
+Note:
+
+Questa funzione deve essere selezionata prima di eseguire l'analisi BEM di Map3D
+
+#### Analysis > BEM Analysis
+
+Questa opzione richiede calcoli aggiuntivi e quindi aumenta il tempo di analisi.
+
+Fare riferimento a Analysis > Options > Restart per riavviare un'analisi interrotta o sospesa a causa di un'interruzione di corrente o di un arresto anomalo del sistema operativo.

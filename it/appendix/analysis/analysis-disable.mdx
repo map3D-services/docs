@@ -1,0 +1,37 @@
+---
+title: "Analisi > Disabilita"
+---
+
+Disabilita gli elementi al contorno che presentano un errore di tensione superficiale ( _Serr_ ) superiore a dieci volte il valore quadratico medio ( _Rms_ ) calcolato su tutti gli elementi.
+
+Durante la soluzione della matrice, Map3D tenta di risolvere progressivamente le equazioni simultanee salvate nella matrice dei coefficienti, insieme a qualsiasi altra equazione che descriva le zone di materiale alternative, lo scorrimento delle faglie, lo scorrimento viscoso, ecc. Si assume che sia stata ottenuta una soluzione convergente quando l'errore massimo di tensione superficiale e l'errore massimo del criterio di rottura scendono al di sotto della tolleranza di tensione _STOL_ specificata dall'utente.
+
+Analysis > CParams > STOL
+
+In alcuni problemi, determinati elementi non convergono verso una soluzione a causa di un condizionamento numerico eccessivamente scarso. Se il livello di accuratezza attuale è soddisfacente, è possibile forzare una soluzione selezionando questa opzione.
+
+Questa funzione istruisce Map3D a disabilitare tutti gli elementi con valori di _Serr_ > 10 _Rms_. Dopo alcune iterazioni dall'esecuzione della funzione, possono comparire altri elementi con lo stesso problema, rendendo necessario eseguirla di nuovo. Dopo alcune ripetizioni tutti gli elementi problematici risulteranno disabilitati e la soluzione potrà procedere fino alla convergenza.
+
+Utilizzare questa funzione con la massima cautela, poiché i risultati conterranno errori numerici che potrebbero essere significativi.
+
+Note:
+
+La distribuzione dell'errore di tensione superficiale può essere visualizzata selezionando
+
+Plot > Surface Components > Serr Stress Error
+
+dalla barra degli strumenti di risoluzione (solve toolbar).
+
+La distribuzione dell'errore del criterio di rottura può essere visualizzata selezionando
+
+Plot > Surface Components > Ferr Failure Error
+
+dalla barra degli strumenti di risoluzione (solve toolbar).
+
+Durante l'analisi, la barra degli strumenti di risoluzione viene visualizzata quando si sospende l'analisi
+
+Analysis > Suspend
+
+solo se è stata selezionata l'opzione
+
+#### Tools > Solve Toolbar

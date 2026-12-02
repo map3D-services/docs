@@ -1,0 +1,21 @@
+---
+title: "Creazione di modelli a partire da blocchi"
+---
+
+![Figure from page 45](/images/page-45-img-6.png)
+
+Per molti problemi i dettagli della forma esatta delle superfici di scavo non sono importanti, poiché si cerca una valutazione più globale della stabilità, ad esempio le condizioni di pilastri, spalle o tetto. Poiché descrivere la posizione e le connessioni di ogni superficie è molto laborioso, in Map3D i modelli possono anche essere assemblati a partire da blocchi tridimensionali.
+
+CAD > Build > Block
+
+CAD > Build > DD Loop CAD > Build > FF Loop
+
+#### CAD > Build > Tunnel
+
+Questi blocchi vengono utilizzati per la costruzione di scavi tridimensionali, zone di materiale alternativo e zone riempite. Sono definiti da una faccia superiore e una inferiore, ciascuna con 4 spigoli. Gli spigoli possono essere immessi in senso orario o antiorario, purché le facce superiore e inferiore siano allineate tra loro (ovvero lo spigolo 5 deve essere opposto allo spigolo 1, il 2 opposto al 6, ecc.). I lati non devono essere né paralleli né planari e qualsiasi spigolo può essere ripetuto per definire forme a 3 lati e cunei.
+
+Questi blocchi possono essere impilati per creare forme di scavo complesse o contorni di zone mineralizzate. Sono collegati tra loro condividendo spigoli comuni oppure per il fatto che si intersecano. I lati comuni a più blocchi o che penetrano in altri blocchi vengono tagliati ed eliminati automaticamente. Il volume contenuto all'interno della struttura di blocchi definisce uno scavo, una zona mineralizzata, una zona di snervamento, zone riempite, ecc.
+
+![Figure from page 46](/images/page-46-img-2.png)
+
+Per illustrare questo concetto, si consideri una semplice configurazione di punto di estrazione, assemblata a partire da 4 blocchi. Il blocco 1 rappresenta la galleria di estrazione, il blocco 2 rappresenta la traversa, il blocco 3 rappresenta il punto di estrazione e il blocco 4 rappresenta la camera di coltivazione. Il pre-processore di Map3D identifica le connessioni tra questi blocchi, li taglia ed elimina le superfici comuni ai blocchi adiacenti.

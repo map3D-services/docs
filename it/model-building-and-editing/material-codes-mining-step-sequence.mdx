@@ -1,0 +1,45 @@
+---
+title: "Codici materiale - Sequenza delle fasi di coltivazione"
+---
+
+La sequenza delle fasi di coltivazione viene specificata semplicemente assegnando i codici materiale appropriati alla fase di coltivazione desiderata. Il codice materiale rappresenta il numero del materiale presente all'interno del blocco. Per impostazione predefinita, il materiale ospite è il materiale numero 1. A qualsiasi regione che abbia un insieme di proprietà (tensione iniziale, risposta elastica o resistenza) diverso da quello del materiale ospite deve semplicemente essere assegnato un codice materiale positivo che indichi le proprietà da associare a ciascun gruppo di blocchi.
+
+Il codice materiale 0 specifica che l'elemento avrà tensioni superficiali nulle. È il valore predefinito e viene normalmente utilizzato per le superfici di scavo, la superficie del terreno e le pareti delle miniere a cielo aperto.
+
+Il codice materiale -M (ad esempio -2) specifica che l'elemento avrà tensioni superficiali pari allo stato di tensione associato al materiale numero M. È utile per modellare aperture pressurizzate o tensioni che variano con la profondità (ad esempio il riempimento).
+
+Il codice materiale +M (ad esempio 2) specifica che la regione racchiusa si comporterà secondo le proprietà associate al materiale numero M. Questo codice viene utilizzato per specificare regioni che hanno proprietà diverse da quelle del materiale ospite (ad esempio minerale, dicchi, riempimento, ecc.).
+
+I codici materiale vengono assegnati durante la costruzione del modello utilizzando
+
+CAD > Build > Block
+
+CAD > Build > DD Loop
+
+CAD > Build > FF Loop
+
+I codici materiale possono essere assegnati in qualsiasi momento utilizzando
+
+CAD > Edit > Entity Properties
+
+Verrà visualizzata la seguente richiesta
+
+![Figure from page 50](/images/page-50-img-1.png)
+
+In questo esempio, il blocco selezionato non viene utilizzato nella fase 1. Nella fase di coltivazione 2 gli vengono assegnate le proprietà del materiale numero 2. Nella fase di coltivazione 3 il blocco viene scavato. Infine, nella fase di coltivazione 4 il blocco viene riempito con il materiale numero 4.
+
+Questa procedura può essere utilizzata con elementi di tipo forza fittizia per definire zone tridimensionali con tensioni e proprietà dei materiali diverse (ad esempio dicchi rigidi, zone mineralizzate tenere o zone in plasticizzazione). Può essere utilizzata anche con elementi di tipo discontinuità di spostamento per definire zone planari con tensioni e proprietà dei materiali diverse (ad esempio faglie riempite di gouge, pilastri in plasticizzazione nella coltivazione tabulare).
+
+I codici materiale possono avere un valore diverso a ogni fase di coltivazione. Se non viene assegnato alcun codice materiale (cioè se il codice materiale viene lasciato vuoto), il blocco rimane inattivo.
+
+È importante ricordare la convenzione secondo cui i numeri di materiale (codici materiale) più alti hanno la priorità su quelli più bassi. Questa convenzione è stata adottata per risolvere l'ambiguità che si presenta considerando l'intersezione di più elementi diversi, come una faglia con un dicco, oppure il riempimento collocato in una parte di una camera di coltivazione. Per evitare problemi, si consiglia di utilizzare i numeri di materiale più alti per il riempimento.
+
+Quando si simulano sistemi di sostegno rigidi come archi, centine in acciaio, puntelli, rivestimenti spessi, cataste di legname, riempimenti resistenti, ecc., è necessario modellare il movimento del terreno fino al punto di posa del sostegno, quindi inserire gli elementi di sostegno in uno stato privo di tensione/deformazione oppure con una precompressione prescritta. A tale scopo, occorre prima scavare l'elemento di sostegno desiderato (blocco 3D FF o piano DD) fino allo stato di precompressione voluto (utilizzare un codice materiale pari a zero per tensioni nulle oppure un numero di materiale negativo per uno stato di tensione prescritto), quindi, in una fase di coltivazione successiva, inserire il materiale di sostegno (utilizzando a tale scopo un numero di materiale positivo). Con l'opzione Analysis > Options > Zero Strain Support Placement selezionata, Map3D esegue i calcoli necessari per posizionare gli elementi di sostegno in uno stato privo di tensione/deformazione oppure con una precompressione prescritta nella fase di coltivazione corrente. L'azione di scavo fino a uno stato di tensione nulla o prescritta, seguita dall'inserimento di un materiale alternativo, segnala a Map3D di eseguire i calcoli richiesti.
+
+Questa procedura è particolarmente utile per la simulazione di elementi di sostegno strutturale e consente di gestire il posizionamento, la modifica delle proprietà e la successiva rimozione, se lo si desidera. Questa opzione è stata abilitata per l'uso con blocchi 3D FF e/o piani DD.
+
+Senza questa opzione, tutti i materiali vengono posizionati nello stato di deformazione precedente alla coltivazione. Ciò può causare tensioni elevate errate, in particolare negli elementi di sostegno rigidi.
+
+La sequenza di coltivazione ottenuta può essere visualizzata in modalità grafica di Map3D semplicemente scorrendo tra le fasi di coltivazione utilizzando
+
+File > Mining Step

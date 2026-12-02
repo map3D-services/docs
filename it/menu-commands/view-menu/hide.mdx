@@ -1,0 +1,111 @@
+---
+title: "Nascondi"
+---
+
+- **5.2.1.1** **Off**
+
+Questi strumenti servono a nascondere facilmente varie parti della geometria.
+
+![Figure from page 202](/images/page-202-img-11.png)
+
+Selezionando il pulsante sulla barra degli strumenti View si attiva la barra degli strumenti Hide
+
+![Figure from page 202](/images/page-202-img-13.png)
+
+Si noti che, se il pulsante non è presente sulla barra degli strumenti View, può essere aggiunto utilizzando il pulsante e selezionando poi Hide > Hide More.
+
+View > Hide > Off   Disattiva la funzione di occultamento.
+
+View > Hide > Surfaces   Nasconde le superfici selezionandole una alla volta.
+
+View > Hide > Blocks   Nasconde tutte le superfici che costituiscono il blocco selezionato.
+
+View > Hide > Numbers   Nasconde tutte le superfici con il numero di colore del blocco selezionato.
+
+View > Hide > Colour   Nasconde tutte le superfici con il colore selezionato.
+
+View > Hide > Materials   Nasconde tutte le superfici con il numero di materiale selezionato. Lo stesso blocco può contenere materiali diversi a seconda della fase di coltivazione attualmente attiva.
+
+Quando si utilizza quest'ultima funzione, assicurarsi di selezionare la fase di coltivazione appropriata
+
+File > Mining Step
+
+View > Hide > Names   Nasconde tutte le superfici con il nome di blocco selezionato.
+
+View > Hide > Steps   Nasconde tutte le superfici coltivate nella fase selezionata.
+
+View > Hide > Window   Nasconde tutte le superfici all'interno della finestra selezionata. Le entità vengono selezionate solo se l'intera entità è contenuta nella finestra.
+
+View > Hide > Crossing   Nasconde tutte le superfici all'interno della finestra di intersezione. Le entità vengono selezionate anche se solo una parte dell'entità si trova all'interno della finestra.
+
+View > Hide > Undo last Hide   Annulla l'ultima operazione di occultamento (attualmente ne vengono salvate al massimo 10).
+
+View > Hide > Redo last Hide   Ripete l'operazione di occultamento precedente (attualmente ne vengono salvate al massimo 10).
+
+View > Hide > Unhide All   Mostra tutte le superfici attualmente nascoste.
+
+View > Hide > Inactive   Se attivato, vengono visualizzati gli elementi inattivi. Le superfici inattive vengono utilizzate per visualizzare elementi che devono essere inclusi solo a scopo di visualizzazione e non devono essere utilizzati per la vera e propria analisi delle tensioni
+
+#### CAD > Edit > Entity Properties
+
+View > Hide > Solids   Se attivato, i solidi vengono nascosti. I solidi sono blocchi 3D o piani DD che non sono scavati.
+
+Con il procedere della sequenza di coltivazione
+
+#### File > Mining Step
+
+verranno scavati blocchi diversi. Per visualizzare solo gli scavi, attivare questa opzione.
+
+View > Hide > Excavations   Se attivato, gli scavi vengono nascosti.
+
+View > Hide > Unused   Se attivato, gli elementi inutilizzati vengono nascosti. Gli elementi inutilizzati sono superfici di blocchi 3D o piani DD che non vengono utilizzati nell'analisi. Tali elementi esistono dove una faglia attraversa uno scavo, oppure dove un materiale con un numero di materiale inferiore si trova all'interno di una zona con un numero di materiale superiore (ad es. un dicco che attraversa una zona mineralizzata).
+
+Con il procedere della sequenza di coltivazione
+
+#### File > Mining Step
+
+questa situazione può cambiare. Per nascondere le superfici inutilizzate, attivare questa opzione. Fare riferimento a
+
+Analysis > Options > Closure
+
+#### Creazione di zone di materiale alternativo
+
+per ulteriori approfondimenti.
+
+View > Hide > Translucent   Se attivato, le superfici nascoste vengono visualizzate in modo traslucido.
+
+View > Hide > Show Errors   Nasconde/mostra gli errori (se attivato, mostra solo gli errori degli elementi). Si noti che questa opzione può essere utilizzata insieme all'opzione View > Hide > Translucent.
+
+View > Hide > Hide Errors   Nasconde/mostra gli errori (se attivato, non mostra gli errori degli elementi
+
+#### ).
+
+Nella fase CAD, i vari colori indicano i seguenti problemi:
+
+- Viola - sono stati rilevati e riempiti dei vuoti, risolvendo così il problema. Questo messaggio non indica un errore e viene fornito come informazione per l'utente.
+
+- Verde - sono stati rilevati ed eliminati blocchi duplicati, risolvendo così il problema. Questo messaggio non indica un errore e viene fornito come informazione per l'utente.
+
+- Blu - sono stati rilevati vuoti stretti. Questi vuoti non indicano un errore e non costituiscono necessariamente un problema; tuttavia, se si verificano problemi durante l'analisi delle intersezioni o l'analisi BEM, queste posizioni ne sono le cause più probabili. Questo messaggio non indica un errore e viene fornito come avviso per l'utente.
+
+- Bianco - sono stati rilevati spigoli che si collegano in modo errato. I blocchi chiusi devono avere tutti gli spigoli collegati in modo coerente, in modo che l'interno e l'esterno di un blocco possano essere determinati in modo coerente. Gli spigoli bianchi non soddisfano questo requisito. Questo messaggio indica un errore che deve essere corretto prima di procedere con l'analisi.
+
+- Arancione - sono stati rilevati spigoli che non si collegano ad altri spigoli. I blocchi chiusi devono avere tutti gli spigoli collegati a un altro spigolo per formare un blocco chiuso. Gli spigoli arancioni non soddisfano questo requisito. Questo messaggio indica un errore che deve essere corretto prima di procedere con l'analisi.
+
+- Giallo - sono stati rilevati spigoli che si collegano a più di un altro spigolo. I blocchi chiusi devono avere tutti gli spigoli collegati a un solo altro spigolo per formare un blocco chiuso. Gli spigoli gialli non soddisfano questo requisito. Questo messaggio indica un errore che deve essere corretto prima di procedere con l'analisi.
+
+- Rosso - evidenzia le zone Visco-Plastic con forme esaedriche non valide. In Map3D Visco-Plastic, le zone plastiche possono avere solo forma esaedrica (4 vertici in alto e 4 vertici in basso) o una degenerazione di tale forma, come il tetraedro.
+
+Nella fase INTERSECTION, i vari colori indicano i seguenti problemi:
+
+- Viola - una superficie è stata disabilitata a causa di un contatto non risolvibile. Durante l'analisi dei contatti tra le varie superfici dei blocchi, non è stato possibile risolvere il modo in cui questa superficie si interfaccia con un'altra superficie, quindi la superficie è stata disabilitata e non verrà utilizzata nell'analisi delle tensioni BEM. La causa più probabile di questo problema è una forma molto anomala, come un triangolo estremamente stretto. Sebbene si tratti di un errore, tali errori possono normalmente essere ignorati, poiché le forme estremamente strette contribuiscono poco ai risultati dell'analisi.
+
+- Verde - una superficie è stata disabilitata a causa di una chiusura non risolvibile. Durante l'analisi della chiusura di un blocco, non è stato possibile risolvere il modo in cui questa superficie si interfaccia con il blocco, quindi la superficie è stata disabilitata e non verrà utilizzata nell'analisi delle tensioni BEM. La causa più probabile di questo problema è una forma molto anomala, come un triangolo estremamente stretto. Sebbene si tratti di un errore, tali errori possono normalmente essere ignorati, poiché le forme estremamente strette contribuiscono poco ai risultati dell'analisi.
+
+- Blu - sono stati rilevati vuoti stretti. Questi vuoti non indicano un errore e non costituiscono necessariamente un problema; tuttavia, se si verificano problemi durante l'analisi delle intersezioni o l'analisi BEM, queste posizioni ne sono le cause più probabili. Questo messaggio non indica un errore e viene fornito come avviso per l'utente.
+
+- Bianco - sono state rilevate superfici non chiuse. Durante l'analisi della chiusura di un blocco è risultato che l'interno e l'esterno del blocco non potevano essere determinati in modo coerente. Questo messaggio indica un errore che deve essere corretto prima di procedere con l'analisi.
+
+- Arancione - sono stati rilevati spigoli che non si collegano ad altri spigoli. I blocchi chiusi devono avere tutti gli spigoli collegati a un altro spigolo per formare un blocco chiuso. Gli spigoli arancioni non soddisfano questo requisito. Questo messaggio indica un errore che deve essere corretto prima di procedere con l'analisi.
+
+- Giallo - una superficie è stata disabilitata a causa di una forma non risolvibile. La causa più probabile di questo problema è una forma molto anomala, come un triangolo estremamente stretto. Sebbene si tratti di un errore, tali errori possono normalmente essere ignorati, poiché le forme estremamente strette contribuiscono poco ai risultati dell'analisi.

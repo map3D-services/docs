@@ -1,0 +1,125 @@
+---
+title: "Opzioni del piano delle isolinee"
+---
+
+Consente di configurare il piano utilizzato per tracciare le isolinee dei dati dei punti di visualizzazione (vedere Visualization).
+
+![Figure from page 469](/images/page-469-img-3.png)
+
+**X-centre** – il valore della coordinata x del centro del piano delle isolinee.
+
+**Y-centre** – il valore della coordinata y del centro del piano delle isolinee. **Z-centre** – il valore della coordinata z del centro del piano delle isolinee. **Dip of plane** – l'inclinazione (dip) del piano delle isolinee.
+
+**Dip direction** – la direzione di immersione del piano delle isolinee.
+
+**Dip of normal** – l'inclinazione della normale al piano delle isolinee (questo valore è a 90° dall'inclinazione del piano).
+
+**Pick Normal** - attiva il cursore per consentire la selezione interattiva di una superficie. Il centro, l'inclinazione e la direzione di immersione del piano delle isolinee verranno impostati parallelamente alla superficie selezionata.
+
+**Copy from Grid#** – copia i parametri di posizione e orientamento da un piano di griglia del modello. **Linear regression** – trova il piano di migliore adattamento ai dati sismici minimizzando la distanza normale
+
+di tutti i punti dal piano.
+
+**Make Grid** – crea un piano di griglia del modello a partire dal piano delle isolinee.
+
+**Make Map3Di file** – genera, a partire dai dati con isolinee, un file di dati da utilizzare per il carico sismico in un'analisi **Map3Di** (maggiori dettagli di seguito).
+
+#### Contour Plane Options:
+
+**Num in voxel** – vengono tracciate le isolinee del conteggio dei punti all'interno di ciascun voxel. **Sum in voxel** – vengono tracciate le isolinee della somma dei valori dell'equazione di tracciamento per tutti i punti situati nel voxel.
+
+**Sum/Num in voxel** – vengono tracciate le isolinee del quoziente dei due valori.
+
+![Figure from page 470](/images/page-470-img-3.png)
+
+![Figure from page 470](/images/page-470-img-4.png)
+
+- **Grid spacing** – la spaziatura della griglia utilizzata per tracciare le isolinee dei dati sismici. Poiché il voxel è centrato in ciascun vertice della griglia, questo parametro controlla la densità dei voxel. Si noti che, se la spaziatura della griglia è inferiore alla larghezza del voxel, i voxel adiacenti si sovrapporranno.
+
+**Voxel width** – la larghezza del voxel è misurata parallelamente ai bordi del piano di griglia.
+
+**Voxel height** – l'altezza del voxel è misurata perpendicolarmente al piano di griglia. Ciò consente all'utente di
+
+limitare la distanza dal piano di griglia entro la quale i dati vengono inclusi nelle isolinee.
+
+**Outlines** – disegna i contorni effettivi dei voxel.
+
+- **Persist** – quando selezionata, i punti vengono ritracciati ogni volta che il modello viene riorientato, traslato o ingrandito. Poiché questa operazione può richiedere molto tempo per modelli di grandi dimensioni, questa opzione potrebbe non essere sempre desiderabile.
+
+**Translucent** - disegna i punti come sfere traslucide.
+
+**Zero Contour** - quando deselezionata, le isolinee al di sotto dell'intervallo minimo delle isolinee non vengono disegnate. Ciò
+
+è utile per visualizzare le isolinee quando è importante solo la parte superiore dell'intervallo. **Range** – specifica il minimo, il massimo e l'intervallo per la scala dei raggi e per le isolinee.
+
+- Plot rigenera il grafico. Questo pulsante può essere inserito nella View Toolbar (Tools >
+
+- View Toolbar Configure) o nella Contour Toolbar (Tools > Contour Toolbar Configure).
+
+#### Linear Regression:
+
+La regressione lineare viene eseguita trovando il piano che ha il valore **_rms_** minimo (la radice del valore quadratico medio, ovvero la distanza media di tutti i punti dal piano adattato).
+
+La teoria standard del coefficiente di correlazione non è adatta come misura della bontà di adattamento in questo caso. Questo perché non ci interessa la "misura del grado di associazione tra variabili", ma vogliamo piuttosto una misura di quanto bene il piano adattato rappresenti i dati. Si noti che, se tutti i dati giacciono su un unico piano orizzontale, si ha un adattamento perfetto al piano. Per definizione, tuttavia, la correlazione è nulla
+
+(e quindi il coefficiente di correlazione è pari a zero) perché il valore di z non dipende dai valori di x o y. Questo non è ciò che vogliamo.
+
+Qui viene definito un parametro simile a un coefficiente di variazione (una misura della variabilità divisa per la grandezza). **_Cv_** è definito semplicemente come il valore **_rms_** (la distanza media di tutti i punti dal piano adattato) diviso per la distanza media di tutti i punti dal baricentro. Questo misura quanto bene il piano rappresenta i dati. Questo rapporto è solitamente espresso in percentuale. Definito in questo modo, dati casuali danno **Cv** =100% (variabilità del 100%). Un adattamento perfetto dà **_Cv_** =0 (variabilità dello 0%). Si noti che **_Cv_** può superare il 100%. Questo parametro può essere inteso come il rapporto tra la variabilità attorno al piano e l'ampiezza fisica dell'insieme di dati.
+
+Ciò è molto simile alla definizione formale del coefficiente di variazione, che è la deviazione standard divisa per la media. La maggior parte dei materiali geologici ha proprietà con **_Cv_** dell'ordine del 20-30%. **_Cv_** potrebbe essere trasformato in un coefficiente di correlazione equivalente utilizzando
+
+**_r_ = (1-** **_Cv_ ²)**<sup>**½**</sup>
+
+ma questo non è in realtà il parametro corretto da utilizzare e vi sono problemi di definizione nei casi in cui **_Cv_** supera 1.
+
+Sia **rms** sia **_Cv_** vengono visualizzati per il piano corrente ogni volta che i dati vengono tracciati.
+
+#### Make Map3Di file:
+
+Per creare un file di carico Map3Di è necessario determinare la distribuzione dello spostamento di taglio (ride) indicata dalla sismicità. Ciò richiede diverse ipotesi (fare riferimento a A. McGarr, "Some Applications of Seismic Source Mechanism Studies to Assessing Underground Hazard", Proc. 1st International Symposium on Rockbursts and Seismicity in Mines, SAIMM, Johannesburg, 1984, pp. 199-208, e Hoffman, G, R. Sewjee and G. van Aswegan, "First steps in the integration of numerical modelling and seismic monitoring", 5th International Symposium on Rockburst and Seismicity in Mines, SAIMM, Johannesburg, 2000, pp. 397-404.) che sono descritte di seguito:
+
+1) Ipotesi di un modello di scorrimento. Si può considerare un modello a fessura ellittica (Brune) oppure un modello ad asperità con bordi morbidi dovuti allo scorrimento viscoso (Walsh, J.J. and J. Waterson, "Distribution of cumulative displacements and seismic slip on a single normal fault surface", J. Struct. Geol., V. 9, 1987, pp. 1039-1046). In genere si utilizza una forma circolare (a moneta), a meno che l'utente non disponga di un modo per definire una forma alternativa.
+
+2) Il valore medio dello scorrimento può essere determinato dal momento sismico **_Mo_ =** m **_AD_**, dove m è il modulo di rigidità, **_A_** è l'area della sorgente (determinata dal raggio della sorgente) e **_D_** è lo scorrimento medio lungo la faglia. Può essere determinato anche dalla "Seismic Strain Drop".
+
+3) Il raggio della superficie di scorrimento può essere stimato dal raggio di Brune come la velocità delle onde di taglio, dove **_fo_** è la frequenza d'angolo. Per un modello ad asperità, il raggio **_a_ = 2.34** b **/(2** p **_fo_ )** , dove b è determinato dal raggio dell'"Apparent Volume", è probabilmente più appropriato.
+
+4) L'orientamento dello scorrimento può essere determinato dal tensore del momento sismico, se disponibile, oppure dallo stato di tensione ottenuto dalla modellazione.
+
+Da questi 4 elementi è possibile determinare il profilo di scorrimento indicato dall'evento sismico.
+
+Per un profilo ellittico, la distribuzione dello spostamento di taglio (ride) è data da
+
+**1.50** **_D_ (1-** **_r_ ²/** **_a_ ²)**<sup>**½**</sup>
+
+Per un profilo ad asperità, la distribuzione dello spostamento di taglio (ride) è data da
+
+#### 2.89 _D_ (1- _r_ / _a_ )(1+2 _r_ / _a_ -3 _r_ ²/ _a_ ²)<sup>½</sup>
+
+È possibile generare un file di carico sismico per Map3Di come segue:
+
+- 1) Costruire un file di dati sismici come serie di punti:
+
+**x1 y1 z1 f1 f2 … x2 y2 z2 f1 f2 … x3 y3 z3 f1 f2 … ...**
+
+dove **xi yi zi** rappresentano le coordinate di ciascun punto,
+
+**f1** indica lo scorrimento medio **_D_** e **f2** indica il raggio della sorgente **_a_** .
+
+- 2) Utilizzando la routine Visualization, per un profilo ellittico specificare l'equazione di tracciamento come
+
+   - **1.50*f1*sqrt(1-rip^2/f2^2)**
+
+Per un profilo ad asperità utilizzare
+
+#### 2.89*f1*(1-rip/f2)*sqrt(1+2*rip/f2-3*rip^2/f2^2)
+
+3) Scegliere il piano desiderato e la spaziatura della griglia, quindi impostare l'altezza e la larghezza del voxel desiderate. L'altezza del voxel può essere utilizzata per escludere gli eventi fuori dal piano. È importante scegliere la larghezza del voxel pari al raggio dell'evento più grande desiderato, in modo da distribuire lo spostamento di taglio (ride) su tutti i voxel interessati.
+
+- 4) Impostare Plotting Options su "Sum in Voxel" e tracciare.
+
+- 5) Make Map3Di file.
+
+- 6) Visualizzare il file Map3Di tramite CAD > Properties > Map3Di Setup e osservare il parametro f2.
+
+Per i dettagli sul formato dei dati, fare riferimento a **CAD > Properties > Map3Di**.

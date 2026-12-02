@@ -1,0 +1,71 @@
+---
+title: "Materiali > Materiale ammorbidito"
+---
+
+I materiali ammorbiditi possono essere utilizzati per simulare la plasticizzazione del terreno e i conseguenti effetti di ridistribuzione delle tensioni. Sebbene la modellazione della plasticità sia senza dubbio il metodo migliore per farlo, l'ammorbidimento del materiale può essere utilizzato anche per simulare la plasticizzazione del terreno, la ridistribuzione delle tensioni e, di conseguenza, il possibile impatto sulle aree circostanti. Il vantaggio di questo approccio è che consente all'ingegnere di studiare il comportamento non lineare in modo rapido e semplice.
+
+La teoria alla base dell'ammorbidimento è spiegata in dettaglio in **Elastic softening to simulate plastic yielding.pdf** . Di seguito è riportata una breve sintesi.
+
+Nella modellazione numerica, la riduzione dello stato tensionale di un ammasso roccioso elastico si ottiene consentendo deformazioni plastiche. Queste deformazioni servono a dissipare la tensione in eccesso indicata dalla risposta elastica. Un metodo alternativo per indurre deformazioni plastiche è mostrato nella figura seguente. In questo caso, il modulo tensione-deformazione viene ridotto progressivamente in valore. Si può osservare che, sebbene tecnicamente ciò riduca la rigidezza della risposta elastica tensione-deformazione, può essere interpretato come equivalente a incrementi (De<sup>p</sup> ) di deformazione plastica.
+
+![Figure from page 569](/images/page-569-img-1.png)
+
+La rottura della roccia è generalmente intesa come il risultato di una rottura per taglio e può essere simulata con la riduzione del modulo di taglio, mentre le variazioni di volume sono associate a dilatanza o compattazione, a seconda delle condizioni tensionali e della natura della roccia stessa. La riduzione del modulo di taglio può essere utilizzata per ridurre la differenza di tensione (s1-s3), mentre la riduzione del modulo di compressibilità volumetrica può essere utilizzata per controllare la deformazione volumetrica
+
+(evolume=e1+e2+e3). Ciò consente il controllo indipendente del processo di rottura per taglio e della risposta dilatante. Sia che l'ammorbidimento sia automatico o eseguito manualmente, occorre ovviamente prestare attenzione a ridurre lo stato tensionale di una quantità realistica, per garantire che lo stato tensionale finale nei pilastri interessati soddisfi un criterio di resistenza ben calibrato.
+
+Il modulo di compressibilità volumetrica non ammorbidito **_B_** e il modulo di taglio **_G_** possono essere determinati dal modulo di Young **_E_** e dal coefficiente di Poisson come segue:
+
+**_B = E/3/(1-2_** n **_) G = E/2/(1+_** n **_)_**
+
+Il modulo di compressibilità volumetrica ammorbidito **_Bs_** e il modulo di taglio ammorbidito **_Gs_** sono determinati utilizzando il parametro di ammorbidimento volumetrico **_b_** e il parametro di ammorbidimento a taglio **_g_** , riportati nella tabella seguente, in modo che
+
+**_Bs = B×b Gs = G×g_**
+
+![Figure from page 570](/images/page-570-img-1.png)
+
+Ad esempio, un ammorbidimento a taglio con **_g=1_** rappresenta l'assenza di ammorbidimento, mentre un ammorbidimento a taglio con **_g=0.5_** rappresenta una riduzione del modulo di taglio del 50%...
+
+Per dimostrare la semplicità della procedura di ammorbidimento, si considera l'esempio di una galleria sovrasollecitata con plasticizzazione della parete laterale. Si noti che l'obiettivo di questo esempio non è duplicare i risultati della modellazione plastica, né ci si deve aspettare di poterlo fare. Tuttavia, esso dimostrerà l'ammorbidimento della parete laterale, la riduzione dello stato tensionale, il trasferimento delle tensioni e la plasticizzazione. In questo caso si intende dimostrare che, con l'ammorbidimento:
+
+- le tensioni possono essere dissipate verso le spalle circostanti,
+
+- possono essere generate deformazioni e spostamenti maggiori associati alla plasticità.
+
+#### Risultati del modello plastico
+
+Si consideri una galleria circolare di raggio 1 m con tensioni pre-coltivazione omogenee di 30 MPa. È stato utilizzato ovunque un criterio di rottura di Mohr-Coulomb, con UCS di 11.9 MPa, angolo di attrito di 30°, modulo di Young di 6780 MPa e coefficiente di Poisson di 0.21. Questo modello è stato analizzato con Map3D Visco-Plastic. È stato utilizzato un comportamento elastico/perfettamente plastico con tasso di dilatanza impostato a zero. Di seguito, la tensione principale massima è mostrata a sinistra e lo spostamento a destra.
+
+![Figure from page 571](/images/page-571-img-1.png)
+
+![Figure from page 571](/images/page-571-img-2.png)
+
+Questi risultati del modello Map3D Visco-Plastic concordano da vicino con la soluzione analitica in forma chiusa per le tensioni e lo spostamento plastici. Come riferimento, è mostrata anche la soluzione analitica elastica.
+
+![Figure from page 571](/images/page-571-img-4.png)
+
+![Figure from page 571](/images/page-571-img-5.png)
+
+#### Risultati del modello ammorbidito
+
+Per modellare quanto sopra con l'ammorbidimento, è stata ammorbidita una zona intorno alle pareti laterali della galleria, come mostrato di seguito, dove la galleria è indicata in blu e la zona ammorbidita in viola. Questa zona ammorbidita è stata scelta della stessa dimensione della zona plastica determinata in precedenza (raggio di 1.74 m).
+
+![Figure from page 571](/images/page-571-img-8.png)
+
+In questo caso si intende dimostrare che la chiusura plastica può essere emulata con un semplice modello ammorbidito.
+
+Qui il modulo di taglio elastico è stato ammorbidito di un fattore **_g=0.2_** , mentre il modulo di compressibilità volumetrica è stato mantenuto costante. Di seguito, la tensione principale massima è mostrata a sinistra e lo spostamento a destra.
+
+![Figure from page 572](/images/page-572-img-1.png)
+
+![Figure from page 572](/images/page-572-img-2.png)
+
+I risultati ammorbiditi mostrano un'eccellente corrispondenza sia per la tensione principale minima plastica sia per lo spostamento. Si noti che, sebbene i valori effettivi della tensione principale massima ammorbidita non corrispondano nel dettaglio ai risultati plastici nella zona plasticizzata, in media hanno circa l'entità corretta. Inoltre, la tensione è stata ridistribuita sulla "spalla" elastica in modo molto accurato, mostrando quasi esattamente l'entità della concentrazione di tensione prevista.
+
+![Figure from page 572](/images/page-572-img-4.png)
+
+![Figure from page 572](/images/page-572-img-5.png)
+
+Sebbene i risultati dell'ammorbidimento non corrispondano perfettamente a quelli dell'analisi plastica, hanno evidentemente simulato la plasticizzazione del materiale della parete laterale e hanno avvicinato notevolmente i risultati elastici a quelli del modello plastico. Sembra che l'ammorbidimento del materiale possa essere utilizzato per simulare la plasticizzazione del terreno, la ridistribuzione delle tensioni e, di conseguenza, il possibile impatto sulle aree circostanti. Il vantaggio di questo approccio è che consente all'ingegnere di studiare il comportamento non lineare in modo rapido e semplice rispetto alla modellazione plastica. I modelli ammorbiditi richiedono un tempo di analisi poco superiore rispetto ai semplici modelli elastici.
+
+Una descrizione più dettagliata ed esempi sono forniti in **Elastic softening to simulate plastic yielding.pdf** .

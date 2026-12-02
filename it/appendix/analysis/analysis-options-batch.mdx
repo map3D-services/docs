@@ -1,0 +1,53 @@
+---
+title: "Analisi > Opzioni > Batch"
+---
+
+Imposta la coda di analisi batch.
+
+Se l'utente ha più modelli da eseguire, questi possono essere specificati in questa coda batch. Selezionando
+
+Analysis > Options > Batch > Execute Batch Queue
+
+tutti i modelli selezionati verranno eseguiti senza alcuna richiesta di risposta interattiva da parte dell'utente.
+
+Quando si seleziona un file batch per l'esecuzione, viene richiesto di cercare il nome, la posizione e il formato del file del modello. Se la ricerca ha esito positivo, il modello verrà selezionato.
+
+La seconda colonna nella finestra di dialogo Batch File Setup consente di impostare, se lo si desidera, le opzioni di analisi. Queste impostazioni sostituiscono le eventuali opzioni impostate nella finestra di dialogo Analysis > Options.
+
+#### Console Mode:
+
+Map3D può essere avviato dal prompt dei comandi di Windows o, se lo si desidera, da un file *.bat. Le opzioni della riga di comando possono essere utilizzate in uno script in un file di testo o immesse da un prompt dei comandi. La procedura consiste semplicemente nel creare un file *.bat come segue:
+
+**Map3D filename.inp -option1 - option2 ...** (dove "filename.inp" è il nome del file del modello che si desidera analizzare).
+
+Le opzioni sono le seguenti:
+
+- **-analysis** (indica a Map3D di eseguire un'analisi - è necessario fornire anche "filename.inp").
+
+- **-console** (visualizza solo l'"Analysis Dialog" mentre Map3D è in esecuzione).
+
+   - (non visualizza nulla mentre Map3D è in esecuzione e si arresta al termine dell'analisi).
+
+- **-stop** (arresta Map3D al termine dell'analisi).
+
+È inoltre possibile aprire i file dei risultati come segue:
+
+**Map3D filename.001** (dove "filename.001" è il nome del file dei risultati che si desidera visualizzare).
+
+Ad esempio, per eseguire un'analisi Map3D mostrando solo una finestra di registro, si avvierebbe nel modo seguente:
+
+#### Map3D filename.inp -console -analysis
+
+Ad esempio, per eseguire un'analisi Map3D senza mostrare alcuna finestra di registro, si avvierebbe nel modo seguente:
+
+#### Map3D filename.inp -silent -analysis
+
+#### Note:
+
+I nomi dei file dei modelli batch vengono salvati e ripristinati a ogni esecuzione di Map3D.
+
+I file dei modelli non selezionati non verranno eseguiti in modalità batch.
+
+La coda batch può essere interrotta in qualsiasi momento semplicemente interrompendo l'analisi corrente
+
+Analysis > Abort

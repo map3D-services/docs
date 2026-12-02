@@ -1,0 +1,157 @@
+---
+title: "Previsioni della risposta dell'ammasso roccioso mediante modellazione numerica"
+---
+
+L'obiettivo semplice della modellazione numerica è prevedere (con accuratezza e affidabilità) come l'ammasso roccioso risponderà alla coltivazione. Si specificano le condizioni di carico, si specifica la geometria (che può includere dicchi, faglie, stratificazione, ecc.), si impongono equilibrio e continuità, si assume che valga l'elasticità e/o la non linearità, quindi si risolvono queste equazioni per ricavare tensioni, deformazioni, spostamenti, ecc. in tutto l'ammasso roccioso.
+
+Esaminando i risultati dell'analisi delle tensioni è possibile individuare, ad esempio, le zone in sovratensione o in plasticizzazione. È possibile determinare quali zone necessitano di sostegno e quale tipo di sostegno è appropriato, ecc.
+
+L'obiettivo finale è sapere quali problemi aspettarsi, nonché quando e dove si manifesteranno. Ciò consente di confrontare layout e sequenze di coltivazione alternativi e di sviluppare strategie per affrontare i problemi quando si presentano. Si evitano interruzioni impreviste della produzione. Si possono definire valori di progetto precisi per i requisiti di sostegno, per le larghezze specifiche dei pilastri, per le altezze accettabili delle camere di coltivazione, ecc. In breve, si ottiene uno strumento che aiuta a progettare la miniera. Sebbene la modellazione numerica sia relativamente semplice, interpretarne i risultati è molto più impegnativo. La modellazione numerica per la previsione della risposta dell'ammasso roccioso non è una scienza esatta. Ci saranno sempre caratteristiche dell'ammasso roccioso che non sono previste o comprese.
+
+La seguente citazione di Starfield e Cundall (1988) suggerisce diverse ragioni per cui è così.
+
+_I modelli di meccanica delle rocce rientrano nella categoria dei "problemi con dati limitati": raramente si sa abbastanza sulle caratteristiche e sul comportamento dell'ammasso roccioso da poterlo modellare in modo univoco. Ne consegue che non è possibile utilizzare i modelli nella meccanica delle rocce in modo convenzionale (ad esempio nell'ingegneria elettrica o aerospaziale) e che occorre adottare una metodologia distintiva e appropriata per la modellazione in meccanica delle rocce._
+
+![Figure from page 32](/images/page-32-img-4.png)
+
+I problemi sono spesso mal posti, il che rende difficile interpretare i risultati e solleva l'assillante dubbio se sia stato modellato o meno il problema corretto. La progettazione del modello dovrebbe essere guidata dalle domande a cui il modello deve rispondere, piuttosto che dai dettagli del sistema modellato. Ciò aiuta a semplificare e a controllare il modello.
+
+Un modello è una semplificazione della realtà, non un'imitazione della realtà. È uno strumento intellettuale che deve essere progettato o scelto per uno scopo specifico. Il problema fondamentale è la questione della risoluzione. Si teme di semplificare eccessivamente il problema.
+
+È inutile aspettarsi di disporre mai di dati sufficienti per modellare gli ammassi rocciosi in modo convenzionale (ad esempio nell'ingegneria elettrica o aerospaziale). Man mano che si includono sempre più dettagli, si perde il controllo intellettuale del modello, che diventa quindi meno efficace anziché più efficace.
+
+#### Qual è l'approccio convenzionale per applicare la modellazione numerica alla progettazione mineraria?
+
+Nella maggior parte delle altre discipline ingegneristiche (ingegneria elettrica o aerospaziale), la modellazione numerica si basa normalmente sulla previsione della risposta a partire dalle proprietà dei materiali misurate in laboratorio. In genere questo funziona bene se i materiali, la geometria e le condizioni di carico sono ben noti.
+
+Al contrario, il metodo convenzionale per applicare la modellazione numerica alla progettazione mineraria si basa sull'"approccio osservazionale alla progettazione di Terzaghi".
+
+Inizialmente (cioè prima della coltivazione) è possibile condurre studi parametrici. È possibile confrontare progetti alternativi e individuare i fattori importanti che influenzano la stabilità. Si può scoprire che certi orientamenti sono più favorevoli di altri, oppure che certe sequenze sono scelte migliori di altre. È possibile ottenere una stima di massima del rapporto costi-benefici tra l'aumento della produzione e il maggior fabbisogno di manutenzione e sostegno.
+
+Sapere quale tipo di problemi aspettarsi e quali zone sono particolarmente suscettibili è senza dubbio un'informazione utile, perché consente di sviluppare strategie per affrontare i problemi se e quando si presentano. Ma se si vuole usare la modellazione per definire valori di progetto precisi per i requisiti di sostegno, le larghezze specifiche dei pilastri, le altezze accettabili delle camere di coltivazione e i costi effettivi, occorre avere fiducia nell'accuratezza delle proprie previsioni.
+
+Ad esempio, non avrebbe senso prescrivere un pilastro largo 1.2m sulla base di una previsione del modello se non si avesse idea di quanto sia affidabile tale previsione. Non si permetterebbe mai al personale di passare sotto un cornicione (brow) sulla base di risultati di modellazione che indicano che il cornicione è sicuro, a meno di essere anche certi che le previsioni siano affidabili.
+
+È fondamentalmente necessario conoscere l'affidabilità di una previsione per valutare il rischio e basare su di essa le decisioni costi-benefici.
+
+Vale la pena soffermarsi un momento su questa affermazione. Non mi vengono in mente esempi in cui previsioni di affidabilità sconosciuta abbiano un qualche valore. Si può ammettere che l'affidabilità della propria previsione sia bassa e che le previsioni possano avere un errore di ±100%; in alternativa si possono avere prove che dimostrano che l'affidabilità della previsione è molto alta e che l'errore è inferiore a ±10%. Chiunque si trovi in una posizione decisionale deve saperlo, per poterlo considerare nelle proprie valutazioni costi-benefici.
+
+Si considerino queste due domande:
+
+Se si avesse una prova dimostrabile che le previsioni del modello sono affidabili al 99% (errore di ±1%), perché non utilizzarle?
+
+Se si avesse una prova dimostrabile che le previsioni del modello sono affidabili all'1% (errore di ±99%), perché utilizzarle?
+
+Il nodo della questione è davvero l'affidabilità! Dobbiamo sapere quanto sono affidabili le nostre previsioni, altrimenti non abbiamo nulla (Wiles 2006 e Wiles 2007).
+
+Come si ottengono allora progetti affidabili? La soluzione a questo problema è lo stesso approccio collaudato alla progettazione che tutti gli ingegneri utilizzano. La procedura usata per stabilire l'affidabilità è chiamata "approccio osservazionale alla progettazione di Terzaghi" (Terzaghi e Peck, 1967):
+
+- Decidere un layout iniziale della miniera - studi parametrici.
+
+- Avviare la coltivazione.
+
+- Monitorare la risposta dell'ammasso roccioso - normalmente in modo visivo.
+
+- Riprogettare in base al comportamento osservato - calibrazione del modello.
+
+Questo processo costituisce la calibrazione del modello. Che si utilizzi o meno la modellazione, questo è fondamentalmente l'approccio che tutti utilizziamo per progettare le nostre miniere.
+
+![Figure from page 33](/images/page-33-img-15.png)
+
+_Progettare sulla base delle ipotesi più sfavorevoli è inevitabilmente antieconomico, ma nessun'altra procedura offre al progettista, prima della costruzione, la garanzia che la struttura sostenuta dal terreno non sviluppi difetti imprevisti. Tuttavia, se il progetto consente modifiche della progettazione durante la costruzione, si possono ottenere risparmi importanti progettando sulla base delle possibilità più probabili anziché di quelle più sfavorevoli. Le lacune nelle informazioni disponibili vengono colmate progettando durante la costruzione, e il progetto viene modificato in base ai riscontri. Questa impostazione progettuale può essere chiamata procedura osservazionale._
+
+![Figure from page 34](/images/page-34-img-3.png)
+
+_Per utilizzare la procedura osservazionale nell'ingegneria delle opere in terra, devono essere soddisfatti due requisiti. In primo luogo, la presenza e le caratteristiche generali delle zone deboli devono essere rivelate dai risultati dell'esplorazione del sottosuolo prima della costruzione. In secondo luogo, devono essere previste disposizioni particolari per ottenere informazioni quantitative sulle caratteristiche indesiderate di queste zone durante la costruzione, prima che sia troppo tardi per modificare il progetto in base ai riscontri. Questi requisiti non potevano essere soddisfatti finché non furono chiaramente comprese la meccanica dell'interazione tra terreno e acqua e non furono sviluppati strumenti di osservazione adeguati. A seconda della natura del progetto, i dati necessari per applicare la procedura osservazionale si ottengono misurando le pressioni interstiziali e i livelli piezometrici, i carichi e le tensioni, gli spostamenti orizzontali, verticali e angolari e la quantità di infiltrazione._
+
+Sebbene questo testo sia datato, le idee sono valide. L'applicazione di queste idee alla determinazione delle previsioni di risposta dell'ammasso roccioso mediante modellazione numerica porta alle seguenti raccomandazioni:
+
+1) Prima di iniziare, assicurarsi di avere ben chiaro perché si sta costruendo un modello e a quali domande si vuole rispondere. Ipotizzare i possibili risultati della modellazione e le decisioni che ne conseguiranno. Se non è possibile prendere queste decisioni prima di modellare, è probabile che non lo si potrà fare nemmeno dopo. Alcuni esempi di come si potrebbe procedere sono i seguenti:
+
+   - La larghezza del pilastro sarà scelta in base a un massimo del 50% di plasticizzazione lungo la sezione trasversale del pilastro.
+
+   - Il riempimento deve essere completato prima che sia prevista una diluizione del 10%.
+
+   - Sarà necessario un condizionamento del terreno quando le deformazioni non lineari superano l'1% di deformazione.
+
+   - L'instabilità del terreno a lungo termine si verificherà quando la sovratensione elastica supera 1.6 volte la resistenza.
+
+2) Utilizzare il modello nella fase più precoce possibile di un progetto per generare sia dati sia comprensione. I modelli possono spesso essere usati per capire cosa sta succedendo.
+
+![Figure from page 35](/images/page-35-img-9.png)
+
+3) Cercare i meccanismi che governano il problema. Provare a individuare i meccanismi importanti, le modalità di deformazione e le probabili modalità di rottura. Utilizzare il modello per condurre "esperimenti numerici" che chiariscano idee contrastanti su ciò che sta accadendo in sito. Alcuni esempi di meccanismi che governano il problema sono i seguenti:
+
+- La plasticizzazione per compressione del pilastro di tetto formato tra le camere di coltivazione e la faglia di tetto è la causa della diluizione.
+
+- La mancanza di confinamento del tetto è la causa della diluizione.
+
+- La luce eccessiva è la causa della diluizione.
+
+4) Utilizzare il modello più semplice possibile che consenta il verificarsi dei meccanismi importanti (2D, 3D, elastico, plastico, faglie, acqua, calore, dinamica, ecc.). Implementare questo modello e verificare che sia coerente con le aspettative oppure, in caso contrario, individuare il punto debole (nel modello o nelle aspettative) e apportare le correzioni.
+
+- Sebbene l'analisi bidimensionale possa essere applicabile all'inizio della coltivazione con rapporti di estrazione molto bassi, e alla fine della coltivazione con rapporti di estrazione molto alti, l'analisi tridimensionale è di solito necessaria.
+
+- Lo scorrimento su una faglia debole può dominare la ridistribuzione delle tensioni, rendendo quindi necessario l'uso di simulazioni di scorrimento delle faglie.
+
+- La plasticizzazione del pilastro può essere responsabile di una significativa ridistribuzione delle tensioni, rendendo quindi necessario l'uso dell'analisi non lineare.
+
+5) Una volta appreso tutto il possibile dai modelli semplici, si possono eseguire modelli più complessi e dettagliati per affinare l'accuratezza ed esplorare quegli aspetti della geologia e della risposta dell'ammasso roccioso che erano stati trascurati nei modelli semplici.
+
+6) Ricavare dai risultati andamenti semplici da utilizzare ai fini della progettazione. Valutare la sensibilità di questi andamenti ai vari parametri assunti nel modello. La statistica può essere utile per definire l'affidabilità delle previsioni. Alcuni andamenti utili, che potrebbero essere presentati, sono:
+
+- Volume di diluizione in funzione della luce.
+
+![Figure from page 36](/images/page-36-img-13.png)
+
+- % di pilastro intatto in funzione della larghezza del pilastro.
+
+![Figure from page 36](/images/page-36-img-15.png)
+
+- Stabilità del terreno in funzione dello stato di tensione previsto.
+
+![Figure from page 37](/images/page-37-img-2.png)
+
+7) Monitorare la risposta dell'ammasso roccioso man mano che lo scavo procede. Verificare che la risposta osservata concordi a sufficienza con i risultati previsti. Rimodellare secondo necessità man mano che progrediscono le nuove informazioni e la comprensione della meccanica. Quanto funziona bene questo approccio?
+
+Il valore di questo approccio sta nel fatto che, man mano che la coltivazione procede, si impara quanto sia affidabile (o inaffidabile) il modello. Si noti che tradizionalmente le osservazioni della risposta dell'ammasso roccioso vengono effettuate visivamente e spesso integrate da strumenti collocati in pochi punti. Osservando la risposta dell'ammasso roccioso nel tempo, si vede letteralmente quando il modello funziona e quando no. Si impara quali caratteristiche devono essere incluse nel modello (ad esempio piani di faglia, litologia, condizioni di carico, ecc.). Non solo si impara a usare il modello per prevedere la risposta dell'ammasso roccioso, ma si acquisisce anche fiducia nelle previsioni e si riconoscono le situazioni in cui le previsioni del modello sono dubbie.
+
+In breve, si impara quanto siano affidabili (o inaffidabili) le proprie previsioni.
+
+Una volta stabilita l'affidabilità, si è in grado di mettere a punto il progetto. Un modello ben calibrato permette di dare uno sguardo al futuro: prevedere come risponderà l'ammasso roccioso.
+
+Se applicata correttamente, questa procedura è estremamente preziosa. È possibile ridurre i pilastri e modificare il progetto con fiducia, lasciando il minerale solo dove serve. Si evitano interruzioni impreviste della produzione. Si può coltivare con fiducia.
+
+Per rafforzare questo concetto, si consideri un esempio reale. Si considerino numerose rotture violente di pilastri verificatesi nel corso di diversi anni di coltivazione. Per ogni rottura è stato eseguito un modello numerico per determinare lo stato di tensione al momento e nel punto della rottura. Se si riportano in un grafico tutte queste previsioni di tensione su un sistema di assi s1 rispetto a s3, si ottiene quanto segue:
+
+![Figure from page 37](/images/page-37-img-9.png)
+
+Questa figura mostra che esiste una forte correlazione tra lo stato di tensione al momento di ciascuna rottura e un criterio di resistenza lineare. Il coefficiente di correlazione di questi dati è 0.90. Lo si può esprimere in un altro modo. Se si calcola la differenza tra lo stato di tensione di ciascun pilastro e la retta di migliore adattamento, e poi si calcola la media di questi errori, si trova che l'errore medio nella previsione di s1 è di circa 17 MPa. Ciò corrisponde a un coefficiente di variazione di soli ±9%.
+
+È evidente che, per questo esempio particolare, questo approccio può funzionare molto bene: lo stato di tensione previsto dalla modellazione numerica è un predittore molto affidabile del momento e del punto di rottura dei pilastri. Certamente non ci si aspetterebbe la rottura di pilastri con stati di tensione ben al di sotto della retta di migliore adattamento (di oltre 17 MPa). Ci si aspetterebbe inoltre che i pilastri ben al di sopra della retta di migliore adattamento (di oltre 17 MPa) si siano già rotti in una fase di coltivazione precedente.
+
+Vale la pena chiedersi se questa sia davvero un'applicazione dell'approccio osservazionale alla progettazione di Terzaghi. In effetti lo è. Nel corso degli anni di questo studio i gestori della miniera hanno provato molte modifiche diverse al layout. Le modifiche tentate sono state guidate dal tipo di risposta osservata in sotterraneo. In un primo momento hanno scoperto che, pur non potendo evitare le rotture dei pilastri, potevano esercitare un controllo considerevole su quando, nella sequenza di coltivazione, queste si verificavano. Alla fine hanno scoperto che, applicando il condizionamento del terreno, potevano innescare le rotture dei pilastri nei momenti più convenienti.
+
+Implementazione della modellazione nel processo di progettazione mineraria
+
+#### Quali sono i limiti di questo approccio?
+
+Questo approccio presenta alcuni limiti significativi. In primo luogo, occorrono molti cicli del ciclo coltivazione/monitoraggio/riprogettazione per imparare quanto siano affidabili le previsioni del modello. Ciò richiede tempo, manodopera e un impegno costante (molte discese in sotterraneo). Monitorare la risposta dell'ammasso roccioso non è un compito banale. Possono essere necessari diversi anni per stabilire l'affidabilità con una certa fiducia. Solo l'utente può decidere se lo sforzo è giustificabile, cioè se vale la pena portarlo avanti.
+
+Esistono altre limitazioni meno evidenti. Potrebbero esserci caratteristiche geologiche che non possono essere caratterizzate adeguatamente ai fini della modellazione. Ad esempio, spesso i dettagli di ubicazione, forma, estensione e condizione di varie faglie non sono noti abbastanza bene da poter essere inclusi in un modello numerico con una certa accuratezza. L'esclusione di tali caratteristiche può invalidare i risultati del modello. Applicando correttamente l'approccio osservazionale alla progettazione di Terzaghi si può stabilire che le previsioni del modello non hanno alcuna affidabilità, trovandosi con una situazione imprevedibile (almeno per quanto riguarda il modello esistente). "Geologia in ingresso: geologia in uscita"
+
+Infine, se le condizioni locali come le tensioni pre-coltivazione, la litologia o la fratturazione variano rapidamente da un punto all'altro, potrebbe essere impraticabile monitorare con una risoluzione sufficiente a individuare gli effetti di tali caratteristiche variabili. Esistono esempi di modellazione in cui queste condizioni variabili sono state prese in considerazione. Le analisi delle tensioni risultanti hanno prodotto previsioni in notevole accordo con le deformazioni osservate. Almeno in questi casi ciò dimostra che la variabilità dei risultati è dovuta alle condizioni locali variabili, non a errori del modello.
+
+Questo tipo di variazione normalmente non viene considerato e si manifesta come una forte dispersione nelle previsioni, riducendo così l'affidabilità.
+
+Sebbene l'approccio osservazionale di Terzaghi sia valido, può servire solo a dimostrare la mancanza di affidabilità che si ha realmente.
+
+Ovviamente vorremmo trovare un modo per aggirare questi problemi:
+
+- Vorremmo accorciare il ciclo di calibrazione.
+
+- Vorremmo anche poter caratterizzare le caratteristiche geologiche abbastanza bene da incorporarle nella modellazione numerica.
+
+- Infine vorremmo ridurre la dispersione e sviluppare un modello ad alta affidabilità.
+
+Come si possono migliorare questi punti deboli? Una via di ricerca promettente è l'integrazione della modellazione numerica con il monitoraggio sismico Map3Di.

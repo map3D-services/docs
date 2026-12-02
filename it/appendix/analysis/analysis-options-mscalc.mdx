@@ -1,0 +1,119 @@
+---
+title: "Analisi > Opzioni > MSCALC"
+---
+
+Calcola i risultati in punti definiti dall'utente, durante l'analisi BEM di Map3D.
+
+I risultati dell'analisi possono essere calcolati in posizioni con coordinate definite dall'utente.
+
+Quando si seleziona MSCALC, viene richiesto di indicare il nome di un file di dati e il formato di output desiderato, come descritto di seguito.
+
+#### Formato del file di dati:
+
+Il file di dati è semplicemente un file di testo (*.txt) contenente un elenco delle posizioni, espresse in coordinate, in cui devono essere calcolati i risultati.
+
+Il formato di questo file richiede un gruppo di coordinate per riga
+
+x1 y1 z1 x2 y2 z2 x3 y3 z3 x4 y4 z4 ...
+
+dove x y z rappresentano le coordinate di ciascun punto.
+
+Se lo si desidera, è possibile specificare x y z dipub ddrub. In aggiunta, è possibile specificare anche x y z dipub ddrub so phi
+
+Qui dipub e ddrub rappresentano rispettivamente l'inclinazione (dip) e la direzione di immersione (dip direction) del piano UB desiderato
+
+- questi valori vengono utilizzati solo se si calcolano alcune componenti UB, come su e tu
+
+so e phi rappresentano rispettivamente la coesione e l'angolo di attrito
+
+- questi valori vengono utilizzati solo se si calcolano alcuni parametri di resistenza UB, come sfu, rcfu, dsu e ntu
+
+#### Formato del file di output:
+
+I risultati vengono riscritti nello stesso file di dati, con le coordinate x y z seguite dai parametri specificati dall'utente.
+
+![Figure from page 490](/images/page-490-img-10.png)
+
+#### Tensioni:
+
+s1 ts1 ps1 tensione principale massima s1, la sua direzione e la sua immersione. s2 ts2 ps2 tensione principale intermedia s2, la sua direzione e la sua immersione. s3 ts3 ps3 tensione principale minima s3, la sua direzione e la sua immersione. user Valore definito dall'utente. sxx syy szz sxy syz sxz componenti cartesiane della tensione. tmax tensione di taglio massima tmax=½ ( s1 - s3 ) toct tensione di taglio ottaedrica toct=¹/3 [( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²]1/2 smean tensione media smean=¹/3 ( s1 + s2 + s3 ) ti tti pti tensione di taglio massima nel piano della griglia, la sua direzione e la sua immersione. si tsi psi tensione normale al piano della griglia, la sua direzione e la sua immersione. s1i ts1i ps1i tensione massima tangenziale al piano della griglia, la sua direzione e la sua immersione. s3i ts3i ps3i tensione minima tangenziale al piano della griglia, la sua direzione e la sua immersione. tu ttu ptu tensione di taglio massima nel piano ubiquitario, la sua direzione e la sua immersione. su tsu psu tensione normale al piano ubiquitario, la sua direzione e la sua immersione. s1u ts1u ps1u tensione massima tangenziale al piano ubiquitario, la sua direzione e la sua immersione. s3u ts3u ps3u tensione minima tangenziale al piano ubiquitario, la sua direzione e la sua immersione. L'orientamento del piano ubiquitario è specificato in
+
+Plot > Strength Factors > Ubiquitous Parameters Effective/Total tensione efficace o componenti della tensione totale. Queste opzioni sono utilizzate solo in Map3D Thermal-Fluid Flow, poiché tale codice consente il calcolo delle distribuzioni della pressione interstiziale in regime stazionario. Induced/Absolute La tensione indotta è la tensione senza il contributo della tensione pre-estrazione. Rappresenta la variazione di tensione rispetto alla condizione pre-estrazione. La tensione assoluta è la tensione che comprende il contributo della tensione pre-estrazione.
+
+#### Deformazioni:
+
+e1 te1 pe1 deformazione principale massima e1, la sua direzione e la sua immersione. e2 te2 pe2 deformazione principale intermedia e2, la sua direzione e la sua immersione. e3 te3 pe3 deformazione principale minima e3, la sua direzione e la sua immersione. exx eyy ezz exy eyz exz componenti cartesiane della deformazione. emax deformazione di taglio massima emax=½ ( e1 - e3 ) eoct deformazione di taglio ottaedrica eoct=¹/3 [( e1 - e2 )² + ( e2 - e3 )² +( e3 - e1 )²]1/2 evol deformazione volumetrica evol=( e1 + e2 + e3 ) esi tesi pesi deformazione di taglio massima nel piano della griglia, la sua direzione e la sua immersione. eni teni peni deformazione normale al piano della griglia, la sua direzione e la sua immersione. e1i te1i pe1i deformazione massima tangenziale al piano della griglia, la sua direzione e la sua immersione. e3i te3i pe3i deformazione minima tangenziale al piano della griglia, la sua direzione e la sua immersione. esu tesu pesu deformazione di taglio massima nel piano ubiquitario, la sua direzione e la sua immersione. enu tenu penu deformazione normale al piano ubiquitario, la sua direzione e la sua immersione. e1u te1u pe1u deformazione massima tangenziale al piano ubiquitario, la sua direzione e la sua immersione. e3u te3u pe3u deformazione minima tangenziale al piano ubiquitario, la sua direzione e la sua immersione. Elastic/Plastic/Total componenti della deformazione elastica, plastica o totale. Queste opzioni sono utilizzate solo in Map3D Non-Linear, poiché tale codice consente il calcolo di deformazioni non lineari. Induced/Absolute La deformazione indotta è la deformazione senza il contributo pre-estrazione. Rappresenta la variazione di deformazione rispetto alla condizione pre-estrazione. La deformazione assoluta è la deformazione che comprende il contributo della deformazione pre-estrazione.
+
+#### Spostamenti:
+
+ut tut put spostamento totale, la sua direzione e la sua immersione. ux uy uz componenti cartesiane dello spostamento. uni tuni puni spostamento normale al piano della griglia, la sua direzione e la sua immersione. umi tumi pumi spostamento massimo tangenziale al piano della griglia, la sua direzione e la sua immersione. unu tunu punu spostamento normale al piano ubiquitario, la sua direzione e la sua immersione. umu tumu pumu spostamento massimo tangenziale al piano ubiquitario, la sua direzione e la sua immersione.
+
+#### Flusso:
+
+t temperatura/carico idraulico.
+
+qt tqt pqt flusso totale, la sua direzione e la sua immersione. qx qy qz componenti cartesiane del flusso.
+
+qni tqni pqni spostamento normale al piano della griglia, la sua direzione e la sua immersione.
+
+qmi tqmi pqmi spostamento massimo tangenziale al piano della griglia, la sua direzione e la sua immersione. qnu tqnu pqnu spostamento normale al piano ubiquitario, la sua direzione e la sua immersione. qmu tqmu pqmu spostamento massimo tangenziale al piano ubiquitario, la sua direzione e la sua immersione.
+
+#### Resistenza:
+
+- ds1 eccesso di tensione principale massima Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+- dtmax eccesso di tensione di taglio massima Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1) = [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+- dtoct eccesso di tensione di taglio ottaedrica Dtoct = toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+- NS1 probabilità calcolata mediante la distribuzione normale N(Ds1 /std)
+
+- SF-A Il rapporto resistenza/tensione può essere determinato come ( _UCS_ + _q_ s3 )/ s1
+
+- SF-B Il rapporto resistenza/tensione può essere determinato come ( _UCS_ + _q_ s3 - s3 )/(s1 - s3)
+
+- SF-C Il rapporto resistenza/tensione può essere determinato come [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+- dTip eccesso di tensione di taglio nel piano Dtip = tip - [ Cohesion + sip tan(j) ]
+
+- NTip probabilità calcolata mediante la distribuzione normale N(Dtip /std)
+
+- SFip Il rapporto resistenza/tensione può essere determinato come [ Cohesion + sip tan(j) ] / tip
+
+- dSip eccesso di tensione sulla parete nel piano Dsip = [ 3 s1i - s3i ] - UCS
+
+- RCFip Fattore di condizione della roccia (Rock Condition Factor) per la tensione sulla parete nel piano RCFip = [ 3 s1i - s3i ]/UCS
+
+- dTub eccesso di tensione di taglio nel piano ubiquitario Dtub
+
+- NTub probabilità calcolata mediante la distribuzione normale N(Dtub /std)
+
+- SFub Il rapporto resistenza/tensione può essere determinato come [ Cohesion + sub tan(j) ] / tub
+
+- dSub eccesso di tensione sulla parete del piano ub Dsub = [ 3 s1ub - s3ub ] - UCS
+
+- RCFub Fattore di condizione della roccia (Rock Condition Factor) per la tensione sulla parete del piano ub RCFip = [ 3 s1ub - s3ub ]/UCS
+
+- UB# Traccia il numero del set UB (1, 2 o 3) che ha il valore maggiore di Dtub
+
+#### Varie:
+
+matl# il numero del materiale all'interno del quale si trova il punto. Il materiale ospite è il materiale numero 1. Nei problemi in cui vengono utilizzati più materiali, i risultati possono essere calcolati in una zona di materiale alternativa.
+
+step# il numero della fase di coltivazione.
+
+ubd, ubt, ubn rappresentano rispettivamente l'inclinazione, la direzione di immersione e la normale del piano ubiquitario.
+
+#### Altro:
+
+Cartesian   configura l'output delle componenti cartesiane della tensione. Principal   configura l'output delle componenti principali della tensione.
+
+#### Note:
+
+Questa funzione deve essere selezionata prima di eseguire l'analisi di discretizzazione
+
+Analysis > Discretization.
+
+È possibile specificare un numero qualsiasi di punti.
+
+Il modello viene discretizzato in base alle posizioni dei punti specificati.

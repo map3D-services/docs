@@ -1,0 +1,49 @@
+---
+title: "Analisi > Opzioni > Linear & Quad"
+---
+
+Utilizza elementi al contorno di ordine superiore durante l'analisi BEM di Map3D.
+
+Il metodo degli elementi al contorno utilizza un'approssimazione numerica della distribuzione, lungo i contorni, dell'intensità delle componenti superficiali di tensione o di discontinuità di spostamento. L'ipotesi più semplice consiste nel supporre che queste componenti superficiali siano distribuite in modo uniforme su ciascun elemento al contorno. L'esperienza con Map3D ha dimostrato che con questa approssimazione si ottengono risultati accurati per tutti i problemi, tranne una classe limitata in cui sono presenti significativi effetti di flessione. Anche per quest'ultimo tipo di problema si ottengono comunque risultati accurati in tutte le posizioni, tranne in prossimità delle superfici di contorno.
+
+Per ottenere risultati accurati in prossimità dei contorni nei problemi con significativi effetti di flessione è necessario utilizzare elementi al contorno di ordine superiore. Gli effetti di flessione diventano normalmente importanti per problemi con luci ampie e forme irregolari. Ciò è particolarmente importante in corrispondenza degli angoli vivi del contorno che possono derivare dalle intersezioni tra diverse caratteristiche.
+
+Quando né **linear** né **quad** sono selezionati, l'intensità delle componenti superficiali di tensione o di discontinuità di spostamento è distribuita come valori **constant**.
+
+Quando l'opzione **linear** è selezionata, l'intensità delle componenti superficiali di tensione o di discontinuità di spostamento è distribuita sugli elementi al contorno mediante una distribuzione polinomiale di primo ordine. Per i triangoli si utilizza la seguente distribuzione
+
+_a + b x + c y_
+
+Per i quadrilateri si utilizza la seguente distribuzione
+
+_a + b x + c y + d xy_
+
+Quando l'opzione **quad** è selezionata, l'intensità delle componenti superficiali di tensione o di discontinuità di spostamento è distribuita sugli elementi al contorno mediante una distribuzione polinomiale di secondo ordine. Per i triangoli si utilizza la seguente distribuzione
+
+_a + b x + c y + d x_ ² _+ e xy + f y_ ²
+
+Per i quadrilateri si utilizza la seguente distribuzione
+
+_a + b x + c y + d x_ ² _+ e xy + f y_ ² _+ g x_ ²y _+ h x_ ² _y_ ² _+ i y_ ²x
+
+Note:
+
+Questa opzione deve essere selezionata prima di eseguire l'analisi BEM di Map3D
+
+#### Analysis > BEM Analysis
+
+Questa opzione aumenta le dimensioni del problema e quindi il tempo di analisi, poiché gli elementi di ordine superiore richiedono più nodi di interpolazione sulle superfici di contorno.
+
+Se l'utente non è sicuro della sensibilità del proprio modello a questa approssimazione, si suggerisce di eseguire un sottoinsieme del modello reale con e senza elementi lineari per un confronto.
+
+Nell'esempio seguente è illustrato uno scavo con un intaglio. La tensione verticale è rappresentata con isolinee per i tre casi: né **linear** né **quad**, poi **linear**, poi **quad**. Si noti l'anomala concentrazione di tensione all'apice dell'intaglio con la distribuzione constant. Questo effetto viene eliminato utilizzando la distribuzione **linear** e ulteriormente ridotto utilizzando la distribuzione **quad**.
+
+![Figure from page 499](/images/page-499-img-7.png)
+
+#### distribuzione linear
+
+![Figure from page 499](/images/page-499-img-7.png)
+
+Distribuzione **quad**
+
+![Figure from page 499](/images/page-499-img-7.png)

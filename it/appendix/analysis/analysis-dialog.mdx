@@ -1,0 +1,71 @@
+---
+title: "Finestra di dialogo Analisi"
+---
+
+Mostra una finestra di dialogo scorrevole con l'attività di analisi, che comprende:
+
+INFO: messaggi che descrivono le operazioni in corso. WARNING: messaggi che descrivono possibili incongruenze che potrebbero causare problemi.
+
+ERROR: messaggi che descrivono errori che causano l'interruzione dell'esecuzione del programma.
+
+Durante la soluzione della matrice, Map3D tenta di risolvere progressivamente le equazioni simultanee salvate nella matrice dei coefficienti, insieme a qualsiasi altra equazione che descriva le zone di materiale alternative, lo scorrimento di faglia, lo scorrimento viscoso, ecc. Si assume che sia stata ottenuta una soluzione convergente quando l'errore massimo di tensione superficiale
+
+Plot > Surface Components > Serr Stress Error
+
+e l'errore massimo del criterio di rottura
+
+Plot > Surface Components > Ferr Failure Error
+
+scendono al di sotto della tolleranza di tensione specificata dall'utente _STOL_
+
+Analysis > CParams > STOL
+
+Man mano che la soluzione procede, vengono visualizzate informazioni di riepilogo sulla soluzione:
+
+is=1   it=3   ser=-1.29E+01   fer= 0.00E+00   rms=5.85E+00   ratio=0.414   converging
+
+is - numero del passo temporale corrente.
+
+- Questo contatore viene utilizzato solo per le analisi non lineari di scorrimento viscoso (incluso lo scorrimento di faglia e la non linearità del materiale 3D).
+
+- Map3D utilizza un metodo di soluzione implicito per risolvere la parte visco-plastica dei problemi di scorrimento viscoso.
+
+- Ogni volta che Map3D raggiunge una soluzione di equilibrio per lo scorrimento viscoso, gli incrementi di deformazione viscosa vengono aggiunti alle deformazioni plastiche totali e inizia un nuovo passo temporale (cioè il contatore is viene incrementato).
+
+it - numero di iterazione corrente.
+
+- Map3D utilizza un metodo di soluzione iterativo per risolvere le equazioni simultanee salvate nella matrice dei coefficienti.
+
+- Questo contatore indica il numero cumulativo di iterazioni eseguite.
+
+ser - errore massimo di tensione superficiale.
+
+- I solutori iterativi funzionano determinando l'errore nella soluzione corrente di ciascuna equazione simultanea, quindi riducendo tali errori mediante un processo di approssimazioni successive.
+
+- Questo parametro indica l'errore massimo tra tutte le equazioni.
+
+fer - errore massimo del criterio di rottura.
+
+- Questo parametro viene utilizzato solo per le analisi non lineari di scorrimento viscoso (incluso lo scorrimento di faglia e la non linearità del materiale 3D).
+
+- Questo parametro dovrebbe essere sempre prossimo a zero, a meno che non sia stata specificata una certa viscosità e il problema non diventi non lineare.
+
+- In quest'ultimo caso, lo scorrimento viscoso può consentire stati di tensione superiori al criterio di rottura, indicando così una mancanza di equilibrio statico.
+
+- Questo parametro indica la massima tensione viscosa tra tutte le equazioni.
+
+rms - radice del valore quadratico medio di tutti gli errori di tensione superficiale.
+
+ratio - rapporto tra il valore corrente di rms e il valore di rms all'iterazione precedente.
+
+- Fornisce un'indicazione della velocità con cui procede la soluzione.
+
+converging - indicatore che il problema sta convergendo.
+
+- Questo indicatore può anche mostrare diverging se il rapporto è maggiore di uno.
+
+Note:
+
+Poiché lo scorrimento fluido (smooth scrolling) limita la velocità con cui le informazioni possono essere scritte nell'area informazioni, può rallentare considerevolmente l'analisi di Map3D. Si consiglia di non utilizzare lo scorrimento fluido
+
+Tools > Smooth Scroll

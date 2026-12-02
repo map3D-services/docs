@@ -1,0 +1,207 @@
+---
+title: "Grafico definito dall'utente"
+---
+
+Traccia le isolinee di una componente di tensione definita dall'utente.
+
+![Figure from page 242](/images/page-242-img-18.png)
+
+#### Tensioni:
+
+- S1 S2 S3 componenti principali della tensione s1 s2 s3
+
+- Sxx Syy Szz Sxy Syz Sxz componenti cartesiane della tensione sxx syy szz txy tyz tzx
+
+- Tmax tensione di taglio massima ½(s1 - s3)
+
+- Toct tensione di taglio ottaedrica toct = ¹/3 [(s1 - s2)² + (s2 - s3)² +(s3 - s1)²]<sup>½</sup>
+
+- Smean tensione media smean = ¹/3 (s1 + s2 + s3)
+
+- Ti Si tensione di taglio massima e tensione normale nel piano di griglia tip sip
+
+- S1i S3i tensione massima e minima tangenziale al piano di griglia s1i s3i
+
+- Tu Su tensione di taglio massima e tensione normale nel piano ubiquitario tub sub. L'orientamento del piano di taglio ubiquitario viene impostato utilizzando
+
+- S1u S3u tensione massima e minima tangenziale al piano ubiquitario s1u s3u \]
+
+- Effective/Total componenti della tensione efficace o totale. Queste opzioni sono utilizzate solo in Map3D Thermal-Fluid Flow, poiché questo codice consente il calcolo di distribuzioni di pressione interstiziale in regime stazionario.
+
+- Induced/Absolute componenti della tensione indotta o assoluta (ovvero la tensione senza il contributo della tensione pre-coltivazione).
+
+#### Deformazioni:
+
+- e1 e2 e3 deformazione principale massima e1 e2 e3
+
+- exx eyy ezz exy eyz exz componenti cartesiane della deformazione exx eyy ezz exy eyz ezx
+
+- emax deformazione di taglio massima ½(e1 - e3)
+
+- eoct deformazione di taglio ottaedrica eoct = ¹/3 [(e1 - e2)² + (e2 - e3)² +(e3 - e1)²]<sup>½</sup>
+
+- evol deformazione volumetrica evol = (e1 + e2 + e3)
+
+- esi eni deformazione di taglio massima e deformazione normale nel piano di griglia esi eni
+
+- e1i e3i deformazione massima e minima tangenziale al piano di griglia e1i e3i
+
+- esu enu deformazione di taglio massima e deformazione normale nel piano ubiquitario esu enu
+
+- e1u e3u deformazione massima e minima tangenziale al piano ubiquitario e1u e3u
+
+- Elastic/Plastic/Total componenti della deformazione elastica, plastica o totale. Queste opzioni sono utilizzate solo in Map3D Non-Linear, poiché questo codice consente il calcolo di deformazioni non lineari.
+
+- Induced/Absolute componenti della deformazione indotta o assoluta (ovvero la tensione senza il contributo della tensione pre-coltivazione).
+
+#### Spostamenti:
+
+- ut spostamento totale, la sua direzione e la sua immersione dt
+
+- · ux uy uz componenti cartesiane dello spostamento dx dy dz
+
+- uni spostamento normale al piano di griglia dni
+
+- umi spostamento massimo tangenziale al piano di griglia dmi
+
+- unu spostamento normale al piano ubiquitario dnu
+
+- umu spostamento massimo tangenziale al piano ubiquitario dmu
+
+#### Flusso termico/di fluidi:
+
+- t temperatura/carico idraulico
+
+- qt flusso totale, la sua direzione e la sua immersione.
+
+- qx qy qz componenti cartesiane del flusso.
+
+- qni spostamento normale al piano di griglia.
+
+- qmi spostamento massimo tangenziale al piano di griglia.
+
+- qnu spostamento normale al piano ubiquitario.
+
+- qmu spostamento massimo tangenziale al piano ubiquitario.
+
+#### Funzioni:
+
+- sin() cos() tan()   funzioni trigonometriche seno, coseno e tangente.
+
+- asin() acos() atan()   funzioni trigonometriche inverse.
+
+- sqrt()   funzione radice quadrata.
+
+- log()   funzione logaritmo naturale.
+
+- log10()   funzione logaritmo in base 10.
+
+- exp()   funzione esponenziale (antilogaritmo).
+
+- abs()   valore assoluto.
+
+- n() an()   distribuzione di probabilità normale e normale inversa. L'argomento utilizzato con la distribuzione normale è (Ds1/ _s_ ), che rappresenta la tensione principale massima in eccesso divisa per la deviazione standard (vedere ).
+
+- t(,) at(,)   distribuzione di probabilità t e t inversa. L'argomento utilizzato con la distribuzione t è (Ds1/ ( _sg),n_ -2), dove Ds1 rappresenta la tensione principale massima in eccesso, _s_ rappresenta la deviazione standard, _n_ rappresenta il numero di punti dati e _g_ rappresenta il fattore  [1 + 1/ _n_ + (s3 - sm) ²/s3²/( _n_ -1)]<sup>½</sup>, dove sm rappresenta il valore medio di s3 e s3 rappresenta la deviazione standard di s3.
+
+- sgn()   funzione segno: restituisce +1 per valori positivi, -1 per valori negativi e 0 per valori con modulo inferiore a 10<sup>-12</sup> .
+
+#### Resistenza:
+
+- ds1 tensione principale massima in eccesso Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+- dtmax tensione di taglio massima in eccesso Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1) = [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+- dtoct tensione di taglio ottaedrica in eccesso Dtoct = toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+- NS1 probabilità utilizzando la distribuzione normale N(Ds1 /std)
+
+- SFA Resistenza/tensione, che può essere determinata per Mohr-Coulomb come ( _UCS_ + _q_ s3 )/ s1
+
+- oppure per Hoek-Brown come [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+- SFB Resistenza/tensione, che può essere determinata per Mohr-Coulomb come ( _UCS_ + _q_ s3 - s3 )/(s1 - s3) oppure per Hoek-Brown come [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / (s1 - s3)
+
+- SFC Resistenza/tensione, che può essere determinata per Mohr-Coulomb come [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+oppure per Hoek-Brown come &#123;Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+- dTip tensione di taglio nel piano in eccesso Dtip = tip - [ Cohesion + sip tan(j) ]
+
+- NTip probabilità utilizzando la distribuzione normale N(Dtip /std)
+
+- SFip Resistenza/tensione, che può essere determinata come [ Cohesion + sip tan(j) ] / tip
+
+- dSip tensione sulla parete nel piano in eccesso Dsip = [ 3 s1i - s3i ] - UCS
+
+- RCFip fattore di condizione della roccia (Rock Condition Factor) per la tensione sulla parete nel piano RCFip = [ 3 s1i - s3i ]/UCS
+
+- dTub tensione di taglio nel piano ubiquitario in eccesso Dtub
+
+- NTub probabilità utilizzando la distribuzione normale N(Dtub /std)
+
+- SFub Resistenza/tensione, che può essere determinata come [ Cohesion + sub tan(j) ] / tub
+
+- dSub tensione sulla parete nel piano ub in eccesso Dsub = [ 3 s1ub - s3ub ] - UCS
+
+- RCFub fattore di condizione della roccia (Rock Condition Factor) per la tensione sulla parete nel piano ub RCFip = [ 3 s1ub - s3ub ]/UCS
+
+- UB# Traccia il numero dell'insieme UB (1, 2 o 3) che ha il valore maggiore di Dtub
+
+- _UCS phi q_ parametri di resistenza di Mohr-Coulomb definiti utilizzando Plot > Strength Factors > Rockmass Strength Parameters; si noti che questi parametri sono definiti solo se è stato specificato il criterio di resistenza Mohr-Coulomb o Druker-Prager
+
+- _RMa_ Resistenza dell'ammasso roccioso definita per Mohr-Coulomb come ( _UCS_ + _q_ s3 )
+
+oppure per Hoek-Brown come [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+- _RMb_ Resistenza dell'ammasso roccioso definita per Mohr-Coulomb come ( _UCS_ + _q_ s3 - s3 )
+
+- oppure per Hoek-Brown come [ Ö( _m_ scs3 + _s_ sc²) ]
+
+- _RMc_ Resistenza dell'ammasso roccioso definita per Mohr-Coulomb come [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1) oppure per Hoek-Brown come &#123;Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/2
+
+- _IP_ Resistenza nel piano definita utilizzando Mohr-Coulomb come [ Cohesion + sip tan(j) ]
+
+- _UB_ Resistenza ubiquitaria definita utilizzando Mohr-Coulomb come [ Cohesion + sub tan(j) ]
+
+- _sc_ parametro di resistenza di Hoek-Brown definito utilizzando Plot > Strength Factors > Rockmass Strength Parameters; si noti che questo parametro è definito solo se è stato specificato il criterio di resistenza Hoek-Brown
+
+#### Posizione:
+
+- x y z   coordinate del punto della griglia.
+
+#### Varie:
+
+- Dgrid distanza dalla superficie più vicina a partire da ciascun punto della griglia.
+
+- Dol distanza dalla griglia più vicina _Dgrid_ divisa per la spaziatura della griglia _Lgrid_ .
+
+- f1 f2... parametri dei materiali definiti dall'utente. Possono essere definiti utilizzando Plot > Properties > Material Properties > User defined Parameters.
+
+#### Operatori:
+
+- + - * / ^   operatori di addizione, sottrazione, moltiplicazione, divisione ed elevamento a potenza. Si noti che vengono calcolate per prime le potenze, seguite da moltiplicazione e divisione e infine da addizione e sottrazione.
+
+- () [] &#123;&#125;   tipi di parentesi. Le coppie di parentesi devono corrispondere.
+
+- >   valore massimo. Ad esempio, se l'equazione del grafico è specificata come s1 > 10, verrà tracciato il maggiore tra s1 e 10.
+
+- &lt;   valore minimo. Ad esempio, se l'equazione del grafico è specificata come s1 &lt; 10, verrà tracciato il minore tra s1 e 10.
+
+- " "   commento.
+
+#### Altro:
+
+- phi:   atan(Ti/Si) traccia l'angolo di attrito necessario per resistere allo scorrimento su una faglia, un sistema di giunti o un piano di stratificazione orientato nello stesso modo del piano di griglia.
+
+- Mohr-Coulomb:   60 + S3*tan(45+30/2)^2   traccia la resistenza per un criterio di Mohr-Coulomb con UCS pari a 60 e angolo di attrito di 30°. In questo caso è possibile utilizzare anche l'equazione _UCS_ + S3* _q_ oppure, in alternativa, _UCS_ +S3*tan(45+ _phi_ /2)^2, se i parametri di resistenza sono stati precedentemente
+
+- definiti utilizzando Plot > Strength Factors > Rockmass Strength Parameters.
+
+- Hoek:     S3 + sqrt( 0.1*60*S3 + 0.005*60^2 )   traccia la resistenza per un criterio di Hoek-Brown con sc pari a 60, m pari a 0.1 e s pari a 0.005.
+
+- Range – imposta l'intervallo delle isolinee.
+
+- Plot – rigenera il grafico a isolinee.
+
+Il menu a discesa consente di memorizzare fino a 20 equazioni diverse. Queste vengono conservate tra una sessione di Map3D e l'altra nel file map3d.ini.

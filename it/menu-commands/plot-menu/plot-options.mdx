@@ -1,0 +1,131 @@
+---
+title: "Opzioni del grafico"
+---
+
+Imposta le opzioni del grafico a isolinee.
+
+Questa procedura può essere avviata selezionando il pulsante oppure semplicemente facendo clic con il pulsante destro del mouse su una qualsiasi isolinea.
+
+![Figure from page 318](/images/page-318-img-25.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+![Figure from page 321](/images/page-321-img-1.png)
+
+#### Trajectory-Label Options:
+
+- 3D Fixed Length – visualizza indicatori di orientamento 3D di lunghezza fissa.
+
+L'indicatore è costruito come un vettore 3D con una punta di freccia posta all'estremità che punta in direzione opposta a chi osserva (ovvero verso l'interno della visualizzazione). Ciò consente di stabilire se il vettore è inclinato verso l'osservatore o in direzione opposta. I vettori che appaiono come punti sono diretti esattamente verso l'interno o verso l'esterno della visualizzazione.
+
+Se si orienta la vista in modo da guardare lungo il bordo di una griglia, si vedranno i vettori sporgere dentro e fuori dal piano delle isolinee.
+
+La lunghezza dei vettori viene impostata con il parametro TLength:.
+
+La densità dei vettori viene impostata con il parametro TSpacing:.
+
+- 3D Scaled Length – visualizza indicatori di orientamento 3D di lunghezza scalata.
+
+L'indicatore è costruito come descritto sopra.
+
+La lunghezza dei vettori è scalata in base all'intensità della tensione, in modo che, se l'intensità è uguale al minimo dell'intervallo delle isolinee, il vettore venga disegnato con lunghezza zero. Se l'intensità è uguale al massimo dell'intervallo delle isolinee, il vettore viene disegnato con la lunghezza specificata dal parametro TLength:.
+
+- 2D Fixed Length – visualizza indicatori di orientamento 2D di lunghezza fissa.
+
+L'indicatore è costruito come proiezione 2D del vero vettore 3D, nel piano della griglia.
+
+La lunghezza dei vettori viene impostata con il parametro TLength:.
+
+La densità dei vettori viene impostata con il parametro TSpacing:.
+
+- 2D Scaled Length – visualizza indicatori di orientamento 2D di lunghezza scalata.
+
+L'indicatore è costruito come descritto sopra.
+
+L'indicatore è costruito come proiezione 2D del vero vettore 3D, nel piano della griglia.
+
+La lunghezza dei vettori è scalata in base all'intensità della tensione, in modo che, se l'intensità è uguale al minimo dell'intervallo delle isolinee, il vettore venga disegnato con lunghezza zero. Se l'intensità è uguale al massimo dell'intervallo delle isolinee, il vettore viene disegnato con la lunghezza specificata dal parametro TLength:.
+
+- Contour Numbers – visualizza i numeri delle isolinee sulle isolinee. Il numero corrisponde al valore dell'isolinea in ciascun punto.
+
+- Point Numbers – visualizza i numeri dei punti sulle isolinee. Il numero corrisponde al numero di record di ciascun punto.
+
+- Coordinate Numbers – visualizza i numeri delle coordinate sulle isolinee. Il numero corrisponde alle coordinate x,y,z di ciascun punto.
+
+- UB Number – visualizza sulle isolinee il numero del sistema di giunti ubiquitari (1, 2 o 3) con la massima tensione di taglio in eccesso. Fare riferimento a Ubiquitous Parameters
+
+- MStep Max Yield – visualizza la fase in cui si verifica la massima tensione in eccesso. Fare riferimento a Accumulated Damage
+
+- MStep 1st Yield – visualizza la fase in cui si verifica la prima plasticizzazione. Fare riferimento a Accumulated Damage
+
+- Large Numbers – visualizza i numeri in dimensione grande o piccola.
+
+- Length – imposta la lunghezza con cui vengono disegnati gli indicatori di orientamento. Se questo parametro è troppo piccolo, i vettori di traiettoria saranno troppo piccoli per essere visibili. Se è troppo grande, i vettori di traiettoria si sovrapporranno e la visualizzazione risulterà confusa.
+
+- Spacing – imposta la spaziatura tra indicatori di orientamento o numeri adiacenti. Se questo parametro è impostato a zero, le traiettorie vengono disegnate in tutti i punti della griglia. Per griglie con discretizzazione fine, i vettori di traiettoria possono essere troppo concentrati e difficili da distinguere. Valori più grandi di questo parametro producono un minor numero di simboli di traiettoria.
+
+- Colour – imposta il colore con cui vengono disegnate le traiettorie.
+
+#### Contour Options:
+
+- Contour Lines – disegna linee tra i colori delle isolinee. Queste linee aiutano a evidenziare il limite tra intervalli di isolinee diversi e sono particolarmente utili per presentazioni in bianco e nero.
+
+- Opaque – disegna le isolinee con colori opachi. Se questa opzione e l'opzione translucent sono entrambe deselezionate, vengono disegnate solo le linee delle isolinee (ovvero senza colore).
+
+- Translucent - disegna le isolinee con colori traslucidi. Se questa opzione e l'opzione opaque sono entrambe deselezionate, vengono disegnate solo le linee delle isolinee (ovvero senza colore).
+
+#### Display Options:
+
+- Blank – se selezionato, le isolinee vengono cancellate dove il piano della griglia attraversa i blocchi di scavo. Ciò è utile per identificare l'estensione degli scavi quando parti del modello sono state nascoste. È utile anche per la generazione di sezioni 2D, poiché la posizione degli scavi è chiaramente visibile.
+
+Blank Colour: - imposta il colore utilizzato per la cancellazione.
+
+Grid Lines – le isolinee vengono disegnate con linee a intervalli regolari della griglia. L'intervallo desiderato viene impostato con il parametro Spacing:.
+
+Outlines – vengono disegnati i contorni lungo i bordi della griglia. Quando si utilizzano più griglie, può essere preferibile non visualizzare questi contorni.
+
+Discretization – la discretizzazione della griglia viene sovrapposta alle isolinee.
+
+Min Contour – se deselezionato, le isolinee al di sotto del minimo dell'intervallo non vengono disegnate. Ciò è utile per visualizzare le isolinee quando è importante solo la parte superiore dell'intervallo.
+
+Ad esempio, quando si visualizzano componenti di deformazione non lineare o tensioni in eccesso, è spesso utile rendere visibili solo le parti non nulle delle isolinee.
+
+Se il parametro desiderato ha un valore negativo, è sufficiente scambiare il massimo e il minimo dell'intervallo delle isolinee oppure tracciare il valore assoluto del parametro.
+
+Max Contour – se deselezionato, le isolinee al di sopra del massimo dell'intervallo non vengono disegnate.
+
+- Tension Cutoff Symbol – se selezionato, viene tracciato uno speciale simbolo di trazione in ogni punto in cui lo stato di tensione è inferiore al limite di trazione (tension cutoff) specificato. Questa opzione viene utilizzata solo per i grafici dei fattori di resistenza.
+
+- Smooth Contours – se non è stata selezionata l'opzione di analisi lineare, i risultati vengono calcolati solo al centro di ciascun elemento al contorno e i grafici a isolinee dei valori di superficie appariranno molto a scacchiera. Questa opzione leviga tali isolinee per facilitarne l'interpretazione.
+
+Se è stata selezionata l'opzione di analisi lineare, i risultati vengono calcolati agli spigoli degli elementi. Poiché non è necessaria alcuna levigatura, questa opzione viene ignorata.
+
+Questa opzione non ha effetto sui grafici delle griglie.
+
+Fault contours – Le isolinee vengono disegnate sulle superfici di faglia. Si tratta di superfici DD con tipo di materiale fault-gouge.
+
+Excavation contours – Le isolinee vengono disegnate sulle superfici di scavo. Si tratta di superfici FF o DD con tipo di materiale 0.
+
+Scalled Contours – visualizza le isolinee come una superficie topografica.
+
+L'altezza normale al piano è scalata in base all'intensità della tensione, in modo che, se l'intensità è uguale al minimo dell'intervallo delle isolinee, l'altezza venga disegnata con lunghezza zero. Se l'intensità è uguale al massimo dell'intervallo delle isolinee, il vettore viene disegnato con la lunghezza specificata dal parametro CRadius:.
+
+Per le griglie lineari viene scalato il raggio del tubo.
+
+UB disks – attiva o disattiva la visualizzazione del grafico a isolinee planare o dei dischi che rappresentano l'orientamento del piano UB. Per ulteriori informazioni, fare riferimento a UB-Plane Parameters.
+
+Hex contours – nella versione Visco-Plastic di Map3D questa opzione consente di visualizzare i valori calcolati nei nodi interni.
+
+Horizontal Legend - orienta la legenda degli intervalli delle isolinee in orizzontale.
+
+Vertical Banner - orienta la legenda degli intervalli delle isolinee in verticale.
+
+GSpacing: - imposta l'intervallo della griglia.
+
+CRadius - imposta il raggio per la generazione delle isolinee delle griglie lineari.
+
+#### Miscellaneous:
+
+Apply – rigenera il grafico a isolinee.

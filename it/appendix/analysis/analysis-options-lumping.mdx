@@ -1,0 +1,19 @@
+---
+title: "Analisi > Opzioni > Raggruppamento"
+---
+
+Precalcola le dimensioni della matrice dei coefficienti, durante l'analisi di discretizzazione.
+
+Per determinare con precisione lo spazio su disco temporaneo necessario per memorizzare la matrice dei coefficienti durante un'analisi BEM di Map3D, è necessario eseguire una procedura di raggruppamento. Questa opzione esegue la procedura di raggruppamento durante l'analisi di discretizzazione (ovvero prima dell'analisi BEM di Map3D).
+
+Il metodo degli elementi al contorno genera una matrice dei coefficienti completamente popolata di dimensione 4•n² byte, dove n è il numero di gradi di libertà. Anche per problemi piccoli, i requisiti di spazio su disco e i tempi di analisi possono diventare molto elevati (ad es. 20,000 gradi di libertà richiedono 2 GByte di spazio su disco senza raggruppamento). I problemi grandi diventano rapidamente impraticabili da risolvere (ad es. 200,000 gradi di libertà richiedono 160 GByte di spazio su disco senza raggruppamento). Per superare questo problema, Map3D esegue una procedura denominata raggruppamento della matrice. Questa consente in genere di ridurre la dimensione della matrice dei coefficienti di un fattore 10 per i problemi piccoli e di oltre 100 volte per i problemi più grandi.
+
+Notes
+
+Questa funzione deve essere selezionata prima di eseguire l'analisi di discretizzazione
+
+#### Analysis > Discretization.
+
+La procedura di raggruppamento della matrice viene eseguita durante l'analisi BEM di Map3D indipendentemente dal fatto che questa opzione sia selezionata o meno.
+
+Si tratta di una procedura che richiede molto tempo e che deve essere eseguita solo se è necessario determinare con precisione i requisiti di spazio su disco prima dell'analisi BEM di Map3D.

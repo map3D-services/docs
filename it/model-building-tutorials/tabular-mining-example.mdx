@@ -1,0 +1,671 @@
+---
+title: "Esempio di coltivazione tabulare"
+---
+
+Questo esempio illustra la costruzione di un modello per una coltivazione tabulare a più fasi.
+
+Le linee di costruzione vengono utilizzate per definire la posizione dettagliata di elementi sotterranei come scavi, contatti, strutture ecc. Un modello Map3D viene normalmente costruito sopra questi dati di linee di costruzione.
+
+I piani della miniera sono stati digitalizzati in precedenza utilizzando Map3D
+
+#### CAD > Digitizer Setup
+
+oppure un altro programma CAD. Questi piani possono essere salvati in uno dei seguenti formati:
+
+Il formato Point file è un file di dati ASCII universale con l'estensione ".PNT". Questo formato è utile per scambiare dati grezzi delle linee di costruzione con altri software CAD.
+
+Il formato AutoCAD-DXF è un diffuso file di scambio di disegni con l'estensione ".DXF". Questo formato è utile per scambiare dati delle linee di costruzione con altri software CAD.
+
+Vogliamo partire da zero, quindi selezioniamo
+
+#### File > New Model
+
+Prima di iniziare, si noti che è possibile posizionare il puntatore su un pulsante qualsiasi per ottenere un suggerimento che ne identifica la funzione. Inoltre è possibile fare clic con il pulsante destro del mouse su qualsiasi elemento per ottenere una guida dettagliata su quella funzione.
+
+#### Importazione dei piani di miniera digitalizzati
+
+Per prima cosa è necessario aprire un file contenente i piani di miniera digitalizzati. Ciò si esegue utilizzando
+
+#### File > Open Construction Lines
+
+In questo caso le linee di costruzione sono state salvate in formato PNT. Il file "TAB.pnt" è incluso nell'installazione di Map3D e dovrebbe essere disponibile per l'importazione.
+
+![Figure from page 124](/images/page-124-img-1.png)
+
+#### Riposizionamento della vista
+
+Durante la costruzione dei blocchi, o in qualsiasi altro momento, è possibile riposizionare liberamente (traslare, ruotare o ingrandire) la geometria per facilitare la visualizzazione. Ciò si ottiene facilmente in diversi modi (fare riferimento a Rotazione del modello e Traslazione del modello). Il modo più semplice per ruotare consiste nel tenere premuto il pulsante sinistro del mouse trascinando il cursore sullo schermo. La traslazione si ottiene tenendo premuto il pulsante destro del mouse. Il modello può essere ingrandito o ridotto tenendo premuti entrambi i pulsanti del mouse.
+
+Posizionare la vista in modo che le linee di costruzione siano ben visibili.
+
+#### Costruzione della fase di coltivazione n. 1
+
+Costruiamo ora la fase di coltivazione tabulare n. 1. Verrà costruita utilizzando elementi di discontinuità di spostamento, definiti dal perimetro della zona di coltivazione.
+
+Per costruire il primo blocco, utilizzare CAD > Build > DDLoop. Questa funzione può essere selezionata dalla barra degli strumenti CAD come segue (attivare la barra degli strumenti CAD, se non è visibile, tramite Tools > CAD Toolbar):
+
+Selezionare CAD > Build dalla barra degli strumenti CAD
+
+Verrà visualizzato il sottomenu delle funzioni di costruzione
+
+Selezionare ora
+
+#### CAD > Build > DDLoop
+
+Poiché si desidera agganciarsi alle linee di costruzione, è necessario impostare la modalità snap. Ciò si esegue con CAD > Snap > Nearest Edge. Questa funzione può essere selezionata dalla barra degli strumenti Build Entity
+
+![Figure from page 125](/images/page-125-img-10.png)
+
+Per attivare lo snap sul bordo più vicino, selezionare
+
+#### CAD > Snap > Nearest Edge
+
+(ciò è necessario solo se il pulsante dello snap sul bordo più vicino non è già evidenziato ).
+
+In questa modalità viene visualizzata una casella di selezione all'intersezione del reticolo. Sebbene le coordinate della posizione corrente del cursore siano indicate nella barra di stato, se la casella di selezione si trova sull'angolo di una linea di costruzione viene selezionato quell'angolo; in caso contrario viene selezionato il punto più vicino sul bordo della linea di costruzione sotto la casella di selezione. In entrambi i casi tutti e 3 i valori delle coordinate (x, y e z) sono specificati in modo univoco.
+
+Si noterà che la routine di costruzione DDLoop richiede nella barra di stato di immettere il primo angolo del blocco
+
+Input: Select Point 1
+
+![Figure from page 126](/images/page-126-img-1.png)
+
+Selezionare i punti da 1 a 8 come mostrato.
+
+Si noti che in questo caso si potrebbe effettivamente utilizzare la modalità snap sull'angolo
+
+#### CAD > Snap > Nearest Corner
+
+per tutti i punti tranne il numero 2 e il numero 4.
+
+Se si seleziona la posizione sbagliata per un punto, è sufficiente annullare quella selezione
+
+#### CAD > Build > Undo Point
+
+quindi riprovare.
+
+I punti 2 e 4 sono facoltativi e sono stati selezionati solo per ottenere un modello di aspetto più ordinato.
+
+Quando è stato selezionato il punto n. 8, la pianta è completa. Per completare la costruzione del DDLoop, selezionare di nuovo il punto n. 1 oppure scegliere il pulsante.
+
+Verrà richiesto automaticamente di immettere le proprietà del blocco ( CAD > Build > DDLoop)
+
+![Figure from page 127](/images/page-127-img-3.png)
+
+Immettere quanto segue:
+
+Block Name: Mining Step #1 Element Type: Displacement Discontinuity Block Colour: 2 DDPlane Thickness: 1
+
+DDPlane Thickness deve essere impostato sullo spessore di coltivazione.
+
+Questa coltivazione tabulare deve essere scavata nella fase di coltivazione 1. Ciò si indica specificando
+
+Mining Step 1: 0
+
+Ora abbiamo finito e possiamo costruire (Build) questo blocco premendo il pulsante.
+
+#### Costruzione della fase di coltivazione n. 2
+
+Costruiamo ora la fase di coltivazione tabulare n. 2. Anche questa verrà costruita utilizzando elementi di discontinuità di spostamento, definiti dal perimetro della zona di coltivazione. Per iniziare la costruzione, selezionare
+
+CAD > Build > DDLoop
+
+![Figure from page 128](/images/page-128-img-1.png)
+
+Selezionare i 4 punti come mostrato.
+
+Quando è stato selezionato il punto 4, la pianta è completa.  Per completare la costruzione del DDLoop, selezionare di nuovo il punto n. 1 oppure scegliere il pulsante.
+
+Verrà richiesto automaticamente di immettere le proprietà del blocco (
+
+![Figure from page 129](/images/page-129-img-1.png)
+
+Immettere quanto segue:
+
+Block Name: Mining Step #2 Element Type: Displacement Discontinuity Block Colour: 3 DDPlane Thickness: 1
+
+DDPlane Thickness deve essere impostato sullo spessore di coltivazione.
+
+A questa coltivazione tabulare devono essere assegnate le proprietà del minerale (materiale n. 2) nella fase di coltivazione 1, quindi deve essere scavata nella fase di coltivazione 2. Ciò si indica specificando
+
+Mining Step 1: 2 Mining Step 2: 0
+
+Ora abbiamo finito e possiamo costruire (Build) questo blocco premendo il pulsante.
+
+Costruire ora l'altra parte della fase 2 con la stessa procedura.
+
+![Figure from page 130](/images/page-130-img-1.png)
+
+#### Costruzione della fase di coltivazione n. 3
+
+Questa coltivazione può essere costruita nello stesso modo della coltivazione della fase 2, tranne che
+
+a questa coltivazione tabulare devono essere assegnate le proprietà del minerale (materiale n. 2) sia nella fase di coltivazione 1 sia nella 2, quindi deve essere scavata nella fase di coltivazione 3.
+
+![Figure from page 131](/images/page-131-img-1.png)
+
+#### Ottenere i risultati
+
+Anche se abbiamo definito la geometria della coltivazione, dobbiamo comunque specificare dove vogliamo ottenere le previsioni di tensione. Per impostazione predefinita, queste si ottengono su tutti i piani DD non coltivati. Se si desiderano anche le tensioni fuori dal filone o davanti alla zona di coltivazione, è necessario posizionare in quei punti piani DD o piani di griglia. I piani di griglia costituiscono un'alternativa molto più economica (in termini di tempo di analisi).
+
+In questo caso scegliamo di ottenere i risultati solo sui piani DD. Vogliamo forzare la discretizzazione di questi piani a una dimensione adeguata degli elementi utilizzando il parametro Fixed Element Width. A tale scopo utilizzare CAD > Edit > Properties > Entity Properties. Questa funzione può essere selezionata dalla barra degli strumenti CAD come segue (attivare la barra degli strumenti CAD, se non è visibile, tramite Tools > CAD Toolbar):
+
+Selezionare CAD > Edit dalla barra degli strumenti CAD
+
+Verrà visualizzato il sottomenu delle funzioni di modifica
+
+![Figure from page 87](/images/page-87-img-7.png)
+
+Selezionare ora
+
+CAD > Edit > Entity Properties
+
+Questo aprirà la barra degli strumenti di modifica delle entità
+
+![Figure from page 132](/images/page-132-img-1.png)
+
+Quando si avvia questa routine, viene prima richiesto di creare un elenco delle entità che si desidera modificare. Tenere premuto il tasto Shift e selezionare tutti i piani DD che rappresentano le fasi di coltivazione.
+
+Dopo aver selezionato tutte le coltivazioni, è possibile scegliere
+
+#### CAD > Edit > Entity Properties
+
+di nuovo, oppure fare doppio clic su una qualsiasi entità per aprire la finestra di dialogo Entity Properties.
+
+Se uno dei campi della finestra di dialogo riporta "Variable", significa che alcuni dei blocchi selezionati hanno proprietà diverse per quel campo. Per lasciare invariate queste proprietà (cioè diverse per ogni blocco), lasciare il campo su "Variable". Per modificare il valore di quel campo per tutti i blocchi selezionati, immettere il valore desiderato.
+
+![Figure from page 132](/images/page-132-img-8.png)
+
+In questo caso l'unico campo che si desidera modificare è
+
+Fixed Element Width:  20
+
+Impostare questo valore a 20, quindi selezionare OK.
+
+In questo modo Map3D suddividerà durante la discretizzazione la zona di coltivazione in elementi uniformi di larghezza 20 metri. Questo parametro può essere impostato in seguito a un valore più piccolo se si desidera una discretizzazione più fine.
+
+#### Salvataggio della geometria
+
+Per questo esempio si presume che la geometria definita finora sia soddisfacente. Poiché ora sono complete sia la geometria finale sia la sequenza di coltivazione, è opportuno salvare il modello. A tale scopo selezioniamo
+
+#### File > Save Model As
+
+Salviamo con il nome "TAB.INP"
+
+#### Costruzione del dicco
+
+Come complicazione aggiuntiva, costruiamo ora il dicco. Per costruire il dicco, utilizzare CAD > Build > FFLoop. Questa funzione può essere selezionata dalla barra degli strumenti CAD come segue (attivare la barra degli strumenti CAD, se non è visibile, tramite Tools > CAD Toolbar):
+
+Selezionare CAD > Build dalla barra degli strumenti CAD
+
+Verrà visualizzato il sottomenu delle funzioni di costruzione
+
+Selezionare ora
+
+#### CAD > Build > FFLoop
+
+Poiché si desidera agganciarsi agli angoli delle linee di costruzione, è necessario impostare la modalità snap. Ciò si esegue con CAD > Snap > Nearest Corner. Questa funzione può essere selezionata dalla barra degli strumenti Build Entity
+
+![Figure from page 133](/images/page-133-img-15.png)
+
+Per attivare lo snap sull'angolo più vicino, selezionare
+
+#### CAD > Snap > Nearest Corner
+
+(ciò è necessario solo se il pulsante Nearest Corner Snap non è già evidenziato ).
+
+In questo caso si potrebbe effettivamente utilizzare la modalità snap sul bordo
+
+#### CAD > Snap > Nearest Edge
+
+poiché gli angoli delle linee di costruzione verrebbero comunque selezionati (purché l'angolo si trovi all'interno della casella di selezione). Tuttavia, utilizzando lo snap sull'angolo si può essere meno precisi nella selezione, poiché verranno selezionati solo gli angoli.
+
+Selezionare tutti e quattro i punti come mostrato nella figura.
+
+![Figure from page 134](/images/page-134-img-1.png)
+
+Se si seleziona la posizione sbagliata per un punto, è sufficiente annullare quella selezione utilizzando il pulsante di annullamento
+
+#### CAD > Build > Undo Point quindi riprovare.
+
+Infine, selezionare di nuovo il primo punto (cioè il punto n. 1).
+
+Quando il primo punto è stato selezionato di nuovo, la base del blocco è completamente formata. Verrà visualizzato il messaggio
+
+#### Loop complete: Start next loop.
+
+Per completare la costruzione del blocco genereremo i 4 punti rimanenti a partire dai primi 4 angoli, aggiungendo a questi uno scostamento. Per utilizzare quest'ultima procedura, selezionare la funzione di scostamento dalla barra degli strumenti Build Entity
+
+#### CAD > Build > Extrude/Offset Remaining
+
+Verrà richiesto il vettore di scostamento come segue
+
+![Figure from page 135](/images/page-135-img-1.png)
+
+Immettere lo scostamento come:
+
+X-offset > 0 Y-offset > 50 Z-offset > 200
+
+I punti 5, 6, 7 e 8 verranno generati rispettivamente dai punti 1, 2, 3 e 4 aggiungendo i valori di scostamento alle loro coordinate.
+
+![Figure from page 79](/images/page-79-img-16.png)
+
+Al termine della costruzione del blocco verrà richiesto automaticamente di immettere le proprietà del blocco ( CAD > Build > FFLoop)
+
+![Figure from page 136](/images/page-136-img-1.png)
+
+Immettere quanto segue:
+
+Block Name: Dyke Element Type: Fictitious Force Block Colour: 9
+
+Fixed Element Width deve essere deselezionato per disabilitare questa funzione
+
+A questo dicco deve essere assegnato il materiale n. 3 nella fase di coltivazione 1. Ciò si indica specificando
+
+Mining Step 1: 3
+
+Ora abbiamo finito e possiamo costruire (Build) questo blocco premendo il
+
+pulsante.
+
+Occorre estendere il dicco anche al di sotto della coltivazione. A tale scopo possiamo copiare questo blocco sotto la coltivazione. Per farlo, selezionare
+
+CAD > Edit dalla barra degli strumenti CAD
+
+Verrà aperta la barra degli strumenti di modifica
+
+![Figure from page 87](/images/page-87-img-7.png)
+
+Per copiare le entità, selezionare
+
+CAD > Edit > Copy Entities
+
+Verrà aperta la barra degli strumenti di copia delle entità
+
+![Figure from page 137](/images/page-137-img-3.png)
+
+Quando si avvia questa routine, viene prima richiesto di creare un elenco delle entità che si desidera modificare. Fare clic sul dicco. Verrà aperta la finestra di dialogo del vettore di scostamento della copia
+
+![Figure from page 137](/images/page-137-img-5.png)
+
+Selezioniamo questa posizione graficamente utilizzando la funzione Pick.
+
+![Figure from page 137](/images/page-137-img-7.png)
+
+Questo definirà il vettore di scostamento
+
+X - offset: 0
+
+Y - offset: -50
+
+Z - offset: -200
+
+Selezionare ora OK. Il dicco verrà copiato sotto la coltivazione.
+
+![Figure from page 138](/images/page-138-img-5.png)
+
+Con questo la costruzione del modello è completa.
+
+#### Specifica delle proprietà del materiale per l'ammasso roccioso ospite
+
+È ora necessario specificare le proprietà del materiale ospite. Queste vengono immesse utilizzando la funzione delle proprietà dei materiali
+
+#### CAD > Properties > Material Properties
+
+Selezionando questa voce si apre un sottomenu di voci associate alla modifica delle proprietà dei materiali. Si noti che il materiale numero 1 è per definizione il materiale ospite. Gli altri numeri di materiale vengono utilizzati per definire zone di materiali alternativi come minerale, gouge di faglia, riempimento ecc. Viene richiesto prima di tutto di immettere il numero del materiale da modificare. Definiamo per prima cosa le proprietà del materiale ospite
+
+![Figure from page 139](/images/page-139-img-1.png)
+
+Immettere quanto segue:
+
+Material Name: Granite Host Material #: 1 Young's (deformation) Modulus: 60000 MPa Poisson's Ratio: 0.25
+
+I moduli viscosi possono essere impostati a zero, poiché vengono utilizzati solo per simulare la risposta di scorrimento viscoso nell'analisi non lineare.
+
+In questo caso vogliamo utilizzare il criterio di Mohr-Coulomb. A tale scopo impostare
+
+Material Type: Mohr-Coulomb UCS: 60 MPa
+
+Il parametro di coesione in questo caso non viene utilizzato e può quindi essere impostato a zero.
+
+Friction angle: 30°
+
+L'angolo di dilatanza in questo caso non viene utilizzato e può quindi essere impostato a zero.
+
+Selezionare Stress State per aprire la finestra di dialogo dello stato di tensione
+
+![Figure from page 119](/images/page-119-img-1.png)
+
+Lo stato di tensione a grande distanza appropriato per questo modello è
+
+sa constant:  30 MPa sb constant:  20 MPa sc constant:  20 MPa
+
+Imposteremo a zero la variazione della tensione con la profondità
+
+Dsa variation:  -0.027 MPa/m Dsb variation:  -0.013 MPa/m Dsc variation:  -0.013 MPa/m
+
+Inoltre gli orientamenti delle tensioni (direzione e immersione) devono essere impostati a zero, definendo così sa e sb come orizzontali e sc come verticale.
+
+Il Datum può essere impostato a 1000 metri per definire la variazione con la profondità come
+
+s + Ds ( _z_ - _Datum_ )
+
+Definita in questo modo, la tensione sa è pari a 30 MPa alla profondità z pari a 1000m e aumenta con un gradiente di 0.027 MPa/m di profondità.
+
+#### Specifica delle proprietà del materiale per il minerale
+
+È ora necessario specificare le proprietà del minerale. Queste vengono immesse utilizzando la funzione delle proprietà dei materiali
+
+#### CAD > Properties > Material Properties
+
+Selezionando questa voce si apre un sottomenu di voci associate alla modifica delle proprietà dei materiali. Si noti che il materiale numero 1 è per definizione il materiale ospite. Gli altri numeri di materiale vengono utilizzati per definire zone di materiali alternativi come minerale, gouge di faglia, riempimento ecc. Viene richiesto prima di tutto di immettere il numero del materiale da modificare. Definiamo per prima cosa le proprietà del materiale ospite
+
+Impostare Material # a 2.
+
+![Figure from page 141](/images/page-141-img-4.png)
+
+Tutti i parametri possono essere impostati come desiderato. In questo caso l'utente deve prestare particolare attenzione, poiché questo materiale viene inserito nei piani DD. Queste caratteristiche possono comportarsi in modo non lineare, plasticizzandosi in compressione e a taglio (fare riferimento alla sezione su Mohr-Coulomb nei piani DD).
+
+Selezionare Stress State per aprire la finestra di dialogo dello stato di tensione
+
+![Figure from page 119](/images/page-119-img-1.png)
+
+Vogliamo che la tensione iniziale nel minerale sia uguale a quella nel materiale ospite, quindi utilizziamo Copy from material 1.
+
+#### Specifica delle proprietà del materiale per il dicco
+
+È ora necessario specificare le proprietà del dicco. Queste vengono immesse utilizzando la funzione delle proprietà dei materiali
+
+#### CAD > Properties > Material Properties
+
+Selezionando questa voce si apre un sottomenu di voci associate alla modifica delle proprietà dei materiali. Si noti che il materiale numero 1 è per definizione il materiale ospite. Gli altri numeri di materiale vengono utilizzati per definire zone di materiali alternativi come minerale, gouge di faglia, riempimento ecc. Viene richiesto prima di tutto di immettere il numero del materiale da modificare. Definiamo per prima cosa le proprietà del materiale ospite
+
+Impostare Material # a 3.
+
+Tutti i parametri possono essere impostati come desiderato. Se si utilizza Map3D Non-Linear, in questo caso l'utente deve prestare particolare attenzione, poiché questa caratteristica può comportarsi in modo non lineare, plasticizzandosi in compressione e a taglio (fare riferimento alla sezione su Mohr-Coulomb nei blocchi FF 3D).
+
+Assicurarsi di selezionare Stress State per aprire la finestra di dialogo dello stato di tensione e di impostare lo stato di tensione nel dicco uguale a quello del materiale ospite (Copy from material 1).
+
+#### Specifica dei parametri di controllo
+
+È ora necessario specificare i parametri che controllano la discretizzazione e la soluzione del modello. Questi vengono immessi utilizzando la funzione dei parametri di controllo
+
+#### CAD > Properties > Control Parameters
+
+Selezionando questa voce si apre una finestra di dialogo con le voci associate ai parametri di controllo
+
+![Figure from page 143](/images/page-143-img-5.png)
+
+Immettere quanto segue:
+
+Job Title: Tabular Mining
+
+Tutti i parametri possono essere lasciati ai valori predefiniti, tranne la tolleranza di tensione, la lunghezza dell'elemento e la spaziatura della griglia.
+
+Stress Tolerance: 0.03 MPa
+
+deve essere impostata a circa lo 0,1% dello stato di tensione a grande distanza. In tal modo, durante la soluzione, le tensioni superficiali verranno calcolate con un'accuratezza numerica di 0.03 MPa.
+
+Element Length: 20
+
+deve essere impostata pari al doppio dello spessore del dicco (il dicco ha uno spessore di 10 metri), poiché questa è la caratteristica più stretta utilizzata in questo modello. Questo parametro viene utilizzato per controllare la dimensione minima degli elementi al contorno che verrà utilizzata nelle posizioni in cui sono presenti filoni o pilastri stretti. In tal modo si formula un problema ben condizionato e facilmente risolvibile.
+
+Grid Spacing non viene utilizzato, poiché non sono state definite griglie di punti di campo.
+
+I valori suggeriti per i parametri di discretizzazione e raggruppamento sono i seguenti:
+
+_DON_ =0.5, _DOL_ = _DOC_ =1, _DOE_ = _DOG_ =2 per un errore del 10-20% _DON_ =0.5, _DOL_ = _DOC_ =2, _DOE_ = _DOG_ =4 per un errore del 5-10% _DON_ =1.0, _DOL_ =DOC=4, _DOE_ = _DOG_ =8 per un errore &lt; 5%
+
+I risultati di un'analisi grossolana sono raccomandati per tutti i problemi, tranne quelli per cui è richiesta una maggiore accuratezza. Con questa impostazione ci si possono aspettare errori numerici del 10-20% nelle previsioni di tensione. Le impostazioni per risultati di analisi dettagliati forniscono un errore numerico del 5-10%. Le impostazioni per risultati ad alta accuratezza forniscono un errore numerico inferiore al 5%. È possibile specificare impostazioni di accuratezza più elevata per questi parametri, ma ciò comporta dimensioni del problema maggiori e quindi tempi di esecuzione più lunghi.
+
+#### Esecuzione di un'analisi Map3D
+
+A questo punto la costruzione del modello è completa e si è pronti per avviare un'analisi. Con Map3D Fault-Slip si otterrà una soluzione elastica del problema. Con Map3D NonLinear verrà eseguita un'analisi non lineare completa.
+
+L'analisi viene eseguita dal menu principale.
+
+![Figure from page 144](/images/page-144-img-5.png)
+
+È possibile eseguire l'intera analisi selezionando
+
+#### BEM Analysis
+
+qui procederemo per fasi. Selezionare quindi per prima cosa
+
+#### Discretization
+
+Se il modello è stato modificato in qualsiasi modo dall'ultimo salvataggio, verrà richiesto di salvare le modifiche.
+
+Quando le analisi Intersections e Discretization sono complete, selezionare
+
+#### Analysis > Graphics
+
+In modalità grafica è necessario selezionare l'opzione di visualizzazione discretizzata
+
+#### View > Render > Discretize
+
+Ciò consentirà di vedere come le superfici dei blocchi sono state discretizzate in elementi al contorno. Per vedere i singoli elementi è necessario aver attivato i contorni
+
+#### View > Render > Block Outlines
+
+Per vedere come è stata discretizzata la griglia, è necessario selezionare
+
+#### Plot > Grid Selection > Grid #1
+
+Se tutto è soddisfacente, è ora possibile procedere con la BEM Analysis (assemblaggio e soluzione della matrice), selezionando
+
+#### Analysis
+
+dal menu principale, quindi selezionando
+
+#### BEM Analysis
+
+Al termine dell'analisi, selezionare
+
+#### Analysis > Graphics
+
+In modalità grafica è possibile tracciare le isolinee di qualsiasi parametro desiderato. Ad esempio, per visualizzare lo spostamento normale (chiusura) sulla coltivazione tabulare, selezionare
+
+#### Plot > Surface Components > Dn Normal Displacement (Closure)
+
+Verrà generato un grafico a isolinee sui piani DD.
+
+#### Costruzione dell'accesso principale
+
+Verrà costruito disegnando una pianta con DDLoop ed estrudendola poi in un blocco 3D.
+
+A tale scopo è necessario tornare alla fase CAD dell'analisi Map3D selezionando
+
+#### Analysis > Go to CAD
+
+dalla finestra di dialogo dell'analisi. Quindi selezionare
+
+#### Analysis > Graphics
+
+Per iniziare, selezionare la funzione di costruzione del menu DDLoop
+
+#### CAD > Build > DD Loop
+
+Impostare la modalità snap sul bordo più vicino (o sull'angolo più vicino)
+
+#### CAD > Snap > Nearest Edge
+
+ciò è necessario solo se il pulsante dello snap sul bordo non è già evidenziato
+
+).
+
+Si noterà che la routine di costruzione DDLoop richiede nella barra di stato di immettere il primo angolo del blocco
+
+Input: Select Point 1
+
+Selezionare i primi due punti come mostrato nella figura.
+
+![Figure from page 146](/images/page-146-img-1.png)
+
+I punti 3 e 4 verranno generati applicando uno scostamento alla linea definita dai punti 1 e 2. A tale scopo selezionare
+
+#### CAD > Build > Offset Remaining
+
+dalla barra degli strumenti di costruzione.
+
+Verrà richiesto di immettere il vettore di scostamento.
+
+![Figure from page 146](/images/page-146-img-7.png)
+
+Immettere lo scostamento come
+
+X - offset: 0
+
+Y - offset: 2
+
+#### Z - offset: 0
+
+In questo modo verranno generati i punti 3 e 4 e si completerà la costruzione del DDLoop.
+
+Verrà richiesto automaticamente di immettere le proprietà del blocco
+
+![Figure from page 147](/images/page-147-img-5.png)
+
+Immettere quanto segue:
+
+#### Block Name: Main Access
+
+#### Element Type: Fictitious Force
+
+Quando lo si fa, viene richiesto di immettere il vettore di scostamento che verrà utilizzato per estrudere il blocco.
+
+![Figure from page 147](/images/page-147-img-10.png)
+
+![Figure from page 148](/images/page-148-img-2.png)
+
+Immettere lo scostamento come:
+
+X - offset: 0 Y - offset: 0 Z - offset: -2
+
+Block Colour: 1 Fixed Element Width:   (lasciare deselezionato)
+
+Questo accesso deve essere scavato nella fase di coltivazione 1. Ciò si indica specificando
+
+Mining Step 1: 0
+
+Ora abbiamo finito e possiamo costruire (Build) questo blocco.
+
+#### Costruzione del gully
+
+Costruire ora il gully con la stessa procedura descritta sopra.
+
+Selezionare i primi due punti come mostrato nella figura.
+
+![Figure from page 149](/images/page-149-img-1.png)
+
+I punti 3 e 4 verranno generati applicando uno scostamento alla linea definita dai punti 1 e 2. A tale scopo selezionare
+
+CAD > Build > Offset Remaining
+
+dalla barra degli strumenti di costruzione.
+
+Verrà richiesto di immettere il vettore di scostamento.
+
+![Figure from page 149](/images/page-149-img-7.png)
+
+Immettere lo scostamento come:
+
+- X - offset: 1
+
+- Y - offset: 0
+
+- Z - offset: 0
+
+In questo modo verranno generati i punti 3 e 4 e si completerà la costruzione del DDLoop.
+
+Verrà richiesto automaticamente di immettere le proprietà del blocco
+
+![Figure from page 147](/images/page-147-img-5.png)
+
+#### Immettere quanto segue:
+
+#### Block Name: Gully
+
+#### Element Type: Fictitious Force
+
+Quando lo si fa, viene richiesto di immettere il vettore di scostamento che verrà utilizzato per estrudere il blocco.
+
+![Figure from page 150](/images/page-150-img-12.png)
+
+![Figure from page 148](/images/page-148-img-2.png)
+
+Immettere lo scostamento come:
+
+X - offset: 0 Y - offset: 0 Z - offset: -1
+
+Block Colour: 1
+
+Fixed Element Width:   (lasciare deselezionato)
+
+Questo accesso deve essere scavato nella fase di coltivazione 1. Ciò si indica specificando
+
+Mining Step 1: 0
+
+Ora abbiamo finito e possiamo costruire (Build) questo blocco.
+
+#### Discussione
+
+Prima di procedere con l'analisi è necessario modificare il parametro di controllo Element Length ( _AL_ ) per tenere conto correttamente di queste nuove aggiunte al modello
+
+#### CAD > Properties > Control Parameters
+
+AL deve essere impostato pari al doppio dello spessore del gully (il gully ha uno spessore di 1 metro), poiché questa è la caratteristica più stretta utilizzata in questo modello.
+
+Se ora discretizziamo il modello
+
+#### Analysis > Discretization
+
+un esame attento mostra che per discretizzare le aree adiacenti al gully e all'accesso principale viene utilizzato un gran numero di elementi al contorno. Queste caratteristiche saranno chiaramente onerose in termini di tempo di analisi. Se non sono fattori determinanti, è possibile ottenere un notevole risparmio di impegno di analisi rimuovendole dall'analisi. Ciò si ottiene rendendo inattive queste caratteristiche.
+
+A tale scopo selezionare
+
+#### Analysis > Go to CAD
+
+dalla finestra di dialogo dell'analisi. Quindi selezionare
+
+Analysis > Graphics
+
+Selezionare ora
+
+dalla barra degli strumenti CAD
+
+Verrà aperta la barra degli strumenti di modifica
+
+![Figure from page 87](/images/page-87-img-7.png)
+
+Per modificare le entità, selezionare
+
+CAD > Edit > Entity Properties
+
+Questo aprirà la barra degli strumenti di modifica delle entità
+
+![Figure from page 152](/images/page-152-img-12.png)
+
+Quando si avvia questa routine, viene prima richiesto di creare un elenco delle entità che si desidera modificare. Tenere premuto il tasto Shift e selezionare Gully e Main Access. Non selezionare la coltivazione tabulare né il dicco.
+
+Dopo aver selezionato queste caratteristiche, è possibile scegliere
+
+CAD > Edit > Entity Properties
+
+di nuovo, oppure fare doppio clic su Gully o Main Access per aprire la finestra di dialogo Entity Properties.
+
+Se uno dei campi della finestra di dialogo riporta "Variable", significa che alcuni dei blocchi selezionati hanno proprietà diverse per quel campo. Per lasciare invariate queste proprietà (cioè diverse per ogni blocco), lasciare il campo su "Variable". Per modificare il valore di quel campo per tutti i blocchi selezionati, immettere il valore desiderato.
+
+![Figure from page 147](/images/page-147-img-5.png)
+
+In questo caso l'unico campo che si desidera modificare è il parametro Element Type. Impostarlo su Inactive Fictitious Force
+
+Element Type: Inactive Fictitious Force
+
+quindi selezionare OK.
+
+È ora possibile avviare di nuovo l'analisi BEM selezionando
+
+BEM Analysis
+
+![Figure from page 144](/images/page-144-img-5.png)

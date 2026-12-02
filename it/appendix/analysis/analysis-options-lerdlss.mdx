@@ -1,0 +1,107 @@
+---
+title: "Analisi > Opzioni > LERD/LSS"
+---
+
+Calcola il tasso di rilascio di energia e la rigidezza del sistema di carico durante l'analisi BEM di Map3D.
+
+Questa routine consente all'utente di calcolare il tasso di rilascio di energia ( _ERR_ ) in qualsiasi posizione desiderata e offre un'ampia flessibilità nel controllo delle modalità di calcolo. È disponibile un metodo alternativo in cui _ERR_ viene calcolato solo davanti al fronte di scavo: Plot > Surface Components > ERR
+
+Quando si seleziona LERD/LSS, viene richiesto il nome del file di dati in cui scrivere i risultati dei calcoli LERD/LSS. L'estensione predefinita di questo file è ".ERR".
+
+I risultati vengono scritti in questo file nel seguente formato:
+
+Se il blocco di prova è costruito come blocco 3D (con elementi FF)
+
+**Block# Volume Area   Wk  Wf  Ev  LSS   x y z** s **1  t1  p1** s **2  t2  p2** s **3  t3  p3**
+
+dove s **i  ti  pi** rappresentano una componente della tensione principale, la sua direzione e la sua immersione.
+
+Se il blocco di prova è costruito come elemento planare (con elementi DD)
+
+**Block# Volume Area   Wk  Wf  Ev  LSS   x y z** t **s  ts  ps** s **n  tn  pn**
+
+dove t **s  ts  ps** rappresentano la tensione di taglio massima nel piano, la sua direzione e la sua immersione, e s **n  tn  pn** rappresentano la tensione normale, la sua direzione e la sua immersione.
+
+In entrambi i casi, **x y z** sono le coordinate del centro del blocco di prova in cui vengono calcolate le tensioni.
+
+**Wk  Wf** e **LSS** sono definiti più avanti.
+
+**Ev** è la variazione di volume che si verifica durante il calcolo LERD/ERR.
+
+Inoltre, viene calcolato anche il rilascio totale di energia associato ai nuovi scavi realizzati durante la fase di coltivazione corrente. Per questo calcolo non è necessario specificare alcun blocco di prova. I risultati vengono riportati come segue:
+
+#### Stp# Volume Area Wk Wf Ev LSS
+
+Un indicatore utile della natura della risposta attesa durante la plasticizzazione è dato dalla rigidezza del sistema di carico ( _LSS_ ) e dalla densità locale di rilascio di energia ( _LERD_ ). In punti diversi di un modello è lecito
+
+attendersi che questi indicatori varino a causa di effetti geometrici. Nei punti in cui la _LSS_ è più rigida della risposta post-picco della roccia in fase di plasticizzazione, è lecito attendersi una rottura controllata che procede in sequenza con l'avanzamento della coltivazione. Nei punti in cui la _LSS_ è invece più cedevole della risposta post-picco della roccia in fase di plasticizzazione, è lecito attendersi rotture incontrollate. L'entità dell'energia in eccesso disponibile dovrebbe essere correlata alla magnitudo dell'evento.
+
+Per determinare la _LSS_ o la _LERD_ in un modello numerico è necessario sollecitare il modello e osservare la risposta del sistema di carico. A tale scopo si specifica il codice materiale per il calcolo LERD/LSS tramite
+
+#### CAD > Edit > Entity Properties > Matl Code LERD/LSS
+
+Questo codice materiale speciale viene utilizzato per alterare temporaneamente le proprietà del materiale o le condizioni al contorno nell'area di prova, in modo da provocare una qualche deformazione del modello.
+
+Poiché è lecito attendersi che la _LSS_ vari da un punto all'altro, è necessario eseguire questa operazione in tutti i punti di interesse. Monitorando con attenzione la risposta del sistema di carico durante questa deformazione, è possibile calcolare la _LSS_ e le varie quantità di energia trasferita.
+
+Si consideri il semplice esempio di un piano di faglia che attraversa una zona di coltivazione, e ci si chieda: "Come reagirebbe questa faglia se cedesse?". Si potrebbe semplicemente sostituire un angolo di attrito inferiore e osservare come si deforma l'ammasso roccioso. Si chiami "Fase I" il modello con la faglia al suo normale angolo di attrito e "Fase II" lo stesso modello con la faglia a un angolo di attrito ridotto. In un punto qualsiasi del piano di faglia è lecito attendersi il seguente tipo di risposta.
+
+![Figure from page 495](/images/page-495-img-8.png)
+
+La _LSS_ è semplicemente la pendenza della curva di risposta carico-deformazione. La quantità massima di energia che può essere rilasciata come energia cinetica è l'area del triangolo superiore indicato con Wk (è lecito attendersi che sia correlata alla magnitudo degli eventi osservati). La quantità minima di energia che può essere dissipata nella deformazione per attrito della faglia è l'area del rettangolo inferiore indicato con Wf (è lecito attendersi che sia correlata all'entità del danneggiamento osservato alla sorgente dell'evento). Questo calcolo deve essere eseguito in tutti i punti del piano di faglia per ottenere l'energia totale trasferita in seguito alla riduzione dell'angolo di attrito. Si noti che, a seconda di come sono impostate le proprietà del materiale, potrebbero verificarsi deformazioni normali (dilatanza che si manifesta con la risposta a taglio) che devono essere incluse nei calcoli energetici.
+
+Gli stessi calcoli possono essere eseguiti per un pilastro tra due gallerie. In questo caso si chiami "Fase I" il modello con il pilastro intatto. Per sollecitare il modello si potrebbe sostituire un materiale diverso nel pilastro e chiamare questo modello "Fase II". Tutti i calcoli e le interpretazioni di Wk e Wf descritti sopra possono quindi essere ripetuti. Si noti che, come sopra, nei calcoli energetici sono presenti contributi sia delle componenti normali sia di quelle di taglio.
+
+Poiché Map3D calcola le tensioni che agiscono sugli elementi al contorno, il trasferimento totale di energia può essere calcolato come l'integrale delle tensioni lungo le rispettive deformazioni su tutti gli elementi. Nel caso dell'esempio del pilastro riportato sopra, se si scava effettivamente il pilastro per ottenere la fase II e poi si divide Wk per il volume del pilastro, si ottiene la densità locale di rilascio di energia ( _LERD_ ). Questa grandezza si è rivelata correlare molto bene con gli episodi di rottura violenta. (Si noti che, nel caso della coltivazione tabulare, dividendo Wk per l'area (nel piano di coltivazione) si ottiene il classico tasso di rilascio di energia, _ERR_ ).
+
+Per rafforzare questo concetto, si consideri un caso reale: diversi brillamenti di pilastri verificatisi in diversi anni di coltivazione. Per ogni rottura è stato eseguito un modello numerico per determinare lo stato di tensione al momento e nel punto della rottura. Se si riportano in un grafico tutte queste previsioni di tensione su un sistema di assi s **1** rispetto a s **3**, si ottiene quanto segue:
+
+![Figure from page 496](/images/page-496-img-3.png)
+
+Questa figura mostra che esiste una forte correlazione tra lo stato di tensione al momento di ciascun brillamento e un criterio di resistenza lineare. Il coefficiente di correlazione di questi dati è 0.90. In altri termini, l'errore medio nella previsione di s **1** è di circa 17 MPa. Ciò corrisponde a un coefficiente di variazione di solo il 9%.
+
+![Figure from page 496](/images/page-496-img-5.png)
+
+Anche la _LERD_ al momento del brillamento in ciascun punto mostra una forte correlazione tra lo stato di tensione al momento di ciascun brillamento e un criterio lineare. Il coefficiente di correlazione di questi dati è 0.88.
+
+In altri termini, l'errore medio nella previsione della _LERD_ è di circa 0.045 MPa/mª. Ciò corrisponde a un coefficiente di variazione di solo il 14%.
+
+Sebbene le componenti Wk e Wf siano facilmente calcolabili in questo modo, la definizione della _LSS_ non è altrettanto immediata. Tuttavia, è possibile determinare una _LSS_ rappresentativa come segue:
+
+Identificare un'area rappresentativa per la quale determinare la _LSS_. Questo si ottiene costruendo un blocco di prova che comprenda la zona di plasticizzazione prevista.
+
+Il blocco di prova si costruisce come qualsiasi altro elemento, ma lo si identifica come "blocco di prova" specificando il codice materiale desiderato per il calcolo LERD/LSS tramite
+
+#### CAD > Edit > Entity Properties > Matl Code LERD/LSS
+
+Il codice materiale per le fasi di coltivazione deve essere impostato in base al trattamento che si desidera riservare a questa zona durante la sequenza di coltivazione. Questi blocchi possono essere utilizzati come zone di materiali alternativi e, se lo si desidera, scavati.
+
+Si supponga che questo blocco di prova sia riempito con un materiale fittizio la cui rigidezza post-picco corrisponda esattamente alla risposta del sistema di carico e che il comportamento del blocco di prova possa essere descritto da
+
+s **1 =** **_LSS_** e **1** s **2 =** **_LSS_** e **2** s **3 =** **_LSS_** e **3**
+
+La densità di energia può essere calcolata come
+
+**½ (** s **1** e **1 +** s **2** e **2 +** s **3** e **3 )**
+
+La densità media di energia può essere stimata come
+
+**( Wk + Wf ) /** **_Volume_**
+
+Di conseguenza, la rigidezza del sistema di carico può essere determinata da
+
+**_LSS_ = ½ (** s **1² +** s **2² +** s **3² )** **_Volume_ / ( Wk + Wf )**
+
+Eseguendo questo calcolo per i dati presentati sopra si ottiene il seguente grafico.
+
+![Figure from page 497](/images/page-497-img-17.png)
+
+La _LSS_ al momento del brillamento in ciascun punto mostra un valore fortemente indipendente dalla tensione. L'errore medio nella previsione della _LSS_ è di circa 4730 MPa. Ciò corrisponde a un coefficiente di variazione di solo il 7%.
+
+Questo calcolo della _LSS_ è rappresentativo solo se le tensioni sono distribuite uniformemente in tutto il blocco di prova. Nei casi in cui ciò non avviene, si riscontra una scarsa correlazione con la _LSS_.
+
+#### Note
+
+Questa funzione deve essere selezionata prima di eseguire l'analisi di discretizzazione
+
+Analysis > Discretization

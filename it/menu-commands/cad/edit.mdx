@@ -1,0 +1,1275 @@
+---
+title: "Edit"
+---
+
+## 5.5.4.1 Proprietà delle entità
+
+Modifica il tipo di blocco, il colore, la fase di coltivazione, ecc.
+
+Questa routine può essere avviata selezionando il pulsante oppure facendo semplicemente clic con il pulsante destro su una qualsiasi entità. All'avvio della routine verrà richiesto innanzitutto di creare un elenco delle entità che si desidera modificare
+
+![Figure from page 406](/images/page-406-img-14.png)
+
+- Se Tools > Shift-key Selection è selezionato, per effettuare selezioni multiple è necessario tenere premuto il tasto Maiusc.
+
+- Per impostazione predefinita, le entità selezionate vengono aggiunte all'elenco; tenendo premuto il tasto Ctrl, invece, le entità selezionate vengono rimosse dall'elenco.
+
+- Tenendo premuto il tasto Maiusc o Ctrl, è possibile trascinare per aprire una finestra a intersezione.
+
+- L'uso di questa barra degli strumenti è descritto in dettaglio in Build A List of Entities for Editing
+
+- Premendo la barra spaziatrice si attiva automaticamente l'ultima funzione di modifica utilizzata.
+
+- Tenendo premuto il tasto Alt mentre si fa clic con il pulsante destro, viene ripetuta automaticamente l'ultima funzione di modifica utilizzata.
+
+Dopo aver selezionato le entità desiderate, è possibile selezionare uno qualsiasi dei pulsanti di modifica:
+
+CAD > Edit > Entity Properties Modifica il tipo di blocco, il colore, la fase di coltivazione, CAD > Edit > Erase Entities Elimina le entità selezionate, CAD > Edit > Move Entities Sposta le entità selezionate, CAD > Edit > Copy Entities Copia le entità selezionate, CAD > Edit > Scale Entities Scala le entità selezionate, CAD > Edit > Rotate Azimuth Ruota l'azimut delle entità selezionate, CAD > Edit > Rotate Dip Ruota l'inclinazione delle entità selezionate,
+
+CAD > Edit > Dump to File Esporta le entità selezionate in un file,
+
+CAD > Edit > Group Raggruppa le entità selezionate in un unico blocco,
+
+- fare doppio clic su un vertice qualsiasi per eseguire la funzione evidenziata,
+
+- fare clic con il pulsante destro per visualizzare un elenco di opzioni.
+
+Se uno qualsiasi dei campi della finestra di dialogo riporta "Variable", significa che alcuni dei blocchi selezionati hanno proprietà diverse per quel campo. Se si desidera lasciare tali proprietà invariate (ovvero diverse per ciascun blocco), lasciare il campo su "Variable". Se si desidera modificare il valore di quel campo per tutti i blocchi selezionati, immettere il valore desiderato.
+
+![Figure from page 407](/images/page-407-img-6.png)
+
+Block Volume - Se sono stati selezionati solo blocchi FF, viene visualizzato il volume totale combinato dei blocchi.
+
+DDPlane Area - Se sono stati selezionati solo blocchi DD, visualizza l'area combinata di tutti i DDPlane inclusi nel DDLoop.
+
+Block Name - specifica un nome descrittivo per il blocco.
+
+Element Type - specifica il tipo di elemento al contorno che verrà utilizzato per il blocco.
+
+- Displacement Discontinuity - gli elementi di tipo DD si dovrebbero utilizzare per gli scavi di coltivazione tabulare, le fratture e i piani di faglia.
+
+- Fictitious Force - gli elementi di tipo FF si dovrebbero utilizzare per elementi tridimensionali come scavi, zone di materiali alternativi, camere di coltivazione con riempimento, ecc.
+
+- Gli elementi inattivi possono essere utilizzati per visualizzare elementi da includere solo a scopo di visualizzazione e non da utilizzare per l'effettiva analisi delle tensioni.
+
+- Si noti che gli elementi di tipo DD possono essere convertiti in GPlane.
+
+Block Colour - specifica il numero di colore che verrà utilizzato per visualizzare il blocco.
+
+- Specifica il numero di colore che verrà assegnato a ciascun pulsante. Per la visualizzazione sono disponibili 10 colori in totale. Questi sono numerati rispettivamente
+
+- da 1 a 10,
+
+da 11 a 20,
+
+da 21 a 30, ecc.,
+
+- in modo che venga visualizzato lo stesso colore per i numeri 1, 11, 21...,
+
+- 2, 22, 32...,
+
+- 3, 23, 33..., ecc.
+
+Fixed Element Width - specifica la larghezza degli elementi definita dall'utente.
+
+- Questo parametro può essere utilizzato per imporre una discretizzazione uniforme sulle entità selezionate. Occorre prestare estrema cautela nello specificare questo valore, poiché un valore piccolo può facilmente portare a un problema di dimensioni enormi.
+
+- In generale questa opzione non dovrebbe essere utilizzata (deselezionata) e la discretizzazione dovrebbe essere affidata ai parametri _AL_ e _AG_. Questi ultimi concentrano gli elementi solo dove sono richiesti i risultati dell'analisi, ottimizzando così l'uso degli elementi e riducendo al minimo le dimensioni del problema. Per ulteriori informazioni, fare riferimento a
+
+CAD > Properties Control Parameters
+
+- Questo parametro può essere utilizzato anche per evitare di creare superfici con lati più grandi di questo valore durante l'analisi delle intersezioni. Le superfici con lati di lunghezza superiore a questa dimensione non verranno compresse
+
+#### Analysis > Options > Collapse
+
+- Durante il processo di discretizzazione, qualsiasi superficie con lati di lunghezza superiore a questa dimensione verrà suddivisa per evitare superfici con lati più grandi di questo valore.
+
+- Per un esempio di utilizzo di questo parametro, fare riferimento a Esempio di coltivazione tabulare
+
+Matl_Code LERD/MStep - specifica il codice del materiale che verrà sostituito nel blocco per il calcolo LERD/LSS.
+
+La prima casella serve per il codice del materiale.
+
+La seconda casella serve a specificare il numero della fase di coltivazione in cui eseguire il calcolo. Se questa casella viene lasciata vuota, il calcolo LERD verrà eseguito per tutte le fasi.
+
+#### Analysis > Options > LERD/LSS.
+
+DDPlane Thickness - specifica lo spessore del materiale inserito nell'elemento DD (ovvero gouge di faglia, spessore del filone, larghezza di coltivazione o altezza del pilastro).
+
+- Lo spostamento normale (chiusura) dell'elemento, una volta riempito, sarà limitato a questo spessore. Inoltre, lo spostamento normale (chiusura) e lo spostamento di taglio (ride) vengono divisi per lo spessore per determinare la deformazione che si verifica nel materiale di riempimento
+
+Mohr-Coulomb in DD planes
+
+Gouge di faglia nei piani DD Backfill-Hyperbolic in DD planes
+
+- Questo parametro deve essere specificato nelle stesse unità utilizzate per specificare le posizioni delle coordinate (ad es. metri o piedi).
+
+Mining Step n - specifica il codice del materiale che verrà utilizzato per questo blocco nella fase di coltivazione n.
+
+- Nell'esempio precedente, il blocco non esiste alla fase 1, alla fase 2 vi viene inserito il materiale n. 2 (Ore), alla fase 3 viene scavato (il codice del materiale 0 indica lo scavo) e infine alla fase 4 viene inserito il materiale n. 5 (riempimento).
+
+- Quando si utilizza un numero di materiale positivo, il materiale viene collocato nel blocco con lo stato tensionale iniziale specificato e può quindi deformarsi in base alle proprietà elastiche/plastiche impostate per quel numero di materiale.
+
+- Quando si utilizza un numero di materiale negativo, il materiale viene collocato nel blocco con lo stato tensionale iniziale specificato, ma lo stato tensionale viene mantenuto a tali valori indipendentemente dalle deformazioni, fornendo così una condizione al contorno di tensione.
+
+Extrude DD into FF blocks - consente di estrudere un piano DD in un blocco FF. Verrà richiesto il vettore di estrusione
+
+More Steps - consente di specificare ulteriori fasi di coltivazione.
+
+Clear All Steps - cancella tutte le fasi di coltivazione (1-100).
+
+Copy From… - consente di selezionare un altro blocco da cui copiare le proprietà dell'entità.
+
+OK - completa la modifica dei blocchi e modifica le proprietà cambiate.
+
+Cancel - interrompe la modifica dei blocchi.
+
+Dopo aver completato qualsiasi operazione di modifica, si ha una sola possibilità di annullare le modifiche selezionando
+
+#### Annulla
+
+È inoltre possibile ripristinare lo stesso insieme di selezione e modificare di nuovo lo stesso insieme di entità selezionando
+
+#### Ripeti
+
+I blocchi DD possono essere estrusi in blocchi FF 3D semplicemente cambiando il tipo di elemento da Displacement Discontinuity a Fictitious Force.
+
+![Figure from page 409](/images/page-409-img-18.png)
+
+In questo caso gli angoli da 1 a 4 definiscono la base del blocco. La sommità e i lati vengono generati automaticamente durante il processo di estrusione. I blocchi FF possono essere ridotti a piani DD cambiando il tipo di elemento da Fictitious Force a Displacement Discontinuity. In questo caso la base del blocco (il lato definito dagli angoli 1, 2, 3 e 4) diventerà il piano DD e i restanti lati del blocco verranno scartati.
+
+Si noti che è possibile creare blocchi di volume zero, ad esempio specificando un vettore di offset di lunghezza zero. Ciò consente di costruire singole superfici FF, se lo si desidera. Sebbene ciò sia consentito, non è consigliato perché può portare a volumi non chiusi.
+
+Note
+
+Per rappresentare raggruppamenti logici di blocchi si dovrebbero utilizzare numeri di colore diversi (ad es. per livelli, sezioni o unità minerarie logiche, come sviluppo, coltivazione, ecc.). Questi colori sono definibili dall'utente
+
+#### Tools > Custom Colours
+
+Map3D combina automaticamente in singole forme complesse tutti i blocchi con lo stesso numero di colore.
+
+Poiché è facile attivare e disattivare la visualizzazione di specifici numeri di colore dei blocchi
+
+#### View > Hide Block Colours
+
+Questo offre un metodo efficiente per lavorare con dati complessi del modello.
+
+È possibile regolare il tempo del doppio clic utilizzando
+
+#### Tools > Double Click Time
+
+Per una trattazione degli aspetti della creazione del modello, fare riferimento a:
+
+#### Creazione e modifica del modello
+
+Per i tutorial sulla creazione del modello, fare riferimento a:
+
+Tutorial di creazione del modello
+
+## 5.5.4.2 Eliminazione delle entità
+
+Elimina le entità selezionate.
+
+Questa routine può essere avviata selezionando il pulsante oppure facendo semplicemente clic con il pulsante destro su una qualsiasi entità. All'avvio della routine verrà richiesto innanzitutto di creare un elenco delle entità che si desidera modificare
+
+![Figure from page 410](/images/page-410-img-17.png)
+
+- Se Tools > Shift-key Selection è selezionato, per effettuare selezioni multiple è necessario tenere premuto il tasto Maiusc.
+
+- Per impostazione predefinita, le entità selezionate vengono aggiunte all'elenco; tenendo premuto il tasto Ctrl, invece, le entità selezionate vengono rimosse dall'elenco.
+
+- Tenendo premuto il tasto Maiusc o Ctrl, è possibile trascinare per aprire una finestra a intersezione.
+
+- L'uso di questa barra degli strumenti è descritto in dettaglio in Build A List of Entities for Editing
+
+- Premendo la barra spaziatrice si attiva automaticamente l'ultima funzione di modifica utilizzata.
+
+- Tenendo premuto il tasto Alt mentre si fa clic con il pulsante destro, viene ripetuta automaticamente l'ultima funzione di modifica utilizzata.
+
+Dopo aver selezionato le entità desiderate, è possibile selezionare uno qualsiasi dei pulsanti di modifica:
+
+CAD > Edit > Entity Properties Modifica il tipo di blocco, il colore, la fase di coltivazione, CAD > Edit > Erase Entities Elimina le entità selezionate, CAD > Edit > Move Entities Sposta le entità selezionate, CAD > Edit > Copy Entities Copia le entità selezionate,
+
+CAD > Edit > Scale Entities Scala le entità selezionate,
+
+CAD > Edit > Rotate Azimuth Ruota l'azimut delle entità selezionate, CAD > Edit > Rotate Dip Ruota l'inclinazione delle entità selezionate, CAD > Edit > Dump to File Esporta le entità selezionate in un file,
+
+CAD > Edit > Group Raggruppa le entità selezionate in un unico blocco,
+
+- fare doppio clic su un vertice qualsiasi per eseguire la funzione evidenziata,
+
+- fare clic con il pulsante destro per visualizzare un elenco di opzioni.
+
+Dopo aver completato qualsiasi operazione di modifica, si ha una sola possibilità di annullare le modifiche selezionando
+
+#### Annulla
+
+È inoltre possibile ripristinare lo stesso insieme di selezione e modificare di nuovo lo stesso insieme di entità selezionando
+
+#### Ripeti
+
+È possibile regolare il tempo del doppio clic utilizzando
+
+Tools > Double Click Time
+
+## 5.5.4.3 Spostamento delle entità
+
+Sposta le entità selezionate.
+
+Questa routine può essere avviata selezionando il pulsante oppure facendo semplicemente clic con il pulsante destro su una qualsiasi entità. All'avvio della routine verrà richiesto innanzitutto di creare un elenco delle entità che si desidera modificare
+
+![Figure from page 411](/images/page-411-img-22.png)
+
+- Se Tools > Shift-key Selection è selezionato, per effettuare selezioni multiple è necessario tenere premuto il tasto Maiusc.
+
+- Per impostazione predefinita, le entità selezionate vengono aggiunte all'elenco; tenendo premuto il tasto Ctrl, invece, le entità selezionate vengono rimosse dall'elenco.
+
+- Tenendo premuto il tasto Maiusc o Ctrl, è possibile trascinare per aprire una finestra a intersezione.
+
+- L'uso di questa barra degli strumenti è descritto in dettaglio in Build A List of Entities for Editing
+
+- Premendo la barra spaziatrice si attiva automaticamente l'ultima funzione di modifica utilizzata.
+
+- Tenendo premuto il tasto Alt mentre si fa clic con il pulsante destro, viene ripetuta automaticamente l'ultima funzione di modifica utilizzata.
+
+Dopo aver selezionato le entità desiderate, è possibile selezionare uno qualsiasi dei pulsanti di modifica:
+
+CAD > Edit > Entity Properties Modifica il tipo di blocco, il colore, la fase di coltivazione, CAD > Edit > Erase Entities Elimina le entità selezionate, CAD > Edit > Move Entities Sposta le entità selezionate, CAD > Edit > Copy Entities Copia le entità selezionate,
+
+CAD > Edit > Scale Entities Scala le entità selezionate, CAD > Edit > Rotate Azimuth Ruota l'azimut delle entità selezionate, CAD > Edit > Rotate Dip Ruota l'inclinazione delle entità selezionate, CAD > Edit > Dump to File Esporta le entità selezionate in un file, CAD > Edit > Group Raggruppa le entità selezionate in un unico blocco,
+
+- fare doppio clic su un vertice qualsiasi per eseguire la funzione evidenziata,
+
+- fare clic con il pulsante destro per visualizzare un elenco di opzioni.
+
+![Figure from page 412](/images/page-412-img-9.png)
+
+X, Y and Z – offset specificano le componenti del vettore di offset. Tutte le entità selezionate verranno spostate di questo valore.
+
+Pick - attiva il mirino del cursore, consentendo la selezione interattiva del vettore di offset dal modello. A tal fine è necessario selezionare due punti per definire il vettore.
+
+Length, Plunge and Direction - specificano le componenti del vettore di offset. Tutte le entità selezionate verranno spostate di questo valore.
+
+Norm - attiva il cursore, consentendo la selezione interattiva di una superficie rispetto alla quale rendere normale il vettore di offset.
+
+Per facilitare la selezione visiva dei punti dal modello, sono disponibili tutte le funzioni snap.
+
+#### CAD > Snap
+
+Una volta selezionato, le componenti del vettore di offset vengono visualizzate nella finestra di dialogo.
+
+Edit - completa la modifica e richiama la modifica delle proprietà delle entità per i blocchi selezionati.
+
+OK - completa la modifica del vettore di offset e sposta i blocchi selezionati.
+
+Cancel - interrompe lo spostamento delle entità.
+
+Dopo aver completato qualsiasi operazione di modifica, si ha una sola possibilità di annullare le modifiche selezionando
+
+#### Annulla
+
+È inoltre possibile ripristinare lo stesso insieme di selezione e modificare di nuovo lo stesso insieme di entità selezionando
+
+#### Ripeti
+
+È possibile regolare il tempo del doppio clic utilizzando
+
+Tools > Double Click Time
+
+## 5.5.4.4 Copia delle entità
+
+Copia le entità selezionate.
+
+Questa routine può essere avviata selezionando il pulsante oppure facendo semplicemente clic con il pulsante destro su una qualsiasi entità. All'avvio della routine verrà richiesto innanzitutto di creare un elenco delle entità che si desidera modificare
+
+![Figure from page 87](/images/page-87-img-12.png)
+
+- Se Tools > Shift-key Selection è selezionato, per effettuare selezioni multiple è necessario tenere premuto il tasto Maiusc.
+
+- Per impostazione predefinita, le entità selezionate vengono aggiunte all'elenco; tenendo premuto il tasto Ctrl, invece, le entità selezionate vengono rimosse dall'elenco.
+
+- Tenendo premuto il tasto Maiusc o Ctrl, è possibile trascinare per aprire una finestra a intersezione.
+
+- L'uso di questa barra degli strumenti è descritto in dettaglio in Build A List of Entities for Editing
+
+- Premendo la barra spaziatrice si attiva automaticamente l'ultima funzione di modifica utilizzata.
+
+- Tenendo premuto il tasto Alt mentre si fa clic con il pulsante destro, viene ripetuta automaticamente l'ultima funzione di modifica utilizzata.
+
+Dopo aver selezionato le entità desiderate, è possibile selezionare uno qualsiasi dei pulsanti di modifica:
+
+CAD > Edit > Entity Properties Modifica il tipo di blocco, il colore, la fase di coltivazione, CAD > Edit > Erase Entities Elimina le entità selezionate, CAD > Edit > Move Entities Sposta le entità selezionate, CAD > Edit > Copy Entities Copia le entità selezionate, CAD > Edit > Scale Entities Scala le entità selezionate, CAD > Edit > Rotate Azimuth Ruota l'azimut delle entità selezionate, CAD > Edit > Rotate Dip Ruota l'inclinazione delle entità selezionate, CAD > Edit > Dump to File Esporta le entità selezionate in un file, CAD > Edit > Group Raggruppa le entità selezionate in un unico blocco,
+
+- fare doppio clic su un vertice qualsiasi per eseguire la funzione evidenziata,
+
+- fare clic con il pulsante destro per visualizzare un elenco di opzioni.
+
+![Figure from page 414](/images/page-414-img-1.png)
+
+X, Y and Z – offset specificano le componenti del vettore di offset. Tutte le entità selezionate verranno copiate nella posizione specificata da questo offset.
+
+Pick - attiva il mirino del cursore, consentendo la selezione interattiva del vettore di offset dal modello. A tal fine è necessario selezionare due punti per definire il vettore.
+
+Length, Plunge and Direction - specificano le componenti del vettore di offset. Tutte le entità selezionate verranno copiate nella posizione specificata da questo offset.
+
+Norm - attiva il cursore, consentendo la selezione interattiva di una superficie rispetto alla quale rendere normale il vettore di offset.
+
+Per facilitare la selezione visiva dei punti dal modello, sono disponibili tutte le funzioni snap.
+
+#### CAD > Snap
+
+Una volta selezionato, le componenti del vettore di offset vengono visualizzate nella finestra di dialogo.
+
+Edit - completa la modifica e richiama la modifica delle proprietà delle entità per i blocchi selezionati.
+
+OK - completa la modifica del vettore di offset e sposta i blocchi selezionati.
+
+Cancel - interrompe lo spostamento delle entità.
+
+Dopo aver completato qualsiasi operazione di modifica, si ha una sola possibilità di annullare le modifiche selezionando
+
+#### Annulla
+
+È inoltre possibile ripristinare lo stesso insieme di selezione e modificare di nuovo lo stesso insieme di entità selezionando
+
+#### Ripeti
+
+È possibile regolare il tempo del doppio clic utilizzando
+
+Tools > Double Click Time
+
+## 5.5.4.5 Ridimensionamento delle entità
+
+Ridimensiona le entità selezionate.
+
+Questa routine può essere avviata selezionando il pulsante oppure facendo semplicemente clic con il pulsante destro su una qualsiasi entità. All'avvio della routine verrà richiesto innanzitutto di creare un elenco delle entità che si desidera modificare
+
+![Figure from page 415](/images/page-415-img-2.png)
+
+- Se Tools > Shift-key Selection è selezionato, per effettuare selezioni multiple è necessario tenere premuto il tasto Maiusc.
+
+- Per impostazione predefinita, le entità selezionate vengono aggiunte all'elenco; tenendo premuto il tasto Ctrl, invece, le entità selezionate vengono rimosse dall'elenco.
+
+- Tenendo premuto il tasto Maiusc o Ctrl, è possibile trascinare per aprire una finestra a intersezione.
+
+- L'uso di questa barra degli strumenti è descritto in dettaglio in Build A List of Entities for Editing
+
+- Premendo la barra spaziatrice si attiva automaticamente l'ultima funzione di modifica utilizzata.
+
+- Tenendo premuto il tasto Alt mentre si fa clic con il pulsante destro, viene ripetuta automaticamente l'ultima funzione di modifica utilizzata.
+
+Dopo aver selezionato le entità desiderate, è possibile selezionare uno qualsiasi dei pulsanti di modifica:
+
+CAD > Edit > Entity Properties Modifica il tipo di blocco, il colore, la fase di coltivazione, CAD > Edit > Erase Entities Elimina le entità selezionate, CAD > Edit > Move Entities Sposta le entità selezionate, CAD > Edit > Copy Entities Copia le entità selezionate, CAD > Edit > Scale Entities Scala le entità selezionate,
+
+CAD > Edit > Rotate Azimuth Ruota l'azimut delle entità selezionate, CAD > Edit > Rotate Dip Ruota l'inclinazione delle entità selezionate, CAD > Edit > Dump to File Esporta le entità selezionate in un file, CAD > Edit > Group Raggruppa le entità selezionate in un unico blocco,
+
+- fare doppio clic su un vertice qualsiasi per eseguire la funzione evidenziata,
+
+- fare clic con il pulsante destro per visualizzare un elenco di opzioni.
+
+![Figure from page 415](/images/page-415-img-23.png)
+
+X, Y and Z – coordinates specificano le coordinate del centro di ridimensionamento. Durante il ridimensionamento questo punto rimane fisso. Tutti gli altri punti vengono spostati per ottenere il ridimensionamento desiderato.
+
+Pick - attiva il mirino del cursore, consentendo la selezione interattiva del centro di rotazione dal modello.
+
+Per facilitare la selezione visiva dei punti dal modello, sono disponibili tutte le funzioni snap.
+
+CAD > Snap
+
+Una volta selezionato, le componenti del centro di ridimensionamento vengono visualizzate nella finestra di dialogo.
+
+Centroid - calcola il centro di tutte le entità selezionate.
+
+OK - completa la modifica delle coordinate e richiede i fattori di scala.
+
+![Figure from page 416](/images/page-416-img-4.png)
+
+X, Y and Z - scale specificano il fattore di scala delle entità. Di seguito, il blocco è scalato di 1.5 volte nella direzione y.
+
+![Figure from page 416](/images/page-416-img-6.png)
+
+Edit - completa la modifica e richiama la modifica delle proprietà delle entità per i blocchi selezionati.
+
+OK - completa la modifica dei fattori di scala e ridimensiona le entità selezionate.
+
+Cancel - interrompe il ridimensionamento delle entità.
+
+Dopo aver completato qualsiasi operazione di modifica, si ha una sola possibilità di annullare le modifiche selezionando
+
+#### Annulla
+
+È inoltre possibile ripristinare lo stesso insieme di selezione e modificare di nuovo lo stesso insieme di entità selezionando
+
+Ripeti
+
+È possibile regolare il tempo del doppio clic utilizzando
+
+Tools > Double Click Time
+
+## 5.5.4.6 Rotazione dell'azimut
+
+Ruota l'azimut delle entità selezionate.
+
+Questa routine può essere avviata selezionando il pulsante oppure facendo semplicemente clic con il pulsante destro su una qualsiasi entità. All'avvio della routine verrà richiesto innanzitutto di creare un elenco delle entità che si desidera modificare
+
+![Figure from page 417](/images/page-417-img-2.png)
+
+- Se Tools > Shift-key Selection è selezionato, per effettuare selezioni multiple è necessario tenere premuto il tasto Maiusc.
+
+- Per impostazione predefinita, le entità selezionate vengono aggiunte all'elenco; tenendo premuto il tasto Ctrl, invece, le entità selezionate vengono rimosse dall'elenco.
+
+- Tenendo premuto il tasto Maiusc o Ctrl, è possibile trascinare per aprire una finestra a intersezione.
+
+- L'uso di questa barra degli strumenti è descritto in dettaglio in Build A List of Entities for Editing
+
+- Premendo la barra spaziatrice si attiva automaticamente l'ultima funzione di modifica utilizzata.
+
+- Tenendo premuto il tasto Alt mentre si fa clic con il pulsante destro, viene ripetuta automaticamente l'ultima funzione di modifica utilizzata.
+
+Dopo aver selezionato le entità desiderate, è possibile selezionare uno qualsiasi dei pulsanti di modifica:
+
+CAD > Edit > Entity Properties Modifica il tipo di blocco, il colore, la fase di coltivazione, CAD > Edit > Erase Entities Elimina le entità selezionate, CAD > Edit > Move Entities Sposta le entità selezionate, CAD > Edit > Copy Entities Copia le entità selezionate, CAD > Edit > Scale Entities Scala le entità selezionate, CAD > Edit > Rotate Azimuth Ruota l'azimut delle entità selezionate, CAD > Edit > Rotate Dip Ruota l'inclinazione delle entità selezionate, CAD > Edit > Dump to File Esporta le entità selezionate in un file, CAD > Edit > Group Raggruppa le entità selezionate in un unico blocco,
+
+- fare doppio clic su un vertice qualsiasi per eseguire la funzione evidenziata,
+
+- fare clic con il pulsante destro per visualizzare un elenco di opzioni.
+
+![Figure from page 417](/images/page-417-img-22.png)
+
+X, Y and Z – coordinates specificano le coordinate del centro di rotazione.
+
+Pick - attiva il mirino del cursore, consentendo la selezione interattiva del centro di rotazione dal modello.
+
+Per facilitare la selezione visiva dei punti dal modello, sono disponibili tutte le funzioni snap.
+
+#### CAD > Snap
+
+Una volta selezionato, le componenti del centro di ridimensionamento vengono visualizzate nella finestra di dialogo.
+
+Centroid - calcola il centro di tutte le entità selezionate.
+
+OK - completa la modifica delle coordinate e richiede i fattori di scala.
+
+![Figure from page 418](/images/page-418-img-3.png)
+
+- Azimuth - specifica l'angolo (in gradi) di cui si desidera ruotare le entità selezionate. · La rotazione avviene nel piano X-Y, pertanto tutte le linee verticali rimangono verticali.
+
+![Figure from page 418](/images/page-418-img-5.png)
+
+Edit - completa la modifica e richiama la modifica delle proprietà delle entità per i blocchi selezionati.
+
+OK - completa la modifica dell'azimut e ruota le entità selezionate.
+
+Cancel - interrompe la rotazione delle entità.
+
+Dopo aver completato qualsiasi operazione di modifica, si ha una sola possibilità di annullare le modifiche selezionando
+
+Annulla
+
+È inoltre possibile ripristinare lo stesso insieme di selezione e modificare di nuovo lo stesso insieme di entità selezionando
+
+Ripeti
+
+È possibile regolare il tempo del doppio clic utilizzando
+
+Tools > Double Click Time
+
+## 5.5.4.7 Rotazione dell'inclinazione
+
+Ruota l'inclinazione delle entità selezionate.
+
+Questa routine può essere avviata selezionando il pulsante oppure facendo semplicemente clic con il pulsante destro su una qualsiasi entità. All'avvio della routine verrà richiesto innanzitutto di creare un elenco delle entità che si desidera modificare
+
+![Figure from page 419](/images/page-419-img-2.png)
+
+- Se Tools > Shift-key Selection è selezionato, per effettuare selezioni multiple è necessario tenere premuto il tasto Maiusc.
+
+- Per impostazione predefinita, le entità selezionate vengono aggiunte all'elenco; tenendo premuto il tasto Ctrl, invece, le entità selezionate vengono rimosse dall'elenco.
+
+- Tenendo premuto il tasto Maiusc o Ctrl, è possibile trascinare per aprire una finestra a intersezione.
+
+- L'uso di questa barra degli strumenti è descritto in dettaglio in Build A List of Entities for Editing
+
+- Premendo la barra spaziatrice si attiva automaticamente l'ultima funzione di modifica utilizzata.
+
+- Tenendo premuto il tasto Alt mentre si fa clic con il pulsante destro, viene ripetuta automaticamente l'ultima funzione di modifica utilizzata.
+
+Dopo aver selezionato le entità desiderate, è possibile selezionare uno qualsiasi dei pulsanti di modifica:
+
+CAD > Edit > Entity Properties Modifica il tipo di blocco, il colore, la fase di coltivazione, CAD > Edit > Erase Entities Elimina le entità selezionate, CAD > Edit > Move Entities Sposta le entità selezionate, CAD > Edit > Copy Entities Copia le entità selezionate, CAD > Edit > Scale Entities Scala le entità selezionate, CAD > Edit > Rotate Azimuth Ruota l'azimut delle entità selezionate, CAD > Edit > Rotate Dip Ruota l'inclinazione delle entità selezionate,
+
+CAD > Edit > Slice Entities Seziona le entità selezionate,
+
+CAD > Edit > Dump to File Esporta le entità selezionate in un file, CAD > Edit > Group Raggruppa le entità selezionate in un unico blocco,
+
+- fare doppio clic su un vertice qualsiasi per eseguire la funzione evidenziata,
+
+- fare clic con il pulsante destro per visualizzare un elenco di opzioni.
+
+![Figure from page 419](/images/page-419-img-25.png)
+
+X, Y and Z – coordinates specificano le coordinate del centro di rotazione.
+
+Pick - attiva il mirino del cursore, consentendo la selezione interattiva del centro di rotazione dal modello.
+
+Per facilitare la selezione visiva dei punti dal modello, sono disponibili tutte le funzioni snap.
+
+#### CAD > Snap
+
+Una volta selezionato, le componenti del centro di ridimensionamento vengono visualizzate nella finestra di dialogo.
+
+Centroid - calcola il centro di tutte le entità selezionate.
+
+OK - completa la modifica delle coordinate e richiede i fattori di scala.
+
+![Figure from page 420](/images/page-420-img-4.png)
+
+Dip - specifica l'angolo (in gradi) di cui si desidera ruotare le entità selezionate.
+
+Dip Direction - specifica l'azimut (in gradi) in cui deve avvenire l'inclinazione. La direzione di immersione è a 90° rispetto alla direzione del piano di inclinazione.
+
+![Figure from page 420](/images/page-420-img-7.png)
+
+Edit - completa la modifica e richiama la modifica delle proprietà delle entità per i blocchi selezionati.
+
+OK - completa la modifica dell'inclinazione e della direzione di immersione e ruota le entità selezionate.
+
+Cancel - interrompe la rotazione delle entità.
+
+Dopo aver completato qualsiasi operazione di modifica, si ha una sola possibilità di annullare le modifiche selezionando
+
+#### Annulla
+
+È inoltre possibile ripristinare lo stesso insieme di selezione e modificare di nuovo lo stesso insieme di entità selezionando
+
+#### Ripeti
+
+È possibile regolare il tempo del doppio clic utilizzando
+
+#### Tools > Double Click Time
+
+## 5.5.4.8 Sezionamento delle entità
+
+Seziona le entità.
+
+Tutte le entità possono essere sezionate, inclusi blocchi FF, piani DD, piani di griglia, linee di griglia e linee di costruzione.
+
+Video Demo of Model_Simplification_Using_Slicing
+
+Questa routine può essere avviata selezionando il pulsante oppure facendo semplicemente clic con il pulsante destro su una qualsiasi entità. All'avvio della routine verrà richiesto innanzitutto di creare un elenco delle entità che si desidera modificare
+
+![Figure from page 419](/images/page-419-img-2.png)
+
+- Se Tools > Shift-key Selection è selezionato, per effettuare selezioni multiple è necessario tenere premuto il tasto Maiusc.
+
+- Per impostazione predefinita, le entità selezionate vengono aggiunte all'elenco; tenendo premuto il tasto Ctrl, invece, le entità selezionate vengono rimosse dall'elenco.
+
+- Tenendo premuto il tasto Maiusc o Ctrl, è possibile trascinare per aprire una finestra a intersezione.
+
+- L'uso di questa barra degli strumenti è descritto in dettaglio in Build A List of Entities for Editing
+
+- Premendo la barra spaziatrice si attiva automaticamente l'ultima funzione di modifica utilizzata.
+
+- Tenendo premuto il tasto Alt mentre si fa clic con il pulsante destro, viene ripetuta automaticamente l'ultima funzione di modifica utilizzata.
+
+![Figure from page 421](/images/page-421-img-13.png)
+
+X, Y and Z – coordinate specificano un punto sul piano di sezionamento/taglio.
+
+Pick - attiva il mirino del cursore, consentendo la selezione interattiva del punto.
+
+Dip of Plane, Dip Direction and Normal - specificano l'orientamento del piano di sezionamento/taglio.
+
+Norm - attiva il cursore, consentendo la selezione interattiva di una superficie rispetto alla quale rendere parallelo il piano di sezione. L'inclinazione e la direzione di immersione del piano verranno impostate normali alla superficie selezionata.
+
+Apply Slice Colour - se selezionato, specifica il numero di colore da assegnare alle CLine create durante il sezionamento; in caso contrario verrà utilizzato il colore dell'oggetto sezionato.
+
+Multiple Slices - specifica che devono essere create più sezioni alla spaziatura di sezione specificata.
+
+Require Loops - le sezioni possono essere linee singole oppure, facoltativamente, formare anelli chiusi.
+
+Slice Spacing - specifica la spaziatura facoltativa tra sezioni multiple.
+
+Show Slices (hide other CLines) - nasconde automaticamente tutte le CLine preesistenti e mostra le sezioni CLine appena create.
+
+Slice Spacing (hide all Geometry) - nasconde automaticamente tutta la geometria preesistente e mostra le sezioni CLine appena create.
+
+Slice Spacing (translucent Geometry) - imposta automaticamente come traslucida tutta la geometria preesistente e mostra le sezioni CLine appena create.
+
+- Sono disponibili diverse opzioni "View > Hide" per controllare la visualizzazione delle varie entità, tra cui:
+
+![Figure from page 422](/images/page-422-img-13.png)
+
+Per facilitare la selezione visiva dei punti dal modello, sono disponibili tutte le funzioni snap.
+
+#### CAD > Snap
+
+Una volta selezionato, le componenti del vettore di offset vengono visualizzate nella finestra di dialogo.
+
+Slice - esegue l'operazione di sezionamento/taglio per i blocchi selezionati.
+
+Cancel - interrompe il sezionamento delle entità.
+
+Dopo aver completato qualsiasi operazione di modifica, si ha una sola possibilità di annullare le modifiche selezionando
+
+Annulla
+
+È inoltre possibile ripristinare lo stesso insieme di selezione e modificare di nuovo lo stesso insieme di entità selezionando
+
+Ripeti
+
+È possibile regolare il tempo del doppio clic utilizzando
+
+Tools > Double Click Time
+
+## 5.5.4.9 Esportazione su file
+
+Esporta le entità selezionate in un file.
+
+Questa routine può essere avviata selezionando il pulsante oppure facendo semplicemente clic con il pulsante destro su una qualsiasi entità. All'avvio della routine verrà richiesto innanzitutto di creare un elenco delle entità che si desidera esportare
+
+![Figure from page 423](/images/page-423-img-14.png)
+
+- Se Tools > Shift-key Selection è selezionato, per effettuare selezioni multiple è necessario tenere premuto il tasto Maiusc.
+
+- Per impostazione predefinita, le entità selezionate vengono aggiunte all'elenco; tenendo premuto il tasto Ctrl, invece, le entità selezionate vengono rimosse dall'elenco.
+
+- Tenendo premuto il tasto Maiusc o Ctrl, è possibile trascinare per aprire una finestra a intersezione.
+
+- L'uso di questa barra degli strumenti è descritto in dettaglio in Build A List of Entities for Editing
+
+- Premendo la barra spaziatrice si attiva automaticamente l'ultima funzione di modifica utilizzata.
+
+- Tenendo premuto il tasto Alt mentre si fa clic con il pulsante destro, viene ripetuta automaticamente l'ultima funzione di modifica utilizzata.
+
+Dopo aver selezionato le entità desiderate, è possibile selezionare uno qualsiasi dei pulsanti di modifica:
+
+CAD > Edit > Entity Properties Modifica il tipo di blocco, il colore, la fase di coltivazione, CAD > Edit > Erase Entities Elimina le entità selezionate, CAD > Edit > Move Entities Sposta le entità selezionate, CAD > Edit > Copy Entities Copia le entità selezionate, CAD > Edit > Scale Entities Scala le entità selezionate, CAD > Edit > Rotate Azimuth Ruota l'azimut delle entità selezionate, CAD > Edit > Rotate Dip Ruota l'inclinazione delle entità selezionate, CAD > Edit > Dump to File Esporta le entità selezionate in un file,
+
+CAD > Edit > Group Raggruppa le entità selezionate in un unico blocco,
+
+- fare doppio clic su un vertice qualsiasi per eseguire la funzione evidenziata,
+
+- fare clic con il pulsante destro per visualizzare un elenco di opzioni.
+
+È possibile regolare il tempo del doppio clic utilizzando
+
+Tools > Double Click Time
+
+## 5.5.4.10 Raggruppamento delle entità
+
+Raggruppa le entità selezionate in un unico blocco. Questa è un'opzione avanzata che dovrebbe essere utilizzata solo da utenti esperti.
+
+A volte può essere necessario eliminare o costruire singole superfici e poi raggrupparle per formare un unico blocco. Questa funzione raggruppa le entità per formare un blocco chiuso e continuo a partire da singole superfici. Si noti che, quando si utilizza questa operazione, è necessario assicurarsi che le superfici raggruppate formino un involucro di superficie chiuso e continuo, privo di superfici interne. La presenza di superfici interne può causare errori.
+
+La funzione di raggruppamento è stata implementata per consentire agli utenti esperti di eliminare alcuni elementi di superficie e di ricostruirli. È utile anche per unire superfici importate da programmi CAD. Si noti che l'utente deve assicurarsi che non vi siano superfici interne e che le superfici raggruppate formino effettivamente un involucro di superficie chiuso e continuo.
+
+Questa routine può essere avviata selezionando il pulsante oppure facendo semplicemente clic con il pulsante destro su una qualsiasi entità. All'avvio della routine verrà richiesto innanzitutto di creare un elenco delle entità che si desidera raggruppare
+
+![Figure from page 424](/images/page-424-img-11.png)
+
+- Se Tools > Shift-key Selection è selezionato, per effettuare selezioni multiple è necessario tenere premuto il tasto Maiusc.
+
+- Per impostazione predefinita, le entità selezionate vengono aggiunte all'elenco; tenendo premuto il tasto Ctrl, invece, le entità selezionate vengono rimosse dall'elenco.
+
+- Tenendo premuto il tasto Maiusc o Ctrl, è possibile trascinare per aprire una finestra a intersezione.
+
+- L'uso di questa barra degli strumenti è descritto in dettaglio in Build A List of Entities for Editing
+
+- Premendo la barra spaziatrice si attiva automaticamente l'ultima funzione di modifica utilizzata.
+
+- Tenendo premuto il tasto Alt mentre si fa clic con il pulsante destro, viene ripetuta automaticamente l'ultima funzione di modifica utilizzata.
+
+Dopo aver selezionato le entità desiderate, è possibile selezionare uno qualsiasi dei pulsanti di modifica:
+
+CAD > Edit > Entity Properties Modifica il tipo di blocco, il colore, la fase di coltivazione, CAD > Edit > Erase Entities Elimina le entità selezionate, CAD > Edit > Move Entities Sposta le entità selezionate, CAD > Edit > Copy Entities Copia le entità selezionate, CAD > Edit > Scale Entities Scala le entità selezionate, CAD > Edit > Rotate Azimuth Ruota l'azimut delle entità selezionate, CAD > Edit > Rotate Dip Ruota l'inclinazione delle entità selezionate,
+
+CAD > Edit > Dump to File Esporta le entità selezionate in un file,
+
+CAD > Edit > Group Raggruppa le entità selezionate in un unico blocco,
+
+- fare doppio clic su un vertice qualsiasi per eseguire la funzione evidenziata,
+
+- fare clic con il pulsante destro per visualizzare un elenco di opzioni.
+
+Se uno qualsiasi dei campi della finestra di dialogo riporta "Variable", significa che alcune delle superfici selezionate hanno proprietà diverse per quel campo. Per raggruppare le entità selezionate in un unico blocco, tutte le superfici devono avere le stesse impostazioni per tutti i campi. A tal fine utilizzare CAD > Edit > Entity Properties.
+
+![Figure from page 147](/images/page-147-img-5.png)
+
+Dopo aver completato qualsiasi operazione di modifica, si ha una sola possibilità di annullare le modifiche selezionando
+
+#### Annulla
+
+È inoltre possibile ripristinare lo stesso insieme di selezione e modificare di nuovo lo stesso insieme di entità selezionando
+
+#### Ripeti
+
+È possibile regolare il tempo del doppio clic utilizzando
+
+#### Tools > Double Click Time
+
+## 5.5.4.11 Stiramento dei vertici
+
+Aggiunge un offset ai vertici selezionati.
+
+Questa routine può essere avviata selezionando il pulsante oppure facendo semplicemente clic con il pulsante destro su una qualsiasi vertice. All'avvio della routine verrà richiesto innanzitutto di creare un elenco dei vertici che si desidera stirare
+
+![Figure from page 426](/images/page-426-img-5.png)
+
+- Se Tools > Shift-key Selection è selezionato, per effettuare selezioni multiple è necessario tenere premuto il tasto Maiusc.
+
+- Per impostazione predefinita, le entità selezionate vengono aggiunte all'elenco; tenendo premuto il tasto Ctrl, invece, le entità selezionate vengono rimosse dall'elenco.
+
+- Tenendo premuto il tasto Maiusc o Ctrl, è possibile trascinare per aprire una finestra a intersezione.
+
+- L'uso di questa barra degli strumenti è descritto in dettaglio in Build A List of Vertices for Editing
+
+- Premendo la barra spaziatrice si attiva automaticamente l'ultima funzione di modifica utilizzata.
+
+- Tenendo premuto il tasto Alt mentre si fa clic con il pulsante destro, viene ripetuta automaticamente l'ultima funzione di modifica utilizzata.
+
+Dopo aver selezionato le entità desiderate, è possibile selezionare uno qualsiasi dei pulsanti di modifica:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- fare doppio clic su un vertice qualsiasi per eseguire la funzione evidenziata,
+
+- fare clic con il pulsante destro per visualizzare un elenco di opzioni.
+
+![Figure from page 427](/images/page-427-img-2.png)
+
+X, Y and Z – offset specificano le componenti del vettore di stiramento.
+
+- Tutti i vertici selezionati verranno spostati nella posizione specificata da questo offset.
+
+- A tal fine è necessario selezionare due punti per definire il vettore.
+
+- Una volta selezionato, le componenti del vettore di offset vengono visualizzate nella finestra di dialogo.
+
+Pick attiva il mirino del cursore, consentendo la selezione interattiva del vettore di offset dal modello. A tal fine è necessario selezionare due punti per definire il vettore.
+
+Length, Plunge and Direction - specificano le componenti del vettore di offset. Tutti i vertici selezionati verranno spostati di questo valore.
+
+Norm - attiva il cursore, consentendo la selezione interattiva di una superficie rispetto alla quale rendere normale il vettore di offset.
+
+Per facilitare la selezione visiva dei punti dal modello, sono disponibili tutte le funzioni snap.
+
+#### CAD > Snap
+
+Una volta selezionato, le componenti del vettore di offset vengono visualizzate nella finestra di dialogo.
+
+OK - completa la modifica del vettore di offset e stira i vertici selezionati.
+
+Cancel - interrompe lo stiramento dei vertici.
+
+Dopo aver completato qualsiasi operazione di modifica, si ha una sola possibilità di annullare le modifiche selezionando
+
+#### Annulla
+
+È inoltre possibile ripristinare lo stesso insieme di selezione e modificare di nuovo lo stesso insieme di entità selezionando
+
+#### Ripeti
+
+È possibile regolare il tempo del doppio clic utilizzando
+
+#### Tools > Double Click Time
+
+## 5.5.4.12 Spostamento dei vertici su un punto
+
+Sposta i vertici selezionati su un punto.
+
+Questa routine può essere avviata selezionando il pulsante oppure facendo semplicemente clic con il pulsante destro su una qualsiasi vertice. All'avvio della routine verrà richiesto innanzitutto di creare un elenco dei vertici che si desidera spostare.
+
+![Figure from page 428](/images/page-428-img-5.png)
+
+- Se Tools > Shift-key Selection è selezionato, per effettuare selezioni multiple è necessario tenere premuto il tasto Maiusc.
+
+- Per impostazione predefinita, le entità selezionate vengono aggiunte all'elenco; tenendo premuto il tasto Ctrl, invece, le entità selezionate vengono rimosse dall'elenco.
+
+- Tenendo premuto il tasto Maiusc o Ctrl, è possibile trascinare per aprire una finestra a intersezione.
+
+- L'uso di questa barra degli strumenti è descritto in dettaglio in Build A List of Vertices for Editing
+
+- Premendo la barra spaziatrice si attiva automaticamente l'ultima funzione di modifica utilizzata.
+
+- Tenendo premuto il tasto Alt mentre si fa clic con il pulsante destro, viene ripetuta automaticamente l'ultima funzione di modifica utilizzata.
+
+Dopo aver selezionato le entità desiderate, è possibile selezionare uno qualsiasi dei pulsanti di modifica:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- fare doppio clic su un vertice qualsiasi per eseguire la funzione evidenziata,
+
+- fare clic con il pulsante destro per visualizzare un elenco di opzioni.
+
+![Figure from page 428](/images/page-428-img-25.png)
+
+X, Y and Z – coordinate specificano le coordinate del punto. Tutti i vertici selezionati verranno spostati su questo punto.
+
+Pick - attiva il mirino del cursore, consentendo la selezione interattiva del punto dal modello.
+
+Per facilitare la selezione visiva dei punti dal modello, sono disponibili tutte le funzioni snap.
+
+#### CAD > Snap
+
+Una volta selezionato, le componenti del vettore di offset vengono visualizzate nella finestra di dialogo.
+
+OK - completa la modifica del vettore di offset e stira i vertici selezionati.
+
+Cancel - interrompe lo stiramento dei vertici.
+
+Dopo aver completato qualsiasi operazione di modifica, si ha una sola possibilità di annullare le modifiche selezionando
+
+#### Annulla
+
+È inoltre possibile ripristinare lo stesso insieme di selezione e modificare di nuovo lo stesso insieme di entità selezionando
+
+Ripeti
+
+È possibile regolare il tempo del doppio clic utilizzando
+
+#### Tools > Double Click Time
+
+## 5.5.4.13 Spostamento dei vertici su X
+
+Sposta la coordinata X dei vertici selezionati.
+
+Questa routine può essere avviata selezionando il pulsante oppure facendo semplicemente clic con il pulsante destro su una qualsiasi vertice. All'avvio della routine verrà richiesto innanzitutto di creare un elenco dei vertici che si desidera spostare.
+
+![Figure from page 429](/images/page-429-img-20.png)
+
+- Se Tools > Shift-key Selection è selezionato, per effettuare selezioni multiple è necessario tenere premuto il tasto Maiusc.
+
+- Per impostazione predefinita, le entità selezionate vengono aggiunte all'elenco; tenendo premuto il tasto Ctrl, invece, le entità selezionate vengono rimosse dall'elenco.
+
+- Tenendo premuto il tasto Maiusc o Ctrl, è possibile trascinare per aprire una finestra a intersezione.
+
+- L'uso di questa barra degli strumenti è descritto in dettaglio in Build A List of Vertices for Editing
+
+- Premendo la barra spaziatrice si attiva automaticamente l'ultima funzione di modifica utilizzata.
+
+- Tenendo premuto il tasto Alt mentre si fa clic con il pulsante destro, viene ripetuta automaticamente l'ultima funzione di modifica utilizzata.
+
+Dopo aver selezionato le entità desiderate, è possibile selezionare uno qualsiasi dei pulsanti di modifica:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z
+
+CAD > Edit > Move Vertices to Plane
+
+CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines
+
+CAD > Edit > Remove Construction Vertex
+
+- fare doppio clic su un vertice qualsiasi per eseguire la funzione evidenziata,
+
+- fare clic con il pulsante destro per visualizzare un elenco di opzioni.
+
+![Figure from page 430](/images/page-430-img-11.png)
+
+X – coordinate specifica la coordinata X del punto. La coordinata X di tutti i vertici selezionati (ovvero i vertici nell'elenco) verrà spostata su questo valore.
+
+Search width tutte le coordinate entro la distanza di ricerca dal valore di coordinata x specificato verranno spostate anche se non sono nell'elenco.
+
+Pick attiva il mirino del cursore, consentendo la selezione interattiva del punto dal modello. Per facilitare la selezione visiva dei punti dal modello, sono disponibili tutte le funzioni snap
+
+Per facilitare la selezione visiva dei punti dal modello, sono disponibili tutte le funzioni snap.
+
+#### CAD > Snap
+
+Una volta selezionato, le componenti del vettore di offset vengono visualizzate nella finestra di dialogo.
+
+OK - completa la modifica del vettore di offset e stira i vertici selezionati.
+
+Cancel - interrompe lo stiramento dei vertici.
+
+Dopo aver completato qualsiasi operazione di modifica, si ha una sola possibilità di annullare le modifiche selezionando
+
+#### Annulla
+
+È inoltre possibile ripristinare lo stesso insieme di selezione e modificare di nuovo lo stesso insieme di entità selezionando
+
+#### Ripeti
+
+È possibile regolare il tempo del doppio clic utilizzando
+
+#### Tools > Double Click Time
+
+## 5.5.4.14 Spostamento dei vertici su Y
+
+Sposta la coordinata Y dei vertici selezionati.
+
+Questa routine può essere avviata selezionando il pulsante oppure facendo semplicemente clic con il pulsante destro su una qualsiasi vertice. All'avvio della routine verrà richiesto innanzitutto di creare un elenco dei vertici che si desidera spostare.
+
+![Figure from page 431](/images/page-431-img-4.png)
+
+- Se Tools > Shift-key Selection è selezionato, per effettuare selezioni multiple è necessario tenere premuto il tasto Maiusc.
+
+- Per impostazione predefinita, le entità selezionate vengono aggiunte all'elenco; tenendo premuto il tasto Ctrl, invece, le entità selezionate vengono rimosse dall'elenco.
+
+- Tenendo premuto il tasto Maiusc o Ctrl, è possibile trascinare per aprire una finestra a intersezione.
+
+- L'uso di questa barra degli strumenti è descritto in dettaglio in Build A List of Vertices for Editing
+
+- Premendo la barra spaziatrice si attiva automaticamente l'ultima funzione di modifica utilizzata.
+
+- Tenendo premuto il tasto Alt mentre si fa clic con il pulsante destro, viene ripetuta automaticamente l'ultima funzione di modifica utilizzata.
+
+Dopo aver selezionato le entità desiderate, è possibile selezionare uno qualsiasi dei pulsanti di modifica:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- fare doppio clic su un vertice qualsiasi per eseguire la funzione evidenziata,
+
+- fare clic con il pulsante destro per visualizzare un elenco di opzioni.
+
+![Figure from page 431](/images/page-431-img-24.png)
+
+Y – coordinate specifica la coordinata Y del punto. La coordinata Y di tutti i vertici selezionati (ovvero i vertici nell'elenco) verrà spostata su questo valore.
+
+Search width tutte le coordinate entro la distanza di ricerca dal valore di coordinata y specificato verranno spostate anche se non sono nell'elenco.
+
+Pick attiva il mirino del cursore, consentendo la selezione interattiva del punto dal modello. Per facilitare la selezione visiva dei punti dal modello, sono disponibili tutte le funzioni snap
+
+Per facilitare la selezione visiva dei punti dal modello, sono disponibili tutte le funzioni snap.
+
+#### CAD > Snap
+
+Una volta selezionato, le componenti del vettore di offset vengono visualizzate nella finestra di dialogo.
+
+OK - completa la modifica del vettore di offset e stira i vertici selezionati.
+
+Cancel - interrompe lo stiramento dei vertici.
+
+Dopo aver completato qualsiasi operazione di modifica, si ha una sola possibilità di annullare le modifiche selezionando
+
+#### Annulla
+
+È inoltre possibile ripristinare lo stesso insieme di selezione e modificare di nuovo lo stesso insieme di entità selezionando
+
+Ripeti
+
+È possibile regolare il tempo del doppio clic utilizzando
+
+Tools > Double Click Time
+
+## 5.5.4.15 Spostamento dei vertici su Z
+
+Sposta la coordinata Z dei vertici selezionati.
+
+Questa routine può essere avviata selezionando il pulsante oppure facendo semplicemente clic con il pulsante destro su una qualsiasi vertice. All'avvio della routine verrà richiesto innanzitutto di creare un elenco dei vertici che si desidera spostare.
+
+![Figure from page 432](/images/page-432-img-19.png)
+
+- Se Tools > Shift-key Selection è selezionato, per effettuare selezioni multiple è necessario tenere premuto il tasto Maiusc.
+
+- Per impostazione predefinita, le entità selezionate vengono aggiunte all'elenco; tenendo premuto il tasto Ctrl, invece, le entità selezionate vengono rimosse dall'elenco.
+
+- Tenendo premuto il tasto Maiusc o Ctrl, è possibile trascinare per aprire una finestra a intersezione.
+
+- L'uso di questa barra degli strumenti è descritto in dettaglio in Build A List of Vertices for Editing
+
+- Premendo la barra spaziatrice si attiva automaticamente l'ultima funzione di modifica utilizzata.
+
+- Tenendo premuto il tasto Alt mentre si fa clic con il pulsante destro, viene ripetuta automaticamente l'ultima funzione di modifica utilizzata.
+
+Dopo aver selezionato le entità desiderate, è possibile selezionare uno qualsiasi dei pulsanti di modifica:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y
+
+CAD > Edit > Move Vertices to Z
+
+CAD > Edit > Move Vertices to Plane
+
+CAD > Edit > Subdivide Construction Lines
+
+CAD > Edit > Smooth Construction Lines
+
+CAD > Edit > Remove Construction Vertex
+
+- fare doppio clic su un vertice qualsiasi per eseguire la funzione evidenziata,
+
+- fare clic con il pulsante destro per visualizzare un elenco di opzioni.
+
+![Figure from page 433](/images/page-433-img-14.png)
+
+Z – coordinate specifica la coordinata Z del punto. La coordinata Z di tutti i vertici selezionati (ovvero i vertici nell'elenco) verrà spostata su questo valore.
+
+Search width tutte le coordinate entro la distanza di ricerca dal valore di coordinata z specificato verranno spostate anche se non sono nell'elenco.
+
+Pick attiva il mirino del cursore, consentendo la selezione interattiva del punto dal modello. Per facilitare la selezione visiva dei punti dal modello, sono disponibili tutte le funzioni snap
+
+Per facilitare la selezione visiva dei punti dal modello, sono disponibili tutte le funzioni snap.
+
+#### CAD > Snap
+
+Una volta selezionato, le componenti del vettore di offset vengono visualizzate nella finestra di dialogo.
+
+OK - completa la modifica del vettore di offset e stira i vertici selezionati.
+
+Cancel - interrompe lo stiramento dei vertici.
+
+Dopo aver completato qualsiasi operazione di modifica, si ha una sola possibilità di annullare le modifiche selezionando
+
+#### Annulla
+
+È inoltre possibile ripristinare lo stesso insieme di selezione e modificare di nuovo lo stesso insieme di entità selezionando
+
+#### Ripeti
+
+È possibile regolare il tempo del doppio clic utilizzando
+
+#### Tools > Double Click Time
+
+## 5.5.4.16 Spostamento dei vertici su un piano
+
+Sposta i vertici selezionati su un piano. I vertici vengono spostati nella direzione normale al piano (o in una direzione specificata dall'utente).
+
+Questa routine può essere avviata selezionando il pulsante oppure facendo semplicemente clic con il pulsante destro su una qualsiasi vertice. All'avvio della routine verrà richiesto innanzitutto di creare un elenco dei vertici che si desidera spostare.
+
+![Figure from page 434](/images/page-434-img-4.png)
+
+- Se Tools > Shift-key Selection è selezionato, per effettuare selezioni multiple è necessario tenere premuto il tasto Maiusc.
+
+- Per impostazione predefinita, le entità selezionate vengono aggiunte all'elenco; tenendo premuto il tasto Ctrl, invece, le entità selezionate vengono rimosse dall'elenco.
+
+- Tenendo premuto il tasto Maiusc o Ctrl, è possibile trascinare per aprire una finestra a intersezione.
+
+- L'uso di questa barra degli strumenti è descritto in dettaglio in Build A List of Vertices for Editing
+
+- Premendo la barra spaziatrice si attiva automaticamente l'ultima funzione di modifica utilizzata.
+
+- Tenendo premuto il tasto Alt mentre si fa clic con il pulsante destro, viene ripetuta automaticamente l'ultima funzione di modifica utilizzata.
+
+Dopo aver selezionato le entità desiderate, è possibile selezionare uno qualsiasi dei pulsanti di modifica:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- fare doppio clic su un vertice qualsiasi per eseguire la funzione evidenziata,
+
+- fare clic con il pulsante destro per visualizzare un elenco di opzioni.
+
+![Figure from page 435](/images/page-435-img-1.png)
+
+X Y Z – coordinate specificano le coordinate di un punto qualsiasi del piano.
+
+Pick attiva il mirino del cursore, consentendo la selezione interattiva dal modello delle coordinate x y z del punto sul piano. Per facilitare la selezione visiva dei punti dal modello, sono disponibili tutte le funzioni snap
+
+Dip of Plane specifica l'inclinazione del piano (positiva verso il basso, in gradi).
+
+Dip Direction specifica l'azimut del vettore di inclinazione (gradi).
+
+Norm - attiva il cursore, consentendo la selezione interattiva di una superficie rispetto alla quale rendere parallelo il piano. L'inclinazione e la direzione di immersione del piano verranno impostate normali alla superficie selezionata.
+
+Search width tutte le coordinate entro la distanza di ricerca dal piano specificato verranno spostate anche se non sono nell'elenco.
+
+Alternate projection direction - se non è selezionato, tutti i punti verranno proiettati sul piano selezionato nella direzione normale al piano. Se è selezionato, è possibile specificare una direzione di proiezione personalizzata.
+
+Plunge - direzione di proiezione specificata dall'utente.
+
+Direction - direzione di proiezione specificata dall'utente.
+
+Per facilitare la selezione visiva dei punti dal modello, sono disponibili tutte le funzioni snap.
+
+#### CAD > Snap
+
+Una volta selezionato, le componenti del vettore di offset vengono visualizzate nella finestra di dialogo.
+
+OK - completa la modifica del vettore di offset e stira i vertici selezionati.
+
+Cancel - interrompe lo stiramento dei vertici.
+
+Dopo aver completato qualsiasi operazione di modifica, si ha una sola possibilità di annullare le modifiche selezionando
+
+#### Annulla
+
+È inoltre possibile ripristinare lo stesso insieme di selezione e modificare di nuovo lo stesso insieme di entità selezionando
+
+Ripeti
+
+È possibile regolare il tempo del doppio clic utilizzando
+
+Tools > Double Click Time
+
+## 5.5.4.17 Suddivisione degli spigoli
+
+#### CAD > Edit > Remove
+
+Inserisce vertici sugli spigoli dei blocchi o delle linee di costruzione (vedere anche Construction Vertex).
+
+Questa routine può essere avviata selezionando il pulsante oppure facendo semplicemente clic con il pulsante destro su un qualsiasi spigolo. All'avvio della routine verrà richiesto innanzitutto di creare un elenco delle posizioni in cui si desidera inserire vertici.
+
+![Figure from page 436](/images/page-436-img-20.png)
+
+- Se Tools > Shift-key Selection è selezionato, per effettuare selezioni multiple è necessario tenere premuto il tasto Maiusc.
+
+- Per impostazione predefinita, le entità selezionate vengono aggiunte all'elenco; tenendo premuto il tasto Ctrl, invece, le entità selezionate vengono rimosse dall'elenco.
+
+- Tenendo premuto il tasto Maiusc o Ctrl, è possibile trascinare per aprire una finestra a intersezione.
+
+- L'uso di questa barra degli strumenti è descritto in dettaglio in Build A List of Vertices for Editing
+
+- Premendo la barra spaziatrice si attiva automaticamente l'ultima funzione di modifica utilizzata.
+
+- Tenendo premuto il tasto Alt mentre si fa clic con il pulsante destro, viene ripetuta automaticamente l'ultima funzione di modifica utilizzata.
+
+Dopo aver selezionato le entità desiderate, è possibile selezionare uno qualsiasi dei pulsanti di modifica:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y
+
+#### CAD > Edit > Move Vertices to Z
+
+CAD > Edit > Move Vertices to Plane
+
+CAD > Edit > Subdivide Construction Lines
+
+CAD > Edit > Smooth Construction Lines
+
+CAD > Edit > Remove Construction Vertex
+
+- fare doppio clic su un vertice qualsiasi per eseguire la funzione evidenziata,
+
+- fare clic con il pulsante destro per visualizzare un elenco di opzioni.
+
+Dopo aver completato qualsiasi operazione di modifica, si ha una sola possibilità di annullare le modifiche selezionando
+
+#### Annulla
+
+È inoltre possibile ripristinare lo stesso insieme di selezione e modificare di nuovo lo stesso insieme di entità selezionando
+
+#### Ripeti
+
+È possibile regolare il tempo del doppio clic utilizzando
+
+#### Tools > Double Click Time
+
+Note:
+
+- La posizione di tutti i punti lungo le linee di costruzione può essere visualizzata impostando il parametro View > Render > Cline dot radius.
+
+- Prima di utilizzare questa funzione di levigatura delle tracce, le linee di costruzione devono essere ripulite utilizzando la funzione CAD > Pack and Renumber Clines.
+
+- È possibile regolare il tempo del doppio clic utilizzando Tools > Double Click Time.
+
+## 5.5.4.18 Levigatura delle linee di costruzione
+
+Leviga le linee di costruzione eliminando i punti angolari (vedere anche Construction Vertex).
+
+#### CAD > Edit > Remove
+
+Questa routine può essere avviata selezionando il pulsante oppure facendo semplicemente clic con il pulsante destro su una qualsiasi vertice. All'avvio della routine verrà richiesto innanzitutto di creare un elenco dei vertici che si desidera levigare.
+
+![Figure from page 437](/images/page-437-img-31.png)
+
+- Se Tools > Shift-key Selection è selezionato, per effettuare selezioni multiple è necessario tenere premuto il tasto Maiusc.
+
+- Per impostazione predefinita, le entità selezionate vengono aggiunte all'elenco; tenendo premuto il tasto Ctrl, invece, le entità selezionate vengono rimosse dall'elenco.
+
+- Tenendo premuto il tasto Maiusc o Ctrl, è possibile trascinare per aprire una finestra a intersezione.
+
+- L'uso di questa barra degli strumenti è descritto in dettaglio in Build A List of Vertices for Editing
+
+- Premendo la barra spaziatrice si attiva automaticamente l'ultima funzione di modifica utilizzata.
+
+- Tenendo premuto il tasto Alt mentre si fa clic con il pulsante destro, viene ripetuta automaticamente l'ultima funzione di modifica utilizzata.
+
+Dopo aver selezionato le entità desiderate, è possibile selezionare uno qualsiasi dei pulsanti di modifica:
+
+CAD > Edit > Stretch Vertices
+
+CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- fare doppio clic su un vertice qualsiasi per eseguire la funzione evidenziata,
+
+- fare clic con il pulsante destro per visualizzare un elenco di opzioni.
+
+![Figure from page 438](/images/page-438-img-17.png)
+
+Il valore Spacing limita la distanza minima tra i punti. Ad esempio, se Spacing fosse specificato come 2 m e la lunghezza della traccia tra i punti 4 e 5 nella figura seguente fosse 1.5 m, il punto 4 verrebbe rimosso e sostituito da una linea retta tra i punti 3 e 5.
+
+![Figure from page 438](/images/page-438-img-19.png)
+
+Un valore zero per questo parametro indica che non verrà utilizzato.
+
+Il valore Angle limita l'angolo minimo tra segmenti di linea successivi. Ad esempio, se Angle fosse specificato come 10° e la direzione del segmento di linea 3-4 differisse di 7° dalla direzione del
+
+segmento di linea 4-5 nella figura seguente, il punto 4 verrebbe rimosso e sostituito da una linea retta tra i punti 3 e 5.
+
+![Figure from page 439](/images/page-439-img-3.png)
+
+Un valore zero per questo parametro indica che non verrà utilizzato.
+
+OK - completa la modifica del vettore di offset e stira i vertici selezionati.
+
+Cancel - interrompe lo stiramento dei vertici.
+
+Dopo aver completato qualsiasi operazione di modifica, si ha una sola possibilità di annullare le modifiche selezionando
+
+#### Annulla
+
+È inoltre possibile ripristinare lo stesso insieme di selezione e modificare di nuovo lo stesso insieme di entità selezionando
+
+#### Ripeti
+
+È possibile regolare il tempo del doppio clic utilizzando
+
+#### Tools > Double Click Time
+
+Note:
+
+- La posizione di tutti i punti lungo le linee di costruzione può essere visualizzata impostando il parametro View > Render > Cline dot radius.
+
+- Prima di utilizzare questa funzione di levigatura delle tracce, le linee di costruzione devono essere ripulite utilizzando la funzione CAD > Pack and Renumber Clines.
+
+- È possibile regolare il tempo del doppio clic utilizzando Tools > Double Click Time.
+
+## 5.5.4.19 Rimozione dei vertici delle linee di costruzione
+
+Leviga le linee di costruzione eliminando i singoli punti angolari (vedere anche Construction Lines).
+
+#### CAD > Edit > Smooth
+
+Questa routine può essere avviata selezionando il pulsante oppure facendo semplicemente clic con il pulsante destro su una qualsiasi vertice. All'avvio della routine verrà richiesto innanzitutto di creare un elenco dei vertici che si desidera rimuovere.
+
+![Figure from page 440](/images/page-440-img-1.png)
+
+- Se Tools > Shift-key Selection è selezionato, per effettuare selezioni multiple è necessario tenere premuto il tasto Maiusc.
+
+- Per impostazione predefinita, le entità selezionate vengono aggiunte all'elenco; tenendo premuto il tasto Ctrl, invece, le entità selezionate vengono rimosse dall'elenco.
+
+- Tenendo premuto il tasto Maiusc o Ctrl, è possibile trascinare per aprire una finestra a intersezione.
+
+- L'uso di questa barra degli strumenti è descritto in dettaglio in Build A List of Vertices for Editing
+
+- Premendo la barra spaziatrice si attiva automaticamente l'ultima funzione di modifica utilizzata.
+
+- Tenendo premuto il tasto Alt mentre si fa clic con il pulsante destro, viene ripetuta automaticamente l'ultima funzione di modifica utilizzata.
+
+Dopo aver selezionato le entità desiderate, è possibile selezionare uno qualsiasi dei pulsanti di modifica:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- fare doppio clic su un vertice qualsiasi per eseguire la funzione evidenziata,
+
+- fare clic con il pulsante destro per visualizzare un elenco di opzioni.
+
+Dopo aver completato qualsiasi operazione di modifica, si ha una sola possibilità di annullare le modifiche selezionando
+
+#### Annulla
+
+È inoltre possibile ripristinare lo stesso insieme di selezione e modificare di nuovo lo stesso insieme di entità selezionando
+
+#### Ripeti
+
+È possibile regolare il tempo del doppio clic utilizzando
+
+#### Tools > Double Click Time
+
+Note:
+
+- La posizione di tutti i punti lungo le linee di costruzione può essere visualizzata impostando il parametro View > Render > Cline dot radius.
+
+- Prima di utilizzare questa funzione di levigatura delle tracce, le linee di costruzione devono essere ripulite utilizzando la funzione CAD > Pack and Renumber Clines.
+
+- È possibile regolare il tempo del doppio clic utilizzando Tools > Double Click Time.

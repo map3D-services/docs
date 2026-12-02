@@ -1,0 +1,343 @@
+---
+title: "Proprietà"
+---
+
+## 5.5.3.1 Parametri di controllo
+
+Specifica dei parametri di controllo dell'analisi.
+
+![Figure from page 324](/images/page-324-img-7.png)
+
+**Job Title** - specifica un titolo descrittivo del progetto.
+
+**Maximum # of Time Steps (** **_NLD_ )** - specifica il numero massimo di passi utilizzati durante l'analisi. Questo parametro è rilevante solo se si esegue un'analisi non lineare dello scorrimento viscoso
+
+#### Analysis > Options > Creep
+
+dove limita il numero effettivo di passi temporali.
+
+Se questo parametro viene superato, il programma si arresta e all'utente viene chiesto come procedere. Questo parametro può essere modificato durante la soluzione.
+
+Se non vi è un motivo particolare per limitare il numero di passi temporali, questo parametro deve essere impostato a un numero arbitrariamente grande.
+
+- **Maximum # of Iterations (** **_NIT_ )** - specifica il numero massimo di iterazioni utilizzate durante la soluzione della matrice.
+
+Se questo parametro viene superato, il programma si arresta e all'utente viene chiesto come procedere. Questo parametro può essere modificato durante la soluzione.
+
+Se non vi è un motivo particolare per limitare il numero di passi temporali, questo parametro deve essere impostato a un numero arbitrariamente grande.
+
+**Stress Tolerance (** **_STOL_ )** - specifica la precisione richiesta per la soluzione della matrice.
+
+Durante la soluzione della matrice la precisione migliora progressivamente a ogni iterazione. Quando l'errore massimo di tensione scende al di sotto di questo valore, la matrice può essere considerata risolta.
+
+Il valore suggerito per il parametro è lo 0,1% dello stato di tensione a grande distanza alla profondità di interesse. _STOL_ deve essere specificato nelle stesse unità dello stato di tensione a grande distanza (ad es. MPa o psi).
+
+**Relaxation Parameter (** **_RPAR_ )** - specifica il valore massimo di rilassamento utilizzato durante la soluzione della matrice.
+
+Durante la soluzione della matrice il programma modifica continuamente il parametro di rilassamento nel tentativo di ottenere la convergenza con il minor numero possibile di iterazioni. Questo parametro limita il valore massimo che verrà utilizzato.
+
+Per problemi ben condizionati si raccomanda il valore 1,2. Per problemi mal condizionati si deve utilizzare il valore 0,8.
+
+**Element Length (** **_AL_ )** - specifica la lunghezza minima dell'elemento.
+
+Durante il processo di discretizzazione tutte le superfici del modello (superfici dei blocchi FF e piani DD) vengono suddivise in elementi al contorno con lunghezza del lato
+
+_Lelem = Delem/DON_
+
+dove _Delem_ è determinato da Map3D come la distanza minima tra superfici adiacenti del modello. Poiché in alcune posizioni la distanza _Delem_ può essere nulla, è necessario specificare la lunghezza minima del lato dell'elemento _AL_.
+
+_AL_ deve essere impostato pari al doppio della larghezza minima di un pilastro o di una camera di coltivazione. Devono essere utilizzate le stesse unità impiegate per specificare le coordinate (ad es. metri o piedi).
+
+Una volta completata la discretizzazione, la distanza _Delem_ può essere tracciata utilizzando
+
+Plot > Miscellaneous > Delem distance to nearest element on surfaces.
+
+Si noti che, se lo si desidera, questo comportamento può essere sovrascritto elemento per elemento specificando la larghezza massima di ciascun elemento
+
+#### CAD > Edit > Entity Properties > Maximum Width
+
+Ciò consente agli utenti di imporre una discretizzazione fine e uniforme sulle superfici nelle aree in cui non sono presenti piani di griglia.
+
+**Grid Spacing (** **_AG_ )** - specifica la spaziatura minima della griglia.
+
+Durante il processo di discretizzazione tutte le griglie di punti di campo e le superfici del modello vengono suddivise in elementi con lunghezza del lato
+
+_Lgrid = Dgrid/DOL_
+
+dove _Dgrid_ è determinato da Map3D come la distanza minima tra le superfici del modello e i piani di griglia. Poiché in alcune posizioni la distanza _Dgrid_ può essere nulla, è necessario specificare la spaziatura minima della griglia _AG_. Lo stesso procedimento viene utilizzato per discretizzare le superfici del modello (superfici dei blocchi FF e piani DD) vicine alle griglie di punti di campo.
+
+_AG_ deve essere impostato pari alla dimensione minima di interesse. Ad esempio, se l'utente deve vedere la distribuzione delle tensioni attraverso un pilastro largo 2 m, un valore di _AG_ pari a 0,5 fornisce un numero sufficiente di
+
+punti di campo per un tracciamento accurato delle isolinee. Devono essere utilizzate le stesse unità impiegate per specificare le coordinate (ad es. metri o piedi).
+
+Una volta completata la discretizzazione, la distanza _Dgrid_ può essere tracciata sulle superfici del modello utilizzando
+
+Plot > Surface Components > Dgird distance to nearest grid
+
+oppure sulle griglie utilizzando
+
+Plot > Miscellaneous > Delem distance to nearest element on grids.
+
+Si noti che, se lo si desidera, questo comportamento può essere sovrascritto griglia per griglia specificando la spaziatura massima di ciascuna griglia
+
+CAD > Edit > Entity Properties > Maximum Width
+
+Ciò consente agli utenti di imporre una discretizzazione fine e uniforme sulle griglie.
+
+**Grid Discretize (** **_DOL_ ) -** specifica il rapporto desiderato tra distanza e lunghezza dell'elemento utilizzato per determinare la spaziatura della griglia da
+
+_Lgrid = Dgrid/DOL_
+
+dove _Dgrid_ è determinato da Map3D come la distanza minima tra le superfici del modello e i piani di griglia.
+
+Un valore di _DOL_ pari a 1.0 è in genere adeguato e consente di ottenere soluzioni con un errore del 10-20%. Se è richiesta una maggiore accuratezza, un valore di _DOL_ pari a 2.0 dovrebbe fornire un errore del 5-10%. Utilizzare un valore di 4.0 per un errore inferiore al 5%. Sebbene valori più elevati di _DOL_ comportino la generazione di un maggior numero di elementi al contorno e quindi tempi di esecuzione più lunghi, ciò è necessario per ottenere una maggiore accuratezza.
+
+Una volta completata la discretizzazione, il rapporto _Dgrid/Lelem_ può essere tracciato sulle superfici del modello utilizzando
+
+Plot > Miscellaneous > Dgrid/Lelem _DOL_ ratio on surfaces
+
+oppure il rapporto _Dgrid/Lgrid_ sulle griglie utilizzando
+
+Plot > Miscellaneous > Dgrid/Lgrid _DOL_ ratio on grids.
+
+**Element Discretize (** **_DON_ ) -** specifica il rapporto desiderato tra distanza e lunghezza dell'elemento utilizzato per determinare la lunghezza del lato dell'elemento da
+
+_Lelem = Delem/DON_
+
+dove _Delem_ rappresenta la distanza dalla superficie del modello più vicina.
+
+Un valore di _DON_ pari a 0.5 è in genere adeguato per tutti i problemi, tranne quelli con scavi o pilastri molto stretti. In quest'ultimo caso si raccomanda un valore di _DON_ pari a 1.0. Sebbene valori più elevati di _DON_ comportino la generazione di un maggior numero di elementi al contorno e quindi tempi di esecuzione più lunghi, ciò è necessario per ottenere un problema ben condizionato e risolvibile per scavi o pilastri molto stretti.
+
+Una volta completata la discretizzazione, il rapporto _Delem/Lelem_ può essere tracciato utilizzando
+
+Plot > Miscellaneous > Delem/Lelem _DON_ ratio on surfaces.
+
+**Matrix Lumping (** **_DOC_ ) -** specifica il rapporto desiderato tra distanza e lunghezza dell'elemento. Durante l'assemblaggio della matrice, tutti gli elementi che rientrano nella dimensione
+
+#### _Delem/DOC_
+
+verranno raggruppati. _Delem_ rappresenta la distanza dalla superficie del modello più vicina.
+
+Come per _DOL_ , un valore di _DOC_ pari a 1.0 è in genere adeguato e consente di ottenere soluzioni con un errore del 10-20%. Se è richiesta una maggiore accuratezza, un valore di _DOC_ pari a 2.0 dovrebbe fornire un errore del 5-10%. Utilizzare un valore di 4.0 per un errore inferiore al 5%. Sebbene valori più elevati di _DOC_ comportino matrici dei coefficienti più grandi e quindi tempi di esecuzione più lunghi, ciò è necessario per ottenere una maggiore accuratezza.
+
+Una volta completata la discretizzazione, la distanza _Delem_ può essere tracciata utilizzando
+
+Plot > Miscellaneous > Delem distance to nearest element on surfaces.
+
+**Element Lumping (** **_DOE_ ) -** specifica il rapporto desiderato tra distanza e lunghezza dell'elemento. Durante l'assemblaggio della griglia, tutti gli elementi che rientrano nella dimensione
+
+_Dgrid/DOE_
+
+verranno raggruppati. _Dgrid_ rappresenta la distanza dalla griglia di punti di campo più vicina.
+
+Un valore di _DOE_ pari a 2.0 è in genere adeguato e consente di ottenere soluzioni con un errore del 10-20%. Se è richiesta una maggiore accuratezza, un valore di _DOE_ pari a 4.0 dovrebbe fornire un errore del 5-10%. Utilizzare un valore di 8.0 per un errore inferiore al 5%. Sebbene valori più elevati di _DOE_ comportino tempi di esecuzione più lunghi, ciò è necessario per ottenere una maggiore accuratezza.
+
+Una volta completata la discretizzazione, la distanza _Dgrid_ può essere tracciata sulle griglie utilizzando
+
+Plot > Miscellaneous > Delem distance to nearest element on grids.
+
+**Grid Lumping (** **_DOG_ ) -** specifica il rapporto desiderato tra distanza e lunghezza dell'elemento. Durante l'assemblaggio della griglia, tutti i punti della griglia che rientrano nella dimensione
+
+_Dgrid/DOG_
+
+verranno raggruppati. _Dgrid_ rappresenta la distanza dalla griglia di punti di campo più vicina.
+
+Un valore di _DOG_ pari a 2.0 è in genere adeguato e consente di ottenere soluzioni con un errore del 10-20%. Se è richiesta una maggiore accuratezza, un valore di _DOG_ pari a 4.0 dovrebbe fornire un errore del 5-10%. Utilizzare un valore di 8.0 per un errore inferiore al 5%. Sebbene valori più elevati di _DOG_ comportino tempi di esecuzione più lunghi, ciò è necessario per ottenere una maggiore accuratezza.
+
+Una volta completata la discretizzazione, la distanza _Dgrid_ può essere tracciata sulle griglie utilizzando
+
+Plot > Miscellaneous > Delem distance to nearest element on grids.
+
+**Aspect Ratio (** **_DOR_ ) -** specifica il rapporto di forma desiderato degli elementi. Si raccomanda un valore di _DOR_ pari a 5.0 per tutti i problemi, tranne quando l'utente desidera che gli elementi stretti vengano suddivisi in forme più uniformi.
+
+Imposta _DON_ =0.5, _DOL=DOC_ =1, _DOE=DOG_ =2 per un errore del 10-20%.
+
+Imposta _DON_ =0.5, _DOL=DOC_ =2, _DOE=DOG_ =4 per un errore del 5-10%.
+
+Imposta _DON_ =1, _DOL=DOC_ =4, _DOE=DOG_ =8 per un errore &lt; 5%.
+
+**Comments -** consente di specificare commenti da salvare con l'esecuzione.
+
+#### Riepilogo:
+
+- _STOL_ deve essere impostato pari allo 0,1% dello stato di tensione a grande distanza alla profondità di interesse. Utilizzare le stesse unità dello stato di tensione a grande distanza (ad es. MPa o psi).
+
+- _AL_ deve essere impostato pari al doppio della larghezza minima di un pilastro o di una camera di coltivazione. Utilizzare le stesse unità impiegate per specificare le coordinate (ad es. metri o piedi).
+
+- _AG_ deve essere impostato pari alla dimensione minima di interesse. Utilizzare le stesse unità impiegate per specificare le coordinate (ad es. metri o piedi).
+
+- Gli elementi vengono discretizzati con una lunghezza del lato pari al minore tra _Delem/DON_ e _Dgrid/DOL_ , in modo che non possa essere inferiore a _AL_ né superiore alla larghezza massima.
+
+- Le griglie vengono discretizzate con una spaziatura determinata da _Dgrid/DOL_ , in modo che non possa essere inferiore a _AG_ né superiore alla spaziatura massima.
+
+- Durante l'assemblaggio della matrice, tutti gli elementi che rientrano nella dimensione _Delem/DOC_ verranno raggruppati.
+
+- Durante l'assemblaggio della griglia, tutti gli elementi che rientrano nella dimensione _Dgrid/DOE_ verranno raggruppati.
+
+- Durante l'assemblaggio della griglia, tutti i punti della griglia che rientrano nella dimensione _Dgrid/DOG_ verranno raggruppati.
+
+#### Note:
+
+Per una trattazione più dettagliata della discretizzazione e del raggruppamento, fare riferimento a
+
+- Discretizzazione e raggruppamento.
+
+## 5.5.3.2 Titoli delle fasi di coltivazione
+
+Specifica un titolo descrittivo per ciascuna fase di coltivazione.
+
+![Figure from page 329](/images/page-329-img-3.png)
+
+## 5.5.3.3 Proprietà dei materiali
+
+Specifica delle proprietà dei materiali.
+
+A seconda del tipo di materiale selezionato vengono visualizzate diverse finestre di dialogo: Mohr-Coulomb, Hoek-Brown, Drucker-Prager, Backfill Hyperbolic e None.
+
+Mohr-Coulomb nei blocchi FF 3D può essere utilizzato come legge di flusso per il comportamento non lineare dei materiali in Map3D Non-Linear e Map3D Visco-Plastic. Può inoltre essere utilizzato come criterio di rottura nei blocchi FF 3D o nel materiale ospite in Map3D Fault-Slip.
+
+Hoek-Brown nei blocchi FF 3D può essere utilizzato come criterio di rottura nei blocchi FF 3D o nel materiale ospite in Map3D Fault-Slip.
+
+Drucker-Prager nei blocchi FF 3D può essere utilizzato come criterio di rottura nei blocchi FF 3D o nel materiale ospite in Map3D Fault-Slip.
+
+Fault-Gouge nei piani DD può essere utilizzato come legge di flusso nei piani DD in Map3D Fault-Slip, Map3D NonLinear o Map3D Visco-Plastic.
+
+Equilibrated-Gouge nei piani DD può essere utilizzato come legge di flusso nei piani DD in Map3D Fault-Slip, Map3D Non-Linear o Map3D Visco-Plastic.
+
+Yielding-Pillar nei piani DD può essere utilizzato come legge di flusso nei piani DD in Map3D Fault-Slip, Map3D NonLinear o Map3D Visco-Plastic.
+
+Hyperbolic-Backfill nei piani DD può essere utilizzato come legge di flusso nei piani DD in Map3D Fault-Slip, Map3D Non-Linear o Map3D Visco-Plastic.
+
+Quadratic-Backfill nei piani DD può essere utilizzato come legge di flusso nei piani DD in Map3D Fault-Slip, Map3D Non-Linear o Map3D Visco-Plastic.
+
+Softened Material nei blocchi FF 3D o nei piani DD può essere utilizzato per ammorbidire un materiale elastico al fine di simulare la plasticizzazione del terreno e i conseguenti effetti di ridistribuzione delle tensioni.
+
+Stress State specifica lo stato di tensione precedente alla coltivazione.
+
+Nelle analisi elastiche il criterio di rottura viene utilizzato solo per i calcoli del fattore di resistenza e per il tracciamento delle isolinee e non influisce sui risultati dell'analisi.
+
+Nelle analisi non lineari (blocchi FF 3D in Map3D Non-Linear, blocchi FF 3D in Map3D Visco-Plastic e piani DD in Map3D Fault-Slip) il criterio di rottura viene utilizzato come legge di flusso per controllare la plasticizzazione e le deformazioni non lineari.
+
+## 5.5.3.4 Configurazione di Map3Di
+
+Configura l'analisi Map3Di.
+
+Map3Di consente di sovrapporre al modello Map3D gli effetti di carichi di campo esterni. Per i dettagli su questa funzione fare riferimento a Map3Di.
+
+Quando si seleziona un file di carico Map3Di da utilizzare, viene richiesto di cercare un nome e una posizione del file. Se la ricerca ha esito positivo, il file viene selezionato.
+
+Il file di carico Map3Di è specificato in formato file di polilinee. Fare riferimento a Contour Plane Options per i dettagli sulla generazione di un file di carico Map3Di.
+
+Le righe di commento devono iniziare con un asterisco "*" nella colonna 1.
+
+I piani 2D sono memorizzati come una serie di polilinee triangolari o quadrilatere come segue:
+
+x1 y1 z1 3 values1 x2 y2 z2 2 values2 x3 y3 z3 2 values3 x4 y4 z4 2 values4 ...
+
+I blocchi 3D sono memorizzati come una serie di polilinee tetraedriche o esaedriche come segue:
+
+x1 y1 z1 3 values1 x2 y2 z2 2 values2 x3 y3 z3 2 values3 x4 y4 z4 2 values4 x5 y5 z5 1 values5 x6 y6 z6 1 values6
+
+x7 y7 z7 1 values7
+
+x8 y8 z8 1 values8
+
+dove **xi yi zi** rappresentano le coordinate di ciascun punto.
+
+- 3 indica che questo punto è l'inizio di una nuova polilinea.
+
+- 2 indica che questo punto fa parte della base del blocco.
+
+- 1 indica che questo punto fa parte della sommità del blocco. Questa voce è utilizzata solo per la definizione di forme di blocchi 3D.
+
+Ulteriori polilinee vengono specificate ripetendo la sequenza (cioè iniziando una nuova polilinea con il numero **3** ).
+
+Qualsiasi punto può essere ripetuto o omesso per specificare lati triangolari o tetraedri.
+
+- valuesi specifica l'intensità del carico di campo al centro o in ciascun angolo. Se è specificato solo values1 (cioè values2 … sono lasciati vuoti), tale valore viene applicato uniformemente a tutta l'entità.
+
+- Se valuesi sono specificati per tutti gli angoli, il carico di campo viene applicato secondo una distribuzione polinomiale di ordine superiore.
+
+Per i triangoli di superficie 2D si utilizza una distribuzione lineare
+
+_a_ + _b x_ + _c y_
+
+Per i quadrilateri 2D si utilizza la seguente distribuzione
+
+_a_ + _b x_ + _c y_ + _d x y_
+
+Per le forme di blocchi 3D si utilizzano quanti più termini possibile della distribuzione
+
+_a_ + _b x_ + _c y_ + _d z_ + _e x y_ + _f y z_ + _g z x_ + _h x y z_
+
+Gli effettivi effetti del carico di campo possono essere specificati in diversi modi.
+
+#### Piani 2D
+
+I piani 2D definiscono una discontinuità di spostamento con spostamento normale (chiusura) dn e spostamento di taglio (scorrimento) ds specificati, in modo che valuesi possano essere specificati come
+
+dn ds or dn ds1 ds2
+
+Se sono specificati solo dn ds, lo spostamento di taglio (scorrimento) viene applicato parallelamente alla massima tensione di taglio nel piano per il piano 2D.
+
+Se sono specificati tutti i valori dn ds1 ds2, la componente di spostamento di taglio (scorrimento) ds1 viene applicata parallelamente al primo lato (cioè il lato definito da x1 y1 z1 – x2 y2 z2). ds2 viene applicata perpendicolarmente a ds1 nella direzione del secondo lato (cioè il lato definito da x2 y2 z2 - x3 y3 z3).
+
+Lo spostamento di taglio (scorrimento) e lo spostamento normale (chiusura) sono specificati in unità di spostamento (cioè le stesse unità in cui è specificata la geometria (metri).
+
+Lo spostamento di taglio (scorrimento) e lo spostamento normale (chiusura) possono essere determinati da misure in situ o di laboratorio di taglio, chiusura e/o apertura delle fessure, oppure da un altro programma di modellazione numerica, come un simulatore di giacimento o di fratturazione idraulica. Possono anche essere stimati dai dati di monitoraggio sismico.
+
+#### Blocchi 3D
+
+I blocchi 3D definiscono una zona con deformazione e specificata, come
+
+e1 e2 e3 or exx eyy ezz exy eyz ezx
+
+Se sono specificati solo e1 e2 e3, queste deformazioni principali vengono applicate parallelamente alle tensioni principali. Le deformazioni vengono utilizzate per determinare la tensione iniziale s° utilizzando
+
+s1° = [ ( _1-_ n) e1 + n ( e2 + e3 ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] s2° = [ ( _1-_ n) e2 + n ( e3 + e1 ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] s3° = [ ( _1-_ n) e3 + n ( e1 + e2 ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ]
+
+Se sono specificati tutti i valori exx eyy ezz exy eyz ezx, queste deformazioni vengono applicate come componenti cartesiane. Le deformazioni vengono utilizzate per determinare la tensione iniziale s° utilizzando
+
+sxx°  = [ ( _1-_ n) exx + n ( eyy + ezz ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] syy° = [ ( _1-_ n) eyy + n ( ezz + exx ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] szz°  = [ ( _1-_ n) ezz + n ( exx + eyy ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] txy° = exy _E_ / ( _1+_ n) tyz° = eyz _E_ / ( _1+_ n) tzx° = ezx _E_ / ( _1+_ n)
+
+Le deformazioni sono specificate in unità di deformazione adimensionali (cioè 0.001 indica 1000 microdeformazioni).
+
+_E_ e n rappresentano rispettivamente il modulo di Young (scala dell'ammasso roccioso - deformazione) e il coefficiente di Poisson. Map3D determina automaticamente in quale materiale si trova l'angolo del blocco 3D e utilizza le proprietà del materiale corrispondente.
+
+Le deformazioni possono essere determinate da misure in situ o di laboratorio della temperatura o della pressione del fluido, oppure da un altro programma di modellazione numerica, come un codice di analisi termica. Possono anche essere stimate dai dati di monitoraggio sismico.
+
+Le deformazioni da applicare possono essere determinate dalla temperatura mediante un coefficiente di espansione _A_ , dove la variazione di temperatura o di pressione del fluido (rispetto al valore di fondo) induce le tensioni iniziali
+
+s1° **=** s2° **=** s3° = _A_ D _T_
+
+Per i problemi di flusso di fluido il coefficiente di espansione _A_ deve essere impostato a uno (positivo) per i mezzi saturi. Per i problemi termici il coefficiente di espansione deve essere specificato come quantità negativa data da
+
+_A_ = a _E /(1-2_ n _)_
+
+dove a rappresenta il coefficiente di dilatazione termica (cioè l'espansività lineare).
+
+#### Note
+
+Questa funzione deve essere configurata prima di eseguire l'analisi BEM di Map3D
+
+Analysis > BEM Analysis.
+
+CAD > Properties > Map3Di Setup > View consente di visualizzare i dati Map3Di.
+
+## 5.5.3.5 Informazioni sul modello
+
+Visualizza il conteggio corrente dei seguenti parametri del modello:
+
+- numero di superfici utilizzate per definire la geometria,
+
+- numero di coordinate utilizzate per definire le superfici,
+
+- numero di fasi di coltivazione.
+
+I seguenti parametri vengono visualizzati solo dopo il completamento dell'analisi di discretizzazione (Analysis > Discretization):
+
+- numero di elementi al contorno,
+
+- numero di nodi al contorno (utilizzati solo per elementi di ordine superiore (Analysis > Options > Linear),
+
+- numero di punti di campo sulle griglie definite dall'utente.

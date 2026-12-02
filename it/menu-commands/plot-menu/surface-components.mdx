@@ -1,0 +1,749 @@
+---
+title: "Componenti di superficie"
+---
+
+## 5.3.7.1 Isolinee di superficie disattivate
+
+Disattiva le isolinee.
+
+Questa componente è accessibile dalla barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 295](/images/page-295-img-6.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Surface Components.
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+## 5.3.7.2 Serr Errore di tensione
+
+Traccia le isolinee dell'errore di tensione superficiale.
+
+Queste componenti sono accessibili dalla barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 295](/images/page-295-img-14.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Surface Components.
+
+![Figure from page 295](/images/page-295-img-18.png)
+
+Durante la soluzione della matrice, Map3D tenta di risolvere progressivamente le equazioni simultanee salvate nella matrice dei coefficienti, insieme a qualsiasi altra equazione che descriva le zone di materiale alternative, lo scorrimento delle faglie, lo scorrimento viscoso, ecc. Il solutore iterativo opera determinando l'errore nella soluzione corrente di ciascuna equazione
+
+simultanea (l'errore di tensione superficiale) e riducendo poi tali errori mediante un processo di approssimazioni successive.
+
+Stress Error traccia le isolinee dell'errore di tensione corrente su tutte le superfici.
+
+Maximum Stress Error traccia le isolinee delle posizioni in cui si verificano gli errori di tensione massimi.
+
+Si assume che sia stata ottenuta una soluzione convergente quando l'errore massimo di tensione superficiale e l'errore massimo del criterio di rottura scendono al di sotto della tolleranza di tensione STOL specificata dall'utente
+
+Analysis > CParams
+
+#### Argomenti correlati:
+
+Plot > Surface Components > Ferr - Failure Error
+
+Finestra di dialogo Analysis
+
+## 5.3.7.3 Ferr Errore di rottura
+
+Traccia le isolinee dell'errore del criterio di rottura superficiale.
+
+Questa componente è accessibile dalla barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 295](/images/page-295-img-14.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Surface Components.
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+Durante la soluzione della matrice, Map3D tenta di risolvere progressivamente le equazioni simultanee salvate nella matrice dei coefficienti, insieme a qualsiasi altra equazione che descriva le zone di materiale alternative, lo scorrimento delle faglie, lo scorrimento viscoso, ecc. Il solutore iterativo opera determinando l'errore nella soluzione corrente di ciascuna equazione simultanea (l'errore di tensione superficiale) e riducendo poi tali errori mediante un processo di approssimazioni successive.
+
+Si assume che sia stata ottenuta una soluzione convergente quando l'errore massimo di tensione superficiale e l'errore massimo del criterio di rottura scendono al di sotto della tolleranza di tensione STOL specificata dall'utente
+
+Analysis > CParams
+
+L'errore del criterio di rottura viene utilizzato solo per le analisi non lineari con scorrimento viscoso (comprese le analisi di scorrimento di faglia e di non linearità tridimensionale del materiale). Questo parametro dovrebbe essere sempre prossimo a zero, a meno che non sia stata specificata una certa viscosità e il problema diventi non lineare. In quest'ultimo caso, lo scorrimento viscoso può consentire stati di tensione superiori al criterio di rottura, indicando così una mancanza di equilibrio statico.
+
+#### Argomenti correlati:
+
+Plot > Surface Components > Serr - Stress Error
+
+Analysis > Options > Creep Finestra di dialogo Analysis
+
+## 5.3.7.4 Tensione di taglio
+
+Traccia le isolinee della tensione di taglio massima nel piano della superficie. Questa componente è accessibile dalla barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 295](/images/page-295-img-14.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Surface Components.
+
+![Figure from page 295](/images/page-295-img-18.png)
+
+Nell'analisi elastica, la tensione di taglio massima nel piano viene normalmente utilizzata insieme alla tensione normale nel piano e al criterio di resistenza di Mohr-Coulomb per stimare l'entità dello scorrimento dovuto al sovraccarico tensionale, su una faglia, un sistema di giunti o un piano di stratificazione.
+
+Al contrario, nell'analisi non lineare la tensione di taglio massima nel piano non può mai superare la resistenza, a meno che non venga utilizzato un certo scorrimento viscoso. In quest'ultimo caso, lo scorrimento viscoso può consentire stati di tensione superiori al criterio di rottura, indicando così una mancanza di equilibrio statico. Pertanto, per l'analisi non lineare si considera normalmente in modo diretto l'entità dello scorrimento prevista dal modello
+
+Mohr-Coulomb nei piani DD
+
+Fault-Gouge nei piani DD
+
+Backfill-Hyperbolic nei piani DD
+
+L'intervallo delle isolinee viene impostato mediante
+
+Plot > Range
+
+Se lo si desidera, questa componente può essere aggiunta alla barra degli strumenti delle isolinee
+
+Tools > Configure Contouring Toolbar
+
+#### Argomenti correlati:
+
+Plot > Surface Components > Sn Normal Stress Plot > Surface Components > dTs - Excess Shear Stress Plot > Surface Components > dEs - Incremental Shear Strain Plot > Surface Components > Es - Shear Strain Plot > Surface Components > ds - Shear Displacement (Ride)
+
+## 5.3.7.5 Tensione normale
+
+Traccia le isolinee della tensione normale alla superficie.
+
+Questa componente è accessibile dalla barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 295](/images/page-295-img-14.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Surface Components.
+
+![Figure from page 295](/images/page-295-img-18.png)
+
+Nell'analisi elastica, la tensione di taglio massima nel piano viene normalmente utilizzata insieme alla tensione normale nel piano e al criterio di resistenza di Mohr-Coulomb per stimare l'entità dello scorrimento dovuto al sovraccarico tensionale, su una faglia, un sistema di giunti o un piano di stratificazione.
+
+Al contrario, nell'analisi non lineare la tensione di taglio massima nel piano non può mai superare la resistenza, a meno che non venga utilizzato un certo scorrimento viscoso. In quest'ultimo caso, lo scorrimento viscoso può consentire stati di tensione superiori al criterio di rottura, indicando così una mancanza di equilibrio statico. Pertanto, per l'analisi non lineare si considera normalmente in modo diretto l'entità dello scorrimento prevista dal modello
+
+Mohr-Coulomb nei piani DD
+
+Fault-Gouge nei piani DD
+
+Backfill-Hyperbolic nei piani DD
+
+L'intervallo delle isolinee viene impostato mediante
+
+Plot > Range
+
+Se lo si desidera, questa componente può essere aggiunta alla barra degli strumenti delle isolinee
+
+Tools > Configure Contouring Toolbar
+
+#### Argomenti correlati:
+
+Plot > Surface Components > Ts Shear Stress
+
+Plot > Surface Components > dTs - Excess Shear Stress
+
+Plot > Surface Components > dEs - Incremental Shear Strain
+
+Plot > Surface Components > Es - Shear Strain
+
+Plot > Surface Components > ds - Shear Displacement (Ride)
+
+## 5.3.7.6 Tensione tangenziale massima
+
+Traccia le isolinee delle tensioni tangenziali alla superficie. Queste componenti sono accessibili dalla barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 295](/images/page-295-img-14.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Surface Components.
+
+![Figure from page 295](/images/page-295-img-18.png)
+
+Nelle analisi elastiche le tensioni tangenziali non vengono calcolate se non richiesto. Ciò perché non sono necessarie per il processo di soluzione e richiedono un tempo di analisi aggiuntivo. Il calcolo viene richiesto selezionando Analysis > Options > Calculate Tangential Stress Components.
+
+Questi valori vengono calcolati per impostazione predefinita durante l'analisi plastica.
+
+Nell'analisi elastica la tensione tangenziale massima viene spesso indicata come tensione sulla fibra estrema. È utile per individuare le posizioni in cui le tensioni superano la resistenza a compressione non confinata o la resistenza a trazione dell'ammasso roccioso.
+
+L'intervallo delle isolinee viene impostato mediante
+
+#### Plot > Range
+
+Se lo si desidera, questa componente può essere aggiunta alla barra degli strumenti delle isolinee
+
+Tools > Configure Contouring Toolbar
+
+## 5.3.7.8 Deformazione di taglio
+
+Traccia le isolinee della deformazione di taglio che si verifica nel materiale di riempimento degli elementi DD. Questa componente è accessibile dalla barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 295](/images/page-295-img-6.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Surface Components.
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+La deformazione di taglio viene determinata dividendo lo spostamento di taglio (ride) per lo spessore del DDplane.
+
+CAD > Edit > Entity Properties > DDplane Thickess
+
+Si noti che esistono tre componenti della deformazione di cui è possibile tracciare le isolinee:
+
+Plot > Surface Components > Value > Elastic Plot > Surface Components > Value > Plastic Plot > Surface Components > Value > Total
+
+Esistono inoltre due modi diversi di presentare la deformazione:
+
+Plot > Strain > Value > Induced Strain Plot > Strain > Value > Absolute Strain
+
+Si noti che si tratta del livello attuale di deformazione di taglio che agisce sulle superfici DD.
+
+Poiché lo spostamento può cambiare direzione e persino invertirsi durante lo scorrimento, la deformazione di taglio totale accumulata può assumere valori diversi.
+
+L'intervallo delle isolinee viene impostato mediante
+
+Plot > Range
+
+Se lo si desidera, questa componente può essere aggiunta alla barra degli strumenti delle isolinee
+
+Tools > Configure Contouring Toolbar
+
+#### Argomenti correlati:
+
+Plot > Surface Components > dEs - Incremental Shear Strain
+
+Plot > Surface Components > ds - Shear Displacement (Ride)
+
+## 5.3.7.10 Deformazione normale
+
+Traccia le isolinee della deformazione normale che si verifica nel materiale di riempimento degli elementi DD. Questa componente è accessibile dalla barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 295](/images/page-295-img-14.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Surface Components.
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+La deformazione normale viene determinata dividendo lo spostamento normale (chiusura) per lo spessore del DDplane
+
+#### CAD > Edit > Entity Properties > DDplane Thickess
+
+Si noti che esistono tre componenti della deformazione di cui è possibile tracciare le isolinee:
+
+Plot > Surface Components > Value > Elastic Plot > Surface Components > Value > Plastic Plot > Surface Components > Value > Total
+
+L'intervallo delle isolinee viene impostato mediante
+
+#### Plot > Range
+
+Se lo si desidera, questa componente può essere aggiunta alla barra degli strumenti delle isolinee
+
+Tools > Configure Contouring Toolbar
+
+#### Argomenti correlati:
+
+Plot > Surface Components > dn - Normal Displacement (Closure)
+
+## 5.3.7.11 Spostamento di taglio (Ride)
+
+Traccia le isolinee dello spostamento di taglio (ride) che si verifica sugli elementi DD. Questa componente è accessibile dalla barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 295](/images/page-295-img-6.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Surface Components.
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+Si noti che esistono tre componenti dello spostamento di taglio di cui è possibile tracciare le isolinee:
+
+Plot > Surface Components > Value > Elastic Plot > Surface Components > Value > Plastic Plot > Surface Components > Value > Total
+
+Esistono inoltre due modi diversi di presentare lo spostamento:
+
+Plot > Strain > Value > Induced Strain Plot > Strain > Value > Absolute Strain
+
+L'intervallo delle isolinee viene impostato mediante
+
+Plot > Range
+
+Se lo si desidera, questa componente può essere aggiunta alla barra degli strumenti delle isolinee
+
+Tools > Configure Contouring Toolbar
+
+#### Argomenti correlati:
+
+Plot > Surface Components > dEs - Incremental Shear Strain Plot > Surface Components > Es - Shear Strain
+
+## 5.3.7.12 Spostamento normale (chiusura)
+
+Traccia le isolinee della chiusura, ovvero dello spostamento normale, che si verifica sugli elementi DD. Questa componente è accessibile dalla barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 295](/images/page-295-img-6.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Surface Components.
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+Si noti che esistono tre componenti della chiusura di cui è possibile tracciare le isolinee:
+
+Plot > Surface Components > Value > Elastic Plot > Surface Components > Value > Plastic Plot > Surface Components > Value > Total
+
+L'intervallo delle isolinee viene impostato mediante
+
+Plot > Range
+
+Se lo si desidera, questa componente può essere aggiunta alla barra degli strumenti delle isolinee
+
+Tools > Configure Contouring Toolbar
+
+#### Argomenti correlati:
+
+Plot > Surface Components > ds - Shear Displacement (Ride)
+
+## 5.3.7.13 ERR
+
+Calcola la velocità di rilascio di energia.
+
+Questa componente è accessibile dalla barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 295](/images/page-295-img-14.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Surface Components.
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+Questa routine consente all'utente di calcolare la velocità di rilascio di energia ( _ERR_ ) davanti al fronte di uno scavo. È disponibile un metodo alternativo con cui _ERR_ può essere calcolato in qualsiasi posizione desiderata Analysis > Options > LERD/LSS
+
+#### Formulazione all'apice della fessura
+
+Si consideri una fessura piana in un mezzo elastico omogeneo infinito. È noto che in prossimità dell'apice della fessura l'apertura d presenta una risposta Ö _r_ vicino al fronte
+
+e la tensione s presenta una risposta 1/Ö _r_
+
+dove _r_ rappresenta la distanza dall'apice della fessura.
+
+L'energia totale rilasciata può essere determinata per un piccolo incremento di avanzamento del fronte a sovrapponendo lo spostamento normale (chiusura) con la tensione sulla regione a. Ciò richiede di traslare il sistema di coordinate per d della distanza a, ottenendo
+
+L'energia totale rilasciata può quindi essere calcolata da (l'integrale è esteso da 0 a a)
+
+- _W_ = ½ ò s d _dr_
+
+[4] = ½ _p_ d _p_ s ò Ö(a- _r_ )/Ö _r dr_ = ¼ p a _p_ d _p_ s
+
+La velocità di rilascio di energia può ora essere determinata derivando rispetto ad a, ottenendo
+
+Questa espressione si basa unicamente sull'ipotesi che d presenti una risposta Ö _r_ vicino al fronte e che s presenti una risposta 1/Ö _r_ vicino al fronte. Non è stata formulata alcuna ipotesi sulla geometria. Non è richiesto che _p_ d sia legato in alcun modo a _p_ s. Si noti che queste ipotesi sono valide solo in un mezzo elastico omogeneo infinito. In prossimità di interfacce bi-materiale o di altre superfici di scavo tali ipotesi non sono più valide.
+
+#### Soluzione analitica per una fessura piana
+
+Si consideri una fessura piana di larghezza 2 _c_ e lunghezza pari a otto volte la larghezza.
+
+![Figure from page 305](/images/page-305-img-3.png)
+
+Per una tale forma, l'apertura (spostamento normale o chiusura) può essere determinata analiticamente (nella sezione centrale) come
+
+#### d = 4(1-n²)/ _E p_ Ö( _c_ ²- _x_ ²) [6]
+
+dove _E_ e n rappresentano rispettivamente il modulo di Young (alla scala dell'ammasso roccioso, di deformazione) e il coefficiente di Poisson, e _p_ rappresenta lo stato di tensione omogeneo pre-estrazione. Anche la tensione davanti all'apice della fessura può essere determinata analiticamente come
+
+Il lavoro compiuto nel deformare le superfici della fessura equivale all'energia totale rilasciata e può essere determinato come segue (l'integrale è esteso da - _c_ a + _c_ )
+
+- _W_ = ½ ò _p_ d _dx_
+
+[8] = 2p (1-n²) _p_ ²/ _E_ ò Ö( _c_ ²- _x_ ²) _dx_
+
+- = p (1-n²) _p_ ² _c_ ²/ _E_
+
+All'aumentare della lunghezza della fessura, il rilascio di energia per unità di lunghezza di estensione della fessura può essere determinato per derivazione come
+
+Per l'estensione di una sola estremità della fessura, la velocità di rilascio di energia è pari alla metà di questo valore
+
+_ERR_ = p (1-n²) _p_ ² _c_ / _E_ [10]
+
+#### Confronto con la soluzione per fessura piana
+
+Se ora si confronta la geometria della fessura piana con la formulazione all'apice della fessura, si può osservare che per la fessura piana (confrontando le equazioni [1] e [2] con [6] e [7])
+
+_p_ d = 4(1-n²)/ _E p_ Ö(2 _c_ ) [11] _p_ s = _p_ Ö(c/2) [12]
+
+Dall'osservazione di queste equazioni si nota che, nel caso di una geometria a fessura piana, questi due parametri possono essere messi in relazione mediante
+
+_p_ d = 8(1-n²)/ _E p_ s [13]
+
+Sostituendo questi valori nell'equazione [5] per _ERR_ si ottiene
+
+_ERR_ = p (1-n²) _p_ ² _c_ / _E_ [14]
+
+lo stesso risultato ottenuto per la fessura piana (equazione [10]).
+
+È possibile effettuare diverse sostituzioni per _p_ d e _p_ s per determinare
+
+_ERR_ = 2p (1-n²) p _p_ s²/ _E_ [15] and _ERR_ = 1/32 p _p_ d² _E_ /(1-n²) [16]
+
+Quest'ultima equazione è la stessa espressione ricavata da Ryder e Jager (la loro equazione [11], p. 236, Rock Mechanics for Tabular Hard Rock Mines, 2002). Gli autori affermano che questa equazione viene utilizzata per calcolare _ERR_ in MINSIM. Apparentemente viene implementata anche una qualche forma di correzione di bordo a (Ryder e Napier, Numerical Methods in Geomechanics, Nagoya, 1985), ma i dettagli su come ciò avvenga esattamente non sono chiari.
+
+#### Calcolo di _ERR_ in Map3D
+
+Sia _p_ d sia _p_ s possono essere determinati mediante modellazione numerica.
+
+![Figure from page 307](/images/page-307-img-1.png)
+
+Ad esempio, dato lo spostamento normale (chiusura) dm determinato alla distanza _a_ dietro il fronte in avanzamento, _p_ d può essere determinato utilizzando l'equazione [1] come
+
+Analogamente, data la tensione sm alla distanza _b_ davanti al fronte in avanzamento, _p_ s può essere determinato utilizzando l'equazione [2] come
+
+Si noti che non vi è alcun motivo per cui _a_ debba essere uguale a _b_ e, di conseguenza, non è richiesta una dimensione uniforme degli elementi al contorno.
+
+Una volta determinati _p_ d e/o _p_ s, _ERR_ si calcola facilmente dall'equazione [5], [15] o [16].
+
+Studi dettagliati delle distribuzioni di tensione e di spostamento in prossimità dell'apice della fessura mostrano che, per elementi DD costanti, sia l'apertura sia la tensione risultano costantemente sovrastimate. Fortunatamente il grado di sovrastima è strettamente legato alla dimensione dell'elemento e si osserva che, moltiplicando _a_ per 3/2 e _b_ per 2/3, si ottengono risultati molto più accurati. Con queste sostituzioni, e utilizzando le equazioni [17] e [18], _ERR_ può essere determinato da
+
+- _ERR_ = 1/6 p dm sm Ö(2/3 _b)_ / Ö(3/2 _a)_
+
+- = 1/6 p dm sm Ö( _b_ / _a)_ [19]
+
+Questa equazione viene utilizzata per calcolare _ERR_ in Map3D.
+
+#### Un esempio
+
+Con _E_ pari a 60000 MPa, n pari a 0.25, _p_ pari a 100 MPa e _c_ pari a 100 m, si calcolano i valori teorici di _p_ s pari a 707.11, _p_ d pari a 0.088388 e 49.1 MN/m per _ERR_
+
+Questo può essere modellato in Map3D utilizzando elementi uniformi di larghezza _w_ , ottenendo i seguenti risultati:
+
+|_w_(m)|_b_=_a_(m)|sm (MPa)|dm (m)|_ERR _(MN/m)|errore|
+|---|---|---|---|---|---|
+|50|25|197.567|0.5209|53.9|+9.8%|
+|25|12.5|262.669|0.3754|51.6|+5.2%|
+|12.5|6.25|358.943|0.2679|50.3|+2.5%|
+|10|5|398.56|0.2402|50.1|+2.1%|
+|6.25|3.125|498.323|0.1903|49.6|+1.0%|
+|5|2.5|554.58|0.1705|49.5|+0.9%|
+|3.125|1.5625|697.764|0.1349|49.3|+0.4%|
+
+Si noti che la tensione sm e lo spostamento normale (chiusura) dm sono determinati al centro degli elementi. Poiché sono state utilizzate larghezze uniformi degli elementi, _a_ è uguale a _b_ ed è uguale a ½ _w_
+
+## 5.3.7.14 SF-D Resistenza/tensione
+
+Traccia le isolinee del rapporto resistenza/tensione sugli elementi DD. Questa componente è accessibile dalla barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 295](/images/page-295-img-6.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Surface Components.
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+Nell'analisi elastica, la tensione di taglio massima nel piano viene normalmente utilizzata insieme alla tensione normale nel piano e al criterio di resistenza di Mohr-Coulomb per stimare l'entità dello scorrimento dovuto al sovraccarico tensionale, su una faglia, un sistema di giunti o un piano di stratificazione.
+
+Al contrario, nell'analisi non lineare la tensione di taglio massima nel piano non può mai superare la resistenza, a meno che non venga utilizzato un certo scorrimento viscoso. In quest'ultimo caso, lo scorrimento viscoso può consentire stati di tensione superiori al criterio di rottura, indicando così una mancanza di equilibrio statico. Pertanto, per l'analisi non lineare si considera normalmente in modo diretto l'entità dello scorrimento prevista dal modello
+
+Mohr-Coulomb nei piani DD
+
+Fault-Gouge nei piani DD
+
+Backfill-Hyperbolic nei piani DD
+
+#### Mohr-Coulomb
+
+![Figure from page 309](/images/page-309-img-7.png)
+
+Strength/Stress   può essere determinato come  [ Cohesion + (sn-p) tan(j) ] / ts
+
+dTs   Excess Shear Stress  può essere determinato come Dts = ts - [ Cohesion + (sn-p) tan(j) ]
+
+Se la pressione del fluido è specificata come parte dello stato di tensione (Stress State), viene utilizzata la tensione normale efficace (sn-p), dove p è la pressione del fluido.
+
+L'intervallo delle isolinee viene impostato mediante
+
+Plot > Range
+
+Se lo si desidera, questa componente può essere aggiunta alla barra degli strumenti delle isolinee
+
+Tools > Configure Contouring Toolbar
+
+#### Argomenti correlati:
+
+Plot > Surface Components > dTs - Excess Shear Stress
+
+## 5.3.7.15 Tensione di taglio in eccesso
+
+Traccia le isolinee della tensione in eccesso Dts sugli elementi DD.
+
+Questa componente è accessibile dalla barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 295](/images/page-295-img-6.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Surface Components.
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+Questa funzione viene utilizzata solo nelle analisi non lineari (blocchi FF 3D in Map3D Non-Linear e piani DD in Map3D Fault-Slip). Per i dettagli fare riferimento a
+
+CAD > Properties > Material Properties
+
+A ogni passo di scorrimento viscoso, lo stato di tensione su tutti gli elementi in snervamento (elementi in cui la tensione supera la resistenza) viene calcolato come la resistenza più la resistenza allo scorrimento viscoso. Ciò limita l'entità dell'incremento di scorrimento viscoso plastico Deplastic su ciascun elemento in snervamento
+
+- ts = Strength + _C_ Deplastic /D _t_
+
+- _C_ = _G_ D _t_
+
+dove la resistenza allo scorrimento viscoso è determinata come il coefficiente di scorrimento viscoso _C_ moltiplicato per la velocità di deformazione plastica. Si noti che l'utente deve scegliere sia il coefficiente di scorrimento viscoso _C_ sia l'ampiezza del passo temporale D _t_ , quindi specificarne il quoziente come modulo viscoso _G_ . Il contributo alla tensione ts dovuto all'incremento di scorrimento viscoso è la tensione in eccesso data da
+
+Dts   = _C_ Deplastic /D _t_
+
+La deformazione plastica accumulata eplastic è determinata come la somma degli incrementi di scorrimento viscoso plastico Deplastic per tutti i passi di scorrimento viscoso.
+
+#### Argomenti correlati:
+
+Plot > Surface Components > dEs - Incremental Shear Strain Plot > Surface Components > Ts - Shear Stress Plot > Surface Components > Es - Shear Strain
+
+Analysis > Options > Creep
+
+## 5.3.7.16 Deformazione di taglio incrementale
+
+Traccia le isolinee dell'incremento di scorrimento viscoso plastico Deplastic sugli elementi DD.
+
+Questa componente è accessibile dalla barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 295](/images/page-295-img-6.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Surface Components.
+
+![Figure from page 295](/images/page-295-img-10.png)
+
+Questa funzione viene utilizzata solo nelle analisi non lineari (blocchi FF 3D in Map3D Non-Linear e piani DD in Map3D Fault-Slip). Per i dettagli fare riferimento a
+
+CAD > Properties > Material Properties
+
+A ogni passo di scorrimento viscoso, lo stato di tensione su tutti gli elementi in snervamento (elementi in cui la tensione supera la resistenza) viene calcolato come la resistenza più la resistenza allo scorrimento viscoso. Ciò limita l'entità dell'incremento di scorrimento viscoso plastico Deplastic su ciascun elemento in snervamento
+
+- ts = Strength + _C_ Deplastic /D _t_
+
+- _C_ = _G_ D _t_
+
+dove la resistenza allo scorrimento viscoso è determinata come il coefficiente di scorrimento viscoso _C_ moltiplicato per la velocità di deformazione plastica. Si noti che l'utente deve scegliere sia il coefficiente di scorrimento viscoso _C_ sia l'ampiezza del passo temporale D _t_ , quindi specificarne il quoziente come modulo viscoso _G_ . Il contributo alla tensione ts dovuto all'incremento di scorrimento viscoso è la tensione in eccesso data da
+
+Dts   = _C_ Deplastic /D _t_
+
+La deformazione plastica accumulata eplastic è determinata come la somma degli incrementi di scorrimento viscoso plastico Deplastic per tutti i passi di scorrimento viscoso.
+
+Si noti che, poiché l'utente deve scegliere l'ampiezza del passo temporale D _t_ per definire il modulo viscoso _G_ , la velocità di deformazione di taglio si ricava facilmente dalla deformazione di taglio incrementale Deplastic, semplicemente dividendo per l'ampiezza del passo temporale.
+
+#### Argomenti correlati:
+
+Plot > Surface Components > dTs - Excess Shear Stress
+
+Plot > Surface Components > Ts - Shear Stress
+
+Plot > Surface Components > Es - Shear Strain
+
+Analysis > Options > Creep
+
+## 5.3.7.17 Tensione/velocità di deformazione
+
+Traccia le isolinee della tensione in eccesso divisa per l'incremento di scorrimento viscoso plastico Dts / Deplastic sugli elementi DD. Questa componente è accessibile dalla barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 295](/images/page-295-img-14.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Surface Components.
+
+![Figure from page 295](/images/page-295-img-18.png)
+
+Questa funzione viene utilizzata solo nelle analisi non lineari (blocchi FF 3D in Map3D Non-Linear e piani DD in Map3D Fault-Slip). Per i dettagli fare riferimento a
+
+#### CAD > Properties > Material Properties
+
+A ogni passo di scorrimento viscoso, lo stato di tensione su tutti gli elementi in snervamento (elementi in cui la tensione supera la resistenza) viene calcolato come la resistenza più la resistenza allo scorrimento viscoso. Ciò limita l'entità dell'incremento di scorrimento viscoso plastico Deplastic su ciascun elemento in snervamento
+
+- ts = Strength + _C_ Deplastic /D _t_
+
+- _C_ = _G_ D _t_
+
+dove la resistenza allo scorrimento viscoso è determinata come il coefficiente di scorrimento viscoso _C_ moltiplicato per la velocità di deformazione plastica. Si noti che l'utente deve scegliere sia il coefficiente di scorrimento viscoso _C_ sia l'ampiezza del passo temporale D _t_ , quindi specificarne il quoziente come modulo viscoso _G_ . Il contributo alla tensione ts dovuto all'incremento di scorrimento viscoso è la tensione in eccesso data da
+
+Dts   = _C_ Deplastic /D _t_
+
+La deformazione plastica accumulata eplastic è determinata come la somma degli incrementi di scorrimento viscoso plastico Deplastic per tutti i passi di scorrimento viscoso.
+
+#### Argomenti correlati:
+
+Plot > Surface Components > dTs - Excess Shear Stress Plot > Surface Components > dEs - Incremental Shear Strain Plot > Surface Components > Ts - Shear Stress Plot > Surface Components > Es - Shear Strain
+
+#### Analysis > Options > Creep
+
+## 5.3.7.18 Coesione
+
+Traccia le isolinee della coesione e dell'angolo di attrito del materiale di gouge. Queste componenti sono accessibili dalla barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 295](/images/page-295-img-14.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Surface Components.
+
+![Figure from page 295](/images/page-295-img-18.png)
+
+Ciò è di particolare interesse quando si utilizza il tipo di materiale Equilibrated-Gouge, poiché la coesione e l'angolo di attrito possono variare da punto a punto.
+
+## 5.3.7.20 Temperatura/carico idraulico
+
+Traccia le isolinee della temperatura o del carico idraulico.
+
+Map3D Thermal-Fluid Flow può essere utilizzato per risolvere simultaneamente il flusso termico/di fluido in regime stazionario accoppiato all'analisi delle tensioni. Il programma è progettato in modo che l'utente debba specificare solo le condizioni al contorno di temperatura/carico idraulico; il problema accoppiato di tensioni e flusso termico/di fluido viene quindi risolto simultaneamente. Questa funzione è utile per la simulazione degli effetti di riscaldamento o raffreddamento e della risposta drenata o non drenata dei terreni.
+
+Per maggiori dettagli fare riferimento a
+
+#### Coefficiente di espansione e conducibilità
+
+L'intervallo delle isolinee viene impostato mediante
+
+#### Plot > Range
+
+Se lo si desidera, questa componente può essere aggiunta alla barra degli strumenti delle isolinee
+
+Tools > Configure Contouring Toolbar
+
+## 5.3.7.21 Flusso normale
+
+Traccia le isolinee della portata normale alla superficie.
+
+Map3D Thermal-Fluid Flow può essere utilizzato per risolvere simultaneamente il flusso termico/di fluido in regime stazionario accoppiato all'analisi delle tensioni. Il programma è progettato in modo che l'utente debba specificare solo le condizioni al contorno di temperatura/carico idraulico; il problema accoppiato di tensioni e flusso termico/di fluido viene quindi risolto simultaneamente. Questa funzione è utile per la simulazione degli effetti di riscaldamento o raffreddamento e della risposta drenata o non drenata dei terreni.
+
+Per maggiori dettagli fare riferimento a
+
+Coefficiente di espansione e conducibilità
+
+L'intervallo delle isolinee viene impostato mediante
+
+Plot > Range
+
+Se lo si desidera, questa componente può essere aggiunta alla barra degli strumenti delle isolinee
+
+Tools > Configure Contouring Toolbar
+
+## 5.3.7.22 Valore
+
+5.3.7.22.1  Deformazione elastica
+
+Seleziona la componente di deformazione elastica, plastica o totale. Queste componenti sono accessibili dalla barra degli strumenti Strain Components, come segue:
+
+![Figure from page 226](/images/page-226-img-12.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Stress Components.
+
+È possibile aggiungere questo pulsante alla barra degli strumenti Contours mediante il pulsante di configurazione.
+
+![Figure from page 227](/images/page-227-img-4.png)
+
+Per i dettagli, fare riferimento a
+
+Mohr-Coulomb nei blocchi 3D FF.
+
+### 5.3.7.22.4 Deformazione assoluta
+
+Traccia la componente di deformazione indotta o assoluta.
+
+Questa componente è accessibile dalla barra degli strumenti Strain Components, come segue:
+
+![Figure from page 226](/images/page-226-img-12.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Stress Components.
+
+È possibile aggiungere questo pulsante alla barra degli strumenti Contours mediante il pulsante di configurazione.
+
+![Figure from page 227](/images/page-227-img-4.png)
+
+La deformazione indotta è la deformazione senza il contributo della deformazione pre-estrazione. Rappresenta la variazione di deformazione rispetto alla condizione pre-estrazione.
+
+La deformazione assoluta è la deformazione che comprende il contributo della deformazione pre-estrazione.
+
+Vedere anche:
+
+Plot > Stress > Value > Induced Strain Plot > Stress > Value > Absolute Strain
+
+### 5.3.7.22.6 Tensione indotta
+
+Traccia la componente di tensione indotta o assoluta. Queste componenti sono accessibili dalla barra degli strumenti Stress Components, come segue:
+
+![Figure from page 214](/images/page-214-img-14.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Stress Components.
+
+![Figure from page 214](/images/page-214-img-18.png)
+
+La tensione indotta è la tensione senza il contributo della tensione pre-estrazione. Rappresenta la variazione di tensione rispetto alla condizione pre-estrazione.
+
+La tensione assoluta è la tensione che comprende il contributo della tensione pre-estrazione.
+
+Vedere anche:
+
+Plot > Strain > Value > Induced Strain
+
+Plot > Strain > Value > Absolute Strain

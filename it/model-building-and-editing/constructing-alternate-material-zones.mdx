@@ -1,0 +1,43 @@
+---
+title: "Creazione di zone di materiale alternativo"
+---
+
+I modelli che utilizzano più materiali vengono costruiti secondo principi simili a quelli dei normali modelli di tipo scavo. Invece di definire l'interno di un blocco come scavato (ovvero codice materiale zero), si specifica semplicemente il numero del materiale che esiste all'interno del blocco.
+
+Per impostazione predefinita, il materiale ospite è il materiale numero 1. Qualsiasi regione che abbia un insieme diverso di proprietà (tensione iniziale, risposta elastica o resistenza) deve essere definita esattamente come si definirebbe uno scavo, utilizzando elementi al contorno di tipo a forza fittizia. Invece di assegnare a questi blocchi un codice materiale zero (per indicare tensioni superficiali nulle) o negativo (per indicare uno stato di tensione specificato), si assegna semplicemente un codice materiale positivo che indica le proprietà da associare a ciascun gruppo di blocchi.
+
+Si ricordi che le forme di scavo complesse si costruiscono combinando più blocchi con lo stesso numero di blocco per formare la forma desiderata. Allo stesso modo, regioni distinte, ciascuna con un diverso insieme di proprietà del materiale, si formano costruendo la forma desiderata con numerosi blocchi che hanno lo stesso numero di blocco.
+
+Un aspetto importante è che si devono utilizzare il minor numero possibile di numeri di blocco, poiché tutte le superfici tra gruppi di blocchi con numeri di blocco diversi vengono mantenute nel database.
+
+Esistono due metodi per definire le regioni a cui assegnare il numero di materiale 2 o superiore (ovvero un numero di materiale diverso da quello del materiale ospite).
+
+![Figure from page 47](/images/page-47-img-4.png)
+
+Nel primo metodo, le regioni con numeri di materiale diversi vengono costruite con blocchi che appaiono esattamente come gli scavi.
+
+Questa tecnica è utile per definire dettagli come, ad esempio, zone a modulo ridotto lungo il perimetro degli scavi. È anche il metodo migliore per definire elementi isolati come dicchi rigidi o pilastri danneggiati dalle esplosioni.
+
+![Figure from page 47](/images/page-47-img-7.png)
+
+Il secondo metodo di definizione delle regioni è un approccio più globale, in cui un intero sistema di scavi (o una sua parte) viene racchiuso in un insieme di blocchi che definiscono, ad esempio, la zona mineralizzata. È consentito racchiudere un inviluppo con un altro (come gli strati di una cipolla) e sovrapporre gli inviluppi. Le gallerie, ad esempio, possono sporgere dalla zona mineralizzata nell'ammasso roccioso ospite. Map3D costruisce le intersezioni necessarie.
+
+Questi due metodi possono essere utilizzati contemporaneamente. È consentito utilizzare blocchi che definiscono una regione globale con il secondo metodo. Questi blocchi possono racchiudere completamente o solo parzialmente altri scavi definiti con il primo metodo.
+
+![Figure from page 48](/images/page-48-img-2.png)
+
+L'unica considerazione da osservare rigorosamente nella definizione di più zone di materiale è la convenzione secondo cui i numeri di materiale più alti hanno priorità su quelli più bassi. Questa convenzione è stata adottata per superare l'ambiguità che si presenta considerando l'intersezione di due elementi diversi, come una faglia con un dicco. Quando una faglia e un dicco si intersecano, non è chiaro se si debba supporre che la faglia prosegua attraverso il dicco o viceversa. Un altro esempio è il caso in cui un dicco interseca una zona mineralizzata. Si deve ritenere che il dicco sia persistente e attraversi il minerale, oppure che il minerale sia persistente e tronchi il dicco?
+
+In entrambi i casi, l'elemento persistente è quello a cui è assegnato il numero di materiale più alto. Se alla faglia fosse assegnato il numero di materiale 4, al dicco il numero 3 e al minerale il numero 2, la faglia sarebbe persistente ovunque. Poiché ha il numero di materiale più alto, la faglia sarebbe continua attraverso il minerale e attraverso il dicco, ma non attraverso gli scavi, naturalmente. Poiché il minerale ha il numero di materiale più basso, non attraverserebbe il dicco, ma sarebbe piuttosto il dicco ad attraversare il minerale.
+
+Per risolvere quale materiale attraversa gli altri materiali, è possibile utilizzare le seguenti funzioni di occultamento:
+
+#### View > Hide > Solids
+
+#### View > Hide > Unused
+
+È stata integrata una logica per supportare l'intersezione di un massimo di cinque elementi contemporaneamente (ovvero l'intersezione di blocchi con cinque diversi numeri di blocco). Un numero illimitato di blocchi può intersecarsi, ma nella stessa posizione se ne possono intersecare al massimo cinque. Ciò consente di specificare, ad esempio, zone mineralizzate a più strati, con scavi su entrambi i lati del contatto e una faglia che corre lungo il contatto. Map3D rileva automaticamente i blocchi parzialmente o totalmente racchiusi in altri blocchi e i blocchi adiacenti ad altri blocchi, consentendo così di considerare in qualsiasi analisi un numero praticamente illimitato di regioni con tipi di materiale diversi.
+
+Quando si visualizza la geometria dello scavo in modalità grafica, l'utente può spostare il cursore del mouse su un blocco di interesse. Premendo un pulsante del mouse, vengono visualizzati il numero e il nome del blocco. Vengono inoltre visualizzati il codice materiale assegnato a quel blocco e il codice materiale della regione adiacente o che racchiude la superficie del blocco. Ad esempio, per le superfici di blocco adiacenti al materiale ospite, il "codice materiale adiacente" sarà uno (si ricordi che il materiale uno rappresenta l'ammasso roccioso ospite). Se la superficie del blocco è adiacente a uno scavo a cui è stato assegnato il codice materiale 2, il "codice materiale adiacente" sarà 2.
+
+Durante l'analisi, i risultati vengono generati su griglie di punti di campo. Map3D rileva automaticamente se i punti della griglia si trovano all'interno di scavi o di regioni con proprietà del materiale diverse. Quando vengono visualizzati i risultati delle isolinee, l'utente può spostare il cursore del mouse sul punto di campo di interesse. Premendo un pulsante del mouse, vengono visualizzati il codice materiale assegnato alla regione in cui si trova quel particolare punto di campo, insieme alle coordinate, agli spostamenti e alle informazioni sullo stato di tensione. Si noti che i calcoli del fattore di resistenza verranno eseguiti utilizzando le proprietà del materiale specificate per quella regione. Questa funzione consente di valutare la resistenza, che può essere diversa da una regione all'altra.

@@ -1,0 +1,197 @@
+---
+title: "Materiali > Equilibrated-Gouge nei piani DD"
+---
+
+Il materiale Equilibrated-Gouge può essere utilizzato per descrivere la risposta non lineare nei piani DD sia in Map3D Fault-Slip sia in Map3D Non-Linear.
+
+Questo materiale è simile al tipo di materiale Fault-Gouge, ma regola automaticamente i parametri di resistenza per portare il gouge in equilibrio critico alla prima fase di coltivazione.
+
+![Figure from page 557](/images/page-557-img-7.png)
+
+Alla fase 1 dell'analisi delle tensioni, le tensioni elastiche vengono calcolate in tutte le posizioni sul piano di faglia DD. Da queste informazioni, i parametri di resistenza richiesti (coesione e angolo di attrito) vengono determinati per interpolazione, in modo che ogni posizione si trovi esattamente al punto di rottura.
+
+Ciò avviene interpolando linearmente tra i valori di resistenza minimo e massimo specificati. Se la tensione elastica è inferiore al minimo, viene utilizzato il minimo. Se la tensione elastica è superiore al massimo, viene utilizzato il massimo.
+
+I valori di resistenza interpolati vengono quindi utilizzati per tutte le fasi di coltivazione successive.
+
+Questo può essere considerato lo scenario peggiore, in cui qualsiasi variazione di tensione indotta dalla coltivazione ha il potenziale di causare scorrimento sulla faglia.
+
+#### Equilibrated-Gouge nei piani DD
+
+![Figure from page 558](/images/page-558-img-2.png)
+
+Material Name - specifica un nome descrittivo per il materiale.
+
+Material # - specifica il numero del materiale.
+
+- Il materiale n. 1 è riservato al materiale ospite.
+
+- Gli altri numeri di materiale vengono utilizzati per definire zone di materiale alternative, quali minerale, gouge di faglia, riempimento ecc.
+
+Material Type - specifica il tipo di materiale (Mohr-Coulomb, Hoek-Brown, Drucker-Prager, Fault-Gouge, Hyperbolic-Backfill, Quadratic-Backfill, Equilibrated-Gouge, Yielding-Pillar o none).
+
+- Fault-Gouge - definisce l'inviluppo di rottura come una retta, in modo analogo a Mohr-Coulomb nei piani DD, ma senza _UCS_ .
+
+- La resistenza è definita in termini di tensioni di taglio e normali nel piano, come segue:
+
+#### Fault-Gouge nei piani DD
+
+![Figure from page 558](/images/page-558-img-11.png)
+
+- Tension Cutoff e Cohesion sono specificati in unità di tensione (MPa o psi).
+
+- L'angolo di attrito e l'angolo di dilatanza sono specificati in gradi.
+
+- La coesione e l'angolo di attrito definiscono la risposta a taglio.
+
+- Il limite di trazione (tension cutoff) definisce la risposta nella direzione normale al piano di taglio.
+
+- I valori massimi specificano la massima resistenza interpolata ammissibile.
+
+- I valori minimi specificano la minima resistenza interpolata ammissibile.
+
+- Se la pressione del fluido è specificata come parte dello Stress State, viene utilizzata la tensione normale efficace (sn-p), dove p è la pressione del fluido.
+
+Normal and Shear Modulus - specificano i moduli in unità di tensione (MPa o psi).
+
+- Nei piani DD, le tensioni di taglio e normali che agiscono sulle superfici dell'elemento sono legate alla parte elastica dello spostamento di taglio (scorrimento) e dello spostamento normale (chiusura) attraverso i moduli di taglio e normale.
+
+- I valori di picco di questi parametri vengono utilizzati fino alla rottura.
+
+- Dopo lo snervamento, vengono utilizzati i valori residui.
+
+Standard Deviation - specifica la deviazione standard in unità di tensione (MPa o psi).
+
+- Questo parametro descrive l'incertezza relativa ai parametri di resistenza.
+
+- Questo parametro viene utilizzato solo per tracciare la probabilità di rottura per taglio Plot > Strength Factors > InPlane Probability N-distribution.
+
+Viscous Modulus ( _Gn_ e _Gs_ ) - Questi parametri sono utilizzati solo nelle analisi non lineari (blocchi FF 3D in Map3D Non-Linear e piani DD in Map3D Fault-Slip).
+
+- Il modulo viscoso descrive la risposta di scorrimento viscoso, dove la resistenza allo scorrimento viscoso è determinata come il coefficiente di scorrimento viscoso _C_ moltiplicato per la velocità di deformazione plastica.
+
+- Si noti che l'utente deve selezionare sia il coefficiente di scorrimento viscoso _C_ sia l'ampiezza del passo temporale D _t_, quindi specificarne il quoziente come modulo viscoso _G_ .
+
+- Specificare il modulo viscoso in unità di tensione (MPa o psi).
+
+Expansion Coefficient e Conductivity sono utilizzati solo in Map3D Thermal-Fluid Flow. · Map3D Thermal-Fluid Flow può essere utilizzato per risolvere simultaneamente il flusso di calore/fluido in regime stazionario accoppiato all'analisi delle tensioni.
+
+Elastic only - quando è selezionato, questo materiale risponderà solo in modo elastico, ovvero i parametri di resistenza non verranno utilizzati.
+
+- Questo può essere utilizzato per definire zone con proprietà elastiche e/o stati di tensione iniziali diversi. Ciò può includere, ad esempio, dicchi rigidi, zone di minerale tenero, riempimento o elementi di sostegno.
+
+Elasto-Plastic - quando è selezionato, questo materiale risponderà in modo elasto-visco-plastico, ovvero i parametri di resistenza verranno utilizzati come legge di flusso.
+
+- Questo può essere utilizzato per definire zone con proprietà elastiche e parametri di resistenza diversi.
+
+- Si noti che in Map3D Fault-Slip solo gli elementi DD (ovvero il gouge di faglia) possono rispondere in modo non lineare.
+
+- In Map3D Non-Linear anche l'ammasso roccioso 3D può snervarsi plasticamente.
+
+Inactive - quando è selezionato, questo materiale non verrà utilizzato nell'analisi delle tensioni e pertanto non influirà sulle tensioni, sulle deformazioni o sugli spostamenti previsti.
+
+- Questo può essere utilizzato per definire zone con parametri di resistenza diversi da utilizzare nella generazione delle isolinee dei fattori di resistenza.
+
+User Defined - consente di specificare parametri definiti dall'utente da utilizzare nella generazione delle isolinee.
+
+- Per ogni numero di materiale vengono definiti parametri diversi.
+
+#### Plot > Stress > User
+
+   - Questi parametri vengono utilizzati con
+
+- Questo può essere utilizzato per definire zone con parametri di resistenza diversi da utilizzare nella generazione delle isolinee dei fattori di resistenza.
+
+Dump to File - consente di esportare tutti i dati delle proprietà dei materiali in un file da visualizzare in Notepad o Excel.
+
+Copy from material consente di copiare le proprietà del materiale da un numero di materiale a un altro. Vengono copiate tutte le proprietà, compreso lo stato di tensione.
+
+Stress State - specifica lo stato di tensione iniziale (in campo lontano) per il materiale.
+
+- La maggior parte dei materiali viene inserita in blocchi con lo stesso stato di tensione (in campo lontano).
+
+#### · Materiali come i puntelli o il riempimento vengono posizionati con tensioni iniziali prossime a zero.
+
+Nell'analisi elastica, le tensioni di taglio e normali nel piano di debolezza (su una faglia, un sistema di giunti o un piano di stratificazione) vengono normalmente utilizzate con il criterio di resistenza di Mohr-Coulomb per stimare l'entità del danno dovuto a sovratensione. Ci si può attendere che una maggiore tensione in eccesso in un'analisi elastica sia in generale correlata a maggiori quantità di deformazione plastica (scorrimento) in un'analisi non lineare. Poiché questi parametri dipendono dall'orientamento, questo criterio è rappresentativo della stabilità di un ammasso roccioso anisotropo.
+
+**Fault-Gouge nei piani DD**
+
+![Figure from page 560](/images/page-560-img-4.png)
+
+La sovratensione può essere rappresentata in diversi modi, tra cui:
+
+Plot > Strength Factors > dTip In-Plane excess shear stress
+
+Plot > Strength Factors > dTub Ubiquitous-plane excess shear stress
+
+Plot > Strength Factors > SF-ip Strength/Stress
+
+Plot > Strength Factors > SF-ub Strength/Stress
+
+Al contrario, nell'analisi non lineare le tensioni non possono mai superare la resistenza, a meno che non venga utilizzato un certo scorrimento viscoso (in quest'ultimo caso, lo scorrimento viscoso può consentire stati di tensione superiori al criterio di rottura, indicando quindi una mancanza di equilibrio statico). Pertanto, per l'analisi non lineare si considera normalmente in modo diretto la deformazione plastica o la velocità di deformazione plastica prevista dal modello come indicatore di danno.
+
+Nei piani DD, le deformazioni elastiche sono determinate dalle tensioni mediante
+
+ts = tf + _Shear Modulus_ eselastic
+
+sn = sf + _Normal Modulus_ enelastic
+
+dove _Shear Modulus_ e _Normal Modulus_ rappresentano rispettivamente i moduli elastici del materiale gouge nelle direzioni di taglio e normale, e tf e sf rappresentano lo stato di tensione iniziale nelle direzioni di taglio e normale, e
+
+eselastic =  dselastic / _Thickness_
+
+enelastic =  dnelastic / _Thickness_
+
+dove dselastic e dnelastic rappresentano rispettivamente la componente elastica dello spostamento di taglio (scorrimento) e dello spostamento normale (chiusura) e _Thickness_ rappresenta lo spessore del piano DD (ovvero gouge di faglia, spessore del filone, larghezza di coltivazione o altezza del pilastro). Lo spessore del piano DD viene impostato utilizzando
+
+#### CAD > Build > DDLoop
+
+e può essere modificato utilizzando
+
+#### CAD > Edit > Entity Properties
+
+Negli elementi DD, se la tensione di taglio supera la resistenza, la deformazione plastica può essere determinata limitando la tensione
+
+ts - ts° - _C_ Desplastic /D _t_ = _Cohesion_ + tan(j) ( sn - sn° - _C_ Denplastic /D _t_ )
+
+dove
+
+ts° = _Shear Modulus_ esplastic
+
+sn° = _Normal Modulus_ enplastic
+
+La deformazione plastica accumulata eplastic è determinata come la somma degli incrementi di scorrimento viscoso plastico Deplastic, per tutti i passi di scorrimento viscoso.
+
+Se la tensione normale scende al di sotto del limite di trazione, la deformazione plastica può essere determinata limitando la tensione
+
+sn - sn° - _C_ Denplastic /D _t_ = _To_
+
+In caso di rottura per taglio, la deformazione plastica normale può avere anche una componente di dilatanza
+
+enplastic = tan( _dilation angle_ ) esplastic
+
+La deformazione totale è uguale alla somma delle parti elastica e plastica.
+
+La risposta di scorrimento viscoso viene simulata utilizzando un modello di scorrimento viscoso lineare (Bingham).
+
+![Figure from page 561](/images/page-561-img-19.png)
+
+A ogni passo di scorrimento viscoso, lo stato di tensione su tutti gli elementi in snervamento (elementi in cui la tensione supera la resistenza) viene calcolato come la resistenza più la resistenza allo scorrimento viscoso
+
+_Strength_ + _C_ Denplastic /D _t_
+
+_C_ = _G_ D _t_
+
+dove la resistenza allo scorrimento viscoso è determinata come il coefficiente di scorrimento viscoso _C_ moltiplicato per la velocità di deformazione plastica. Si noti che l'utente deve selezionare sia il coefficiente di scorrimento viscoso _C_ sia l'ampiezza del passo temporale D _t_, quindi specificarne il quoziente come modulo viscoso _G_ . La resistenza allo scorrimento viscoso può essere utilizzata semplicemente come tecnica per smorzare le deformazioni non lineari oppure per la simulazione reale dello scorrimento viscoso dipendente dal tempo
+
+#### Analysis > Options > Creep
+
+Le deformazioni, lo spostamento di taglio (scorrimento) e lo spostamento normale (chiusura) possono essere rappresentati in diversi modi, tra cui:
+
+#### Plot > Surface > Value > Elastic
+
+**546 Manuale d'uso di Map3D - Versione 72** Plot > Surface > Value > Plastic Plot > Surface > Value > Total Plot > Strain > E1 - Major principal strain Plot > Surface > Es Shear Strain Plot > Surface > En Normal Strain Plot > Surface > ds Shear Displacement (Ride) Plot > Surface > dn Normal Displacement (Closure)
+
+Di interesse è anche l'incremento di scorrimento viscoso plastico Deplastic, il contributo alla resistenza al taglio dell'elemento viscoso
+
+Dts   = _C_ Desplastic /D _t_ Plot > Surface > dEs Incremental Shear Strain Plot > Surface > dTs Excess Shear Stress Argomenti correlati: Mohr-Coulomb in DD planes Backfill-Hyperbolic in DD planes

@@ -1,0 +1,207 @@
+---
+title: "Grafico Excel (griglie)"
+---
+
+Traccia in Excel le componenti di griglia specificate.
+
+Per poter selezionare i risultati della griglia per il grafico in Excel, è necessario prima tracciarne le isolinee (ad esempio Plot > Stress > s1 Major Principal Stress).
+
+Il primo parametro verrà utilizzato come asse x del grafico (cioè l'ascissa). I parametri aggiuntivi definiranno gli assi y del grafico (cioè le serie o le ordinate). È possibile specificare più parametri per gli assi y.
+
+È possibile creare due tipi di grafici Excel:
+
+- punti di isolinea selezionati.
+
+- una serie di punti lungo la lunghezza di una polilinea.
+
+Se si traccia "s3 s1", "si ti" o "su tu", Map3D fornirà le informazioni sulla retta di migliore adattamento (mediante regressione lineare), tra cui:
+
+- intercetta
+
+- pendenza
+
+- angolo di attrito
+
+- deviazione standard
+
+- coefficiente di variazione
+
+![Figure from page 335](/images/page-335-img-1.png)
+
+Fully populated   Specifica che tutti i punti di isolinea mancanti verranno generati mediante interpolazione.
+
+- Questa opzione si applica solo al tracciamento di punti di isolinea selezionati (Points, Window e Polyline chiusa).
+
+- Questa opzione non si applica al tracciamento su una polilinea aperta.
+
+- Map3D calcola i risultati su una griglia a bassa densità di punti per ridurre i tempi di analisi.
+
+- Per visualizzare la posizione dei punti di isolinea effettivi, abilitare la visualizzazione delle traiettorie (Plot > Options > Trajectories).
+
+- Se questa opzione non è selezionata, nel grafico verranno inclusi solo i punti di isolinea effettivi.
+
+- Se questa opzione è selezionata, nel grafico verranno inclusi tutti i punti di isolinea mancanti.
+
+Line interpolation width   Specifica la spaziatura desiderata con cui verranno generati i punti di isolinea mediante interpolazione.
+
+- Questa opzione si applica solo al tracciamento su una polilinea aperta.
+
+- Questa opzione non si applica al tracciamento di punti di isolinea selezionati.
+
+- Se Line interpolation width è impostato a zero, verranno tracciati solo gli estremi della polilinea aperta.
+
+- In caso contrario, i punti verranno generati lungo la polilinea mediante interpolazione, con la Line interpolation width specificata.
+
+Step # only   Specifica che verranno esportati solo i risultati della fase n. (# è la fase di coltivazione attualmente caricata e visualizzata).
+
+Steps 1-5   Specifica che verranno esportati i risultati di tutte le fasi.
+
+   - Si noti che, per insiemi di dati di grandi dimensioni, l'operazione può richiedere un tempo considerevole; è quindi necessario pazientare e attendere che Map3D scorra tutte le fasi.
+
+- 1st/Last   Specifica che verranno esportati i risultati di tutte le fasi comprese tra la prima (1st) e l'ultima (Last), estremi inclusi.
+
+   - Si noti che, per insiemi di dati di grandi dimensioni, l'operazione può richiedere un tempo considerevole; è quindi necessario pazientare e attendere che Map3D scorra tutte le fasi.
+
+Use Commas   Specifica che i risultati esportati in Excel utilizzeranno la virgola al posto del punto decimale nel formato dei numeri.
+
+Use Rows   Quando si esportano più fasi di coltivazione (fare riferimento a Steps 1-5 sopra), i risultati verranno disposti in righe progressive.
+
+Use Columns   Quando si esportano più fasi di coltivazione (fare riferimento a Steps 1-5 sopra), i risultati verranno disposti in colonne progressive.
+
+- Si noti che può essere opportuno specificare All Points per assicurarsi che non manchino punti tra le righe corrispondenti.
+
+All Points   Specifica che tutti i punti vengono esportati in Excel, compresi quelli all'interno degli scavi.
+
+Restart Excel   Se Map3D perde la comunicazione con Excel, è necessario eseguire Restart Excel per ristabilire la comunicazione.
+
+Points   attiva la selezione grafica di singoli punti.
+
+- Verrà tracciato il punto più vicino al punto selezionato.
+
+- Per visualizzare la posizione dei punti di isolinea effettivi, abilitare la visualizzazione delle traiettorie (Plot > Options > Trajectories). I punti di isolinea si trovano dove sono disegnate le traiettorie.
+
+Window   attiva una finestra di selezione rettangolare.
+
+- Verrà richiesto di selezionare i due angoli della finestra facendo clic su ciascuno con un singolo clic del mouse.
+
+- Nel grafico verranno inclusi solo i punti della griglia racchiusi nella finestra.
+
+- Per visualizzare la posizione dei punti di isolinea effettivi, abilitare la visualizzazione delle traiettorie (Plot > Options > Trajectories). I punti di isolinea si trovano dove sono disegnate le traiettorie.
+
+Pline (open)   attiva un poligono di selezione grafica.
+
+- È possibile selezionare due punti per definire un singolo segmento di linea.
+
+- Tenendo premuto il tasto Shift è possibile selezionare più segmenti di linea.
+
+- È possibile specificare la spaziatura desiderata con cui verranno generati i punti di isolinea mediante interpolazione, utilizzando il parametro Line interpolation width.
+
+- Può essere utile sovrapporre una griglia regolare alle isolinee (Plot > Options > Grid Lines) per facilitare la selezione della posizione della polilinea.
+
+- Se Line interpolation width è impostato a zero, verranno tracciati solo gli estremi della polilinea aperta.
+
+- Se si definisce una polilinea aperta, verrà tracciata una serie di punti lungo la lunghezza della polilinea.
+
+- Se si definisce un poligono chiuso, verranno tracciati i punti di isolinea racchiusi nel poligono.
+
+Pline (closed)   attiva un poligono di selezione grafica.
+
+- È necessario tenere premuto il tasto Shift per poter selezionare più segmenti di linea.
+
+- Una forma poligonale chiusa si definisce chiudendo la polilinea mediante la selezione del punto iniziale.
+
+- Se si definisce un poligono chiuso, verranno tracciati i punti di isolinea racchiusi nel poligono.
+
+- Se si definisce una polilinea aperta, verrà tracciata una serie di punti lungo la lunghezza della polilinea.
+
+- Per visualizzare la posizione dei punti di isolinea effettivi, abilitare la visualizzazione delle traiettorie (Plot > Options > Trajectories). I punti di isolinea si trovano dove sono disegnate le traiettorie.
+
+Ploop (closed)   è identico a Pline (closed), con la differenza che la polilinea viene chiusa automaticamente per formare un anello chiuso.
+
+- È necessario tenere premuto il tasto Shift per poter selezionare più segmenti di linea.
+
+#### Excel Chart Control:
+
+New chart - crea un nuovo grafico Excel.
+
+Extend existing chart - aggiunge dati al grafico Excel esistente. Tutti i parametri di tracciamento devono essere uguali a quelli utilizzati in precedenza.
+
+Change series - modifica o aggiunge nuove serie a un grafico Excel esistente. Solo il primo parametro di tracciamento deve essere lo stesso. È possibile specificare i parametri aggiuntivi come desiderato.
+
+#### Tensioni:
+
+s1 ts1 ps1 tensione principale massima s1, la sua direzione e la sua immersione.
+
+s2 ts2 ps2 tensione principale intermedia s2, la sua direzione e la sua immersione. s3 ts3 ps3 tensione principale minima s3, la sua direzione e la sua immersione. sxx syy szz sxy syz sxz componenti cartesiane della tensione. tmax tensione di taglio massima tmax = ½ ( s1 - s3 ) toct tensione di taglio ottaedrica toct = ¹/3 [( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²]<sup>½</sup> smean tensione media smean = ¹/3 ( s1 + s2 + s3 ) ti tti pti tensione di taglio massima nel piano della griglia, la sua direzione e la sua immersione. si tsi psi tensione normale al piano della griglia, la sua direzione e la sua immersione. s1i ts1i ps1i tensione massima tangenziale al piano della griglia, la sua direzione e la sua immersione. s3i ts3i ps3i tensione minima tangenziale al piano della griglia, la sua direzione e la sua immersione. tu ttu ptu tensione di taglio massima nel piano ubiquitario, la sua direzione e la sua immersione. su tsu psu tensione normale al piano ubiquitario, la sua direzione e la sua immersione. s1u ts1u ps1u tensione massima tangenziale al piano ubiquitario, la sua direzione e la sua immersione. s3u ts3u ps3u tensione minima tangenziale al piano ubiquitario, la sua direzione e la sua immersione. L'orientamento del piano ubiquitario è specificato in
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+Effective/Total componenti della tensione efficace o della tensione totale. Queste opzioni sono utilizzate solo in Map3D Thermal-Fluid Flow, poiché tale codice consente il calcolo delle distribuzioni della pressione interstiziale in regime stazionario. Induced/Absolute componenti della tensione indotta o della tensione assoluta (cioè la tensione senza il contributo della tensione pre-estrazione).
+
+#### Deformazioni:
+
+e1 te1 pe1 deformazione principale massima e1, la sua direzione e la sua immersione. e2 te2 pe2 deformazione principale intermedia e2, la sua direzione e la sua immersione. e3 te3 pe3 deformazione principale minima e3, la sua direzione e la sua immersione. exx eyy ezz exy eyz exz componenti cartesiane della deformazione. emax deformazione di taglio massima emax = ½ ( e1 - e3 ) eoct deformazione di taglio ottaedrica eoct = ¹/3 [( e1 - e2 )² + ( e2 - e3 )² +( e3 - e1 )²]<sup>½</sup> evol deformazione volumetrica evol = ( e1 + e2 + e3 ) esi tesi pesi deformazione di taglio massima nel piano della griglia, la sua direzione e la sua immersione. eni teni peni deformazione normale al piano della griglia, la sua direzione e la sua immersione. e1i te1i pe1i deformazione massima tangenziale al piano della griglia, la sua direzione e la sua immersione. e3i te3i pe3i deformazione minima tangenziale al piano della griglia, la sua direzione e la sua immersione. esu tesu pesu deformazione di taglio massima nel piano ubiquitario, la sua direzione e la sua immersione. enu tenu penu deformazione normale al piano ubiquitario, la sua direzione e la sua immersione. e1u te1u pe1u deformazione massima tangenziale al piano ubiquitario, la sua direzione e la sua immersione. e3u te3u pe3u deformazione minima tangenziale al piano ubiquitario, la sua direzione e la sua immersione. Elastic/Plastic/Total componenti della deformazione elastica, plastica o totale. Queste opzioni sono utilizzate solo in Map3D Non-Linear, poiché tale codice consente il calcolo di deformazioni non lineari. Induced/Absolute componenti della deformazione indotta o della deformazione assoluta (cioè la deformazione senza il contributo pre-estrazione).
+
+#### Spostamenti:
+
+ut tut put spostamento totale, la sua direzione e la sua immersione. ux uy uz componenti cartesiane dello spostamento. uni tuni puni spostamento normale al piano della griglia, la sua direzione e la sua immersione. umi tumi pumi spostamento massimo tangenziale al piano della griglia, la sua direzione e la sua immersione. unu tunu punu spostamento normale al piano ubiquitario, la sua direzione e la sua immersione. umu tumu pumu spostamento massimo tangenziale al piano ubiquitario, la sua direzione e la sua immersione.
+
+#### Flusso:
+
+t temperatura/carico idraulico.
+
+qt tqt pqt flusso totale, la sua direzione e la sua immersione. qx qy qz componenti cartesiane del flusso. qni tqni pqni spostamento normale al piano della griglia, la sua direzione e la sua immersione. qmi tqmi pqmi spostamento massimo tangenziale al piano della griglia, la sua direzione e la sua immersione. qnu tqnu pqnu spostamento normale al piano ubiquitario, la sua direzione e la sua immersione. qmu tqmu pqmu spostamento massimo tangenziale al piano ubiquitario, la sua direzione e la sua immersione.
+
+#### Resistenza:
+
+· ds1 eccesso di tensione principale massima Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+- dtmax eccesso di tensione di taglio massima Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1) = [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+- dtoct eccesso di tensione di taglio ottaedrica Dtoct = toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+- NS1 probabilità calcolata mediante la distribuzione normale N(Ds1 /std)
+
+- SF-A Il rapporto resistenza/tensione può essere determinato come ( _UCS_ + _q_ s3 )/ s1
+
+- SF-B Il rapporto resistenza/tensione può essere determinato come ( _UCS_ + _q_ s3 - s3 )/(s1 - s3)
+
+- SF-C Il rapporto resistenza/tensione può essere determinato come [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+- dTip eccesso di tensione di taglio nel piano Dtip = tip - [ Cohesion + sip tan(j) ]
+
+- NTip probabilità calcolata mediante la distribuzione normale N(Dtip /std)
+
+- SFip Il rapporto resistenza/tensione può essere determinato come [ Cohesion + sip tan(j) ] / tip
+
+- dSip eccesso di tensione sulla parete nel piano Dsip = [ 3 s1i - s3i ] - UCS
+
+- RCFip Fattore di condizione della roccia (Rock Condition Factor) per la tensione sulla parete nel piano RCFip = [ 3 s1i - s3i ]/UCS
+
+- dTub eccesso di tensione di taglio nel piano ubiquitario Dtub
+
+- NTub probabilità calcolata mediante la distribuzione normale N(Dtub /std)
+
+- SFub Il rapporto resistenza/tensione può essere determinato come [ Cohesion + sub tan(j) ] / tub
+
+- dSub eccesso di tensione sulla parete del piano ub Dsub = [ 3 s1ub - s3ub ] - UCS
+
+- RCFub Fattore di condizione della roccia (Rock Condition Factor) per la tensione sulla parete del piano ub RCFip = [ 3 s1ub - s3ub ]/UCS
+
+- UB# Traccia il numero del set UB (1, 2 o 3) che ha il valore maggiore di Dtub
+
+#### Varie:
+
+L  Lunghezza lungo una linea. Utilizzare il comando Polyline per selezionare la linea desiderata.
+
+X  valore della coordinata. Y  valore della coordinata. Z  valore della coordinata. user Valore definito dall'utente.
+
+grid# il numero della griglia in cui si trova il punto. col# il numero del colore assegnato alla griglia in cui si trova il punto.
+
+matl# il numero del materiale all'interno del quale si trova il punto. Il materiale ospite è il materiale numero 1. Nei problemi in cui vengono utilizzati più materiali, i risultati possono essere calcolati in una zona di materiale alternativa.
+
+step# il numero della fase di coltivazione. name il nome assegnato alla griglia in cui si trova il punto.
+
+dof#   un numero univoco che specifica la posizione di memorizzazione del punto nel database di Map3D. area l'area del segmento associato al punto selezionato sul GPlane. dgrid distanza dalla superficie più vicina a partire da ciascun punto della griglia. dol distanza dalla griglia più vicina _Dgrid_ divisa per la spaziatura della griglia _Lgrid_ .
+
+f1 f2... parametri del materiale definiti dall'utente. Possono essere definiti mediante Plot > Properties > Material Properties > User defined Parameters.

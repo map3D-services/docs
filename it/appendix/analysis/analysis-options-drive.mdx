@@ -1,0 +1,69 @@
+---
+title: "Analisi > Opzioni > Drive #"
+---
+
+Specificare le unità scratch per la matrice dei coefficienti – durante l'analisi BEM di Map3D.
+
+Se sono installate più unità disco, questa opzione può essere utilizzata per indicare a Map3D dove salvare la matrice dei coefficienti. Quando la prima unità si riempie, Map3D scriverà la parte rimanente della matrice sull'unità scratch successiva.
+
+Quando la matrice della soluzione è troppo grande per essere contenuta nella RAM (fare riferimento a Analysis > Options > VRAM and Analysis > Options > PRAM), la soluzione della matrice diventa un'operazione ad alto utilizzo di I/O, che dipende esclusivamente dalla velocità di I/O del computer. In questo caso, una parte significativa del tempo di analisi può essere impiegata nella fase di soluzione a causa delle prestazioni lente dei dischi.
+
+Per superare questo problema è indispensabile installare più dischi ad alta velocità.
+
+Map3D supporta pienamente l'elaborazione parallela e l'accesso parallelo ai dischi con l'opzione multi-processore/multi-unità.
+
+Se si dispone della licenza per l'opzione multi-processore/multi-unità, Map3D configura queste unità in un array RAID in modo che l'I/O venga eseguito in modo sovrapposto su tutte le unità, in parallelo ai calcoli.
+
+Con questa configurazione è possibile aumentare le prestazioni di I/O in proporzione al numero di dischi presenti nell'array.
+
+Nel seguente test di riferimento, lo stesso modello viene eseguito con 1, 2 e 4 dischi.
+
+||1 disco|2 dischi|4 dischi|8 GB di PRAM|
+|---|---|---|---|---|
+|Throughput misurato del disco (MB/sec)|55|112|206|3000 equivalenti|
+|Soluzione della matrice (ore)|0.546|0.282|0.163|0.033|
+|Aumento della velocità della soluzione|1x|1.9x|3.3x|16x|
+|Tempo totale di analisi (4 core)|0.640|0.376|0.257|0.107|
+|Aumento complessivo della velocità|1x|1.7x|2.5x|6x|
+
+I dischi utilizzati in questo benchmark sono unità meno recenti da 50-60 MB/sec (Seagate Barracuda 7200.7). Le unità meccaniche più recenti raggiungono 100 MB/sec (Seagate Momentus 7200.4). Gli SSD SATA2 possono fornire oltre 250 MB/sec per unità. Gli SSD SATA3 possono fornire oltre 500 MB/sec per unità. Più SSD e/o unità NVMe possono offrire prestazioni quasi pari a quelle della PRAM. Si noti che alcune schede madri hanno limitazioni sul throughput combinato totale e possono richiedere schede controller aggiuntive.
+
+Per verificare se si dispone della licenza per l'opzione multi-processore/multi-unità, controllare Analysis > Options > #Threads.
+
+Se si dispone della licenza per l'opzione multi-processore/multi-unità, è possibile ottenere velocità del disco più elevate impostando il privilegio SE_MANAGE_VOLUME_NAME.
+
+Questa funzionalità è disponibile nelle seguenti versioni di Windows:
+
+- Windows NT 4.0, Windows 2000 Professional e Server (massimo 4 GB).
+
+- Windows 2000 Advanced Server (massimo 8 GB).
+
+- Windows 2000 Datacenter Server (massimo 32 GB).
+
+- Windows XP Professional e Windows Server 2003 (massimo 4 GB).
+
+- Windows Server 2003 Enterprise Edition (massimo 32 GB).
+
+- Windows Server 2003 Datacenter Edition (massimo 64 GB).
+
+- Windows 10 e 11 Pro (la versione Home non supporta questa funzionalità).
+
+Per impostare il privilegio "SE_MANAGE_VOLUME_NAME", seguire questi passaggi:
+
+Control Panel > Administrative Tools > Local Security Policies
+
+Quindi, impostare
+
+Local Policies > User Rights Assignment > Perform Volume Maintenance Tasks > Add User or Group > Everyone
+
+È necessario riavviare il sistema perché questa impostazione abbia effetto.
+
+Note:
+
+Questa funzione deve essere selezionata prima di eseguire l'analisi BEM di Map3D
+
+#### Analysis > BEM Analysis
+
+Specificare l'unità più veloce presente nel sistema. È possibile verificare le prestazioni del disco utilizzando
+
+Tools > Disk Performance Test
