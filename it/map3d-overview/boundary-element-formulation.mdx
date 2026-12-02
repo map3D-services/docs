@@ -1,0 +1,79 @@
+---
+title: "Formulazione degli elementi al contorno"
+---
+
+La modellazione numerica è un tentativo di simulare matematicamente il modo in cui l'ammasso roccioso risponde all'attività mineraria. Ciò viene fatto tenendo conto degli effetti di:
+
+- Condizioni di carico - Prima della coltivazione, l'ammasso roccioso è sollecitato dal carico di copertura e dalle forze tettoniche.
+
+- Elementi di sostegno strutturale - Possono inoltre esserci carichi dovuti al sostegno meccanico del terreno, al riempimento, al riscaldamento, ecc.
+
+- Geometria - Quando si realizzano scavi, questi carichi preesistenti vengono ridistribuiti attorno agli scavi, concentrandosi nelle spalle e nei pilastri. Anche i dicchi rigidi e le zone mineralizzate tenere influenzano la risposta.
+
+- Elasticità - Nei punti in cui le tensioni non superano la resistenza, la roccia si deforma in modo più o meno elastico. Ciò significa semplicemente che le deformazioni sono di entità relativamente ridotta e in gran parte recuperabili.
+
+- Non linearità - Nei punti in cui le tensioni si concentrano fino a superare la resistenza, la roccia cede sotto questi carichi e si deforma. Ciò significa che le deformazioni possono essere di entità relativamente grande e in gran parte non recuperabili. Ciò può includere gli effetti dello scorrimento di faglia, della fessurazione e della plasticizzazione non lineare 3D generalizzata.
+
+#### Come funziona la modellazione numerica?
+
+La modellazione numerica realizza questa simulazione utilizzando determinati vincoli fisici sul modo in cui l'ammasso roccioso può rispondere:
+
+**Equilibrio** – Le forze applicate devono sempre bilanciarsi a vicenda in tutti i punti del modello. Se si ritaglia un piccolo cubo di materiale e si esaminano le tensioni che agiscono su questo cubo, tali tensioni devono essere in equilibrio.
+
+- ¶sxx /¶ _x_ + ¶txy /¶ _y_ + ¶txz /¶ _z_ + _X_ = 0
+
+- ¶txy /¶ _x_ + ¶syy/¶ _y_ + ¶tyz /¶ _z_ + _Y_ = 0
+
+- ¶txz /¶ _x_ + ¶tyz /¶ _y_ + ¶szz /¶ _z_ + _Z_ = 0
+
+Si noti che i termini _X_ , _Y_ e _Z_ rappresentano forze di volume che possono essere utilizzate per applicare qualsiasi tipo di carico di campo esterno. Tale carico di campo può derivare da riscaldamento, pressioni dei fluidi, non linearità del materiale, ecc. Inoltre, questi termini possono essere determinati da molte forme di monitoraggio in situ, tra cui ad esempio le pressioni dei fluidi (ad es. abbassamento della falda nei pozzi, dighe, fratturazione idraulica), il riscaldamento (ad es. riscaldamento naturale, stoccaggio di scorie nucleari), le deformazioni (ad es. monitorate con estensimetri) e l'attività sismica (ad es. definizione dello scorrimento di faglia o della non linearità del materiale a partire da dati sismici). Sono questi termini che verranno utilizzati per l'integrazione della modellazione numerica con il monitoraggio sismico in Map3Di.
+
+**Continuità** – Nel continuo dell'ammasso roccioso, la massa del materiale deve conservarsi. Non è possibile che il materiale scompaia o venga creato.
+
+- ¶²exx /¶ _y_ ² + ¶²eyy/¶ _x_ ² = 2 ¶²exy/¶ _x_ /¶ _y_
+
+- ¶²eyy /¶ _z_ ² + ¶²ezz/¶ _y_ ² = 2 ¶²eyz/¶ _y_ /¶ _z_
+
+- ¶²ezz /¶ _x_ ²  + ¶²exx/¶ _z_ ² = 2 ¶²ezx/¶ _z_ /¶ _x_
+
+- ¶²exx /¶ _y_ /¶ _z_ = ¶/¶ _x ( -_ ¶eyz /¶ _x +_ ¶ezx /¶ _y +_ ¶exy /¶ _z )_
+
+- ¶²eyy/¶ _z_ /¶ _x_ = ¶/¶ _y ( -_ ¶ezx /¶ _y +_ ¶exy/¶ _z +_ ¶eyz /¶ _x )_
+
+- ¶²ezz /¶ _x_ /¶ _y_ = ¶/¶ _z ( -_ ¶exy/¶ _z +_ ¶eyz /¶ _x +_ ¶ezx /¶ _y )_
+
+**Elasticità** - Nei punti in cui le tensioni non superano la resistenza, la roccia si deforma in modo elastico lineare: le tensioni variano in proporzione diretta alle deformazioni elastiche.
+
+sxx  = s°xx + [ (1-u) exx + u ( eyy + ezz  ) ] _E_ /[(1+u)(1-2u)] syy = s°yy + [ (1-u) eyy + u ( ezz + exx  ) ] _E_ /[(1+u)(1-2u)] szz  = s°zz  + [ (1-u) ezz  + u ( exx + eyy ) ] _E_ /[(1+u)(1-2u)] txy  = t°xy + exy _E_ /(1+u) tyz  = t°yz + eyz _E_ /(1+u) tzx  = t°zx  + ezx _E_ /(1+u)
+
+Si noti che è qui che le tensioni pre-coltivazione o di campo lontano (s°) vengono incorporate nella fisica.
+
+**Non linearità** - Nei punti in cui le tensioni si concentrano fino a superare la resistenza, la roccia cede sotto questi carichi e si deforma. Si consente a tutte le deformazioni di procedere fino a quando le tensioni si rilassano fino al valore della resistenza. Ciò può essere accompagnato da una certa dilatanza. Ciò può includere gli effetti dello scorrimento di faglia, della fessurazione e della plasticizzazione non lineare 3D generalizzata.
+
+Si noti che le equazioni di equilibrio e di continuità sono espresse come equazioni differenziali. Per risolverle, occorre integrarle sul volume dell'ammasso roccioso in modo da soddisfare le opportune condizioni al contorno. Esistono molti modi per farlo. I metodi degli elementi al contorno integrano le equazioni analiticamente e poi utilizzano un'approssimazione numerica per soddisfare le condizioni al contorno. I metodi degli elementi finiti e i metodi delle differenze finite utilizzano uno schema di integrazione numerica per integrare le equazioni differenziali.
+
+Indipendentemente dal metodo utilizzato, alla fine tutti ricorrono a una qualche forma di approssimazione numerica e si ottiene un grande insieme di equazioni che descrive come le varie parti dell'ammasso roccioso interagiscono tra loro. Nel BEM le equazioni risultanti hanno la forma
+
+ssurface = sfar_field + _M P_
+
+dove _M_ è l'insieme delle equazioni simultanee e _P_ rappresenta i carichi o le deformazioni che devono essere applicati per rendere nulle le tensioni sulle superfici degli scavi. Ciò costituisce una descrizione matematica di come risponde l'ammasso roccioso. Tutti i modelli numerici utilizzano una qualche variante di questo approccio.
+
+Queste equazioni devono essere risolte simultaneamente in modo che le condizioni al contorno siano soddisfatte. Risolvendo queste equazioni in tutto l'ammasso roccioso, insieme alle condizioni di carico e alla geometria, si esegue un'"analisi delle tensioni".
+
+Map3D si basa su un metodo degli elementi al contorno indiretto molto efficiente (Banerjee e Butterfield, 1981) e incorpora l'uso simultaneo di elementi a forza fittizia e di elementi a discontinuità di spostamento. Per le versioni di analisi termica e non lineare sono incorporati speciali elementi al contorno proprietari.
+
+Questa formulazione agli elementi al contorno offre molti vantaggi rispetto ad altre tecniche di analisi delle tensioni. Le formulazioni dirette degli elementi al contorno richiedono circa il doppio dello sforzo computazionale per assemblare e risolvere la matrice degli elementi al contorno, rispetto al metodo indiretto utilizzato in Map3D.
+
+Per ridurre la dimensione della matrice vengono utilizzate tecniche di raggruppamento della matrice e, di conseguenza, su piattaforme PC è possibile gestire problemi molto grandi (più di 333333 elementi - 1000000 gradi di libertà). Senza il raggruppamento, un problema con 64000 elementi richiederebbe 147 GB di spazio su disco. Con il raggruppamento, questo valore può essere ridotto a meno di 1 GB. Ciò consente agli utenti di specificare in dettaglio la geometria mineraria esistente e di aggiungere nuove coltivazioni secondo necessità. Questo riduce notevolmente lo sforzo necessario per impostare ed eseguire le analisi e consente di considerare l'intera miniera quando necessario.
+
+Con la formulazione agli elementi al contorno si parte da un mezzo elastico omogeneo infinito (l'ammasso roccioso). Il processo di creazione del modello consiste nel realizzare scavi e nel sovrapporre zone non omogenee (dicchi, zone mineralizzate o zone di plasticizzazione) ed eventuali faglie o giunti su cui può verificarsi scorrimento. Poiché si parte da un mezzo infinito, i contorni di campo lontano sono automaticamente inclusi.
+
+Ciò è diverso dalle formulazioni di dominio, come i metodi degli elementi finiti o delle differenze finite, in cui si parte dallo spazio vuoto. Per questi ultimi metodi, la creazione del modello consiste nell'assemblare l'intero ammasso roccioso e tutti i suoi componenti. Gli elementi devono essere assemblati fino a un contorno di campo lontano situato a molti diametri di distanza dagli scavi.
+
+Sebbene le formulazioni agli elementi finiti e alle differenze finite siano molto sviluppate per problemi non lineari come la plasticità, il flusso di calore e di fluidi transitorio e le simulazioni dinamiche, sono anche molto difficili da usare e richiedono tempi di esecuzione molto lunghi. La difficoltà d'uso deriva dalla grande quantità di informazioni necessarie per discretizzare l'ammasso roccioso ospite. Sebbene ciò possa essere ridotto usando generatori di mesh e potenti interfacce grafiche, il costo e lo sforzo necessari per imparare l'interfaccia superano la semplicità con cui possono essere condotte le analisi agli elementi al contorno di Map3D.
+
+Queste differenze fondamentali rendono il metodo degli elementi al contorno molto più adatto ed economico (in termini di tempo di analisi) per i problemi di ammassi rocciosi.
+
+Molte delle presunte limitazioni del metodo degli elementi al contorno sono state superate in Map3D. Il programma può gestire sequenze di coltivazione a più fasi e zone con più materiali, con proprietà dei materiali e stati tensionali diversi. Queste zone possono comportarsi in modo non lineare. Più piani di faglia intersecanti possono scorrere e aprirsi in base alla resistenza al taglio specificata dall'utente. È possibile simulare l'analisi di tensioni termiche/fluide in regime stazionario.
+
+La tecnologia di modellazione solida integrata rende molto semplice la costruzione del modello, generando internamente intersezioni complesse. Le routine di discretizzazione integrate in Map3D sollevano l'utente dall'onere di ottimizzare l'uso degli elementi, concentrandoli automaticamente solo dove vengono richiesti i risultati. Le procedure interne di raggruppamento riducono sia la dimensione della matrice sia lo sforzo computazionale a una dipendenza quasi lineare dalla dimensione del problema.

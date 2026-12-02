@@ -1,0 +1,85 @@
+---
+title: "Problemi comuni nella creazione del modello"
+---
+
+In questa sezione vengono descritti alcuni errori di costruzione comuni, insieme a suggerimenti su come evitarli e correggerli.
+
+#### Collegamento di una traversa a una galleria rettilinea
+
+In questo esempio, la traversa viene costruita facilmente agganciando i suoi vertici al bordo della galleria di accesso. Per selezionare i punti indicati si deve utilizzare la modalità snap "nearest edge"
+
+#### CAD > Snap > Nearest Edge
+
+Le funzionalità di intersezione booleana integrate in Map3D creeranno automaticamente l'intersezione tra i due blocchi durante la fase 2 dell'analisi. Questa costruzione funzionerà correttamente.
+
+Sebbene per geometrie semplici ciò funzioni bene, in molte situazioni il collegamento non è così immediato.
+
+Consideriamo una geometria più complessa, in cui i segmenti della galleria di accesso del letto non coincidono con le posizioni desiderate delle traverse.
+
+#### Collegamento di una traversa a una galleria complessa
+
+![Figure from page 56](/images/page-56-img-1.png)
+
+In questo esempio, la traversa non si collega correttamente alla galleria di accesso del letto. All'estremità della traversa si forma un pilastro sottile. Map3D rileverà questo pilastro e tenterà di analizzarlo, probabilmente senza successo. Così come nella realtà questo elemento sarebbe fisicamente instabile, lo è anche dal punto di vista numerico. Map3D può in effetti condurre con successo un'analisi di questo elemento, ma solo se le facce adiacenti del pilastro sono discretizzate con elementi al contorno di dimensioni simili allo spessore del pilastro. Tuttavia, questo non è un approccio auspicabile, poiché richiederebbe un gran numero di elementi e questo pilastro in realtà non esiste.
+
+![Figure from page 56](/images/page-56-img-3.png)
+
+Per evitare questo problema, si può costruire un blocco di raccordo aggiuntivo, come mostrato nella vista esplosa adiacente. Si deve utilizzare la modalità snap "nearest corner", in modo che questo nuovo blocco si colleghi correttamente alla galleria e alla traversa. Questo blocco di raccordo scava di fatto il pilastro indesiderato, collegando così correttamente la traversa alla galleria di accesso del letto.
+
+![Figure from page 57](/images/page-57-img-1.png)
+
+Si noti che il blocco di raccordo ha solo tre punti nella parte superiore e in quella inferiore. Ciò può essere realizzato facilmente selezionando due volte uno degli angoli nella stessa posizione (ad es. i punti 3 e 4 e 7 e 8).
+
+![Figure from page 57](/images/page-57-img-3.png)
+
+Questo problema può essere evitato del tutto se si costruiscono i segmenti della galleria di accesso del letto in modo che coincidano con le posizioni desiderate delle traverse. Ciò si ottiene facilmente suddividendo la galleria di accesso del letto come mostrato. Spesso un po' di pianificazione preventiva aiuta a ridurre la difficoltà della costruzione.
+
+#### Collegamento di blocchi di coltivazione non corrispondenti
+
+![Figure from page 58](/images/page-58-img-1.png)
+
+Spesso si presenta la situazione in cui più blocchi di coltivazione devono essere uniti lungo i loro bordi comuni.
+
+In questo esempio, se la base del blocco superiore e la sommità del blocco inferiore si trovassero alla stessa quota, le funzionalità di intersezione booleana integrate in Map3D creerebbero automaticamente l'intersezione tra i due blocchi durante la fase 2 dell'analisi. Questa costruzione funzionerà correttamente.
+
+Il problema si verifica durante la costruzione quando si tenta di agganciare i vertici di un blocco per unirli al lato dell'altro. In questo esempio, il blocco superiore è stato agganciato al bordo superiore del blocco inferiore, lasciando una lacuna.
+
+![Figure from page 58](/images/page-58-img-5.png)
+
+Per eliminare questa lacuna, si potrebbero agganciare i vertici del blocco inferiore al bordo inferiore del blocco superiore utilizzando la funzione di stiramento. Ciò creerebbe però una sovrapposizione e quindi non risolve il problema.
+
+![Figure from page 59](/images/page-59-img-2.png)
+
+L'alternativa è creare un blocco di raccordo come descritto sopra. Un'alternativa più semplice consiste tuttavia nel creare linee di costruzione che attraversino l'area problematica e agganciare a tali linee i vertici dei blocchi superiore e inferiore. Questa procedura dovrebbe essere eseguita sia per le facce posteriori sia per quelle anteriori dei blocchi di coltivazione.
+
+![Figure from page 59](/images/page-59-img-4.png)
+
+Questo metodo presenta lo svantaggio di alterare la forma dei blocchi di coltivazione, eventualmente in modi indesiderati.
+
+![Figure from page 60](/images/page-60-img-1.png)
+
+L'alternativa migliore è probabilmente suddividere uno o entrambi i blocchi di coltivazione. Questa è la tecnica più efficace per eliminare le lacune e unire blocchi non perfettamente combacianti.
+
+#### Collegamento di blocchi di coltivazione sfalsati
+
+Spesso si presenta la situazione in cui la forma di un blocco di coltivazione non corrisponde a quella del blocco di coltivazione adiacente.
+
+![Figure from page 60](/images/page-60-img-5.png)
+
+Questa situazione può essere gestita facilmente dalle funzionalità di intersezione booleana integrate in Map3D. Il programma creerà automaticamente l'intersezione tra i due blocchi durante la fase 2 dell'analisi.
+
+Queste routine funzionano meglio se tutti i punti sul lato inferiore del blocco superiore e tutti i punti sul lato superiore del blocco inferiore si trovano alla stessa quota. Ciò può essere ottenuto utilizzando
+
+#### CAD > Edit > Move Vertices to Z
+
+Le routine funzionano anche se il lato inferiore del blocco superiore e il lato superiore del blocco inferiore non sono planari e si trovano a quote diverse, purché si intersechino effettivamente. In quest'ultimo caso, tuttavia, l'intersezione risultante può contenere molti elementi complessi. Sebbene queste forme funzionino correttamente, potrebbero rallentare l'analisi a causa del loro numero elevato e del fatto che spesso devono essere discretizzate in modo molto fitto.
+
+#### Collegamento di una galleria a un blocco di coltivazione
+
+Spesso si presenta la situazione in cui si desidera intersecare una galleria con un blocco di coltivazione.
+
+![Figure from page 61](/images/page-61-img-8.png)
+
+Come sopra, questa situazione può essere gestita facilmente dalle funzionalità di intersezione booleana integrate in Map3D. Il programma creerà automaticamente l'intersezione tra la galleria e il blocco di coltivazione durante la fase 2 dell'analisi.
+
+Queste routine funzionano meglio se le facce che si intersecano sono planari e parallele. Le routine funzionano anche se le facce che si intersecano non sono planari e non sono parallele, purché si intersechino effettivamente. In quest'ultimo caso, tuttavia, l'intersezione risultante può contenere molti elementi complessi. Sebbene queste forme funzionino correttamente, potrebbero rallentare notevolmente l'analisi a causa del loro numero elevato e del fatto che spesso devono essere discretizzate in modo molto fitto.

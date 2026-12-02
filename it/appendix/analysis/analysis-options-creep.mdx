@@ -1,0 +1,45 @@
+---
+title: "Analisi > Opzioni > Scorrimento viscoso"
+---
+
+Eseguire un'analisi di scorrimento viscoso elasto-visco-plastico.
+
+![Figure from page 485](/images/page-485-img-3.png)
+
+Questa funzione si utilizza solo nelle analisi non lineari (blocchi FF 3D in Map3D Non-Linear e piani DD in Map3D Fault-Slip). Il modello di scorrimento viscoso può essere utilizzato semplicemente come tecnica per smorzare le deformazioni non lineari oppure, se questa opzione è attivata, per simulare lo scorrimento viscoso dipendente dal tempo reale.
+
+A ogni passo di scorrimento viscoso, lo stato di tensione su tutti gli elementi in plasticizzazione (elementi in cui la tensione supera la resistenza) viene calcolato come la resistenza più la resistenza allo scorrimento viscoso. Ciò limita l'entità dell'incremento di scorrimento viscoso plastico Deplastic su ciascun elemento in plasticizzazione
+
+s = _Strength_ + _C_ Deplastic /D _t_
+
+_C_ = _G_ D _t_
+
+dove la resistenza allo scorrimento viscoso è determinata come il coefficiente di scorrimento viscoso _C_ moltiplicato per la velocità di deformazione plastica Deplastic /D _t_. Si noti che l'utente deve selezionare sia il coefficiente di scorrimento viscoso _C_ sia l'ampiezza del passo temporale D _t_, quindi specificare il loro quoziente come modulo viscoso _G_. Il contributo alla tensione s dovuto all'incremento di scorrimento viscoso è la tensione in eccesso data da
+
+Ds  = _C_ Deplastic /D _t_
+
+La tensione in eccesso massima per tutti gli elementi in plasticizzazione è indicata da Plot > Surface Components > Ferr
+
+Se questa opzione di scorrimento viscoso è attivata, Map3D eseguirà un solo incremento di scorrimento viscoso per ogni fase di coltivazione. Il tempo trascorso può quindi essere determinato come il prodotto del numero del passo temporale corrente _is_ (Analysis Dialogue) per l'ampiezza del passo temporale D _t_ definita dall'utente.
+
+Total Elapsed Time = _is_ D _t_
+
+Si può ripetere più volte una fase di coltivazione senza aggiungere nuova coltivazione, semplicemente per consentire al modello di subire scorrimento viscoso per un numero controllato di passi.
+
+Se questa opzione di scorrimento viscoso non è attivata, Map3D eseguirà tutti gli incrementi di scorrimento viscoso necessari per ridurre _fer_ al di sotto della tolleranza di tensione _STOL_, prima di passare alla fase di coltivazione successiva.
+
+In entrambi i casi, la deformazione plastica accumulata eplastic è determinata come la somma degli incrementi di scorrimento viscoso plastico Deplastic per tutti i passi di scorrimento viscoso.
+
+Argomenti correlati:
+
+Plot > Surface Components > DTs Excess Shear Stress
+
+Plot > Surface Components > DEs Incremental Shear Strain
+
+Plot > Surface Components > Ts Shear Stress
+
+Plot > Surface Components > Es Shear Strain
+
+Questa funzione deve essere selezionata prima di eseguire l'analisi BEM di Map3D
+
+Analysis > BEM Analysis

@@ -1,0 +1,227 @@
+---
+title: "Discretizzazione e raggruppamento"
+---
+
+Map3D utilizza diverse strategie, distinte ma complementari, per consentire l'analisi di problemi di dimensioni molto grandi. La discretizzazione è controllata in modo che gli elementi al contorno vengano utilizzati solo nei punti in cui sono necessari. Diverse forme di raggruppamento vengono poi impiegate per ridurre i tempi di analisi e lo spazio su disco richiesto. Insieme, queste funzionalità consentono a Map3D di gestire problemi di dimensioni molto grandi (oltre 2,000,000 di elementi) su piattaforme PC.
+
+Senza raggruppamento, un problema di 64000 elementi richiederebbe 147 GB di spazio su disco. Con il raggruppamento, questo valore può essere ridotto a meno di 1 GB. Il tempo necessario per l'analisi si riduce all'incirca nella stessa proporzione. Ciò consente agli utenti di specificare in dettaglio la geometria di coltivazione esistente e di aggiungere nuove coltivazioni secondo necessità. Questo riduce notevolmente l'impegno richiesto per impostare ed eseguire le analisi e consente di considerare l'intera miniera quando necessario.
+
+Tutti i parametri di discretizzazione e di raggruppamento sono espressi in termini di rapporto tra distanza e lunghezza. In tutti i casi la distanza è misurata tra due punti di interesse (ad es. da un elemento all'altro, oppure da un elemento al punto della griglia più vicino). In questo rapporto, la lunghezza è la dimensione dell'elemento, oppure la spaziatura della griglia, in uno dei punti di interesse.
+
+I valori suggeriti per i parametri di discretizzazione e di raggruppamento sono i seguenti:
+
+- _AL_ deve essere impostato uguale al doppio della larghezza del pilastro o della camera di coltivazione più piccoli. Utilizzare le stesse unità usate per specificare le coordinate (ad es. metri o piedi).
+
+- _AG_ deve essere impostato uguale alla dimensione di interesse più piccola. Utilizzare le stesse unità usate per specificare le coordinate (ad es. metri o piedi).
+
+- _DON_ =0.5, _DOL_ = _DOC_ =1, _DOE_ = _DOG_ =2 per un errore del 10-20%
+
+- _DON_ =0.5, _DOL_ = _DOC_ =2, _DOE_ = _DOG_ =4 per un errore del 5-10%
+
+- _DON_ =1.0, _DOL_ = _DOC_ =4, _DOE_ = _DOG_ =8 per un errore &lt; 5%
+
+Questi parametri si impostano tramite la finestra di dialogo CAD > Properties > Control Parameters.
+
+I dettagli sull'uso di questi parametri per il controllo della discretizzazione e del raggruppamento sono descritti di seguito.
+
+**_DON_ e** **_AL_ - Condizionamento della matrice**
+
+Durante il processo di discretizzazione, tutte le superfici del modello (superfici dei blocchi FF e piani DD) vengono suddivise in elementi al contorno con lunghezza del lato
+
+_Lelem_ = _Delem_ / _DON_
+
+dove _Delem_ è determinata da Map3D come la distanza minima tra superfici adiacenti del modello. Poiché in alcuni punti la distanza _Delem_ può essere nulla, è necessario specificare la lunghezza minima del lato dell'elemento _AL_.
+
+_AL_ deve essere impostato uguale al doppio della larghezza del pilastro o della camera di coltivazione più piccoli. Devono essere utilizzate le stesse unità usate per specificare le coordinate (ad es. metri o piedi).
+
+Un valore di _DON_ pari a 0.5 è generalmente adeguato per tutti i problemi, tranne quelli con scavi o pilastri molto stretti. In quest'ultimo caso si raccomanda un valore di _DON_ pari a 1.0.
+
+Sebbene valori più elevati di _DON_ comportino la generazione di un maggior numero di elementi al contorno e quindi tempi di esecuzione più lunghi, ciò è necessario per ottenere un problema ben condizionato e risolvibile nel caso di scavi o pilastri molto stretti.
+
+_DON_ controlla il modo in cui le superfici dei blocchi vengono discretizzate in elementi al contorno. Questo parametro, insieme ad _AL_ , serve a garantire che l'analisi agli elementi al contorno generi una matrice dei coefficienti ben condizionata e risolvibile.
+
+Il condizionamento della matrice è direttamente correlato all'entità di _DON_ . Una matrice ben condizionata e facilmente risolvibile può essere garantita utilizzando valori più elevati (prossimi a uno) di _DON_ .
+
+![Figure from page 63](/images/page-63-img-1.png)
+
+_DON_ = 0.5
+
+![Figure from page 63](/images/page-63-img-1.png)
+
+#### _DON_ = 1.0
+
+Questi parametri controllano il grado di finezza della discretizzazione per le superfici che passano vicine tra loro. Ad esempio, confrontando gli esempi con _DON_ pari a 0.5 e a 1.0, si può osservare che valori più elevati di _DON_ producono elementi al contorno più piccoli in corrispondenza della camera di coltivazione.
+
+![Figure from page 63](/images/page-63-img-6.png)
+
+Dal punto di vista dell'analisi, esistono tre tipi fondamentali di problemi. I più facili da risolvere sono quelli che utilizzano forme tridimensionali massicce, in cui le superfici sono ben distanziate.
+
+Per questo tipo di problema viene sempre generata una matrice dei coefficienti ben condizionata, e l'effetto di _DON_ e _AL_ non è importante.
+
+![Figure from page 64](/images/page-64-img-2.png)
+
+Il tipo di problema successivo per difficoltà di risoluzione è quello in cui sono definite camere di coltivazione strette. In questo caso la distanza _Delem_ (cioè la distanza minima da un elemento all'altro) coincide con la larghezza della camera di coltivazione. Poiché la lunghezza del lato dell'elemento _Lelem_ può essere calcolata dal rapporto _DON_ come
+
+#### _Lelem_ = _Delem_ / _DON_
+
+in modo che _Lelem_ non sia inferiore ad _AL_ , valori piccoli di _DON_ genereranno elementi piccoli solo in prossimità dei punti in cui le camere di coltivazione sono strette. Allontanandosi da queste aree, la dimensione degli elementi aumenterà molto rapidamente. L'uso di elementi a forza fittizia per creare questo tipo di scavo tabulare può produrre una matrice mal condizionata, a meno che non si utilizzi un valore di _DON_ pari a circa un mezzo. Ciò deve naturalmente essere accompagnato da un valore di _AL_ sufficientemente piccolo da consentire la generazione di elementi piccoli.
+
+_AL_ deve normalmente essere impostato uguale alla larghezza del pilastro o della camera di coltivazione più stretti, oppure alla più piccola distanza tra tetto e letto. Ciò consentirà alla routine di discretizzazione di utilizzare elementi di dimensioni piccole quanto necessario per garantire un corretto condizionamento della matrice.
+
+![Figure from page 64](/images/page-64-img-7.png)
+
+Il tipo di problema più difficile da risolvere è quello in cui sono definiti pilastri stretti oppure giunti con spaziatura ridotta. Come sopra, _Delem_ è la larghezza della camera di coltivazione o del pilastro. La lunghezza del lato dell'elemento può essere calcolata anche dal rapporto _DON_ ; tuttavia, per questo tipo di problema, in cui gli scavi sono molto vicini tra loro e creano pilastri stretti, verrà generata una matrice mal condizionata e non risolvibile, a meno che non si utilizzi un valore di _DON_ pari a circa uno. Ciò deve naturalmente essere accompagnato da un valore di _AL_ sufficientemente piccolo da consentire la generazione di elementi piccoli.
+
+Il valore raccomandato di _DON_ è 0.5 per i problemi con camere di coltivazione strette e 1 per i problemi con pilastri stretti.
+
+_AL_ deve normalmente essere impostato uguale alla larghezza del pilastro più stretto oppure alla più piccola distanza tra tetto e letto. Ciò consentirà alla routine di discretizzazione di utilizzare elementi di dimensioni piccole quanto necessario per garantire un corretto condizionamento della matrice.
+
+In sintesi, _AL_ deve essere impostato uguale alla larghezza del pilastro più stretto oppure alla più piccola distanza tra tetto e letto. Se vengono generati troppi elementi, possono essere necessari valori più grandi. _DON_ deve essere impostato a 0.5 per i problemi normali e a 1.0 per i problemi in cui sono definiti pilastri stretti.
+
+Durante la discretizzazione, Map3D tenterà di soddisfare il rapporto _DON_ specificato per tutti gli elementi. Durante la discretizzazione, il numero massimo di elementi al contorno in cui può essere suddiviso il bordo di un blocco o di una piastra è 256. Se si raggiunge questo numero di suddivisioni e il rapporto _DON_ specificato non è stato ancora raggiunto, Map3D emetterà un messaggio di avviso che invita l'utente a suddividere il blocco o la piastra in parti più piccole.
+
+Al termine della discretizzazione, la distanza _Delem_ può essere tracciata utilizzando
+
+Plot > Miscellaneous > Delem Distance to nearest element on surfaces
+
+Il rapporto _Delem/Lelem_ può essere tracciato utilizzando
+
+Plot > Miscellaneous > Delem/Lelem _DON_ ratio on surfaces
+
+Le posizioni in cui _DON_ è piccolo (inferiore a 0.5) potrebbero produrre un processo di soluzione non convergente.
+
+Si noti che, se lo si desidera, questo comportamento può essere sovrascritto elemento per elemento specificando la larghezza massima per ciascun elemento
+
+#### CAD > Edit > Entity Properties > Maximum Width
+
+#### _DOL_ e _AG_ - Accuratezza della soluzione
+
+Durante il processo di discretizzazione, i blocchi e i piani DD vengono suddivisi in elementi al contorno con lunghezza del lato _Lgrid_ . La dimensione dell'elemento è determinata dalla distanza minima _Dgrid_ dal piano della griglia di punti di campo più vicino, secondo la relazione
+
+_Lgrid_ = _Dgrid_ / _DOL_
+
+Poiché in alcuni punti la distanza _Dgrid_ può essere nulla, è necessario specificare anche una lunghezza minima del lato dell'elemento _AG_.
+
+La stessa relazione viene utilizzata anche per suddividere i piani della griglia nei punti in cui vengono calcolati le tensioni, le deformazioni e gli spostamenti di campo. Verrà utilizzata una spaziatura minima della griglia pari a metà di _AG_ .
+
+Il parametro _AG_ deve essere impostato uguale alla dimensione di interesse più piccola. Per ottenere risultati ragionevolmente accurati, _AG_ deve essere impostato a circa un quarto della larghezza della camera di coltivazione o del pilastro. Ad esempio, se l'utente desidera vedere la distribuzione delle tensioni su un pilastro largo 2 m, un valore di 0.5 per _AG_ fornirebbe un numero sufficiente di punti di campo per tracciare le isolinee in modo accurato.
+
+Devono essere utilizzate le stesse unità usate per specificare le coordinate (ad es. metri o piedi).
+
+Si raccomanda un valore di _DOL_ pari a 1.0 per tutti i problemi, tranne quelli in cui è richiesta una maggiore accuratezza. Con un valore di 1.0 è atteso un errore del 10-20%. Un valore di 2.0 dovrebbe fornire un errore del 5-10%. Un valore di 4.0 dovrebbe fornire un errore inferiore al 2%.
+
+Sebbene valori più elevati di _DOL_ comportino la generazione di un maggior numero di elementi, ciò è necessario per ottenere una maggiore accuratezza.
+
+_DOL_ controlla il modo in cui le griglie e le superfici dei blocchi vengono suddivise. Questo parametro, insieme ad _AG_ , serve a controllare il livello di accuratezza di dettaglio richiesto nei risultati.
+
+_AG_ deve essere scelto in modo da riflettere la dimensione di interesse. Ad esempio, se i dettagli della distribuzione delle tensioni sono richiesti solo entro un metro dalle superfici di scavo, _AG_ deve essere impostato uguale a un metro.
+
+![Figure from page 66](/images/page-66-img-1.png)
+
+La spaziatura dei punti di campo e la lunghezza del lato dell'elemento _Lgrid_ sono determinate dal rapporto _DOL_ specificato. _Dgrid_ è determinata come la distanza minima da un dato elemento alla griglia più vicina. Poiché _Lgrid_ può essere calcolata dal rapporto _DOL_ come
+
+_Lgrid_ = _Dgrid_ / _DOL_
+
+in modo che _Lgrid_ non sia inferiore ad _AG_ , valori piccoli di _DOL_ genereranno elementi piccoli e una spaziatura ridotta della griglia solo in prossimità dei punti in cui le griglie passano vicino alle camere di coltivazione. Allontanandosi da queste aree, la dimensione degli elementi aumenterà molto rapidamente.
+
+![Figure from page 67](/images/page-67-img-1.png)
+
+_DOL_ = 1
+
+![Figure from page 67](/images/page-67-img-1.png)
+
+_DOL_ = 2
+
+![Figure from page 67](/images/page-67-img-5.png)
+
+_DOL_ = 1
+
+![Figure from page 68](/images/page-68-img-1.png)
+
+#### _DOL_ = 2
+
+Valori piccoli di _DOL_ (uno o inferiori) genereranno una spaziatura ridotta dei punti di campo ed elementi piccoli solo in prossimità dei punti in cui la griglia interseca il blocco o passa molto vicina ad esso. Allontanandosi ulteriormente da queste aree, la spaziatura dei punti di campo e la lunghezza del lato dell'elemento aumenteranno molto rapidamente. Valori più grandi di _DOL_ (due o più) aumenteranno la distanza entro cui la spaziatura dei punti di campo e la lunghezza del lato dell'elemento vengono mantenute ridotte.
+
+#### ERRORE
+
+![Figure from page 68](/images/page-68-img-5.png)
+
+L'accuratezza dei risultati è direttamente correlata all'entità di _DOL_ . Gli errori sono limitati a circa il 10-20% per _DOL_ prossimo a uno e al 5-10% per _DOL_ prossimo a due. Questi valori sono solo approssimativi; si raccomanda pertanto, nei problemi in cui è richiesta un'elevata accuratezza, di utilizzare valori di _DOL_ prossimi a quattro. Nei problemi in cui è sufficiente una bassa accuratezza, _DOL_ prossimo a uno è adeguato. Non si raccomanda di impostare _DOL_ a meno di uno.
+
+Si noti che valori elevati di _DOL_ e valori piccoli di _AG_ comportano un maggior numero di elementi e tempi di esecuzione più lunghi, ma una maggiore accuratezza.
+
+In sintesi, _AG_ deve essere impostato alla risoluzione di interesse (una frazione della larghezza della camera di coltivazione). _DOL_ deve essere impostato a 1 per risultati di analisi grossolani, a 2 per risultati di analisi dettagliati e a 4 quando è richiesta un'accuratezza molto elevata.
+
+Durante la discretizzazione, Map3D tenterà di soddisfare il rapporto _DOL_ specificato per tutti gli elementi e le griglie. Durante la discretizzazione, il numero massimo di elementi al contorno in cui può essere suddiviso il bordo di un blocco o di una piastra è 256. Anche il numero massimo di punti di campo in cui può essere suddiviso il bordo di una griglia è 256. Se si raggiunge questo numero di suddivisioni e il rapporto _DOL_ specificato non è stato ancora raggiunto, Map3D emetterà un messaggio di avviso che invita l'utente a suddividere il blocco, la piastra o la griglia in parti più piccole.
+
+Al termine della discretizzazione, la distanza _Dgrid_ può essere tracciata sulle superfici del modello utilizzando
+
+Plot > Miscellaneous > Dgird Distance to nearest grid on surfaces
+
+oppure sulle griglie utilizzando
+
+Plot > Miscellaneous > Dgrid Distance to nearest element on grids
+
+Il rapporto _Dgrid_ / _Lgrid_ può essere tracciato sulle superfici del modello utilizzando
+
+Plot > Miscellaneous > Dgrid/Lgrid _DOL_ ratio on surfaces
+
+oppure sulle griglie utilizzando
+
+Plot > Miscellaneous > Dgrid/Lgrid _DOL_ ratio on grids
+
+Si noti che, se lo si desidera, questo comportamento può essere sovrascritto griglia per griglia specificando la larghezza massima per ciascuna griglia
+
+CAD > Edit > Entity Properties > Maximum Width
+
+#### _DOR_ - Rapporto di forma dell'elemento
+
+_DOR_ controlla il rapporto di forma massimo dell'elemento. Se si determina che il rapporto tra le lunghezze dei lati di un elemento supera _DOR_ , tale elemento viene suddiviso. Il valore raccomandato di _DOR_ è 5. Se si rilevano risultati irregolari, _DOR_ deve essere ridotto a 2. Si noti che valori più piccoli di _DOR_ comportano un maggior numero di elementi e tempi di esecuzione più lunghi, ma una maggiore accuratezza.
+
+Durante la discretizzazione, Map3D tenterà di soddisfare il rapporto _DOR_ specificato per tutti gli elementi. Durante la discretizzazione, il numero massimo di elementi al contorno in cui può essere suddiviso il bordo di un blocco o di una piastra è 256. Se si raggiunge questo numero di suddivisioni e il rapporto _DOR_ specificato non è stato ancora raggiunto, Map3D emetterà un messaggio di avviso che invita l'utente a suddividere il blocco o la piastra in parti più piccole.
+
+#### _DOC_ - Raggruppamento della matrice
+
+Durante l'assemblaggio della matrice, la distanza _Delem_ tra gruppi di blocchi e piani DD viene esaminata per verificare se questi possano essere raggruppati ai fini del calcolo e della memorizzazione. L'entità del raggruppamento dipende dal numero di elementi che possono essere contenuti in una zona con lunghezza del lato _Lelem_ , determinata dalla relazione
+
+#### _Lelem_ = _Delem_ / _DOC_
+
+Si raccomanda un valore di _DOC_ pari a 1.0 per tutti i problemi, tranne quelli in cui è richiesta una maggiore accuratezza. Con un valore di 1.0 è atteso un errore del 10-20%. Un valore di 2.0 dovrebbe fornire un errore del 5-10%. Un valore di 4.0 dovrebbe fornire un errore inferiore al 5%.
+
+Sebbene valori più elevati di _DOC_ comportino problemi di dimensioni maggiori, ciò è necessario per ottenere una maggiore accuratezza.
+
+![Figure from page 70](/images/page-70-img-3.png)
+
+_DOC_ controlla il modo in cui gli elementi vengono raggruppati durante l'assemblaggio della matrice. Gli elementi con lunghezza combinata del lato _Lelem_ vengono raggruppati se la distanza _Delem_ dall'elemento interessato supera il rapporto _DOC_ richiesto. Se le distanze tra le camere di coltivazione sono grandi, è possibile raggruppare molti elementi.
+
+Valori piccoli di _DOC_ (uno o inferiori) forniranno il massimo raggruppamento; tuttavia, l'accuratezza delle tensioni in prossimità delle superfici di scavo peggiorerà e il condizionamento della matrice si ridurrà. Valori più grandi di _DOC_ (due o più) forniranno un raggruppamento minore, ma l'accuratezza e il buon condizionamento della matrice saranno mantenuti.
+
+_DOC_ deve essere impostato a 1 per risultati di analisi grossolani, a 2 per risultati di analisi dettagliati e a 4 quando è richiesta un'accuratezza molto elevata. Si noti che valori elevati di _DOC_ comportano una matrice di dimensioni maggiori e tempi di esecuzione più lunghi, ma una maggiore accuratezza.
+
+#### _DOE_ - Raggruppamento degli elementi
+
+Durante il calcolo dei punti di campo (cioè l'assemblaggio della griglia), la distanza _Dgrid_ tra questi punti e i gruppi di blocchi e piani DD viene esaminata per verificare se tali gruppi possano essere raggruppati ai fini del calcolo. L'entità del raggruppamento dipende dal numero di elementi che possono essere contenuti in una zona con lunghezza del lato _Lgrid_ , determinata dalla relazione
+
+#### _Lgrid_ = _Dgrid_ / _DOE_
+
+Si raccomanda un valore di _DOE_ pari a 2.0 per tutti i problemi, tranne quelli in cui è richiesta una maggiore accuratezza. Con un valore di 2.0 è atteso un errore del 10-20%. Un valore di 4.0 dovrebbe fornire un errore del 5-10%. Un valore di 8.0 dovrebbe fornire un errore inferiore al 5%.
+
+Sebbene valori più elevati di _DOE_ comportino tempi di analisi maggiori, ciò è necessario per ottenere una maggiore accuratezza.
+
+_DOE_ controlla il modo in cui gli elementi vengono raggruppati durante i calcoli dei punti di campo. Gli elementi con lunghezza combinata del lato _Lgrid_ vengono raggruppati se la distanza _Dgrid_ dal punto di campo supera il rapporto _DOE_ richiesto. Valori piccoli di _DOE_ (due o inferiori) forniranno il massimo raggruppamento; tuttavia, l'accuratezza delle distribuzioni delle tensioni in prossimità delle superfici di scavo peggiorerà e le distribuzioni diventeranno irregolari. Valori più grandi di _DOE_ (quattro o più) forniranno un raggruppamento minore, ma saranno garantite accuratezza e distribuzioni delle tensioni uniformi.
+
+_DOE_ deve essere impostato a 2 per risultati di analisi grossolani, a 4 per risultati di analisi dettagliati e a 8 quando è richiesta un'accuratezza molto elevata. Si noti che valori elevati di _DOE_ comportano una matrice di dimensioni maggiori e tempi di esecuzione più lunghi, ma una maggiore accuratezza.
+
+#### _DOG_ - Raggruppamento della griglia
+
+Durante il calcolo dei punti di campo (cioè l'assemblaggio della griglia), la distanza _Dgrid_ tra questi punti e i gruppi di blocchi e piani DD viene esaminata per verificare se tali punti di campo possano essere raggruppati ai fini del calcolo. L'entità del raggruppamento dipende dal numero di punti di campo che possono essere contenuti in una zona con lunghezza del lato _Lgrid_ , determinata dalla relazione
+
+_Lgrid_ = _Dgrid_ / _DOG_
+
+Si raccomanda un valore di _DOG_ pari a 2.0 per tutti i problemi, tranne quelli in cui è richiesta una maggiore accuratezza. Con un valore di 2.0 è atteso un errore del 10-20%. Un valore di 4.0 dovrebbe fornire un errore del 5-10%. Un valore di 8.0 dovrebbe fornire un errore inferiore al 5%.
+
+Sebbene valori più elevati di _DOG_ comportino tempi di analisi maggiori, ciò è necessario per ottenere una maggiore accuratezza.
+
+_DOG_ controlla il modo in cui i punti di campo vengono raggruppati durante i calcoli dei punti di campo. I punti di campo con lunghezza di spaziatura combinata _Lgrid_ vengono raggruppati se la distanza _DOG_ dall'elemento che esercita l'influenza supera il rapporto _DOG_ richiesto. Valori piccoli di _DOG_ (due o inferiori) forniranno il massimo raggruppamento; tuttavia, l'accuratezza delle distribuzioni delle tensioni in prossimità delle superfici di scavo peggiorerà e le distribuzioni diventeranno irregolari. Valori più grandi di _DOG_ (quattro o più) forniranno un raggruppamento minore, ma saranno garantite accuratezza e distribuzioni delle tensioni uniformi.
+
+_DOG_ deve essere impostato a 2 per risultati di analisi grossolani, a 4 per risultati di analisi dettagliati e a 8 quando è richiesta un'accuratezza molto elevata. Si noti che valori elevati di _DOG_ comportano una matrice di dimensioni maggiori e tempi di esecuzione più lunghi, ma una maggiore accuratezza.

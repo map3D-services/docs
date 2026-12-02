@@ -1,0 +1,53 @@
+---
+title: "File > Formato del file di modello PNT"
+---
+
+Il formato PNT è un file di dati ASCII universale con estensione ".PNT".
+
+Questo formato è utile per scambiare dati grezzi del modello con altri software CAD.
+
+Le righe di commento devono iniziare con un asterisco "*" nella colonna 1.
+
+I blocchi FF e i piani DD di Map3D sono memorizzati come una serie di polilinee, nel modo seguente:
+
+**x1 y1 z1 3 colour mtype x2 y1 z1 2 x3 y3 z3 2 x4 y4 z4 2 x5 y5 z5 1 x6 y6 z6 1 x7 y7 z7 1 x8 y8 z8 1**
+
+dove **xi yi zi** rappresentano le coordinate di ciascun punto,
+
+- **3** indica che questo punto è l'inizio di una nuova polilinea,
+
+**2** indica che questo punto fa parte della base del blocco,
+
+- **1** indica che questo punto fa parte della sommità del blocco. Questo elemento viene utilizzato solo per la definizione di forme di blocchi 3D.
+
+**colour** specifica il numero di colore che verrà utilizzato per visualizzare il blocco.
+
+Per la visualizzazione sono disponibili 10 colori in totale.
+
+- Sono numerati rispettivamente da 1 a 10, da 11 a 20, da 21 a 30, ecc., in modo che lo stesso colore venga visualizzato per i numeri 1, 11, 21, 31..., 2, 22, 32..., ecc.
+
+**mtype** specifica il tipo di elemento al contorno che verrà utilizzato per il blocco.
+
+Per le caratteristiche tridimensionali come scavi, zone di materiale alternativo, camere di coltivazione riempite ecc., si devono utilizzare elementi di tipo 1 a forza fittizia (Fictitious Force)
+
+CAD > Build > Block and CAD > Build > Block per i dettagli.
+
+- Per gli scavi minerari tabulari, le fratture e i piani di faglia si devono utilizzare elementi di tipo 2 a discontinuità di spostamento (Displacement Discontinuity)
+
+CAD > Build > DDLoop per i dettagli.
+
+Gli elementi inattivi (98 per i blocchi 3D inattivi e 99 per i piani DD inattivi) possono essere utilizzati per visualizzare elementi che devono essere inclusi solo a scopo di visualizzazione e non devono essere utilizzati per la vera e propria analisi delle tensioni.
+
+Le polilinee aggiuntive si specificano ripetendo la sequenza (ovvero iniziando una nuova riga con il numero **3**).
+
+#### Note
+
+Si devono utilizzare numeri di colore diversi per rappresentare raggruppamenti logici di blocchi (ad esempio per livelli, sezioni o unità minerarie logiche diverse, come sviluppo, coltivazione ecc.). Questi colori sono definibili dall'utente tramite
+
+#### Tools > Custom Colours
+
+Map3D combina automaticamente tutti i blocchi con lo stesso numero di colore in singole forme complesse.
+
+Poiché è facile attivare e disattivare la visualizzazione di specifici numeri di colore dei blocchi, questo offre un metodo efficiente per lavorare con dati di modello complessi
+
+#### View > Hide Block Colours

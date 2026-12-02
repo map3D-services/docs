@@ -1,0 +1,107 @@
+---
+title: "File > Formato file del modello DXF"
+---
+
+Il formato DXF è un file di scambio di disegni AutoCAD con estensione ".DXF".
+
+Questo formato è utile per scambiare i dati del modello con altri software CAD.
+
+#### Entità AutoCAD tridimensionali di tipo blocco
+
+Il metodo più affidabile per generare dati compatibili con Map3D consiste nell'utilizzare entità AutoCAD tridimensionali. Questo tipo di entità genera blocchi strutturati in modo identico ai blocchi 3D FF di Map3D, che possono quindi essere passati direttamente a Map3D. Con questo comando la chiusura di tutte le superfici è garantita, poiché ogni entità tridimensionale definisce un blocco chiuso. Esistono molti modi per generare tali oggetti in AutoCAD, come descritto di seguito.
+
+#### 3DMESH
+
+![Figure from page 527](/images/page-527-img-13.png)
+
+Il metodo consigliato per definire entità AutoCAD tridimensionali consiste nell'utilizzare il comando 3DMESH, con AutoCAD THICKNESS e WIDTH impostati a zero. Questi 3DMESH possono essere specificati con qualsiasi valore desiderato di M e N. Se N è impostato a 3 o 4, queste entità entrano in Map3D come blocchi. Questo approccio è il più generale, ma anche il più complesso da specificare, poiché è necessario definire lungo la sua lunghezza la disposizione sia del piede sia del tetto della galleria.
+
+#### PLINE, POLYLINE o ELLIPSE con WIDTH e THICKNESS
+
+![Figure from page 528](/images/page-528-img-1.png)
+
+La tecnica più semplice per generare una galleria o una camera di coltivazione con sezione rettangolare regolare e altezza uniforme consiste nell'utilizzare il comando AutoCAD PLINE. Si definisce semplicemente un UCS (sistema di coordinate utente) AutoCAD per la galleria, quindi si definisce l'asse della galleria alla quota del piede utilizzando il comando AutoCAD PLINE. La larghezza della galleria viene poi specificata con il comando AutoCAD PEDIT. È possibile specificare una larghezza costante oppure variabile a ciascun vertice. L'AutoCAD COLOUR (numero del blocco Map3D) e l'AutoCAD THICKNESS (altezza della galleria) della galleria vengono specificati con il comando AutoCAD CHANGE PROPERTIES. I comandi AutoCAD POLYLINE ed ELLIPSE possono essere utilizzati anche per creare gallerie con AutoCAD WIDTH e THICKNESS specificati.
+
+#### PLINE, POLYLINE o SOLID solo con THICKNESS
+
+![Figure from page 528](/images/page-528-img-4.png)
+
+Un altro metodo semplice per definire gallerie o camere di coltivazione con sezione rettangolare consiste nell'utilizzare uno dei comandi AutoCAD PLINE, POLYLINE o SOLID con un AutoCAD THICKNESS specificato (altezza della galleria) e AutoCAD WIDTH impostato a zero (vedere la Figura 32). Sebbene questo approccio sia più generale di PLINE, è anche più complesso da specificare, poiché è necessario definire la pianta della galleria lungo la sua lunghezza. Se si utilizzano i comandi AutoCAD PLINE o POLYLINE, è necessario formare un anello chiuso con 3 o 4 segmenti di linea.
+
+#### Altre entità AutoCAD tridimensionali
+
+AutoCAD fornisce routine per generare diversi oggetti tridimensionali, tra cui sfere, tori, parallelepipedi, coni ecc. Tutti possono essere utilizzati, se lo si desidera. L'utente è responsabile della chiusura delle estremità aperte di forme come emisferi e coni.
+
+#### Entità AutoCAD bidimensionali di tipo piastra
+
+I dati compatibili con Map3D possono essere specificati anche mediante entità AutoCAD bidimensionali. Questa tecnica non è affidabile come i metodi descritti sopra, perché la chiusura di tutte le superfici non è più garantita. L'utente deve definire gli scavi con una serie di piastre di superficie (tutte con lo stesso numero di colore AutoCAD), che devono congiungersi lungo i bordi e racchiudere completamente lo scavo con un rivestimento superficiale continuo. Queste superfici sono strutturate in modo identico alle piastre di superficie di Map3D. Con questo metodo la chiusura di tutte le superfici non è garantita, poiché l'utente potrebbe omettere una porzione di superficie, formando così un foro nella superficie dello scavo. L'utente deve prestare attenzione a posizionare tutte le piastre in modo che tutte le superfici si chiudano perfettamente.
+
+#### LINE, PLINE, 3DPOLY, POLYLINE ed ELLIPSE - solo THICKNESS
+
+![Figure from page 529](/images/page-529-img-3.png)
+
+Queste entità possono essere utilizzate per definire piastre bidimensionali. Si definisce semplicemente un UCS (sistema di coordinate utente) AutoCAD per la piastra, quindi si definisce il bordo della piastra utilizzando uno qualsiasi dei comandi AutoCAD LINE, PLINE, 3DPOLY, POLYLINE o ELLIPSE. L'AutoCAD COLOUR (numero del blocco Map3D) e l'AutoCAD THICKNESS (larghezza della piastra) vengono specificati con il comando AutoCAD CHANGE PROPERTIES. L'AutoCAD WIDTH deve essere impostato a zero.
+
+#### LINE, PLINE, 3DPOLY, POLYLINE ed ELLIPSE con solo WIDTH
+
+![Figure from page 529](/images/page-529-img-6.png)
+
+Con queste entità si definisce l'asse della piastra utilizzando uno qualsiasi dei comandi AutoCAD LINE, PLINE, 3DPOLY, POLYLINE o ELLIPSE. La larghezza viene poi specificata con il comando AutoCAD PEDIT. È possibile specificare una larghezza costante oppure variabile a ciascun vertice. L'AutoCAD THICKNESS deve essere impostato a zero.
+
+#### 3DFACE, POLYLINE o LWPOLYLINE
+
+![Figure from page 529](/images/page-529-img-9.png)
+
+Le superfici bidimensionali possono essere generate anche con il comando AutoCAD 3DFACE. Questo metodo è più generale, ma poiché è necessario specificare tutti gli spigoli del 3DFACE AutoCAD, è anche più complesso.
+
+#### 3DMESH
+
+![Figure from page 530](/images/page-530-img-4.png)
+
+Superfici bidimensionali complesse possono essere generate utilizzando tipi di 3DMESH con N maggiore di 4 (ad esempio Rulesurf, Tabsurf, Revsurf ecc.). Per queste forme, la routine di conversione DXF crea una serie di 3DFACE per descrivere la superficie dello scavo. Queste superfici sono strutturate in modo identico alle piastre di superficie di Map3D. In questi casi è abbastanza facile garantire la chiusura delle superfici, data la natura regolare della costruzione.
+
+#### Entità AutoCAD non supportate
+
+Alcune entità AutoCAD non sono supportate, cioè Map3D non è stato progettato per ricostruirle così come appaiono in AutoCAD. Tra queste entità rientrano CIRCLE, ARC e DOUGHNUT. Queste entità potrebbero essere supportate in futuri aggiornamenti di Map3D. Si noti che la maggior parte delle forme può essere generata con mezzi alternativi utilizzando il comando AutoCAD ELLIPSE o il comando 3DMESH.
+
+#### AutoCAD DXF EXTENDED ENTITY DATA
+
+DXF EXTENDED ENTITY DATA (EED) fa parte della specifica DXF. Gli EED consentono di contrassegnare ciascuna ENTITY DXF con attributi di dati personalizzati. Di seguito è riportato l'elenco degli EED supportati da Map3D.
+
+La maggior parte dei sistemi CAD consente di aggiungere questi EED al DXF. Ad esempio, Deswik li chiama "attributi", pertanto da Deswik è ora possibile creare geometrie Map3D, inclusa la specifica di nomi dei blocchi, colori e sequenza di coltivazione di Map3D:
+
+- Esportare ogni blocco utilizzando DXF-POLYLINE/POLYFACEMESH - questa è l'impostazione predefinita di Deswik.
+
+- Si consiglia di non utilizzare DXF-3DFACE.
+
+- In Deswik gli attributi vengono esportati nel DXF come AutoCAD Extended Entity Data.
+
+- I nomi degli attributi (non distinguono tra maiuscole e minuscole) sono definiti come segue: `o` MAP3D_BLOCKNAME - nome del blocco (il valore predefinito è vuoto).
+
+   - MAP3D_BLOCKCOLOR o MAP3D_BLOCKCOLOUR - numero di colore di Map3D (il valore predefinito è il numero di colore definito in Deswik).
+
+   - MAP3D_BLOCKTYPE - 1 per FF, 2 per DD, 98 per FF inattivo, 99 per DD inattivo, 0 per il piano di griglia (il valore predefinito è 1 per FF).
+
+   - MAP3D_MSTEP# - # è il numero della fase di coltivazione (il valore predefinito è scavato alla fase 1).
+
+   - Ø Ad esempio, per scavare alla fase di coltivazione 2, creare un attributo denominato MAP3D_MSTEP2, quindi specificare 0 (scavo) come valore dell'attributo.
+
+   - Ø Ad esempio, per riempire alla fase di coltivazione 3, creare un attributo denominato MAP3D_MSTEP3, quindi specificare 4 (dove  è il numero di materiale che rappresenta il riempimento) come valore dell'attributo.
+
+   - MAP3D_BLOCKNUMBER - numero identificativo univoco del blocco (il valore predefinito è un numero univoco diverso per ogni DXF-POLYLINE/POLYFACEMESH o per ogni DXF-3DFACE).
+
+- I nomi degli attributi non distinguono tra maiuscole e minuscole.
+
+- Tutti gli attributi possono essere definiti come stringhe (codice di gruppo 1000), interi (codice di gruppo 1070 o 1071) o numeri reali (codice di gruppo 1040).
+
+- Tutti gli attributi sono facoltativi: i valori predefiniti sono forniti come specificato sopra.
+
+- Si noti che, se non viene specificato alcun attributo definito da Map3D, il DXF verrà letto correttamente purché si utilizzi DXF-POLYLINE/POLYFACEMESH.
+
+- Map3D assumerà semplicemente che ogni DXF-POLYLINE/POLYFACEMESH sia un blocco separato.
+
+- Se si utilizzano più DXF-3DFACE, Map3D potrebbe avere difficoltà a raggrupparli in blocchi.
+
+- I problemi si verificano solo quando blocchi adiacenti condividono i loro spigoli e hanno lo stesso nome.
+
+- MAP3D_BLOCKNUMBER può essere utilizzato per identificare i DXF-3DFACE che appartengono a blocchi separati.

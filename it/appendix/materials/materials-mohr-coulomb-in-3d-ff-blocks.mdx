@@ -1,0 +1,169 @@
+---
+title: "Materiali > Mohr-Coulomb nei blocchi 3D FF"
+---
+
+Il materiale Mohr-Coulomb può essere utilizzato per descrivere la risposta non lineare nei blocchi 3D FF di Map3D NonLinear. Può inoltre essere utilizzato come criterio di rottura per le analisi elastiche in Map3D Fault-Slip.
+
+![Figure from page 542](/images/page-542-img-4.png)
+
+Material Name - specifica un nome descrittivo per il materiale.
+
+Material # - specifica il numero del materiale.
+
+- Il materiale n. 1 è riservato al materiale ospite.
+
+- Gli altri numeri di materiale vengono utilizzati per definire zone di materiale alternative, come minerale, gouge di faglia, riempimento, materiali ammorbiditi e così via.
+
+Material Type - specifica il tipo di materiale (Mohr-Coulomb, Hoek-Brown, Drucker-Prager, Fault-Gouge, Equilibrated-Gouge, Yielding-Pillar, Hyperbolic-Backfill, Quadratic-Backfill, Softened-Material oppure nessuno).
+
+- Mohr-Coulomb - definisce l'inviluppo di rottura come una retta.
+
+- Per i blocchi 3D FF, il criterio di Mohr-Coulomb definisce la resistenza in termini di tensioni principali come segue:
+
+#### Mohr-Coulomb nei blocchi 3D FF
+
+![Figure from page 543](/images/page-543-img-2.png)
+
+- Tension cutoff e _UCS_ - sono specificati in unità di tensione (MPa o psi).
+
+- L'angolo di attrito e l'angolo di dilatanza sono specificati in gradi.
+
+- La coesione è legata a _UCS_ e all'angolo di attrito dalla relazione _UCS_ =2 _Coh_ tan(45+j/2). Se si specifica la coesione, _UCS_ viene determinato da questa relazione.
+
+- I valori di picco di questi parametri vengono utilizzati fino alla rottura. Dopo lo snervamento, vengono utilizzati i valori residui per ottenere una risposta di addolcimento da deformazione (strain softening).
+
+- I valori residui vengono ignorati nelle analisi elastiche.
+
+Young's Modulus e Poisson's Ratio - specificano il modulo di Young (alla scala dell'ammasso roccioso - deformazione) in unità di tensione (MPa o psi).
+
+- I valori di picco di questi parametri vengono utilizzati fino alla rottura.
+
+- Dopo lo snervamento vengono utilizzati i valori residui. I valori residui vengono ignorati nelle analisi elastiche.
+
+Standard Deviation - specifica la deviazione standard in unità di tensione (MPa o psi).
+
+- Questo parametro descrive l'incertezza sui parametri di resistenza.
+
+- Questo parametro viene utilizzato solo per tracciare la probabilità di rottura per taglio Plot > Strength Factors > Rockmass Probability N-distribution.
+
+Viscous Modulus ( _Gn_ e _Gs_ ) - Questi parametri vengono utilizzati solo nelle analisi non lineari (blocchi 3D FF in Map3D Non-Linear e piani DD in Map3D Fault-Slip). Per i blocchi 3D FF viene utilizzato solo _Gs_.
+
+- Il modulo viscoso descrive la risposta di scorrimento viscoso, dove la resistenza allo scorrimento viscoso è determinata dal coefficiente di scorrimento viscoso _C_ moltiplicato per la velocità di deformazione plastica. Si noti che l'utente deve scegliere sia il coefficiente di scorrimento viscoso _C_ sia la dimensione del passo temporale D _t_, quindi specificarne il quoziente come modulo viscoso _G_.
+
+- Specificare il modulo viscoso in unità di tensione (MPa o psi).
+
+Expansion Coefficient e Conductivity sono utilizzati solo in Map3D Thermal-Fluid Flow.
+
+- Map3D Thermal-Fluid Flow può essere utilizzato per risolvere simultaneamente il flusso stazionario di calore/fluidi accoppiato all'analisi delle tensioni.
+
+Elastic only - se selezionata, questo materiale avrà solo una risposta elastica, ossia i parametri di resistenza non verranno utilizzati.
+
+- Questa opzione può essere utilizzata per definire zone con proprietà elastiche e/o stati di tensione iniziali diversi. Ciò può includere, ad esempio, dicchi rigidi, zone di minerale tenero, riempimento o elementi di sostegno.
+
+Elasto-Plastic - se selezionata, questo materiale avrà una risposta elasto-visco-plastica, ossia i parametri di resistenza verranno utilizzati come legge di flusso.
+
+- Questa opzione può essere utilizzata per definire zone con proprietà elastiche e parametri di resistenza diversi.
+
+- Si noti che in Map3D Fault-Slip solo gli elementi DD (ossia il gouge di faglia) possono avere una risposta non lineare.
+
+- In Map3D Non-Linear anche l'ammasso roccioso 3D può subire snervamento plastico.
+
+Inactive - se selezionata, questo materiale non verrà utilizzato nell'analisi delle tensioni e pertanto non influirà sulle tensioni, sulle deformazioni o sugli spostamenti previsti.
+
+- Questa opzione può essere utilizzata per definire zone con parametri di resistenza diversi da utilizzare nella generazione delle isolinee dei fattori di resistenza.
+
+User Defined - consente di specificare parametri definiti dall'utente da utilizzare nella generazione delle isolinee.
+
+- Per ogni numero di materiale vengono definiti parametri diversi.
+
+   - Plot > Stress > User
+
+- Questi parametri vengono utilizzati con
+
+- Questa opzione può essere utilizzata per definire zone con parametri di resistenza diversi da utilizzare nella generazione delle isolinee dei fattori di resistenza.
+
+Dump to File - consente di esportare in un file tutti i dati delle proprietà del materiale, per visualizzarli in Blocco note o in Excel.
+
+Copy from material - consente di copiare le proprietà del materiale da un numero di materiale a un altro. Vengono copiate tutte le proprietà, compreso lo stato di tensione.
+
+Stress State - specifica lo stato di tensione iniziale (a campo lontano) del materiale.
+
+- La maggior parte dei materiali viene inserita nei blocchi con lo stesso stato di tensione (a campo lontano).
+
+- Materiali come puntelli o riempimento vengono posizionati con tensioni iniziali prossime a zero.
+
+Nell'analisi elastica, le tensioni principali vengono normalmente utilizzate con il criterio di resistenza di Mohr-Coulomb o di Hoek-Brown per stimare l'entità del danno dovuto a sovratensione. È lecito attendersi che una maggiore tensione in eccesso in un'analisi elastica sia in generale correlata a maggiori quantità di deformazione plastica in un'analisi non lineare. Poiché nessuno dei parametri dipende dall'orientamento, questo criterio è rappresentativo della stabilità di un ammasso roccioso omogeneo.
+
+#### Mohr-Coulomb nei blocchi 3D FF
+
+![Figure from page 544](/images/page-544-img-21.png)
+
+La sovratensione può essere rappresentata in diversi modi, tra cui:
+
+Plot > Strength Factors > dS1 - Excess Stress
+
+Plot > Strength Factors > dTmax - Excess Stress
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factor > SF-B - Strength/Stress
+
+Plot > Strength Factors > SF-C - Strength/Stress
+
+Al contrario, nell'analisi non lineare le tensioni non possono mai superare la resistenza, a meno che non venga utilizzato un certo scorrimento viscoso (in quest'ultimo caso, lo scorrimento viscoso può consentire stati di tensione superiori al criterio di rottura, indicando quindi una mancanza di equilibrio statico). Pertanto, per l'analisi non lineare si considera normalmente direttamente la deformazione plastica, o la velocità di deformazione plastica, prevista dal modello come indicatore del danno.
+
+Nei blocchi 3D FF, le deformazioni elastiche sono determinate dalle tensioni mediante
+
+sxx   = sxxf  + [ (1-n) exxelastic + n ( eyyelastic + ezzelastic ) ] _E_ / [ (1+n) (1-2n) ] syy  = syyf + [ (1-n) eyyelastic + n ( ezzelastic + exxelastic  ) ] _E_ / [ (1+n) (1-2n) ] szz   = szzf  + [ (1-n) ezzelastic  + n ( exxelastic + eyyelastic ) ] _E_ / [ (1+n) (1-2n) ] txy  = txyf +  exyelastic _E_ / (1+n) tyz  = tyzf  +  eyzelastic _E_ / (1+n) txz  = txzf  +  exzelastic _E_ / (1+n)
+
+dove _E_ e n rappresentano rispettivamente il modulo di Young (alla scala dell'ammasso roccioso - deformazione) e il coefficiente di Poisson, mentre sf e tf rappresentano lo stato di tensione iniziale (precedente alla coltivazione)
+
+In Map3D Non-Linear, se la tensione supera la resistenza, la deformazione plastica può essere determinata limitando la tensione
+
+dove
+
+s1 - s1° - _C_ De1plastic /D _t_ = _UCS_ + _q_ ( s3 - s3° - _C_ De3plastic /D _t_ ) s1°  = [ (1-n) e1plastic + n ( e2plastic + e3plastic ) ] _E_ / [ (1+n) (1-2n) ] s2°  = [ (1-n) e2plastic + n ( e3plastic + e1plastic ) ] _E_ / [ (1+n) (1-2n) ] s3°  = [ (1-n) e3plastic + n ( e1plastic + e2plastic ) ] _E_ / [ (1+n) (1-2n) ]
+
+La deformazione plastica accumulata eplastic è determinata come somma degli incrementi di deformazione plastica Deplastic per tutti i passi di scorrimento viscoso.
+
+Se la tensione scende al di sotto del limite di trazione (tension cutoff), la deformazione plastica può essere determinata limitando la tensione
+
+s3 - s3° - _C_ De3plastic /D _t_ = _To_
+
+La deformazione volumetrica plastica può avere anche una componente di dilatanza
+
+evolume = ( e1plastic + e2plastic + e3plastic ) = tan( _dilation angle_ ) e1plastic
+
+La deformazione totale è uguale alla somma della parte elastica e della parte plastica.
+
+La risposta di scorrimento viscoso viene simulata mediante un modello di scorrimento viscoso lineare (di Bingham).
+
+![Figure from page 546](/images/page-546-img-1.png)
+
+Ad ogni passo di scorrimento viscoso, lo stato di tensione su tutti gli elementi in snervamento (elementi in cui la tensione supera la resistenza) viene calcolato come resistenza più resistenza allo scorrimento viscoso
+
+s = _Strength_ + _C_ Deplastic /D _t_
+
+_C_ = _G_ D _t_
+
+dove la resistenza allo scorrimento viscoso è determinata come il coefficiente di scorrimento viscoso _C_ moltiplicato per la velocità di deformazione plastica. Si noti che l'utente deve scegliere sia il coefficiente di scorrimento viscoso _C_ sia la dimensione del passo temporale D _t_, quindi specificarne il quoziente come modulo viscoso _G_. La resistenza allo scorrimento viscoso può essere utilizzata semplicemente come tecnica per smorzare le deformazioni non lineari oppure per la simulazione dello scorrimento viscoso dipendente dal tempo reale
+
+#### Analysis > Options > Creep
+
+Le deformazioni possono essere rappresentate in diversi modi, tra cui:
+
+Plot > Strain > Value > Elastic
+
+Plot > Strain > Value > Plastic Plot > Strain > Value > Total
+
+Plot > Strain > E1 - Major principal strain Plot > Strain > E2 - Intermediate principal strain
+
+Plot > Strain > E3 - Minor principal strain
+
+Plot > Strain > Emax - Maximum shear strain
+
+Plot > Strain > Evolume - Volumetric shear strain
+
+Argomenti correlati:
+
+Hoek-Brown nei blocchi 3D FF
+
+Drucker-Prager nei blocchi 3D FF

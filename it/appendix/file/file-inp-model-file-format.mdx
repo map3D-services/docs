@@ -1,0 +1,361 @@
+---
+title: "File > Formato file del modello INP"
+---
+
+Il formato INP è un file di dati ASCII modificabile con estensione ".INP".
+
+Questo è il formato di modello Map3D consigliato. Con questo formato sono supportate tutte le funzionalità di Map3D.
+
+Il file è organizzato in 7 sezioni:
+
+1. Titolo del lavoro
+
+2. Parametri di controllo
+
+3. Specifica dei blocchi
+
+4. Specifica delle coordinate
+
+5. Specifica delle proprietà dei materiali
+
+6. Specifica delle griglie
+
+7. Specifica delle fasi di coltivazione
+
+Le righe di commento devono iniziare con un asterisco "*" nella colonna 1.
+
+Le righe vuote vengono ignorate.
+
+La lunghezza massima di una riga è di 256 caratteri.
+
+Per separare i campi di dati è possibile utilizzare virgole o spazi.
+
+#### 1. Titolo del lavoro
+
+Questa sezione consente di specificare un titolo descrittivo del progetto: deve essere specificata 1 riga di dati. Le virgolette non sono necessarie. Verranno utilizzati solo i primi 70 caratteri.
+
+#### 2. Parametri di controllo
+
+Questa sezione consente di specificare i parametri di controllo del lavoro.
+
+#### _NLD,NIT,NPS RPAR,STOL AL,AG DOL,DON DOC,DOE,DOG,DOR_
+
+Deve essere specificata 1 riga di dati. Tutti i parametri devono comparire su una sola riga.
+
+Devono essere specificati solo i primi 7 parametri ( **_NLD,NIT,NPS  RPAR,STOL  AL,AG_** ). Ai parametri rimanenti verranno assegnati valori predefiniti, che possono essere o meno appropriati per la propria applicazione.
+
+Per una descrizione dettagliata dei parametri, fare riferimento a CAD > Properties > Control Parameters
+
+**_NPS_** Questo elemento specifica il numero di piani di simmetria da utilizzare nell'analisi. Normalmente non si utilizzano piani di simmetria. Se si utilizza la simmetria, le tensioni di campo lontano (Stress State) devono essere allineate con l'asse di simmetria.
+
+**_NPS_** =0   nessuna simmetria **_NPS_** =1 _x_ &lt;=> _-x_ , la geometria è riflessa nel piano _y-z_ **_NPS_** =2 _x_ &lt;=> _-x_ e _y_ &lt;=> _-y_ , la geometria è riflessa nei piani _y-z_ e _x-z_ **_NPS_** =3 _x_ &lt;=> _-x, y_ &lt;=> _-y_ e _z_ &lt;=> _-z_ , la geometria è riflessa nei piani _y-z_ , _x-z_ e _x-y_
+
+**_RPAR_** Durante il processo di soluzione della matrice, il parametro di rilassamento viene modificato continuamente dal programma nel tentativo di ottenere la convergenza con il minor numero possibile di iterazioni. Questo parametro limita il valore massimo che verrà utilizzato. Per problemi ben condizionati si consiglia il valore suggerito di 1.2. Per problemi molto mal condizionati si dovrebbe utilizzare un valore di 0.8.
+
+#### 3. Specifica dei blocchi
+
+Questa sezione consente di definire la geometria del modello. Qui vengono costruiti i blocchi FF 3D e i piani DD.
+
+**_N  'Block_Name' I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** **_Type  Thickness,Width_**
+
+Per ciascun blocco deve essere specificata 1 riga di dati.
+
+Tutti i parametri devono comparire su una sola riga. Devono essere specificati solo i primi 5 parametri ( **_N I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** ). Utilizzare **_N_** =0 per terminare l'elenco dei blocchi. Per una descrizione dettagliata dei parametri, fare riferimento a
+
+CAD > Build > Block
+
+CAD > Build > FF Loop
+
+#### CAD > Build > DD Loop
+
+- **_N_** specifica il numero di colore del blocco. Viene utilizzato per identificare questo blocco quando si impostano i codici dei materiali e anche per impostare il colore del blocco nella visualizzazione grafica. Per rappresentare raggruppamenti logici di blocchi si dovrebbero utilizzare numeri di colore diversi (ad es. per livelli, sezioni o unità minerarie logiche, come sviluppo, coltivazione, ecc.). Il maggior numero possibile di blocchi dovrebbe utilizzare lo stesso numero di identificazione del blocco.
+
+Per la visualizzazione sono disponibili 10 colori in totale. Questi sono numerati rispettivamente
+
+da 1 a 10, da 11 a 20, da 21 a 30, ecc.,
+
+in modo che venga visualizzato lo stesso colore per i numeri
+
+1, 11, 21...,
+
+- 2, 22, 32...,
+
+3, 23, 33..., etc.
+
+- **_'Block_Name'_** specifica un nome descrittivo per il blocco (ad es. camera di coltivazione 4540). Il programma utilizzerà questo nome quando fornisce informazioni sul volume del blocco, errori e avvisi. Il nome del blocco è facoltativo, ma se utilizzato deve essere racchiuso tra apici singoli. Verranno utilizzati solo i primi 20 caratteri di qualsiasi nome di blocco.
+
+- **_I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** rappresentano i numeri dei punti di coordinate che formano gli angoli del blocco. Questi sono descritti in dettaglio più avanti.
+
+- **_Type_** specifica quale tipo di elemento al contorno utilizzare. Gli elementi inattivi (98 per FF inattivi e 99 per DD inattivi) possono essere utilizzati per visualizzare elementi da includere solo a scopo di visualizzazione e non da utilizzare per l'effettiva analisi delle tensioni.
+
+- Per elementi tridimensionali come scavi, zone di materiali alternativi, camere di coltivazione con riempimento, ecc., si dovrebbero utilizzare elementi di tipo **_Type_** =1 (forza fittizia).
+
+![Figure from page 533](/images/page-533-img-7.png)
+
+- I primi 4 angoli ( **_I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** ) rappresentano i numeri di coordinate che definiscono un lato (ad es. la base) di un blocco a 6 facce. I 4 angoli successivi ( **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** ) definiscono il lato opposto del blocco (ad es. la sommità). Gli angoli possono essere immessi in senso orario o antiorario. Qualsiasi angolo può essere ripetuto per definire forme a 3 facce e cunei. I blocchi possono essere collegati tra loro per formare scavi di forma più grande e complessa utilizzando numeri di coordinate comuni per specificare i blocchi adiacenti.
+
+![Figure from page 533](/images/page-533-img-9.png)
+
+- Se lo si desidera, è possibile costruire superfici a 3 o 4 lati utilizzando solo i primi 4 angoli ( **_I1,I2,I3,I4_** ). I 4 angoli successivi ( **_I5,I6,I7,I8_** ) devono essere specificati come zeri. Gli angoli possono essere immessi in senso orario o antiorario. Qualsiasi angolo può essere ripetuto per definire forme a 3 facce e cunei.
+
+- Queste superfici possono essere collegate tra loro per formare scavi di forma più grande e complessa utilizzando numeri di coordinate comuni per specificare le piastre adiacenti. È necessario fare attenzione a costruire superfici completamente chiuse, senza lasciare buchi o piastre mancanti.
+
+- Gli elementi di tipo **_Type_** =2 (Displacement Discontinuity) si dovrebbero utilizzare per gli scavi di coltivazione tabulare, le fratture e i piani di faglia.
+
+![Figure from page 534](/images/page-534-img-1.png)
+
+- Le superfici vengono costruite a 3 o 4 lati utilizzando solo i primi 4 angoli ( **_I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** ). I 4 angoli successivi ( **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** ) devono essere specificati come zeri. Gli angoli possono essere immessi in senso orario o antiorario. Qualsiasi angolo può essere ripetuto per definire forme a 3 facce e cunei.
+
+- Queste superfici possono essere collegate tra loro per formare forme più grandi e complesse utilizzando numeri di coordinate comuni per specificare le superfici adiacenti.
+
+- **_Thickness_** Questo parametro viene utilizzato solo per gli elementi di tipo 2 (discontinuità di spostamento), dove serve a specificare lo spessore apparente del materiale di riempimento (ovvero gouge di faglia, spessore del filone, larghezza di coltivazione o altezza del pilastro). Lo spostamento normale (chiusura) di questo elemento, una volta riempito, sarà limitato a questo spessore. Inoltre, lo spostamento normale (chiusura) e lo spostamento di taglio (ride) vengono divisi per lo _Thickness_ per determinare la deformazione che si verifica nel materiale di riempimento. Questo parametro deve essere specificato nelle stesse unità utilizzate per specificare le posizioni delle coordinate (ovvero metri o piedi).
+
+- **_Width_** specifica la larghezza massima consentita.
+
+- Questo parametro può essere utilizzato per imporre una discretizzazione uniforme sulle entità selezionate. Occorre prestare estrema cautela nello specificare questo valore, poiché un valore piccolo può facilmente portare a un problema di dimensioni enormi.
+
+- In generale questo parametro dovrebbe essere lasciato vuoto (ovvero non utilizzato) e la discretizzazione dovrebbe essere affidata ai parametri **_AL_** e **_AG_**. Questi ultimi concentrano gli elementi solo dove sono richiesti i risultati dell'analisi, ottimizzando così l'uso degli elementi e riducendo al minimo le dimensioni del problema.
+
+- Per un esempio di utilizzo di questo parametro, fare riferimento a Esempio di coltivazione tabulare.
+
+#### Un esempio semplice
+
+![Figure from page 535](/images/page-535-img-1.png)
+
+Per illustrare la creazione del modello mediante blocchi tridimensionali, si consideri la costruzione di una semplice configurazione di punto di estrazione. Questo modello è stato assemblato con 7 blocchi. I blocchi 1, 2 e 3 formano la galleria di estrazione, il blocco 4 forma la traversa, i blocchi 5 e 6 rappresentano il punto di estrazione e il blocco 7 rappresenta la camera di coltivazione. Map3D riconosce ed elimina le superfici comuni ai blocchi adiacenti.
+
+Molti blocchi possono condividere lo stesso numero di blocco (colore), consentendo di utilizzare un gruppo di blocchi per costruire scavi di forma complessa. Un aspetto importante è che si dovrebbe utilizzare il minor numero possibile di numeri di blocco, poiché tutte le superfici tra blocchi con numeri di blocco diversi verranno mantenute nel database.
+
+![Figure from page 535](/images/page-535-img-4.png)
+
+I numeri di coordinate per la stessa configurazione di punto di estrazione sono necessari se si desidera costruire il modello utilizzando la specifica del file di input di Map3D. I blocchi sarebbero numerati come segue:
+
+- Block Specification
+
+- N 'Block Name' I1,I2,I3,I4 I5,I6,I7,I8 Type,Thic,Width
+
+- 1 'Block 1' 1 2 7 8 9 10 15 16 1 0 0
+
+- 1 'Block 2' 2 3 6 7 10 11 14 15 1 0 0
+
+- 1 'Block 3' 3 4 5 6 11 12 13 14 1 0 0
+
+- 1 'Block 4' 7 6 26 25 15 14 30 29 1 0 0
+
+- 2 'Block 5' 25 26 27 28 29 30 31 32 1 0 0
+
+- 2 'Block 6' 21 22 23 24 25 26 27 28 1 0 0
+
+- 2 'Block 7' 17 18 19 20 21 22 23 24 1 0 0
+
+0
+
+#### 4. Specifica delle coordinate
+
+Questa sezione consente di specificare le posizioni delle coordinate utilizzate per definire gli angoli dei blocchi, dei piani DD e dei piani di griglia.
+
+#### _M X,Y,Z_
+
+Per ciascun punto di coordinate deve essere specificata 1 riga di dati. Tutti i parametri devono comparire su una sola riga. Devono essere specificati tutti e 4 i parametri ( **_M X,Y,Z_** ). Utilizzare N=0 per terminare l'elenco delle coordinate.
+
+**_M_** Questo parametro è il numero della coordinata. Le coordinate possono essere immesse in qualsiasi ordine.
+
+- **_X,Y,Z_** Questi parametri rappresentano la posizione della coordinata. Si consiglia di utilizzare **_X_** per Est, **_Y_** per Nord e **_Z_** per la quota (positiva verso l'alto). I valori devono essere specificati in unità di lunghezza (metri o piedi).
+
+#### 5. Specifica delle proprietà dei materiali
+
+Questa sezione consente di specificare le proprietà di ciascun materiale utilizzato nel modello. Le proprietà di ciascun materiale sono definite in gruppi di tre righe che specificano rispettivamente lo stato tensionale, i parametri costitutivi e i parametri di resistenza.
+
+**_M_ sa, sb, sc   Dsa, Dsb, Dsc** **_Ta,Pa,Tc   Datum   t/h_ ,D** **_t/h Mt   E_ p** **_,E_ r** **_v_ p** **_,v_ r** **_G_ n** **_,G_ s** **_A,C   'Material Name'_**
+
+#### _Mf T_ o p , _T_ o r _UCS_ p , _UCS_ r _Cohesion_ p , _Cohesion_ r fp , fr fi
+
+Per una descrizione dettagliata dei parametri, fare riferimento a CAD > Properties > Material Properties
+
+- Per ciascun materiale devono essere specificate 3 righe di dati; utilizzare _N=0_ per terminare l'elenco.
+
+#### Specifica delle proprietà dei materiali - Riga 1 - Stato tensionale
+
+Questa riga di dati definisce lo stato tensionale iniziale per il materiale numero **_N_** . Il materiale numero 1 è riservato all'ammasso roccioso ospite.
+
+**_M_ sa, sb, sc   Dsa, Dsb, Dsc** **_Ta,Pa,Tc   Datum   t/h_ ,D** **_t/h_**
+
+Per ciascun materiale deve essere specificata 1 riga di dati numerici. Tutti i parametri devono comparire su una sola riga. Devono essere specificati solo i primi 4 parametri ( **_M_ sa, sb, sc** ). Per una descrizione dettagliata dei parametri, fare riferimento a Stress State
+
+#### Specifica delle proprietà dei materiali - Riga 2 - Proprietà costitutive
+
+Le proprietà costitutive possono essere specificate in cinque modi diversi,
+
+**_Mt_ =1** **_E_ p** **_,E_ r** **_v_ p** **_,v_ r** **_G_ n** **_,G_ s** **_0,0   A,C   'Material Name'_**
+
+- dove **_E_ p** **_,E_ r** **_v_ p** **_,v_ r** rappresentano rispettivamente i valori di picco e residui del modulo di Young (scala dell'ammasso roccioso - deformazione) e del coefficiente di Poisson
+
+#### _E_ = 9 _BS_ /(3 _B_ + _S_ )
+
+#### _v_ = (3 _B_ -2 _S_ )/(6 _B_ +2 _S_ )
+
+**_G_ n** **_,G_ s** rappresentano rispettivamente i moduli viscosi normale e di taglio,
+
+- **_A,C_** rappresentano rispettivamente il coefficiente di espansione e la conducibilità (utilizzati solo in Map3D Thermal-Fluid Flow).
+
+Per ulteriori dettagli, fare riferimento a
+
+**Mohr-Coulomb nei blocchi 3D FF**
+
+**Mohr-Coulomb nei piani DD**
+
+- **_Mt_ =2** **_B_ p** **_,B_ r** **_S_ p** **_,S_ r** **_G_ n** **_,G_ s** **_0,0   A,C   'Material Name'_**
+
+   - dove **_B_ p** **_,B_ r** **_S_ p** **_,S_ r** rappresentano rispettivamente i valori di picco e residui dei moduli di compressibilità volumetrica e di taglio,
+
+**_B_ =** **_E_ (1-2** **_v_ )/3**
+
+**_S_ =** **_E_ / [ 2(1+** **_v_ ) ]**
+
+**_G_ n** **_,G_ s** rappresentano rispettivamente i moduli viscosi normale e di taglio,
+
+   - **_A,C_** rappresentano rispettivamente il coefficiente di espansione e la conducibilità (utilizzati solo in Map3D Thermal-Fluid Flow).
+
+- **_Mt_ =3** **_Kn_ p** **_,Kn_ r** **_Ks_ p** **_,Ks_ r** **_G_ n** **_,G_ s** **_0,0   A,C   'Material Name'_**
+
+   - dove **_Kn_ p** **_,Kn_ r** **_Ks_ p** **_,Ks_ r** rappresentano rispettivamente i valori di picco e residui della rigidezza normale e di taglio,
+
+#### _K_ n = _N/Thickness K_ s = _S/Thickness_
+
+**_G_ n** **_,G_ s** rappresentano rispettivamente i moduli viscosi normale e di taglio,
+
+- **_A,C_** rappresentano rispettivamente il coefficiente di espansione e la conducibilità (utilizzati solo in Map3D Thermal-Fluid Flow).
+
+Questo tipo di materiale può essere utilizzato solo nei piani DD.
+
+**_Mt_ =4** **_N_ p** **_,N_ r** **_S_ p** **_,S_ r** **_G_ n** **_,G_ s** **_B,Et   A,C   'Material Name'_**
+
+- dove **_N_ p** **_,N_ r** **_S_ p** **_,S_ r** rappresentano rispettivamente i valori di picco e residui dei moduli normale e di taglio,
+
+- **_G_ n** **_,G_ s** rappresentano rispettivamente i moduli viscosi normale e di taglio,
+
+- **_A,C_** rappresentano rispettivamente il coefficiente di espansione e la conducibilità (utilizzati solo in Map3D Thermal-Fluid Flow).
+
+Questo tipo di materiale può essere utilizzato solo nei piani DD.
+
+Per ulteriori dettagli, fare riferimento a **Gouge di faglia nei piani DD**
+
+**_Mt_ =5** **_N_ p** **_,N_ r** **_S_ p** **_,S_ r** **_G_ n** **_,G_ s** **_B,Et   A,C   'Material Name'_**
+
+- dove **_N_ p** **_,N_ r** **_S_ p** **_,S_ r** rappresentano rispettivamente i valori di picco e residui dei moduli normale e di taglio,
+
+- **_G_ n** **_,G_ s** rappresentano rispettivamente i moduli viscosi normale e di taglio,
+
+- **_B,Et_** rappresentano rispettivamente il limite di compressione e la deformazione di transizione,
+
+- **_A,C_** rappresentano rispettivamente il coefficiente di espansione e la conducibilità (utilizzati solo in Map3D Thermal-Fluid Flow).
+
+Questo tipo di materiale può essere utilizzato solo nei piani DD. Per ulteriori dettagli, fare riferimento a **Backfill-Hyperbolic in DD planes**
+
+Per l'ammasso roccioso ospite e per le zone non omogenee racchiuse da elementi FF, il valore di **_Mt_** deve essere 1 o 2. Per il materiale di riempimento posto negli elementi DD è possibile utilizzare qualsiasi valore di **_Mt_**.
+
+Per l'analisi elastica viene utilizzato solo il valore di picco. Nell'analisi non lineare (scorrimento di faglia o plasticizzazione del materiale in Map3D Non-Linear), il valore residuo viene utilizzato solo dopo la plasticizzazione del materiale.
+
+![Figure from page 538](/images/page-538-img-3.png)
+
+#### Specifica delle proprietà dei materiali - Riga 3 - Parametri di resistenza
+
+Per ciascun materiale deve essere specificata 1 riga di dati numerici.
+
+Tutti i parametri devono comparire su una sola riga.
+
+Se **_Mf_** è diverso da zero, devono essere specificati tutti i parametri. I parametri di resistenza possono essere specificati in quattro modi diversi:
+
+#### _Mf_ =0
+
+Non viene utilizzato alcun criterio di rottura.
+
+**_Mf_ =1** **_To_ p** **_,To_ r** **_UCS_ p** **_,UCS_ r** **_Cohesion_ p** **_,Cohesion_ r wp** **_,_ wr wi**
+
+Questi parametri sono definiti in dettaglio in
+
+**Mohr-Coulomb nei blocchi 3D FF**
+
+**Mohr-Coulomb nei piani DD**
+
+**_Mf_ =2** **_To_ p** **_,To_ r sc p** **_,_ sc r** **_m_ p** **_,m_ r** **_s_ p** **_,s_ r** Questi parametri sono definiti in dettaglio in
+
+**Hoek-Brown in blocchi 3D FF**
+
+#### _Mf_ =3 _To_ p _,To_ r _UCS_ p _,UCS_ r _Cohesion_ p _,Cohesion_ r wp _,_ wr
+
+Questi parametri sono definiti in dettaglio in
+
+**Drucker-Prager in blocchi FF 3D**
+
+#### 6. Specifica delle griglie
+
+Questa sezione consente di definire la posizione dei piani di griglia in cui verranno calcolati i risultati dell'analisi.
+
+**_N  'Gird_Name' I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** 0,0,0,0
+
+**_N  'Grid_Name' I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** **_Type  Thickness,Width_**
+
+Per ciascun blocco deve essere specificata 1 riga di dati.
+
+Tutti i parametri devono comparire su una sola riga.
+
+Utilizzare **_N_** =0 per terminare l'elenco delle griglie.
+
+- **_N_** Questo parametro è il numero della griglia. Le griglie dovrebbero essere numerate consecutivamente a partire da 1, ma possono essere immesse in qualsiasi ordine.
+
+**_I3 I2_**
+
+**_I4 I1_**
+
+- **_'Grid_Name'_** Questo parametro consente di specificare un nome descrittivo per la griglia (ad es. griglia del tetto attraverso la camera di coltivazione 4540). Il programma utilizzerà questo nome quando fornisce informazioni sulla griglia. Il nome della griglia è facoltativo, ma se utilizzato deve essere racchiuso tra apici singoli. Verranno utilizzati solo i primi 20 caratteri di qualsiasi nome di griglia.
+
+- **_I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** Questi parametri rappresentano i numeri dei punti di coordinate che formano gli angoli della griglia.
+
+Le griglie vengono costruite utilizzando piani a 4 lati. Gli angoli possono essere immessi in senso orario o antiorario.
+
+**_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** Questi parametri non vengono utilizzati e devono essere specificati come zeri. **_Thickness_** Questo parametro non viene utilizzato e deve essere specificato come zero. **_Spacing_** specifica la spaziatura massima consentita.
+
+- Questo parametro può essere utilizzato per imporre una discretizzazione uniforme sulla griglia. Occorre prestare estrema cautela nello specificare questo valore, poiché un valore piccolo può facilmente portare a un problema di dimensioni enormi.
+
+- In generale questo parametro dovrebbe essere impostato a zero (ovvero non utilizzato) e la discretizzazione dovrebbe essere affidata ai parametri **_AL_** e **_AG_**. Questi ultimi concentrano gli elementi solo dove sono richiesti i risultati dell'analisi, ottimizzando così l'uso degli elementi e riducendo al minimo le dimensioni del problema.
+
+#### 7. Specifica delle fasi di coltivazione
+
+Questo elemento consente di specificare il codice del materiale da assegnare alle entità selezionate a ciascuna fase di coltivazione.
+
+#### _'Mining_Step_Title'_
+
+#### _N, Mc_
+
+Per ciascuna specifica di blocco deve essere specificata 1 riga di dati numerici.
+
+Tutti i parametri devono comparire su una sola riga.
+
+Devono essere specificati 2 parametri ( **_N,Mc_** ).
+
+La sequenza di coltivazione è definita specificando ripetutamente un elenco di codici dei materiali. Ogni elenco termina con **_N_** =0. A ciascuna fase di coltivazione è necessario specificare solo i codici dei materiali che cambiano. I blocchi rimarranno inattivi finché non viene assegnato un codice del materiale.
+
+Ai blocchi a cui non viene mai assegnato un codice del materiale verrà assegnato un tipo di blocco 98 o 99 (ovvero inattivo); tali blocchi saranno inclusi nel database solo a scopo di visualizzazione, non saranno utilizzati nell'analisi e per queste superfici non verranno create intersezioni.
+
+- **_'Mining_Step_Title'_** Questo parametro consente di specificare un nome descrittivo per ciascuna fase di coltivazione. Il programma utilizzerà questo nome quando fornisce informazioni sulla fase di coltivazione. È facoltativo, ma se utilizzato deve essere racchiuso tra apici singoli.
+
+- **_N_** Questo parametro è il numero di identificazione del blocco utilizzato per identificare i blocchi a cui viene assegnato il codice del materiale specificato. I numeri possono essere immessi in qualsiasi ordine. 0 indica la fine dell'elenco di ciascuna fase di coltivazione.
+
+**_Mc_** Questo parametro imposta il codice del materiale per il blocco. **_Mc_** _=0_ tensioni superficiali pari a zero. Viene normalmente utilizzato per indicare superfici di scavo prive di tensione.
+
+**_Mc=-M_** Un numero di materiale negativo inserisce (applica) lo stato tensionale iniziale del materiale come condizione al contorno. Ciò consente di specificare qualsiasi condizione di carico superficiale desiderata. Equivale in pratica a inserire un materiale con rigidezza nulla, che quindi non può né accumulare né dissipare tensione. Viene normalmente utilizzato per indicare scavi con uno stato tensionale interno dovuto a sostegno del terreno, riempimento o pressurizzazione attiva.
+
+Per la maggior parte delle analisi, l'ammasso ospite è così rigido rispetto al riempimento che la quantità di tensione accumulata o dissipata è insignificante. L'eccezione sarebbe la deformazione non lineare del materiale o le aree di chiusura estese.
+
+**_Mc=+M_** Un numero di materiale positivo **_M_** specifica l'inserimento del materiale numero **_M_** con lo stato tensionale iniziale specificato per quel materiale. Il materiale viene collocato con uno stato tensionale di partenza pari allo stato tensionale iniziale del materiale, quindi può accumulare o dissipare tensione con la deformazione. L'entità della variazione di tensione dipenderà dalla rigidezza del materiale inserito. Questa opzione serve ad assegnare proprietà alternative dei materiali alle zone definite dai blocchi di tipo 1, oppure a collocare gouge di faglia o materiale di riempimento negli elementi di tipo 2 (discontinuità di spostamento) per simulare faglie o zone di coltivazione tabulare con riempimento.
+
+- Un semplice esempio che illustra questa funzione è riportato nella tabella seguente:
+
+* Mining Step Specification * Mining Step #1 * N,Mc
+
+'Al blocco n. 1 vengono assegnate le proprietà del materiale mineralizzato n. 2' 1   2 0
+
+'Il blocco n. 1 viene scavato'
+
+1   0 0 'Il blocco n. 1 viene riempito con il materiale n. 3' 1   3 0

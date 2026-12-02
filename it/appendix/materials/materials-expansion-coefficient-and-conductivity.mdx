@@ -1,0 +1,35 @@
+---
+title: "Materiali > Coefficiente di espansione e conducibilità"
+---
+
+Map3D Thermal-Fluid Flow può essere utilizzato per risolvere simultaneamente il flusso termico/di fluidi in regime stazionario accoppiato all'analisi delle tensioni. Il programma è impostato in modo che l'utente debba specificare solo le condizioni al contorno di temperatura/carico idraulico; il problema accoppiato di flusso termico/di fluidi e tensioni viene quindi risolto simultaneamente. Questa funzionalità è utile per la simulazione degli effetti di riscaldamento o raffreddamento e della risposta drenata o non drenata dei terreni.
+
+Il problema del flusso termico/di fluidi in regime stazionario viene risolto in tre dimensioni secondo l'equazione di Laplace. Esso è accoppiato direttamente all'analisi delle tensioni tramite un coefficiente di espansione A, per cui la variazione di temperatura o di pressione del fluido (rispetto al valore di fondo) induce le tensioni iniziali
+
+s° = _A_ D _T_
+
+Le tensioni possono essere rappresentate senza oppure con le tensioni iniziali s°.
+
+Plot > Stress > Value > Seff Effective Stress
+
+Plot > Stress > Value > Stotal Total Stress
+
+Per i problemi di flusso di fluidi, il coefficiente di espansione deve essere impostato a uno (positivo) per i mezzi saturi
+
+_A_ = 1
+
+Per i problemi termici, il coefficiente di espansione deve essere specificato come quantità negativa, data da
+
+_A_ = -a _E_ /(1-2n)
+
+dove a, _E_ e n rappresentano il coefficiente di dilatazione termica (ovvero l'espansività lineare), il modulo di Young (alla scala dell'ammasso roccioso – deformazione) e il coefficiente di Poisson.
+
+È inoltre necessario specificare la conducibilità _C_ . Questo parametro mette in relazione il gradiente con il flusso _q_ x in modo che
+
+_q_ x = - _C_ ¶ _T_ /¶ _x_
+
+Le unità raccomandate per _C_ sono J/(m s 8C).
+
+I vari parametri di flusso possono essere tracciati utilizzando
+
+Plot > Flow

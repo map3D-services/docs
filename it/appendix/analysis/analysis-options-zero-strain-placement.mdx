@@ -1,0 +1,21 @@
+---
+title: "Analisi > Opzioni > Posizionamento a deformazione nulla"
+---
+
+Utilizzare il posizionamento del sostegno a deformazione nulla durante l'analisi BEM di Map3D.
+
+Questa opzione consente di simulare gli elementi di sostegno del terreno. Quando si simulano sistemi di sostegno rigidi come archi, centine in acciaio, puntelli, rivestimenti spessi, pile di legname, riempimento resistente e così via, è necessario modellare
+
+lo spostamento del terreno fino al momento della posa del sostegno, quindi inserire gli elementi di sostegno in uno stato privo di tensioni e deformazioni, oppure con una precompressione prescritta. Questa funzionalità è particolarmente utile per la simulazione di elementi di sostegno strutturali e consente la posa, la modifica delle proprietà e la successiva rimozione, se desiderato. Questa opzione è stata resa disponibile per i blocchi 3D FF e/o i piani DD.
+
+Per abilitare questa funzionalità, è necessario prima scavare l'elemento di sostegno desiderato (un blocco 3D FF o un piano DD) fino allo stato di precompressione desiderato (utilizzare un codice materiale pari a zero per tensioni nulle oppure un numero di materiale negativo per uno stato di tensione prescritto), quindi inserire il materiale di sostegno in una fase di coltivazione successiva (utilizzare a tal fine un numero di materiale positivo). Con l'opzione Analysis > Options > Zero Strain Support Placement selezionata, Map3D esegue i calcoli necessari per posizionare gli elementi di sostegno in uno stato privo di tensioni e deformazioni, o con una precompressione prescritta, nella fase di coltivazione corrente. L'azione di scavo fino a uno stato di tensione nulla o prescritta, seguita dall'inserimento di un materiale alternativo, segnala a Map3D di eseguire i calcoli richiesti.
+
+Senza questa opzione, tutti i materiali vengono posizionati nello stato di deformazione precedente alla coltivazione. Ciò può causare tensioni elevate errate, in particolare negli elementi di sostegno rigidi.
+
+Note:
+
+Questa opzione deve essere selezionata prima di eseguire l'analisi BEM di Map3D
+
+Analysis > BEM Analysis
+
+Questa opzione richiede calcoli aggiuntivi e di conseguenza aumenta il tempo di analisi.

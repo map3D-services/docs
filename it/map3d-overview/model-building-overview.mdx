@@ -1,0 +1,31 @@
+---
+title: "Panoramica sulla creazione del modello"
+---
+
+Map3D si basa sulla formulazione agli elementi al contorno. Con questo metodo si parte da un mezzo elastico omogeneo infinito (l'ammasso roccioso). Il processo di creazione del modello consiste nel realizzare scavi e nel sovrapporre zone non omogenee (dicchi, zone mineralizzate o zone plasticizzate) ed eventuali faglie o giunti sui quali può verificarsi scorrimento. Poiché si parte da un mezzo infinito, i confini del campo lontano sono automaticamente inclusi.
+
+Ciò è diverso dalle formulazioni di dominio, come il metodo degli elementi finiti o delle differenze finite, in cui si parte da uno spazio vuoto. Con questi ultimi metodi, la creazione del modello consiste nell'assemblare l'intero ammasso roccioso e tutti i suoi componenti. Gli elementi devono essere assemblati fino a un confine del campo lontano, situato a molti diametri di distanza dagli scavi.
+
+Queste differenze fondamentali rendono il metodo degli elementi al contorno molto più adatto ed economico (in termini di tempo di analisi) per i problemi relativi all'ammasso roccioso.
+
+In Map3D sono disponibili diversi tipi di elementi al contorno:
+
+Gli elementi a forza fittizia (FF) vengono utilizzati per specificare la posizione delle superfici di scavo e dei confini tra regioni con proprietà dei materiali differenti.
+
+Gli elementi a discontinuità di spostamento (DD) vengono utilizzati per specificare la posizione di giunti, faglie, fratture, pareti di miniera a cielo aperto e superficie del terreno. Questi elementi possono intersecare gli scavi in qualsiasi punto, poiché Map3D costruisce internamente le intersezioni dei bordi.
+
+Gli elementi inattivi vengono utilizzati per costruire superfici di scavo che possono essere visualizzate, ma non sono utilizzate nell'analisi delle tensioni.
+
+Per le versioni di analisi termica e non lineare sono incorporati speciali elementi al contorno proprietari.
+
+#### Formulazione agli elementi al contorno
+
+L'obiettivo della creazione del modello è produrre una serie di porzioni di superficie che, nel loro insieme, formano un involucro continuo, senza giunzioni né sovrapposizioni, che descrive la posizione degli scavi, i confini delle regioni con moduli diversi, le faglie ecc. Queste superfici devono essere ulteriormente suddivise in elementi al contorno più piccoli, nei quali le funzioni di influenza effettive vengono valutate e risolte. Questo approccio è detto modellazione di superficie.
+
+L'utente è libero di costruire modelli di superficie e di fornire questi dati di input di base a Map3D. Sebbene questo approccio sia ideale per descrivere i contorni dei corpi mineralizzati o i modelli as-built, si è rivelato laborioso e soggetto a errori nella costruzione dei layout di miniera. Per semplificare la creazione dei modelli, il programma integra un potente pre-processore in grado di accettare e manipolare entità tridimensionali di ordine superiore. Questo approccio è detto modellazione solida.
+
+La modellazione solida consente agli utenti di costruire modelli utilizzando una serie di blocchi di costruzione tridimensionali. Questi blocchi, che possono avere qualsiasi forma o dimensione desiderata, vengono utilizzati per costruire scavi e accessi, nonché per definire zone non omogenee (zone mineralizzate, dicchi e zone plasticizzate).
+
+Il programma costruisce automaticamente le intersezioni tra scavi, faglie e zone di materiali multipli. Combinando questa capacità con le operazioni booleane integrate, è possibile costruire con facilità sequenze di coltivazione complesse a più fasi. Map3D crea la descrizione di superficie richiesta e discretizza automaticamente tali superfici in elementi per l'analisi delle tensioni agli elementi al contorno.
+
+#### Previsioni della risposta dell'ammasso roccioso mediante modellazione numerica

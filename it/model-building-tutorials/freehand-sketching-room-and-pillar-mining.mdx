@@ -1,0 +1,619 @@
+---
+title: "Disegno a mano libera - Coltivazione a camere e pilastri"
+---
+
+![Figure from page 76](/images/page-76-img-2.png)
+
+Per illustrare la tecnica del disegno a mano libera, iniziamo costruendo una semplice geometria di coltivazione del carbone a camere e pilastri. Le gallerie misurano 2 m di larghezza per 2 m di altezza e i pilastri di carbone misurano 6 m verso est e 4 m verso ovest.
+
+Vogliamo partire da un modello vuoto, quindi selezioniamo
+
+File > New Model
+
+Prima di iniziare, si noti che è possibile posizionare il cursore su qualsiasi pulsante per visualizzare un suggerimento che ne indica la funzione. Inoltre, è possibile fare clic con il pulsante destro del mouse su qualsiasi elemento per ottenere una guida dettagliata su quella funzione.
+
+#### Costruzione dell'incrocio
+
+![Figure from page 77](/images/page-77-img-3.png)
+
+Costruiamo innanzitutto un incrocio, utilizzando blocchi con 8 vertici. Per costruire il primo blocco, utilizzare CAD > Build > FFLoop. Questa funzione può essere selezionata dalla barra degli strumenti CAD come segue (attivare la barra degli strumenti CAD, se non è visibile, utilizzando Tools > CAD Toolbar):
+
+#### Select CAD > Build from the CAD toolbar
+
+Viene visualizzato il sottomenu delle funzioni di costruzione
+
+Selezionare ora
+
+#### CAD > Build > FFLoop
+
+Poiché si disegna a mano libera, è necessario impostare la griglia di snap. A tale scopo si utilizza CAD > Snap > Rectangular Grid Snap. Questa funzione può essere selezionata dalla barra degli strumenti Build Entity
+
+![Figure from page 77](/images/page-77-img-13.png)
+
+Per attivare la griglia di snap, selezionare
+
+#### CAD > Snap > Rectangular Grid Snap
+
+(è necessario farlo solo se il pulsante dello snap alla griglia non è già evidenziato).
+
+Le coordinate della posizione corrente del cursore sono indicate sulla barra di stato. Si noterà che i valori di x e y cambiano spostando il cursore, mentre il valore di z rimane invariato. Per impostare il valore di z corrente, fare clic su CAD > Snap > Cursor/Grid Setup; verrà visualizzata la seguente finestra:
+
+![Figure from page 78](/images/page-78-img-1.png)
+
+Impostare l'origine e la spaziatura dello snap come segue:
+
+X-Origin > 0 Y-Origin > 0 Z-Origin > 0 Snap spacing > 1
+
+Se il reticolo del cursore non si muove nel piano x-y, selezionare il pulsante
+
+.
+
+Questo imposta la modalità di snap su griglia. In questa modalità non viene visualizzata alcuna pick-box all'intersezione del reticolo e il movimento del cursore è limitato alla spaziatura della griglia specificata. Spostando il cursore sul display, questo salta da una posizione all'altra in base alla spaziatura della griglia (in questo caso 1 metro).
+
+La routine di costruzione FFLoop richiede, sulla barra di stato, di inserire il primo vertice del blocco
+
+Input: Select Point 1
+
+Spostare il cursore fino a individuare il primo punto
+
+x,y,z >  0  0  0
+
+Selezionare questo punto facendo clic una volta con il pulsante sinistro del mouse.
+
+Verrà ora richiesto il vertice successivo del blocco
+
+Input: Select Point 2
+
+Spostando il cursore si vedrà che sono indicati non solo la posizione corrente del cursore, nell'angolo in basso a sinistra del display, ma anche lo scostamento del punto corrente rispetto all'ultimo selezionato (ovvero il vettore di scostamento dal punto 1 al punto 2). Selezionare il punto 2 in
+
+x,y,z >  2  0  0
+
+Ripetere questa procedura di selezione per il punto 3
+
+x,y,z >  2  2  0
+
+e per il punto 4
+
+x,y,z >  0  2  0
+
+Se si seleziona una posizione errata per un punto, è sufficiente annullare la selezione con il pulsante di annullamento
+
+#### CAD > Build > Undo Point e riprovare.
+
+Infine, riselezionare il primo punto
+
+x,y,z >  0  0  0
+
+Dopo aver riselezionato il primo punto, la base del blocco è completamente formata. Verrà visualizzato il messaggio
+
+Loop complete: Start next loop.
+
+Per completare la costruzione del blocco è possibile cambiare la quota e selezionare i 4 punti rimanenti (ovvero i punti 5, 6, 7 e 8), oppure generarli a partire dai primi 4 vertici aggiungendo uno scostamento. Per utilizzare quest'ultima procedura, selezionare la funzione di scostamento dalla barra degli strumenti Build Entity
+
+#### CAD > Build > Extrude/Offset Remaining
+
+Verrà richiesto il vettore di scostamento come segue
+
+![Figure from page 79](/images/page-79-img-12.png)
+
+Immettere lo scostamento come:
+
+X-offset > 0 Y-offset > 0 Z-offset > 2
+
+I punti 5, 6, 7 e 8 vengono generati rispettivamente dai punti 1, 2, 3 e 4 aggiungendo i valori di scostamento alle loro coordinate.
+
+![Figure from page 79](/images/page-79-img-16.png)
+
+Al termine della costruzione del blocco verrà richiesto automaticamente di immettere le proprietà del blocco ( CAD > Build > FFLoop)
+
+![Figure from page 80](/images/page-80-img-3.png)
+
+Immettere quanto segue:
+
+Block Name: Intersection Element Type: Fictitious Force Block Colour: 1
+
+Questo blocco di intersezione deve essere scavato alla fase di coltivazione 1. Ciò si indica specificando
+
+Mining Step 1: 0
+
+Abbiamo terminato e possiamo costruire (Build) questo blocco premendo il pulsante
+
+.
+
+![Figure from page 81](/images/page-81-img-1.png)
+
+#### Riposizionamento della vista
+
+Durante la costruzione dei blocchi o in qualsiasi altro momento, è possibile riposizionare (traslare, ruotare o ingrandire) la geometria per facilitare la visualizzazione. Ciò si ottiene facilmente in diversi modi (fare riferimento a Rotazione del modello e Traslazione del modello).
+
+#### Costruzione della galleria 1
+
+È ora possibile costruire altri blocchi selezionando di nuovo la funzione di costruzione FFLoop
+
+#### CAD > Build > FFLoop
+
+Costruiamo il blocco successivo, adiacente al primo. Selezionare il punto 1 in
+
+x,y,z >  2  0  0
+
+Vorremmo selezionare il punto 2 in
+
+x,y,z >  8  0  0
+
+![Figure from page 82](/images/page-82-img-1.png)
+
+ma questa posizione si trova oltre i limiti del display. Per risolvere il problema è sufficiente ridurre lo zoom (Traslazione del modello).
+
+Il punto 2 può ora essere selezionato facilmente.
+
+Selezionare il punto 3 in
+
+x,y,z >  8  2  0
+
+Selezionare il punto 4 in
+
+x,y,z >  2  2  0
+
+Infine, riselezionare il primo punto
+
+x,y,z >  2  0  0
+
+Dopo aver riselezionato il primo punto, la base del blocco è completamente formata. Come in precedenza, verrà visualizzato il messaggio
+
+Loop complete: Start next loop.
+
+Ora applicare lo scostamento ai punti rimanenti di questo blocco utilizzando la funzione di scostamento
+
+#### CAD > Build > Extrude/Offset Remaining
+
+Verrà richiesto il vettore di scostamento come segue
+
+![Figure from page 83](/images/page-83-img-1.png)
+
+Immettere lo scostamento come:
+
+X-offset > 0 Y-offset > 0 Z-offset > 2
+
+Al termine della costruzione del blocco verrà richiesto automaticamente di immettere le proprietà dell'entità ( CAD > Build > FFLoop)
+
+![Figure from page 80](/images/page-80-img-3.png)
+
+Immettere quanto segue:
+
+Block Name: Roadway
+
+Element Type: Fictitious Force Block Colour: 1
+
+Questo blocco di galleria deve essere scavato alla fase di coltivazione 1. Ciò si indica specificando Mining Step 1: 0
+
+Abbiamo terminato e possiamo costruire questo blocco premendo il pulsante.
+
+#### Costruzione della galleria 2
+
+Costruiamo un terzo blocco
+
+![Figure from page 84](/images/page-84-img-6.png)
+
+selezionando il punto 1 in
+
+x,y,z >  2  2  0
+
+Selezionare il punto 2 in
+
+x,y,z >  2  6  0
+
+Selezionare il punto 3 in
+
+x,y,z >  0  6  0
+
+Selezionare il punto 4 in
+
+x,y,z >  0  2  0
+
+Riselezionare il primo punto per completare la costruzione della base
+
+x,y,z >  2  0  0
+
+quindi applicare lo scostamento ai punti rimanenti come in precedenza
+
+CAD > Build > Extrude/Offset Remaining
+
+La costruzione della galleria è così completata.
+
+#### Costruzione del pilastro di carbone
+
+![Figure from page 85](/images/page-85-img-4.png)
+
+A questo punto dovrebbero essere stati costruiti un incrocio e due gallerie. Costruiamo ora un pilastro di carbone.
+
+#### CAD > Build > FFLoop
+
+selezionando il punto 1 in
+
+x,y,z >  2  2  0
+
+Selezionare il punto 2 in
+
+x,y,z >  8  2  0
+
+Selezionare il punto 3 in
+
+x,y,z >  8  6  0
+
+Selezionare il punto 4 in
+
+x,y,z >  2  6  0
+
+Riselezionare il primo punto per completare la costruzione della base
+
+x,y,z >  2  2  0
+
+quindi applicare lo scostamento ai punti rimanenti come in precedenza
+
+CAD > Build > Extrude/Offset Remaining
+
+La costruzione del pilastro di carbone è così completata.
+
+Al termine della costruzione del blocco verrà richiesto automaticamente di immettere le proprietà del blocco ( CAD > Build > FFLoop). Occorre specificare che questo blocco è un pilastro di carbone anziché uno scavo (impostazione predefinita). Verrà visualizzata la seguente richiesta:
+
+![Figure from page 86](/images/page-86-img-3.png)
+
+Immettere quanto segue:
+
+Block Name: Coal Pillar Element Type: Fictitious Force Block Colour: 3
+
+Occorre specificare che questo blocco ha le proprietà del materiale del carbone. Ciò si ottiene definendo il materiale numero 2 per il carbone alla fase di coltivazione 1. Ciò si indica specificando
+
+Mining Step 1: 2
+
+Lo stesso pilastro potrebbe essere scavato alla fase 2 specificando un codice materiale pari a
+
+Mining Step 2: 0
+
+Abbiamo terminato e possiamo costruire (Build) questo blocco.
+
+#### Salvataggio della geometria
+
+A questo punto abbiamo costruito un piccolo angolo della geometria di coltivazione desiderata. Prima di proseguire è opportuno salvare il modello costruito finora. A tale scopo selezioniamo
+
+#### File > Save Model As
+
+Salviamo con il nome "COAL.INP"
+
+#### Ampliamento della geometria
+
+Il modello così costruito rappresenta solo una piccola parte del modello finale. È facile ripetere questo schema copiandolo più volte. A tale scopo occorre selezionare la funzione di copia
+
+CAD > Edit > Copy Entities
+
+Questa funzione può essere selezionata anche dalla barra degli strumenti CAD come segue:
+
+Select CAD > Edit from the CAD toolbar
+
+Verrà visualizzato il sottomenu delle funzioni di modifica
+
+![Figure from page 87](/images/page-87-img-7.png)
+
+Per attivare la funzione di copia selezionare
+
+#### CAD > Edit > Copy Entities
+
+A questo punto verrà richiesto di creare un elenco delle entità da copiare
+
+![Figure from page 87](/images/page-87-img-12.png)
+
+Tenere premuto il tasto Shift e trascinare per tracciare una finestra di selezione (in alternativa è possibile selezionare la funzione finestra di intersezione).
+
+**Second corner of window**
+
+Tutte le entità all'interno della finestra di selezione (ovvero l'incrocio, le gallerie e il pilastro di carbone) devono risultare evidenziate.
+
+È ora possibile copiare le entità selezionate premendo il pulsante di copia
+
+Verrà richiesto di immettere il vettore di scostamento della copia come segue:
+
+![Figure from page 88](/images/page-88-img-8.png)
+
+Esistono numerosi modi per selezionare il vettore di scostamento della copia. È possibile digitare lo scostamento desiderato come (8  0 0).
+
+Ciò si ottiene facilmente anche in modo grafico, selezionando due punti per definire il vettore. Impostare innanzitutto la modalità di snap su
+
+#### CAD > Snap > Rectangular Grid Snap
+
+(è necessario farlo solo se il pulsante dello snap alla griglia non è già evidenziato).
+
+![Figure from page 89](/images/page-89-img-5.png)
+
+Verrà richiesto (nella parte superiore dello schermo) di selezionare il primo estremo del vettore di scostamento
+
+INPUT: Select first offset point
+
+Selezionare questo punto in
+
+x,y,z >  0  0  0
+
+Verrà quindi richiesto di selezionare l'altro estremo del vettore di scostamento
+
+INPUT: Select second offset point
+
+Selezionare questo punto in
+
+x,y,z >  8  0  0
+
+Lo scostamento (8  0  0) verrà ora visualizzato nella finestra di dialogo.
+
+Premere ora OK; le entità selezionate verranno copiate aggiungendo il vettore di scostamento a tutte le coordinate.
+
+![Figure from page 90](/images/page-90-img-1.png)
+
+Per ripetere questa operazione di copia, ricostruire l'insieme di selezione oppure selezionare il pulsante per ripristinare l'insieme di selezione precedente, quindi copiare le entità selezionate scegliendo di nuovo la funzione di copia
+
+#### CAD > Edit > Copy Entities
+
+Se lo si desidera, questa procedura di copia può essere ripetuta tutte le volte necessarie per duplicare lo schema di coltivazione nelle direzioni x e y.
+
+A questo punto la geometria può essere considerata completa. Occorre ora definire la posizione dei piani di griglia in cui verranno calcolati i risultati e specificare le proprietà dei materiali.
+
+#### Costruzione dei piani di griglia
+
+**3 2 4 1**
+
+Occorre ora decidere dove calcolare i risultati. In questo esempio siamo interessati alla tensione nei pilastri di carbone. Definiremo quindi un piano di griglia in sezione trasversale che passa per il centro di uno dei pilastri. Questo piano verrà costruito con 4 vertici. Per costruirlo, selezionare la funzione di menu per la costruzione della griglia
+
+#### CAD > Build > Grid Plane
+
+Questa funzione può essere selezionata anche dalla barra degli strumenti CAD come segue:
+
+Select CAD > Build from the CAD toolbar
+
+Viene visualizzato il sottomenu delle funzioni di costruzione
+
+Selezionare ora
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+#### CAD > Build > Grid Plane
+
+Poiché si disegna a mano libera, è necessario impostare la griglia di snap. A tale scopo si utilizza CAD > Snap > Rectangular Grid Snap. Questa funzione può essere selezionata dalla barra degli strumenti Build Entity
+
+![Figure from page 91](/images/page-91-img-14.png)
+
+Per attivare la griglia di snap, selezionare
+
+#### CAD > Snap > Rectangular Grid Snap
+
+(è necessario farlo solo se il pulsante dello snap alla griglia non è già evidenziato).
+
+Le coordinate della posizione corrente del cursore sono indicate sulla barra di stato. Per impostare il valore di z corrente, fare clic su CAD > Snap > Cursor/Grid Setup; verrà visualizzata la seguente finestra:
+
+![Figure from page 78](/images/page-78-img-1.png)
+
+Impostare l'origine e la spaziatura dello snap come segue:
+
+X-Origin > 0 Y-Origin > 0 Z-Origin > -2 Snap spacing > 1
+
+Se il reticolo del cursore non si muove nel piano x-y, selezionare il pulsante
+
+.
+
+La routine di costruzione del piano di griglia richiede di inserire il primo vertice del piano
+
+INPUT: Select point 1
+
+Spostare il cursore fino a individuare il punto desiderato
+
+x,y,z >  9  4  -2
+
+Selezionare questo punto facendo clic una volta con il pulsante sinistro del mouse.
+
+Verrà ora richiesto il vertice successivo
+
+INPUT: Select point 2
+
+Selezionare il punto 2 in
+
+x,y,z >  17  4  -2
+
+Se si seleziona una posizione errata per un punto, è sufficiente annullare la selezione
+
+CAD > Build > Undo Point
+
+e riprovare.
+
+Dopo aver selezionato il punto 2, un lato del piano è completamente formato. Per completare la costruzione del piano è possibile cambiare la quota e selezionare i 2 punti rimanenti (ovvero i punti 3 e 4), oppure generarli a partire dai primi 2 vertici aggiungendo uno scostamento. Per utilizzare quest'ultima procedura, selezionare la funzione di scostamento dalla barra degli strumenti Build Entity
+
+CAD > Build > Offset Remaining
+
+![Figure from page 93](/images/page-93-img-1.png)
+
+Verrà richiesto il vettore di scostamento come segue
+
+![Figure from page 83](/images/page-83-img-1.png)
+
+Immettere lo scostamento come:
+
+X-offset > 0 Y-offset > 0 Z-offset > 6
+
+I punti 3 e 4 vengono generati rispettivamente dai punti 2 e 1 aggiungendo i valori di scostamento alle loro coordinate.
+
+![Figure from page 94](/images/page-94-img-1.png)
+
+La costruzione del piano di griglia è così completata (
+
+![Figure from page 95](/images/page-95-img-1.png)
+
+Immettere un nome descrittivo per il piano di griglia e lasciare deselezionata la casella Fixed Grid Spacing.
+
+#### Specifica delle proprietà del materiale per l'arenaria ospite
+
+Occorre ora specificare le proprietà del materiale ospite. Queste vengono immesse tramite la funzione delle proprietà dei materiali
+
+#### CAD > Properties > Material Properties.
+
+Selezionando questa voce si apre un sottomenu di voci associate alla modifica delle proprietà del materiale. Si noti che il materiale numero 1 è per definizione il materiale ospite. Gli altri numeri di materiale vengono utilizzati per definire zone di materiale alternativo come il carbone, il gouge di faglia, il riempimento ecc. Viene innanzitutto richiesto di immettere il numero del materiale da modificare. Definiamo innanzitutto le proprietà del materiale ospite
+
+![Figure from page 95](/images/page-95-img-7.png)
+
+Immettere quanto segue:
+
+Material Name: Sandstone Host Material # : 1 Young's (deformation) Modulus: 11000 MPa Poisson's Ratio: 0.16
+
+I moduli viscosi possono essere impostati a zero, poiché vengono utilizzati solo per simulare la risposta di scorrimento viscoso nelle analisi non lineari.
+
+Qui si desidera utilizzare il criterio di Mohr-Coulomb. A tale scopo impostare
+
+Material Type: Mohr-Coulomb UCS: 60 MPa
+
+Il parametro di coesione non viene utilizzato in questo caso e può quindi essere impostato a zero.
+
+Friction Angle: 30°
+
+L'angolo di dilatanza non viene utilizzato in questo caso e può quindi essere impostato a zero.
+
+È ora possibile specificare lo stato di tensione pre-coltivazione
+
+CAD > Properties > Material Properties > Stress State
+
+![Figure from page 96](/images/page-96-img-11.png)
+
+Lo stato di tensione di campo lontano appropriato per questo modello è
+
+sHmax constant:  5 MPa sHmin constant:  5 MPa sVert constant: 10 MPa
+
+Imposteremo a zero la variazione della tensione con la profondità
+
+DsHmax variation:  0 MPa/m DsHmin variation:  0 MPa/m DsVert variation:  0 MPa/m
+
+Anche gli orientamenti delle tensioni (direzione e immersione) devono essere impostati a zero, definendo così sa e sb come orizzontali e sc come verticale.
+
+Anche il Datum può essere impostato a zero, poiché viene utilizzato solo per definire la variazione con la profondità.
+
+#### Specifica delle proprietà del materiale per lo strato di carbone
+
+Occorre ora specificare le proprietà dello strato di carbone. Queste vengono immesse tramite la funzione delle proprietà dei materiali
+
+#### CAD > Properties > Material Properties
+
+Selezionando questa voce si apre un sottomenu di voci associate alla modifica delle proprietà del materiale. Si ricordi che, durante la costruzione del pilastro di carbone, abbiamo specificato che per quel blocco si doveva utilizzare il materiale numero 2.
+
+Impostiamo Material # a 2.
+
+![Figure from page 97](/images/page-97-img-9.png)
+
+Immettere quanto segue:
+
+Material Name: Coal Seam Young's  (deformation) Modulus: 3500 MPa Poisson's Ratio: 0.25
+
+I moduli viscosi possono essere impostati a zero, poiché vengono utilizzati solo per simulare la risposta di scorrimento viscoso nelle analisi non lineari.
+
+Qui si desidera utilizzare il criterio di Mohr-Coulomb. A tale scopo impostare
+
+Material Type: Mohr-Coulomb UCS: 7.2 MPa
+
+Il parametro di coesione non viene utilizzato in questo caso e può quindi essere impostato a zero.
+
+Friction Angle: 27°
+
+L'angolo di dilatanza non viene utilizzato in questo caso e può quindi essere impostato a zero.
+
+È ora possibile specificare lo stato di tensione pre-coltivazione
+
+#### CAD > Properties > Material Properties > Stress State
+
+![Figure from page 98](/images/page-98-img-9.png)
+
+Vogliamo che la tensione iniziale nel carbone sia uguale a quella dell'arenaria ospite, quindi utilizziamo Copy from material 1.
+
+#### Specifica dei parametri di controllo
+
+Occorre ora specificare i parametri che controllano la discretizzazione e la soluzione del modello. Questi vengono immessi tramite la funzione dei parametri di controllo
+
+#### CAD > Properties > Control Parameters
+
+Selezionando questa voce si apre una finestra di dialogo con le voci associate ai parametri di controllo
+
+![Figure from page 99](/images/page-99-img-1.png)
+
+Immettere quanto segue:
+
+Job Title: Coal Pillar Model
+
+Tutti i parametri possono essere lasciati ai valori predefiniti, tranne la tolleranza di tensione, la lunghezza degli elementi e la spaziatura della griglia.
+
+Stress Tolerance: 0.01 MPa
+
+deve essere impostata a circa lo 0,1% dello stato di tensione di campo lontano. Ciò garantisce che, durante la soluzione, le tensioni superficiali vengano calcolate con un'accuratezza numerica di 0.01 MPa.
+
+Element Length: 4
+
+deve essere impostata pari al doppio dello spessore dello strato di carbone. Questo parametro controlla la dimensione minima degli elementi al contorno che verranno utilizzati nelle zone in cui sono presenti strati o pilastri stretti. Ciò garantisce la formulazione di un problema ben condizionato e facilmente risolvibile.
+
+Grid Spacing: 0.5
+
+deve essere impostata a circa un quarto dello spessore dello strato. Questo parametro controlla la dimensione minima degli elementi al contorno e la spaziatura minima sul piano di griglia che verranno utilizzate nei punti in cui il piano passa vicino al modello o lo interseca. Si possono ottenere risultati accurati fino a una distanza dalle superfici del modello pari a metà di questa spaziatura. Questo parametro garantisce inoltre che all'interno del pilastro venga calcolato un numero sufficiente di punti di tensione per generare isolinee regolari.
+
+È possibile scegliere un valore maggiore per la spaziatura della griglia. Ciò comporta un problema di dimensioni minori e quindi tempi di esecuzione più brevi. Tuttavia, con elementi al contorno più grandi i risultati saranno meno accurati, soprattutto in prossimità delle superfici del modello; inoltre, con una spaziatura della griglia maggiore non è possibile generare isolinee regolari.
+
+I valori suggeriti per i parametri di discretizzazione e di raggruppamento sono i seguenti:
+
+_DON_ =0.5, _DOL_ = _DOC_ =1, _DOE_ = _DOG_ =2 per un errore del 10-20% _DON_ =0.5, _DOL_ = _DOC_ =2, _DOE_ = _DOG_ =4 per un errore del 5-10% _DON_ =1.0, _DOL_ =DOC=4, _DOE_ = _DOG_ =8 per un errore &lt; 5%
+
+I risultati dell'analisi approssimata sono consigliati per tutti i problemi, tranne quelli in cui è richiesta una maggiore accuratezza. Con questa impostazione ci si possono attendere errori numerici del 10-20% nelle previsioni di tensione. Le impostazioni per i risultati dell'analisi dettagliata forniscono un errore numerico del 5-10%. Le impostazioni per i risultati ad alta accuratezza forniscono un errore numerico inferiore al 5%. È possibile specificare per questi parametri impostazioni di accuratezza più elevata, ma ciò comporta un problema di dimensioni maggiori e quindi tempi di esecuzione più lunghi.
+
+#### Esecuzione di un'analisi Map3D
+
+A questo punto la costruzione del modello è completata e siamo pronti per iniziare l'analisi. Se si utilizza Map3D Fault-Slip, si otterrà una soluzione elastica del problema. Se si utilizza Map3D NonLinear, verrà eseguita un'analisi non lineare completa.
+
+L'analisi viene eseguita dal menu principale.
+
+![Figure from page 100](/images/page-100-img-6.png)
+
+È possibile eseguire l'analisi completa selezionando
+
+#### BEM Analysis
+
+In questo caso procederemo per fasi. Selezionare quindi innanzitutto
+
+#### Discretization
+
+Se il modello è stato modificato in qualsiasi modo dall'ultimo salvataggio, verrà richiesto di salvare le modifiche.
+
+Quando le analisi Intersections e Discretization sono completate, selezionare
+
+#### Analysis > Graphics
+
+In modalità grafica, selezionare l'opzione di visualizzazione discretizzata
+
+#### View > Render > Discretize
+
+Ciò consente di vedere come le superfici dei blocchi sono state discretizzate in elementi al contorno. Per vedere i singoli elementi è necessario aver attivato i contorni
+
+#### View > Render > Block Outlines
+
+Per vedere come è stata discretizzata la griglia (attivare la barra degli strumenti Contour, se non è visibile, utilizzando Tools > CAD Toolbar), è necessario selezionare
+
+#### Plot > Grid Selection > Grid #1
+
+dalla barra degli strumenti Contour
+
+L'analisi di discretizzazione può essere ripetuta tutte le volte necessarie con valori diversi per la spaziatura della griglia e per i parametri di discretizzazione e di raggruppamento, fino a ottenere la densità desiderata di elementi al contorno e di punti di griglia.
+
+Una volta soddisfatti, è possibile procedere con l'analisi BEM (assemblaggio e soluzione della matrice), selezionando
+
+#### Analysis
+
+dal menu principale e quindi selezionando
+
+#### BEM Analysis
+
+Al termine dell'analisi, selezionare
+
+#### Analysis > Graphics
+
+In modalità grafica è possibile tracciare le isolinee di qualsiasi parametro desiderato. Ad esempio, per visualizzare le isolinee della tensione principale massima, selezionare
+
+Plot > Stress > S1 Major Principal Stress
+
+Verrà generato un grafico a isolinee sul piano di griglia.
+
+L'interpretazione dei risultati non viene trattata in questa sede.

@@ -1,0 +1,1143 @@
+---
+title: "Fattori di resistenza"
+---
+
+## 5.3.6.1 Parametri dell'ammasso roccioso
+
+### 5.3.6.1.1 Parametri di resistenza dell'ammasso roccioso
+
+Imposta i parametri di resistenza per generare i grafici a isolinee dei fattori di resistenza in termini di componenti della tensione principale.
+
+È possibile accedere a queste componenti tramite la barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Nell'analisi elastica, le tensioni principali massima e minima possono essere utilizzate con i criteri di resistenza di Mohr-Coulomb, Hoek-Brown o Drucker-Prager per stimare l'entità del danno dovuto a sovratensione. Poiché nessuno dei parametri dipende dall'orientamento, questo criterio è rappresentativo per la stabilità di un ammasso roccioso omogeneo.
+
+Al contrario, nell'analisi non lineare le tensioni non possono mai superare la resistenza, a meno che non venga utilizzato un certo scorrimento viscoso. In quest'ultimo caso, lo scorrimento viscoso può consentire stati di tensione superiori al criterio di rottura, indicando quindi una mancanza di equilibrio statico. Pertanto, nell'analisi non lineare si considera normalmente in modo diretto l'entità della deformazione non lineare o la velocità di deformazione prevista dal modello
+
+Mohr-Coulomb nei blocchi 3D FF.
+
+#### Mohr-Coulomb
+
+![Figure from page 249](/images/page-249-img-1.png)
+
+Material # specifica il numero del materiale. Il materiale n. 1 rappresenta il materiale ospite. Gli altri numeri di materiale vengono utilizzati per definire zone di materiali alternativi, come minerale, gouge di faglia, riempimento, ecc.
+
+Standard Deviation specifica l'incertezza associata al criterio di rottura misurato nella direzione s1.
+
+Material Type specifica il tipo di materiale: Mohr-Coulomb, Hoek-Brown, Drucker-Prager o None.
+
+Tension Cutoff, UCS, Friction Angle: il criterio di Mohr-Coulomb definisce la resistenza in termini di tensioni principali come segue:
+
+#### Mohr-Coulomb
+
+![Figure from page 249](/images/page-249-img-7.png)
+
+Il tension cutoff e la UCS sono specificati in unità di tensione (MPa o psi). L'angolo di attrito è specificato in gradi.
+
+Apply – rigenera il grafico a isolinee.
+
+Acc Dam – traccia il danno accumulato. Fare riferimento a Accumulated Damage
+
+#### Hoek-Brown
+
+![Figure from page 250](/images/page-250-img-6.png)
+
+Material # specifica il numero del materiale. Il materiale n. 1 rappresenta il materiale ospite. Gli altri numeri di materiale vengono utilizzati per definire zone di materiali alternativi, come minerale, gouge di faglia, riempimento, ecc.
+
+Material Type specifica il tipo di materiale: Mohr-Coulomb, Hoek-Brown, Drucker-Prager o None.
+
+Standard Deviation specifica l'incertezza associata al criterio di rottura misurato nella direzione s1 (specificata in unità di tensione, MPa o psi).
+
+Tension Cutoff, Sigma:C, m e s: il criterio di Hoek-Brown definisce la resistenza in termini di tensioni principali come segue:
+
+#### Hoek-Brown
+
+![Figure from page 251](/images/page-251-img-2.png)
+
+Il tension cutoff e Sigma:C sono specificati in unità di tensione (MPa o psi).
+
+Apply – rigenera il grafico a isolinee.
+
+Acc Dam – traccia il danno accumulato. Fare riferimento a Accumulated Damage
+
+#### Drucker-Prager
+
+![Figure from page 251](/images/page-251-img-7.png)
+
+Material # specifica il numero del materiale. Il materiale n. 1 rappresenta il materiale ospite. Gli altri numeri di materiale vengono utilizzati per definire zone di materiali alternativi, come minerale, gouge di faglia, riempimento, ecc. Material Type specifica il tipo di materiale: Mohr-Coulomb, Hoek-Brown, Drucker-Prager o None.
+
+Standard Deviation specifica l'incertezza associata al criterio di rottura misurato nella direzione toct.
+
+Tension Cutoff, UCS, Friction Angle: il criterio di Drucker-Prager definisce la resistenza in termini di tensioni principali come segue:
+
+#### Drucker-Prager
+
+![Figure from page 252](/images/page-252-img-4.png)
+
+dove
+
+toct = ¹/3 [(s1 - s2)² + (s2 - s3)² +(s3 - s1)²]<sup>½</sup>
+
+smean = ¹/3 (s1 + s2 + s3)
+
+Il tension cutoff e la UCS sono specificati in unità di tensione (MPa o psi). L'angolo di attrito è specificato in gradi.
+
+Si noti che i parametri di resistenza sono stati scelti in modo che il criterio si riduca al criterio di Mohr-Coulomb quando s2 è uguale a s3.
+
+Apply – rigenera il grafico a isolinee.
+
+Acc Dam – traccia il danno accumulato. Fare riferimento a Accumulated Damage
+
+#### Argomenti correlati:
+
+Plot > Strength Factor > Probability N-distribution
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > dTmax - Excess Stress
+
+Plot > Strength Factors > dToct - Excess Stress
+
+Plot > Strength Factors > In-plane Parameters
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.2 Danno accumulato
+
+Traccia il danno accumulato.
+
+È possibile accedere a questa componente tramite la barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Quando Acc non è attivato, la tensione in eccesso, la probabilità di rottura, il fattore di resistenza e l'RCF vengono tracciati per i valori di tensione correnti.
+
+Quando Acc è attivato, il danno viene tracciato dalla fase 1 alla fase corrente lungo tutta la storia di carico del modello, quindi viene tracciato il caso peggiore per la tensione in eccesso, la probabilità di rottura, il fattore di resistenza o l'RCF.
+
+Ciò consente di utilizzare i risultati dell'analisi elastica delle tensioni in modo analogo alla deformazione accumulata in un modello di plasticità.
+
+Il tracciamento del danno viene eseguito separatamente per i 5 casi seguenti:
+
+1. Rottura dell'ammasso roccioso (tensione S1 in eccesso, probabilità, fattore di resistenza) 2. Rottura per taglio nel piano (tensione di taglio in eccesso, probabilità, fattore di resistenza) 3. Rottura per taglio nel piano ubiquitario (tensione di taglio in eccesso, probabilità, fattore di resistenza)
+
+4. Tensione in eccesso sulla parete nel piano (tensione in eccesso, RCF)
+
+5. Tensione in eccesso sulla parete nel piano ubiquitario (tensione in eccesso, RCF)
+
+Si noti che vengono tracciate sia la fase in cui si verifica la prima plasticizzazione, MStep 1st Yield, sia la fase in cui si verifica la massima tensione in eccesso, MStep Max Yield, e che entrambe possono essere visualizzate come etichette delle traiettorie.
+
+### 5.3.6.1.3 Tensione S1 in eccesso
+
+Traccia le isolinee della tensione principale massima in eccesso e del fattore di resistenza con il metodo "A". È possibile accedere a queste componenti tramite la barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il
+
+pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Nell'analisi elastica, le tensioni principali massima e minima possono essere utilizzate con i criteri di resistenza di Mohr-Coulomb o Hoek-Brown
+
+#### Plot > Strength Factors > Strength Parameters
+
+per stimare l'entità del danno dovuto a sovratensione. Poiché nessuno dei parametri dipende dall'orientamento, questo criterio è rappresentativo per la stabilità di un ammasso roccioso omogeneo.
+
+Al contrario, nell'analisi non lineare le tensioni non possono mai superare la resistenza, a meno che non venga utilizzato un certo scorrimento viscoso. In quest'ultimo caso, lo scorrimento viscoso può consentire stati di tensione superiori al criterio di rottura, indicando quindi una mancanza di equilibrio statico. Pertanto, nell'analisi non lineare si considera normalmente in modo diretto l'entità della deformazione non lineare o la velocità di deformazione prevista dal modello
+
+Mohr-Coulomb nei blocchi 3D FF.
+
+Il metodo "A" assume che il percorso di tensione fino alla rottura avvenga aumentando s1 senza perdita di confinamento. Questo è rappresentativo della rottura di un pilastro, in cui s1 è considerata la forza motrice.
+
+#### Mohr-Coulomb
+
+![Figure from page 255](/images/page-255-img-2.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress può essere determinato come ( _UCS_ + _q_ s3 )/ s1 Plot > Strength Factors > SF/A   Stress/Strength può essere determinato come s1 / ( _UCS_ + _q_ s3 ) Plot > Strength Factors > Ds1   la tensione in eccesso può essere determinata come Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   Probabilità calcolata con la distribuzione normale.
+
+come nel metodo "B".
+
+#### Hoek-Brown
+
+![Figure from page 255](/images/page-255-img-11.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress può essere determinato come [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+Plot > Strength Factors > SF/A   Stress/Strength può essere determinato come s1 / [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > Ds1   la tensione in eccesso può essere determinata come Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   Probabilità calcolata con la distribuzione normale.
+
+come nel metodo "B".
+
+Il criterio di Drucker-Prager è definito solo con il metodo "C".
+
+I parametri di resistenza si impostano con
+
+Plot > Strength Factors > Strength Parameters
+
+Argomenti correlati:
+
+Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.4 Tensione Tmax in eccesso
+
+Traccia le isolinee della tensione di taglio in eccesso o del fattore di resistenza con il metodo "C". È possibile accedere a queste componenti tramite la barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Strength Factor Components.
+
+![Figure from page 256](/images/page-256-img-24.png)
+
+Nell'analisi elastica, le tensioni principali massima e minima possono essere utilizzate con i criteri di resistenza di Mohr-Coulomb o Hoek-Brown
+
+Plot > Strength Factors > Strength Parameters
+
+per stimare l'entità del danno dovuto a sovratensione. Poiché nessuno dei parametri dipende dall'orientamento, questo criterio è rappresentativo per la stabilità di un ammasso roccioso omogeneo.
+
+Al contrario, nell'analisi non lineare le tensioni non possono mai superare la resistenza, a meno che non venga utilizzato un certo scorrimento viscoso. In quest'ultimo caso, lo scorrimento viscoso può consentire stati di tensione superiori al criterio di rottura, indicando quindi una mancanza di equilibrio statico. Pertanto, nell'analisi non lineare si considera normalmente in modo diretto l'entità della deformazione non lineare o la velocità di deformazione prevista dal modello
+
+Mohr-Coulomb nei blocchi 3D FF.
+
+Il metodo "C" assume che il percorso di tensione fino alla rottura avvenga aumentando s1 con perdita di confinamento. Questo è rappresentativo della rottura di una spalla, in cui s1 - s3 è considerata la forza motrice.
+
+![Figure from page 257](/images/page-257-img-6.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress può essere determinato come [ _UCS_ + ½(s1+s3) ( _q_ - 1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+Plot > Strength Factors > SF/C   Stress/Strength può essere determinato come [ ½(s1 - s3)( _q_ +1) ]/ [ _UCS_ + ½(s1+s3) ( _q_ -1) ]
+
+Plot > Strength Factors > Dtmax   la tensione in eccesso può essere determinata come
+
+Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1)
+
+= [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+#### Hoek-Brown
+
+![Figure from page 258](/images/page-258-img-2.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress può essere determinato come &#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+Plot > Strength Factors > SF/C   Stress/Strength può essere determinato come (s1 - s3)/&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+Plot > Strength Factors > Dtmax   la tensione in eccesso può essere determinata come
+
+Dtmax = ½(s1 - s3) - ½&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+#### Drucker-Prager
+
+![Figure from page 258](/images/page-258-img-9.png)
+
+SF-C Strength/Stress   può essere determinato come [ _UCS_ + ( _q_ –1) smean ] Ö(2) /[ toct ( _q_ +2) ]
+
+SF-C Stress/Strength   può essere determinato come toct /[ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2) Dtoct Excess   può essere determinato come toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+dove
+
+_q_ = tan²(45+j/2) toct = ¹/3 Ö[( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²] smean = ¹/3 ( s1 + s2 + s3 )
+
+Si noti che i parametri di resistenza sono stati scelti in modo che il criterio si riduca al criterio di Mohr-Coulomb quando s2 è uguale a s3.
+
+I parametri di resistenza si impostano con
+
+Plot > Strength Factors > Strength Parameters
+
+Argomenti correlati:
+
+Plot > Strength Factor > SF-A - Stress/Strength Plot > Strength Factors > SF-B - Stress/Strength Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+5.3.6.1.6  NS1 Probabilità normale
+
+Traccia le isolinee della tensione principale massima in eccesso e del fattore di resistenza con il metodo "A". È possibile accedere a queste componenti tramite la barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Nell'analisi elastica, le tensioni principali massima e minima possono essere utilizzate con i criteri di resistenza di Mohr-Coulomb o Hoek-Brown
+
+Plot > Strength Factors > Strength Parameters
+
+per stimare l'entità del danno dovuto a sovratensione. Poiché nessuno dei parametri dipende dall'orientamento, questo criterio è rappresentativo per la stabilità di un ammasso roccioso omogeneo.
+
+Al contrario, nell'analisi non lineare le tensioni non possono mai superare la resistenza, a meno che non venga utilizzato un certo scorrimento viscoso. In quest'ultimo caso, lo scorrimento viscoso può consentire stati di tensione superiori al criterio di rottura, indicando quindi una mancanza di equilibrio statico. Pertanto, nell'analisi non lineare si considera normalmente in modo diretto l'entità della deformazione non lineare o la velocità di deformazione prevista dal modello
+
+Mohr-Coulomb nei blocchi 3D FF.
+
+Il metodo "A" assume che il percorso di tensione fino alla rottura avvenga aumentando s1 senza perdita di confinamento. Questo è rappresentativo della rottura di un pilastro, in cui s1 è considerata la forza motrice.
+
+![Figure from page 260](/images/page-260-img-5.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress può essere determinato come ( _UCS_ + _q_ s3 )/ s1 Plot > Strength Factors > SF/A   Stress/Strength può essere determinato come s1 / ( _UCS_ + _q_ s3 ) Plot > Strength Factors > Ds1   la tensione in eccesso può essere determinata come Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   Probabilità calcolata con la distribuzione normale.
+
+come nel metodo "B".
+
+#### Hoek-Brown
+
+![Figure from page 261](/images/page-261-img-2.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress può essere determinato come [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+Plot > Strength Factors > SF/A   Stress/Strength può essere determinato come s1 / [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > Ds1   la tensione in eccesso può essere determinata come Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   Probabilità calcolata con la distribuzione normale.
+
+come nel metodo "B".
+
+Il criterio di Drucker-Prager è definito solo con il metodo "C".
+
+I parametri di resistenza si impostano con
+
+Plot > Strength Factors > Strength Parameters
+
+Argomenti correlati:
+
+Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.8 SF-B Resistenza/Tensione
+
+Traccia le isolinee della tensione principale massima in eccesso e del fattore di resistenza con il metodo "B". È possibile accedere a queste componenti tramite la barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il
+
+pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Nell'analisi elastica, le tensioni principali massima e minima possono essere utilizzate con i criteri di resistenza di Mohr-Coulomb o Hoek-Brown
+
+#### Plot > Strength Factors > Strength Parameters
+
+per stimare l'entità del danno dovuto a sovratensione. Poiché nessuno dei parametri dipende dall'orientamento, questo criterio è rappresentativo per la stabilità di un ammasso roccioso omogeneo.
+
+Al contrario, nell'analisi non lineare le tensioni non possono mai superare la resistenza, a meno che non venga utilizzato un certo scorrimento viscoso. In quest'ultimo caso, lo scorrimento viscoso può consentire stati di tensione superiori al criterio di rottura, indicando quindi una mancanza di equilibrio statico. Pertanto, nell'analisi non lineare si considera normalmente in modo diretto l'entità della deformazione non lineare o la velocità di deformazione prevista dal modello
+
+Mohr-Coulomb nei blocchi 3D FF.
+
+Il metodo "B" assume che il percorso di tensione fino alla rottura avvenga aumentando s1 senza perdita di confinamento. Questo è rappresentativo della rottura di un pilastro, in cui s1 - s3 è considerata la forza motrice.
+
+#### Mohr-Coulomb
+
+![Figure from page 263](/images/page-263-img-2.png)
+
+Plot > Strength Factors > SF-B   Strength/Stress può essere determinato come ( _UCS_ + _q_ s3 - s3 )/(s1 - s3)
+
+Plot > Strength Factors > SF/B   Stress/Strength può essere determinato come (s1 - s3)/( _UCS_ + _q_ s3 - s3 )
+
+Plot > Strength Factors > Ds1   la tensione in eccesso può essere determinata come Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   Probabilità calcolata con la distribuzione normale.
+
+come nel metodo "A".
+
+#### Hoek-Brown
+
+![Figure from page 263](/images/page-263-img-11.png)
+
+Plot > Strength Factors > SF-B   Strength/Stress può essere determinato come Ö( _m_ scs3 + _s_ sc²)/(s1 - s3) Plot > Strength Factors > SF/B   Stress/Strength può essere determinato come (s1 - s3)/Ö( _m_ scs3 + _s_ sc²) Plot > Strength Factors > Ds1   la tensione in eccesso può essere determinata come Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   Probabilità calcolata con la distribuzione normale.
+
+come nel metodo "A".
+
+Il criterio di Drucker-Prager è definito solo con il metodo "C".
+
+I parametri di resistenza si impostano con
+
+Plot > Strength Factors > Strength Parameters
+
+Argomenti correlati:
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.9 SF-C Resistenza/Tensione
+
+Traccia le isolinee della tensione di taglio in eccesso o del fattore di resistenza con il metodo "C". È possibile accedere a queste componenti tramite la barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Nell'analisi elastica, le tensioni principali massima e minima possono essere utilizzate con i criteri di resistenza di Mohr-Coulomb o Hoek-Brown
+
+#### Plot > Strength Factors > Strength Parameters
+
+per stimare l'entità del danno dovuto a sovratensione. Poiché nessuno dei parametri dipende dall'orientamento, questo criterio è rappresentativo per la stabilità di un ammasso roccioso omogeneo.
+
+Al contrario, nell'analisi non lineare le tensioni non possono mai superare la resistenza, a meno che non venga utilizzato un certo scorrimento viscoso. In quest'ultimo caso, lo scorrimento viscoso può consentire stati di tensione superiori al criterio di rottura, indicando quindi una mancanza di equilibrio statico. Pertanto, nell'analisi non lineare si considera normalmente in modo diretto l'entità della deformazione non lineare o la velocità di deformazione prevista dal modello
+
+Mohr-Coulomb nei blocchi 3D FF.
+
+Il metodo "C" assume che il percorso di tensione fino alla rottura avvenga aumentando s1 con perdita di confinamento. Questo è rappresentativo della rottura di una spalla, in cui s1 - s3 è considerata la forza motrice.
+
+![Figure from page 265](/images/page-265-img-7.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress può essere determinato come [ _UCS_ + ½(s1+s3) ( _q_ - 1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+Plot > Strength Factors > SF/C   Stress/Strength può essere determinato come [ ½(s1 - s3)( _q_ +1) ]/ [ _UCS_ + ½(s1+s3) ( _q_ -1) ]
+
+Plot > Strength Factors > Dtmax   la tensione in eccesso può essere determinata come
+
+Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1)
+
+= [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+#### Hoek-Brown
+
+![Figure from page 258](/images/page-258-img-2.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress può essere determinato come &#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+Plot > Strength Factors > SF/C   Stress/Strength può essere determinato come (s1 - s3)/&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+Plot > Strength Factors > Dtmax   la tensione in eccesso può essere determinata come
+
+Dtmax = ½(s1 - s3) - ½&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+#### Drucker-Prager
+
+![Figure from page 258](/images/page-258-img-9.png)
+
+SF-C Strength/Stress   può essere determinato come [ _UCS_ + ( _q_ –1) smean ] Ö(2) /[ toct ( _q_ +2) ]
+
+SF-C Stress/Strength   può essere determinato come toct /[ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2) Dtoct Excess   può essere determinato come toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+dove
+
+_q_ = tan²(45+j/2) toct = ¹/3 Ö[( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²] smean = ¹/3 ( s1 + s2 + s3 )
+
+Si noti che i parametri di resistenza sono stati scelti in modo che il criterio si riduca al criterio di Mohr-Coulomb quando s2 è uguale a s3.
+
+I parametri di resistenza si impostano con
+
+Plot > Strength Factors > Strength Parameters
+
+Argomenti correlati:
+
+Plot > Strength Factor > SF-A - Stress/Strength Plot > Strength Factors > SF-B - Stress/Strength Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.10 SF/A Tensione/Resistenza
+
+Traccia le isolinee della tensione principale massima in eccesso e del fattore di resistenza con il metodo "A". È possibile accedere a queste componenti tramite la barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Nell'analisi elastica, le tensioni principali massima e minima possono essere utilizzate con i criteri di resistenza di Mohr-Coulomb o Hoek-Brown
+
+Plot > Strength Factors > Strength Parameters
+
+per stimare l'entità del danno dovuto a sovratensione. Poiché nessuno dei parametri dipende dall'orientamento, questo criterio è rappresentativo per la stabilità di un ammasso roccioso omogeneo.
+
+Al contrario, nell'analisi non lineare le tensioni non possono mai superare la resistenza, a meno che non venga utilizzato un certo scorrimento viscoso. In quest'ultimo caso, lo scorrimento viscoso può consentire stati di tensione superiori al criterio di rottura, indicando quindi una mancanza di equilibrio statico. Pertanto, nell'analisi non lineare si considera normalmente in modo diretto l'entità della deformazione non lineare o la velocità di deformazione prevista dal modello
+
+Mohr-Coulomb nei blocchi 3D FF.
+
+Il metodo "A" assume che il percorso di tensione fino alla rottura avvenga aumentando s1 senza perdita di confinamento. Questo è rappresentativo della rottura di un pilastro, in cui s1 è considerata la forza motrice.
+
+![Figure from page 260](/images/page-260-img-5.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress può essere determinato come ( _UCS_ + _q_ s3 )/ s1 Plot > Strength Factors > SF/A   Stress/Strength può essere determinato come s1 / ( _UCS_ + _q_ s3 ) Plot > Strength Factors > Ds1   la tensione in eccesso può essere determinata come Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   Probabilità calcolata con la distribuzione normale.
+
+come nel metodo "B".
+
+#### Hoek-Brown
+
+![Figure from page 261](/images/page-261-img-2.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress può essere determinato come [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+Plot > Strength Factors > SF/A   Stress/Strength può essere determinato come s1 / [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > Ds1   la tensione in eccesso può essere determinata come Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   Probabilità calcolata con la distribuzione normale.
+
+come nel metodo "B".
+
+Il criterio di Drucker-Prager è definito solo con il metodo "C".
+
+I parametri di resistenza si impostano con
+
+Plot > Strength Factors > Strength Parameters
+
+Argomenti correlati:
+
+Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.11 SF/B Tensione/Resistenza
+
+Traccia le isolinee della tensione principale massima in eccesso e del fattore di resistenza con il metodo "B". È possibile accedere a queste componenti tramite la barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il
+
+pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Nell'analisi elastica, le tensioni principali massima e minima possono essere utilizzate con i criteri di resistenza di Mohr-Coulomb o Hoek-Brown
+
+#### Plot > Strength Factors > Strength Parameters
+
+per stimare l'entità del danno dovuto a sovratensione. Poiché nessuno dei parametri dipende dall'orientamento, questo criterio è rappresentativo per la stabilità di un ammasso roccioso omogeneo.
+
+Al contrario, nell'analisi non lineare le tensioni non possono mai superare la resistenza, a meno che non venga utilizzato un certo scorrimento viscoso. In quest'ultimo caso, lo scorrimento viscoso può consentire stati di tensione superiori al criterio di rottura, indicando quindi una mancanza di equilibrio statico. Pertanto, nell'analisi non lineare si considera normalmente in modo diretto l'entità della deformazione non lineare o la velocità di deformazione prevista dal modello
+
+Mohr-Coulomb nei blocchi 3D FF.
+
+Il metodo "B" assume che il percorso di tensione fino alla rottura avvenga aumentando s1 senza perdita di confinamento. Questo è rappresentativo della rottura di un pilastro, in cui s1 - s3 è considerata la forza motrice.
+
+#### Mohr-Coulomb
+
+![Figure from page 263](/images/page-263-img-2.png)
+
+Plot > Strength Factors > SF-B   Strength/Stress può essere determinato come ( _UCS_ + _q_ s3 - s3 )/(s1 - s3)
+
+Plot > Strength Factors > SF/B   Stress/Strength può essere determinato come (s1 - s3)/( _UCS_ + _q_ s3 - s3 )
+
+Plot > Strength Factors > Ds1   la tensione in eccesso può essere determinata come Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   Probabilità calcolata con la distribuzione normale.
+
+come nel metodo "A".
+
+#### Hoek-Brown
+
+![Figure from page 263](/images/page-263-img-11.png)
+
+Plot > Strength Factors > SF-B   Strength/Stress può essere determinato come Ö( _m_ scs3 + _s_ sc²)/(s1 - s3) Plot > Strength Factors > SF/B   Stress/Strength può essere determinato come (s1 - s3)/Ö( _m_ scs3 + _s_ sc²) Plot > Strength Factors > Ds1   la tensione in eccesso può essere determinata come Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   Probabilità calcolata con la distribuzione normale.
+
+come nel metodo "A".
+
+Il criterio di Drucker-Prager è definito solo con il metodo "C".
+
+I parametri di resistenza si impostano con
+
+Plot > Strength Factors > Strength Parameters
+
+Argomenti correlati:
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.12 SF/C Tensione/Resistenza
+
+Traccia le isolinee della tensione di taglio in eccesso o del fattore di resistenza con il metodo "C". È possibile accedere a queste componenti tramite la barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Nell'analisi elastica, le tensioni principali massima e minima possono essere utilizzate con i criteri di resistenza di Mohr-Coulomb o Hoek-Brown
+
+#### Plot > Strength Factors > Strength Parameters
+
+per stimare l'entità del danno dovuto a sovratensione. Poiché nessuno dei parametri dipende dall'orientamento, questo criterio è rappresentativo per la stabilità di un ammasso roccioso omogeneo.
+
+Al contrario, nell'analisi non lineare le tensioni non possono mai superare la resistenza, a meno che non venga utilizzato un certo scorrimento viscoso. In quest'ultimo caso, lo scorrimento viscoso può consentire stati di tensione superiori al criterio di rottura, indicando quindi una mancanza di equilibrio statico. Pertanto, nell'analisi non lineare si considera normalmente in modo diretto l'entità della deformazione non lineare o la velocità di deformazione prevista dal modello
+
+Mohr-Coulomb nei blocchi 3D FF.
+
+Il metodo "C" assume che il percorso di tensione fino alla rottura avvenga aumentando s1 con perdita di confinamento. Questo è rappresentativo della rottura di una spalla, in cui s1 - s3 è considerata la forza motrice.
+
+![Figure from page 265](/images/page-265-img-7.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress può essere determinato come [ _UCS_ + ½(s1+s3) ( _q_ - 1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+Plot > Strength Factors > SF/C   Stress/Strength può essere determinato come [ ½(s1 - s3)( _q_ +1) ]/ [ _UCS_ + ½(s1+s3) ( _q_ -1) ]
+
+Plot > Strength Factors > Dtmax   la tensione in eccesso può essere determinata come
+
+Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1)
+
+= [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+#### Hoek-Brown
+
+![Figure from page 258](/images/page-258-img-2.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress può essere determinato come &#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+Plot > Strength Factors > SF/C   Stress/Strength può essere determinato come (s1 - s3)/&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+Plot > Strength Factors > Dtmax   la tensione in eccesso può essere determinata come
+
+Dtmax = ½(s1 - s3) - ½&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+#### Drucker-Prager
+
+![Figure from page 258](/images/page-258-img-9.png)
+
+SF-C Strength/Stress   può essere determinato come [ _UCS_ + ( _q_ –1) smean ] Ö(2) /[ toct ( _q_ +2) ]
+
+SF-C Stress/Strength   può essere determinato come toct /[ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2) Dtoct Excess   può essere determinato come toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+dove
+
+_q_ = tan²(45+j/2) toct = ¹/3 Ö[( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²] smean = ¹/3 ( s1 + s2 + s3 )
+
+Si noti che i parametri di resistenza sono stati scelti in modo che il criterio si riduca al criterio di Mohr-Coulomb quando s2 è uguale a s3.
+
+I parametri di resistenza si impostano con
+
+Plot > Strength Factors > Strength Parameters
+
+Argomenti correlati:
+
+Plot > Strength Factor > SF-A - Stress/Strength Plot > Strength Factors > SF-B - Stress/Strength Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+## 5.3.6.2 Parametri nel piano
+
+5.3.6.2.1  Parametri nel piano
+
+Imposta i parametri di resistenza per generare i grafici a isolinee dei fattori di resistenza in termini di componenti della tensione nel piano.
+
+È possibile accedere a queste componenti tramite la barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Strength Factor Components.
+
+![Figure from page 275](/images/page-275-img-26.png)
+
+Per calcolare le tensioni di taglio e normali nel piano, lo stato di tensione in ciascun punto del piano della griglia viene riorientato per determinare la tensione di taglio massima parallela al piano della griglia e la tensione normale al piano della griglia.
+
+![Figure from page 276](/images/page-276-img-2.png)
+
+Nell'analisi elastica, le tensioni massime di taglio e normali nel piano possono essere utilizzate con il criterio di resistenza di Mohr-Coulomb per stimare l'entità dello scorrimento dovuto a sovratensione, su una faglia, una famiglia di giunti o un piano di stratificazione orientati come il piano della griglia. Poiché questi parametri dipendono dall'orientamento, questo criterio è rappresentativo per la stabilità di un ammasso roccioso anisotropo.
+
+Al contrario, nell'analisi non lineare le tensioni non possono mai superare la resistenza, a meno che non venga utilizzato un certo scorrimento viscoso. In quest'ultimo caso, lo scorrimento viscoso può consentire stati di tensione superiori al criterio di rottura, indicando quindi una mancanza di equilibrio statico. Pertanto, nell'analisi non lineare si considera normalmente in modo diretto l'entità della deformazione non lineare o la velocità di deformazione prevista dal modello
+
+Mohr-Coulomb nei piani DD  Gouge di faglia nei piani DD  Riempimento iperbolico nei piani DD
+
+![Figure from page 277](/images/page-277-img-1.png)
+
+Il criterio di Mohr-Coulomb definisce la resistenza al taglio in termini di tensione di taglio e tensione normale come segue:
+
+#### Mohr-Coulomb
+
+![Figure from page 277](/images/page-277-img-4.png)
+
+Il tension cutoff, la UCS e la coesione sono specificati in unità di tensione (MPa o psi).
+
+L'angolo di attrito è specificato in gradi.
+
+Standard Deviation specifica l'incertezza associata al criterio di rottura misurato nella direzione tip (specificata in unità di tensione, MPa o psi).
+
+Acc Dam – traccia il danno accumulato. Fare riferimento a Accumulated Damage
+
+Apply – rigenera il grafico a isolinee.
+
+Argomenti correlati:
+
+Plot > Strength Factor > Probability N-distribution Plot > Strength Factor > SF-ip - Stress/Strength Plot > Strength Factors > SF-ub - Stress/Strength Plot > Strength Factors > dTip - Excess Stress Plot > Strength Factors > dTub - Excess Stress Plot > Strength Factors > Rockmass Strength Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.2.2 Danno accumulato
+
+Traccia il danno accumulato.
+
+È possibile accedere a questa componente tramite la barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Quando Acc non è attivato, la tensione in eccesso, la probabilità di rottura, il fattore di resistenza e l'RCF vengono tracciati per i valori di tensione correnti.
+
+Quando Acc è attivato, il danno viene tracciato dalla fase 1 alla fase corrente lungo tutta la storia di carico del modello, quindi viene tracciato il caso peggiore per la tensione in eccesso, la probabilità di rottura, il fattore di resistenza o l'RCF.
+
+Ciò consente di utilizzare i risultati dell'analisi elastica delle tensioni in modo analogo alla deformazione accumulata in un modello di plasticità.
+
+Il tracciamento del danno viene eseguito separatamente per i 5 casi seguenti:
+
+1. Rottura dell'ammasso roccioso (tensione S1 in eccesso, probabilità, fattore di resistenza) 2. Rottura per taglio nel piano (tensione di taglio in eccesso, probabilità, fattore di resistenza) 3. Rottura per taglio nel piano ubiquitario (tensione di taglio in eccesso, probabilità, fattore di resistenza)
+
+4. Tensione in eccesso sulla parete nel piano (tensione in eccesso, RCF)
+
+5. Tensione in eccesso sulla parete nel piano ubiquitario (tensione in eccesso, RCF)
+
+Si noti che vengono tracciate sia la fase in cui si verifica la prima plasticizzazione, MStep 1st Yield, sia la fase in cui si verifica la massima tensione in eccesso, MStep Max Yield, e che entrambe possono essere visualizzate come etichette delle traiettorie.
+
+### 5.3.6.2.3 Tensione di taglio nel piano in eccesso
+
+Traccia le isolinee della resistenza per il taglio nel piano.
+
+È possibile accedere a queste componenti tramite la barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il
+
+pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Strength Factor Components.
+
+![Figure from page 279](/images/page-279-img-10.png)
+
+Per calcolare le tensioni di taglio e normali nel piano, lo stato di tensione in ciascun punto del piano della griglia viene riorientato per determinare la tensione di taglio massima parallela al piano della griglia e la tensione normale al piano della griglia.
+
+![Figure from page 229](/images/page-229-img-14.png)
+
+Nell'analisi elastica, le tensioni massime di taglio e normali nel piano possono essere utilizzate con il criterio di resistenza di Mohr-Coulomb
+
+#### Plot > Strength Factors > In-plane Parameters
+
+per stimare l'entità dello scorrimento dovuto a sovratensione, su una faglia, una famiglia di giunti o un piano di stratificazione orientati come il piano della griglia. Poiché questi parametri dipendono dall'orientamento, questo criterio è rappresentativo per la stabilità di un ammasso roccioso anisotropo.
+
+Al contrario, nell'analisi non lineare le tensioni non possono mai superare la resistenza, a meno che non venga utilizzato un certo scorrimento viscoso. In quest'ultimo caso, lo scorrimento viscoso può consentire stati di tensione superiori al criterio di rottura, indicando quindi una mancanza di equilibrio statico. Pertanto, nell'analisi non lineare si considera normalmente in modo diretto l'entità della deformazione non lineare o la velocità di deformazione prevista dal modello
+
+Mohr-Coulomb nei piani DD
+
+Gouge di faglia nei piani DD
+
+Riempimento iperbolico nei piani DD
+
+Si assume qui che il percorso di tensione fino alla rottura avvenga aumentando tip senza perdita di confinamento.
+
+#### Mohr-Coulomb
+
+![Figure from page 280](/images/page-280-img-6.png)
+
+SF-ip Strength/Stress   può essere determinato come [ Cohesion + sip tan(j) ] / tip SF-ip Stress/Strength   può essere determinato come tip / [ Cohesion + sip tan(j) ] dTip Excess   può essere determinato come Dtip = tip - [ Cohesion + sip tan(j) ]
+
+NTip Probability   può essere determinato come N(Dtip /std)
+
+I parametri di resistenza si impostano con
+
+Plot > Strength Factors > In-plane Parameters
+
+Argomenti correlati:
+
+Plot > Stress > Tip - In-plane Shear Plot > Stress > Sip - In-plane Normal Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTub Excess
+
+Plot > Strength Factors > NSub Probability
+
+### 5.3.6.2.4 Tensione sulla parete nel piano in eccesso
+
+Traccia le isolinee della resistenza per la tensione sulla parete nel piano. È possibile accedere a queste componenti tramite la barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il
+
+pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Strength Factor Components.
+
+![Figure from page 279](/images/page-279-img-10.png)
+
+Per calcolare la tensione sulla parete nel piano, lo stato di tensione in ciascun punto del piano della griglia viene riorientato per determinare la tensione tangenziale massima e minima parallela al piano della griglia.
+
+La tensione massima sulla parete per uno scavo circolare virtuale orientato perpendicolarmente al piano della griglia può quindi essere determinata come [ 3 s1i - s3i ].
+
+Si noti che sip è orientata normalmente al piano della griglia e parallelamente alla direzione di una griglia lineare. Si noti inoltre che sip, s1i e s3i sono perpendicolari tra loro.
+
+![Figure from page 219](/images/page-219-img-2.png)
+
+- la direzione di immersione è misurata positiva in senso orario a partire dall'asse y.
+
+- l'inclinazione del piano è misurata positiva verso il basso a partire dall'orizzontale (cioè la direzione di immersione).
+
+- l'immersione della normale è misurata positiva verso il basso (cioè negativa verso l'alto) a partire dall'orizzontale.
+
+dSip Excess   può essere determinato come Dsip = [ 3 s1i - s3i ] - UCS
+
+RCFip   può essere determinato come RCFip = [ 3 s1i - s3i ]/UCS
+
+I parametri di resistenza si impostano con
+
+Plot > Strength Factors > In-plane Parameters
+
+Argomenti correlati:
+
+Plot > Stress > Tip - In-plane Shear Plot > Stress > Sip - In-plane Normal Plot > Stress > S1i - In-plane Maximum Plot > Stress > S3i - In-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTub Excess Plot > Strength Factors > dSub Excess Plot > Strength Factors > NSub Probability
+
+### 5.3.6.2.6 NTip Probabilità normale
+
+Traccia le isolinee della resistenza per il taglio nel piano. È possibile accedere a queste componenti tramite la barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Strength Factor Components.
+
+![Figure from page 279](/images/page-279-img-10.png)
+
+Per calcolare le tensioni di taglio e normali nel piano, lo stato di tensione in ciascun punto del piano della griglia viene riorientato per determinare la tensione di taglio massima parallela al piano della griglia e la tensione normale al piano della griglia.
+
+![Figure from page 283](/images/page-283-img-2.png)
+
+Nell'analisi elastica, le tensioni massime di taglio e normali nel piano possono essere utilizzate con il criterio di resistenza di Mohr-Coulomb
+
+#### Plot > Strength Factors > In-plane Parameters
+
+per stimare l'entità dello scorrimento dovuto a sovratensione, su una faglia, una famiglia di giunti o un piano di stratificazione orientati come il piano della griglia. Poiché questi parametri dipendono dall'orientamento, questo criterio è rappresentativo per la stabilità di un ammasso roccioso anisotropo.
+
+Al contrario, nell'analisi non lineare le tensioni non possono mai superare la resistenza, a meno che non venga utilizzato un certo scorrimento viscoso. In quest'ultimo caso, lo scorrimento viscoso può consentire stati di tensione superiori al criterio di rottura, indicando quindi una mancanza di equilibrio statico. Pertanto, nell'analisi non lineare si considera normalmente in modo diretto l'entità della deformazione non lineare o la velocità di deformazione prevista dal modello
+
+Mohr-Coulomb nei piani DD
+
+Gouge di faglia nei piani DD
+
+Riempimento iperbolico nei piani DD
+
+Si assume qui che il percorso di tensione fino alla rottura avvenga aumentando tip senza perdita di confinamento.
+
+#### Mohr-Coulomb
+
+![Figure from page 280](/images/page-280-img-6.png)
+
+SF-ip Strength/Stress   può essere determinato come [ Cohesion + sip tan(j) ] / tip SF-ip Stress/Strength   può essere determinato come tip / [ Cohesion + sip tan(j) ] dTip Excess   può essere determinato come Dtip = tip - [ Cohesion + sip tan(j) ]
+
+NTip Probability   può essere determinato come N(Dtip /std)
+
+I parametri di resistenza si impostano con
+
+Plot > Strength Factors > In-plane Parameters
+
+Argomenti correlati:
+
+Plot > Stress > Tip - In-plane Shear Plot > Stress > Sip - In-plane Normal Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTub Excess
+
+Plot > Strength Factors > NSub Probability
+
+## 5.3.6.3 Parametri del piano UB
+
+5.3.6.3.1  Parametri ubiquitari
+
+Imposta i parametri di resistenza per generare i grafici a isolinee dei fattori di resistenza in termini di componenti della tensione nel piano ubiquitario.
+
+È possibile accedere a queste componenti tramite la barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il
+
+pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Strength Factor Components.
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+Per calcolare le tensioni di taglio e normali ubiquitarie, lo stato di tensione in ciascun punto del piano della griglia viene riorientato per determinare la tensione di taglio massima parallela al piano di taglio ubiquitario e la tensione normale al piano di taglio ubiquitario.
+
+![Figure from page 285](/images/page-285-img-10.png)
+
+Nell'analisi elastica, le tensioni massime di taglio e normali nel piano ubiquitario possono essere utilizzate con il criterio di resistenza di Mohr-Coulomb per stimare l'entità dello scorrimento dovuto a sovratensione, su una faglia, una famiglia di giunti o un piano di stratificazione con l'orientamento specificato. Poiché questi parametri dipendono dall'orientamento, questo criterio è rappresentativo per la stabilità di un ammasso roccioso anisotropo.
+
+Al contrario, nell'analisi non lineare le tensioni non possono mai superare la resistenza, a meno che non venga utilizzato un certo scorrimento viscoso. In quest'ultimo caso, lo scorrimento viscoso può consentire stati di tensione superiori al criterio di rottura, indicando quindi una mancanza di equilibrio statico. Pertanto, nell'analisi non lineare si considera normalmente in modo diretto l'entità della deformazione non lineare o la velocità di deformazione prevista dal modello
+
+Mohr-Coulomb nei piani DD
+
+Gouge di faglia nei piani DD
+
+Riempimento iperbolico nei piani DD
+
+![Figure from page 286](/images/page-286-img-1.png)
+
+Cohesion e Friction Angle: il criterio di Mohr-Coulomb definisce la resistenza in termini di tensioni principali come segue:
+
+#### Mohr-Coulomb
+
+![Figure from page 286](/images/page-286-img-4.png)
+
+Il tension cutoff, la UCS e la coesione sono specificati in unità di tensione (MPa o psi). L'angolo di attrito è specificato in gradi.
+
+Standard Deviation specifica l'incertezza associata al criterio di rottura misurato nella direzione tip (specificata in unità di tensione, MPa o psi).
+
+Dip of plane – specifica l'inclinazione del piano ubiquitario (in gradi). L'inclinazione della normale viene regolata automaticamente in base alle modifiche di questo valore.
+
+Dip Direction – specifica la direzione di immersione del piano ubiquitario (in gradi).
+
+Dip of Normal – specifica l'inclinazione della normale al piano ubiquitario (in gradi). L'inclinazione del piano viene regolata automaticamente in base alle modifiche di questo valore.
+
+Grid Normal – imposta il piano ubiquitario parallelo al piano della griglia attualmente selezionato. In questo caso tutti i risultati nel piano saranno identici ai risultati del piano ubiquitario.
+
+Acc Dam – traccia il danno accumulato. Fare riferimento a Accumulated Damage
+
+Plot UB DIsks – attiva o disattiva la visualizzazione del grafico a isolinee planare o dei dischi che rappresentano l'orientamento del piano UB.
+
+Scaled Size – scala la dimensione del disco UB in base alla magnitudo.
+
+UB DIsk Radius – specifica il raggio dei dischi UB.
+
+Apply – rigenera il grafico a isolinee.
+
+UB#2 & UB#3 – attiva i parametri di resistenza per il piano ubiquitario n. 2 e/o n. 3. Quando è selezionata, il
+
+minimo di tutti i piani ubiquitari attivi viene presentato per tutti i parametri di resistenza ( Plot > Strength Factor > Probability N-distribution, Plot > Strength Factors > SF-ub - Stress/Strength e Plot > Strength Factors > dTub - Excess Stress). Per determinare quale piano ubiquitario ha la resistenza minima è possibile tracciare Plot > Strength Factors > UB# with minimum strength) oppure fare clic con il pulsante sinistro su un grafico dei parametri di resistenza.
+
+Argomenti correlati:
+
+Plot > Strength Factor > Probability N-distribution Plot > Strength Factors > SF-ub - Stress/Strength Plot > Strength Factor > SF-ip - Stress/Strength Plot > Strength Factors > dTub - Excess Stress Plot > Strength Factors > dTip - Excess Stress Plot > Strength Factors > UB# with minimum strength Plot > Strength Factors > Rockmass Strength Parameters
+
+Plot > Strength Factors > In-plane Parameters
+
+### 5.3.6.3.2 Danno accumulato
+
+Traccia il danno accumulato. È possibile accedere a questa componente tramite la barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Quando Acc non è attivato, la tensione in eccesso, la probabilità di rottura, il fattore di resistenza e l'RCF vengono tracciati per i valori di tensione correnti.
+
+Quando Acc è attivato, il danno viene tracciato dalla fase 1 alla fase corrente lungo tutta la storia di carico del modello, quindi viene tracciato il caso peggiore per la tensione in eccesso, la probabilità di rottura, il fattore di resistenza o l'RCF.
+
+Ciò consente di utilizzare i risultati dell'analisi elastica delle tensioni in modo analogo alla deformazione accumulata in un modello di plasticità.
+
+Il tracciamento del danno viene eseguito separatamente per i 5 casi seguenti:
+
+1. Rottura dell'ammasso roccioso (tensione S1 in eccesso, probabilità, fattore di resistenza) 2. Rottura per taglio nel piano (tensione di taglio in eccesso, probabilità, fattore di resistenza) 3. Rottura per taglio nel piano ubiquitario (tensione di taglio in eccesso, probabilità, fattore di resistenza)
+
+4. Tensione in eccesso sulla parete nel piano (tensione in eccesso, RCF)
+
+5. Tensione in eccesso sulla parete nel piano ubiquitario (tensione in eccesso, RCF)
+
+Si noti che vengono tracciate sia la fase in cui si verifica la prima plasticizzazione, MStep 1st Yield, sia la fase in cui si verifica la massima tensione in eccesso, MStep Max Yield, e che entrambe possono essere visualizzate come etichette delle traiettorie.
+
+- 5.3.6.3.3  Tensione di taglio ubiquitaria in eccesso
+
+Traccia le isolinee della resistenza per il taglio nel piano ubiquitario. È possibile accedere a queste componenti tramite la barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Strength Factor Components.
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+Per calcolare le tensioni di taglio e normali ubiquitarie, lo stato di tensione in ciascun punto del piano della griglia viene riorientato per determinare la tensione di taglio massima parallela al piano di taglio ubiquitario e la tensione normale al piano di taglio ubiquitario.
+
+![Figure from page 289](/images/page-289-img-2.png)
+
+L'orientamento del piano di taglio ubiquitario si imposta con
+
+#### Plot > Strength Factors > Ubiquitous Parameters
+
+Nell'analisi elastica, le tensioni massime di taglio e normali nel piano ubiquitario possono essere utilizzate con il criterio di resistenza di Mohr-Coulomb per stimare l'entità dello scorrimento dovuto a sovratensione, su una faglia, una famiglia di giunti o un piano di stratificazione con l'orientamento specificato. Poiché questi parametri dipendono dall'orientamento, questo criterio è rappresentativo per la stabilità di un ammasso roccioso anisotropo.
+
+Al contrario, nell'analisi non lineare le tensioni non possono mai superare la resistenza, a meno che non venga utilizzato un certo scorrimento viscoso. In quest'ultimo caso, lo scorrimento viscoso può consentire stati di tensione superiori al criterio di rottura, indicando quindi una mancanza di equilibrio statico. Pertanto, nell'analisi non lineare si considera normalmente in modo diretto l'entità della deformazione non lineare o la velocità di deformazione prevista dal modello
+
+Mohr-Coulomb nei piani DD
+
+Gouge di faglia nei piani DD
+
+Riempimento iperbolico nei piani DD
+
+Si assume qui che il percorso di tensione fino alla rottura avvenga aumentando tub senza perdita di confinamento.
+
+#### Mohr-Coulomb
+
+![Figure from page 286](/images/page-286-img-4.png)
+
+SF-ub Strength/Stress   può essere determinato come [ Cohesion + sub tan(j) ] / tub SF-ub Stress/Strength   può essere determinato come tub / [ Cohesion + sub tan(j) ] dTub Excess   può essere determinato come Dtub = tub - [ Cohesion + sub tan(j) ] NTub Probability   può essere determinato come N(Dtub /std)
+
+I parametri di resistenza si impostano con
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+Argomenti correlati:
+
+Plot > Stress > Tub - Ubiquitous-plane Shear Plot > Stress > Sub - Ubiquitous-plane Normal Plot > Stress > S1u - Ubiquitous-plane Maximum Plot > Stress > S3u - Ubiquitous-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTip Excess Plot > Strength Factors > dSip Excess Plot > Strength Factors > NTip Probability
+
+UB#2 & UB#3 – attiva i parametri di resistenza per il piano ubiquitario n. 2 e/o n. 3. Quando è selezionata, il minimo di tutti i piani ubiquitari attivi viene presentato per tutti i parametri di resistenza ( Plot > Strength Factor > Probability N-distribution, Plot > Strength Factors > SF-ub - Stress/Strength e
+
+Plot > Strength Factors > dTub - Excess Stress). Per determinare quale piano ubiquitario ha la resistenza minima è possibile tracciare Plot > Strength Factors > UB# with minimum strength) oppure fare clic con il pulsante sinistro su un grafico dei parametri di resistenza.
+
+### 5.3.6.3.4 Tensione sulla parete del piano ubiquitario in eccesso
+
+Traccia le isolinee della resistenza per la tensione sulla parete nel piano ubiquitario.
+
+È possibile accedere a queste componenti tramite la barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Strength Factor Components.
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+Per calcolare la tensione sulla parete nel piano ubiquitario, lo stato di tensione in ciascun punto del piano della griglia viene riorientato per determinare la tensione tangenziale massima e minima parallela al piano ubiquitario.
+
+La tensione massima sulla parete per uno scavo circolare virtuale orientato perpendicolarmente al piano ubiquitario può quindi essere determinata come [ 3 s1u - s3u ].
+
+Si noti che sub è orientata normalmente al piano ubiquitario. Si noti inoltre che sub, s1 e s3u sono perpendicolari tra loro.
+
+![Figure from page 291](/images/page-291-img-13.png)
+
+- la direzione di immersione è misurata positiva in senso orario a partire dall'asse y.
+
+- l'inclinazione del piano è misurata positiva verso il basso a partire dall'orizzontale (cioè la direzione di immersione).
+
+- l'immersione della normale è misurata positiva verso il basso (cioè negativa verso l'alto) a partire dall'orizzontale.
+
+dSub Excess   può essere determinato come Dsub = [ 3 s1u - s3u ] - UCS
+
+RCFub   può essere determinato come RCFub = [ 3 s1u - s3u ]/UCS
+
+L'orientamento del piano di taglio ubiquitario si imposta con
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+Argomenti correlati:
+
+Plot > Stress > Tub - Ubiquitous-plane Shear Plot > Stress > Sub - Ubiquitous-plane Normal Plot > Stress > S1u - Ubiquitous-plane Maximum Plot > Stress > S3u - Ubiquitous-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTip Excess Plot > Strength Factors > dSip Excess Plot > Strength Factors > NTip Probability
+
+### 5.3.6.3.6 NTub Probabilità normale
+
+Traccia le isolinee della resistenza per il taglio nel piano ubiquitario. È possibile accedere a queste componenti tramite la barra degli strumenti Strength Factor Components, come segue:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Questa barra degli strumenti può essere portata in orientamento verticale trascinandola contro il bordo destro o sinistro della finestra principale.
+
+Può essere riportata in orientamento orizzontale trascinandola contro il bordo superiore o inferiore della finestra principale.
+
+Selezionando il pulsante sulla barra degli strumenti Contours si attiva la barra degli strumenti Strength Factor Components.
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+Per calcolare le tensioni di taglio e normali ubiquitarie, lo stato di tensione in ciascun punto del piano della griglia viene riorientato per determinare la tensione di taglio massima parallela al piano di taglio ubiquitario e la tensione normale al piano di taglio ubiquitario.
+
+![Figure from page 289](/images/page-289-img-2.png)
+
+L'orientamento del piano di taglio ubiquitario si imposta con
+
+#### Plot > Strength Factors > Ubiquitous Parameters
+
+Nell'analisi elastica, le tensioni massime di taglio e normali nel piano ubiquitario possono essere utilizzate con il criterio di resistenza di Mohr-Coulomb per stimare l'entità dello scorrimento dovuto a sovratensione, su una faglia, una famiglia di giunti o un piano di stratificazione con l'orientamento specificato. Poiché questi parametri dipendono dall'orientamento, questo criterio è rappresentativo per la stabilità di un ammasso roccioso anisotropo.
+
+Al contrario, nell'analisi non lineare le tensioni non possono mai superare la resistenza, a meno che non venga utilizzato un certo scorrimento viscoso. In quest'ultimo caso, lo scorrimento viscoso può consentire stati di tensione superiori al criterio di rottura, indicando quindi una mancanza di equilibrio statico. Pertanto, nell'analisi non lineare si considera normalmente in modo diretto l'entità della deformazione non lineare o la velocità di deformazione prevista dal modello
+
+Mohr-Coulomb nei piani DD
+
+Gouge di faglia nei piani DD
+
+Riempimento iperbolico nei piani DD
+
+Si assume qui che il percorso di tensione fino alla rottura avvenga aumentando tub senza perdita di confinamento.
+
+#### Mohr-Coulomb
+
+![Figure from page 286](/images/page-286-img-4.png)
+
+SF-ub Strength/Stress   può essere determinato come [ Cohesion + sub tan(j) ] / tub SF-ub Stress/Strength   può essere determinato come tub / [ Cohesion + sub tan(j) ] dTub Excess   può essere determinato come Dtub = tub - [ Cohesion + sub tan(j) ] NTub Probability   può essere determinato come N(Dtub /std)
+
+I parametri di resistenza si impostano con
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+Argomenti correlati:
+
+Plot > Stress > Tub - Ubiquitous-plane Shear Plot > Stress > Sub - Ubiquitous-plane Normal Plot > Stress > S1u - Ubiquitous-plane Maximum Plot > Stress > S3u - Ubiquitous-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTip Excess Plot > Strength Factors > dSip Excess Plot > Strength Factors > NTip Probability
+
+UB#2 & UB#3 – attiva i parametri di resistenza per il piano ubiquitario n. 2 e/o n. 3. Quando è selezionata, il minimo di tutti i piani ubiquitari attivi viene presentato per tutti i parametri di resistenza ( Plot > Strength Factor > Probability N-distribution, Plot > Strength Factors > SF-ub - Stress/Strength e
+
+Plot > Strength Factors > dTub - Excess Stress). Per determinare quale piano ubiquitario ha la resistenza minima è possibile tracciare Plot > Strength Factors > UB# with minimum strength) oppure fare clic con il pulsante sinistro su un grafico dei parametri di resistenza.

@@ -1,0 +1,69 @@
+---
+title: "CAD > Proprietà > Proprietà del materiale > Stato di tensione"
+---
+
+![Figure from page 519](/images/page-519-img-3.png)
+
+Datum - Lo stato di tensione pre-estrazione viene specificato come variazione lineare con la profondità, in termini di componenti principali o cartesiane.
+
+Copy from... - consente di copiare lo stato di tensione da un altro materiale.
+
+- Viene copiato solo lo stato di tensione.
+
+- Le altre proprietà del materiale rimangono invariate.
+
+Cartesian - Lo stato di tensione pre-estrazione viene specificato come variazione lineare con la profondità, in termini di componenti principali o cartesiane.
+
+![Figure from page 519](/images/page-519-img-10.png)
+
+Le tre componenti di tensione principale sono indicate come componenti _Hmax_, _Hmin_ e _Vert_.
+
+- sHmax è la tensione massima (quasi) orizzontale.
+
+- sHmin è la tensione minima (quasi) orizzontale.
+
+- sVert è la tensione (quasi) verticale.
+
+Queste componenti di tensione sono perpendicolari tra loro.
+
+Le componenti orizzontali e verticali non devono essere necessariamente esattamente orizzontali o verticali. La direzione e l'immersione di sHmax possono essere regolate mediante _THmax_ e _PHmax_. La direzione di sVert può essere regolata mediante _TVert_.
+
+La variazione di ciascuna di queste componenti è descritta come una variazione lineare con la profondità (ad esempio, per la componente sHmax)
+
+sHmax + DsHmax ( _z_ - _Datum_ )
+
+Per determinare i valori appropriati per ciascuna di queste componenti, l'utente deve prima scegliere una profondità _z_ in corrispondenza della quale le tensioni hanno valori noti.
+
+_Datum_ deve essere impostato su questo valore di _z_.
+
+L'entità della tensione a questa profondità è specificata dai seguenti valori costanti
+
+sHmax sHmin sVert
+
+La variazione di ciascuna componente con la profondità può quindi essere specificata mediante i seguenti valori di variazione
+
+DsHmax DsHmin DsVert
+
+Se il sistema di coordinate è stato impostato con _z_ positivo verso l'alto, le variazioni devono essere specificate come quantità negative, in modo che le tensioni aumentino con la profondità.
+
+Ad esempio, se si sa che la componente _Hmax_ ha un valore di
+
+30 MPa a _z_ = 1000m
+
+e varia come ( _z_ è positivo verso l'alto)
+
+0.027 MPa/m
+
+si specificherebbe
+
+Datum = 1000 sa = 30 Dsa = -0.027
+
+Infine, la direzione e l'immersione della componente _Hmax_ e la direzione della componente _Vert_ definiscono in modo univoco l'orientamento dello stato di tensione.
+
+I parametri
+
+_t/h_ constant
+
+D _t/h_ variation
+
+si riferiscono alla distribuzione ambientale di temperatura/carico idraulico e vengono specificati nello stesso modo delle tensioni.

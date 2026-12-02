@@ -1,0 +1,1229 @@
+---
+title: "Build"
+---
+
+## 5.5.1.1 Blocco
+
+Costruisce un blocco di tipo FF (Fictitious Force, forza fittizia) completamente tridimensionale. Questi blocchi vengono utilizzati per scavi 3D, zone di materiale alternativo (zone mineralizzate o dicchi) e zone riempite. Le superfici del blocco verranno ulteriormente suddivise in elementi al contorno in una fase successiva del programma. In Map3D Non-Linear queste zone possono snervarsi e avere un comportamento non lineare.
+
+È possibile combinare più blocchi per creare forme 3D complesse. La routine FFLoop ( CAD > Build > FF Loop) può essere utilizzata per estrudere una serie di blocchi 3D FF a partire da un piano di pavimento o da una sezione e per interpolare tra più piani di pavimento o sezioni.
+
+![Figure from page 347](/images/page-347-img-18.png)
+
+Quando la routine viene avviata, viene richiesto di selezionare i primi 4 angoli che definiscono un lato (ad esempio la base) di un blocco a 6 facce. Una volta inseriti, vengono richiesti altri 4 angoli (gli angoli 5, 6, 7 e 8) che definiscono il lato opposto del blocco (ad esempio la sommità).
+
+Gli angoli possono essere ordinati in senso orario o antiorario, purché la sommità e la base vengano inserite nello stesso ordine, con gli angoli 5, 6, 7 e 8 del lato superiore posti direttamente sopra gli angoli 1, 2, 3 e 4 del lato inferiore.
+
+![Figure from page 348](/images/page-348-img-3.png)
+
+Qualsiasi angolo può essere ripetuto per definire forme a 3 lati e cunei.
+
+![Figure from page 348](/images/page-348-img-5.png)
+
+Una volta definita la base (angoli 1, 2, 3 e 4), gli angoli rimanenti (5, 6, 7 e 8) possono essere generati mediante offset o estrusione
+
+#### CAD > Build > Offset Remaining
+
+Le coordinate degli angoli possono essere digitate dalla tastiera
+
+#### CAD > Build > Enter Point
+
+selezionate mediante disegno a mano libera, prelevate da altre entità (altri blocchi o linee di costruzione) oppure digitalizzate
+
+#### CAD > Digitizer Setup > Activate
+
+È disponibile un'ampia varietà di strumenti di disegno per facilitare la selezione visiva dei punti dal modello
+
+#### CAD > Snap
+
+Gli angoli possono essere deselezionati mediante
+
+#### CAD > Build > Undo Point
+
+Gli angoli possono essere selezionati nuovamente mediante
+
+#### CAD > Build > Redo Point
+
+Il blocco è considerato completo quando viene inserito l'ottavo angolo oppure quando si seleziona
+
+Al termine della costruzione del blocco viene richiesto di immettere le proprietà del blocco. Ciò consente di specificare vari parametri, tra cui il colore del blocco e la sequenza di coltivazione.
+
+![Figure from page 349](/images/page-349-img-1.png)
+
+Block Volume - visualizza il volume del blocco.
+
+Block Name - specifica un nome descrittivo per il blocco.
+
+Element Type - specifica il tipo di elemento al contorno che verrà utilizzato per il blocco.
+
+- Fictitious Force - gli elementi FF devono essere utilizzati per le caratteristiche tridimensionali, come scavi, zone di materiale alternativo, camere di coltivazione riempite e così via.
+
+- Displacement Discontinuity - gli elementi DD devono essere utilizzati per gli scavi di coltivazione tabulare, le fratture e i piani di faglia.
+
+- Gli elementi Inactive possono essere utilizzati per visualizzare caratteristiche che devono essere incluse solo a scopo di visualizzazione e non utilizzate nell'effettiva analisi delle tensioni.
+
+Block Colour - specifica il numero di colore che verrà utilizzato per visualizzare il blocco.
+
+Specifica il numero di colore che verrà assegnato a ciascun pulsante. Per la visualizzazione sono disponibili 10 colori in totale, numerati rispettivamente
+
+da 1 a 10, da 11 a 20, da 21 a 30 e così via,
+
+in modo che venga visualizzato lo stesso colore per i numeri
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33..., ecc.
+
+Fixed Element Width - specifica la larghezza dell'elemento definita dall'utente.
+
+Questo parametro può essere utilizzato per imporre una discretizzazione uniforme sulle entità selezionate. Occorre la massima cautela nello specificare questo valore, poiché un valore piccolo può facilmente portare a dimensioni enormi del problema.
+
+In generale questa opzione non dovrebbe essere utilizzata (deselezionata) e la discretizzazione dovrebbe essere affidata ai parametri _AL_ e _AG_. Questi ultimi concentrano gli elementi solo dove sono richiesti i risultati dell'analisi, ottimizzando così l'uso degli elementi e riducendo al minimo le dimensioni del problema. Per ulteriori approfondimenti, fare riferimento a
+
+#### CAD > Properties Control Parameters
+
+Questo parametro può essere utilizzato anche per evitare di creare superfici con lati più grandi di questo valore durante l'analisi di intersezione. Le superfici la cui lunghezza del lato supera questa dimensione non verranno collassate
+
+#### Analysis > Options > Collapse
+
+Durante il processo di discretizzazione, qualsiasi superficie la cui lunghezza del lato supera questa dimensione verrà suddivisa per evitare superfici con lati più grandi di questo valore.
+
+Per un esempio di utilizzo di questo parametro, fare riferimento all'esempio di coltivazione tabulare (Tabular Mining Example)
+
+Matl_Code LERD/MStep - specifica il codice materiale che verrà sostituito nel blocco per il calcolo LERD/LSS.
+
+La prima casella è riservata al codice materiale.
+
+La seconda casella serve a specificare il numero della fase di coltivazione in cui eseguire il calcolo. Se questa casella viene lasciata vuota, il calcolo LERD verrà eseguito per tutte le fasi.
+
+#### Analysis > Options > LERD/LSS.
+
+- Mining Step n - specifica il codice materiale che verrà utilizzato per questo blocco nella fase di coltivazione n. Nell'esempio precedente, il blocco non esiste alla fase 1, alla fase 2 vi viene inserito il materiale n. 2 (minerale), alla fase 3 viene scavato (il codice materiale 0 indica lo scavo) e infine alla fase 4 vi viene inserito il materiale n. 5 (riempimento). Quando si utilizza un numero di materiale positivo, il materiale viene collocato nel blocco allo stato di tensione iniziale specificato e può quindi deformarsi in base alle proprietà elastiche/plastiche impostate per quel numero di materiale. Quando si utilizza un numero di materiale negativo, il materiale viene collocato nel blocco allo stato di tensione iniziale specificato, ma lo stato di tensione viene mantenuto a tali valori indipendentemente dalle deformazioni, fornendo così una condizione al contorno di tensione.
+
+More Steps - consente di specificare ulteriori fasi di coltivazione.
+
+Clear All Steps - cancella tutte le fasi di coltivazione (1-100).
+
+Undo - deseleziona l'ultimo punto inserito e torna alla routine di costruzione del blocco
+
+#### CAD > Build > Undo Point
+
+Copy From… - consente di selezionare un altro blocco da cui copiare le proprietà dell'entità.
+
+Mesh - costruisce il blocco con le superfici suddivise in parti più piccole alla spaziatura di griglia del blocco specificata.
+
+Build - completa la costruzione del blocco e inserisce il blocco nel database del modello.
+
+Una volta completata questa operazione, si ha un'ultima possibilità di annullarla e rimuovere il blocco dal database del modello selezionando
+
+#### CAD > Build > Undo Build
+
+Cancel interrompe la costruzione del blocco.
+
+Si noti che è possibile creare blocchi di volume zero, ad esempio specificando un vettore di offset di lunghezza zero. Ciò consente agli utenti di costruire singole superfici FF, se lo desiderano. Sebbene sia consentito, non è consigliato perché può portare a volumi non chiusi.
+
+I blocchi FF possono essere collassati in piani DD in qualsiasi momento semplicemente modificando il tipo di elemento
+
+#### CAD > Edit > Entity Properties
+
+In questo caso la base del blocco (il lato definito dagli angoli 1, 2, 3 e 4) diventerà il piano DD e i restanti lati del blocco verranno scartati.
+
+Note:
+
+Per rappresentare raggruppamenti logici di blocchi (ad esempio livelli, sezioni o unità di coltivazione logiche, come lo sviluppo, la coltivazione in camera e così via) è opportuno utilizzare numeri di colore diversi. Questi colori sono definibili dall'utente
+
+#### Tools > Custom Colours
+
+Tutti i blocchi con lo stesso numero di colore vengono combinati automaticamente da Map3D in singole forme complesse.
+
+Poiché è facile attivare e disattivare la visualizzazione di specifici numeri di colore dei blocchi
+
+#### View > Hide Block Colours
+
+Ciò offre un metodo efficiente per lavorare con dati di modello complessi.
+
+Per una trattazione degli aspetti relativi alla creazione del modello, fare riferimento a:
+
+#### Creazione e modifica del modello
+
+Per i tutorial sulla creazione del modello, fare riferimento a:
+
+#### Tutorial di creazione del modello
+
+Premendo la barra spaziatrice si attiva automaticamente l'ultima funzione di costruzione utilizzata.
+
+## 5.5.1.2 FF Loop
+
+Costruisce blocchi di tipo FF (Fictitious Force, forza fittizia) completamente tridimensionali. Questi blocchi vengono utilizzati per scavi 3D, zone di materiale alternativo (zone mineralizzate o dicchi) e zone riempite. Le superfici del blocco verranno ulteriormente suddivise in elementi al contorno in una fase successiva del programma. In Map3D Non-Linear queste zone possono snervarsi e avere un comportamento non lineare.
+
+Alcuni esempi che illustrano questa routine sono disponibili nei Tutorial di creazione del modello. Fare riferimento in particolare a
+
+- Video dimostrativo della creazione di un modello FFLoop con più anelli
+
+- Video dimostrativo della semplificazione di un modello FFLoop mediante sezionamento
+
+- Esempio di galleria con FFLoop
+
+- Esempio di camera di coltivazione con FFLoop
+
+- Esempio di coltivazione di massa
+
+#### FFLoops
+
+Quando la routine viene avviata, viene richiesto di selezionare gli angoli che definiscono il perimetro di una serie di planimetrie o sezioni. Il verso in cui si percorre ciascun anello non è rilevante. È possibile definire contemporaneamente tutti gli anelli desiderati. Il numero di punti non deve essere lo stesso su ciascun
+
+anello. I punti iniziale e finale di ciascun anello (ad esempio i punti 1 e 11 sul primo anello e i punti 12 e 22 sul secondo) devono trovarsi nella stessa posizione per definire una serie di anelli chiusi.
+
+![Figure from page 352](/images/page-352-img-2.png)
+
+#### Snap > Trace
+
+È possibile selezionare i singoli punti uno alla volta oppure selezionare tutti i punti lungo un segmento di linea di costruzione utilizzando la funzione di snap CAD > Snap > Trace CLoop.
+
+#### Snap > Win
+
+È possibile selezionare i singoli punti uno alla volta oppure selezionare tutti i punti lungo più linee di costruzione utilizzando la funzione di snap CAD > Snap > Window.
+
+#### Close
+
+La routine FFLoop è considerata completa quando si verifica una delle due condizioni seguenti:
+
+- si seleziona il punto finale dell'anello (ovvero il punto n. 22) per la terza volta
+
+- CAD > Build > FFLoop
+
+![Figure from page 352](/images/page-352-img-11.png)
+
+Gli anelli verranno quindi suddivisi in una serie di elementi FF a 3 o 4 lati. Queste superfici verranno ulteriormente suddivise in elementi al contorno in una fase successiva del programma. La routine che esegue questa suddivisione cerca gli angoli vicini tra loro, quindi occorre definire l'anello in modo che i collegamenti siano semplici. Nell'esempio precedente si consiglia di selezionare o generare i punti 4 e 5.
+
+#### Guide Lines
+
+![Figure from page 353](/images/page-353-img-2.png)
+
+Per le forme più complesse è possibile definire linee guida (mostrate in giallo) che obbligano a suddividere i lati lungo tali linee. Queste sono semplicemente definite come linee di costruzione. Per un esempio, fare riferimento a [https://www.map3d.com/ffloop.htm](https://www.map3d.com/ffloop.htm). Le linee guida non devono intersecarsi né incrociarsi.
+
+#### Estrusione tramite offset
+
+Dopo aver inserito il primo anello chiuso, i punti rimanenti possono essere generati applicando un offset ai punti rimanenti mediante CAD > Build > Offset Remaining
+
+![Figure from page 353](/images/page-353-img-6.png)
+
+#### Varie
+
+Le coordinate degli angoli possono essere digitate dalla tastiera
+
+#### CAD > Build > Enter Point
+
+selezionate mediante disegno a mano libera, prelevate da altre entità (altri blocchi o linee di costruzione) oppure digitalizzate
+
+#### CAD > Digitizer Setup > Activate
+
+È disponibile un'ampia varietà di strumenti di disegno per facilitare la selezione visiva dei punti dal modello
+
+#### CAD > Snap
+
+Gli angoli possono essere deselezionati mediante
+
+#### CAD > Build > Undo Point
+
+Gli angoli possono essere selezionati nuovamente mediante
+
+#### CAD > Build > Redo Point
+
+Al termine della costruzione del blocco viene richiesto di immettere le proprietà del blocco. Ciò consente di specificare vari parametri, tra cui il colore del blocco e la sequenza di coltivazione.
+
+![Figure from page 354](/images/page-354-img-8.png)
+
+Block Volume - visualizza il volume del blocco.
+
+Block Name - specifica un nome descrittivo per il blocco.
+
+Element Type - specifica il tipo di elemento al contorno che verrà utilizzato per il blocco.
+
+- Fictitious Force - gli elementi FF devono essere utilizzati per le caratteristiche tridimensionali, come scavi, zone di materiale alternativo, camere di coltivazione riempite e così via.
+
+- Displacement Discontinuity - gli elementi DD devono essere utilizzati per gli scavi di coltivazione tabulare, le fratture e i piani di faglia.
+
+- Gli elementi Inactive possono essere utilizzati per visualizzare caratteristiche che devono essere incluse solo a scopo di visualizzazione e non utilizzate nell'effettiva analisi delle tensioni.
+
+Block Colour - specifica il numero di colore che verrà utilizzato per visualizzare il blocco.
+
+Specifica il numero di colore che verrà assegnato a ciascun pulsante. Per la visualizzazione sono disponibili 10 colori in totale, numerati rispettivamente
+
+da 1 a 10, da 11 a 20, da 21 a 30 e così via,
+
+in modo che venga visualizzato lo stesso colore per i numeri
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33..., ecc.
+
+Fixed Element Width - specifica la larghezza dell'elemento definita dall'utente.
+
+Questo parametro può essere utilizzato per imporre una discretizzazione uniforme sulle entità selezionate. Occorre la massima cautela nello specificare questo valore, poiché un valore piccolo può facilmente portare a dimensioni enormi del problema.
+
+In generale questa opzione non dovrebbe essere utilizzata (deselezionata) e la discretizzazione dovrebbe essere affidata ai parametri _AL_ e _AG_. Questi ultimi concentrano gli elementi solo dove sono richiesti i risultati dell'analisi, ottimizzando così l'uso degli elementi e riducendo al minimo le dimensioni del problema. Per ulteriori approfondimenti, fare riferimento a
+
+#### CAD > Properties Control Parameters
+
+Questo parametro può essere utilizzato anche per evitare di creare superfici con lati più grandi di questo valore durante l'analisi di intersezione. Le superfici la cui lunghezza del lato supera questa dimensione non verranno collassate
+
+#### Analysis > Options > Collapse
+
+Durante il processo di discretizzazione, qualsiasi superficie la cui lunghezza del lato supera questa dimensione verrà suddivisa per evitare superfici con lati più grandi di questo valore.
+
+Per un esempio di utilizzo di questo parametro, fare riferimento all'esempio di coltivazione tabulare (Tabular Mining Example)
+
+Matl_Code LERD/MStep - specifica il codice materiale che verrà sostituito nel blocco per il calcolo LERD/LSS.
+
+La prima casella è riservata al codice materiale.
+
+La seconda casella serve a specificare il numero della fase di coltivazione in cui eseguire il calcolo. Se questa casella viene lasciata vuota, il calcolo LERD verrà eseguito per tutte le fasi.
+
+#### Analysis > Options > LERD/LSS.
+
+- Mining Step n - specifica il codice materiale che verrà utilizzato per questo blocco nella fase di coltivazione n. Nell'esempio precedente, il blocco non esiste alla fase 1, alla fase 2 vi viene inserito il materiale n. 2 (minerale), alla fase 3 viene scavato (il codice materiale 0 indica lo scavo) e infine alla fase 4 vi viene inserito il materiale n. 5 (riempimento). Quando si utilizza un numero di materiale positivo, il materiale viene collocato nel blocco allo stato di tensione iniziale specificato e può quindi deformarsi in base alle proprietà elastiche/plastiche impostate per quel numero di materiale. Quando si utilizza un numero di materiale negativo, il materiale viene collocato nel blocco allo stato di tensione iniziale specificato, ma lo stato di tensione viene mantenuto a tali valori indipendentemente dalle deformazioni, fornendo così una condizione al contorno di tensione.
+
+Create Zone Blocks - se si costruiscono blocchi a più anelli, è possibile specificare se creare o meno interfacce tra ciascun blocco, in modo che ogni blocco possa essere trattato come un'unità di coltivazione separata. A ciascuna di queste sottosezioni verrà assegnato un numero di colore diverso per facilitare l'occultamento e la visualizzazione tramite Hide Block Colours. Se non si seleziona questa opzione, verrà creato un unico blocco di grandi dimensioni.
+
+![Figure from page 356](/images/page-356-img-1.png)
+
+Extrude into 3D - consente di applicare un offset a un anello planare per estrudere il blocco in una forma 3D. Questa operazione può essere eseguita anche tramite Extrude/Offset Remaining.
+
+More Steps - consente di specificare ulteriori fasi di coltivazione.
+
+Clear All Steps - cancella tutte le fasi di coltivazione (1-1000).
+
+Undo - deseleziona l'ultimo punto inserito e torna alla routine di costruzione del blocco
+
+#### CAD > Build > Undo Point
+
+Copy From… - consente di selezionare un altro blocco da cui copiare le proprietà dell'entità.
+
+Mesh - costruisce il blocco con le superfici suddivise in parti più piccole alla spaziatura di griglia del blocco specificata.
+
+Build - completa la costruzione del blocco e inserisce il blocco nel database del modello.
+
+Una volta completata questa operazione, si ha un'ultima possibilità di annullarla e rimuovere il blocco dal database del modello selezionando
+
+#### CAD > Build > Undo Build
+
+Cancel interrompe la costruzione del blocco.
+
+Si noti che è possibile creare blocchi di volume zero, ad esempio specificando un vettore di offset di lunghezza zero. Ciò consente agli utenti di costruire singole superfici FF, se lo desiderano. Sebbene sia consentito, non è consigliato perché può portare a volumi non chiusi.
+
+I blocchi FF possono essere collassati in piani DD in qualsiasi momento semplicemente modificando il tipo di elemento
+
+#### CAD > Edit > Entity Properties
+
+In questo caso la base del blocco (il lato definito dagli angoli 1, 2, 3 e 4) diventerà il piano DD e i restanti lati del blocco verranno scartati.
+
+Note:
+
+Per rappresentare raggruppamenti logici di blocchi (ad esempio livelli, sezioni o unità di coltivazione logiche, come lo sviluppo, la coltivazione in camera e così via) è opportuno utilizzare numeri di colore diversi. Questi colori sono definibili dall'utente
+
+#### Tools > Custom Colours
+
+Tutti i blocchi con lo stesso numero di colore vengono combinati automaticamente da Map3D in singole forme complesse.
+
+Poiché è facile attivare e disattivare la visualizzazione di specifici numeri di colore dei blocchi
+
+#### View > Hide Block Colours
+
+Ciò offre un metodo efficiente per lavorare con dati di modello complessi.
+
+Per una trattazione degli aspetti relativi alla creazione del modello, fare riferimento a:
+
+#### Creazione e modifica del modello
+
+Per i tutorial sulla creazione del modello, fare riferimento a:
+
+#### Tutorial di creazione del modello
+
+Premendo la barra spaziatrice si attiva automaticamente l'ultima funzione di costruzione utilizzata.
+
+## 5.5.1.3 DD Loop
+
+Costruisce un blocco di tipo DD (Displacement Discontinuity, discontinuità di spostamento). Questi blocchi vengono utilizzati per la coltivazione tabulare, i filoni sottili o i piani di faglia. In tutte le versioni di Map3D queste zone possono snervarsi e avere un comportamento non lineare. È possibile combinare più DD per creare forme complesse con offset e ondulazioni.
+
+Alcuni esempi che illustrano questa routine sono disponibili nei Tutorial di creazione del modello. Fare riferimento in particolare a
+
+- Video dimostrativo della creazione di un modello DDLoop con linee sub-parallele
+
+- Video dimostrativo della creazione di un modello DDLoop con anelli interni
+
+- Esempio di pilastro con DDLoop
+
+- Esempio di coltivazione tabulare
+
+#### DDLoop
+
+Quando la routine viene avviata, viene richiesto di selezionare una serie di anelli che definiscono il perimetro delle zone desiderate. Il verso in cui si percorre ciascun anello non è rilevante. I punti iniziale e finale di ciascun anello (ad esempio i punti 1 e 11, oppure 12 e 22) devono trovarsi nella stessa posizione per definire anelli chiusi.
+
+![Figure from page 357](/images/page-357-img-20.png)
+
+#### Snap > Trace
+
+È possibile selezionare i singoli punti uno alla volta oppure selezionare tutti i punti lungo un segmento di linea di costruzione utilizzando la funzione di snap CAD > Snap > Trace CLoop.
+
+#### Snap > Win
+
+È possibile selezionare i singoli punti uno alla volta oppure selezionare tutti i punti lungo più linee di costruzione utilizzando la funzione di snap CAD > Snap > Window.
+
+#### Close
+
+La routine DDLoop è considerata completa quando si verifica una delle due condizioni seguenti:
+
+- si seleziona il punto finale dell'anello (ovvero il punto n. 12,22) per la terza volta
+
+- CAD > Build > DDLoop
+
+![Figure from page 358](/images/page-358-img-7.png)
+
+Gli anelli verranno quindi suddivisi in una serie di elementi DD a 3 o 4 lati. Queste superfici verranno ulteriormente suddivise in elementi al contorno in una fase successiva del programma. La routine che esegue questa suddivisione cerca gli angoli vicini tra loro, quindi occorre definire l'anello in modo che i collegamenti siano semplici. Nell'esempio precedente si consiglia di selezionare o generare i punti 4 e 5.
+
+La funzione di costruzione Mesh (vedere sotto) può essere utilizzata per costruire il blocco con le superfici suddivise in parti più piccole alla spaziatura di griglia del blocco specificata. Questa routine genera i punti interni necessari per mantenere elementi di buona forma.
+
+#### Guide Lines
+
+È possibile tracciare più zone interne contemporaneamente definendo linee guida (mostrate in giallo).
+
+![Figure from page 358](/images/page-358-img-12.png)
+
+Queste sono semplicemente definite come linee di costruzione. Per un esempio, fare riferimento a [https://www.map3d.com/t.htm](https://www.map3d.com/t.htm). Le linee guida devono attraversare l'anello perimetrale da bordo a bordo. È possibile definire più linee guida che si intersecano tra loro, definendo così più zone.
+
+![Figure from page 359](/images/page-359-img-1.png)
+
+#### Zone interne
+
+È possibile definire più zone interne (ad esempio pilastri) tracciandone il perimetro, come illustrato di seguito. Il verso in cui si percorre la zona interna non è rilevante. In questo modo è possibile definire tutte le zone interne desiderate.
+
+![Figure from page 359](/images/page-359-img-4.png)
+
+In alternativa, queste zone interne possono essere costruite comodamente tracciando il perimetro esterno ( CAD > Snap > Trace CLoop) e utilizzando linee guida per definire le forme interne desiderate.
+
+![Figure from page 359](/images/page-359-img-6.png)
+
+Create Zone Blocks - se si costruiscono piani DD a più anelli, è possibile specificare se creare o meno interfacce tra ciascuna sottosezione, in modo che ogni sottosezione possa essere trattata come un gruppo separato di DDPlane. A ciascuna di queste sottosezioni verrà assegnato un numero di colore diverso per facilitare l'occultamento e la visualizzazione tramite Hide Block Colours. Se non si seleziona questa opzione, verrà creato un unico grande gruppo di DDPlane.
+
+#### Estrusione tramite offset
+
+Dopo aver inserito almeno due punti, i punti rimanenti possono essere generati applicando un offset ai punti rimanenti mediante CAD > Build > Offset Remaining
+
+![Figure from page 360](/images/page-360-img-3.png)
+
+Si noti inoltre che gli elementi DD possono essere estrusi in zone FF semplicemente cambiando il tipo di elemento da DD a FF.
+
+#### Varie
+
+Le coordinate degli angoli possono essere digitate dalla tastiera
+
+#### CAD > Build > Enter Point
+
+selezionate mediante disegno a mano libera, prelevate da altre entità (altri blocchi o linee di costruzione) oppure digitalizzate
+
+#### CAD > Digitizer Setup > Activate
+
+È disponibile un'ampia varietà di strumenti di disegno per facilitare la selezione visiva dei punti dal modello
+
+#### CAD > Snap
+
+Gli angoli possono essere deselezionati mediante
+
+#### CAD > Build > Undo Point
+
+Gli angoli possono essere selezionati nuovamente mediante
+
+#### CAD > Build > Redo Point
+
+Al termine della costruzione del blocco viene richiesto di immettere le proprietà del blocco. Ciò consente di specificare vari parametri, tra cui il colore del blocco e la sequenza di coltivazione.
+
+![Figure from page 361](/images/page-361-img-1.png)
+
+DDPlane Area - visualizza l'area complessiva di tutti i DDPlane inclusi nel DDLoop.
+
+Block Name - specifica un nome descrittivo per il blocco.
+
+Element Type - specifica il tipo di elemento al contorno che verrà utilizzato per il blocco.
+
+- Displacement Discontinuity - gli elementi di tipo DD devono essere utilizzati per gli scavi di coltivazione tabulare, le fratture e i piani di faglia.
+
+- Fictitious Force - devono essere utilizzati elementi di tipo FF per le caratteristiche tridimensionali, come scavi, zone di materiale alternativo, camere di coltivazione riempite e così via.
+
+- Gli elementi Inactive possono essere utilizzati per visualizzare caratteristiche che devono essere incluse solo a scopo di visualizzazione e non utilizzate nell'effettiva analisi delle tensioni.
+
+Block Colour - specifica il numero di colore che verrà utilizzato per visualizzare il blocco.
+
+Specifica il numero di colore che verrà assegnato a ciascun pulsante. Per la visualizzazione sono disponibili 10 colori in totale, numerati rispettivamente
+
+da 1 a 10, da 11 a 20, da 21 a 30 e così via,
+
+in modo che venga visualizzato lo stesso colore per i numeri
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33..., ecc.
+
+Fixed Element Width - specifica la larghezza dell'elemento definita dall'utente.
+
+Questo parametro può essere utilizzato per imporre una discretizzazione uniforme sulle entità selezionate. Occorre la massima cautela nello specificare questo valore, poiché un valore piccolo può facilmente portare a dimensioni enormi del problema.
+
+In generale questa opzione non dovrebbe essere utilizzata (deselezionata) e la discretizzazione dovrebbe essere affidata ai parametri _AL_ e _AG_. Questi ultimi concentrano gli elementi solo dove sono richiesti i risultati dell'analisi, ottimizzando così l'uso degli elementi e riducendo al minimo le dimensioni del problema. Per ulteriori approfondimenti, fare riferimento a
+
+#### CAD > Properties Control Parameters
+
+Questo parametro può essere utilizzato anche per evitare di creare superfici con lati più grandi di questo valore durante l'analisi di intersezione. Le superfici la cui lunghezza del lato supera questa dimensione non verranno collassate
+
+#### Analysis > Options > Collapse
+
+Durante il processo di discretizzazione, qualsiasi superficie la cui lunghezza del lato supera questa dimensione verrà suddivisa per evitare superfici con lati più grandi di questo valore.
+
+Per un esempio di utilizzo di questo parametro, fare riferimento all'esempio di coltivazione tabulare (Tabular Mining Example)
+
+Matl_Code LERD/MStep - specifica il codice materiale che verrà sostituito nel blocco per il calcolo LERD/LSS.
+
+La prima casella è riservata al codice materiale.
+
+La seconda casella serve a specificare il numero della fase di coltivazione in cui eseguire il calcolo. Se questa casella viene lasciata vuota, il calcolo LERD verrà eseguito per tutte le fasi.
+
+#### Analysis > Options > LERD/LSS.
+
+#### Analysis > Options > LERD/LSS
+
+DDPlane Thickness - specifica lo spessore del materiale inserito nell'elemento DD (ovvero gouge di faglia, larghezza del filone, larghezza di coltivazione o altezza del pilastro).
+
+Lo spostamento normale (chiusura) della struttura, quando riempita, sarà limitato a questo spessore. Inoltre, lo spostamento normale (chiusura) e lo spostamento di taglio (scorrimento) vengono divisi per lo spessore per determinare la deformazione che si verifica nel materiale di riempimento
+
+Fault-Gouge nei piani DD
+
+Backfill-Hyperbolic nei piani DD Equilibrated-Gouge nei piani DD
+
+Mohr-Coulomb nei piani DD
+
+Questo parametro deve essere specificato nelle stesse unità utilizzate per le coordinate (ad esempio metri o piedi).
+
+- Mining Step n - specifica il codice materiale che verrà utilizzato per questo blocco nella fase di coltivazione n. Nell'esempio precedente, il blocco non esiste alla fase 1, alla fase 2 vi viene inserito il materiale n. 2 (minerale), alla fase 3 viene scavato (il codice materiale 0 indica lo scavo) e infine alla fase 4 vi viene inserito il materiale n. 5 (riempimento). Quando si utilizza un numero di materiale positivo, il materiale viene collocato nel blocco allo stato di tensione iniziale specificato e può quindi deformarsi in base alle proprietà elastiche/plastiche impostate per quel numero di materiale. Quando si utilizza un numero di materiale negativo, il materiale viene collocato nel blocco allo stato di tensione iniziale specificato, ma lo stato di tensione viene mantenuto a tali valori indipendentemente dalle deformazioni, fornendo così una condizione al contorno di tensione.
+
+Extrude into FFs - consente di estrudere un piano DD in un blocco FF. Verrà richiesto il vettore di estrusione
+
+More Steps - consente di specificare ulteriori fasi di coltivazione.
+
+Clear All Steps - cancella tutte le fasi di coltivazione (1-1000).
+
+Undo - deseleziona l'ultimo punto inserito e torna alla routine di costruzione del blocco
+
+#### CAD > Build > Undo Point
+
+Copy From… - consente di selezionare un altro blocco da cui copiare le proprietà dell'entità.
+
+Mesh - costruisce il blocco con le superfici suddivise in parti più piccole alla spaziatura di griglia del blocco specificata. Questa routine genera i punti interni necessari per mantenere elementi di buona forma.
+
+Build - completa la costruzione del blocco e inserisce il blocco nel database del modello.
+
+Una volta completata questa operazione, si ha un'ultima possibilità di annullarla e rimuovere il blocco dal database del modello selezionando
+
+#### CAD > Build > Undo Build
+
+Cancel interrompe la costruzione del blocco.
+
+Si noti che è possibile creare blocchi di volume zero, ad esempio specificando un vettore di offset di lunghezza zero. Ciò consente agli utenti di costruire singole superfici FF, se lo desiderano. Sebbene sia consentito, non è consigliato perché può portare a volumi non chiusi.
+
+I blocchi DD possono essere estrusi in blocchi 3D FF in qualsiasi momento semplicemente modificando il tipo di elemento
+
+#### CAD > Edit > Entity Properties
+
+![Figure from page 363](/images/page-363-img-19.png)
+
+In questo caso gli angoli da 1 a 8 definiscono la base del blocco. La sommità e i lati vengono generati automaticamente durante il processo di estrusione.
+
+Si noti che è possibile creare blocchi di volume zero, ad esempio specificando un vettore di offset di lunghezza zero. Ciò consente agli utenti di costruire singole superfici FF, se lo desiderano. Sebbene sia consentito, non è consigliato perché può portare a volumi non chiusi.
+
+Note:
+
+Per rappresentare raggruppamenti logici di blocchi (ad esempio livelli, sezioni o unità di coltivazione logiche, come lo sviluppo, la coltivazione in camera e così via) è opportuno utilizzare numeri di colore diversi. Questi colori sono definibili dall'utente
+
+#### Tools > Custom Colours
+
+Tutti i blocchi con lo stesso numero di colore vengono combinati automaticamente da Map3D in singole forme complesse.
+
+Poiché è facile attivare e disattivare la visualizzazione di specifici numeri di colore dei blocchi
+
+#### View > Hide Block Colours
+
+Ciò offre un metodo efficiente per lavorare con dati di modello complessi.
+
+Per una trattazione degli aspetti relativi alla creazione del modello, fare riferimento a:
+
+#### Creazione e modifica del modello
+
+Per i tutorial sulla creazione del modello, fare riferimento a:
+
+#### Tutorial di creazione del modello
+
+Premendo la barra spaziatrice si attiva automaticamente l'ultima funzione di costruzione utilizzata.
+
+## 5.5.1.4 Tunnel
+
+Costruisce una galleria (Tunnel, blocco di tipo FF - Fictitious Force). Serve a costruire una galleria 3D estrudendo una sezione trasversale lungo il percorso della galleria. Le superfici della galleria verranno ulteriormente suddivise in elementi al contorno in una fase successiva del programma.
+
+#### Tunnel
+
+La costruzione della galleria avviene in tre fasi:
+
+- 1) selezionare il profilo della galleria;
+
+- 2) selezionare il punto di riferimento della galleria;
+
+- 3) selezionare il percorso/tracciato della galleria.
+
+**Fase 1 - Profilo della galleria**
+
+![Figure from page 364](/images/page-364-img-19.png)
+
+Quando la routine viene avviata, viene richiesto di selezionare un profilo della galleria:
+
+- deve formare un anello chiuso
+
+- può essere costruito con qualsiasi orientamento desiderato (x-y, y-z, x-z o qualsiasi orientamento definito dall'utente) `o` si noti che se il profilo viene costruito nel piano x-y, la direzione y verrà utilizzata come verso alto `o` altrimenti, se il profilo viene costruito nel piano y-z o x-z, la direzione z verrà utilizzata come verso alto
+
+- durante la selezione, tenere presente che il profilo della galleria verrà estruso in allontanamento dal proprio punto di vista (come mostrato dalle frecce rosse in basso)
+
+- può essere selezionato come serie di punti in modo analogo alla selezione delle linee di costruzione CAD > Build > Construction Lines
+
+- in alternativa, è possibile selezionare una forma predefinita con linee di costruzione utilizzando ad esempio CAD > Snap > Trace CLoop
+
+- durante la selezione del profilo è possibile utilizzare tutte le funzioni di snap e di costruzione, compresa CAD > Build > Offset Remaining
+
+Qui un profilo della galleria è mostrato in verde. Le frecce rosse mostrano la direzione in cui la galleria verrà estrusa durante la fase 3 - percorso/tracciato della galleria.
+
+![Figure from page 365](/images/page-365-img-5.png)
+
+Map3D rileva il completamento del profilo della galleria quando l'anello viene chiuso. Si passerà quindi alla fase 2 - punto di riferimento della galleria.
+
+**Fase 2 - Punto di riferimento della galleria**
+
+![Figure from page 365](/images/page-365-img-8.png)
+
+Il punto di riferimento della galleria rappresenta la posizione sul profilo della galleria che verrà utilizzata per posizionare il profilo sul percorso/tracciato della galleria.
+
+Nella figura seguente, l'angolo inferiore destro è stato selezionato come punto di riferimento.
+
+![Figure from page 366](/images/page-366-img-1.png)
+
+Dopo aver selezionato il punto di riferimento, si passerà alla fase 3 - percorso/tracciato della galleria.
+
+Si noti che, se viene selezionato il punto di riferimento sbagliato, è sufficiente annullare la selezione utilizzando CAD > Build > Undo Build oppure premendo il tasto Esc.
+
+**Fase 3 - Percorso/tracciato della galleria**
+
+![Figure from page 366](/images/page-366-img-5.png)
+
+È ora possibile selezionare il percorso/tracciato della galleria:
+
+- il profilo selezionato in precedenza verrà estruso lungo il percorso/tracciato
+
+- il percorso/tracciato può essere selezionato in modo analogo alla selezione delle linee di costruzione CAD > Build > Construction Lines
+
+- in alternativa, il percorso/tracciato può essere selezionato lungo un insieme di linee di costruzione predefinite
+
+- sono ammessi anelli chiusi di galleria
+
+- sono ammessi percorsi di galleria inclinati
+
+- durante la selezione del profilo è possibile utilizzare tutte le funzioni di snap e di costruzione, compresa CAD > Build > Offset Remaining
+
+![Figure from page 367](/images/page-367-img-1.png)
+
+![Figure from page 368](/images/page-368-img-1.png)
+
+Sopra, a sinistra, i primi due punti del percorso sono stati scelti nel piano orizzontale (inclinazione o declinazione inferiore a 45°), quindi la galleria viene estrusa come galleria orizzontale con la sezione orientata verticalmente, come mostrato. A destra, i primi due punti del percorso sono scelti nel piano verticale (inclinazione o declinazione superiore a 45°), quindi la galleria viene estrusa come pozzo verticale con la sezione orientata quasi orizzontalmente, come mostrato.
+
+Il percorso/tracciato della galleria è considerato completo quando si verifica una delle due condizioni seguenti:
+
+- si seleziona il punto finale per la seconda volta
+
+- CAD > Build > Tunnel
+
+Al completamento, la galleria verrà costruita come mostrato di seguito.
+
+![Figure from page 369](/images/page-369-img-1.png)
+
+![Figure from page 370](/images/page-370-img-2.png)
+
+#### Varie
+
+Le coordinate degli angoli possono essere digitate dalla tastiera
+
+#### CAD > Build > Enter Point
+
+selezionate mediante disegno a mano libera, prelevate da altre entità (altri blocchi o linee di costruzione) oppure digitalizzate
+
+CAD > Digitizer Setup > Activate
+
+È disponibile un'ampia varietà di strumenti di disegno per facilitare la selezione visiva dei punti dal modello
+
+CAD > Snap
+
+Gli angoli possono essere deselezionati mediante
+
+#### CAD > Build > Undo Point
+
+Gli angoli possono essere selezionati nuovamente mediante
+
+CAD > Build > Redo Point
+
+Al termine della costruzione del blocco viene richiesto di immettere le proprietà del blocco. Ciò consente di specificare vari parametri, tra cui il colore del blocco e la sequenza di coltivazione.
+
+![Figure from page 371](/images/page-371-img-2.png)
+
+Block Volume - visualizza il volume del blocco.
+
+Block Name - specifica un nome descrittivo per il blocco.
+
+Element Type - specifica il tipo di elemento al contorno che verrà utilizzato per il blocco.
+
+- Fictitious Force - gli elementi FF devono essere utilizzati per le caratteristiche tridimensionali, come scavi, zone di materiale alternativo, camere di coltivazione riempite e così via.
+
+- Gli elementi Inactive possono essere utilizzati per visualizzare caratteristiche che devono essere incluse solo a scopo di visualizzazione e non utilizzate nell'effettiva analisi delle tensioni.
+
+Block Colour - specifica il numero di colore che verrà utilizzato per visualizzare il blocco.
+
+Specifica il numero di colore che verrà assegnato a ciascun pulsante. Per la visualizzazione sono disponibili 10 colori in totale, numerati rispettivamente
+
+da 1 a 10, da 11 a 20, da 21 a 30 e così via,
+
+in modo che venga visualizzato lo stesso colore per i numeri
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33..., ecc.
+
+Fixed Element Width - specifica la larghezza dell'elemento definita dall'utente.
+
+Questo parametro può essere utilizzato per imporre una discretizzazione uniforme sulle entità selezionate. Occorre la massima cautela nello specificare questo valore, poiché un valore piccolo può facilmente portare a dimensioni enormi del problema.
+
+In generale questa opzione non dovrebbe essere utilizzata (deselezionata) e la discretizzazione dovrebbe essere affidata ai parametri _AL_ e _AG_. Questi ultimi concentrano gli elementi solo dove sono richiesti i risultati dell'analisi, ottimizzando così l'uso degli elementi e riducendo al minimo le dimensioni del problema. Per ulteriori approfondimenti, fare riferimento a
+
+#### CAD > Properties Control Parameters
+
+Questo parametro può essere utilizzato anche per evitare di creare superfici con lati più grandi di questo valore durante l'analisi di intersezione. Le superfici la cui lunghezza del lato supera questa dimensione non verranno collassate
+
+#### Analysis > Options > Collapse
+
+Durante il processo di discretizzazione, qualsiasi superficie la cui lunghezza del lato supera questa dimensione verrà suddivisa per evitare superfici con lati più grandi di questo valore.
+
+Per un esempio di utilizzo di questo parametro, fare riferimento all'esempio di coltivazione tabulare (Tabular Mining Example)
+
+Matl_Code LERD/MStep - specifica il codice materiale che verrà sostituito nel blocco per il calcolo LERD/LSS.
+
+La prima casella è riservata al codice materiale.
+
+La seconda casella serve a specificare il numero della fase di coltivazione in cui eseguire il calcolo. Se questa casella viene lasciata vuota, il calcolo LERD verrà eseguito per tutte le fasi.
+
+#### Analysis > Options > LERD/LSS.
+
+- Mining Step n - specifica il codice materiale che verrà utilizzato per questo blocco nella fase di coltivazione n. Nell'esempio precedente, il blocco non esiste alla fase 1, alla fase 2 vi viene inserito il materiale n. 2 (minerale), alla fase 3 viene scavato (il codice materiale 0 indica lo scavo) e infine alla fase 4 vi viene inserito il materiale n. 5 (riempimento). Quando si utilizza un numero di materiale positivo, il materiale viene collocato nel blocco allo stato di tensione iniziale specificato e può quindi deformarsi in base alle proprietà elastiche/plastiche impostate per quel numero di materiale. Quando si utilizza un numero di materiale negativo, il materiale viene collocato nel blocco allo stato di tensione iniziale specificato, ma lo stato di tensione viene mantenuto a tali valori indipendentemente dalle deformazioni, fornendo così una condizione al contorno di tensione.
+
+Generate Separate Loop Blocks - è possibile specificare se creare o meno interfacce tra ciascun blocco, in modo che ogni blocco possa essere trattato come un'unità di coltivazione separata (come mostrato di seguito). Se non si seleziona questa opzione, verrà creato un unico blocco di grandi dimensioni.
+
+![Figure from page 373](/images/page-373-img-1.png)
+
+More Steps - consente di specificare ulteriori fasi di coltivazione.
+
+Clear All Steps - cancella tutte le fasi di coltivazione (1-100).
+
+Undo - deseleziona l'ultimo punto inserito e torna alla routine di costruzione della galleria
+
+#### CAD > Build > Undo Point
+
+Copy From… - consente di selezionare un altro blocco da cui copiare le proprietà dell'entità.
+
+Mesh - costruisce il blocco con le superfici suddivise in parti più piccole alla spaziatura di griglia del blocco specificata.
+
+Build - completa la costruzione del blocco e inserisce il blocco nel database del modello.
+
+Una volta completata questa operazione, si ha un'ultima possibilità di annullarla e rimuovere il blocco dal database del modello selezionando
+
+#### CAD > Build > Undo Build
+
+Cancel interrompe la costruzione del blocco.
+
+Note:
+
+Per rappresentare raggruppamenti logici di blocchi (ad esempio livelli, sezioni o unità di coltivazione logiche, come lo sviluppo, la coltivazione in camera e così via) è opportuno utilizzare numeri di colore diversi. Questi colori sono definibili dall'utente
+
+#### Tools > Custom Colours
+
+Tutti i blocchi con lo stesso numero di colore vengono combinati automaticamente da Map3D in singole forme complesse.
+
+Poiché è facile attivare e disattivare la visualizzazione di specifici numeri di colore dei blocchi
+
+#### View > Hide Block Colours
+
+Ciò offre un metodo efficiente per lavorare con dati di modello complessi.
+
+Per una trattazione degli aspetti relativi alla creazione del modello, fare riferimento a:
+
+#### Creazione e modifica del modello
+
+Per i tutorial sulla creazione del modello, fare riferimento a:
+
+Tutorial di creazione del modello
+
+Premendo la barra spaziatrice si attiva automaticamente l'ultima funzione di costruzione utilizzata.
+
+## 5.5.1.5 Grid Plane
+
+Costruisce un piano di griglia. I risultati dell'analisi (tensioni, deformazioni e spostamenti) vengono calcolati su questi piani di griglia. Ciascun piano di griglia verrà ulteriormente suddiviso in una fase successiva del programma.
+
+Questa funzione utilizza le stesse funzionalità di costruzione di CAD > Build > DDLoop
+
+CAD > Build > Grid Line.
+
+Si noti che le griglie lineari possono essere create utilizzando
+
+![Figure from page 374](/images/page-374-img-18.png)
+
+Quando la routine viene avviata, viene richiesto di selezionare un anello chiuso di angoli che definiscono il perimetro del piano di griglia. Il piano di griglia è considerato completo quando l'ultimo angolo selezionato coincide con il primo oppure quando si seleziona il pulsante della barra degli strumenti build GPlane
+
+CAD > Build > Grid Plane
+
+**Snap > Trace**
+
+È possibile selezionare i singoli punti uno alla volta oppure selezionare tutti i punti lungo un segmento di linea di costruzione utilizzando la funzione di snap CAD > Snap > Trace CLoop.
+
+#### Snap > Win
+
+È possibile selezionare i singoli punti uno alla volta oppure selezionare tutti i punti lungo più linee di costruzione
+
+utilizzando la funzione di snap CAD > Snap > Window.
+
+![Figure from page 375](/images/page-375-img-3.png)
+
+Dopo aver inserito almeno due punti, i punti rimanenti possono essere generati mediante offset
+
+#### CAD > Build > Offset Remaining
+
+Le coordinate degli angoli possono essere digitate dalla tastiera
+
+#### CAD > Build > Enter Point
+
+selezionate mediante disegno a mano libera, prelevate da altre entità (altri blocchi o linee di costruzione) oppure digitalizzate
+
+#### CAD > Digitizer Setup > Activate
+
+È disponibile un'ampia varietà di strumenti di disegno per facilitare la selezione visiva dei punti dal modello
+
+#### CAD > Snap
+
+Gli angoli possono essere deselezionati mediante
+
+#### CAD > Build > Undo Point
+
+Gli angoli possono essere selezionati nuovamente mediante
+
+#### CAD > Build > Redo Point
+
+Al termine della costruzione del piano di griglia viene richiesto di immettere le proprietà. Ciò consente di specificare un nome per il piano di griglia.
+
+![Figure from page 375](/images/page-375-img-23.png)
+
+Name - specifica un nome descrittivo per la griglia.
+
+Grid Type - specifica se la griglia deve essere attiva (utilizzata nell'analisi delle tensioni) o inattiva (non utilizzata nell'analisi delle tensioni).
+
+Fixed Grid Spacing - specifica la spaziatura della griglia definita dall'utente.
+
+Questo parametro può essere utilizzato per imporre una discretizzazione uniforme sulle griglie selezionate. Occorre la massima cautela nello specificare questo valore, poiché un valore piccolo può facilmente portare a dimensioni enormi del problema.
+
+In generale questa opzione non dovrebbe essere utilizzata (deselezionata) e la discretizzazione dovrebbe essere affidata al parametro _AG_. Quest'ultimo concentra gli elementi solo dove sono richiesti i risultati dell'analisi, ottimizzando così l'uso degli elementi e riducendo al minimo le dimensioni del problema.
+
+#### CAD > Properties Control Parameters
+
+Create Zone Blocks - se si costruiscono piani di griglia a più anelli, è possibile specificare se creare o meno interfacce tra ciascuna sottosezione, in modo che ogni sottosezione possa essere trattata come un gruppo separato di GPlane. A ciascuna di queste sottosezioni verrà assegnato un numero di colore diverso per facilitare l'occultamento e la visualizzazione tramite Hide Grid Colours. Se non si seleziona questa opzione, verrà creato un unico grande gruppo di GPlane.
+
+Undo - deseleziona l'ultimo punto inserito e torna alla routine di costruzione della griglia
+
+#### CAD > Build > Undo Point
+
+Build - completa la costruzione della griglia e inserisce il blocco nel database del modello.
+
+Una volta completata questa operazione, si ha un'ultima possibilità di annullarla e rimuovere la griglia dal database del modello selezionando
+
+#### CAD > Build > Undo Build
+
+Cancel - interrompe la costruzione della griglia.
+
+Per esempi sull'uso dei piani di griglia di punti di campo, fare riferimento a:
+
+#### Tutorial di creazione del modello
+
+Premendo la barra spaziatrice si attiva automaticamente l'ultima funzione di costruzione utilizzata.
+
+## 5.5.1.6 Grid Line
+
+Costruisce una linea di griglia. I risultati dell'analisi (tensioni, deformazioni e spostamenti) vengono calcolati su queste linee di griglia. Ciascuna linea di griglia verrà ulteriormente suddivisa in una fase successiva del programma.
+
+#### CAD > Build > Construction Lines
+
+Questa funzione utilizza le stesse funzionalità di costruzione di
+
+#### CAD > Build > Grid Plane.
+
+Si noti che i piani di griglia possono essere creati utilizzando
+
+**2**
+
+**1**
+
+Quando la routine viene avviata, viene richiesto di selezionare più angoli che definiscono punti lungo la linea di griglia.
+
+La linea di griglia è considerata completa quando l'ultimo angolo viene selezionato due volte oppure quando si seleziona
+
+CAD > Build > Grid Line
+
+![Figure from page 377](/images/page-377-img-2.png)
+
+Dopo aver inserito il primo punto, il punto rimanente può essere generato mediante offset
+
+#### CAD > Build > Offset Remaining
+
+Le coordinate degli angoli possono essere digitate dalla tastiera
+
+#### CAD > Build > Enter Point
+
+selezionate mediante disegno a mano libera, prelevate da altre entità (altri blocchi o linee di costruzione) oppure digitalizzate
+
+#### CAD > Digitizer Setup > Activate
+
+È disponibile un'ampia varietà di strumenti di disegno per facilitare la selezione visiva dei punti dal modello
+
+#### CAD > Snap
+
+Gli angoli possono essere deselezionati mediante
+
+#### CAD > Build > Undo Point
+
+Gli angoli possono essere selezionati nuovamente mediante
+
+#### CAD > Build > Redo Point
+
+Al termine della costruzione della linea di griglia viene richiesto di immettere le proprietà. Ciò consente di specificare un nome per la linea di griglia.
+
+![Figure from page 377](/images/page-377-img-22.png)
+
+Name - specifica un nome descrittivo per la griglia.
+
+Grid Type - specifica se la griglia deve essere attiva (utilizzata nell'analisi delle tensioni) o inattiva (non utilizzata nell'analisi delle tensioni).
+
+Fixed Grid Spacing - specifica la spaziatura della griglia definita dall'utente.
+
+Questo parametro può essere utilizzato per imporre una discretizzazione uniforme sulle griglie selezionate. Occorre la massima cautela nello specificare questo valore, poiché un valore piccolo può facilmente portare a dimensioni enormi del problema.
+
+In generale questa opzione non dovrebbe essere utilizzata (deselezionata) e la discretizzazione dovrebbe essere affidata al parametro _AG_. Quest'ultimo concentra gli elementi solo dove sono richiesti i risultati dell'analisi, ottimizzando così l'uso degli elementi e riducendo al minimo le dimensioni del problema.
+
+#### CAD > Properties Control Parameters
+
+Undo - deseleziona l'ultimo punto inserito e torna alla routine di costruzione della griglia
+
+#### CAD > Build > Undo Point
+
+Build - completa la costruzione della griglia e inserisce il blocco nel database del modello.
+
+Una volta completata questa operazione, si ha un'ultima possibilità di annullarla e rimuovere la griglia dal database del modello selezionando
+
+#### CAD > Build > Undo Build
+
+Cancel - interrompe la costruzione della griglia.
+
+Per esempi sull'uso dei piani di griglia di punti di campo, fare riferimento a:
+
+#### Tutorial di creazione del modello
+
+Premendo la barra spaziatrice si attiva automaticamente l'ultima funzione di costruzione utilizzata.
+
+## 5.5.1.7 Construction Lines
+
+Costruisce linee di costruzione. Queste sono destinate a rappresentare i contorni della coltivazione e vengono utilizzate come ausilio per la costruzione del modello. Le linee di costruzione sono generalmente digitalizzate da disegni o importate da altri pacchetti CAD.
+
+![Figure from page 378](/images/page-378-img-15.png)
+
+Quando la routine viene avviata, viene richiesto di selezionare una serie di angoli che definiscono il perimetro della zona desiderata. La linea di costruzione è considerata completa quando viene ripetuto il primo angolo oppure quando si seleziona
+
+CAD > Build > Construction Lines
+
+![Figure from page 378](/images/page-378-img-19.png)
+
+Dopo aver inserito almeno due punti, i punti rimanenti possono essere generati mediante offset
+
+#### CAD > Build > Offset Remaining
+
+Le coordinate degli angoli possono essere digitate dalla tastiera
+
+#### CAD > Build > Enter Point
+
+selezionate mediante disegno a mano libera, prelevate da altre entità (altri blocchi o linee di costruzione) oppure digitalizzate
+
+#### CAD > Digitizer Setup > Activate
+
+È disponibile un'ampia varietà di strumenti di disegno per facilitare la selezione visiva dei punti dal modello
+
+#### CAD > Snap
+
+Gli angoli possono essere deselezionati mediante
+
+#### CAD > Build > Undo Point
+
+Gli angoli possono essere selezionati nuovamente mediante
+
+#### CAD > Build > Redo Point
+
+Al termine della costruzione viene richiesto di immettere le proprietà. Ciò consente di specificare il colore della linea di costruzione.
+
+![Figure from page 379](/images/page-379-img-17.png)
+
+Colour - specifica il numero di colore che verrà utilizzato per visualizzare la linea di costruzione. Per la visualizzazione sono disponibili 10 colori in totale, numerati rispettivamente
+
+da 1 a 10, da 11 a 20, da 21 a 30 e così via,
+
+in modo che venga visualizzato lo stesso colore per i numeri
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33..., ecc.
+
+Undo - deseleziona l'ultimo punto inserito e torna alla routine di costruzione della linea di costruzione.
+
+#### CAD > Build > Undo Point
+
+Build - completa la costruzione della griglia e inserisce il blocco nel database del modello.
+
+Una volta completata questa operazione, si ha un'ultima possibilità di annullarla e rimuovere la griglia dal database del modello selezionando
+
+#### CAD > Build > Undo Build
+
+Cancel - interrompe la costruzione della linea.
+
+Note
+
+Per rappresentare raggruppamenti logici di linee di costruzione (ad esempio livelli, sezioni o unità di coltivazione logiche, come lo sviluppo, la coltivazione in camera e così via) è opportuno utilizzare numeri di colore diversi. Questi colori sono definibili dall'utente
+
+#### Tools > Custom Colours
+
+Poiché è facile attivare e disattivare la visualizzazione di specifici numeri di colore delle linee di costruzione
+
+#### View > Hide Block Colours
+
+Ciò offre un metodo efficiente per lavorare con dati complessi di linee di costruzione.
+
+Per esempi sull'uso delle linee di costruzione nella creazione del modello, fare riferimento a:
+
+#### Tutorial di creazione del modello
+
+Premendo la barra spaziatrice si attiva automaticamente l'ultima funzione di costruzione utilizzata.
+
+## 5.5.1.8 Enter Point
+
+Le coordinate degli angoli possono essere digitate dalla tastiera durante la costruzione delle seguenti entità:
+
+#### CAD > Build > Block
+
+CAD > Build > FF Loop
+
+CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+#### CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+![Figure from page 380](/images/page-380-img-26.png)
+
+X, Y and Z – coordinate - specificano le coordinate del punto.
+
+Pick - attiva il reticolo del cursore consentendo la selezione interattiva del punto dal modello.
+
+Per facilitare la selezione visiva dei punti dal modello, sono disponibili tutte le funzioni di snap.
+
+#### CAD > Snap
+
+Una volta selezionato, le coordinate del punto vengono visualizzate nella finestra di dialogo.
+
+## 5.5.1.9 Extrude/Offset Remaining
+
+Estrude un'entità parzialmente costruita per facilitare la generazione dei punti rimanenti durante la costruzione delle seguenti entità:
+
+#### CAD > Build > Block
+
+CAD > Build > FF Loop
+
+CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+![Figure from page 83](/images/page-83-img-1.png)
+
+X, Y and Z – offset - specificano le componenti del vettore di offset. Tutte le entità selezionate verranno spostate di questa quantità.
+
+Pick - attiva il reticolo del cursore consentendo la selezione interattiva del vettore di offset dal modello. È necessario selezionare due punti per definire tale vettore.
+
+Length, Plunge and Direction - specificano le componenti del vettore di offset. Tutte le entità selezionate verranno spostate di questa quantità.
+
+Norm - attiva il cursore consentendo la selezione interattiva di una superficie rispetto alla quale rendere normale il vettore di offset. È necessario selezionare due punti per definire tale vettore. Una volta selezionato, le componenti del vettore di offset vengono visualizzate nella finestra di dialogo.
+
+Per facilitare la selezione visiva dei punti dal modello, sono disponibili tutte le funzioni di snap.
+
+#### CAD > Snap
+
+Una volta selezionato, le componenti del vettore di offset vengono visualizzate nella finestra di dialogo.
+
+![Figure from page 382](/images/page-382-img-8.png)
+
+Ad esempio, se si è costruita la base di un blocco 3D (punti 1, 2, 3 e 4) e si desidera generare i punti rimanenti (5, 6, 7 e 8) a un metro di quota sopra la base, è sufficiente immettere il vettore di offset come (0,0,1).
+
+![Figure from page 382](/images/page-382-img-10.png)
+
+Si noti che è possibile creare blocchi di volume zero, ad esempio specificando un vettore di offset di lunghezza zero. Ciò consente agli utenti di costruire singole superfici FF, se lo desiderano. Sebbene sia consentito, non è consigliato perché può portare a volumi non chiusi.
+
+## 5.5.1.10 Undo Point
+
+Durante la costruzione del blocco, i punti vengono selezionati in sequenza. Ciò consente di deselezionare i punti durante la costruzione delle seguenti entità:
+
+CAD > Build > Block
+
+CAD > Build > FF Loop
+
+CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 116](/images/page-116-img-10.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+Qualsiasi punto deselezionato può essere selezionato nuovamente mediante
+
+#### CAD > Build > Redo Point
+
+Una volta completata la costruzione del blocco, è possibile annullarla e rimuovere il blocco dal database del modello selezionando (sono supportati 10 livelli di annullamento/ripristino)
+
+#### CAD > Build > Undo Build
+
+È quindi possibile rieseguire la costruzione del blocco. Ciò consente di ripetere qualsiasi operazione di meshing di prova.
+
+CAD > Build > Undo Redo
+
+## 5.5.1.11 Redo Point
+
+Durante la costruzione del blocco, i punti vengono selezionati in sequenza. Ciò consente di selezionare nuovamente i punti deselezionati durante la costruzione delle seguenti entità:
+
+#### CAD > Build > Block
+
+#### CAD > Build > FF Loop
+
+#### CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 116](/images/page-116-img-10.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+CAD > Build > Construction Lines
+
+I punti possono essere deselezionati mediante
+
+#### CAD > Build > Undo Point
+
+Una volta completata la costruzione del blocco, è possibile annullarla e rimuovere il blocco dal database del modello selezionando (sono supportati 10 livelli di annullamento/ripristino)
+
+#### CAD > Build > Undo Build
+
+È quindi possibile rieseguire la costruzione del blocco. Ciò consente di ripetere qualsiasi operazione di meshing di prova.
+
+CAD > Build > Undo Redo
+
+## 5.5.1.12 Undo Build
+
+Durante la costruzione del blocco, i punti vengono selezionati in sequenza. Ciò consente di deselezionare i punti durante la costruzione delle seguenti entità:
+
+CAD > Build > Block
+
+CAD > Build > FF Loop
+
+#### CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+Qualsiasi punto deselezionato può essere selezionato nuovamente mediante
+
+#### CAD > Build > Redo Point
+
+Una volta completata la costruzione del blocco, è possibile annullarla e rimuovere il blocco dal database del modello selezionando (sono supportati 10 livelli di annullamento/ripristino)
+
+#### CAD > Build > Undo Build
+
+È quindi possibile rieseguire la costruzione del blocco. Ciò consente di ripetere qualsiasi operazione di meshing di prova.
+
+#### CAD > Build > Undo Redo
+
+## 5.5.1.13 Redo Build
+
+Durante la costruzione del blocco, i punti vengono selezionati in sequenza. Ciò consente di selezionare nuovamente i punti deselezionati durante la costruzione delle seguenti entità:
+
+#### CAD > Build > Block
+
+CAD > Build > FF Loop
+
+CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+I punti possono essere deselezionati mediante
+
+CAD > Build > Undo Point
+
+Una volta completata la costruzione del blocco, è possibile annullarla e rimuovere il blocco dal database del modello selezionando (sono supportati 10 livelli di annullamento/ripristino)
+
+#### CAD > Build > Undo Build
+
+È quindi possibile rieseguire la costruzione del blocco. Ciò consente di ripetere qualsiasi operazione di meshing di prova.
+
+CAD > Build > Undo Redo

@@ -1,0 +1,103 @@
+---
+title: "Materiali > Drucker-Prager in blocchi FF 3D"
+---
+
+Il materiale di Hoek-Brown può essere utilizzato come criterio di rottura solo per analisi elastiche in Map3D Fault-Slip.
+
+![Figure from page 549](/images/page-549-img-15.png)
+
+Material Name - specifica un nome descrittivo per il materiale.
+
+Material # - specifica il numero del materiale.
+
+- Il materiale n. 1 è riservato al materiale ospite.
+
+- Gli altri numeri di materiale vengono utilizzati per definire zone di materiali alternativi come minerale, gouge di faglia, riempimento, ecc.
+
+Material Type - specifica il tipo di materiale (Mohr-Coulomb, Hoek-Brown, Drucker-Prager, Fault-Gouge, Hyperbolic-Backfill, Quadratic-Backfill, Equilibrated-Gouge, Yielding-Pillar o none).
+
+- Drucker-Prager - definisce l'inviluppo di rottura come una retta.
+
+- Per i blocchi FF 3D il criterio di Drucker-Prager definisce la resistenza in termini di tensioni principali come segue:
+
+**Drucker-Prager nei blocchi FF 3D**
+
+![Figure from page 550](/images/page-550-img-6.png)
+
+dove
+
+toct  = ¹/3 [( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²]½
+
+sm = ¹/3 ( s1 + s2 + s3 )
+
+_q_ = tan²(45+½ j)
+
+- Si noti che i parametri di resistenza sono stati scelti in modo che il criterio si semplifichi nel criterio di MohrCoulomb quando s2 è uguale a s3.
+
+- Tension cutoff e _UCS_ - sono specificati in unità di tensione (MPa o psi).
+
+- L'angolo di attrito e l'angolo di dilatanza sono specificati in gradi.
+
+- La coesione non viene utilizzata per i blocchi FF 3D.
+
+- Vengono utilizzati solo i valori di picco.
+
+Young's Modulus and Poisson's Ratio - specificano il modulo di Young (scala dell'ammasso roccioso - deformazione) in unità di tensione (MPa o psi).
+
+- Vengono utilizzati solo i valori di picco.
+
+Standard Deviation - specifica la deviazione standard in unità di tensione (MPa o psi).
+
+- Questo parametro descrive l'incertezza sui parametri di resistenza.
+
+- Questo parametro viene utilizzato solo per tracciare la probabilità di rottura per taglio Plot > Strength Factors > Rockmass Probability N-distribution.
+
+Viscous Modulus ( _Gn_ and _Gs_ ) - Questi parametri non vengono utilizzati per il materiale Drucker-Prager.
+
+Expansion Coefficient e Conductivity vengono utilizzati solo in Map3D Thermal-Fluid Flow. Map3D Thermal- Fluid Flow può essere utilizzato per risolvere simultaneamente il flusso di calore/fluido in regime stazionario accoppiato all'analisi delle tensioni.
+
+Elastic only - quando è selezionata, questo materiale risponde solo in modo elastico, cioè i parametri di resistenza non vengono utilizzati.
+
+- Può essere utilizzato per definire zone con proprietà elastiche e/o stati di tensione iniziali diversi. Possono rientrare, ad esempio, dicchi rigidi, zone di minerale tenero, riempimento o elementi di sostegno.
+
+Elasto-Plastic - quando è selezionata, questo materiale risponde in modo elasto-visco-plastico, cioè i parametri di resistenza vengono utilizzati come legge di flusso.
+
+- Può essere utilizzato per definire zone con proprietà elastiche e parametri di resistenza diversi.
+
+- Si noti che in Map3D Fault-Slip solo gli elementi DD (cioè il gouge di faglia) possono rispondere in modo non lineare.
+
+- In Map3D Non-Linear anche l'ammasso roccioso 3D può plasticizzarsi.
+
+- La plasticizzazione dei materiali Drucker-Prager non è attualmente supportata.
+
+Inactive - quando è selezionata, questo materiale non viene utilizzato nell'analisi delle tensioni e quindi non influisce sulle tensioni, sulle deformazioni o sugli spostamenti previsti.
+
+- Può essere utilizzato per definire zone con parametri di resistenza diversi da utilizzare nella generazione delle isolinee dei fattori di resistenza.
+
+User Defined - consente di specificare parametri definiti dall'utente da utilizzare nelle isolinee.
+
+- Per ogni numero di materiale vengono definiti parametri diversi.
+
+      - Plot > Stress > User
+
+   - Questi parametri vengono utilizzati con
+
+- Può essere utilizzato per definire zone con parametri di resistenza diversi da utilizzare nella generazione delle isolinee dei fattori di resistenza.
+
+Dump to File - consente di esportare tutti i dati delle proprietà dei materiali in un file da visualizzare in Notepad o Excel.
+
+Copy from material - consente di copiare le proprietà del materiale da un numero di materiale a un altro.
+
+- Vengono copiate tutte le proprietà, compreso lo stato di tensione.
+
+Stress State - specifica lo stato di tensione iniziale (a grande distanza) per il materiale.
+
+- La maggior parte dei materiali viene inserita in blocchi con lo stesso stato di tensione (a grande distanza).
+
+- Materiali come puntelli o riempimento vengono collocati con tensioni iniziali quasi nulle.
+
+Argomenti correlati:
+
+Mohr_Coulomb nei blocchi FF 3D
+
+Hoek-Brown nei blocchi FF 3D

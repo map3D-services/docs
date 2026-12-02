@@ -1,0 +1,141 @@
+---
+title: "Grafico Excel (Superfici)"
+---
+
+Traccia in Excel le componenti di superficie specificate.
+
+Per poterli selezionare per il tracciamento in Excel, è necessario rappresentare con isolinee i risultati di superficie (ad esempio Plot > Surface Components > Ts Shear Stress).
+
+Il primo parametro viene utilizzato come asse x del grafico (ovvero l'ascissa). I parametri aggiuntivi definiscono gli assi y del grafico (ovvero le serie o le ordinate). È possibile specificare più parametri per gli assi y.
+
+È possibile creare due tipi di grafici Excel:
+
+- punti di isolinea selezionati.
+
+- una serie di punti lungo la lunghezza di una polilinea.
+
+Il tracciamento in Excel tramite Map3D è reso possibile dalla routine aggiuntiva Map3D.xla
+
+- Questa routine viene caricata automaticamente quando Map3D avvia Excel.
+
+- È necessario consentire l'esecuzione di questa macro affinché le routine di tracciamento di Map3D funzionino.
+
+![Figure from page 340](/images/page-340-img-11.png)
+
+Fully populated   Specifica che tutti i punti di isolinea mancanti verranno generati mediante interpolazione.
+
+- Questa opzione si applica solo al tracciamento di punti di isolinea selezionati (Points, Window e Polyline chiusa).
+
+- Questa opzione non si applica al tracciamento su una polilinea aperta.
+
+- Map3D calcola i risultati su una griglia a bassa densità per ridurre i tempi di analisi.
+
+- Per visualizzare la posizione dei punti di isolinea effettivi, abilitare la visualizzazione delle traiettorie (Plot > Options > Trajectories).
+
+- Con questa opzione deselezionata, nel grafico verranno inclusi solo i punti di isolinea effettivi.
+
+- Con questa opzione selezionata, nel grafico verranno inclusi tutti i punti di isolinea mancanti.
+
+Line interpolation width   Specifica la spaziatura desiderata con cui i punti di isolinea verranno generati mediante interpolazione.
+
+- Questa opzione si applica solo al tracciamento su una polilinea aperta.
+
+- Questa opzione non si applica al tracciamento di punti di isolinea selezionati.
+
+- Se Line interpolation width è impostata a zero, verranno tracciati solo gli estremi della polilinea aperta.
+
+- In caso contrario, i punti verranno generati lungo la polilinea mediante interpolazione alla Line interpolation width specificata.
+
+Step # only   Specifica che verranno esportati solo i risultati della fase n. # (# è la fase di coltivazione attualmente visualizzata e caricata).
+
+Steps 1-5   Specifica che verranno esportati i risultati di tutte le fasi.
+
+- Si noti che per set di dati di grandi dimensioni questa operazione può richiedere molto tempo, quindi è necessario avere pazienza e attendere che Map3D esegua tutte le fasi.
+
+Use Commas   Specifica che i risultati esportati in Excel utilizzeranno la virgola al posto del punto decimale nel formato dei numeri.
+
+Restart Excel   Se Map3D perde la comunicazione con Excel, è necessario riavviare Excel (Restart Excel) per ristabilire la comunicazione.
+
+Points   attiva la selezione grafica di singoli punti.
+
+- Verrà tracciato il punto più vicino al punto selezionato.
+
+- Per visualizzare la posizione dei punti di isolinea effettivi, abilitare la visualizzazione delle traiettorie (Plot > Options > Trajectories). I punti di isolinea si trovano dove sono disegnate le traiettorie.
+
+Window   attiva una finestra di selezione rettangolare.
+
+- Verrà richiesto di selezionare i due angoli della finestra facendo clic su ciascuno di essi.
+
+- Nel grafico verranno inclusi solo i punti della griglia contenuti all'interno della finestra.
+
+- Per visualizzare la posizione dei punti di isolinea effettivi, abilitare la visualizzazione delle traiettorie (Plot > Options > Trajectories). I punti di isolinea si trovano dove sono disegnate le traiettorie.
+
+Polyline (closed)   attiva un poligono di selezione grafico.
+
+- È necessario tenere premuto il tasto Maiusc (Shift) per poter selezionare più segmenti di linea.
+
+- Una forma poligonale chiusa viene definita chiudendo la polilinea con la selezione del punto iniziale.
+
+- Se si definisce una forma poligonale chiusa, verranno tracciati i punti di isolinea contenuti nel poligono.
+
+- Se si definisce una forma a polilinea aperta, verrà tracciata una serie di punti lungo la lunghezza della polilinea.
+
+- Per visualizzare la posizione dei punti di isolinea effettivi, abilitare la visualizzazione delle traiettorie (Plot > Options > Trajectories). I punti di isolinea si trovano dove sono disegnate le traiettorie.
+
+Polyline (open)   attiva un poligono di selezione grafico.
+
+- È possibile selezionare due punti per definire un singolo segmento di linea.
+
+- Tenendo premuto il tasto Maiusc (Shift) è possibile selezionare più segmenti di linea.
+
+- È possibile specificare la spaziatura desiderata con cui i punti di isolinea verranno generati mediante interpolazione utilizzando il parametro Line interpolation width.
+
+- Può essere utile sovrapporre una griglia regolare alle isolinee (View > Render > Grid Lines) per facilitare la selezione della posizione della polilinea.
+
+- Se Line interpolation width è impostata a zero, verranno tracciati solo gli estremi della polilinea aperta.
+
+- Se si definisce una forma a polilinea aperta, verrà tracciata una serie di punti lungo la lunghezza della polilinea.
+
+- Se si definisce una forma poligonale chiusa, verranno tracciati i punti di isolinea contenuti nel poligono.
+
+#### Excel Chart Control:
+
+New chart - crea un nuovo grafico Excel.
+
+Extend existing chart - aggiunge dati al grafico Excel esistente. Tutti i parametri del grafico devono essere uguali a quelli utilizzati in precedenza.
+
+Change series - modifica o aggiunge nuove serie a un grafico Excel esistente. Deve essere uguale solo il primo parametro del grafico. È possibile specificare altri parametri del grafico a piacere.
+
+#### Stresses:
+
+sn tsn psn tensione normale alla superficie, la sua direzione e la sua immersione.
+
+ts tts pts tensione di taglio massima nel piano della superficie, la sua direzione e la sua immersione. ts1 ts2   componenti della tensione di taglio nel piano della superficie. ts1 è parallela al primo lato (ovvero il lato definito da x1 y1 z1 – x2 y2 z2). ts2 è perpendicolare a ts1 nella direzione del secondo lato (ovvero il lato definito da x2 y2 z2 – x3 y3 z3).
+
+ser errore della tensione di superficie. I solutori iterativi funzionano determinando l'errore nella soluzione corrente di ciascuna equazione simultanea, quindi riducendo tali errori mediante un processo di approssimazioni successive. Questo parametro indica l'errore per ciascuna equazione.
+
+fer errore del criterio di rottura. Questo parametro viene utilizzato solo per le analisi non lineari con scorrimento viscoso (comprese le analisi di scorrimento di faglia e di non linearità del materiale 3D). Questo parametro dovrebbe essere sempre prossimo a zero, a meno che sia stata specificata una certa viscosità e il problema diventi non lineare. In quest'ultimo caso, lo scorrimento viscoso può consentire stati di tensione superiori al criterio di rottura, indicando quindi una mancanza di equilibrio statico. Questo parametro indica la tensione viscosa per ciascuna equazione.
+
+smax tsmax psmax tensione tangenziale massima, la sua direzione e la sua immersione. smin tsmin psmin tensione tangenziale minima, la sua direzione e la sua immersione. Effective/Total – componenti della tensione efficace o della tensione totale. Queste opzioni sono utilizzate solo in Map3D Thermal-Fluid Flow, poiché questo codice consente il calcolo delle distribuzioni stazionarie della pressione interstiziale. Induced/Absolute componenti della tensione indotta o della tensione assoluta (ovvero la tensione senza il contributo della tensione precedente alla coltivazione).
+
+#### Strains:
+
+en ten pen deformazione nella direzione normale alla superficie, la sua direzione e la sua immersione. Questo parametro viene utilizzato solo per i piani DD e viene calcolato come spostamento normale (chiusura) diviso per lo spessore. es tes pes deformazione di taglio massima nel piano della superficie, la sua direzione e la sua immersione. Questo parametro viene utilizzato solo per i piani DD e viene calcolato come spostamento di taglio (scorrimento) diviso per lo spessore.
+
+es1 es2   componenti della deformazione di taglio nel piano della superficie. es1 è parallela al primo lato (ovvero il lato definito da x1 y1 z1 – x2 y2 z2). es2 è perpendicolare a es1 nella direzione del secondo lato (ovvero il lato definito da x2 y2 z2 – x3 y3 z3).
+
+Elastic/Plastic/Total componenti della deformazione elastica, plastica o totale. Queste opzioni sono utilizzate per i piani DD in Map3D Fault-Slip e anche in Map3D Non-Linear, poiché questo codice consente il calcolo delle deformazioni non lineari.
+
+Induced/Absolute componenti della deformazione indotta o della deformazione assoluta (ovvero la tensione senza il contributo della tensione precedente alla coltivazione).
+
+#### Displacements:
+
+dn tdn pdn spostamento normale (chiusura) nella direzione normale alla superficie, la sua direzione e la sua immersione. Questo parametro viene utilizzato solo per i piani DD. Si noti che è possibile specificare il valore elastico, plastico o totale.
+
+ds tds pds spostamento di taglio massimo (scorrimento) nel piano della superficie, la sua direzione e la sua immersione. Questo parametro viene utilizzato solo per i piani DD. Si noti che è possibile specificare il valore elastico, plastico o totale.
+
+ds1 ds2   componenti dello spostamento di taglio (scorrimento) nel piano della superficie. ds1 è parallelo al primo lato (ovvero il lato definito da x1 y1 z1 – x2 y2 z2). ds2 è perpendicolare a ds1 nella direzione del secondo lato (ovvero il lato definito da x2 y2 z2 – x3 y3 z3).
+
+#### Miscellaneous:
+
+L  lunghezza lungo una linea. Utilizzare il comando Polyline per selezionare la linea desiderata. X  valore della coordinata. Y  valore della coordinata. Z  valore della coordinata. area   area della superficie. matl# numero del materiale assegnato alla superficie. step# numero della fase di coltivazione. blk#   numero del blocco. name nome del blocco. dof#   numero del grado di libertà. ERR   grafico della velocità di rilascio dell'energia.

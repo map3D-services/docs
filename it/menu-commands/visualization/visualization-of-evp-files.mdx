@@ -1,0 +1,131 @@
+---
+title: "Visualizzazione (di file EVP)"
+---
+
+Questa opzione consente la visualizzazione di dati puntuali in formato file EVP (provenienti dai sistemi sismici IMS). I punti possono essere visualizzati come sfere ombreggiate con sorgente luminosa, con diametro e/o colore variabili in funzione della magnitudo, e possono essere rappresentati con isolinee su un piano per visualizzare la densità, ecc.
+
+Map3D supporta anche la visualizzazione di file in formato testo.
+
+Ogni punto può essere associato a una serie di:
+
+- valori numerici (ad esempio colore, magnitudo, orientamento, ecc.)
+
+- messaggi di testo
+
+- nomi di file (ad esempio file grafici, documenti, fogli di calcolo, ecc.)
+
+Facendo clic con il pulsante sinistro su un punto, la posizione, la magnitudo e il messaggio di testo vengono visualizzati nella barra di stato.
+
+Facendo clic con il pulsante destro su un punto si attiva il Visual Database. Questa funzione può essere utilizzata per visualizzare un database di informazioni geologiche utili, come il tenore, la qualità dell'ammasso roccioso, ecc. Ogni punto può essere associato a una serie di:
+
+- valori numerici (ad esempio colore, magnitudo, orientamento, ecc.)
+
+- messaggi di testo
+
+- nomi di file (ad esempio file grafici, documenti, fogli di calcolo, ecc.)
+
+![Figure from page 464](/images/page-464-img-1.png)
+
+#### Event File:
+
+Il file degli eventi è in formato file *.EVP.
+
+I file di eventi EVP sono prodotti dai sistemi sismici IMS.
+
+I dati sismici sono memorizzati come una serie di punti, nel modo seguente:
+
+**date time le x1 y1 z1 M  E Mp Ep Ms Es trigs... "text message" "file name"... date time le x2 y2 z2 M  E Mp Ep Ms Es trigs... "text message" "file name"... date time le x3 y3 z3 M  E Mp Ep Ms Es trigs... "text message" "file name"...**
+
+dove **xi yi zi** rappresentano le coordinate di ciascun punto,
+
+**M** rappresenta il momento sismico, **E** rappresenta l'energia irradiata, **trigs** rappresenta il numero di trigger,
+
+**text message** indica una serie facoltativa di stringhe di testo che devono essere racchiuse tra virgolette doppie. **file name** indica una serie facoltativa di nomi di file che devono essere racchiusi tra virgolette doppie.
+
+- Il messaggio di testo e il nome del file vengono visualizzati nella barra di stato, nella parte inferiore dello schermo, selezionando un evento con il pulsante sinistro del mouse.
+
+- Possono inoltre essere modificati selezionando un evento con il pulsante destro del mouse.
+
+- La selezione con il pulsante destro del mouse consente anche di visualizzare il file, se il nome del file è stato associato a un'applicazione (consultare la documentazione di Windows su come "associare un file a un programma").
+
+#### Unire più file in un unico database
+
+È possibile selezionare più file contemporaneamente tenendo premuti i tasti standard di Windows "Shift" o "Ctrl" per la selezione multipla.
+
+Questi file verranno uniti in un unico database.
+
+Ciò consente di mantenere parti distinte dei dati di visualizzazione in file diversi e di unirle poi facilmente in un unico database.
+
+#### Magnitude Equation:
+
+Definisce il parametro che verrà tracciato, ad esempio **(0.516*log10(M) + 0.344*log10(E) - 6.572**
+
+L'elenco a discesa consente di memorizzare fino a 20 equazioni diverse. Queste vengono conservate tra una sessione e l'altra di Map3D nel file map3d.ini.
+
+#### Plot Variables:
+
+**E M** campi dati nel file degli eventi.
+
+#### Funzioni:
+
+**sin() cos() tan()** funzioni trigonometriche seno, coseno e tangente **asin() acos() atan()** funzioni trigonometriche inverse **sqrt()** funzione radice quadrata
+
+**log()** funzione logaritmo naturale **log10()** funzione logaritmo in base 10 **abs()** valore assoluto **exp()** funzione esponenziale (antilogaritmo) **n() t(,)** distribuzione normale e distribuzione t **an() at(,)** distribuzione normale inversa e distribuzione t inversa
+
+#### Posizione:
+
+**x y z** coordinate del punto della griglia.
+
+#### Operatori:
+
+- **+ - * /** ^   operatori di addizione, sottrazione, moltiplicazione, divisione ed elevamento a potenza. Si noti che vengono calcolate per prime le potenze, poi le moltiplicazioni e le divisioni e infine le addizioni e le sottrazioni.
+
+- **() [] &#123;&#125;** tipi di parentesi. Le coppie di parentesi devono corrispondere.
+
+- valore massimo. Ad esempio, se l'equazione di tracciamento è specificata come f1 > 10, verrà tracciato il maggiore tra f1 e 10.
+
+- **&lt;** valore minimo. Ad esempio, se l'equazione di tracciamento è specificata come f1 &lt; 10, verrà tracciato il minore tra f1 e 10.
+
+#### Filtri:
+
+**Start/End Time** – i limiti inferiore e superiore del filtro data/ora. **Mag Min/Max** – i limiti inferiore e superiore del filtro di magnitudo. **Trig Min/Max** – i limiti inferiore e superiore del filtro sul numero di trigger.
+
+**Polygon File** – il nome del file contenente il filtro poligonale. Questo file deve essere in formato file *.pnt. Per agevolare la creazione di questo file, la funzione **Plane** consente di impostare l'UDCS (sistema di coordinate definito dall'utente) sul piano di migliore adattamento.
+
+**Offset Z-/Z+** – i limiti inferiore e superiore dell'offset Z rispetto al filtro poligonale.
+
+#### Point Plotting Options:
+
+**Filled** – i punti vengono riempiti con il colore specificato, con colore a isolinee e/o ombreggiatura. **Contoured Colours** – il colore di riempimento viene regolato in base alla magnitudo determinata dalla **Plot Equation** .
+
+- **Dark** – il colore di riempimento viene ombreggiato in modo da apparire come sfere ombreggiate con sorgente luminosa, con una combinazione di colori scuri e ricchi.
+
+- **Light** – il colore di riempimento viene ombreggiato in modo da apparire come sfere ombreggiate con sorgente luminosa, con una combinazione di colori chiari e brillanti.
+
+**Outlined** – i punti sono delineati con il colore specificato o con il colore a isolinee.
+
+**Contoured Outline** – i punti vengono disegnati con colori a isolinee regolati in base alla magnitudo determinata dalla **Plot Equation** .
+
+**Contour Plane** – abilita o disabilita la visualizzazione di un piano di isolinee (fare riferimento a **Plane** ).
+
+**Fixed Radius** – i punti verranno tracciati come sfere con il parametro **Radius:** specificato.
+
+**Magnitude Scaled Radius** – i punti verranno tracciati come sfere con raggio scalato in base alla magnitudo (determinata dalla **Magnitude Equation** ), in modo tale che, se la magnitudo è inferiore al minimo dell'intervallo delle isolinee, la sfera venga disegnata con il raggio minimo (Min) specificato dal parametro **Radius:**. Se la magnitudo supera il massimo dell'intervallo delle isolinee, il vettore viene disegnato con il raggio massimo (Max) specificato dal parametro **Radius:**.
+
+#### Altro:
+
+- **Persist** – se selezionata, i punti vengono ritracciati ogni volta che il modello viene riorientato, traslato o ingrandito. Poiché questa operazione può richiedere molto tempo per modelli di grandi dimensioni, questa opzione non è sempre auspicabile.
+
+**Translucent** - disegna i punti come sfere traslucide.
+
+**Min Contour** - se deselezionata, le isolinee al di sotto dell'intervallo minimo delle isolinee non vengono disegnate. Ciò è utile per visualizzare le isolinee quando è importante solo la parte superiore dell'intervallo.
+
+**Max Contour** - se deselezionata, le isolinee al di sopra dell'intervallo massimo delle isolinee non vengono disegnate. Ciò
+
+è utile per visualizzare le isolinee quando è importante solo la parte inferiore dell'intervallo. **Make Point** - aggiunge un nuovo punto.
+
+**Plane** – consente di impostare il piano delle isolinee.
+
+**Range** – specifica il minimo, il massimo e l'intervallo per la scalatura del raggio e per le isolinee.
+
+Plot rigenera il grafico. Questo pulsante può essere collocato sulla View Toolbar (Tools > View Toolbar Configure) o sulla Contour Toolbar (Tools > Contour Toolbar Configure).
