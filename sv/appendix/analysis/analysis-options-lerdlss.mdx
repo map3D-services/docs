@@ -1,0 +1,109 @@
+---
+title: "Analys > Alternativ > LERD/LSS"
+---
+
+Beräknar energifrigörelsehastighet och lastsystemets styvhet under Map3D BEM-analysen.
+
+Rutinen gör det möjligt för användaren att beräkna energifrigörelsehastigheten ( _ERR_ ) på valfri plats och ger stor flexibilitet i hur beräkningen genomförs. Det finns även en alternativ
+
+metod där _ERR_ endast beräknas framför en utbrytningsfront Plot > Surface Components > ERR
+
+När du väljer LERD/LSS uppmanas du att ange ett datafilnamn där resultaten från LERD/LSS-beräkningarna ska skrivas. Standardfiländelsen för filen är ".ERR".
+
+Resultaten skrivs till filen i följande format:
+
+Om testblocket är konstruerat som ett 3D-block (med FF-element)
+
+**Block# Volume Area   Wk  Wf  Ev  LSS   x y z** s **1  t1  p1** s **2  t2  p2** s **3  t3  p3**
+
+där s **i  ti  pi** representerar en huvudspänningskomponent samt dess riktning och stupning.
+
+Om testblocket är konstruerat som ett plant objekt (med DD-element)
+
+**Block# Volume Area   Wk  Wf  Ev  LSS   x y z** t **s  ts  ps** s **n  tn  pn**
+
+där t **s  ts  ps** representerar den största skjuvspänningen i planet samt dess riktning och stupning, och s **n  tn  pn** representerar normalspänningen samt dess riktning och stupning.
+
+I båda fallen är **x y z** koordinaterna för testblockets centrum, där spänningarna beräknas.
+
+**Wk  Wf** och **LSS** definieras nedan.
+
+**Ev** är den volymförändring som sker under LERD/ERR-beräkningen.
+
+Dessutom beräknas den totala energifrigörelsen som hör samman med nya utbrytningar under det aktuella brytningssteget. Observera att inga testblock behöver anges för att den här beräkningen ska genomföras. Resultaten redovisas enligt följande:
+
+#### Stp# Volume Area Wk Wf Ev LSS
+
+Lastsystemets styvhet ( _LSS_ ) och den lokala energifrigörelsetätheten ( _LERD_ ) är användbara indikatorer på vilken typ av respons som kan förväntas vid plasticering. På olika platser i en modell kan man
+
+förvänta sig att dessa indikatorer ändras på grund av geometriska effekter. På platser där _LSS_ är styvare än den plasticerande bergmassans respons efter toppvärdet kan man förvänta sig ett kontrollerat brott som fortskrider i takt med den framskridande brytningen. På platser där _LSS_ däremot är mjukare än den plasticerande bergmassans respons efter toppvärdet kan man förvänta sig okontrollerade brott. Mängden tillgänglig överskottsenergi kan förväntas korrelera med händelsens magnitud.
+
+För att bestämma _LSS_ eller _LERD_ i en numerisk modell måste modellen böjas och lastsystemets respons observeras. Detta görs genom att ange Material Code för LERD/LSS-beräkningen med
+
+#### CAD > Edit > Entity Properties > Matl Code LERD/LSS
+
+Denna särskilda Material Code används för att tillfälligt ändra materialegenskaperna eller randvillkoren i testområdet så att modellen deformeras på något sätt.
+
+Eftersom _LSS_ förväntas ändras från en plats till en annan måste detta göras på alla intressanta platser. Genom att noggrant övervaka lastsystemets respons under deformationen kan _LSS_ och de olika mängderna överförd energi beräknas.
+
+Betrakta det enkla exemplet med ett förkastningsplan som passerar genom en brytningszon, och ställ frågan "Hur skulle denna förkastning reagera om den plasticerades?". Man kan helt enkelt sätta in en lägre friktionsvinkel och observera hur bergmassan deformeras. Vi kallar modellen med förkastningen vid dess normala friktionsvinkel "Stage I" och samma modell med förkastningen vid en reducerad friktionsvinkel "Stage II". På någon plats på förkastningsplanet kan vi förvänta oss följande typ av respons.
+
+![Figure from page 495](/images/page-495-img-8.png)
+
+_LSS_ är helt enkelt lutningen på lastdeformationskurvan. Den största mängd energi som kan frigöras som kinetisk energi är arean av den övre triangeln märkt Wk (man bör förvänta sig att den korrelerar med den observerade händelsens magnitud). Den minsta mängd energi som kan avledas i förkastningens friktionsdeformation är arean av den nedre rektangeln märkt Wf (man bör förvänta sig att den korrelerar med den skada som observerats vid händelsens källa). Beräkningen måste göras på alla platser på förkastningsplanet för att få den totala energi som överförs till följd av den minskade friktionsvinkeln. Observera att beroende på hur materialegenskaperna är inställda kan det förekomma normala deformationer (dilatation som uppstår tillsammans med skjuvresponsen) som måste inkluderas i energiberäkningarna.
+
+Samma beräkningar kan göras för en pelare mellan två orter. I det fallet kallar vi modellen med intakt pelare "Stage I". För att böja modellen kan vi sätta in ett annat material i pelaren och kalla detta "Stage II". Alla ovanstående beräkningar och tolkningar för Wk och Wf kan sedan göras på nytt. Observera att, liksom ovan, bidrag från både normal- och skjuvkomponenter ingår i energiberäkningarna.
+
+Eftersom Map3D beräknar spänningarna som verkar på randelementen kan den totala energiöverföringen beräknas som integralen av spänningarna över deras deformationer för alla element. I pelarexemplet ovan, om vi faktiskt gräver ut pelaren för att få Stage II och sedan dividerar Wk med pelarens volym, får vi den lokala energifrigörelsetätheten ( _LERD_ ). Denna har visat sig korrelera mycket väl med episoder av våldsamma brott. (Observera att vid tabulär brytning får man den klassiska energifrigörelsehastigheten, _ERR_, om man dividerar Wk med arean (i brytningsplanet).)
+
+För att förstärka detta begrepp betraktar vi ett verkligt exempel. Tänk på flera pelarbergslag som inträffade under flera års brytning. För varje brott kördes en numerisk modell för att bestämma spänningstillståndet vid tidpunkten och på platsen för brottet. Om vi plottar alla dessa spänningsprediktioner mot ett par axlar med s **1** mot s **3** får vi följande:
+
+![Figure from page 496](/images/page-496-img-3.png)
+
+Figuren visar att det finns en stark korrelation mellan spänningstillståndet vid tidpunkten för varje bergslag och ett linjärt hållfasthetskriterium. Korrelationskoefficienten för dessa data är 0,90. Uttryckt på ett annat sätt är medelfelet i prediktionen av s **1** ungefär 17 MPa. Detta ger en variationskoefficient på endast 9 %.
+
+![Figure from page 496](/images/page-496-img-5.png)
+
+_LERD_ vid tidpunkten för bergslaget på varje plats visar också en stark korrelation mellan spänningstillståndet vid tidpunkten för varje bergslag och ett linjärt kriterium. Korrelationskoefficienten för dessa data är 0,88.
+
+Uttryckt på ett annat sätt är medelfelet i prediktionen av _LERD_ ungefär 0,045 MPa/mª. Detta ger en variationskoefficient på endast 14 %.
+
+Komponenterna Wk och Wf beräknas lätt på detta sätt, men definitionen av _LSS_ är inte lika enkel. Ett representativt _LSS_ kan dock bestämmas på följande sätt:
+
+Identifiera ett representativt område för vilket _LSS_ ska bestämmas. Detta görs genom att bygga ett testblock som bör omfatta den förväntade plasticeringszonen.
+
+Du konstruerar testblocket som vilket annat objekt som helst, men identifierar blocket som ett "testblock" genom att ange önskad Material Code för LERD/LSS-beräkningen med
+
+#### CAD > Edit > Entity Properties > Matl Code LERD/LSS
+
+Material Code för brytningsstegen bör ställas in efter hur du vill att zonen ska behandlas under brytningsföljden. Dessa block kan användas som alternativa materialzoner och brytas ut om så önskas.
+
+Anta att testblocket är fyllt med ett fiktivt material vars styvhet efter toppvärdet exakt motsvarar lastsystemets respons, och att testblockets beteende kan beskrivas med
+
+s **1 =** **_LSS_** e **1** s **2 =** **_LSS_** e **2** s **3 =** **_LSS_** e **3**
+
+Energitätheten kan beräknas som
+
+**½ (** s **1** e **1 +** s **2** e **2 +** s **3** e **3 )**
+
+Den genomsnittliga energitätheten kan uppskattas som
+
+**( Wk + Wf ) /** **_Volume_**
+
+Därmed kan lastsystemets styvhet bestämmas ur
+
+**_LSS_ = ½ (** s **1² +** s **2² +** s **3² )** **_Volume_ / ( Wk + Wf )**
+
+Om vi gör denna beräkning för de data som presenterats ovan får vi följande diagram.
+
+![Figure from page 497](/images/page-497-img-17.png)
+
+_LSS_ vid tidpunkten för bergslaget på varje plats visar ett starkt spänningsoberoende värde. Medelfelet i prediktionen av _LSS_ är ungefär 4730 MPa. Detta ger en variationskoefficient på endast 7 %.
+
+Den här _LSS_-beräkningen är endast representativ förutsatt att spänningarna är jämnt fördelade i hela testblocket. I fall där så inte är fallet fås dålig korrelation med _LSS_.
+
+#### Notes
+
+Den här funktionen måste vara markerad innan diskretiseringsanalysen genomförs.
+
+Analysis > Discretization

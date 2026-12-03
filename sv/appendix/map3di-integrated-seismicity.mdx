@@ -1,0 +1,43 @@
+---
+title: "Map3Di integrerad seismicitet"
+---
+
+**Map3Di Integrated Seismicity** - överlagra yttre fältbelastningseffekter i spänningsanalysen.
+
+Omfattar alla funktioner i Map3D Fault-Slip och lägger till fältbelastningseffekter. Fältbelastningseffekterna kan importeras från valfri databas med termisk uppvärmning, vätsketryck, icke-linjärt beteende och deformationer som indikeras av seismicitet. Effekterna kan användas för att karakterisera geologiska strukturer i 2D och 3D, ta hänsyn till växlande litologi och införliva seismiska belastningseffekter i spänningsanalysen.
+
+Med numerisk modellering kan man förutsäga bergmassans respons när brytningen och utbrytningarna fortskrider. Effekten av geologiska strukturer som förkastningar eller växlande litologi kan lätt införlivas i modellen, men ofta är läget, orienteringen och de beteendemässiga
+
+egenskaperna hos sådana strukturer osäkra. Det kan ge modellresultat med låg tillförlitlighet, som därmed är av begränsad nytta för gruvoperatörerna. Med Map3Di kan man överlagra yttre fältbelastningseffekter i Map3D-modellen. Fältbelastningen kan komma från termisk uppvärmning, vätsketryck, icke-linjärt beteende osv. Dessutom kan de bestämmas utifrån många former av in situ-övervakning, till exempel vätsketryck (t.ex. sänkning av vattennivån i brunnar, dammar, hydraulisk spräckning), uppvärmning (t.ex. naturlig uppvärmning, förvaring av kärnavfall) och deformationer (t.ex. uppmätta med extensometrar).
+
+En annan viktig källa till in situ-information om fältbelastning är seismisk aktivitet. Förekomsten av seismicitet visar per definition att bergmassan ger efter för belastningen och därmed deformeras på något sätt. Seismiciteten kan indikera skjuvning på ett förkastningsplan eller icke-linjärt 3D-materialbeteende, möjligen orsakat av en svag litologisk struktur. Med Map3Di kan du överlagra de deformationer som seismiciteten indikerar på din Map3D-gruvmodell. Om seismiciteten till exempel visar att skjuvning sker på en viss plats kan detta påtvingas i modellen, så att spänningarna omfördelas för att ta hänsyn till effekten.
+
+Tanken bakom Map3Di är att överlagra någon känd fältbelastning tillsammans med de vanliga modelleringsegenskaperna (spänning före brytning, modellgeometri, gångar, förkastningar osv.) för att få en sammansatt prognos av spänningar, töjningar och förskjutningar i hela bergmassan. Genom att integrera numerisk modellering med seismisk övervakning via Map3Di:s randelementmetod kan man överlagra de deformationer som seismiciteten indikerar i den numeriska modellen. Det karakteriserar på ett effektivt sätt geologiska strukturer och tar hänsyn till deras inverkan på bergmassans respons.
+
+Fältbelastningsinformationen handlar i grunden om att ange: glidning och dilatation på ett segment av ett glidplan och/eller deformation av en 3D-zon. Men var kommer sådan information ifrån:
+
+- Anta att du mäter temperaturfördelningen i hela gruvan och vill tillämpa denna fältbelastning på en Map3Di-modell. Det görs genom att dela upp hela bergmassan i små 3D-zoner och sedan ange temperaturen i varje zon. Därefter måste den "fria termiska expansionen" beräknas för varje zon. Sedan anger du helt enkelt att Map3Di ska använda fältbelastningen. Map3Di utför de beräkningar som behövs för att bestämma spänningsbidraget från den integrerade fältbelastningen.
+
+- Anta att du injicerar tungt injekteringsbruk i en spricka och, när det har härdat, borrar några hål för att bestämma hur stor dilatation du orsakade i sprickan, och att du vill tillämpa denna fältbelastning på en Map3Di-modell. Det görs genom att dela upp sprickan i små plana zoner och sedan ange dilatationen i varje zon. Sedan anger du helt enkelt att Map3Di ska använda fältbelastningen. Map3Di utför de beräkningar som behövs för att bestämma spänningsbidraget från den integrerade fältbelastningen.
+
+- Anta att du utifrån seismiciteten bestämmer att delar av bergmassan deformeras medan andra delar inte gör det. Det görs genom att dela upp hela bergmassan i små 3D-zoner och sedan beräkna deformationen i varje zon. Sedan anger du helt enkelt att Map3Di ska använda fältbelastningen. Map3Di utför de beräkningar som behövs för att bestämma spänningsbidraget från den integrerade fältbelastningen.
+
+Observera att Map3Di-modellen kan innehålla alla vanliga objekt, inklusive utbrytningar, styva gångar, förkastningar osv. Effekterna av fältbelastningen och alla dessa andra objekt överlagras för att ge en slutlig sammansatt prognos av spänningar, töjningar och förskjutningar i hela bergmassan.
+
+Hur hjälper Map3Di oss att övervinna bristerna i att tillämpa Terzaghis observationsmetod för dimensionering? Det finns många tänkbara fördelar med detta angreppssätt:
+
+- Låt oss först konstatera att avsikten är att tillämpa kända fältbelastningsförhållanden som uppmätts från fältdata (seismicitet, temperatur, vätsketryck eller deformationer). Detta kan i sig ses som en kalibrering eller finjustering, i motsats till att göra en prognos. Vi tillför bokstavligen information till modellen.
+
+- Den information som seismisk övervakning ger är mycket omfattande. Seismisk övervakning ger information om bergmassans respons i en volym och med en rumslig fördelning som inte kan fås på något annat sätt till rimlig kostnad. Map3Di tillhandahåller en mekanism för att använda denna information direkt för modellkalibrering. Eftersom seismiciteten är i realtid blir det praktiskt att gå igenom cykeln brytning/övervakning/omprojektering för varje brytningsökning. I stället för att ägna år åt visuella observationer för att bygga upp en historik över bergmassans respons finns det därmed möjlighet att kalibrera modellen mycket snabbare.
+
+- Den kanske viktigaste delen är att det ger möjlighet att anpassa sig till ändrade förhållanden i bergmassan i realtid. Det gör det möjligt att känna igen och anpassa sig till snabbt växlande lokala förhållanden, till exempel litologi eller sprickbildning. Du kan uppdatera modellkalibreringen när förhållandena ändras. Detta kan avsevärt förbättra prognosernas tillförlitlighet.
+
+- Slutligen har du, genom att till exempel införliva någon förkastningsglidning som seismiciteten indikerar, faktiskt karakteriserat effekten av förkastningsglidningen och införlivat den i modellen. Om seismiciteten till exempel visar att skjuvning sker på en viss plats kan detta påtvingas i modellen, så att spänningarna omfördelas för att ta hänsyn till just denna effekt.
+
+![Figure from page 599](/images/page-599-img-1.png)
+
+![Figure from page 599](/images/page-599-img-2.png)
+
+![Figure from page 599](/images/page-599-img-3.png)
+
+Map3D Thermal-Fluid Flow

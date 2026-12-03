@@ -1,0 +1,79 @@
+---
+title: "Randelementformulering"
+---
+
+Numerisk modellering är ett försök att matematiskt simulera hur bergmassan reagerar på brytning. Detta görs genom att ta hänsyn till effekterna av:
+
+- Belastningsförhållanden - Före brytning belastas bergmassan av överlagrande massor och tektoniska krafter.
+
+- Strukturella stödelement - Det kan också finnas laster från mekanisk bergförstärkning, återfyllning, uppvärmning osv.
+
+- Geometri - När utbrytningar görs omfördelas dessa befintliga laster runt utbrytningarna och koncentreras i stödzoner och pelare. Styva gångar och mjuka malmzoner påverkar också responsen.
+
+- Elasticitet - På platser där spänningarna inte överstiger hållfastheten deformeras berget på ett mer eller mindre elastiskt sätt. Detta betyder helt enkelt att deformationerna är relativt små och till största delen återgår.
+
+- Icke-linjäritet - På platser där spänningarna koncentreras så att de överstiger hållfastheten ger berget efter för dessa laster och deformeras. Detta betyder att deformationerna kan vara relativt stora och till största delen inte återgår. Det kan inbegripa effekter av förkastningsglidning, sprickbildning och generaliserad icke-linjär 3D-plasticering.
+
+#### Hur fungerar numerisk modellering?
+
+Numerisk modellering åstadkommer denna simulering genom att använda vissa fysikaliska begränsningar för hur bergmassan kan reagera:
+
+**Jämvikt** – Pålagda krafter måste alltid balansera varandra på alla platser i modellen. Om en liten kub av materialet skärs ut och de spänningar som verkar på kuben undersöks måste dessa spänningar vara i jämvikt.
+
+- ¶sxx /¶ _x_ + ¶txy /¶ _y_ + ¶txz /¶ _z_ + _X_ = 0
+
+- ¶txy /¶ _x_ + ¶syy/¶ _y_ + ¶tyz /¶ _z_ + _Y_ = 0
+
+- ¶txz /¶ _x_ + ¶tyz /¶ _y_ + ¶szz /¶ _z_ + _Z_ = 0
+
+Observera att termerna _X_ , _Y_ och _Z_ representerar kroppskrafter som kan användas för att påföra alla slags yttre fältbelastningar. Sådan fältbelastning kan bero på uppvärmning, vätsketryck, materialets icke-linjäritet osv. Dessutom kan de bestämmas utifrån många former av in situ-övervakning, till exempel vätsketryck (t.ex. sänkning av vattennivån i brunnar, dammar, hydraulisk spräckning), uppvärmning (t.ex. naturlig uppvärmning, förvaring av kärnavfall), deformationer (t.ex. uppmätta med extensometrar) och seismisk aktivitet (t.ex. definition av förkastningsglidning eller materialets icke-linjäritet utifrån seismiska data). Det är dessa termer som används för att integrera numerisk modellering med seismisk övervakning i Map3Di.
+
+**Kontinuitet** – I bergmassans kontinuum måste materialets massa bevaras. Material kan inte försvinna eller skapas.
+
+- ¶²exx /¶ _y_ ² + ¶²eyy/¶ _x_ ² = 2 ¶²exy/¶ _x_ /¶ _y_
+
+- ¶²eyy /¶ _z_ ² + ¶²ezz/¶ _y_ ² = 2 ¶²eyz/¶ _y_ /¶ _z_
+
+- ¶²ezz /¶ _x_ ²  + ¶²exx/¶ _z_ ² = 2 ¶²ezx/¶ _z_ /¶ _x_
+
+- ¶²exx /¶ _y_ /¶ _z_ = ¶/¶ _x ( -_ ¶eyz /¶ _x +_ ¶ezx /¶ _y +_ ¶exy /¶ _z )_
+
+- ¶²eyy/¶ _z_ /¶ _x_ = ¶/¶ _y ( -_ ¶ezx /¶ _y +_ ¶exy/¶ _z +_ ¶eyz /¶ _x )_
+
+- ¶²ezz /¶ _x_ /¶ _y_ = ¶/¶ _z ( -_ ¶exy/¶ _z +_ ¶eyz /¶ _x +_ ¶ezx /¶ _y )_
+
+**Elasticitet** - På platser där spänningarna inte överstiger hållfastheten deformeras berget på ett linjärt elastiskt sätt: spänningarna varierar i direkt proportion mot de elastiska töjningarna.
+
+sxx  = s°xx + [ (1-u) exx + u ( eyy + ezz  ) ] _E_ /[(1+u)(1-2u)] syy = s°yy + [ (1-u) eyy + u ( ezz + exx  ) ] _E_ /[(1+u)(1-2u)] szz  = s°zz  + [ (1-u) ezz  + u ( exx + eyy ) ] _E_ /[(1+u)(1-2u)] txy  = t°xy + exy _E_ /(1+u) tyz  = t°yz + eyz _E_ /(1+u) tzx  = t°zx  + ezx _E_ /(1+u)
+
+Observera att det är här spänningarna före brytning, eller fjärrfältsspänningarna (s°), förs in i fysiken.
+
+**Icke-linjäritet** - På platser där spänningarna koncentreras så att de överstiger hållfastheten ger berget efter för dessa laster och deformeras. Alla deformationer tillåts fortgå tills spänningarna har avtagit ned till hållfastheten. Detta kan åtföljas av viss dilatation. Det kan inbegripa effekter av förkastningsglidning, sprickbildning och generaliserad icke-linjär 3D-plasticering.
+
+Observera att jämviktsekvationerna och kontinuitetsekvationerna uttrycks som differentialekvationer. För att lösa dem måste de integreras över bergmassans volym så att lämpliga randvillkor uppfylls. Det finns många sätt att göra detta. Randelementmetoder integrerar ekvationerna analytiskt och använder sedan en numerisk approximation för att uppfylla randvillkoren. Finita elementmetoden och finita differensmetoden använder ett numeriskt integrationsschema för att integrera differentialekvationerna.
+
+Oavsett vilken metod som används använder de i slutänden alla någon form av numerisk approximation, och man får en stor mängd ekvationer som beskriver hur olika delar av bergmassan påverkar varandra. I BEM ser de resulterande ekvationerna ut som
+
+ssurface = sfar_field + _M P_
+
+där _M_ är mängden simultana ekvationer och _P_ representerar de laster eller deformationer som måste påföras för att spänningarna vid utbrytningsytorna ska bli noll. Detta utgör en matematisk beskrivning av hur bergmassan reagerar. Alla numeriska modeller använder någon variant av detta angreppssätt.
+
+Dessa ekvationer måste lösas simultant så att randvillkoren uppfylls. Genom att lösa dessa ekvationer i hela bergmassan, tillsammans med belastningsförhållandena och geometrin, genomförs en "spänningsanalys".
+
+Map3D bygger på en mycket effektiv indirekt randelementmetod (Banerjee och Butterfield, 1981) och använder samtidigt både fiktiva kraftelement och förskjutningsdiskontinuitetselement. Särskilda proprietära randelement används i versionerna för termisk och icke-linjär analys.
+
+Denna randelementformulering har många fördelar jämfört med andra tekniker för spänningsanalys. Direkta randelementformuleringar kräver ungefär dubbelt så stor beräkningsinsats för att bygga upp och lösa randelementmatrisen jämfört med den indirekta metod som används i Map3D.
+
+Matrisgruppering används för att minska matrisens storlek, och därför kan mycket stora problem (fler än 333333 element - 1000000 frihetsgrader) hanteras på PC-plattformar. Utan gruppering skulle ett problem med 64000 element kräva 147 GB diskutrymme. Med gruppering kan detta minskas till mindre än 1 GB. Det gör att användaren kan ange befintlig brytningsgeometri i detalj och lägga till ny brytning vid behov. Det minskar kraftigt arbetet med att ställa in och köra analyser och gör att hela gruvan kan beaktas när det behövs.
+
+Med randelementformuleringen utgår man från ett oändligt homogent elastiskt medium (bergmassan). Modellbyggandet består av att göra utbrytningar och överlagra icke-homogena zoner (gångar, malmzoner eller plasticerande zoner) samt eventuella förkastningar eller sprickor där glidning kan ske. Eftersom man utgår från ett oändligt medium hanteras fjärrfältsgränserna automatiskt.
+
+Detta skiljer sig från domänformuleringar som finita elementmetoden eller finita differensmetoden, där man utgår från tomt utrymme. För dessa senare metoder består modellbyggandet av att bygga upp hela bergmassan och alla dess komponenter. Element måste byggas upp ut till någon fjärrfältsgräns många diametrar från utbrytningarna.
+
+Finita elementmetoden och finita differensmetoden är mycket väl utvecklade för icke-linjära problem som plasticitet, transient värme- och vätskeflöde samt dynamiska simuleringar, men de är också mycket svåra att använda och kräver mycket långa körtider. Svårigheten i användningen kommer av den stora mängd information som krävs för att diskretisera värdbergmassan. Detta kan minimeras med nätgeneratorer och kraftfull frontend-grafik, men kostnaden och arbetet för att lära sig gränssnittet överväger den enkelhet med vilken Map3D:s randelementanalyser kan genomföras.
+
+Dessa grundläggande skillnader gör randelementmetoden mycket lämpligare och mer ekonomisk (när det gäller analystid) för bergmassproblem.
+
+Många av de förmodade begränsningarna hos randelementmetoden har övervunnits i Map3D. Programmet kan hantera brytningssekvenser i flera steg och flera materialzoner med olika materialegenskaper och spänningstillstånd. Dessa zoner tillåts uppträda icke-linjärt. Flera korsande förkastningsplan kan glida och öppnas enligt användardefinierad skjuvhållfasthet. Termisk/fluid spänningsanalys i stationärt tillstånd kan simuleras.
+
+Den inbyggda solidmodelleringstekniken gör modellbyggandet mycket enkelt genom att komplexa skärningar byggs internt. De diskretiseringsrutiner som är inbyggda i Map3D befriar användaren från bördan att försöka optimera användningen av element genom att automatiskt koncentrera dem endast där resultat efterfrågas. De interna grupperingsrutinerna minskar både matrisens storlek och beräkningsinsatsen till ett nästan linjärt beroende av problemets storlek.

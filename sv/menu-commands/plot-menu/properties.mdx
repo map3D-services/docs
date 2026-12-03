@@ -1,0 +1,338 @@
+---
+title: "Properties"
+---
+
+## 5.3.12.1 Styrparametrar
+
+Inställning av analysens styrparametrar.
+
+![Figure from page 324](/images/page-324-img-7.png)
+
+**Job Title** - anger en beskrivande projekttitel.
+
+**Maximum # of Time Steps (** **_NLD_ )** - anger det maximala antal steg som används under analysen. Parametern är bara relevant om du utför en icke-linjär krypningsanalys
+
+#### Analysis > Options > Creep
+
+där den begränsar det faktiska antalet tidssteg.
+
+Om parametern överskrids stoppas programmet och användaren uppmanas ange hur det ska fortsätta. Parametern kan ändras under lösningen.
+
+Om du inte har någon särskild anledning att begränsa antalet tidssteg bör parametern sättas till ett godtyckligt stort tal.
+
+**Maximum # of Iterations (** **_NIT_ )** - anger det maximala antal iterationer som används vid matrislösningen.
+
+Om parametern överskrids stoppas programmet och användaren uppmanas ange hur det ska fortsätta. Parametern kan ändras under lösningen.
+
+Om du inte har någon särskild anledning att begränsa antalet iterationer bör parametern sättas till ett godtyckligt stort tal.
+
+**Stress Tolerance (** **_STOL_ )** - anger den önskade noggrannheten i matrislösningen.
+
+Under matrislösningen förbättras noggrannheten successivt för varje iteration. När det största spänningsfelet understiger detta värde kan matrisen anses vara löst.
+
+Det föreslagna värdet för parametern är 0.1% av det fjärrfältsspänningstillstånd som råder på det aktuella djupet. _STOL_ ska anges i samma enheter som fjärrfältets spänningstillstånd (t.ex. MPa eller psi).
+
+**Relaxation Parameter (** **_RPAR_ )** - anger det maximala relaxationsvärde som används vid matrislösningen.
+
+Under matrislösningen ändrar programmet fortlöpande relaxationsparametern för att uppnå konvergens med så få iterationer som möjligt. Parametern begränsar det största värde som används.
+
+Värdet 1.2 rekommenderas för välkonditionerade problem. För dåligt konditionerade problem bör värdet 0.8 användas.
+
+**Element Length (** **_AL_ )** - anger den minsta elementlängden.
+
+Under diskretiseringen delas alla modellytor (ytor på FF-block och DD-plan) upp i randelement med sidlängden
+
+_Lelem = Delem/DON_
+
+där _Delem_ bestäms av Map3D som det minsta avståndet mellan intilliggande modellytor. Eftersom avståndet _Delem_ kan vara noll på vissa platser måste den minsta elementsidlängden _AL_ anges.
+
+_AL_ bör sättas lika med två gånger den minsta pelar- eller brytningsrumsbredden. Använd samma enheter som för koordinaterna (t.ex. meter eller fot).
+
+När diskretiseringen är klar kan avståndet _Delem_ plottas med
+
+Plot > Miscellaneous > Delem distance to nearest element on surfaces.
+
+Observera att detta beteende vid behov kan åsidosättas element för element genom att ange den maximala bredden för varje element
+
+#### CAD > Edit > Entity Properties > Maximum Width
+
+Det gör att användare kan framtvinga fin, jämn diskretisering på ytor i områden där det inte finns några nätplan.
+
+**Grid Spacing (** **_AG_ )** - anger det minsta nätavståndet.
+
+Under diskretiseringen delas alla nät med fältpunkter och modellytor upp i element med sidlängden
+
+_Lgrid = Dgrid/DOL_
+
+där _Dgrid_ bestäms av Map3D som det minsta avståndet mellan modellytor och nätplan. Eftersom avståndet _Dgrid_ kan vara noll på vissa platser måste det minsta nätavståndet _AG_ anges. Samma process används för att diskretisera modellytor (ytor på FF-block och DD-plan) som ligger nära nät med fältpunkter.
+
+_AG_ bör sättas lika med den minsta dimension som är av intresse. Om du till exempel behöver se spänningsfördelningen över en 2 m bred pelare ger värdet 0.5 för _AG_ tillräckligt många fältpunkter för noggranna isolinjer. Använd samma enheter som för koordinaterna (t.ex. meter eller fot).
+
+När diskretiseringen är klar kan avståndet _Dgrid_ plottas på modellytor med
+
+Plot > Surface Components > Dgird distance to nearest grid
+
+eller på nät med
+
+Plot > Miscellaneous > Delem distance to nearest element on grids.
+
+Observera att detta beteende vid behov kan åsidosättas nät för nät genom att ange det maximala avståndet för varje nät
+
+#### CAD > Edit > Entity Properties > Maximum Width
+
+Det gör att användare kan framtvinga fin, jämn diskretisering på nät.
+
+**Grid Discretize (** **_DOL_ ) -** anger önskat förhållande mellan avstånd och elementlängd som används för att bestämma nätavståndet ur
+
+_Lgrid = Dgrid/DOL_
+
+där _Dgrid_ bestäms av Map3D som det minsta avståndet mellan modellytor och nätplan.
+
+Ett värde på 1.0 för _DOL_ är i allmänhet tillräckligt och ger lösningar med ett fel på 10-20%. Om högre noggrannhet krävs bör ett värde på 2.0 för _DOL_ ge 5-10% fel. Använd värdet 4.0 för mindre än 5% fel. Högre värden på _DOL_ ger fler randelement och därmed längre körtider, men detta är nödvändigt för att uppnå högre noggrannhet.
+
+När diskretiseringen är klar kan förhållandet _Dgrid/Lelem_ plottas på modellytor med
+
+Plot > Miscellaneous > Dgrid/Lelem _DOL_ ratio on surfaces
+
+eller förhållandet _Dgrid/Lgrid_ på nät med
+
+Plot > Miscellaneous > Dgrid/Lgrid _DOL_ ratio on grids.
+
+**Element Discretize (** **_DON_ ) -** anger önskat förhållande mellan avstånd och elementlängd som används för att bestämma elementets sidlängd
+
+_Lelem = Delem/DON_
+
+där _Delem_ är avståndet till den närmaste modellytan.
+
+Ett värde på 0.5 för _DON_ är i allmänhet tillräckligt för alla problem utom sådana med mycket smala utbrytningar eller pelare. I det senare fallet rekommenderas värdet 1.0 för _DON_. Högre värden på _DON_ ger fler randelement och därmed längre körtider, men detta är nödvändigt för att få ett välkonditionerat, lösbart problem för mycket smala utbrytningar eller pelare.
+
+När diskretiseringen är klar kan förhållandet _Delem/Lelem_ plottas med
+
+Plot > Miscellaneous > Delem/Lelem _DON_ ratio on surfaces.
+
+**Matrix Lumping (** **_DOC_ ) -** anger önskat förhållande mellan avstånd och elementlängd. Vid matrisuppbyggnaden grupperas alla element som ryms inom dimensionen
+
+#### _Delem/DOC_
+
+ihop. _Delem_ är avståndet till den närmaste modellytan.
+
+Precis som för _DOL_ är ett värde på 1.0 för _DOC_ i allmänhet tillräckligt och ger lösningar med ett fel på 10-20%. Om högre noggrannhet krävs bör ett värde på 2.0 för _DOC_ ge 5-10% fel. Använd värdet 4.0 för mindre än 5% fel. Högre värden på _DOC_ ger större koefficientmatriser och därmed längre körtider, men detta är nödvändigt för att uppnå högre noggrannhet.
+
+När diskretiseringen är klar kan avståndet _Delem_ plottas med
+
+Plot > Miscellaneous > Delem distance to nearest element on surfaces.
+
+**Element Lumping (** **_DOE_ ) -** anger önskat förhållande mellan avstånd och elementlängd. Vid nätuppbyggnaden grupperas alla element som ryms inom dimensionen
+
+#### _Dgrid/DOE_
+
+ihop. _Dgrid_ är avståndet till den närmaste ytan med fältpunktsnät.
+
+Ett värde på 2.0 för _DOE_ är i allmänhet tillräckligt och ger lösningar med ett fel på 10-20%. Om högre noggrannhet krävs bör ett värde på 4.0 för _DOE_ ge 5-10% fel. Använd värdet 8.0 för mindre än 5% fel. Högre värden på _DOE_ ger längre körtider, men detta är nödvändigt för att uppnå högre noggrannhet.
+
+När diskretiseringen är klar kan avståndet _Dgrid_ plottas på nät med
+
+Plot > Miscellaneous > Delem distance to nearest element on grids.
+
+**Grid Lumping (** **_DOG_ ) -** anger önskat förhållande mellan avstånd och elementlängd. Vid nätuppbyggnaden grupperas alla nätpunkter som ryms inom dimensionen
+
+#### _Dgrid/DOG_
+
+ihop. _Dgrid_ är avståndet till den närmaste ytan med fältpunktsnät.
+
+Ett värde på 2.0 för _DOG_ är i allmänhet tillräckligt och ger lösningar med ett fel på 10-20%. Om högre noggrannhet krävs bör ett värde på 4.0 för _DOG_ ge 5-10% fel. Använd värdet 8.0 för mindre än 5% fel. Högre värden på _DOG_ ger längre körtider, men detta är nödvändigt för att uppnå högre noggrannhet.
+
+När diskretiseringen är klar kan avståndet _Dgrid_ plottas på nät med
+
+Plot > Miscellaneous > Delem distance to nearest element on grids.
+
+**Aspect Ratio (** **_DOR_ ) -** anger önskat proportionsförhållande för element. Värdet 5.0 för _DOR_ rekommenderas för alla problem utom när användaren vill att smala element delas upp i mer likformiga former.
+
+Sätter _DON_ =0.5, _DOL=DOC_ =1, _DOE=DOG_ =2 för 10-20% fel. Sätter _DON_ =0.5, _DOL=DOC_ =2, _DOE=DOG_ =4 för 5-10% fel. Sätter _DON_ =1, _DOL=DOC_ =4, _DOE=DOG_ =8 för &lt; 5% fel.
+
+**Comments -** gör det möjligt att ange kommentarer som sparas tillsammans med körningen.
+
+#### Sammanfattning:
+
+- _STOL_ bör sättas lika med 0.1% av det fjärrfältsspänningstillstånd som råder på det aktuella djupet. Använd samma enheter som för fjärrfältets spänningstillstånd (t.ex. MPa eller psi).
+
+- _AL_ bör sättas lika med två gånger den minsta pelar- eller brytningsrumsbredden. Använd samma enheter som för koordinaterna (t.ex. meter eller fot).
+
+- _AG_ bör sättas lika med den minsta dimension som är av intresse. Använd samma enheter som för koordinaterna (t.ex. meter eller fot).
+
+- Element diskretiseras till en sidlängd som är den mindre av _Delem/DON_ och _Dgrid/DOL_, så att den inte kan vara mindre än _AL_ och inte större än den maximala bredden.
+
+- Nät diskretiseras till ett avstånd som bestäms av _Dgrid/DOL_, så att det inte kan vara mindre än _AG_ och inte större än det maximala avståndet.
+
+- Vid matrisuppbyggnaden grupperas alla element som ryms inom dimensionen _Delem/DOC_ ihop.
+
+- Vid nätuppbyggnaden grupperas alla element som ryms inom dimensionen _Dgrid/DOE_ ihop.
+
+- Vid nätuppbyggnaden grupperas alla nätpunkter som ryms inom dimensionen _Dgrid/DOG_ ihop.
+
+#### Anmärkningar:
+
+Mer ingående information om diskretisering och gruppering finns i
+
+- Diskretisering och gruppering.
+
+## 5.3.12.2 Titlar för brytningssteg
+
+Ange en beskrivande titel för varje brytningssteg.
+
+![Figure from page 329](/images/page-329-img-3.png)
+
+## 5.3.12.3 Materialegenskaper
+
+Inställning av materialegenskaper.
+
+Flera olika dialogrutor visas beroende på vald materialtyp: Mohr-Coulomb, Hoek-Brown, Drucker-Prager, Backfill Hyperbolic och None.
+
+Mohr-Coulomb i 3D FF-block kan användas som flytregel för icke-linjärt materialbeteende i Map3D Non-Linear och Map3D Visco-Plastic. Kan också användas som brottkriterium i 3D FF-block eller i värdbergarten i Map3D Fault-Slip.
+
+Hoek-Brown i 3D FF-block kan användas som brottkriterium i 3D FF-block eller i värdbergarten i Map3D Fault-Slip.
+
+Drucker-Prager i 3D FF-block kan användas som brottkriterium i 3D FF-block eller i värdbergarten i Map3D Fault-Slip.
+
+Fault-Gouge i DD-plan kan användas som flytregel i DD-plan i Map3D Fault-Slip, Map3D NonLinear eller Map3D Visco-Plastic.
+
+Equilibrated-Gouge i DD-plan kan användas som flytregel i DD-plan i Map3D Fault-Slip, Map3D Non-Linear eller Map3D Visco-Plastic.
+
+Yielding-Pillar i DD-plan kan användas som flytregel i DD-plan i Map3D Fault-Slip, Map3D NonLinear eller Map3D Visco-Plastic.
+
+Hyperbolic-Backfill i DD-plan kan användas som flytregel i DD-plan i Map3D Fault-Slip, Map3D Non-Linear eller Map3D Visco-Plastic.
+
+Quadratic-Backfill i DD-plan kan användas som flytregel i DD-plan i Map3D Fault-Slip, Map3D Non-Linear eller Map3D Visco-Plastic.
+
+Softened Material i 3D FF-block eller DD-plan kan användas för att mjuka upp ett elastiskt material och simulera att berget flyter samt den resulterande omfördelningen av spänningar.
+
+Stress State anger spänningstillståndet före brytning.
+
+I elastiska analyser används brottkriteriet endast för beräkning av hållfasthetsfaktorer och för isolinjeplottning och påverkar inte analysresultaten.
+
+I icke-linjära analyser (3D FF-block i Map3D Non-Linear, 3D FF-block i Map3D Visco-Plastic och DD-plan i Map3D Fault-Slip) används brottkriteriet som flytregel för att styra flytning och icke-linjära deformationer.
+
+## 5.3.12.4 Map3Di-inställning
+
+Ställer in Map3Di-analysen.
+
+Map3Di gör det möjligt att lägga externa fältlaster ovanpå Map3D-modellen. Mer information om denna funktion finns i Map3Di.
+
+När du markerar en Map3Di-lastfil för användning uppmanas du att söka efter ett filnamn och en plats. Om sökningen lyckas markeras filen.
+
+Map3Di-lastfilen anges i polylinjefilformat. Information om hur du genererar en Map3Di-lastfil finns i Contour Plane Options.
+
+Kommentarsrader måste börja med en asterisk "*" i kolumn 1.
+
+2D-plan lagras som en serie triangulära eller fyrsidiga polylinjer enligt följande:
+
+x1 y1 z1 3 values1 x2 y2 z2 2 values2 x3 y3 z3 2 values3 x4 y4 z4 2 values4 ...
+
+3D-block lagras som en serie tetraedriska eller hexaedriska polylinjer enligt följande:
+
+x1 y1 z1 3 values1 x2 y2 z2 2 values2 x3 y3 z3 2 values3 x4 y4 z4 2 values4 x5 y5 z5 1 values5 x6 y6 z6 1 values6
+
+x7 y7 z7 1 values7
+
+x8 y8 z8 1 values8
+
+där **xi yi zi** anger koordinaterna för varje punkt.
+
+- 3 anger att punkten är början på en ny polylinje.
+
+- 2 anger att punkten ingår i blockets bas.
+
+- 1 anger att punkten ingår i blockets topp. Detta värde används bara för att definiera 3D-blockformer.
+
+Ytterligare polylinjer anges genom att upprepa sekvensen (dvs. börja en ny polylinje med talet **3** ).
+
+Vilken punkt som helst kan upprepas eller hoppas över för att ange triangulära sidor eller tetraedrar.
+
+- valuesi anger fältlastens storlek i mitten eller i varje hörn. Om bara values1 anges (dvs. values2 … lämnas tomma) tillämpas värdet likformigt över hela objektet.
+
+- Om valuesi anges för alla hörn tillämpas fältlasten enligt en polynomfördelning av högre ordning.
+
+För triangulära 2D-ytor används en linjär fördelning
+
+_a_ + _b x_ + _c y_
+
+För 2D-fyrhörningar används följande fördelning
+
+_a_ + _b x_ + _c y_ + _d x y_
+
+För 3D-blockformer används så många termer som möjligt av fördelningen
+
+_a_ + _b x_ + _c y_ + _d z_ + _e x y_ + _f y z_ + _g z x_ + _h x y z_
+
+De faktiska fältlasteffekterna kan anges på flera sätt.
+
+#### 2D-plan
+
+2D-plan definierar en förskjutningsdiskontinuitet med angiven normalförskjutning (konvergens) dn och skjuvförskjutning (ride) ds, så att valuesi kan anges antingen som
+
+dn ds eller dn ds1 ds2
+
+Om bara dn ds anges tillämpas skjuvförskjutningen (ride) parallellt med den största skjuvspänningen i planet för 2D-planet.
+
+Om alla av dn ds1 ds2 anges tillämpas skjuvförskjutningskomponenten (ride) ds1 parallellt med den första sidan (dvs. den sida som definieras av x1 y1 z1 – x2 y2 z2). ds2 tillämpas vinkelrätt mot ds1 i riktning mot den andra sidan (dvs. den sida som definieras av x2 y2 z2 - x3 y3 z3).
+
+Skjuvförskjutning (ride) och normalförskjutning (konvergens) anges i förskjutningsenheter (dvs. samma enheter som geometrin anges i (meter).
+
+Skjuvförskjutningen (ride) och normalförskjutningen (konvergens) kan bestämmas utifrån in situ-mätningar eller laboratoriemätningar av skjuvning, stängning och/eller spricköppning, eller från ett annat numeriskt modelleringsprogram, till exempel en reservoar- eller hydraulisk spricksimulator. De kan också uppskattas ur seismiska övervakningsdata.
+
+#### 3D-block
+
+3D-block definierar en zon med angiven töjning e, antingen som
+
+e1 e2 e3 eller exx eyy ezz exy eyz ezx
+
+Om bara e1 e2 e3 anges tillämpas dessa huvudtöjningar parallellt med huvudspänningarna. Töjningarna används för att bestämma initialspänningen s° med
+
+s1° = [ ( _1-_ n) e1 + n ( e2 + e3 ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] s2° = [ ( _1-_ n) e2 + n ( e3 + e1 ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] s3° = [ ( _1-_ n) e3 + n ( e1 + e2 ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ]
+
+Om alla av exx eyy ezz exy eyz ezx anges tillämpas dessa töjningar som kartesiska komponenter. Töjningarna används för att bestämma initialspänningen s° med
+
+sxx°  = [ ( _1-_ n) exx + n ( eyy + ezz ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] syy° = [ ( _1-_ n) eyy + n ( ezz + exx ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] szz°  = [ ( _1-_ n) ezz + n ( exx + eyy ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] txy° = exy _E_ / ( _1+_ n) tyz° = eyz _E_ / ( _1+_ n) tzx° = ezx _E_ / ( _1+_ n)
+
+Töjningar anges i dimensionslösa töjningsenheter (dvs. 0.001 motsvarar 1000 mikrotöjning).
+
+_E_ och n är elasticitetsmodulen (för bergmassans deformation) respektive tvärkontraktionstalet. Map3D avgör automatiskt inom vilket material hörnet på 3D-blocket ligger och använder motsvarande materialegenskaper.
+
+Töjningarna kan bestämmas utifrån in situ-mätningar eller laboratoriemätningar av temperatur eller vätsketryck, eller från ett annat numeriskt modelleringsprogram, till exempel en kod för termisk analys. De kan också uppskattas ur seismiska övervakningsdata.
+
+De töjningar som ska tillämpas kan bestämmas ur temperaturen via en expansionskoefficient _A_ , där temperaturförändringen eller vätsketrycksförändringen (från bakgrundsvärdet) ger upphov till initialspänningarna
+
+s1° **=** s2° **=** s3° = _A_ D _T_
+
+För vätskeflödesproblem ska expansionskoefficienten _A_ sättas till ett (positivt ett) för mättade medier. För termiska problem ska expansionskoefficienten anges som en negativ storhet enligt
+
+_A_ = a _E /(1-2_ n _)_
+
+där a är den termiska expansionskoefficienten (dvs. längdutvidgningskoefficienten).
+
+#### Anmärkningar
+
+Denna funktion måste ställas in innan Map3D BEM-analysen utförs
+
+Analysis > BEM Analysis.
+
+CAD > Properties > Map3Di Setup > View gör det möjligt att visa Map3Di-data.
+
+## 5.3.12.5 Modellinformation
+
+Visar den aktuella summeringen för följande modellparametrar:
+
+- antal ytor som används för att definiera geometrin,
+
+- antal koordinater som används för att definiera ytorna,
+
+- antal brytningssteg.
+
+Följande parametrar visas först när diskretiseringsanalysen (Analysis > Discretization) är klar:
+
+- antal randelement,
+
+- antal randnoder (används endast för högre ordningens element (Analysis > Options > Linear),
+
+- antal fältpunkter på användardefinierade nät.
+

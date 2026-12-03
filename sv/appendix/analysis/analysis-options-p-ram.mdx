@@ -1,0 +1,45 @@
+---
+title: "Analys > Alternativ > P-ram"
+---
+
+Lagrar en del av koefficientmatrisen i fysiskt RAM under Map3D BEM-analysen.
+
+Om datorn har mycket RAM installerat kan det här alternativet förkorta körtiden avsevärt, eftersom data kan hämtas mycket snabbare från RAM än från disk. Även om 32-bitars Windows endast tillåter varje process att adressera 2 GB kan användare med stora mängder RAM i datorn nå det fysiska RAM-minnet med hjälp av AWE (Address Windowing Extensions). AWE ger åtkomst till allt tillgängligt RAM i datorn. De flesta system kan hantera 4 GB RAM. Vissa kan hantera mer än 64 GB. Olika versioner av Windows ger olika nivåer av AWE-stöd, från 1 GB upp till 512 GB. AWE-stöd finns i följande versioner av Windows:
+
+- Windows 10 Professional och Server (högst 4 GB).
+
+- Windows NT 4.0, Windows 2000 Professional och Server (högst 4 GB).
+
+- Windows 2000 Advanced Server (högst 8 GB).
+
+- Windows 2000 Datacenter Server (högst 32 GB).
+
+- Windows XP Professional och Windows Server 2003 (högst 4 GB).
+
+- Windows Server 2003 Enterprise Edition (högst 32 GB).
+
+- Windows Server 2003 Datacenter Edition (högst 64 GB).
+
+- Windows 7 och 8.
+
+- Windows 10 och 11 Pro (hemversionen stöder inte detta).
+
+AWE kräver behörigheten "SE_LOCK_MEMORY". Aktivera AWE genom att följa dessa steg:
+
+Control Panel > Administrative Tools > Local Security Policies
+
+Ange sedan
+
+Local Policies > User Rights Assignment > Lock Pages in Memory > Add User or Group > Everyone
+
+Du måste starta om datorn för att inställningen ska börja gälla.
+
+Anmärkningar:
+
+Den här funktionen måste vara markerad innan Map3D BEM-analysen genomförs.
+
+#### Analysis > BEM Analysis.
+
+Allokera endast så mycket RAM som du vill att Map3D ska använda, och se till att tillräckligt med minne lämnas åt övriga program som du tänker köra.
+
+Ange aldrig ett högre värde för den här parametern än det tillgängliga RAM-minnet, eftersom det leder till överdriven växling (paging) i operativsystemet, vilket avsevärt saktar ned analysen.

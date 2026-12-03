@@ -1,0 +1,21 @@
+---
+title: "Bygga modeller av block"
+---
+
+![Figure from page 45](/images/page-45-img-6.png)
+
+För många problem är den exakta formen på utbrytningsytorna inte viktig, eftersom man söker en mer övergripande bedömning av stabiliteten, till exempel av pelar-, stödzons- eller hängväggsförhållanden. Eftersom det är mycket tidsödande att beskriva läget och sammanbindningarna för varje yta kan modeller i Map3D även byggas upp av tredimensionella byggblock.
+
+CAD > Build > Block
+
+CAD > Build > DD Loop CAD > Build > FF Loop
+
+#### CAD > Build > Tunnel
+
+Dessa block används för att bygga tredimensionella utbrytningar, zoner med alternativt material och återfyllda zoner. De definieras av en ovansida och en undersida, var och en med 4 hörn. Hörnen kan anges antingen medurs eller moturs, förutsatt att ovansidan och undersidan ligger i linje med varandra (dvs. hörn 5 måste ligga mittemot hörn 1, hörn 2 mittemot hörn 6 osv.). Sidorna behöver varken vara parallella eller plana, och vilket hörn som helst kan upprepas för att definiera tresidiga former och kilar.
+
+Blocken kan staplas ihop för att skapa komplexa utbrytningsformer eller malmzonsgränser. De länkas samman antingen genom att dela gemensamma hörn eller genom att de skär varandra. Sidor som är gemensamma för fler än ett block eller som tränger igenom andra block skärs automatiskt bort och raderas. Volymen inom blockstrukturen definierar en utbrytning, malmzon, flytzon, återfyllda zoner osv.
+
+![Figure from page 46](/images/page-46-img-2.png)
+
+För att illustrera detta kan du betrakta en enkel utlastningspunktskonfiguration som byggts upp av 4 block. Block 1 representerar utlastningsorten, block 2 representerar tvärorten, block 3 representerar utlastningspunkten och block 4 representerar brytningsrummet. Förbehandlaren i Map3D identifierar sammanbindningarna mellan blocken, skär av dem och tar bort de ytor som är gemensamma för angränsande block.

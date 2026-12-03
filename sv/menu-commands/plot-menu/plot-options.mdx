@@ -1,0 +1,131 @@
+---
+title: "Plot Options"
+---
+
+Ställer in alternativ för isolinjeplottar.
+
+Rutinen kan startas antingen genom att klicka på knappen eller genom att högerklicka på valfri isolinje.
+
+![Figure from page 318](/images/page-318-img-25.png)
+
+Verktygsfältet kan ändras till vertikal orientering genom att du drar det mot huvudfönstrets högra eller vänstra kant.
+
+Det kan ändras tillbaka till horisontell orientering genom att du drar det mot huvudfönstrets övre eller nedre kant.
+
+![Figure from page 321](/images/page-321-img-1.png)
+
+#### Trajectory-Label Options:
+
+- 3D Fixed Length – visar 3D-orienteringsindikatorer med fast längd.
+
+Indikatorn är uppbyggd som en 3D-vektor med en pilspets i ändpunkten som pekar bort från dig (det vill säga in i bilden). Det gör att du kan avgöra om vektorn stupar bort från dig eller mot dig. Vektorer som syns som punkter pekar rakt in i eller ut från bilden.
+
+Om du vrider vyn så att du tittar längs kanten av ett rutnät ser du vektorerna sticka ut åt båda hållen från isolinjeplanet.
+
+Vektorernas längd ställs in med parametern TLength:.
+
+Vektorernas täthet ställs in med parametern TSpacing:.
+
+- 3D Scaled Length – visar 3D-orienteringsindikatorer med skalad längd.
+
+Indikatorn är uppbyggd enligt beskrivningen ovan.
+
+Vektorernas längd skalas efter spänningens storlek, så att vektorn ritas med längden noll om storleken är lika med isolinjeintervallets minvärde. Om storleken är lika med isolinjeintervallets maxvärde ritas vektorn med den längd som anges med parametern TLength:.
+
+- 2D Fixed Length – visar 2D-orienteringsindikatorer med fast längd.
+
+Indikatorn är uppbyggd som en 2D-projektion av den verkliga 3D-vektorn i rutnätets plan.
+
+Vektorernas längd ställs in med parametern TLength:.
+
+Vektorernas täthet ställs in med parametern TSpacing:.
+
+- 2D Scaled Length – visar 2D-orienteringsindikatorer med skalad längd.
+
+Indikatorn är uppbyggd enligt beskrivningen ovan.
+
+Indikatorn är uppbyggd som en 2D-projektion av den verkliga 3D-vektorn i rutnätets plan.
+
+Vektorernas längd skalas efter spänningens storlek, så att vektorn ritas med längden noll om storleken är lika med isolinjeintervallets minvärde. Om storleken är lika med isolinjeintervallets maxvärde ritas vektorn med den längd som anges med parametern TLength:.
+
+- Contour Numbers – visar isolinjenummer på isolinjerna. Numret motsvarar isolinjens storlek i varje punkt.
+
+- Point Numbers – visar punktnummer på isolinjerna. Numret motsvarar varje punkts postnummer.
+
+- Coordinate Numbers – visar koordinatnummer på isolinjerna. Numret motsvarar varje punkts x-, y- och z-koordinater.
+
+- UB Number – visar på isolinjerna numret (1, 2 eller 3) på den ubikvitära sprickuppsättning som har den största överskottsskjuvspänningen. Se Ubiquitous Parameters
+
+- MStep Max Yield – visar det steg där den största överskottsspänningen uppträder. Se Accumulated Damage
+
+- MStep 1st Yield – visar det steg där den första plasticeringen uppträder. Se Accumulated Damage
+
+- Large Numbers – visar siffror i stor eller liten storlek.
+
+- Length – anger längden på de orienteringsindikatorer som ritas. Om du ställer in parametern för lågt blir trajektorievektorerna för små för att synas. Om du ställer in parametern för högt överlappar trajektorievektorerna varandra och ger en förvirrande bild.
+
+- Spacing – anger avståndet mellan intilliggande orienteringsindikatorer eller nummer. Om du ställer in parametern på noll ritas trajektorierna i alla rutnätspunkter. För finkorniga diskretiserade rutnät kan trajektorievektorerna bli för täta och svåra att urskilja. Större värden på parametern ger färre ritade trajektoriesymboler.
+
+- Colour – anger den färg som trajektorierna ritas med.
+
+#### Contour Options:
+
+- Contour Lines – ritar linjer mellan isolinjefärgerna. Linjerna hjälper till att framhäva gränsen mellan olika isolinjeintervall och är särskilt användbara vid svartvita presentationer.
+
+- Opaque – ritar isolinjerna med täckande färger. Om både detta alternativ och alternativet translucent är avmarkerade ritas endast isolinjer (det vill säga inga färgade isolinjeytor).
+
+- Translucent - ritar isolinjerna med genomskinliga färger. Om både detta alternativ och alternativet opaque är avmarkerade ritas endast isolinjer (det vill säga inga färgade isolinjeytor).
+
+#### Display Options:
+
+- Blank – när alternativet är markerat blankas isolinjerna där rutnätsplanet passerar genom utbrytningsblock. Det är användbart för att identifiera utbrytningarnas utsträckning när delar av modellen har dolts. Det är också användbart när 2D-sektioner skapas, eftersom utbrytningarnas läge då syns tydligt.
+
+Blank Colour: - anger den färg som används vid blankning.
+
+Grid Lines – isolinjerna ritas med linjer med jämna rutnätsintervall. Önskat intervall ställs in med parametern Spacing:.
+
+Outlines – konturlinjer ritas runt rutnätets kanter. Om du använder flera rutnät kanske du inte vill se dessa linjer.
+
+Discretization – rutnätets diskretisering läggs ovanpå isolinjerna.
+
+Min Contour – när alternativet är avmarkerat ritas inte isolinjer som ligger under isolinjeintervallets minvärde. Det är användbart för att visa isolinjer där endast den övre delen av intervallet är viktig.
+
+När du till exempel visar icke-linjära töjningskomponenter eller överskottsspänningar är det ofta användbart att endast låta de delar av isolinjerna som är skilda från noll synas.
+
+Om den önskade parametern har ett negativt värde byter du helt enkelt plats på isolinjeintervallets största och minsta värde eller plottar parameterns absolutvärde.
+
+Max Contour – när alternativet är avmarkerat ritas inte isolinjer som ligger över isolinjeintervallets maxvärde.
+
+- Tension Cutoff Symbol – när alternativet är markerat ritas en särskild dragsymbol överallt där spänningstillståndet ligger under den angivna draggränsen. Alternativet används endast för plottar av hållfasthetsfaktor.
+
+- Smooth Contours – om du inte har markerat alternativet för linjär analys beräknas resultaten endast i mitten av varje randelement, och isolinjeplottar av ytvärden ser mycket rutiga ut. Alternativet jämnar ut isolinjerna för att underlätta tolkningen.
+
+Om du har markerat alternativet för linjär analys beräknas resultaten i elementens hörn. Eftersom ingen utjämning behövs ignoreras alternativet.
+
+Alternativet påverkar inte rutnätsplottar.
+
+Fault contours – Isolinjer ritas på förkastningsytor. Dessa är DD-ytor med materialtypen fault-gouge.
+
+Excavation contours – Isolinjer ritas på utbrytningsytor. Dessa är FF- eller DD-ytor med materialtyp 0.
+
+Scalled Contours – visar isolinjerna som en topografisk yta.
+
+Höjden vinkelrätt mot planet skalas efter spänningens storlek, så att höjden ritas med längden noll om storleken är lika med isolinjeintervallets minvärde. Om storleken är lika med isolinjeintervallets maxvärde ritas vektorn med den längd som anges med parametern CRadius:.
+
+För linjerutnät skalas rörets radie.
+
+UB disks – växlar visning av plan isolinjeplott eller skivor som representerar UB-planets orientering. Se UB-Plane Parameters för mer information.
+
+Hex contours – i den visko-plastiska versionen av Map3D aktiverar detta visning av värden som beräknats i interna nodpunkter.
+
+Horizontal Legend - orienterar isolinjeintervallens teckenförklaring horisontellt.
+
+Vertical Banner - orienterar isolinjeintervallens teckenförklaring vertikalt.
+
+GSpacing: - anger rutnätsintervallet.
+
+CRadius - anger radien för isolinjer på linjerutnät.
+
+#### Miscellaneous:
+
+Apply – genererar isolinjeplotten på nytt.

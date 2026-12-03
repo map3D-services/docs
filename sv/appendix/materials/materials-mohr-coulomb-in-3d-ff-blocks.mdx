@@ -1,0 +1,169 @@
+---
+title: "Material > Mohr-Coulomb in 3D FF Blocks"
+---
+
+Mohr-Coulomb-material kan användas för att beskriva icke-linjär respons i 3D FF-block i Map3D NonLinear. Det kan också användas som brottkriterium för elastiska analyser i Map3D Fault-Slip.
+
+![Figure from page 542](/images/page-542-img-4.png)
+
+Material Name - anger ett beskrivande namn för materialet.
+
+Material # - anger materialnumret.
+
+- Material #1 är reserverat för värdmaterialet.
+
+- Övriga materialnummer används för att definiera alternativa materialzoner, till exempel malm, förkastningslera, återfyllning, uppmjukade material etc.
+
+Material Type - anger materialtypen (Mohr-Coulomb, Hoek-Brown, Drucker-Prager, Fault-Gouge, Equilibrated-Gouge, Yielding-Pillar, Hyperbolic-Backfill, Quadratic-Backfill, Softened-Material eller ingen).
+
+- Mohr-Coulomb - definierar brottenveloppen som en rät linje.
+
+- För 3D FF-block definierar Mohr-Coulomb-kriteriet hållfastheten som en funktion av huvudspänningarna enligt följande:
+
+#### Mohr-Coulomb i 3D FF-block
+
+![Figure from page 543](/images/page-543-img-2.png)
+
+- Tension cutoff och _UCS_ - anges i spänningsenheter (MPa eller psi).
+
+- Friktionsvinkel och dilatationsvinkel anges i grader.
+
+- Kohesionen hänger samman med _UCS_ och friktionsvinkeln genom sambandet _UCS_ =2 _Coh_ tan(45+j/2). Om kohesionen anges bestäms _UCS_ utifrån detta samband.
+
+- Toppvärdena för dessa parametrar används fram till brott. Efter plasticering används restvärdena för att ge en töjningsmjuknande respons.
+
+- Restvärden ignoreras i elastiska analyser.
+
+Young's Modulus och Poisson's Ratio - anger elasticitetsmodulen (bergmassans skala - deformationsmodul) i spänningsenheter (MPa eller psi).
+
+- Toppvärdena för dessa parametrar används fram till brott.
+
+- Efter plasticering används restvärdena. Restvärden ignoreras i elastiska analyser.
+
+Standard Deviation - anger standardavvikelsen i spänningsenheter (MPa eller psi).
+
+- Denna parameter beskriver osäkerheten i hållfasthetsparametrarna.
+
+- Parametern används endast för att plotta sannolikheten för skjuvbrott Plot > Strength Factors > Rockmass Probability N-distribution.
+
+Viscous Modulus ( _Gn_ och _Gs_ ) - Dessa parametrar används endast i icke-linjära analyser (3D FF-block i Map3D Non-Linear och DD-plan i Map3D Fault-Slip). För 3D FF-block används endast _Gs_.
+
+- Den viskösa modulen beskriver krypningsresponsen, där krypmotståndet bestäms som krypkoefficienten _C_ multiplicerad med den plastiska töjningshastigheten. Observera att användaren måste välja både krypkoefficienten _C_ och tidsstegets storlek D _t_ och sedan ange kvoten mellan dessa som viskös modul _G_.
+
+- Ange den viskösa modulen i spänningsenheter (MPa eller psi).
+
+Expansion Coefficient och Conductivity används endast i Map3D Thermal-Fluid Flow.
+
+- Map3D Thermal-Fluid Flow kan användas för att samtidigt lösa stationärt värme-/fluidflöde kopplat till spänningsanalysen.
+
+Elastic only - när detta alternativ är markerat reagerar materialet endast elastiskt, dvs. hållfasthetsparametrarna används inte.
+
+- Detta kan användas för att definiera zoner med olika elastiska egenskaper och/eller initiala spänningstillstånd. Det kan till exempel gälla styva gångar, mjuka malmzoner, återfyllning eller förstärkningselement.
+
+Elasto-Plastic - när detta alternativ är markerat reagerar materialet elasto-visko-plastiskt, dvs. hållfasthetsparametrarna används som flytregel.
+
+- Detta kan användas för att definiera zoner med både olika elastiska egenskaper och olika hållfasthetsparametrar.
+
+- Observera att i Map3D Fault-Slip får endast DD-element (dvs. förkastningslera) reagera icke-linjärt.
+
+- I Map3D Non-Linear kan även den tredimensionella bergmassan plasticeras.
+
+Inactive - när detta alternativ är markerat används materialet inte i spänningsanalysen och påverkar därmed inte de beräknade spänningarna, töjningarna eller förskjutningarna.
+
+- Detta kan användas för att definiera zoner med olika hållfasthetsparametrar som används vid framtagning av isolinjer för hållfasthetsfaktorer.
+
+User Defined - gör det möjligt att ange användardefinierade parametrar som används vid framtagning av isolinjer.
+
+- Olika parametrar definieras för varje materialnummer.
+
+   - Plot > Stress > User
+
+- Dessa parametrar används med
+
+- Detta kan användas för att definiera zoner med olika hållfasthetsparametrar som används vid framtagning av isolinjer för hållfasthetsfaktorer.
+
+Dump to File - gör det möjligt att exportera alla materialegenskaper till en fil som kan visas i Anteckningar (Notepad) eller Excel.
+
+Copy from material - gör det möjligt att kopiera materialegenskaperna från ett materialnummer till ett annat. Alla egenskaper, inklusive spänningstillståndet, kopieras.
+
+Stress State - anger materialets initiala spänningstillstånd (fjärrfält).
+
+- De flesta material placeras i block med samma spänningstillstånd (fjärrfält).
+
+- Material som stöttor eller återfyllning placeras med initiala spänningar nära noll.
+
+I elastisk analys används huvudspänningarna normalt tillsammans med hållfasthetskriteriet Mohr-Coulomb eller Hoek-Brown för att uppskatta omfattningen av skador orsakade av överbelastning. Man kan förvänta sig att större överskottsspänning i en elastisk analys i allmänhet motsvarar större plastisk töjning i en icke-linjär analys. Eftersom ingen av parametrarna är orienteringskänslig är detta kriterium representativt för stabiliteten hos homogen bergmassa.
+
+#### Mohr-Coulomb i 3D FF-block
+
+![Figure from page 544](/images/page-544-img-21.png)
+
+Överbelastning kan presenteras på flera sätt, bland annat:
+
+Plot > Strength Factors > dS1 - Excess Stress
+
+Plot > Strength Factors > dTmax - Excess Stress
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factor > SF-B - Strength/Stress
+
+Plot > Strength Factors > SF-C - Strength/Stress
+
+Vid icke-linjär analys kan spänningarna däremot aldrig överstiga hållfastheten om inte någon krypning används (i det senare fallet kan viskös krypning tillåta spänningstillstånd över brottkriteriet, vilket indikerar avsaknad av statisk jämvikt). Vid icke-linjär analys beaktar man därför normalt direkt den plastiska töjningen eller den plastiska töjningshastigheten som modellen förutsäger som en indikator på skada.
+
+I 3D FF-block bestäms de elastiska töjningarna utifrån spänningarna med
+
+sxx   = sxxf  + [ (1-n) exxelastic + n ( eyyelastic + ezzelastic ) ] _E_ / [ (1+n) (1-2n) ] syy  = syyf + [ (1-n) eyyelastic + n ( ezzelastic + exxelastic  ) ] _E_ / [ (1+n) (1-2n) ] szz   = szzf  + [ (1-n) ezzelastic  + n ( exxelastic + eyyelastic ) ] _E_ / [ (1+n) (1-2n) ] txy  = txyf +  exyelastic _E_ / (1+n) tyz  = tyzf  +  eyzelastic _E_ / (1+n) txz  = txzf  +  exzelastic _E_ / (1+n)
+
+där _E_ och n står för elasticitetsmodulen (bergmassans skala - deformationsmodul) respektive tvärkontraktionstalet, och sf och tf står för det initiala spänningstillståndet (före brytning)
+
+I Map3D Non-Linear kan den plastiska töjningen, om spänningen överstiger hållfastheten, bestämmas genom att spänningen begränsas
+
+där
+
+s1 - s1° - _C_ De1plastic /D _t_ = _UCS_ + _q_ ( s3 - s3° - _C_ De3plastic /D _t_ ) s1°  = [ (1-n) e1plastic + n ( e2plastic + e3plastic ) ] _E_ / [ (1+n) (1-2n) ] s2°  = [ (1-n) e2plastic + n ( e3plastic + e1plastic ) ] _E_ / [ (1+n) (1-2n) ] s3°  = [ (1-n) e3plastic + n ( e1plastic + e2plastic ) ] _E_ / [ (1+n) (1-2n) ]
+
+Den ackumulerade plastiska töjningen eplastic bestäms som summan av de plastiska krypinkrementen Deplastic för alla krypsteg.
+
+Om spänningen understiger dragbrottsgränsen kan den plastiska töjningen bestämmas genom att spänningen begränsas
+
+s3 - s3° - _C_ De3plastic /D _t_ = _To_
+
+Den plastiska volymtöjningen kan också ha en dilatationskomponent
+
+evolume = ( e1plastic + e2plastic + e3plastic ) = tan( _dilation angle_ ) e1plastic
+
+Den totala töjningen är lika med summan av den elastiska och den plastiska delen.
+
+Krypresponsen simuleras med en linjär (Bingham) krypmodell.
+
+![Figure from page 546](/images/page-546-img-1.png)
+
+Vid varje krypsteg beräknas spänningstillståndet i alla plasticerande element (element där spänningen överstiger hållfastheten) som hållfastheten plus krypmotståndet
+
+s = _Strength_ + _C_ Deplastic /D _t_
+
+_C_ = _G_ D _t_
+
+där krypmotståndet bestäms som krypkoefficienten _C_ multiplicerad med den plastiska töjningshastigheten. Observera att användaren måste välja både krypkoefficienten _C_ och tidsstegets storlek D _t_ och sedan ange kvoten mellan dessa som viskös modul _G_. Krypmotståndet kan användas enbart som en teknik för att dämpa de icke-linjära deformationerna eller för verklig tidsberoende krypsimulering
+
+#### Analysis > Options > Creep
+
+Töjningarna kan presenteras på flera sätt, bland annat:
+
+Plot > Strain > Value > Elastic
+
+Plot > Strain > Value > Plastic Plot > Strain > Value > Total
+
+Plot > Strain > E1 - Major principal strain Plot > Strain > E2 - Intermediate principal strain
+
+Plot > Strain > E3 - Minor principal strain
+
+Plot > Strain > Emax - Maximum shear strain
+
+Plot > Strain > Evolume - Volumetric shear strain
+
+Relaterade ämnen:
+
+Hoek-Brown in 3D FF Blocks
+
+Drucker-Prager in 3D FF Blocks

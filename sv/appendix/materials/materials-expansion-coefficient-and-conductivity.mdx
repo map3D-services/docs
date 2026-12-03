@@ -1,0 +1,35 @@
+---
+title: "Material > Expansion Coefficient and Conductivity"
+---
+
+Map3D Thermal-Fluid Flow kan användas för att samtidigt lösa stationärt värme-/vätskeflöde kopplat till spänningsanalysen. Programmet är uppbyggt så att användaren bara behöver ange randvillkoren för temperatur/tryckhöjd, varefter det kopplade problemet med termiskt flöde/vätskeflöde och spänning löses samtidigt. Funktionen är användbar för simulering av uppvärmnings- eller avkylningseffekter samt av dränerat eller odränerat beteende hos jordar.
+
+Det stationära termiska flödes-/vätskeflödesproblemet löses enligt Laplaces ekvation i tre dimensioner. Detta är direkt kopplat till spänningsanalysen via en expansionskoefficient A, där temperaturförändringen eller vätsketrycksförändringen (från bakgrundsvärdet) ger upphov till initialspänningarna
+
+s° = _A_ D _T_
+
+Spänningarna kan presenteras antingen utan eller med initialspänningarna s°.
+
+Plot > Stress > Value > Seff Effective Stress
+
+Plot > Stress > Value > Stotal Total Stress
+
+För vätskeflödesproblem ska expansionskoefficienten sättas till ett (positivt ett) för mättade medier
+
+_A_ = 1
+
+För termiska problem ska expansionskoefficienten anges som en negativ storhet enligt
+
+_A_ = -a _E_ /(1-2n)
+
+där a, _E_ och n är den termiska expansionskoefficienten (dvs. längdutvidgningskoefficienten), elasticitetsmodulen (bergmassans deformationsmodul) och tvärkontraktionstalet.
+
+Det är också nödvändigt att ange ledningsförmågan _C_ . Denna parameter relaterar gradienten till flödet _q_ x så att
+
+_q_ x = - _C_ ¶ _T_ /¶ _x_
+
+De rekommenderade enheterna för _C_ är J/(m s 8C).
+
+De olika flödesparametrarna kan plottas med hjälp av
+
+Plot > Flow

@@ -1,0 +1,107 @@
+---
+title: "Fil > DXF Model File Format"
+---
+
+DXF-formatet är en utbytesfil för AutoCAD-ritningar med filändelsen ".DXF".
+
+Formatet är användbart för att utbyta modelldata med annan CAD-programvara.
+
+#### Tredimensionella AutoCAD-objekt av blocktyp
+
+Det mest tillförlitliga sättet att generera data som är kompatibla med Map3D är att använda tredimensionella AutoCAD-objekt. Denna typ av objekt genererar block som är uppbyggda på samma sätt som Map3D:s tredimensionella FF-block och därför kan föras direkt vidare till Map3D. Slutenhet hos alla ytor är garanterad när detta kommando används, eftersom varje tredimensionellt objekt definierar ett slutet block. Det finns många sätt att skapa sådana objekt i AutoCAD, vilka beskrivs nedan.
+
+#### 3DMESH
+
+![Figure from page 527](/images/page-527-img-13.png)
+
+Den rekommenderade metoden för att definiera tredimensionella AutoCAD-objekt är att använda kommandot 3DMESH, med AutoCAD THICKNESS och WIDTH satta till noll. Dessa 3DMESH-objekt kan anges med valfria värden på M och N. Om N sätts till 3 eller 4 läses dessa objekt in i Map3D som block. Detta är den mest generella metoden, men också den mest komplicerade att ange eftersom både golvets och takets utformning i orten måste definieras längs hela dess längd.
+
+#### PLINE, POLYLINE eller ELLIPSE med WIDTH och THICKNESS
+
+![Figure from page 528](/images/page-528-img-1.png)
+
+Den enklaste tekniken för att skapa en ort eller ett brytningsrum med regelbunden rektangulär tvärsektion och jämn höjd är att använda AutoCAD-kommandot PLINE. Man definierar helt enkelt ett AutoCAD UCS (användarkoordinatsystem) för orten och definierar sedan ortens mittlinje på golvnivå med AutoCAD-kommandot PLINE. Ortens bredd anges därefter med AutoCAD-kommandot PEDIT. Antingen kan en konstant bredd eller en bredd som ändras vid varje hörnpunkt anges. Ortens AutoCAD COLOUR (Map3D-blocknummer) och AutoCAD THICKNESS (ortens höjd) anges med AutoCAD-kommandot CHANGE PROPERTIES. Kommandona POLYLINE och ELLIPSE i AutoCAD kan också användas för att skapa orter med angivna AutoCAD WIDTH och THICKNESS.
+
+#### PLINE, POLYLINE eller SOLID med enbart THICKNESS
+
+![Figure from page 528](/images/page-528-img-4.png)
+
+En annan enkel metod för att definiera orter eller brytningsrum med rektangulär tvärsektion är att använda något av AutoCAD-kommandona PLINE, POLYLINE eller SOLID med en angiven AutoCAD THICKNESS (ortens höjd) och AutoCAD WIDTH satt till noll (se figur 32). Även om denna metod är mer generell än PLINE är den också mer komplicerad att ange, eftersom ortens planlösning måste definieras längs hela dess längd. Om något av kommandona PLINE eller POLYLINE används måste man bilda en sluten slinga med antingen 3 eller 4 linjesegment.
+
+#### Andra tredimensionella AutoCAD-objekt
+
+AutoCAD tillhandahåller rutiner för att generera flera tredimensionella objekt, bland annat sfärer, torusar, rätblock, koner med mera. Alla dessa kan användas vid behov. Användaren ansvarar för att stänga de öppna ändarna på former som halvklot och koner.
+
+#### Tvådimensionella AutoCAD-objekt av plåttyp
+
+Map3D-kompatibla data kan också anges med tvådimensionella AutoCAD-objekt. Denna teknik är inte lika tillförlitlig som metoderna ovan eftersom slutenhet hos alla ytor inte längre är garanterad. Användaren måste definiera utbrytningar med en serie ytplattor (alla tilldelade samma AutoCAD-färgnummer), som måste ansluta till varandra längs kanterna och helt omsluta utbrytningen med ett sammanhängande ythölje. Dessa ytor är uppbyggda på samma sätt som Map3D:s ytplattor. Slutenhet hos alla ytor är inte garanterad med denna metod eftersom användaren kan utelämna en ytdel och därmed skapa ett hål i utbrytningens yta. Användaren måste noga placera alla plattor så att alla ytor sluter sig perfekt.
+
+#### LINE, PLINE, 3DPOLY, POLYLINE och ELLIPSE - enbart THICKNESS
+
+![Figure from page 529](/images/page-529-img-3.png)
+
+Dessa objekt kan användas för att definiera tvådimensionella plattor. Man definierar helt enkelt ett AutoCAD UCS (användarkoordinatsystem) för plattan och definierar sedan plattans kant med något av AutoCAD-kommandona LINE, PLINE, 3DPOLY, POLYLINE eller ELLIPSE. AutoCAD COLOUR (Map3D-blocknummer) och AutoCAD THICKNESS (plattans bredd) anges med AutoCAD-kommandot CHANGE PROPERTIES. AutoCAD WIDTH måste sättas till noll.
+
+#### LINE, PLINE, 3DPOLY, POLYLINE och ELLIPSE med enbart WIDTH
+
+![Figure from page 529](/images/page-529-img-6.png)
+
+Med dessa objekt definierar man plattans mittlinje med något av AutoCAD-kommandona LINE, PLINE, 3DPOLY, POLYLINE eller ELLIPSE. Bredden anges därefter med AutoCAD-kommandot PEDIT. Antingen kan en konstant bredd eller en bredd som ändras vid varje hörnpunkt anges. AutoCAD THICKNESS måste sättas till noll.
+
+#### 3DFACE, POLYLINE eller LWPOLYLINE
+
+![Figure from page 529](/images/page-529-img-9.png)
+
+Tvådimensionella ytor kan också skapas med AutoCAD-kommandot 3DFACE. Denna metod är mer generell, men eftersom alla hörn i AutoCAD 3DFACE måste anges är den också mer komplicerad.
+
+#### 3DMESH
+
+![Figure from page 530](/images/page-530-img-4.png)
+
+Komplexa tvådimensionella ytor kan skapas med typer av 3DMESH med N större än 4 (t.ex. Rulesurf, Tabsurf, Revsurf med flera). För dessa former skapar DXF-konverteringsrutinen en serie 3DFACE för att beskriva utbrytningens yta. Dessa ytor är uppbyggda på samma sätt som Map3D:s ytplattor. Ytslutenhet är ganska lätt att säkerställa i dessa fall tack vare konstruktionens regelbundna natur.
+
+#### AutoCAD-objekt som inte stöds
+
+Det finns ett antal AutoCAD-objekt som inte stöds, vilket innebär att Map3D inte har utformats för att återskapa dessa så som de ser ut i AutoCAD. Dessa objekt omfattar CIRCLE, ARC och DOUGHNUT. Dessa objekt kan komma att stödjas i framtida uppdateringar av Map3D. Observera att de flesta former kan skapas på annat sätt med AutoCAD-kommandot ELLIPSE eller kommandot 3DMESH.
+
+#### AutoCAD DXF EXTENDED ENTITY DATA
+
+DXF EXTENDED ENTITY DATA (EED) är en del av DXF-specifikationen. Med EED kan du märka varje DXF ENTITY med egna dataattribut. Nedan följer en lista över de EED som stöds av Map3D.
+
+De flesta CAD-system gör det möjligt att lägga till dessa EED i din DXF. Deswik kallar dem till exempel "attribut", och från Deswik kan du därför nu skapa Map3D-geometrier, inklusive angivande av Map3D-blocknamn, färger och brytningssekvens:
+
+- Exportera varje block med DXF-POLYLINE/POLYFACEMESH - detta är Deswiks standard.
+
+- Det rekommenderas att du inte använder DXF-3DFACE.
+
+- I Deswik exporteras attribut till DXF som AutoCAD Extended Entity Data.
+
+- Attributnamnen (attributnamnen är inte skiftlägeskänsliga) definieras enligt följande: `o` MAP3D_BLOCKNAME - blockets namn (standard är tomt).
+
+   - MAP3D_BLOCKCOLOR eller MAP3D_BLOCKCOLOUR - Map3D-färgnummer (standard är det färgnummer som definierats i Deswik).
+
+   - MAP3D_BLOCKTYPE - 1 för FF, 2 för DD, 98 för inaktivt FF, 99 för inaktivt DD, 0 för rutnätsplan (standard är 1 för FF).
+
+   - MAP3D_MSTEP# - # är numret på brytningssteget (standard är att brytas vid steg 1).
+
+   - Ø Om du till exempel vill bryta vid brytningssteg 2 skapar du ett attribut med namnet MAP3D_MSTEP2 och anger sedan 0 (utbrytning) som attributvärde.
+
+   - Ø Om du till exempel vill återfylla vid brytningssteg 3 skapar du ett attribut med namnet MAP3D_MSTEP3 och anger sedan 4 (där värdet är det materialnummer som representerar återfyllningen) som attributvärde.
+
+   - MAP3D_BLOCKNUMBER - unikt blockidentifieringsnummer (standard är ett separat unikt nummer för varje DXF-POLYLINE/POLYFACEMESH eller varje DXF-3DFACE).
+
+- Attributnamnen är inte skiftlägeskänsliga.
+
+- Alla attribut kan definieras som strängar (gruppkod 1000), heltal (gruppkod 1070 eller 1071) eller reella tal (gruppkod 1040).
+
+- Alla attribut är valfria - standardvärden anges enligt ovan.
+
+- Observera att om inga attribut som definierats av Map3D anges läses DXF in utan problem, förutsatt att du använder DXF-POLYLINE/POLYFACEMESH.
+
+- Map3D antar helt enkelt att varje DXF-POLYLINE/POLYFACEMESH är ett separat block.
+
+- Om du använder flera DXF-3DFACE kan Map3D ha svårt att gruppera dessa i block.
+
+- Problem med detta uppstår endast där angränsande block delar hörn och har samma namn.
+
+- MAP3D_BLOCKNUMBER kan användas för att identifiera vilka DXF-3DFACE som tillhör separata block.

@@ -1,0 +1,201 @@
+---
+title: "Material > Quadratic-Backfill in DD Planes"
+---
+
+Materialet Quadratic-Backfill kan användas för att beskriva icke-linjär respons i DD-plan i Map3D Fault-Slip, Map3D Non-Linear och Map3D Visco-Plastic.
+
+![Figure from page 578](/images/page-578-img-6.png)
+
+Material Name - anger ett beskrivande namn för materialet.
+
+Material # - anger materialnumret.
+
+- Material nr 1 är reserverat för värdmaterialet.
+
+- Övriga materialnummer används för att definiera alternativa materialzoner som malm, förkastningslera, återfyllning osv.
+
+Material Type - anger materialtypen (Mohr-Coulomb, Hoek-Brown, Drucker-Prager, Fault-Gouge, Hyperbolic-Backfill, Quadratic-Backfill, Equilibrated-Gouge, Yielding-Pillar eller ingen).
+
+- Quadratic-Backfill - definierar brottkurvan som en rät linje på samma sätt som Mohr-Coulomb i DD-plan, men utan _UCS_ .
+
+- Hållfastheten definieras med skjuv- och normalspänningar i planet enligt följande:
+
+![Figure from page 579](/images/page-579-img-1.png)
+
+- Tension Cutoff och Cohesion anges i spänningsenheter (MPa eller psi).
+
+- Friktionsvinkel och dilatationsvinkel anges i grader.
+
+- Kohesion och friktionsvinkel definierar skjuvresponsen.
+
+- Dragbrottsgränsen (tension cutoff) definierar responsen i riktningen normalt mot skjuvplanet.
+
+- Toppvärdena för dessa parametrar används fram till brott.
+
+- Efter plasticering används restvärdena för att ge en töjningsmjuknande respons.
+
+- Restvärden ignoreras i elastiska analyser.
+
+- Om fluidtryck anges som en del av Stress State används den effektiva normalspänningen (sn-p), där p är fluidtrycket.
+
+B, et - för DD-plan definierar kriteriet Backfill-Hyperbolic den hyperboliska normalresponsen enligt följande:
+
+**Quadratic-Backfill i DD-plan**
+
+![Figure from page 579](/images/page-579-img-12.png)
+
+- Normalspänningen varierar enligt det hyperboliska sambandet.
+
+- När töjningen närmar sig värdet _B_ blir normalspänningen snabbt oändlig, vilket begränsar hur stor normalförskjutning (konvergens) som kan ske.
+
+Normal and Shear Modulus - ange modulerna i spänningsenheter (MPa eller psi).
+
+- Normalresponsen definieras ovan. _N_ representerar normalspänningens värde (för s<sup>f</sup> =0) vid en=(e<sup>t</sup> -½)+v( _B-_ e<sup>t</sup> +¼).
+
+- Skjuvspänningarna som verkar på elementens ytor är kopplade till den elastiska delen av skjuvförskjutningen (glidning) via skjuvmodulen, som i modellen Fault-Gouge.
+
+Standard Deviation - ange standardavvikelsen i spänningsenheter (MPa eller psi).
+
+- Parametern beskriver osäkerheten i hållfasthetsparametrarna.
+
+- Parametern används endast för att plotta sannolikheten för skjuvbrott Plot > Strength Factors > InPlane Probability N-distribution.
+
+Viscous Modulus ( _Gn_ och _Gs_ ) - Dessa parametrar används endast i icke-linjära analyser (3D FF-block i Map3D Non-Linear och DD-plan i Map3D Fault-Slip).
+
+- Den viskösa modulen beskriver krypningsresponsen. Krypningsmotståndet bestäms som krypningskoefficienten _C_ multiplicerad med den plastiska töjningshastigheten. Observera att användaren måste välja både krypningskoefficienten _C_ och tidsstegets storlek D _t_ och sedan ange kvoten mellan dessa som den viskösa modulen _G_ .
+
+- _Gn_ används inte i den hyperboliska modellen.
+
+- Ange den viskösa modulen i spänningsenheter (MPa eller psi).
+
+Expansion Coefficient och Conductivity används endast i Map3D Thermal-Fluid Flow.
+
+- Map3D Thermal-Fluid Flow kan användas för att samtidigt lösa stationärt värme- och fluidflöde kopplat till spänningsanalysen.
+
+Elastic only - när rutan är markerad svarar materialet endast elastiskt, dvs. hållfasthetsparametrarna används inte.
+
+- Detta kan användas för att definiera zoner med olika elastiska egenskaper och/eller initiala spänningstillstånd, till exempel styva gångar, mjuka malmzoner, återfyllning eller förstärkningselement.
+
+Elasto-Plastic - när rutan är markerad svarar materialet elasto-visko-plastiskt, dvs. hållfasthetsparametrarna används som flödesregel.
+
+- Detta kan användas för att definiera zoner med både olika elastiska egenskaper och olika hållfasthetsparametrar.
+
+- Observera att i Map3D Fault-Slip får endast DD-element (dvs. förkastningslera) svara icke-linjärt.
+
+- I Map3D Non-Linear kan även den tredimensionella bergmassan plasticeras.
+
+Inactive - när rutan är markerad används inte materialet i spänningsanalysen och påverkar därmed inte de beräknade spänningarna, töjningarna eller förskjutningarna.
+
+- Detta kan användas för att definiera zoner med olika hållfasthetsparametrar som används vid framtagning av isolinjer för hållfasthetsfaktorer.
+
+User Defined - gör det möjligt att ange användardefinierade parametrar som används vid framtagning av isolinjer.
+
+- Olika parametrar definieras för varje materialnummer.
+
+Plot > Stress > User
+
+   - Dessa parametrar används med
+
+- Detta kan användas för att definiera zoner med olika hållfasthetsparametrar som används vid framtagning av isolinjer för hållfasthetsfaktorer.
+
+Dump to File - gör att du kan dumpa alla materialegenskaper till en fil för visning i Notepad eller Excel.
+
+Copy from material - gör att du kan kopiera materialegenskaperna från ett materialnummer till ett annat. Alla egenskaper kopieras, inklusive spänningstillståndet.
+
+Stress State - anger materialets initiala spänningstillstånd (fjärrfält).
+
+- De flesta material placeras i block med samma spänningstillstånd (fjärrfält).
+
+- Material som stämp eller återfyllning placeras med initialspänningar nära noll.
+
+Överspänning kan presenteras på flera sätt, bland annat:
+
+Plot > Strength Factors > dTip In-Plane excess shear stress
+
+Plot > Strength Factors > dTub Ubiquitous-plane excess shear stress
+
+Plot > Strength Factors > SF-ip Strength/Stress
+
+Plot > Strength Factors > SF-ub Strength/Stress
+
+I icke-linjär analys kan däremot spänningarna aldrig överstiga hållfastheten om inte någon krypning används (i det senare fallet kan viskös krypning tillåta spänningstillstånd över brottkriteriet, vilket tyder på att statisk jämvikt saknas). I icke-linjär analys betraktar man därför normalt direkt den plastiska töjningen eller den plastiska töjningshastigheten som modellen förutsäger som en indikator på skada.
+
+I DD-plan bestäms de elastiska töjningarna ur spänningarna genom
+
+ts = t<sup>f</sup> + _Shear Modulus_ eselastic
+
+sn = s<sup>f</sup> + _Normal Modulus_ (enelastic- et )2/( _B_ - enelastic)
+
+där _Shear Modulus_ och _Normal Modulus_ representerar förkastningslerans elastiska moduler i skjuv- respektive normalriktningen, och tf och sf representerar det initiala spänningstillståndet i skjuv- och normalriktningen, och
+
+> elastic / _Thickness_ eselastic =  ds
+
+> elastic / _Thickness_ enelastic =  dn
+
+där dselastic och dnelastic representerar den elastiska komponenten av skjuvförskjutningen (glidning) respektive normalförskjutningen (konvergens) och _Thickness_ representerar DD-planets tjocklek (dvs. förkastningslera, flötsbredd, brytningsbredd eller pelarhöjd). DD-planets tjocklek ställs in med
+
+CAD > Build > DDLoop
+
+och kan ändras med
+
+CAD > Edit > Entity Properties
+
+I DD-element kan den plastiska töjningen, om skjuvspänningen överstiger hållfastheten, bestämmas genom att spänningen begränsas
+
+ts - ts° - _C_ Desplastic /D _t_ = _Cohesion_ + tan(j) ( sn - sn° - _C_ Denplastic /D _t_ )
+
+där
+
+ts° = _Shear Modulus_ esplastic sn° = _Normal Modulus_ enplastic
+
+Den ackumulerade plastiska töjningen e<sup>plastic</sup> bestäms som summan av de plastiska krypningsinkrementen De<sup>plastic</sup> för alla krypningssteg.
+
+Om normalspänningen understiger dragbrottsgränsen kan den plastiska töjningen bestämmas genom att spänningen begränsas
+
+sn - sn° - _C_ Denplastic /D _t_ = _To_
+
+Vid skjuvbrott kan den plastiska normaltöjningen även ha en dilatationskomponent
+
+plastic enplastic = tan( _dilation angle_ ) es
+
+Den totala töjningen är lika med summan av de elastiska och plastiska delarna.
+
+Krypningsresponsen simuleras med en linjär (Bingham) krypningsmodell.
+
+![Figure from page 556](/images/page-556-img-3.png)
+
+I varje krypningssteg beräknas spänningstillståndet i alla plasticerande element (element där spänningen överstiger hållfastheten) som hållfastheten plus krypningsmotståndet
+
+_Strength_ + _C_ Denplastic /D _t_
+
+_C_ = _G_ D _t_
+
+där krypningsmotståndet bestäms som krypningskoefficienten _C_ multiplicerad med den plastiska töjningshastigheten. Observera att användaren måste välja både krypningskoefficienten _C_ och tidsstegets storlek D _t_ och sedan ange kvoten mellan dessa som den viskösa modulen _G_ . Krypningsmotståndet kan användas enbart som en teknik för att dämpa de icke-linjära deformationerna eller för verklig tidsberoende krypningssimulering
+
+Analysis > Options > Creep
+
+Töjningarna, skjuvförskjutningen (glidning) och normalförskjutningen (konvergens) kan presenteras på flera sätt, bland annat:
+
+Plot > Surface > Value > Elastic Plot > Surface > Value > Plastic Plot > Surface > Value > Total
+
+Plot > Strain > E1 - Major principal strain
+
+Plot > Surface > Es Shear Strain
+
+Plot > Surface > En Normal Strain Plot > Surface > ds Shear Displacement (Ride)
+
+Plot > Surface > dn Normal Displacement (Closure)
+
+Av intresse är också det plastiska krypningsinkrementet Deplastic, bidraget till skjuvmotståndet från det viskösa elementet
+
+Dts   = _C_ Desplastic /D _t_
+
+Plot > Surface > dEs Incremental Shear Strain
+
+Plot > Surface > dTs Excess Shear Stress
+
+Relaterade ämnen:
+
+Mohr-Coulomb i DD-plan
+
+Fault-Gouge i DD-plan

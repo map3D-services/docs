@@ -1,0 +1,53 @@
+---
+title: "Analys > Alternativ > Batch"
+---
+
+Ställ in batchkö för analys.
+
+Om användaren har flera modeller som ska köras kan de anges i den här batchkön. Genom att välja
+
+Analysis > Options > Batch > Execute Batch Queue
+
+körs alla markerade modeller utan att någon interaktiv respons begärs av användaren.
+
+När du markerar en batchfil för körning uppmanas du att söka efter modellfilens namn, plats och filformat. Om sökningen lyckas markeras modellen.
+
+I den andra kolumnen i dialogrutan Batch File Setup kan du vid behov ange analysalternativ. Dessa inställningar åsidosätter alla alternativ som har angetts i dialogrutan Analysis > Options.
+
+#### Konsolläge:
+
+Map3D kan startas från Windows kommandotolk eller från en *.bat-fil om så önskas. Kommandoradsalternativ kan användas i ett textfilsskript eller anges i en kommandotolk. Förfarandet är helt enkelt att skapa en *.bat-fil enligt följande:
+
+**Map3D filename.inp -option1 - option2 ...** (där "filename.inp" är namnet på den modellfil som du vill analysera).
+
+Alternativen är följande:
+
+- **-analysis** (anger att Map3D ska köra en analys - du måste också ange "filename.inp").
+
+- **-console** (visar endast "Analysis Dialog" medan Map3D körs).
+
+   - (visar ingenting alls medan Map3D körs och avslutas när analysen är klar).
+
+- **-stop** (avslutar Map3D när analysen är klar).
+
+Du kan också öppna resultatfiler på följande sätt:
+
+**Map3D filename.001** (där "filename.001" är namnet på den resultatfil som du vill visa).
+
+Om du till exempel vill köra en Map3D-analys med enbart ett loggfönster startar du den på följande sätt:
+
+#### Map3D filename.inp -console -analysis
+
+Om du till exempel vill köra en Map3D-analys utan något loggfönster startar du den på följande sätt:
+
+#### Map3D filename.inp -silent -analysis
+
+#### Anmärkningar:
+
+Filnamnen för batchmodellerna sparas och återställs varje gång Map3D körs.
+
+Modellfiler som inte är markerade körs inte i batchläge.
+
+Batchkön kan avbrytas när som helst genom att helt enkelt avbryta den pågående analysen
+
+Analysis > Abort

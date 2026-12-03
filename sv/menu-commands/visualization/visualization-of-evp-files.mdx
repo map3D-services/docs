@@ -1,0 +1,131 @@
+---
+title: "Visualization (of EVP files)"
+---
+
+Det här alternativet gör det möjligt att visualisera punktdata i EVP-filformat (från seismiska system från IMS). Punkter kan visas som ljuskällsskuggade sfärer vars diameter och/eller färg varierar med magnituden, och kan visas med isolinjer på ett plan för att visa täthet osv.
+
+Map3D stöder också visualisering av textformaterade filer.
+
+Varje punkt kan förses med en serie av:
+
+- numeriska värden (t.ex. färg, magnitud, orientering osv.)
+
+- textmeddelanden
+
+- filnamn (t.ex. grafikfiler, dokument, kalkylblad osv.)
+
+Vid vänsterklick på en punkt visas läge, magnitud och textmeddelande i statusfältet.
+
+Högerklick på en punkt aktiverar Visual Database. Funktionen kan användas för att visa en databas med användbar geologisk information, till exempel halt, bergmassans kvalitet osv. Varje punkt kan förses med en serie av:
+
+- numeriska värden (t.ex. färg, magnitud, orientering osv.)
+
+- textmeddelanden
+
+- filnamn (t.ex. grafikfiler, dokument, kalkylblad osv.)
+
+![Figure from page 464](/images/page-464-img-1.png)
+
+#### Event File:
+
+Händelsefilen har filformatet *.EVP.
+
+EVP-händelsefiler skapas av seismiska system från IMS.
+
+Seismiska data lagras som en serie punkter enligt följande:
+
+**date time le x1 y1 z1 M  E Mp Ep Ms Es trigs... "text message" "file name"... date time le x2 y2 z2 M  E Mp Ep Ms Es trigs... "text message" "file name"... date time le x3 y3 z3 M  E Mp Ep Ms Es trigs... "text message" "file name"...**
+
+där **xi yi zi** anger koordinaterna för varje punkt,
+
+**M** anger det seismiska momentet, **E** anger den utstrålade energin, **trigs** anger antalet triggningar,
+
+**text message** anger en valfri serie textsträngar som måste omges av dubbla citattecken. **file name** anger en valfri serie filnamn som måste omges av dubbla citattecken.
+
+- Textmeddelandet och filnamnet visas i statusfältet längst ned på skärmen när du väljer en händelse med vänster musknapp.
+
+- De kan också redigeras genom att välja en händelse med höger musknapp.
+
+- Om du väljer med höger musknapp kan du också visa filen, om filnamnet har kopplats till ett program (se Windows-dokumentationen om hur man "associerar en fil med ett program").
+
+#### Sammanslagning av flera filer till en databas
+
+Du kan markera flera filer samtidigt genom att hålla ned de vanliga Windows-tangenterna Shift eller Ctrl.
+
+Filerna slås samman till en databas.
+
+Då kan du hålla olika delar av dina visualiseringsdata i separata filer och enkelt slå samman dem till en databas.
+
+#### Magnitude Equation:
+
+Definierar den parameter som ska plottas, t.ex. **(0.516*log10(M) + 0.344*log10(E) - 6.572**
+
+I rullgardinslistan kan du lagra upp till 20 olika ekvationer. De sparas mellan Map3D-sessioner i filen map3d.ini.
+
+#### Plot Variables:
+
+**E M** datafält i händelsefilen.
+
+#### Functions:
+
+**sin() cos() tan()** trigonometriska funktionerna sinus, cosinus och tangens **asin() acos() atan()** inversa trigonometriska funktioner **sqrt()** kvadratrotsfunktion
+
+**log()** naturlig logaritmfunktion **log10()** tiologaritmfunktion **abs()** absolutvärde **exp()** exponentialfunktion (antilogaritm) **n() t(,)** normalfördelning och t-fördelning **an() at(,)** invers normalfördelning och invers t-fördelning
+
+#### Location:
+
+**x y z** koordinater för rutnätspunkten.
+
+#### Operators:
+
+- **+ - * /** ^   operatorer för addition, subtraktion, multiplikation, division och potensupphöjning. Observera att potenser beräknas först, därefter multiplikation och division och sist addition och subtraktion.
+
+- **() [] &#123;&#125;** parentesstilar. Parentesparen måste stämma överens.
+
+- maximivärde. Om plotekvationen till exempel anges som f1 > 10 plottas det större av f1 eller 10.
+
+- **&lt;** minimivärde. Om plotekvationen till exempel anges som f1 &lt; 10 plottas det mindre av f1 eller 10.
+
+#### Filters:
+
+**Start/End Time** – nedre och övre gräns för datum-/tidsfiltret. **Mag Min/Max** – nedre och övre gräns för magnitudfiltret. **Trig Min/Max** – nedre och övre gräns för filtret för antal triggningar.
+
+**Polygon File** – namnet på filen som innehåller polygonfiltret. Filen måste ha filformatet *.pnt. För att underlätta skapandet av filen kan du med funktionen **Plane** ställa in UDCS (användardefinierat koordinatsystem) till det bäst anpassade planet.
+
+**Offset Z-/Z+** – nedre och övre gräns för Z-förskjutningen från polygonfiltret.
+
+#### Point Plotting Options:
+
+**Filled** – punkterna fylls med angiven färg, isolinjefärg och/eller skuggning. **Contoured Colours** – fyllnadsfärgen justeras efter den magnitud som bestäms av **Plot Equation** .
+
+- **Dark** – fyllnadsfärgen skuggas så att den ser ut som ljuskällsskuggade sfärer med ett mörkt, rikt färgschema.
+
+- **Light** – fyllnadsfärgen skuggas så att den ser ut som ljuskällsskuggade sfärer med ett ljust, glänsande färgschema.
+
+**Outlined** – punkterna omges av en kontur i angiven färg eller isolinjefärg.
+
+**Contoured Outline** – punkterna ritas med isolinjefärger som justeras efter den magnitud som bestäms av **Plot Equation** .
+
+**Contour Plane** – aktiverar eller inaktiverar visning av ett isolinjeplan (se **Plane** ).
+
+**Fixed Radius** – punkterna plottas som sfärer med den radie som anges i parametern **Radius:**.
+
+**Magnitude Scaled Radius** – punkterna plottas som sfärer vars radie skalas efter magnituden (bestäms av **Magnitude Equation** ), så att om magnituden är mindre än isolinjeintervallets minimum ritas sfären med den minimiradie som anges i parametern **Radius:**. Om magnituden överstiger isolinjeintervallets maximum ritas sfären med den maximiradie som anges i parametern **Radius:**.
+
+#### Other:
+
+- **Persist** – när alternativet är markerat plottas punkterna om varje gång modellen vrids, förflyttas eller zoomas. Eftersom detta kan ta tid för stora modeller är alternativet inte alltid önskvärt.
+
+**Translucent** - ritar punkterna som genomskinliga sfärer.
+
+**Min Contour** - när alternativet är avmarkerat ritas inte isolinjer under isolinjeintervallets minimum. Det är användbart för att visa isolinjer där endast den övre delen av isolinjeintervallet är viktig.
+
+**Max Contour** - när alternativet är avmarkerat ritas inte isolinjer över isolinjeintervallets maximum. Det är användbart för att visa isolinjer där endast den nedre delen av isolinjeintervallet är viktig.
+
+**Make Point** - lägger till en ny punkt.
+
+**Plane** – gör det möjligt att ställa in isolinjeplanet.
+
+**Range** – ange minimum, maximum och intervall för radieskalning och isolinjer.
+
+Plot återskapar plotten. Den här knappen kan placeras antingen i verktygsfältet View (Tools > View Toolbar Configure) eller i verktygsfältet Contour (Tools > Contour Toolbar Configure).

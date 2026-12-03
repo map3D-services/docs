@@ -1,0 +1,49 @@
+---
+title: "Analys > Alternativ > Linear & Quad"
+---
+
+Använd randelement av högre ordning – under BEM-analysen i Map3D.
+
+Randelementmetoden (BEM) använder en numerisk approximation av hur intensiteten hos ytkomponenterna av spänning eller förskjutningsdiskontinuitet fördelas över randytorna. Det enklaste antagandet är att dessa ytkomponenter är jämnt fördelade över varje randelement. Erfarenhet från Map3D har visat att noggranna resultat erhålls med denna approximation för alla problem utom en begränsad klass av problem där betydande böjningseffekter förekommer. Även för denna senare typ av problem erhålls noggranna resultat fortfarande överallt utom nära randytorna.
+
+För att erhålla noggranna resultat nära randerna i problem med betydande böjningseffekter är det nödvändigt att använda randelement av högre ordning. Böjningseffekter blir normalt viktiga för problem med stora spännvidder och oregelbundna former. Detta är särskilt viktigt nära knäckar i randen som kan uppstå på grund av skärningar mellan olika objekt.
+
+När varken **linear** eller **quad** är markerat fördelas intensiteten hos ytkomponenterna av spänning eller förskjutningsdiskontinuitet som **konstanta** värden.
+
+När alternativet **linear** är markerat fördelas intensiteten hos ytkomponenterna av spänning eller förskjutningsdiskontinuitet över randelementen med en polynomfördelning av första ordningen. För trianglar används följande fördelning
+
+_a + b x + c y_
+
+För fyrhörningar används följande fördelning
+
+_a + b x + c y + d xy_
+
+När alternativet **quad** är markerat fördelas intensiteten hos ytkomponenterna av spänning eller förskjutningsdiskontinuitet över randelementen med en polynomfördelning av andra ordningen. För trianglar används följande fördelning
+
+_a + b x + c y + d x_ ² _+ e xy + f y_ ²
+
+För fyrhörningar används följande fördelning
+
+_a + b x + c y + d x_ ² _+ e xy + f y_ ² _+ g x_ ²y _+ h x_ ² _y_ ² _+ i y_ ²x
+
+Anteckningar:
+
+Funktionen måste vara markerad innan BEM-analysen i Map3D utförs
+
+#### Analysis > BEM Analysis
+
+Alternativet ökar problemets storlek och därmed analystiden, eftersom element av högre ordning kräver fler interpolationsnoder på randytorna.
+
+Om användaren är osäker på hur känslig modellen är för denna approximation rekommenderas att en delmängd av den faktiska modellen körs med och utan linjära element för jämförelse.
+
+I exemplet nedan visas en utbrytning med en skåra. Den vertikala spänningen visas som isolinjer för de tre fallen: varken **linear** eller **quad**, därefter **linear** och slutligen **quad**. Observera den anomala spänningskoncentrationen vid skårans spets med den konstanta fördelningen. Denna effekt elimineras med den **linjära** fördelningen och reduceras ytterligare med den **kvadratiska** fördelningen.
+
+![Figure from page 499](/images/page-499-img-7.png)
+
+#### linjär fördelning
+
+![Figure from page 499](/images/page-499-img-7.png)
+
+**kvadratisk** fördelning
+
+![Figure from page 499](/images/page-499-img-7.png)

@@ -1,0 +1,17 @@
+---
+title: "Analys > Alternativ > Lumping Accuracy"
+---
+
+När detta alternativ är markerat tillåts gruppering endast mellan intilliggande element som har samma lokala koordinatsystem (dvs. parallella normaler och parallella sidor). Detta säkerställer relativt god noggrannhet i de grupperade zonerna.
+
+När detta alternativ inte är markerat tillåts gruppering mellan alla intilliggande element, oavsett orientering. Detta ger mer omfattande gruppering och därmed en mindre koefficientmatris, men på bekostnad av lägre noggrannhet i resultaten.
+
+Randelementmetoden genererar en helt fylld koefficientmatris med storleken 4•n² byte, där n är antalet frihetsgrader. Även för små problem kan kraven på diskutrymme och analystiden bli mycket stora (t.ex. kräver 20 000 frihetsgrader 2 Gbyte diskutrymme utan gruppering). Stora problem blir snabbt omöjliga att lösa i praktiken (t.ex. kräver 200 000 frihetsgrader 160 Gbyte diskutrymme utan gruppering). För att lösa detta problem används i Map3D en procedur som kallas matrisgruppering. Den minskar vanligtvis koefficientmatrisens storlek med en faktor 10 för små problem och mer än 100 för större problem.
+
+Anmärkningar
+
+Denna funktion måste vara markerad innan diskretiseringsanalysen utförs
+
+#### Analysis > Discretization
+
+Se Analysis > Options > Lumping för information om gruppering.

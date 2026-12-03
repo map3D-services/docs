@@ -1,0 +1,207 @@
+---
+title: "Excel Plot (Grids)"
+---
+
+Plottar angivna rutnätskomponenter i Excel.
+
+Du måste skapa isolinjer för rutnätsresultaten för att kunna välja dem för Excel-plottning (t.ex. Plot > Stress > s1 Major Principal Stress).
+
+Den första parametern används som x-axel i plotten (dvs. abskissa). Ytterligare parametrar definierar y-axlarna i plotten (dvs. dataserier eller ordinator). Flera parametrar för y-axlar kan anges.
+
+Två typer av Excel-plottar kan skapas:
+
+- valda isolinjepunkter.
+
+- en serie punkter längs en polylinje.
+
+Om du plottar "s3 s1", "si ti" eller "su tu" ger Map3D information om den bäst anpassade linjen (med linjär regression), inklusive:
+
+- skärning med y-axeln
+
+- lutning
+
+- friktionsvinkel
+
+- standardavvikelse
+
+- variationskoefficient
+
+![Figure from page 335](/images/page-335-img-1.png)
+
+Fully populated   Anger att alla saknade isolinjepunkter genereras genom interpolering.
+
+- Detta alternativ gäller endast plottning av valda isolinjepunkter (Points, Window och sluten Polyline).
+
+- Detta alternativ gäller inte plottning på en öppen polylinje.
+
+- Map3D beräknar resultaten i ett glest rutnät för att spara analystid.
+
+- Om du vill se placeringen av de faktiska isolinjepunkterna aktiverar du visning av trajektorier (Plot > Options > Trajectories).
+
+- När detta alternativ är avmarkerat ingår endast de faktiska isolinjepunkterna i plotten.
+
+- När detta alternativ är markerat ingår alla saknade isolinjepunkter i plotten.
+
+Line interpolation width   Anger det önskade avståndet med vilket isolinjepunkter genereras genom interpolering.
+
+- Detta alternativ gäller endast plottning på en öppen polylinje.
+
+- Detta alternativ gäller inte plottning av valda isolinjepunkter.
+
+- Om Line interpolation width är satt till noll plottas endast ändpunkterna på den öppna polylinjen.
+
+- I annat fall genereras punkter längs polylinjen genom interpolering med angiven Line interpolation width.
+
+Step # only   Anger att endast resultaten för steg # exporteras (# är det brytningssteg som för tillfället är inläst och visas).
+
+Steps 1-5   Anger att resultaten för alla steg exporteras.
+
+   - Observera att detta kan ta mycket lång tid för stora datamängder, så du måste ha tålamod och vänta medan Map3D går igenom alla steg.
+
+- 1st/Last   Anger att resultaten för alla steg från och med 1st till och med Last exporteras.
+
+   - Observera att detta kan ta mycket lång tid för stora datamängder, så du måste ha tålamod och vänta medan Map3D går igenom alla steg.
+
+Use Commas   Anger att resultaten som exporteras till Excel får kommatecken i stället för decimalpunkter i talformatet.
+
+Use Rows   Vid export av flera brytningssteg (se Steps 1-5 ovan) visas resultaten i ackumulerande rader.
+
+Use Columns   Vid export av flera brytningssteg (se Steps 1-5 ovan) visas resultaten i ackumulerande kolumner.
+
+- Observera att du kan behöva ange All Points för att säkerställa att inga punkter saknas mellan motsvarande rader.
+
+All Points   Anger att alla punkter exporteras till Excel, inklusive punkter inuti utbrytningar.
+
+Restart Excel   Om Map3D förlorar kontakten med Excel måste du välja Restart Excel för att återupprätta kommunikationen.
+
+Points   aktiverar grafiskt val av enskilda punkter.
+
+- Den punkt som ligger närmast den valda punkten plottas.
+
+- Om du vill se placeringen av de faktiska isolinjepunkterna aktiverar du visning av trajektorier (Plot > Options > Trajectories). Isolinjepunkterna ligger där trajektorierna ritas.
+
+Window   aktiverar ett rektangulärt valfönster.
+
+- Du uppmanas att välja fönstrets två hörn genom att klicka på vart och ett med ett enda musklick.
+
+- Endast rutnätspunkter som ligger inom fönstret ingår i plotten.
+
+- Om du vill se placeringen av de faktiska isolinjepunkterna aktiverar du visning av trajektorier (Plot > Options > Trajectories). Isolinjepunkterna ligger där trajektorierna ritas.
+
+Pline (open)   aktiverar en grafisk valpolygon.
+
+- Du kan välja två punkter för att definiera ett enda linjesegment.
+
+- Om du håller ned Shift-tangenten kan flera linjesegment väljas.
+
+- Du kan ange det önskade avståndet med vilket isolinjepunkter genereras genom interpolering med parametern Line interpolation width.
+
+- Det kan vara praktiskt att lägga ett regelbundet rutnät över isolinjerna (Plot > Options > Grid Lines) för att underlätta valet av polylinjens läge.
+
+- Om Line interpolation width är satt till noll plottas endast ändpunkterna på den öppna polylinjen.
+
+- Om du definierar en öppen polylinjeform plottas en serie punkter längs polylinjen.
+
+- Om du definierar en sluten polygonform plottas de isolinjepunkter som ligger inom polygonen.
+
+Pline (closed)   aktiverar en grafisk valpolygon.
+
+- Du måste hålla ned Shift-tangenten så att flera linjesegment kan väljas.
+
+- En sluten polygonform definieras genom att polylinjen sluts genom att startpunkten väljs.
+
+- Om du definierar en sluten polygonform plottas de isolinjepunkter som ligger inom polygonen.
+
+- Om du definierar en öppen polylinjeform plottas en serie punkter längs polylinjen.
+
+- Om du vill se placeringen av de faktiska isolinjepunkterna aktiverar du visning av trajektorier (Plot > Options > Trajectories). Isolinjepunkterna ligger där trajektorierna ritas.
+
+Ploop (closed)   detta är detsamma som Pline (closed), förutom att polylinjen sluts automatiskt så att den bildar en sluten slinga.
+
+- Du måste hålla ned Shift-tangenten så att flera linjesegment kan väljas.
+
+#### Styrning av Excel-diagram:
+
+New chart - skapar ett nytt Excel-diagram.
+
+Extend existing chart - lägger till data i det befintliga Excel-diagrammet. Alla plottparametrar måste vara desamma som de som användes tidigare.
+
+Change series - ändrar eller lägger till nya dataserier i ett befintligt Excel-diagram. Endast den första plottparametern måste vara densamma. Ytterligare plottparametrar kan anges efter behov.
+
+#### Spänningar:
+
+s1 ts1 ps1 största huvudspänning s1 dess riktning och stupning.
+
+s2 ts2 ps2 mellersta huvudspänning s2 dess riktning och stupning. s3 ts3 ps3 minsta huvudspänning s3 dess riktning och stupning. sxx syy szz sxy syz sxz kartesiska spänningskomponenter. tmax maximal skjuvspänning tmax = ½ ( s1 - s3 ) toct oktaedrisk skjuvspänning toct = ¹/3 [( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²]<sup>½</sup> smean medelspänning smean = ¹/3 ( s1 + s2 + s3 ) ti tti pti maximal skjuvspänning i rutnätsplanet, dess riktning och stupning. si tsi psi normalspänning i rutnätsplanet, dess riktning och stupning. s1i ts1i ps1i maximal spänning tangentiellt mot rutnätsplanet, dess riktning och stupning. s3i ts3i ps3i minsta spänning tangentiellt mot rutnätsplanet, dess riktning och stupning. tu ttu ptu maximal skjuvspänning i det ubikvitära planet, dess riktning och stupning. su tsu psu spänning normalt mot det ubikvitära planet, dess riktning och stupning. s1u ts1u ps1u maximal spänning tangentiellt mot det ubikvitära planet, dess riktning och stupning. s3u ts3u ps3u minsta spänning tangentiellt mot det ubikvitära planet, dess riktning och stupning. Orienteringen av det ubikvitära planet anges i
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+Effective/Total effektiv spänning eller total spänning. Dessa alternativ används endast i Map3D Thermal-Fluid Flow, eftersom denna kod medger beräkning av stationära portrycksfördelningar. Induced/Absolute inducerad spänning eller absolut spänning (dvs. spänningen utan bidraget från spänningen före brytning).
+
+#### Töjningar:
+
+e1 te1 pe1 största huvudtöjning e1 dess riktning och stupning. e2 te2 pe2 mellersta huvudtöjning e2 dess riktning och stupning. e3 te3 pe3 minsta huvudtöjning e3 dess riktning och stupning. exx eyy ezz exy eyz exz kartesiska töjningskomponenter. emax maximal skjuvtöjning emax = ½ ( e1 - e3 ) eoct oktaedrisk skjuvtöjning eoct = ¹/3 [( e1 - e2 )² + ( e2 - e3 )² +( e3 - e1 )²]<sup>½</sup> evol volymtöjning evol = ( e1 + e2 + e3 ) esi tesi pesi maximal skjuvtöjning i rutnätsplanet, dess riktning och stupning. eni teni peni normaltöjning i rutnätsplanet, dess riktning och stupning. e1i te1i pe1i maximal töjning tangentiellt mot rutnätsplanet, dess riktning och stupning. e3i te3i pe3i minsta töjning tangentiellt mot rutnätsplanet, dess riktning och stupning. esu tesu pesu maximal skjuvtöjning i det ubikvitära planet, dess riktning och stupning. enu tenu penu töjning normalt mot det ubikvitära planet, dess riktning och stupning. e1u te1u pe1u maximal töjning tangentiellt mot det ubikvitära planet, dess riktning och stupning. e3u te3u pe3u minsta töjning tangentiellt mot det ubikvitära planet, dess riktning och stupning. Elastic/Plastic/Total elastiska, plastiska eller totala töjningskomponenter. Dessa alternativ används endast i Map3D Non-Linear, eftersom denna kod medger beräkning av icke-linjära töjningar. Induced/Absolute inducerade töjningar eller absoluta töjningskomponenter (dvs. utan bidraget från tillståndet före brytning).
+
+#### Förskjutningar:
+
+ut tut put total förskjutning, dess riktning och stupning. ux uy uz kartesiska förskjutningskomponenter. uni tuni puni förskjutning normalt mot rutnätsplanet, dess riktning och stupning. umi tumi pumi maximal förskjutning tangentiellt mot rutnätsplanet, dess riktning och stupning. unu tunu punu förskjutning normalt mot det ubikvitära planet, dess riktning och stupning. umu tumu pumu maximal förskjutning tangentiellt mot det ubikvitära planet, dess riktning och stupning.
+
+#### Flöde:
+
+t temperatur/tryckhöjd.
+
+qt tqt pqt totalt flöde, dess riktning och stupning. qx qy qz kartesiska flödeskomponenter. qni tqni pqni förskjutning normalt mot rutnätsplanet, dess riktning och stupning. qmi tqmi pqmi maximal förskjutning tangentiellt mot rutnätsplanet, dess riktning och stupning. qnu tqnu pqnu förskjutning normalt mot det ubikvitära planet, dess riktning och stupning. qmu tqmu pqmu maximal förskjutning tangentiellt mot det ubikvitära planet, dess riktning och stupning.
+
+#### Hållfasthet:
+
+· ds1 överskott av största huvudspänning Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+- dtmax överskott av maximal skjuvspänning Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1) = [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+- dtoct överskott av oktaedrisk skjuvspänning Dtoct = toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+- NS1 sannolikhet med normalfördelningen N(Ds1 /std)
+
+- SF-A hållfasthet/spänning kan bestämmas som ( _UCS_ + _q_ s3 )/ s1
+
+- SF-B hållfasthet/spänning kan bestämmas som ( _UCS_ + _q_ s3 - s3 )/(s1 - s3)
+
+- SF-C hållfasthet/spänning kan bestämmas som [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+- dTip överskott av skjuvspänning i planet Dtip = tip - [ Cohesion + sip tan(j) ]
+
+- NTip sannolikhet med normalfördelningen N(Dtip /std)
+
+- SFip hållfasthet/spänning kan bestämmas som [ Cohesion + sip tan(j) ] / tip
+
+- dSip överskott av väggspänning i planet Dsip = [ 3 s1i - s3i ] - UCS
+
+- RCFip bergtillståndsfaktor för väggspänningen i planet RCFip = [ 3 s1i - s3i ]/UCS
+
+- dTub överskott av skjuvspänning i det ubikvitära planet Dtub
+
+- NTub sannolikhet med normalfördelningen N(Dtub /std)
+
+- SFub hållfasthet/spänning kan bestämmas som [ Cohesion + sub tan(j) ] / tub
+
+- dSub överskott av väggspänning i ub-planet Dsub = [ 3 s1ub - s3ub ] - UCS
+
+- RCFub bergtillståndsfaktor för väggspänningen i ub-planet RCFip = [ 3 s1ub - s3ub ]/UCS
+
+- UB# Plottar numret på den UB-uppsättning (1, 2 eller 3) som har det största värdet på Dtub
+
+#### Övrigt:
+
+L  Längd längs en linje. Använd kommandot Polyline för att välja önskad linje.
+
+X  koordinatvärde. Y  koordinatvärde. Z  koordinatvärde. user Användardefinierat värde.
+
+grid# numret på det rutnät där punkten ligger. col# färgnumret som tilldelats det rutnät där punkten ligger.
+
+matl# numret på det material som punkten ligger i. Värdmaterialet är material nummer 1. I problem där flera material används kan resultat beräknas i en alternativ materialzon.
+
+step# brytningsstegets nummer. name det namn som tilldelats det rutnät där punkten ligger.
+
+dof#   ett unikt nummer som anger punktens lagringsplats i Map3D-databasen. area arean för det segment som hör till den valda punkten på GPlane. dgrid avståndet till närmaste yta från varje rutnätspunkt. dol avståndet till närmaste rutnät _Dgrid_ dividerat med rutnätsavståndet _Lgrid_ .
+
+f1 f2... användardefinierade materialparametrar. Dessa kan definieras med Plot > Properties > Material Properties > User defined Parameters.

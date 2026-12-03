@@ -1,0 +1,31 @@
+---
+title: "Översikt över modellbyggnad"
+---
+
+Map3D bygger på randelementformuleringen. Med den här metoden utgår man från ett oändligt homogent elastiskt medium (bergmassa). Modellbyggnaden består av att göra utbrytningar och lägga på icke-homogena zoner (gångar, malmzoner eller plasticerande zoner) samt eventuella förkastningar eller sprickor där glidning kan ske. Eftersom man utgår från ett oändligt medium hanteras fjärrfältsgränserna automatiskt.
+
+Detta skiljer sig från områdesbaserade formuleringar, såsom finita elementmetoden eller finita differensmetoden, där man utgår från ett tomt rum. För de senare metoderna består modellbyggnaden av att bygga upp hela bergmassan och alla dess delar. Elementen måste byggas upp ut till någon fjärrfältsgräns, många diametrar bort från utbrytningarna.
+
+Dessa grundläggande skillnader gör randelementmetoden mycket lämpligare och mer ekonomisk (med avseende på analystid) för problem som rör bergmassor.
+
+Det finns flera typer av randelement i Map3D:
+
+Fiktiva kraftelement (FF) används för att ange läget för utbrytningsytor och gränser mellan områden med olika materialegenskaper.
+
+Förskjutningsdiskontinuitetselement (DD) används för att ange läget för sprickor, förkastningar, brottsprickor, dagbrottsväggar och markyta. Dessa element kan skära utbrytningar var som helst, eftersom Map3D bygger kantskärningar internt.
+
+Inaktiva element används för att bygga utbrytningsytor som kan visas men som inte används i spänningsanalysen.
+
+Särskilda egenutvecklade randelement ingår för versionerna för termisk och icke-linjär analys.
+
+#### Randelementformulering
+
+Målet med modellbyggnaden är att skapa en serie ytsegment som tillsammans bildar ett sömlöst, icke-överlappande och sammanhängande skal som beskriver läget för utbrytningar, gränser för områden med olika elasticitetsmoduler, förkastningar osv. Dessa ytor måste därefter delas upp i mindre randelement där de faktiska influensfunktionerna utvärderas och löses. Det här tillvägagångssättet kallas ytmodellering.
+
+Användaren kan själv konstruera ytmodeller och mata in dessa grundläggande indata i Map3D. Det här tillvägagångssättet är idealiskt för att beskriva malmkonturer eller modeller av utförda konstruktioner, men har visat sig vara omständligt och felbenäget när gruvlayouter ska byggas. För att förenkla modellbyggnaden har programmet en kraftfull inbyggd förprocessor som kan ta emot och hantera tredimensionella objekt av högre ordning. Det här tillvägagångssättet kallas solidmodellering.
+
+Solidmodellering gör det möjligt att bygga modeller av en serie tredimensionella byggblock. Dessa block, som kan ha valfri form och storlek, används för att bygga utbrytningar och tillfartsvägar samt för att definiera icke-homogena zoner (malmzoner, gångar och plasticerande zoner).
+
+Programmet bygger automatiskt skärningar mellan utbrytningar, förkastningar och zoner med flera material. Genom att kombinera den här förmågan med de inbyggda booleska operationerna kan komplexa brytningssekvenser i flera steg byggas enkelt. Map3D skapar den nödvändiga ytbeskrivningen och diskretiserar automatiskt dessa ytor till element för randelementanalysen av spänningar.
+
+#### Prognoser av bergmassans respons med numerisk modellering

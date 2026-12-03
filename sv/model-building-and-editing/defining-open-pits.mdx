@@ -1,0 +1,7 @@
+---
+title: "Definiera dagbrott"
+---
+
+Även om dagbrott kan byggas med Displacement Discontinuity-element rekommenderas inte detta. Dagbrott hanteras bäst när de konstrueras som utbrytningar (med blockdefinitioner med Fictitious Force-element) intill markytan. Detta beror på att den logik för skärning som är inbyggd i Map3D kan identifiera insidan av utbrytningsblock och skära bort alla skärande objekt (till exempel förkastningar, malmzoner eller orter). Dessutom identifieras Displacement Discontinuity-element som ligger längs kanten av en utbrytning (till exempel markytan) och hanteras korrekt.
+
+Samma logik finns inte för zoner som definieras av Displacement Discontinuity-element. Användaren kan lätt konstruera en modell med flera överlappande Displacement Discontinuity-element, vilken inte kommer att konvergera.

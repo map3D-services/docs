@@ -1,0 +1,341 @@
+---
+title: "Snap"
+---
+
+## 5.5.2.1 Ingen
+
+Inaktivera fångst. Ingen markeringsruta visas där markörens hårkors korsar varandra.
+
+Punkter väljs på den plats som hårkorset anger. Det här läget är användbart för frihandsskissning eller digitalisering. Vid digitalisering skalas alla tre koordinatvärdena från ritningen. Vid frihandsskissning kan dock bara två av koordinaterna placeras, och den tredje måste hämtas från fångstbasen
+
+CAD > Snap > Cursor/Grid Base
+
+Detta är den rekommenderade inställningen vid digitalisering.
+
+## 5.5.2.2 Närmaste kant
+
+Fånga till närmaste kant.
+
+![Figure from page 386](/images/page-386-img-3.png)
+
+Om markeringsrutan ligger över ett hörn på ett objekt väljs det hörnet.
+
+Annars väljs den närmaste punkten på den närmaste kanten.
+
+Markeringsrutan måste ligga över ett objekt eller en konstruktionslinje.
+
+## 5.5.2.3 Närmaste hörn
+
+Fånga till närmaste hörn.
+
+![Figure from page 386](/images/page-386-img-9.png)
+
+Det hörn som ligger närmast markeringsrutan väljs.
+
+Markeringsrutan måste ligga över ett objekt eller en konstruktionslinje.
+
+## 5.5.2.4 Närmaste yta
+
+Fånga till ytan.
+
+Om markeringsrutan ligger över ett hörn på ett objekt väljs det hörnet.
+
+Om markeringsrutan ligger över en kant väljs den närmaste punkten på den kanten.
+
+Annars väljs den närmaste punkten på ytan.
+
+Markeringsrutan måste ligga över ett objekt eller en konstruktionslinje.
+
+## 5.5.2.5 Linjens mittpunkt
+
+Fånga till mittpunkten på den valda kanten.
+
+![Figure from page 387](/images/page-387-img-3.png)
+
+Om markeringsrutan ligger över ett hörn på ett objekt väljs det hörnet.
+
+Annars väljs mittpunkten på den närmaste kanten.
+
+Markeringsrutan måste ligga över ett objekt eller en konstruktionslinje.
+
+## 5.5.2.6 Tangentfångst
+
+Tvinga markören att bli tangent till den valda kanten.
+
+![Figure from page 387](/images/page-387-img-9.png)
+
+Den kant som ligger närmast markeringsrutan väljs. Markeringsrutan måste ligga över ett objekt eller en konstruktionslinje.
+
+När en kant har valts begränsas all markörrörelse till den tangent som den valda kanten definierar. Punkter kan nu väljas var som helst längs denna tangent.
+
+När en punkt har valts avbryts tangentfångsten automatiskt. Tangentfångsten kan avbrytas när som helst genom att trycka på Esc eller högerklicka med musen.
+
+Om du vill välja punkter med jämnt avstånd längs tangentlinjen kan tangentfångst användas tillsammans med något av följande:
+
+CAD > Snap > Grid Snap Fånga till ett rektangulärt nät.
+
+CAD > Snap > X-Gird Snap Fånga till den valda kanten med jämnt X-nätavstånd.
+
+CAD > Snap > Y-Grid Snap Fånga till den valda kanten med jämnt Y-nätavstånd.
+
+CAD > Snap > Z-Grid Snap Fånga till den valda kanten med jämnt Z-nätavstånd.
+
+## 5.5.2.7 Skärningsfångst
+
+Fånga till skärningspunkten mellan den valda kanten och en tangent.
+
+![Figure from page 388](/images/page-388-img-3.png)
+
+Eftersom funktionen arbetar i full 3D kan tangenten passera ovanför eller under den valda kanten utan att egentligen skära den. I så fall väljs den punkt på den valda kanten som ligger närmast tangentlinjen.
+
+Denna konvention måste understrykas. Skärningspunkten väljs inte på tangentlinjen utan på skärningslinjen.
+
+Funktionen används i två steg. När du klickar på knappen Intersect Snap visas följande anvisningar:
+
+1. Välj först en tangentlinje.
+
+2. Välj sedan den kant som tangenten ska skära. Punkten väljs på denna linje.
+
+Den kant som ligger närmast markeringsrutan väljs.
+
+Markeringsrutan måste ligga över ett objekt eller en konstruktionslinje.
+
+Funktionen kan användas för att placera punkter i skärningen mellan tangenten och förlängningen av den valda kanten.
+
+![Figure from page 388](/images/page-388-img-12.png)
+
+När en punkt har valts avbryts skärningsfångsten automatiskt. Skärningsfångsten kan avbrytas när som helst genom att trycka på Esc eller högerklicka med musen.
+
+Ett exempel på hur skärningsfångst används vid modellbyggande finns i
+
+Tabulär brytning
+
+## 5.5.2.8 Cline-spårningsfångst
+
+Fånga till valda hörn längs ett konstruktionslinjesegment. Detta fångstläge kan användas som en snabb metod för att bygga DDLoops ( CAD > Build > DDLoop), FFLoops ( CAD > Build >
+
+FFLoop), tunnlar ( CAD > Build > Tunnel och CAD > Build > GPlanes).
+
+Om du vill använda detta fångstläge väljer du bara start- och slutpunkterna längs önskat konstruktionslinjesegment, så väljs alla punkter däremellan automatiskt. Om du till exempel väljer punkt 4 och 9 väljs punkterna 5, 6, 7 och 8 automatiskt. Observera att om du väljer samma punkt två gånger väljs hela slingan.
+
+**6**
+
+![Figure from page 389](/images/page-389-img-9.png)
+
+Anmärkningar:
+
+Placeringen av alla punkter längs konstruktionslinjerna kan visas genom att ställa in parametern View > Render > Cline dot radius.
+
+Innan du använder detta spårningsfångstläge bör konstruktionslinjerna rensas upp med funktionen CAD > Pack and Renumber Clines.
+
+Funktionen CAD > Edit > Smooth Construction Lines kan också användas för att rensa upp konstruktionslinjer.
+
+## 5.5.2.9 Cloop-spårningsfångst
+
+Fånga till alla hörn längs ett konstruktionslinjesegment. Detta fångstläge kan användas som en snabb metod för att bygga DDLoops ( CAD > Build > DDLoop), FFLoops ( CAD > Build > FFLoop), tunnlar ( CAD > Build > Tunnel och CAD > Build > GPlanes).
+
+Om du vill använda detta fångstläge väljer du bara en enskild punkt på önskat konstruktionslinjesegment, så väljs alla punkter på linjen automatiskt. Om du till exempel väljer punkt 4 väljs punkterna 5, 6, 7, 8, 1, 2 och 3 automatiskt.
+
+![Figure from page 390](/images/page-390-img-1.png)
+
+Anmärkningar:
+
+Placeringen av alla punkter längs konstruktionslinjerna kan visas genom att ställa in parametern View > Render > Cline dot radius.
+
+Innan du använder detta spårningsfångstläge bör konstruktionslinjerna rensas upp med funktionen CAD > Pack and Renumber Clines.
+
+Funktionen CAD > Edit > Smooth Construction Lines kan också användas för att rensa upp konstruktionslinjer.
+
+## 5.5.2.10 Punktfönster
+
+Välj hörn med ett fönster.
+
+Detta fångstläge kan användas som en snabb metod för att bygga DDLoops ( CAD > Build > DDLoop), FFLoops ( CAD > Build > FFLoop), tunnlar ( CAD > Build > Tunnel), CLines ( CAD >
+
+Build > CLines) och GLines ( CAD > Build > GLines).
+
+Även om detta fångstläge oftast används för att välja flera punkter längs CLines får hörn ligga på alla elementtyper, bland annat FF-element, DD-element, GPlanes, GLines och CLines.
+
+- Videodemonstration av modellbyggande med FFLoop
+
+- Videodemonstration av modellbyggande med DDLoop
+
+- Videodemonstration av modellförenkling med skivning
+
+![Figure from page 390](/images/page-390-img-1.png)
+
+Om du i figuren ovan väljer en eller flera punkter innan du väljer ett fönster läggs de punkter som fönstret omfattar till de befintliga punkterna, med början vid den närmaste tidigare valda punkten. Om du till exempel väljer punkt 3 innan du väljer ett fönster och sedan använder ett fönster som omfattar punkterna 4, 5 och 6, läggs dessa punkter till i den ordningen.
+
+Om du i stället väljer punkt 3 innan du väljer ett fönster och sedan använder ett fönster som omfattar punkterna 1, 2 och 10, läggs dessa punkter till i ordningen 2, 1 och därefter 10.
+
+Om du i figuren ovan inte väljer någon punkt innan du väljer ett fönster väljs fönsterpunkterna med början på platser som ligger så långt från varandra som möjligt.
+
+Om du till exempel väljer ett fönster över alla punkter väljs punkterna i ordningen 2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 2, eftersom punkterna 2 och 6 ligger längst från varandra.
+
+Eftersom detta exempel bildar en sluten slinga väljs punkterna på det sättet.
+
+CAD > Build > DDLoop).
+
+Detta bildar en slinga som lämpar sig för DDLoop-konstruktion (
+
+![Figure from page 352](/images/page-352-img-2.png)
+
+Om du i figuren ovan väljer punkt 1 innan du väljer ett fönster och sedan använder ett fönster som omfattar alla punkter väljs alla punkter enligt följande: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 1, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 12.
+
+Detta bildar två slingor som lämpar sig för FFLoop-konstruktion ( CAD > Build > FFLoop). Om du i stället väljer punkt 3 innan du väljer ett fönster och sedan använder ett fönster som omfattar punkterna 1, 2 och 10, läggs dessa punkter till i ordningen 2, 1 och därefter 10.
+
+Anmärkningar:
+
+Placeringen av alla punkter längs konstruktionslinjerna kan visas genom att ställa in parametern View > Render > Cline dot radius.
+
+Innan du använder detta spårningsfångstläge bör konstruktionslinjerna rensas upp med funktionen CAD > Pack and Renumber Clines.
+
+Funktionen CAD > Edit > Smooth Construction Lines kan också användas för att rensa upp konstruktionslinjer.
+
+## 5.5.2.11 Fångst till rektangulärt nät
+
+Fånga till ett rektangulärt nät. Ingen markeringsruta visas där markörens hårkors korsar varandra.
+
+All markörrörelse begränsas till nätpunkterna.
+
+Nätet kan orienteras i planen X-Y, Y-Z eller X-Z, med önskat avstånd och önskad placering. Använd följande för att ange dessa parametrar
+
+CAD > Snap > Cursor/Grid Setup Ange markörens/nätets avstånd och orientering.
+
+Ett exempel på hur nätfångst används vid modellbyggande finns i
+
+Frihandsskissning - rum-och-pelarbrytning.
+
+## 5.5.2.12 Fångst till cirkulärt nät
+
+Fånga till ett cylindriskt nät. Ingen markeringsruta visas där markörens hårkors korsar varandra.
+
+All markörrörelse begränsas till nätpunkterna.
+
+Nätet kan orienteras i planen X-Y, Y-Z eller X-Z, med önskat avstånd och önskad placering. Använd följande för att ange dessa parametrar
+
+CAD > Snap > Cursor/Grid Setup Ange markörens/nätets avstånd och orientering.
+
+## 5.5.2.13 X-nätfångst
+
+Fånga till ett x-nätavstånd.
+
+![Figure from page 392](/images/page-392-img-20.png)
+
+Om markeringsrutan ligger över ett hörn på ett objekt väljs det hörnet.
+
+Annars väljs den närmaste punkten vid x-nätavståndet på den närmaste kanten.
+
+Markeringsrutan måste ligga över ett objekt eller en konstruktionslinje.
+
+Eftersom x-koordinatvärdena är bundna till det angivna X-nätavståndet beräknas y- och z-koordinatvärdena ur ekvationen för den valda linjen.
+
+Nätavstånd och placering anges antingen genom att klicka på knappen X-Grid Snap en andra gång eller med
+
+CAD > Snap > Cursor/Grid Setup Ange markörens/nätets avstånd och orientering.
+
+X-nätfångst kan användas tillsammans med något av följande:
+
+CAD > Snap > None Inaktivera fångst.
+
+CAD > Snap > Edge Fånga till närmaste kant.
+
+CAD > Snap > Tangent Snap Tvinga markören att bli tangent till den valda kanten.
+
+## 5.5.2.14 Y-nätfångst
+
+Fånga till ett y-nätavstånd.
+
+![Figure from page 393](/images/page-393-img-17.png)
+
+Om markeringsrutan ligger över ett hörn på ett objekt väljs det hörnet.
+
+Annars väljs den närmaste punkten vid y-nätavståndet på den närmaste kanten.
+
+Markeringsrutan måste ligga över ett objekt eller en konstruktionslinje.
+
+Eftersom y-koordinatvärdena är bundna till det angivna y-nätavståndet beräknas x- och z-koordinatvärdena ur ekvationen för den valda linjen.
+
+Nätavstånd och placering anges antingen genom att klicka på knappen Y-Grid Snap en andra gång eller med
+
+CAD > Snap > Cursor/Grid Setup Ange markörens/nätets avstånd och orientering.
+
+Y-nätfångst kan användas tillsammans med något av följande:
+
+CAD > Snap > None Inaktivera fångst.
+
+CAD > Snap > Edge Fånga till närmaste kant.
+
+CAD > Snap > Tangent Snap Tvinga markören att bli tangent till den valda kanten.
+
+## 5.5.2.15 Z-nätfångst
+
+Fånga till ett z-nätavstånd.
+
+![Figure from page 394](/images/page-394-img-7.png)
+
+Om markeringsrutan ligger över ett hörn på ett objekt väljs det hörnet.
+
+Annars väljs den närmaste punkten vid y-nätavståndet på den närmaste kanten.
+
+Markeringsrutan måste ligga över ett objekt eller en konstruktionslinje.
+
+Eftersom z-koordinatvärdena är bundna till det angivna Z-nätavståndet beräknas x- och y-koordinatvärdena ur ekvationen för den valda linjen.
+
+Nätavstånd och placering anges antingen genom att klicka på knappen Z-Grid Snap en andra gång eller med
+
+CAD > Snap > Cursor/Grid Setup Ange markörens/nätets avstånd och orientering.
+
+Z-nätfångst kan användas tillsammans med något av följande:
+
+CAD > Snap > None Inaktivera fångst.
+
+CAD > Snap > Edge Fånga till närmaste kant.
+
+CAD > Snap > Tangent Snap Tvinga markören att bli tangent till den valda kanten.
+
+## 5.5.2.16 Inställning av markör/nät
+
+Ange markörens/nätets placering, avstånd och orientering.
+
+![Figure from page 395](/images/page-395-img-3.png)
+
+X, Y och Z Origin - anger koordinaterna för nätets mittpunkt.
+
+Pick - aktiverar markörens hårkors så att markörens/nätets bas kan väljas interaktivt från
+
+modellen.
+
+Spacing - anger avståndet mellan nätpunkterna.
+
+Angle - anger vinkeln (i grader) mellan radierna i det cylindriska nätet.
+
+#### Intervals - anger antalet nätpunkter som ska visas.
+
+CAD > Snap > XY Cursor - begränsar markörens hårkors och fångstnätet till X-Y-planet.
+
+CAD > Snap > YZ Cursor - begränsar markörens hårkors och fångstnätet till Y-Z-planet.
+
+CAD > Snap > XZ Cursor - begränsar markörens hårkors och fångstnätet till X-Z-planet.
+
+CAD > Snap > User defined Cursor - begränsar markörens hårkors och fångstnätet till det användardefinierade planet.
+
+Det användardefinierade koordinatsystemet är endast aktivt vid fångst till rektangulärt och cirkulärt nät ( CAD > Snap > Grid Snap och CAD > Snap > Cylinder Snap).
+
+Det användardefinierade planet anges med dess stupning (j), stupningsriktning (J) och rake (a) så att:
+
+- Pnt on X - Den lokala x-axeln ( _x'_ ) definieras längs planets strykning. En punkt på denna axel kan väljas med denna funktion.
+
+- Pnt on Y - Den lokala y-axeln ( _y'_ ) definieras som nedåt längs stupningen. En punkt på denna axel kan väljas med denna funktion.
+
+- Den lokala z-axeln är vinkelrät mot planet.
+
+- Norm - aktiverar markören så att en yta kan väljas interaktivt, varefter det lokala UCS-planet görs parallellt med den. Planets stupning och stupningsriktning ställs in vinkelrätt mot den valda ytan.
+
+- Rake - möjliggör rotation av X' runt den lokala z-axeln.
+
+![Figure from page 396](/images/page-396-img-2.png)
+
+![Figure from page 396](/images/page-396-img-4.png)
+
+Ett exempel på hur nätfångst används vid modellbyggande finns i Frihandsskissning - rum-och-pelarbrytning.

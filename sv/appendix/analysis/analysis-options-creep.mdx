@@ -1,0 +1,45 @@
+---
+title: "Analys > Alternativ > Creep"
+---
+
+Utför elasto-visko-plastisk krypanalys.
+
+![Figure from page 485](/images/page-485-img-3.png)
+
+Denna funktion används endast i icke-linjära analyser (3D FF-block i Map3D Non-Linear och DD-plan i Map3D Fault-Slip). Krypmodellen kan användas enbart som en teknik för att dämpa de icke-linjära deformationerna eller, om krypalternativet är aktiverat, för tidsberoende simulering av krypning i realtid.
+
+Vid varje krypsteg beräknas spänningstillståndet för alla plasticerande element (element där spänningen överstiger hållfastheten) som hållfastheten plus krypmotståndet. Detta begränsar storleken på det plastiska krypinkrementet Deplastic för varje plasticerande element.
+
+s = _Strength_ + _C_ Deplastic /D _t_
+
+_C_ = _G_ D _t_
+
+där krypmotståndet bestäms som krypkoefficienten _C_ multiplicerad med den plastiska töjningshastigheten Deplastic /D _t_. Observera att användaren måste välja både krypkoefficienten _C_ och tidssteget D _t_ och därefter ange kvoten mellan dessa som den viskösa modulen _G_. Bidraget till spänningen s från krypinkrementet är överskottsspänningen, som ges av
+
+Ds  = _C_ Deplastic /D _t_
+
+Den största överskottsspänningen för alla plasticerande element anges med Plot > Surface Components > Ferr
+
+Om krypalternativet är aktiverat utför Map3D endast ett krypinkrement för varje brytningssteg. Den förflutna tiden kan därmed bestämmas som produkten av det aktuella tidsstegsnumret _is_ (dialogrutan Analysis) och det användardefinierade tidssteget D _t_.
+
+Total förfluten tid = _is_ D _t_
+
+Användaren kan vilja upprepa flera brytningssteg utan att lägga till någon ny brytning, helt enkelt för att låta modellen krypa under ett kontrollerat antal steg.
+
+Om krypalternativet inte är aktiverat utför Map3D så många krypinkrement som krävs för att minska _fer_ under spänningstoleransen _STOL_ innan nästa brytningssteg påbörjas.
+
+I båda fallen bestäms den ackumulerade plastiska töjningen eplastic som summan av de plastiska krypinkrementen Deplastic för alla krypsteg.
+
+Relaterade ämnen:
+
+Plot > Surface Components > DTs Excess Shear Stress
+
+Plot > Surface Components > DEs Incremental Shear Strain
+
+Plot > Surface Components > Ts Shear Stress
+
+Plot > Surface Components > Es Shear Strain
+
+Markera denna funktion innan Map3D BEM-analysen utförs
+
+Analysis > BEM Analysis

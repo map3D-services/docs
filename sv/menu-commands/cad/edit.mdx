@@ -1,0 +1,1275 @@
+---
+title: "Edit"
+---
+
+## 5.5.4.1 Entity Properties
+
+Redigera blocktyp, färg, brytningssekvens etc.
+
+Rutinen kan startas antingen genom att klicka på knappen eller genom att högerklicka på ett objekt. När rutinen startas uppmanas man först att bygga en lista över de objekt som ska redigeras
+
+![Figure from page 406](/images/page-406-img-14.png)
+
+- Om Tools > Shift-key Selection är markerat måste Shift-tangenten hållas nedtryckt för att flera objekt ska kunna väljas.
+
+- Som standard läggs valda objekt till i listan, men om Ctrl-tangenten hålls nedtryckt tas valda objekt i stället bort från listan.
+
+- Medan Shift- eller Ctrl-tangenten hålls nedtryckt kan ett korsande markeringsfönster dras upp.
+
+- Användningen av detta verktygsfält beskrivs i detalj i Build A List of Entities for Editing
+
+- Om mellanslagstangenten trycks ned aktiveras automatiskt den senast använda redigeringsfunktionen.
+
+- Om Alt-tangenten hålls nedtryckt vid högerklick upprepas automatiskt den senast använda redigeringsfunktionen.
+
+När de önskade objekten har valts kan någon av redigeringsknapparna väljas:
+
+CAD > Edit > Entity Properties Redigera blocktyp, färg, brytningssekvens, CAD > Edit > Erase Entities Radera valda objekt, CAD > Edit > Move Entities Flytta valda objekt, CAD > Edit > Copy Entities Kopiera valda objekt, CAD > Edit > Scale Entities Skala valda objekt, CAD > Edit > Rotate Azimuth Rotera azimuten för valda objekt, CAD > Edit > Rotate Dip Rotera stupningen för valda objekt,
+
+CAD > Edit > Dump to File Dumpa valda objekt till en fil,
+
+CAD > Edit > Group Gruppera valda objekt till ett enda block,
+
+- dubbelklicka på en valfri hörnpunkt för att köra den markerade funktionen,
+
+- högerklicka för att visa en lista med alternativ.
+
+Om något av fälten i dialogrutan visar "Variable" beror det på att några av de valda blocken har olika egenskaper för det fältet. Om dessa egenskaper ska lämnas som de är (dvs. olika för varje block) lämnas fältet som "Variable". Om fältets värde ska ändras för alla valda block anges önskat värde.
+
+![Figure from page 407](/images/page-407-img-6.png)
+
+Block Volume - Om alla FF-block har valts visas blockens sammanlagda volym. Om alla FF-block har valts visas blockens sammanlagda volym.
+
+DDPlane Area - Om alla DD-block har valts visas den sammanlagda arean för alla DDPlanes som ingår i DDLoop.
+
+Block Name - anger ett beskrivande namn för blocket.
+
+Element Type - anger vilken typ av randelement som används för blocket.
+
+- Displacement Discontinuity - DD-element bör användas för tabulära utbrytningar, sprickor och förkastningsplan.
+
+- Fictitious Force - FF-element bör användas för tredimensionella objekt såsom utbrytningar, alternativa materialzoner, återfyllda brytningsrum etc.
+
+- Inactive-element kan användas för att visa objekt som endast ska ingå i visualiseringen och inte användas i själva spänningsanalysen.
+
+- Observera att DD-element kan ändras till GPlanes.
+
+Block Colour - anger det färgnummer som används för att visa blocket.
+
+- Anger det färgnummer som tilldelas varje knapp. Totalt finns 10 färger tillgängliga för visning. De är numrerade
+
+- 1 till 10,
+
+11 till 20,
+
+21 till 30 osv.,
+
+- så att samma färg visas för numren 1, 11, 21...,
+
+- 2, 22, 32...,
+
+- 3, 23, 33... osv.
+
+Fixed Element Width - anger den användardefinierade elementbredden.
+
+- Denna parameter kan användas för att tvinga fram enhetlig diskretisering på valda objekt. Mycket stor försiktighet bör iakttas vid angivande av detta värde, eftersom ett litet värde lätt kan leda till en enorm problemstorlek.
+
+- I allmänhet bör detta alternativ inte användas (avmarkerat) och diskretiseringen bör överlåtas åt parametrarna _AL_ och _AG_. Dessa parametrar koncentrerar element endast där analysresultat efterfrågas, vilket optimerar användningen av element och minimerar problemstorleken. För ytterligare diskussion, se
+
+CAD > Properties Control Parameters
+
+- Parametern kan också användas för att undvika att ytor med sidor som är större än detta skapas under skärningsanalysen. Ytor vars sidlängd överstiger denna dimension kommer inte att kollapsas
+
+#### Analysis > Options > Collapse
+
+- Under diskretiseringsprocessen delas varje yta vars sidlängd överstiger denna dimension upp, för att förhindra att ytor med större sidor än så uppstår.
+
+- Ett exempel på användningen av denna parameter finns i Tabular Mining Example
+
+Matl_Code LERD/MStep - anger den materialkod som ersätts i blocket vid LERD/LSS-beräkningen.
+
+Den första rutan är avsedd för materialkoden.
+
+Den andra rutan används för att ange numret på det brytningssteg då beräkningen ska utföras. Om rutan lämnas tom utförs LERD-beräkningen för alla steg.
+
+#### Analysis > Options > LERD/LSS.
+
+DDPlane Thickness - anger tjockleken på det material som förs in i DD-elementet (dvs. förkastningslera, lagrets mäktighet, brytningsbredd eller pelarhöjd).
+
+- Elementets normala förskjutning (konvergens) när det är fyllt begränsas till denna tjocklek. Den normala förskjutningen (konvergens) och skjuvförskjutningen (glidning) divideras också med tjockleken för att bestämma den töjning som uppstår i fyllnadsmaterialet
+
+Mohr-Coulomb i DD-plan
+
+Fault-Gouge i DD-plan Backfill-Hyperbolic i DD-plan
+
+- Parametern ska anges i samma enheter som används för koordinatpositionerna (t.ex. meter eller fot).
+
+Mining Step n - anger den materialkod som används för detta block i brytningssteg n.
+
+- I exemplet ovan finns blocket inte i steg 1, material #2 (malm) förs in i steg 2, blocket bryts ut i steg 3 (materialkod 0 innebär utbrytning) och slutligen förs material #5 (återfyllning) in i steg 4.
+
+- När ett positivt materialnummer används placeras materialet i blocket med det angivna initiala spänningstillståndet och får sedan deformeras enligt de elastiska/plastiska egenskaper som har angetts för det materialnumret.
+
+- När ett negativt materialnummer används placeras materialet i blocket med det angivna initiala spänningstillståndet, men spänningstillståndet hålls vid dessa värden oavsett deformationer, vilket ger ett spänningsrandvillkor.
+
+Extrude DD into FF blocks - gör det möjligt att extrudera ett DD-plan till ett FF-block. Extrusionsvektorn efterfrågas
+
+More Steps - gör det möjligt att ange ytterligare brytningssteg.
+
+Clear All Steps - rensar alla brytningssteg (1-100).
+
+Copy From… - gör det möjligt att välja ett annat block att kopiera objektegenskaperna från.
+
+OK - slutför redigeringen av block och ändrar de egenskaper som har ändrats.
+
+Cancel - avbryter blockredigeringen.
+
+När en redigeringsåtgärd har slutförts finns det ett enda tillfälle att ångra ändringarna genom att välja
+
+#### Undo
+
+Samma urval kan också återställas och samma uppsättning objekt ändras igen genom att välja
+
+#### Redo
+
+DD-block kan extruderas till 3D FF-block helt enkelt genom att elementtypen ändras från Displacement Discontinuity till Fictitious Force.
+
+![Figure from page 409](/images/page-409-img-18.png)
+
+I detta fall definierar hörn 1 till 4 blockets bas. Ovansidan och sidorna genereras automatiskt under extrusionen. FF-block kan kollapsas till DD-plan genom att elementtypen ändras från Fictitious Force till Displacement Discontinuity. I detta fall blir blockets bas (sidan som definieras av hörn 1, 2, 3 och 4) DD-planet och resten av blockets sidor kasseras.
+
+Observera att det är möjligt att skapa block med noll volym, till exempel genom att ange en offsetvektor med längden noll. Detta gör det möjligt för användare att konstruera enskilda FF-ytor om så önskas. Även om detta är tillåtet rekommenderas det inte, eftersom det kan leda till icke slutna volymer.
+
+Anmärkningar
+
+Olika färgnummer bör användas för att representera logiska grupperingar av block (t.ex. för olika nivåer, sektioner eller logiska brytningsenheter såsom ortdrivning, brytning etc.). Dessa färger kan definieras av användaren
+
+#### Tools > Custom Colours
+
+Alla block med samma färgnummer kombineras automatiskt av Map3D till enskilda komplexa former.
+
+Eftersom det är enkelt att slå på och av visningen av specifika blockfärgsnummer
+
+#### View > Hide Block Colours
+
+Detta ger ett effektivt sätt att arbeta med komplexa modelldata.
+
+Dubbelklickstiden kan justeras med
+
+#### Tools > Double Click Time
+
+För en diskussion om aspekter av modellbyggnad, se:
+
+#### Modellbyggnad och redigering
+
+För handledningar om modellbyggnad, se:
+
+Handledningar för modellbyggnad
+
+## 5.5.4.2 Erase Entities
+
+Radera valda objekt.
+
+Rutinen kan startas antingen genom att klicka på knappen eller genom att högerklicka på ett objekt. När rutinen startas uppmanas man först att bygga en lista över de objekt som ska redigeras
+
+![Figure from page 410](/images/page-410-img-17.png)
+
+- Om Tools > Shift-key Selection är markerat måste Shift-tangenten hållas nedtryckt för att flera objekt ska kunna väljas.
+
+- Som standard läggs valda objekt till i listan, men om Ctrl-tangenten hålls nedtryckt tas valda objekt i stället bort från listan.
+
+- Medan Shift- eller Ctrl-tangenten hålls nedtryckt kan ett korsande markeringsfönster dras upp.
+
+- Användningen av detta verktygsfält beskrivs i detalj i Build A List of Entities for Editing
+
+- Om mellanslagstangenten trycks ned aktiveras automatiskt den senast använda redigeringsfunktionen.
+
+- Om Alt-tangenten hålls nedtryckt vid högerklick upprepas automatiskt den senast använda redigeringsfunktionen.
+
+När de önskade objekten har valts kan någon av redigeringsknapparna väljas:
+
+CAD > Edit > Entity Properties Redigera blocktyp, färg, brytningssekvens, CAD > Edit > Erase Entities Radera valda objekt, CAD > Edit > Move Entities Flytta valda objekt, CAD > Edit > Copy Entities Kopiera valda objekt,
+
+CAD > Edit > Scale Entities Skala valda objekt,
+
+CAD > Edit > Rotate Azimuth Rotera azimuten för valda objekt, CAD > Edit > Rotate Dip Rotera stupningen för valda objekt, CAD > Edit > Dump to File Dumpa valda objekt till en fil,
+
+CAD > Edit > Group Gruppera valda objekt till ett enda block,
+
+- dubbelklicka på en valfri hörnpunkt för att köra den markerade funktionen,
+
+- högerklicka för att visa en lista med alternativ.
+
+När en redigeringsåtgärd har slutförts finns det ett enda tillfälle att ångra ändringarna genom att välja
+
+#### Undo
+
+Samma urval kan också återställas och samma uppsättning objekt ändras igen genom att välja
+
+#### Redo
+
+Dubbelklickstiden kan justeras med
+
+Tools > Double Click Time
+
+## 5.5.4.3 Move Entities
+
+Flytta valda objekt.
+
+Rutinen kan startas antingen genom att klicka på knappen eller genom att högerklicka på ett objekt. När rutinen startas uppmanas man först att bygga en lista över de objekt som ska redigeras
+
+![Figure from page 411](/images/page-411-img-22.png)
+
+- Om Tools > Shift-key Selection är markerat måste Shift-tangenten hållas nedtryckt för att flera objekt ska kunna väljas.
+
+- Som standard läggs valda objekt till i listan, men om Ctrl-tangenten hålls nedtryckt tas valda objekt i stället bort från listan.
+
+- Medan Shift- eller Ctrl-tangenten hålls nedtryckt kan ett korsande markeringsfönster dras upp.
+
+- Användningen av detta verktygsfält beskrivs i detalj i Build A List of Entities for Editing
+
+- Om mellanslagstangenten trycks ned aktiveras automatiskt den senast använda redigeringsfunktionen.
+
+- Om Alt-tangenten hålls nedtryckt vid högerklick upprepas automatiskt den senast använda redigeringsfunktionen.
+
+När de önskade objekten har valts kan någon av redigeringsknapparna väljas:
+
+CAD > Edit > Entity Properties Redigera blocktyp, färg, brytningssekvens, CAD > Edit > Erase Entities Radera valda objekt, CAD > Edit > Move Entities Flytta valda objekt, CAD > Edit > Copy Entities Kopiera valda objekt,
+
+CAD > Edit > Scale Entities Skala valda objekt, CAD > Edit > Rotate Azimuth Rotera azimuten för valda objekt, CAD > Edit > Rotate Dip Rotera stupningen för valda objekt, CAD > Edit > Dump to File Dumpa valda objekt till en fil, CAD > Edit > Group Gruppera valda objekt till ett enda block,
+
+- dubbelklicka på en valfri hörnpunkt för att köra den markerade funktionen,
+
+- högerklicka för att visa en lista med alternativ.
+
+![Figure from page 412](/images/page-412-img-9.png)
+
+X, Y and Z – offset anger offsetvektorns komponenter. Alla valda objekt flyttas med detta belopp.
+
+Pick - aktiverar markörens hårkors så att offsetvektorn kan väljas interaktivt från modellen. Detta kräver att två punkter väljs för att definiera vektorn.
+
+Length, Plunge and Direction - anger offsetvektorns komponenter. Alla valda objekt flyttas med detta belopp.
+
+Norm - aktiverar markören så att en yta kan väljas interaktivt som offsetvektorn ska vara normal mot.
+
+För att underlätta det visuella valet av punkter från modellen finns alla fångstfunktioner tillgängliga.
+
+#### CAD > Snap
+
+När de har valts visas offsetvektorns komponenter i dialogrutan.
+
+Edit - slutför redigeringen och startar redigering av objektegenskaperna för de valda blocken.
+
+OK - slutför redigeringen av offsetvektorn och flyttar de valda blocken.
+
+Cancel - avbryter flyttningen av objekt.
+
+När en redigeringsåtgärd har slutförts finns det ett enda tillfälle att ångra ändringarna genom att välja
+
+#### Undo
+
+Samma urval kan också återställas och samma uppsättning objekt ändras igen genom att välja
+
+#### Redo
+
+Dubbelklickstiden kan justeras med
+
+Tools > Double Click Time
+
+## 5.5.4.4 Copy Entities
+
+Kopiera valda objekt.
+
+Rutinen kan startas antingen genom att klicka på knappen eller genom att högerklicka på ett objekt. När rutinen startas uppmanas man först att bygga en lista över de objekt som ska redigeras
+
+![Figure from page 87](/images/page-87-img-12.png)
+
+- Om Tools > Shift-key Selection är markerat måste Shift-tangenten hållas nedtryckt för att flera objekt ska kunna väljas.
+
+- Som standard läggs valda objekt till i listan, men om Ctrl-tangenten hålls nedtryckt tas valda objekt i stället bort från listan.
+
+- Medan Shift- eller Ctrl-tangenten hålls nedtryckt kan ett korsande markeringsfönster dras upp.
+
+- Användningen av detta verktygsfält beskrivs i detalj i Build A List of Entities for Editing
+
+- Om mellanslagstangenten trycks ned aktiveras automatiskt den senast använda redigeringsfunktionen.
+
+- Om Alt-tangenten hålls nedtryckt vid högerklick upprepas automatiskt den senast använda redigeringsfunktionen.
+
+När de önskade objekten har valts kan någon av redigeringsknapparna väljas:
+
+CAD > Edit > Entity Properties Redigera blocktyp, färg, brytningssekvens, CAD > Edit > Erase Entities Radera valda objekt, CAD > Edit > Move Entities Flytta valda objekt, CAD > Edit > Copy Entities Kopiera valda objekt, CAD > Edit > Scale Entities Skala valda objekt, CAD > Edit > Rotate Azimuth Rotera azimuten för valda objekt, CAD > Edit > Rotate Dip Rotera stupningen för valda objekt, CAD > Edit > Dump to File Dumpa valda objekt till en fil, CAD > Edit > Group Gruppera valda objekt till ett enda block,
+
+- dubbelklicka på en valfri hörnpunkt för att köra den markerade funktionen,
+
+- högerklicka för att visa en lista med alternativ.
+
+![Figure from page 414](/images/page-414-img-1.png)
+
+X, Y and Z – offset anger offsetvektorns komponenter. Alla valda objekt kopieras till den plats som anges av denna offset.
+
+Pick - aktiverar markörens hårkors så att offsetvektorn kan väljas interaktivt från modellen. Detta kräver att två punkter väljs för att definiera vektorn.
+
+Length, Plunge and Direction - anger offsetvektorns komponenter. Alla valda objekt kopieras till den plats som anges av denna offset.
+
+Norm - aktiverar markören så att en yta kan väljas interaktivt som offsetvektorn ska vara normal mot.
+
+För att underlätta det visuella valet av punkter från modellen finns alla fångstfunktioner tillgängliga.
+
+#### CAD > Snap
+
+När de har valts visas offsetvektorns komponenter i dialogrutan.
+
+Edit - slutför redigeringen och startar redigering av objektegenskaperna för de valda blocken.
+
+OK - slutför redigeringen av offsetvektorn och flyttar de valda blocken.
+
+Cancel - avbryter flyttningen av objekt.
+
+När en redigeringsåtgärd har slutförts finns det ett enda tillfälle att ångra ändringarna genom att välja
+
+#### Undo
+
+Samma urval kan också återställas och samma uppsättning objekt ändras igen genom att välja
+
+#### Redo
+
+Dubbelklickstiden kan justeras med
+
+Tools > Double Click Time
+
+## 5.5.4.5 Scale Entities
+
+Skala de valda objekten.
+
+Rutinen kan startas antingen genom att klicka på knappen eller genom att högerklicka på ett objekt. När rutinen startas uppmanas man först att bygga en lista över de objekt som ska redigeras
+
+![Figure from page 415](/images/page-415-img-2.png)
+
+- Om Tools > Shift-key Selection är markerat måste Shift-tangenten hållas nedtryckt för att flera objekt ska kunna väljas.
+
+- Som standard läggs valda objekt till i listan, men om Ctrl-tangenten hålls nedtryckt tas valda objekt i stället bort från listan.
+
+- Medan Shift- eller Ctrl-tangenten hålls nedtryckt kan ett korsande markeringsfönster dras upp.
+
+- Användningen av detta verktygsfält beskrivs i detalj i Build A List of Entities for Editing
+
+- Om mellanslagstangenten trycks ned aktiveras automatiskt den senast använda redigeringsfunktionen.
+
+- Om Alt-tangenten hålls nedtryckt vid högerklick upprepas automatiskt den senast använda redigeringsfunktionen.
+
+När de önskade objekten har valts kan någon av redigeringsknapparna väljas:
+
+CAD > Edit > Entity Properties Redigera blocktyp, färg, brytningssekvens, CAD > Edit > Erase Entities Radera valda objekt, CAD > Edit > Move Entities Flytta valda objekt, CAD > Edit > Copy Entities Kopiera valda objekt, CAD > Edit > Scale Entities Skala valda objekt,
+
+CAD > Edit > Rotate Azimuth Rotera azimuten för valda objekt, CAD > Edit > Rotate Dip Rotera stupningen för valda objekt, CAD > Edit > Dump to File Dumpa valda objekt till en fil, CAD > Edit > Group Gruppera valda objekt till ett enda block,
+
+- dubbelklicka på en valfri hörnpunkt för att köra den markerade funktionen,
+
+- högerklicka för att visa en lista med alternativ.
+
+![Figure from page 415](/images/page-415-img-23.png)
+
+X, Y and Z – coordinates anger koordinaterna för skalningscentrum. Under skalningen förblir denna punkt stillastående. Alla andra punkter flyttas för att uppnå önskad skalning.
+
+Pick - aktiverar markörens hårkors så att skalningscentrum kan väljas interaktivt från modellen.
+
+För att underlätta det visuella valet av punkter från modellen finns alla fångstfunktioner tillgängliga.
+
+CAD > Snap
+
+När det har valts visas skalningscentrumets komponenter i dialogrutan.
+
+Centroid - beräknar tyngdpunkten för alla valda objekt.
+
+OK - slutför redigeringen av koordinaterna och efterfrågar skalfaktorerna.
+
+![Figure from page 416](/images/page-416-img-4.png)
+
+X, Y and Z - scale anger det belopp med vilket objekten ska skalas. Nedan skalas blocket 1.5 gånger i y-riktningen.
+
+![Figure from page 416](/images/page-416-img-6.png)
+
+Edit - slutför redigeringen och startar redigering av objektegenskaperna för de valda blocken.
+
+OK - slutför redigeringen av skalfaktorerna och skalar de valda objekten.
+
+Cancel - avbryter skalningen av objekt.
+
+När en redigeringsåtgärd har slutförts finns det ett enda tillfälle att ångra ändringarna genom att välja
+
+#### Undo
+
+Samma urval kan också återställas och samma uppsättning objekt ändras igen genom att välja
+
+Redo
+
+Dubbelklickstiden kan justeras med
+
+Tools > Double Click Time
+
+## 5.5.4.6 Rotate Azimuth
+
+Rotera azimuten för valda objekt.
+
+Rutinen kan startas antingen genom att klicka på knappen eller genom att högerklicka på ett objekt. När rutinen startas uppmanas man först att bygga en lista över de objekt som ska redigeras
+
+![Figure from page 417](/images/page-417-img-2.png)
+
+- Om Tools > Shift-key Selection är markerat måste Shift-tangenten hållas nedtryckt för att flera objekt ska kunna väljas.
+
+- Som standard läggs valda objekt till i listan, men om Ctrl-tangenten hålls nedtryckt tas valda objekt i stället bort från listan.
+
+- Medan Shift- eller Ctrl-tangenten hålls nedtryckt kan ett korsande markeringsfönster dras upp.
+
+- Användningen av detta verktygsfält beskrivs i detalj i Build A List of Entities for Editing
+
+- Om mellanslagstangenten trycks ned aktiveras automatiskt den senast använda redigeringsfunktionen.
+
+- Om Alt-tangenten hålls nedtryckt vid högerklick upprepas automatiskt den senast använda redigeringsfunktionen.
+
+När de önskade objekten har valts kan någon av redigeringsknapparna väljas:
+
+CAD > Edit > Entity Properties Redigera blocktyp, färg, brytningssekvens, CAD > Edit > Erase Entities Radera valda objekt, CAD > Edit > Move Entities Flytta valda objekt, CAD > Edit > Copy Entities Kopiera valda objekt, CAD > Edit > Scale Entities Skala valda objekt, CAD > Edit > Rotate Azimuth Rotera azimuten för valda objekt, CAD > Edit > Rotate Dip Rotera stupningen för valda objekt, CAD > Edit > Dump to File Dumpa valda objekt till en fil, CAD > Edit > Group Gruppera valda objekt till ett enda block,
+
+- dubbelklicka på en valfri hörnpunkt för att köra den markerade funktionen,
+
+- högerklicka för att visa en lista med alternativ.
+
+![Figure from page 417](/images/page-417-img-22.png)
+
+X, Y and Z – coordinates anger koordinaterna för rotationscentrum.
+
+Pick - aktiverar markörens hårkors så att skalningscentrum kan väljas interaktivt från modellen.
+
+För att underlätta det visuella valet av punkter från modellen finns alla fångstfunktioner tillgängliga.
+
+#### CAD > Snap
+
+När det har valts visas skalningscentrumets komponenter i dialogrutan.
+
+Centroid - beräknar tyngdpunkten för alla valda objekt.
+
+OK - slutför redigeringen av koordinaterna och efterfrågar skalfaktorerna.
+
+![Figure from page 418](/images/page-418-img-3.png)
+
+- Azimuth - anger den vinkel (i grader) som de valda objekten ska roteras. · Rotationen sker i X-Y-planet, så alla vertikala linjer förblir vertikala.
+
+![Figure from page 418](/images/page-418-img-5.png)
+
+Edit - slutför redigeringen och startar redigering av objektegenskaperna för de valda blocken.
+
+OK - slutför redigeringen av azimuten och roterar de valda objekten.
+
+Cancel - avbryter rotationen av objekt.
+
+När en redigeringsåtgärd har slutförts finns det ett enda tillfälle att ångra ändringarna genom att välja
+
+Undo
+
+Samma urval kan också återställas och samma uppsättning objekt ändras igen genom att välja
+
+Redo
+
+Dubbelklickstiden kan justeras med
+
+Tools > Double Click Time
+
+## 5.5.4.7 Rotate Dip
+
+Rotera stupningen för valda objekt.
+
+Rutinen kan startas antingen genom att klicka på knappen eller genom att högerklicka på ett objekt. När rutinen startas uppmanas man först att bygga en lista över de objekt som ska redigeras
+
+![Figure from page 419](/images/page-419-img-2.png)
+
+- Om Tools > Shift-key Selection är markerat måste Shift-tangenten hållas nedtryckt för att flera objekt ska kunna väljas.
+
+- Som standard läggs valda objekt till i listan, men om Ctrl-tangenten hålls nedtryckt tas valda objekt i stället bort från listan.
+
+- Medan Shift- eller Ctrl-tangenten hålls nedtryckt kan ett korsande markeringsfönster dras upp.
+
+- Användningen av detta verktygsfält beskrivs i detalj i Build A List of Entities for Editing
+
+- Om mellanslagstangenten trycks ned aktiveras automatiskt den senast använda redigeringsfunktionen.
+
+- Om Alt-tangenten hålls nedtryckt vid högerklick upprepas automatiskt den senast använda redigeringsfunktionen.
+
+När de önskade objekten har valts kan någon av redigeringsknapparna väljas:
+
+CAD > Edit > Entity Properties Redigera blocktyp, färg, brytningssekvens, CAD > Edit > Erase Entities Radera valda objekt, CAD > Edit > Move Entities Flytta valda objekt, CAD > Edit > Copy Entities Kopiera valda objekt, CAD > Edit > Scale Entities Skala valda objekt, CAD > Edit > Rotate Azimuth Rotera azimuten för valda objekt, CAD > Edit > Rotate Dip Rotera stupningen för valda objekt,
+
+CAD > Edit > Slice Entities Snitta valda objekt,
+
+CAD > Edit > Dump to File Dumpa valda objekt till en fil, CAD > Edit > Group Gruppera valda objekt till ett enda block,
+
+- dubbelklicka på en valfri hörnpunkt för att köra den markerade funktionen,
+
+- högerklicka för att visa en lista med alternativ.
+
+![Figure from page 419](/images/page-419-img-25.png)
+
+X, Y and Z – coordinates anger koordinaterna för rotationscentrum.
+
+Pick - aktiverar markörens hårkors så att skalningscentrum kan väljas interaktivt från modellen.
+
+För att underlätta det visuella valet av punkter från modellen finns alla fångstfunktioner tillgängliga.
+
+#### CAD > Snap
+
+När det har valts visas skalningscentrumets komponenter i dialogrutan.
+
+Centroid - beräknar tyngdpunkten för alla valda objekt.
+
+OK - slutför redigeringen av koordinaterna och efterfrågar skalfaktorerna.
+
+![Figure from page 420](/images/page-420-img-4.png)
+
+Dip - anger den vinkel (i grader) som de valda objekten ska roteras.
+
+Dip Direction - anger den azimut (i grader) i vilken stupningen ska ske. Stupningsriktningen är 90° från stupningsplanets strykning.
+
+![Figure from page 420](/images/page-420-img-7.png)
+
+Edit - slutför redigeringen och startar redigering av objektegenskaperna för de valda blocken.
+
+OK - slutför redigeringen av stupning och stupningsriktning och roterar de valda objekten.
+
+Cancel - avbryter rotationen av objekt.
+
+När en redigeringsåtgärd har slutförts finns det ett enda tillfälle att ångra ändringarna genom att välja
+
+#### Undo
+
+Samma urval kan också återställas och samma uppsättning objekt ändras igen genom att välja
+
+#### Redo
+
+Dubbelklickstiden kan justeras med
+
+#### Tools > Double Click Time
+
+## 5.5.4.8 Slice Entities
+
+Snitta objekt.
+
+Alla objekt kan snittas, inklusive FF-block, DD-plan, rutnätsplan, rutnätslinjer och konstruktionslinjer.
+
+Videodemo av Model_Simplification_Using_Slicing
+
+Rutinen kan startas antingen genom att klicka på knappen eller genom att högerklicka på ett objekt. När rutinen startas uppmanas man först att bygga en lista över de objekt som ska redigeras
+
+![Figure from page 419](/images/page-419-img-2.png)
+
+- Om Tools > Shift-key Selection är markerat måste Shift-tangenten hållas nedtryckt för att flera objekt ska kunna väljas.
+
+- Som standard läggs valda objekt till i listan, men om Ctrl-tangenten hålls nedtryckt tas valda objekt i stället bort från listan.
+
+- Medan Shift- eller Ctrl-tangenten hålls nedtryckt kan ett korsande markeringsfönster dras upp.
+
+- Användningen av detta verktygsfält beskrivs i detalj i Build A List of Entities for Editing
+
+- Om mellanslagstangenten trycks ned aktiveras automatiskt den senast använda redigeringsfunktionen.
+
+- Om Alt-tangenten hålls nedtryckt vid högerklick upprepas automatiskt den senast använda redigeringsfunktionen.
+
+![Figure from page 421](/images/page-421-img-13.png)
+
+X, Y and Z – coordinate anger en punkt på snitt-/skärplanet.
+
+Pick - aktiverar markörens hårkors så att punkten kan väljas interaktivt.
+
+Dip of Plane, Dip Direction and Normal - anger snitt-/skärplanets orientering.
+
+Norm - aktiverar markören så att en yta kan väljas interaktivt som snittplanet ska vara parallellt med. Planets stupning och stupningsriktning ställs in normalt mot den valda ytan.
+
+Apply Slice Colour - när detta är markerat anger det färgnumret som tilldelas de CLines som skapas vid snittningen, annars används färgen på det objekt som snittas.
+
+Multiple Slices - anger att flera snitt ska skapas med det angivna snittavståndet.
+
+Require Loops - snitt kan antingen vara enkla linjer eller, som tillval, formas till slutna loopar.
+
+Slice Spacing - anger det valfria avståndet mellan flera snitt.
+
+Show Slices (hide other CLines) - döljer automatiskt alla befintliga CLines och visar de nyskapade CLine-snitten.
+
+Slice Spacing (hide all Geometry) - döljer automatiskt all befintlig geometri och visar de nyskapade CLine-snitten.
+
+Slice Spacing (translucent Geometry) - ställer automatiskt in all befintlig geometri som genomskinlig och visar de nyskapade CLine-snitten.
+
+- Det finns flera alternativ under "View > Hide" för att styra visningen av de olika objekten, bland annat:
+
+![Figure from page 422](/images/page-422-img-13.png)
+
+För att underlätta det visuella valet av punkter från modellen finns alla fångstfunktioner tillgängliga.
+
+#### CAD > Snap
+
+När de har valts visas offsetvektorns komponenter i dialogrutan.
+
+Slice - utför snittningen för de valda blocken.
+
+Cancel - avbryter snittning av objekt.
+
+När en redigeringsåtgärd har slutförts finns det ett enda tillfälle att ångra ändringarna genom att välja
+
+Undo
+
+Samma urval kan också återställas och samma uppsättning objekt ändras igen genom att välja
+
+Redo
+
+Dubbelklickstiden kan justeras med
+
+Tools > Double Click Time
+
+## 5.5.4.9 Dump to File
+
+Dumpar valda objekt till en fil.
+
+Rutinen kan startas antingen genom att klicka på knappen eller genom att högerklicka på ett objekt. När rutinen startas uppmanas man först att bygga en lista över de objekt som ska dumpas
+
+![Figure from page 423](/images/page-423-img-14.png)
+
+- Om Tools > Shift-key Selection är markerat måste Shift-tangenten hållas nedtryckt för att flera objekt ska kunna väljas.
+
+- Som standard läggs valda objekt till i listan, men om Ctrl-tangenten hålls nedtryckt tas valda objekt i stället bort från listan.
+
+- Medan Shift- eller Ctrl-tangenten hålls nedtryckt kan ett korsande markeringsfönster dras upp.
+
+- Användningen av detta verktygsfält beskrivs i detalj i Build A List of Entities for Editing
+
+- Om mellanslagstangenten trycks ned aktiveras automatiskt den senast använda redigeringsfunktionen.
+
+- Om Alt-tangenten hålls nedtryckt vid högerklick upprepas automatiskt den senast använda redigeringsfunktionen.
+
+När de önskade objekten har valts kan någon av redigeringsknapparna väljas:
+
+CAD > Edit > Entity Properties Redigera blocktyp, färg, brytningssekvens, CAD > Edit > Erase Entities Radera valda objekt, CAD > Edit > Move Entities Flytta valda objekt, CAD > Edit > Copy Entities Kopiera valda objekt, CAD > Edit > Scale Entities Skala valda objekt, CAD > Edit > Rotate Azimuth Rotera azimuten för valda objekt, CAD > Edit > Rotate Dip Rotera stupningen för valda objekt, CAD > Edit > Dump to File Dumpa valda objekt till en fil,
+
+CAD > Edit > Group Gruppera valda objekt till ett enda block,
+
+- dubbelklicka på en valfri hörnpunkt för att köra den markerade funktionen,
+
+- högerklicka för att visa en lista med alternativ.
+
+Dubbelklickstiden kan justeras med
+
+Tools > Double Click Time
+
+## 5.5.4.10 Group Entities
+
+Gruppera de valda objekten till ett enda block. Detta är ett avancerat alternativ som endast bör användas av erfarna användare.
+
+Ibland kan det vara nödvändigt att radera eller bygga enskilda ytor och sedan gruppera dem till ett enda block. Funktionen grupperar objekt så att ett sömlöst slutet block bildas av enskilda ytor. Observera att användaren vid denna åtgärd måste säkerställa att de grupperade ytorna bildar ett sömlöst, slutet ythölje utan inre ytor. Förekomst av inre ytor kan orsaka fel.
+
+Grupperingsfunktionen infördes för att låta avancerade användare radera några ytelement och bygga upp dem på nytt. Den är också användbar för att sammanfoga ytor som förs in från CAD-paket. Observera att användaren måste säkerställa att det inte finns några inre ytor och att de ytor som grupperas verkligen bildar ett sömlöst, slutet ythölje.
+
+Rutinen kan startas antingen genom att klicka på knappen eller genom att högerklicka på ett objekt. När rutinen startas uppmanas man först att bygga en lista över de objekt som ska grupperas
+
+![Figure from page 424](/images/page-424-img-11.png)
+
+- Om Tools > Shift-key Selection är markerat måste Shift-tangenten hållas nedtryckt för att flera objekt ska kunna väljas.
+
+- Som standard läggs valda objekt till i listan, men om Ctrl-tangenten hålls nedtryckt tas valda objekt i stället bort från listan.
+
+- Medan Shift- eller Ctrl-tangenten hålls nedtryckt kan ett korsande markeringsfönster dras upp.
+
+- Användningen av detta verktygsfält beskrivs i detalj i Build A List of Entities for Editing
+
+- Om mellanslagstangenten trycks ned aktiveras automatiskt den senast använda redigeringsfunktionen.
+
+- Om Alt-tangenten hålls nedtryckt vid högerklick upprepas automatiskt den senast använda redigeringsfunktionen.
+
+När de önskade objekten har valts kan någon av redigeringsknapparna väljas:
+
+CAD > Edit > Entity Properties Redigera blocktyp, färg, brytningssekvens, CAD > Edit > Erase Entities Radera valda objekt, CAD > Edit > Move Entities Flytta valda objekt, CAD > Edit > Copy Entities Kopiera valda objekt, CAD > Edit > Scale Entities Skala valda objekt, CAD > Edit > Rotate Azimuth Rotera azimuten för valda objekt, CAD > Edit > Rotate Dip Rotera stupningen för valda objekt,
+
+CAD > Edit > Dump to File Dumpa valda objekt till en fil,
+
+CAD > Edit > Group Gruppera valda objekt till ett enda block,
+
+- dubbelklicka på en valfri hörnpunkt för att köra den markerade funktionen,
+
+- högerklicka för att visa en lista med alternativ.
+
+Om något av fälten i dialogrutan visar "Variable" beror det på att några av de valda ytorna har olika egenskaper för det fältet. För att gruppera de valda objekten till ett enda block måste alla ytor ha samma inställningar för alla fält. Använd CAD > Edit > Entity Properties för detta.
+
+![Figure from page 147](/images/page-147-img-5.png)
+
+När en redigeringsåtgärd har slutförts finns det ett enda tillfälle att ångra ändringarna genom att välja
+
+#### Undo
+
+Samma urval kan också återställas och samma uppsättning objekt ändras igen genom att välja
+
+#### Redo
+
+Dubbelklickstiden kan justeras med
+
+#### Tools > Double Click Time
+
+## 5.5.4.11 Stretch Verticies
+
+Lägg till en offset till valda hörnpunkter.
+
+Rutinen kan startas antingen genom att klicka på knappen eller genom att högerklicka på en hörnpunkt. När rutinen startas uppmanas man först att bygga en lista över de hörnpunkter som ska sträckas
+
+![Figure from page 426](/images/page-426-img-5.png)
+
+- Om Tools > Shift-key Selection är markerat måste Shift-tangenten hållas nedtryckt för att flera objekt ska kunna väljas.
+
+- Som standard läggs valda objekt till i listan, men om Ctrl-tangenten hålls nedtryckt tas valda objekt i stället bort från listan.
+
+- Medan Shift- eller Ctrl-tangenten hålls nedtryckt kan ett korsande markeringsfönster dras upp.
+
+- Användningen av detta verktygsfält beskrivs i detalj i Build A List of Vertices for Editing
+
+- Om mellanslagstangenten trycks ned aktiveras automatiskt den senast använda redigeringsfunktionen.
+
+- Om Alt-tangenten hålls nedtryckt vid högerklick upprepas automatiskt den senast använda redigeringsfunktionen.
+
+När de önskade objekten har valts kan någon av redigeringsknapparna väljas:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- dubbelklicka på en valfri hörnpunkt för att köra den markerade funktionen,
+
+- högerklicka för att visa en lista med alternativ.
+
+![Figure from page 427](/images/page-427-img-2.png)
+
+X, Y and Z – offset anger sträckvektorns komponenter.
+
+- Alla valda hörnpunkter flyttas till den plats som anges av denna offset.
+
+- Detta kräver att två punkter väljs för att definiera vektorn.
+
+- När de har valts visas offsetvektorns komponenter i dialogrutan.
+
+Pick aktiverar markörens hårkors så att offsetvektorn kan väljas interaktivt från modellen. Detta kräver att två punkter väljs för att definiera vektorn.
+
+Length, Plunge and Direction - anger offsetvektorns komponenter. Alla valda hörnpunkter flyttas med detta belopp.
+
+Norm - aktiverar markören så att en yta kan väljas interaktivt som offsetvektorn ska vara normal mot.
+
+För att underlätta det visuella valet av punkter från modellen finns alla fångstfunktioner tillgängliga.
+
+#### CAD > Snap
+
+När de har valts visas offsetvektorns komponenter i dialogrutan.
+
+OK - slutför redigeringen av offsetvektorn och sträcker de valda hörnpunkterna.
+
+Cancel - avbryter sträckningen av hörnpunkter.
+
+När en redigeringsåtgärd har slutförts finns det ett enda tillfälle att ångra ändringarna genom att välja
+
+#### Undo
+
+Samma urval kan också återställas och samma uppsättning objekt ändras igen genom att välja
+
+#### Redo
+
+Dubbelklickstiden kan justeras med
+
+#### Tools > Double Click Time
+
+## 5.5.4.12 Move Verticies to point
+
+Flytta valda hörnpunkter till en punkt.
+
+Rutinen kan startas antingen genom att klicka på knappen eller genom att högerklicka på en hörnpunkt. När rutinen startas uppmanas man först att bygga en lista över de hörnpunkter som ska flyttas
+
+![Figure from page 428](/images/page-428-img-5.png)
+
+- Om Tools > Shift-key Selection är markerat måste Shift-tangenten hållas nedtryckt för att flera objekt ska kunna väljas.
+
+- Som standard läggs valda objekt till i listan, men om Ctrl-tangenten hålls nedtryckt tas valda objekt i stället bort från listan.
+
+- Medan Shift- eller Ctrl-tangenten hålls nedtryckt kan ett korsande markeringsfönster dras upp.
+
+- Användningen av detta verktygsfält beskrivs i detalj i Build A List of Vertices for Editing
+
+- Om mellanslagstangenten trycks ned aktiveras automatiskt den senast använda redigeringsfunktionen.
+
+- Om Alt-tangenten hålls nedtryckt vid högerklick upprepas automatiskt den senast använda redigeringsfunktionen.
+
+När de önskade objekten har valts kan någon av redigeringsknapparna väljas:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- dubbelklicka på en valfri hörnpunkt för att köra den markerade funktionen,
+
+- högerklicka för att visa en lista med alternativ.
+
+![Figure from page 428](/images/page-428-img-25.png)
+
+X, Y and Z – coordinate anger punktens koordinater. Alla valda hörnpunkter flyttas till denna punkt.
+
+Pick - aktiverar markörens hårkors så att punkten kan väljas interaktivt från modellen.
+
+För att underlätta det visuella valet av punkter från modellen finns alla fångstfunktioner tillgängliga.
+
+#### CAD > Snap
+
+När de har valts visas offsetvektorns komponenter i dialogrutan.
+
+OK - slutför redigeringen av offsetvektorn och sträcker de valda hörnpunkterna.
+
+Cancel - avbryter sträckningen av hörnpunkter.
+
+När en redigeringsåtgärd har slutförts finns det ett enda tillfälle att ångra ändringarna genom att välja
+
+#### Undo
+
+Samma urval kan också återställas och samma uppsättning objekt ändras igen genom att välja
+
+Redo
+
+Dubbelklickstiden kan justeras med
+
+#### Tools > Double Click Time
+
+## 5.5.4.13 Move Verticies to X
+
+Flytta X-koordinaten för valda hörnpunkter.
+
+Rutinen kan startas antingen genom att klicka på knappen eller genom att högerklicka på en hörnpunkt. När rutinen startas uppmanas man först att bygga en lista över de hörnpunkter som ska flyttas
+
+![Figure from page 429](/images/page-429-img-20.png)
+
+- Om Tools > Shift-key Selection är markerat måste Shift-tangenten hållas nedtryckt för att flera objekt ska kunna väljas.
+
+- Som standard läggs valda objekt till i listan, men om Ctrl-tangenten hålls nedtryckt tas valda objekt i stället bort från listan.
+
+- Medan Shift- eller Ctrl-tangenten hålls nedtryckt kan ett korsande markeringsfönster dras upp.
+
+- Användningen av detta verktygsfält beskrivs i detalj i Build A List of Vertices for Editing
+
+- Om mellanslagstangenten trycks ned aktiveras automatiskt den senast använda redigeringsfunktionen.
+
+- Om Alt-tangenten hålls nedtryckt vid högerklick upprepas automatiskt den senast använda redigeringsfunktionen.
+
+När de önskade objekten har valts kan någon av redigeringsknapparna väljas:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z
+
+CAD > Edit > Move Vertices to Plane
+
+CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines
+
+CAD > Edit > Remove Construction Vertex
+
+- dubbelklicka på en valfri hörnpunkt för att köra den markerade funktionen,
+
+- högerklicka för att visa en lista med alternativ.
+
+![Figure from page 430](/images/page-430-img-11.png)
+
+X – coordinate anger punktens X-koordinat. X-koordinaten för alla valda hörnpunkter (dvs. hörnpunkterna i listan) flyttas till detta värde.
+
+Search width alla koordinater inom sökbredden från det angivna x-koordinatvärdet flyttas även om de inte finns i listan.
+
+Pick aktiverar markörens hårkors så att punkten kan väljas interaktivt från modellen. För att underlätta det visuella valet av punkter från modellen finns alla fångstfunktioner tillgängliga
+
+För att underlätta det visuella valet av punkter från modellen finns alla fångstfunktioner tillgängliga.
+
+#### CAD > Snap
+
+När de har valts visas offsetvektorns komponenter i dialogrutan.
+
+OK - slutför redigeringen av offsetvektorn och sträcker de valda hörnpunkterna.
+
+Cancel - avbryter sträckningen av hörnpunkter.
+
+När en redigeringsåtgärd har slutförts finns det ett enda tillfälle att ångra ändringarna genom att välja
+
+#### Undo
+
+Samma urval kan också återställas och samma uppsättning objekt ändras igen genom att välja
+
+#### Redo
+
+Dubbelklickstiden kan justeras med
+
+#### Tools > Double Click Time
+
+## 5.5.4.14 Move Verticies to Y
+
+Flytta Y-koordinaten för valda hörnpunkter.
+
+Rutinen kan startas antingen genom att klicka på knappen eller genom att högerklicka på en hörnpunkt. När rutinen startas uppmanas man först att bygga en lista över de hörnpunkter som ska flyttas
+
+![Figure from page 431](/images/page-431-img-4.png)
+
+- Om Tools > Shift-key Selection är markerat måste Shift-tangenten hållas nedtryckt för att flera objekt ska kunna väljas.
+
+- Som standard läggs valda objekt till i listan, men om Ctrl-tangenten hålls nedtryckt tas valda objekt i stället bort från listan.
+
+- Medan Shift- eller Ctrl-tangenten hålls nedtryckt kan ett korsande markeringsfönster dras upp.
+
+- Användningen av detta verktygsfält beskrivs i detalj i Build A List of Vertices for Editing
+
+- Om mellanslagstangenten trycks ned aktiveras automatiskt den senast använda redigeringsfunktionen.
+
+- Om Alt-tangenten hålls nedtryckt vid högerklick upprepas automatiskt den senast använda redigeringsfunktionen.
+
+När de önskade objekten har valts kan någon av redigeringsknapparna väljas:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- dubbelklicka på en valfri hörnpunkt för att köra den markerade funktionen,
+
+- högerklicka för att visa en lista med alternativ.
+
+![Figure from page 431](/images/page-431-img-24.png)
+
+Y – coordinate anger punktens Y-koordinat. Y-koordinaten för alla valda hörnpunkter (dvs. hörnpunkterna i listan) flyttas till detta värde.
+
+Search width alla koordinater inom sökbredden från det angivna y-koordinatvärdet flyttas även om de inte finns i listan.
+
+Pick aktiverar markörens hårkors så att punkten kan väljas interaktivt från modellen. För att underlätta det visuella valet av punkter från modellen finns alla fångstfunktioner tillgängliga
+
+För att underlätta det visuella valet av punkter från modellen finns alla fångstfunktioner tillgängliga.
+
+#### CAD > Snap
+
+När de har valts visas offsetvektorns komponenter i dialogrutan.
+
+OK - slutför redigeringen av offsetvektorn och sträcker de valda hörnpunkterna.
+
+Cancel - avbryter sträckningen av hörnpunkter.
+
+När en redigeringsåtgärd har slutförts finns det ett enda tillfälle att ångra ändringarna genom att välja
+
+#### Undo
+
+Samma urval kan också återställas och samma uppsättning objekt ändras igen genom att välja
+
+Redo
+
+Dubbelklickstiden kan justeras med
+
+Tools > Double Click Time
+
+## 5.5.4.15 Move Verticies to Z
+
+Flytta Z-koordinaten för valda hörnpunkter.
+
+Rutinen kan startas antingen genom att klicka på knappen eller genom att högerklicka på en hörnpunkt. När rutinen startas uppmanas man först att bygga en lista över de hörnpunkter som ska flyttas
+
+![Figure from page 432](/images/page-432-img-19.png)
+
+- Om Tools > Shift-key Selection är markerat måste Shift-tangenten hållas nedtryckt för att flera objekt ska kunna väljas.
+
+- Som standard läggs valda objekt till i listan, men om Ctrl-tangenten hålls nedtryckt tas valda objekt i stället bort från listan.
+
+- Medan Shift- eller Ctrl-tangenten hålls nedtryckt kan ett korsande markeringsfönster dras upp.
+
+- Användningen av detta verktygsfält beskrivs i detalj i Build A List of Vertices for Editing
+
+- Om mellanslagstangenten trycks ned aktiveras automatiskt den senast använda redigeringsfunktionen.
+
+- Om Alt-tangenten hålls nedtryckt vid högerklick upprepas automatiskt den senast använda redigeringsfunktionen.
+
+När de önskade objekten har valts kan någon av redigeringsknapparna väljas:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y
+
+CAD > Edit > Move Vertices to Z
+
+CAD > Edit > Move Vertices to Plane
+
+CAD > Edit > Subdivide Construction Lines
+
+CAD > Edit > Smooth Construction Lines
+
+CAD > Edit > Remove Construction Vertex
+
+- dubbelklicka på en valfri hörnpunkt för att köra den markerade funktionen,
+
+- högerklicka för att visa en lista med alternativ.
+
+![Figure from page 433](/images/page-433-img-14.png)
+
+Z – coordinate anger punktens Z-koordinat. Z-koordinaten för alla valda hörnpunkter (dvs. hörnpunkterna i listan) flyttas till detta värde.
+
+Search width alla koordinater inom sökbredden från det angivna z-koordinatvärdet flyttas även om de inte finns i listan.
+
+Pick aktiverar markörens hårkors så att punkten kan väljas interaktivt från modellen. För att underlätta det visuella valet av punkter från modellen finns alla fångstfunktioner tillgängliga
+
+För att underlätta det visuella valet av punkter från modellen finns alla fångstfunktioner tillgängliga.
+
+#### CAD > Snap
+
+När de har valts visas offsetvektorns komponenter i dialogrutan.
+
+OK - slutför redigeringen av offsetvektorn och sträcker de valda hörnpunkterna.
+
+Cancel - avbryter sträckningen av hörnpunkter.
+
+När en redigeringsåtgärd har slutförts finns det ett enda tillfälle att ångra ändringarna genom att välja
+
+#### Undo
+
+Samma urval kan också återställas och samma uppsättning objekt ändras igen genom att välja
+
+#### Redo
+
+Dubbelklickstiden kan justeras med
+
+#### Tools > Double Click Time
+
+## 5.5.4.16 Move Verticies to Plane
+
+Flytta de valda hörnpunkterna till ett plan. Hörnpunkterna flyttas i riktning normalt mot planet (eller i en användarangiven riktning).
+
+Rutinen kan startas antingen genom att klicka på knappen eller genom att högerklicka på en hörnpunkt. När rutinen startas uppmanas man först att bygga en lista över de hörnpunkter som ska flyttas
+
+![Figure from page 434](/images/page-434-img-4.png)
+
+- Om Tools > Shift-key Selection är markerat måste Shift-tangenten hållas nedtryckt för att flera objekt ska kunna väljas.
+
+- Som standard läggs valda objekt till i listan, men om Ctrl-tangenten hålls nedtryckt tas valda objekt i stället bort från listan.
+
+- Medan Shift- eller Ctrl-tangenten hålls nedtryckt kan ett korsande markeringsfönster dras upp.
+
+- Användningen av detta verktygsfält beskrivs i detalj i Build A List of Vertices for Editing
+
+- Om mellanslagstangenten trycks ned aktiveras automatiskt den senast använda redigeringsfunktionen.
+
+- Om Alt-tangenten hålls nedtryckt vid högerklick upprepas automatiskt den senast använda redigeringsfunktionen.
+
+När de önskade objekten har valts kan någon av redigeringsknapparna väljas:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- dubbelklicka på en valfri hörnpunkt för att köra den markerade funktionen,
+
+- högerklicka för att visa en lista med alternativ.
+
+![Figure from page 435](/images/page-435-img-1.png)
+
+X Y Z – coordinate anger koordinaterna för en godtycklig punkt i planet.
+
+Pick aktiverar markörens hårkors så att x-, y- och z-koordinaterna för en punkt i planet kan väljas interaktivt från modellen. För att underlätta det visuella valet av punkter från modellen finns alla fångstfunktioner tillgängliga
+
+Dip of Plane anger planets stupning (positiv nedåt, i grader).
+
+Dip Direction anger stupningsvektorns azimut (grader).
+
+Norm - aktiverar markören så att en yta kan väljas interaktivt som planet ska vara parallellt med. Planets stupning och stupningsriktning ställs in normalt mot den valda ytan.
+
+Search width alla koordinater inom sökbredden från det angivna planet flyttas även om de inte finns i listan.
+
+Alternate projection direction - om detta inte är markerat projiceras alla punkter på det valda planet i riktning normalt mot planet. Om det är markerat kan användaren ange sin egen önskade projektionsriktning.
+
+Plunge - användarangiven projektionsriktning.
+
+Direction - användarangiven projektionsriktning.
+
+För att underlätta det visuella valet av punkter från modellen finns alla fångstfunktioner tillgängliga.
+
+#### CAD > Snap
+
+När de har valts visas offsetvektorns komponenter i dialogrutan.
+
+OK - slutför redigeringen av offsetvektorn och sträcker de valda hörnpunkterna.
+
+Cancel - avbryter sträckningen av hörnpunkter.
+
+När en redigeringsåtgärd har slutförts finns det ett enda tillfälle att ångra ändringarna genom att välja
+
+#### Undo
+
+Samma urval kan också återställas och samma uppsättning objekt ändras igen genom att välja
+
+Redo
+
+Dubbelklickstiden kan justeras med
+
+Tools > Double Click Time
+
+## 5.5.4.17 Subdivide Edges
+
+#### CAD > Edit > Remove
+
+Infogar hörnpunkter på blockkanter eller konstruktionslinjekanter (se även Construction Vertex).
+
+Rutinen kan startas antingen genom att klicka på knappen eller genom att högerklicka på en kant. När rutinen startas uppmanas man först att bygga en lista över de platser där hörnpunkter ska infogas
+
+![Figure from page 436](/images/page-436-img-20.png)
+
+- Om Tools > Shift-key Selection är markerat måste Shift-tangenten hållas nedtryckt för att flera objekt ska kunna väljas.
+
+- Som standard läggs valda objekt till i listan, men om Ctrl-tangenten hålls nedtryckt tas valda objekt i stället bort från listan.
+
+- Medan Shift- eller Ctrl-tangenten hålls nedtryckt kan ett korsande markeringsfönster dras upp.
+
+- Användningen av detta verktygsfält beskrivs i detalj i Build A List of Vertices for Editing
+
+- Om mellanslagstangenten trycks ned aktiveras automatiskt den senast använda redigeringsfunktionen.
+
+- Om Alt-tangenten hålls nedtryckt vid högerklick upprepas automatiskt den senast använda redigeringsfunktionen.
+
+När de önskade objekten har valts kan någon av redigeringsknapparna väljas:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y
+
+#### CAD > Edit > Move Vertices to Z
+
+CAD > Edit > Move Vertices to Plane
+
+CAD > Edit > Subdivide Construction Lines
+
+CAD > Edit > Smooth Construction Lines
+
+CAD > Edit > Remove Construction Vertex
+
+- dubbelklicka på en valfri hörnpunkt för att köra den markerade funktionen,
+
+- högerklicka för att visa en lista med alternativ.
+
+När en redigeringsåtgärd har slutförts finns det ett enda tillfälle att ångra ändringarna genom att välja
+
+#### Undo
+
+Samma urval kan också återställas och samma uppsättning objekt ändras igen genom att välja
+
+#### Redo
+
+Dubbelklickstiden kan justeras med
+
+#### Tools > Double Click Time
+
+Anmärkningar:
+
+- Placeringen av alla punkter längs konstruktionslinjer kan visas genom att parametern View > Render > Cline dot radius ställs in.
+
+- Innan denna spårutjämningsfunktion används bör konstruktionslinjerna rensas upp med funktionen CAD > Pack and Renumber Clines.
+
+- Dubbelklickstiden kan justeras med Tools > Double Click Time.
+
+## 5.5.4.18 Smooth Construction Lines
+
+Jämna ut konstruktionslinjer genom att ta bort hörnpunkter (se även Construction Vertex).
+
+#### CAD > Edit > Remove
+
+Rutinen kan startas antingen genom att klicka på knappen eller genom att högerklicka på en hörnpunkt. När rutinen startas uppmanas man först att bygga en lista över de hörnpunkter som ska jämnas ut
+
+![Figure from page 437](/images/page-437-img-31.png)
+
+- Om Tools > Shift-key Selection är markerat måste Shift-tangenten hållas nedtryckt för att flera objekt ska kunna väljas.
+
+- Som standard läggs valda objekt till i listan, men om Ctrl-tangenten hålls nedtryckt tas valda objekt i stället bort från listan.
+
+- Medan Shift- eller Ctrl-tangenten hålls nedtryckt kan ett korsande markeringsfönster dras upp.
+
+- Användningen av detta verktygsfält beskrivs i detalj i Build A List of Vertices for Editing
+
+- Om mellanslagstangenten trycks ned aktiveras automatiskt den senast använda redigeringsfunktionen.
+
+- Om Alt-tangenten hålls nedtryckt vid högerklick upprepas automatiskt den senast använda redigeringsfunktionen.
+
+När de önskade objekten har valts kan någon av redigeringsknapparna väljas:
+
+CAD > Edit > Stretch Vertices
+
+CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- dubbelklicka på en valfri hörnpunkt för att köra den markerade funktionen,
+
+- högerklicka för att visa en lista med alternativ.
+
+![Figure from page 438](/images/page-438-img-17.png)
+
+Värdet Spacing begränsar det minsta avståndet mellan punkter. Om Spacing till exempel anges som 2 m och spårlängden mellan punkterna 4 och 5 i följande figur var 1.5 m, tas punkt 4 bort och ersätts av en rak linje mellan punkterna 3 och 5.
+
+![Figure from page 438](/images/page-438-img-19.png)
+
+Värdet noll för denna parameter anger att den inte används.
+
+Värdet Angle begränsar den minsta vinkeln mellan på varandra följande linjesegment. Om Angle till exempel anges som 10° och riktningen för linjesegment 3-4 skilde sig 7° från riktningen för linje
+
+segment 4-5 i följande figur, tas punkt 4 bort och ersätts av en rak linje mellan punkterna 3 och 5.
+
+![Figure from page 439](/images/page-439-img-3.png)
+
+Värdet noll för denna parameter anger att den inte används.
+
+OK - slutför redigeringen av offsetvektorn och sträcker de valda hörnpunkterna.
+
+Cancel - avbryter sträckningen av hörnpunkter.
+
+När en redigeringsåtgärd har slutförts finns det ett enda tillfälle att ångra ändringarna genom att välja
+
+#### Undo
+
+Samma urval kan också återställas och samma uppsättning objekt ändras igen genom att välja
+
+#### Redo
+
+Dubbelklickstiden kan justeras med
+
+#### Tools > Double Click Time
+
+Anmärkningar:
+
+- Placeringen av alla punkter längs konstruktionslinjer kan visas genom att parametern View > Render > Cline dot radius ställs in.
+
+- Innan denna spårutjämningsfunktion används bör konstruktionslinjerna rensas upp med funktionen CAD > Pack and Renumber Clines.
+
+- Dubbelklickstiden kan justeras med Tools > Double Click Time.
+
+## 5.5.4.19 Remove Construction Line Vertex
+
+Jämna ut konstruktionslinjer genom att ta bort enskilda hörnpunkter (se även Construction Lines).
+
+#### CAD > Edit > Smooth
+
+Rutinen kan startas antingen genom att klicka på knappen eller genom att högerklicka på en hörnpunkt. När rutinen startas uppmanas man först att bygga en lista över de hörnpunkter som ska tas bort
+
+![Figure from page 440](/images/page-440-img-1.png)
+
+- Om Tools > Shift-key Selection är markerat måste Shift-tangenten hållas nedtryckt för att flera objekt ska kunna väljas.
+
+- Som standard läggs valda objekt till i listan, men om Ctrl-tangenten hålls nedtryckt tas valda objekt i stället bort från listan.
+
+- Medan Shift- eller Ctrl-tangenten hålls nedtryckt kan ett korsande markeringsfönster dras upp.
+
+- Användningen av detta verktygsfält beskrivs i detalj i Build A List of Vertices for Editing
+
+- Om mellanslagstangenten trycks ned aktiveras automatiskt den senast använda redigeringsfunktionen.
+
+- Om Alt-tangenten hålls nedtryckt vid högerklick upprepas automatiskt den senast använda redigeringsfunktionen.
+
+När de önskade objekten har valts kan någon av redigeringsknapparna väljas:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- dubbelklicka på en valfri hörnpunkt för att köra den markerade funktionen,
+
+- högerklicka för att visa en lista med alternativ.
+
+När en redigeringsåtgärd har slutförts finns det ett enda tillfälle att ångra ändringarna genom att välja
+
+#### Undo
+
+Samma urval kan också återställas och samma uppsättning objekt ändras igen genom att välja
+
+#### Redo
+
+Dubbelklickstiden kan justeras med
+
+#### Tools > Double Click Time
+
+Anmärkningar:
+
+- Placeringen av alla punkter längs konstruktionslinjer kan visas genom att parametern View > Render > Cline dot radius ställs in.
+
+- Innan denna spårutjämningsfunktion används bör konstruktionslinjerna rensas upp med funktionen CAD > Pack and Renumber Clines.
+
+- Dubbelklickstiden kan justeras med Tools > Double Click Time.

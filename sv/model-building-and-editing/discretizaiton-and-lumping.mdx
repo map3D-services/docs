@@ -1,0 +1,227 @@
+---
+title: "Diskretisering och gruppering"
+---
+
+Map3D använder flera olika men kompletterande strategier för att möjliggöra analys av mycket stora problem. Diskretiseringen styrs så att randelement endast används där de behövs. Flera former av gruppering används sedan för att minska analystiden och behovet av diskutrymme. Tillsammans gör dessa funktioner att Map3D kan hantera mycket stora problem (fler än 2,000,000 element) på PC-plattformar.
+
+Utan gruppering skulle ett problem med 64000 element kräva 147 GB diskutrymme. Med gruppering kan detta minskas till under 1 GB. Den tid som krävs för analysen minskar ungefär i samma proportion. Det gör att användare kan ange befintlig brytningsgeometri i detalj och lägga till ny brytning efter behov. Det minskar avsevärt arbetet med att ställa in och köra analyser och gör att hela gruvan kan beaktas när det behövs.
+
+Alla parametrar för diskretisering och gruppering uttrycks som ett förhållande mellan avstånd och längd. I samtliga fall mäts avståndet mellan två intressepunkter (t.ex. från ett element till ett annat, eller från ett element till den närmaste nätpunkten). I detta förhållande är längden elementets storlek eller nätavståndet vid en av intressepunkterna.
+
+Föreslagna värden för parametrarna för diskretisering och gruppering är följande:
+
+- _AL_ bör sättas lika med två gånger den minsta pelar- eller brytningsrumsbredden. Använd samma enheter som för koordinaterna (t.ex. meter eller fot).
+
+- _AG_ bör sättas lika med den minsta dimension som är av intresse. Använd samma enheter som för koordinaterna (t.ex. meter eller fot).
+
+- _DON_ =0.5, _DOL_ = _DOC_ =1, _DOE_ = _DOG_ =2 för 10-20% fel
+
+- _DON_ =0.5, _DOL_ = _DOC_ =2, _DOE_ = _DOG_ =4 för 5-10% fel
+
+- _DON_ =1.0, _DOL_ = _DOC_ =4, _DOE_ = _DOG_ =8 för &lt; 5% fel
+
+Dessa parametrar anges i dialogrutan CAD > Properties > Control Parameters.
+
+Hur parametrarna används för att styra diskretisering och gruppering beskrivs i detalj nedan.
+
+**_DON_ och** **_AL_ - Matriskonditionering**
+
+Under diskretiseringen delas alla modellytor (ytor på FF-block och DD-plan) upp i randelement med sidlängden
+
+_Lelem_ = _Delem_ / _DON_
+
+där _Delem_ bestäms av Map3D som det minsta avståndet mellan intilliggande modellytor. Eftersom avståndet _Delem_ kan vara noll på vissa platser måste den minsta elementsidlängden _AL_ anges.
+
+_AL_ bör sättas lika med två gånger den minsta pelar- eller brytningsrumsbredden. Använd samma enheter som för koordinaterna (t.ex. meter eller fot).
+
+Ett värde på 0.5 för _DON_ är i allmänhet tillräckligt för alla problem utom sådana med mycket smala utbrytningar eller pelare. I det senare fallet rekommenderas värdet 1.0 för _DON_.
+
+Högre värden på _DON_ ger fler randelement och därmed längre körtider, men detta är nödvändigt för att få ett välkonditionerat, lösbart problem för mycket smala utbrytningar eller pelare.
+
+_DON_ styr hur blockytor diskretiseras till randelement. Tillsammans med _AL_ används denna parameter för att säkerställa att randelementanalysen genererar en välkonditionerad, lösbar koefficientmatris.
+
+Matrisens konditionering hänger direkt samman med storleken på _DON_ . En välkonditionerad, lättlöst matris kan garanteras genom att använda större värden (nära ett) på _DON_ .
+
+![Figure from page 63](/images/page-63-img-1.png)
+
+_DON_ = 0.5
+
+![Figure from page 63](/images/page-63-img-1.png)
+
+#### _DON_ = 1.0
+
+Dessa parametrar styr hur fin diskretiseringen blir för ytor som passerar nära varandra. När man till exempel jämför exempel med _DON_ på 0.5 och 1.0 ser man att större värden på _DON_ ger mindre randelement där brytningsrummet är beläget.
+
+![Figure from page 63](/images/page-63-img-6.png)
+
+Ur analyssynpunkt finns det tre grundläggande typer av problem. Lättast att lösa är problem som använder kompakta, tredimensionella former där ytorna ligger väl åtskilda.
+
+För denna typ av problem genereras alltid en välkonditionerad koefficientmatris, och effekten av _DON_ och _AL_ är inte viktig.
+
+![Figure from page 64](/images/page-64-img-2.png)
+
+Nästa svåraste typ av problem är sådana där smala brytningsrum definieras. I detta fall är avståndet _Delem_ (som är det minsta avståndet från ett element till ett annat) helt enkelt brytningsrummets bredd. Eftersom elementets sidlängd _Lelem_ kan beräknas ur förhållandet _DON_ som
+
+#### _Lelem_ = _Delem_ / _DON_
+
+så att _Lelem_ inte är mindre än _AL_ , ger små värden på _DON_ små element bara nära platser där brytningsrummen är smala. När man rör sig bort från dessa områden ökar elementstorleken mycket snabbt. Användning av fiktiva kraftelement för att skapa denna typ av tabulär utbrytning kan ge en dåligt konditionerad matris, om inte ett värde på ungefär en halv används för _DON_ . Detta måste givetvis åtföljas av ett tillräckligt litet värde på _AL_ så att små element kan genereras.
+
+_AL_ bör normalt sättas lika med bredden på den smalaste pelaren eller det smalaste brytningsrummet, eller det minsta avståndet mellan hängvägg och liggvägg. Det gör att diskretiseringsrutinen kan använda så små element som krävs för att säkerställa korrekt matriskonditionering.
+
+![Figure from page 64](/images/page-64-img-7.png)
+
+Den svåraste typen av problem att lösa är sådana där smala pelare definieras eller där tätt placerade sprickor används. Liksom ovan är _Delem_ brytningsrummets eller pelarens bredd. Elementets sidlängd kan också beräknas ur förhållandet _DON_ , men för denna typ av problem, där utbrytningar ligger mycket nära varandra och bildar smala pelare, skapas en dåligt konditionerad, olösbar matris om inte ett värde på ungefär ett används för _DON_ . Detta måste givetvis åtföljas av ett tillräckligt litet värde på _AL_ så att små element kan genereras.
+
+Det rekommenderade värdet på _DON_ är 0.5 för problem med smala brytningsrum och 1 för problem med smala pelare.
+
+_AL_ bör normalt sättas lika med bredden på den smalaste pelaren eller det minsta avståndet mellan hängvägg och liggvägg. Det gör att diskretiseringsrutinen kan använda så små element som krävs för att säkerställa korrekt matriskonditionering.
+
+Sammanfattningsvis bör _AL_ sättas lika med bredden på den smalaste pelaren eller det minsta avståndet mellan hängvägg och liggvägg. Större värden kan behövas om för många element genereras. _DON_ bör sättas till 0.5 för normala problem och 1.0 för problem där smala pelare definieras.
+
+Under diskretiseringen försöker Map3D uppfylla det angivna förhållandet _DON_ för alla element. Vid diskretisering är det maximala antalet randelement som en block- eller plattkant kan delas upp i 256. Om detta antal delningar nås och det angivna förhållandet _DON_ ändå inte har uppnåtts utfärdar Map3D ett varningsmeddelande som uppmanar användaren att dela upp blocket eller plattan i mindre delar.
+
+När diskretiseringen är klar kan avståndet _Delem_ plottas med
+
+Plot > Miscellaneous > Delem Distance to nearest element on surfaces
+
+Förhållandet _Delem/Lelem_ kan plottas med
+
+Plot > Miscellaneous > Delem/Lelem _DON_ ratio on surfaces
+
+Platser där _DON_ är litet (mindre än 0.5) kan leda till en icke-konvergent lösningsprocess.
+
+Observera att detta beteende vid behov kan åsidosättas element för element genom att ange den maximala bredden för varje element
+
+#### CAD > Edit > Entity Properties > Maximum Width
+
+#### _DOL_ och _AG_ - Lösningsnoggrannhet
+
+Under diskretiseringen delas block och DD-plan upp i randelement med sidlängden _Lgrid_ . Elementstorleken bestäms av det minsta avståndet _Dgrid_ till det närmaste nätplanet med fältpunkter enligt sambandet
+
+_Lgrid_ = _Dgrid_ / _DOL_
+
+Eftersom avståndet _Dgrid_ kan vara noll på vissa platser måste även en minsta elementsidlängd _AG_ anges.
+
+Samma samband används också för att dela upp nätplan i punkter där fältspänningar, töjningar och förskjutningar beräknas. Ett minsta nätavstånd på halva _AG_ används.
+
+Parametern _AG_ bör sättas lika med den minsta dimension som är av intresse. För att få rimligt noggranna resultat bör _AG_ sättas till ungefär en fjärdedel av brytningsrummets eller pelarens bredd. Om användaren till exempel vill se spänningsfördelningen över en 2 m bred pelare ger ett värde på 0.5 för _AG_ ett tillräckligt antal fältpunkter för noggranna isolinjer.
+
+Använd samma enheter som för koordinaternas placering (t.ex. meter eller fot).
+
+Ett värde på 1.0 för _DOL_ rekommenderas för alla problem utom sådana där högre noggrannhet krävs. Med värdet 1.0 kan ett fel på 10-20% förväntas. Värdet 2.0 bör ge 5-10% fel. Värdet 4.0 bör ge mindre än 2% fel.
+
+Högre värden på _DOL_ ger fler element, men detta är nödvändigt för att uppnå högre noggrannhet.
+
+_DOL_ styr hur nät och blockytor delas upp. Tillsammans med _AG_ används denna parameter för att styra hur detaljerad noggrannhet som krävs i resultaten.
+
+_AG_ bör väljas utifrån den storlek som är av intresse. Om detaljer i spänningsfördelningen till exempel bara behövs inom en meter från utbrytningarnas ytor bör _AG_ sättas lika med en meter.
+
+![Figure from page 66](/images/page-66-img-1.png)
+
+Fältpunktsavståndet och elementens sidlängd _Lgrid_ bestäms av det angivna förhållandet _DOL_ . _Dgrid_ bestäms som det minsta avståndet från ett givet element till det närmaste nätet. Eftersom _Lgrid_ kan beräknas ur förhållandet _DOL_ som
+
+_Lgrid_ = _Dgrid_ / _DOL_
+
+så att _Lgrid_ inte är mindre än _AG_ , ger små värden på _DOL_ små element och litet nätavstånd bara nära platser där nät passerar nära brytningsrum. När man rör sig bort från dessa områden ökar elementstorleken mycket snabbt.
+
+![Figure from page 67](/images/page-67-img-1.png)
+
+_DOL_ = 1
+
+![Figure from page 67](/images/page-67-img-1.png)
+
+_DOL_ = 2
+
+![Figure from page 67](/images/page-67-img-5.png)
+
+_DOL_ = 1
+
+![Figure from page 68](/images/page-68-img-1.png)
+
+#### _DOL_ = 2
+
+Små värden på _DOL_ (ett eller mindre) ger litet fältpunktsavstånd och små element bara nära platser där nätet skär eller passerar mycket nära blocket. När man rör sig längre bort från dessa områden ökar fältpunktsavståndet och elementens sidlängd mycket snabbt. Större värden på _DOL_ (två eller mer) ökar det avstånd över vilket fältpunktsavståndet och elementens sidlängd hålls små.
+
+#### FEL
+
+![Figure from page 68](/images/page-68-img-5.png)
+
+Resultatens noggrannhet hänger direkt samman med storleken på _DOL_ . Felen begränsas till ungefär 10-20% för _DOL_ nära ett och 5-10% för _DOL_ nära två. Dessa värden är endast ungefärliga, och det rekommenderas därför att värden på _DOL_ nära fyra används i problem där hög noggrannhet krävs. I problem där låg noggrannhet räcker är _DOL_ nära ett tillräckligt. Det rekommenderas inte att sätta _DOL_ lägre än ett.
+
+Observera att stora värden på _DOL_ och små värden på _AG_ ger fler element och längre körtider, men högre noggrannhet.
+
+Sammanfattningsvis bör _AG_ sättas till den upplösning som är av intresse (en bråkdel av brytningsrummets bredd). _DOL_ bör sättas till 1 för grova analysresultat, 2 för detaljerade analysresultat och 4 när mycket hög noggrannhet krävs.
+
+Under diskretiseringen försöker Map3D uppfylla det angivna förhållandet _DOL_ för alla element och nät. Vid diskretisering är det maximala antalet randelement som en block- eller plattkant kan delas upp i 256. Det maximala antalet fältpunkter som en nätkant kan delas upp i är också 256. Om detta antal delningar nås och det angivna förhållandet _DOL_ ändå inte har uppnåtts utfärdar Map3D ett varningsmeddelande som uppmanar användaren att dela upp blocket, plattan eller nätet i mindre delar.
+
+När diskretiseringen är klar kan avståndet _Dgrid_ plottas på modellytor med
+
+Plot > Miscellaneous > Dgird Distance to nearest grid on surfaces
+
+eller på nät med
+
+Plot > Miscellaneous > Dgrid Distance to nearest element on grids
+
+Förhållandet _Dgrid_ / _Lgrid_ kan plottas på modellytor med
+
+Plot > Miscellaneous > Dgrid/Lgrid _DOL_ ratio on surfaces
+
+eller på nät med
+
+Plot > Miscellaneous > Dgrid/Lgrid _DOL_ ratio on grids
+
+Observera att detta beteende vid behov kan åsidosättas nät för nät genom att ange den maximala bredden för varje nät
+
+CAD > Edit > Entity Properties > Maximum Width
+
+#### _DOR_ - Elementens proportionsförhållande
+
+_DOR_ styr det maximala proportionsförhållandet för element. Om förhållandet mellan ett elements sidlängder bedöms överstiga _DOR_ delas elementet upp. Det rekommenderade värdet på _DOR_ är 5. Om ojämna resultat upptäcks bör _DOR_ minskas till 2. Observera att mindre värden på _DOR_ ger fler element och längre körtider, men högre noggrannhet.
+
+Under diskretiseringen försöker Map3D uppfylla det angivna förhållandet _DOR_ för alla element. Vid diskretisering är det maximala antalet randelement som en block- eller plattkant kan delas upp i 256. Om detta antal delningar nås och det angivna förhållandet _DOR_ ändå inte har uppnåtts utfärdar Map3D ett varningsmeddelande som uppmanar användaren att dela upp blocket eller plattan i mindre delar.
+
+#### _DOC_ - Matrisgruppering
+
+Vid matrisuppbyggnaden undersöks avståndet _Delem_ mellan grupper av block och DD-plan för att se om dessa kan grupperas ihop för beräkning och lagring. Hur mycket som grupperas beror på hur många element som ryms i en zon med sidlängden _Lelem_ , bestämd ur sambandet
+
+#### _Lelem_ = _Delem_ / _DOC_
+
+Ett värde på 1.0 för _DOC_ rekommenderas för alla problem utom sådana där högre noggrannhet krävs. Med värdet 1.0 kan ett fel på 10-20% förväntas. Värdet 2.0 bör ge 5-10% fel. Värdet 4.0 bör ge mindre än 5% fel.
+
+Högre värden på _DOC_ ger större problemstorlekar, men detta är nödvändigt för att uppnå högre noggrannhet.
+
+![Figure from page 70](/images/page-70-img-3.png)
+
+_DOC_ styr hur element grupperas vid matrisuppbyggnaden. Element med den sammanlagda sidlängden _Lelem_ grupperas om avståndet _Delem_ till det påverkade elementet överstiger det önskade förhållandet _DOC_ . Om avstånden mellan brytningsrummen är stora kan många element grupperas.
+
+Små värden på _DOC_ (ett eller mindre) ger maximal gruppering, men spänningarnas noggrannhet nära utbrytningsytorna försämras och matrisens konditionering blir sämre. Större värden på _DOC_ (två eller mer) ger mindre gruppering, men noggrannheten och den goda matriskonditioneringen bibehålls.
+
+_DOC_ bör sättas till 1 för grova analysresultat, 2 för detaljerade analysresultat och 4 när mycket hög noggrannhet krävs. Observera att stora värden på _DOC_ ger större matriser och längre körtider, men högre noggrannhet.
+
+#### _DOE_ - Elementgruppering
+
+Vid beräkningen av fältpunkter (dvs. nätuppbyggnaden) undersöks avståndet _Dgrid_ mellan dessa punkter och grupper av block och DD-plan för att se om grupperna kan grupperas ihop för beräkning. Hur mycket som grupperas beror på hur många element som ryms i en zon med sidlängden _Lgrid_ , bestämd ur sambandet
+
+#### _Lgrid_ = _Dgrid_ / _DOE_
+
+Ett värde på 2.0 för _DOE_ rekommenderas för alla problem utom sådana där högre noggrannhet krävs. Med värdet 2.0 kan ett fel på 10-20% förväntas. Värdet 4.0 bör ge 5-10% fel. Värdet 8.0 bör ge mindre än 5% fel.
+
+Högre värden på _DOE_ ger längre analystider, men detta är nödvändigt för att uppnå högre noggrannhet.
+
+_DOE_ styr hur element grupperas vid beräkningen av fältpunkter. Element med den sammanlagda sidlängden _Lgrid_ grupperas om avståndet _Dgrid_ till fältpunkten överstiger det önskade förhållandet _DOE_ . Små värden på _DOE_ (två eller mindre) ger maximal gruppering, men spänningsfördelningarna nära utbrytningsytorna försämras i noggrannhet och blir ojämna. Större värden på _DOE_ (fyra eller mer) ger mindre gruppering, men noggrannhet och jämna spänningsfördelningar säkerställs.
+
+_DOE_ bör sättas till 2 för grova analysresultat, 4 för detaljerade analysresultat och 8 när mycket hög noggrannhet krävs. Observera att stora värden på _DOE_ ger större matriser och längre körtider, men högre noggrannhet.
+
+#### _DOG_ - Nätgruppering
+
+Vid beräkningen av fältpunkter (dvs. nätuppbyggnaden) undersöks avståndet _Dgrid_ mellan dessa punkter och grupper av block och DD-plan för att se om fältpunkterna kan grupperas ihop för beräkning. Hur mycket som grupperas beror på hur många fältpunkter som ryms i en zon med sidlängden _Lgrid_ , bestämd ur sambandet
+
+_Lgrid_ = _Dgrid_ / _DOG_
+
+Ett värde på 2.0 för _DOG_ rekommenderas för alla problem utom sådana där högre noggrannhet krävs. Med värdet 2.0 kan ett fel på 10-20% förväntas. Värdet 4.0 bör ge 5-10% fel. Värdet 8.0 bör ge mindre än 5% fel.
+
+Högre värden på _DOG_ ger längre analystider, men detta är nödvändigt för att uppnå högre noggrannhet.
+
+_DOG_ styr hur fältpunkter grupperas vid beräkningen av fältpunkter. Fältpunkter med den sammanlagda avståndslängden _Lgrid_ grupperas om avståndet _DOG_ till det påverkande elementet överstiger det önskade förhållandet _DOG_ . Små värden på _DOG_ (två eller mindre) ger maximal gruppering, men spänningsfördelningarna nära utbrytningsytorna försämras i noggrannhet och blir ojämna. Större värden på _DOG_ (fyra eller mer) ger mindre gruppering, men noggrannhet och jämna spänningsfördelningar säkerställs.
+
+_DOG_ bör sättas till 2 för grova analysresultat, 4 för detaljerade analysresultat och 8 när mycket hög noggrannhet krävs. Observera att stora värden på _DOG_ ger större matriser och längre körtider, men högre noggrannhet.

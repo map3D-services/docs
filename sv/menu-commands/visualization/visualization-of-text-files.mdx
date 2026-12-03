@@ -1,0 +1,131 @@
+---
+title: "Visualisering (av textfiler)"
+---
+
+Det här alternativet möjliggör visualisering av punktdata i textfilsformat. Punkter kan visas som sfärer skuggade med en ljuskälla, där diametern och/eller färgen varierar med storleken, och isolinjer kan ritas på ett plan för att visa till exempel täthet.
+
+Map3D stöder även visualisering av filer i EVP-format.
+
+Varje punkt kan förses med en serie av:
+
+- numeriska värden (till exempel färg, storlek, orientering med mera)
+
+- textmeddelanden
+
+- filnamn (till exempel grafikfiler, dokument, kalkylblad med mera)
+
+När du vänsterklickar på en punkt visas dess läge, storlek och textmeddelande i statusfältet.
+
+Om du högerklickar på en punkt aktiveras Visual Database. Funktionen kan användas för att visa en databas med användbar geologisk information, till exempel halt och bergmassans kvalitet. Varje punkt kan förses med en serie av:
+
+- numeriska värden (till exempel färg, storlek, orientering med mera)
+
+- textmeddelanden
+
+- filnamn (till exempel grafikfiler, dokument, kalkylblad med mera)
+
+![Figure from page 460](/images/page-460-img-1.png)
+
+#### Event File:
+
+Händelsefilen är helt enkelt en textfil (*.txt).
+
+Formatet är användbart för att utbyta rådata från modeller med annan CAD-programvara.
+
+Kommentarsrader måste börja med en asterisk "*" eller ett brädgårdstecken "#".
+
+Seismiska data lagras som en serie punkter enligt följande:
+
+**x1 y1 z1 f1 f2 f3 … "text message" "file name"... x2 y2 z2 f1 f2 f3 … "text message" "file name"... x3 y3 z3 f1 f2 f3 … "text message" "file name"...**
+
+där **xi yi zi** representerar koordinaterna för varje punkt,
+
+**f1 f2 f3…** anger en valfri serie numeriska värden (till exempel färg, storlek, orientering med mera), **text message** anger en valfri serie textsträngar som måste omges av dubbla citattecken. **file name** anger en valfri serie filnamn som måste omges av dubbla citattecken.
+
+- Textmeddelandet och filnamnet visas i statusfältet längst ned på skärmen när du väljer en händelse med vänster musknapp.
+
+- De kan också redigeras genom att du väljer en händelse med höger musknapp.
+
+- Om du väljer med höger musknapp kan du även visa filen, om filnamnet har kopplats till ett program (se Windows-dokumentationen om hur man "associerar en fil med ett program").
+
+#### Merging multiple files into one database
+
+Du kan markera flera filer samtidigt genom att hålla ned Windows standardtangenter "shift" eller "ctrl" för flerval.
+
+Filerna slås samman till en enda databas.
+
+På så sätt kan du lagra olika delar av dina visualiseringsdata i separata filer och sedan enkelt slå ihop dem till en enda databas.
+
+#### Plot Equation:
+
+Definierar den parameter som ska plottas, till exempel **(f1-f2)/2** eller likvärdigt **(sig1-sig3)/2**
+
+- I rullgardinslistan kan du lagra upp till 20 olika ekvationer. De sparas mellan Map3D-sessioner i filen map3d.ini.
+
+#### Plot Variables:
+
+**f1 f2 f3…** datafält i händelsefilen.
+
+Användardefinierade variabler (till exempel **sig1 sig3 …** ) kan definieras för att ange kolumnrubriker som motsvarar **f1 f2 f3…**
+
+De kan definieras i kommentarsraden – vilken rad som helst som börjar med "*" eller "#" **.** Ange helt enkelt de användardefinierade plottvariablerna, till exempel på följande sätt:
+
+*** x y z sig1 sig2 ...**
+
+#### Functions:
+
+**sin() cos() tan()** trigonometriska funktioner sinus, cosinus och tangens **asin() acos() atan()** inversa trigonometriska funktioner **sqrt()** kvadratrotsfunktion **log()** naturliga logaritmfunktionen **log10()** tiologaritmfunktionen **abs()** absolutbelopp **exp()** exponentialfunktion (antilogaritm) **n() t(,)** normalfördelning och t-fördelning **an() at(,)** invers normalfördelning och t-fördelning
+
+#### Location:
+
+**x y z** koordinater för nätpunkten.
+
+#### Operators:
+
+- **+ - * /** ^   operatorer för addition, subtraktion, multiplikation, division och exponentiering. Observera att exponentiering beräknas först, därefter multiplikation och division och sist addition och subtraktion.
+
+- **() [] &#123;&#125;** parentestyper. Parentespar måste stämma överens.
+
+- maximivärde. Om till exempel plottekvationen anges som f1 > 10 plottas det större av f1 och 10.
+
+- **&lt;** minimivärde. Om till exempel plottekvationen anges som f1 &lt; 10 plottas det mindre av f1 och 10.
+
+#### Point Plotting Options:
+
+**Filled** – punkterna fylls med angiven färg, isolinjefärg och/eller skuggning.
+
+**Contoured Colours** – fyllnadsfärgen justeras efter den storlek som bestäms av **Plot Equation** .
+
+**Dark** – fyllnadsfärgen skuggas så att den ser ut som sfärer skuggade med en ljuskälla, med ett mörkt och rikt färgschema.
+
+**Light** – fyllnadsfärgen skuggas så att den ser ut som sfärer skuggade med en ljuskälla, med ett ljust och glänsande färgschema.
+
+**Outlined** – punkterna omges av en kontur i angiven färg eller isolinjefärg.
+
+**Contoured Outline** – punkterna ritas med isolinjefärger som justeras efter den storlek som bestäms av **Plot Equation** .
+
+**Contour Plane** – aktiverar eller inaktiverar visning av ett isolinjeplan (se **Plane** ).
+
+**Fixed Radius** – punkterna plottas som sfärer med den radie som anges i parametern **Radius:** .
+
+**Scaled Radius** – punkterna plottas som sfärer med en radie som skalas efter storleken (bestämd
+
+av **Plot Equation** ) så att sfären ritas med radien noll om storleken är mindre än isolinjeintervallets minimum. Om storleken är lika med isolinjeintervallets maximum ritas vektorn med den radie som anges i parametern **Radius:** .
+
+#### Other:
+
+**Persist** – när alternativet är markerat plottas punkterna om varje gång modellen roteras, förflyttas eller zoomas. Eftersom det kan ta lång tid för stora modeller är alternativet inte alltid önskvärt.
+
+**Translucent** - ritar punkterna som genomskinliga sfärer.
+
+**Zero Contour** - när alternativet inte är markerat ritas inte isolinjer under isolinjeintervallets minimum. Det
+
+är användbart för att visa isolinjer där endast den övre delen av isolinjeintervallet är av intresse.
+
+**Make Point** - lägger till en ny punkt.
+
+**Plane** – möjliggör inställning av isolinjeplanet.
+
+**Range** – ange minimum, maximum och intervall för radieskalning och isolinjeritning.
+
+Plot genererar plotten på nytt. Knappen kan placeras antingen i verktygsfältet View Toolbar (Tools > View Toolbar Configure) eller i verktygsfältet Contour Toolbar (Tools > Contour Toolbar Configure).

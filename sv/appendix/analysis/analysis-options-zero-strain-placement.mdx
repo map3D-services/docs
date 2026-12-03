@@ -1,0 +1,21 @@
+---
+title: "Analys > Alternativ > Zero Strain Placement"
+---
+
+Använd placering av stöd i töjningsfritt tillstånd – under Map3D BEM-analys.
+
+Detta alternativ möjliggör simulering av bergförstärkningselement. Vid simulering av styva förstärkningssystem, till exempel bågar, stålramar, stämp, tjocka beklädnader, stöttor, stark återfyllning och liknande, är det nödvändigt att modellera
+
+bergrörelsen fram till den punkt där förstärkningen placeras och därefter sätta in förstärkningselementen antingen i ett spännings- och töjningsfritt tillstånd eller med en föreskriven förspänning. Funktionen är särskilt användbar vid simulering av konstruktiva förstärkningselement och medger placering, ändring av egenskaper och därefter borttagning vid behov. Alternativet kan användas med 3D FF-block och/eller DD-plan.
+
+För att aktivera funktionen måste du först gräva ut önskat förstärkningselement (antingen ett 3D FF-block eller ett DD-plan) till önskat förspänt tillstånd (använd materialkod noll för nollspänning eller ett negativt materialnummer för ett föreskrivet spänningstillstånd) och sedan, i ett efterföljande brytningssteg, sätta in förstärkningsmaterialet (använd ett positivt materialnummer för detta). När alternativet Analysis > Options > Zero Strain Support Placement är markerat utför Map3D de beräkningar som krävs för att placera förstärkningselementen i ett spännings- och töjningsfritt tillstånd eller med en föreskriven förspänning i det aktuella brytningssteget. Utbrytning till ett noll- eller föreskrivet spänningstillstånd, följt av insättning av ett annat material, signalerar till Map3D att de nödvändiga beräkningarna ska utföras.
+
+Utan detta alternativ placeras alla material i deformationstillståndet före brytning. Det kan ge felaktigt stora spänningar, särskilt i styva förstärkningselement.
+
+Anmärkningar:
+
+Markera denna funktion innan Map3D BEM-analysen utförs
+
+Analysis > BEM Analysis
+
+Detta alternativ kräver ytterligare beräkningar och ökar därför analystiden.

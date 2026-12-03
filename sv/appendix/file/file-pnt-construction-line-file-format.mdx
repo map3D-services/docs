@@ -1,0 +1,33 @@
+---
+title: "Fil > PNT Construction Line File Format"
+---
+
+PNT-formatet är en universell ASCII-datafil med filändelsen ".PNT".
+
+Formatet är användbart för att utbyta rå modelldata med annan CAD-programvara.
+
+Kommentarsrader måste börja med en asterisk "*" i kolumn 1.
+
+Konstruktionslinjer lagras som en serie polylinjer enligt följande:
+
+**x1 y1 z1 3 colour x2 y1 z1 2 x3 y3 z3 2 x4 y4 z4 2**
+
+xi yi zi anger koordinaterna för varje punkt. 3 anger att punkten är början på en ny linje. 2 anger att punkten är en fortsättning på samma linje. colour anger det färgnummer som används för att visa konstruktionslinjen.
+
+Totalt finns 10 färger tillgängliga för visning.
+
+De är numrerade 1 till 10, 11 till 20, 21 till 30 osv., så att samma färg visas för nummer 1, 11, 21, 31..., 2, 22, 32... osv.
+
+Valfritt antal punkter kan anges för varje polylinje.
+
+Ytterligare polylinjer anges genom att sekvensen upprepas (dvs. en ny linje inleds med talet 3).
+
+Anmärkningar
+
+Olika färgnummer bör användas för att representera logiska grupperingar av konstruktionslinjer (t.ex. för olika nivåer, sektioner eller logiska brytningsenheter som ortdrivning, brytning osv.). Dessa färger kan definieras av användaren med
+
+#### Tools > Custom Colours.
+
+Eftersom det är enkelt att slå på och av visningen av enskilda färgnummer för konstruktionslinjer är detta ett effektivt sätt att arbeta med komplexa data för konstruktionslinjer
+
+#### View > Hide Cline Colours.

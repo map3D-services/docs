@@ -1,0 +1,51 @@
+---
+title: "Analysstegen i Map3D"
+---
+
+En Map3D-analys genomförs i fem steg:
+
+#### Steg 1 – Modellbyggnad och redigering
+
+Detta steg används för att förbereda Map3D-analysen.
+
+#### Analysis > Go to CAD
+
+Användaren kan lägga till nya brytningsblock och redigera befintliga block med de CAD-funktioner som är inbyggda i Map3D. Detta kan omfatta tunnlar, stora oregelbundet formade utbrytningar, malmzoner, massiva och tabulära utbrytningar, dagbrott, förkastningar, sprickor med mera.
+
+Olika delar av modellen kan sparas i separata komponentfiler och slås samman inför den slutliga analysen.
+
+#### Analysis > Load Model
+
+I detta steg tilldelas materialegenskaper och önskad brytningssekvens ställs in. Detta kan omfatta placering av malm, utbrytning och återfyllning.
+
+Rutnät av fältpunkter placeras på de platser där resultat utanför revet önskas. För tabulära utbrytningar behövs ofta endast resultat i revet, och därför är rutnät av fältpunkter valfria.
+
+#### Steg 2 – Kontakt- och skärningsanalys
+
+#### Analysis > Intersections.
+
+Skärningar skapas mellan block som skär genom varandra. Booleska operationer utförs för att lösa brytningssekvensen. En omfattande kontroll av modellens integritet genomförs.
+
+#### Steg 3 – Diskretisering av block och rutnät
+
+#### Analysis > Discretization.
+
+Modellen diskretiseras i randelement som används i BEM-analysen. Användaren har full kontroll över hur modellen diskretiseras. Detta kan göras automatiskt av programmet, som då koncentrerar elementen till de platser där resultat efterfrågas, eller anges manuellt.
+
+#### Steg 4 – Map3D BEM-analys
+
+#### Analysis > BEM Analysis.
+
+Genomför randelementanalysen. Samma indata kan användas för elastisk analys, analys av värme-/vätskeflöde eller icke-linjär analys
+
+#### Map3D-versioner
+
+#### Steg 5 – Efterbearbetning
+
+#### Analysis > Graphics.
+
+Detta steg används för att visa och bearbeta resultaten från Map3D-analysen. Isolinjeplottar av spänning, töjning, förskjutning och hållfasthetsfaktorer, eller valfri kombination av dessa komponenter, kan skapas på randytor och på användardefinierade rutnät av fältpunkter. Resultaten kan visas antingen som totala värden eller som skillnaden i värde mellan brytningssteg.
+
+Resultat från tidigare analyser kan läsas in för visning
+
+File > Open Analysis Results.

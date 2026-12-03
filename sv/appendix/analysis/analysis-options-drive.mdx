@@ -1,0 +1,69 @@
+---
+title: "Analys > Alternativ > Drive #"
+---
+
+Ange tillfälliga diskenheter (scratch) för koefficientmatrisen – under Map3D BEM-analys.
+
+Om flera diskenheter är installerade kan det här alternativet användas för att styra var Map3D lagrar koefficientmatrisen. När den första enheten är full skriver Map3D resten av matrisen till nästa tillfälliga enhet.
+
+När lösningsmatrisen är för stor för att rymmas i RAM (se Analysis > Options > VRAM och Analysis > Options > PRAM) blir matrislösningen en I/O-intensiv operation som enbart beror på datorns I/O-hastighet. I det fallet kan en stor del av analystiden gå åt i lösningssteget på grund av långsam diskprestanda.
+
+För att komma till rätta med problemet är det nödvändigt att användaren installerar flera snabba diskar.
+
+Map3D har fullt stöd för parallell bearbetning och parallell disk-I/O med alternativet flera processorer/flera enheter.
+
+Om du har licens för alternativet flera processorer/flera enheter ställer Map3D in dessa enheter som en RAID-array så att I/O sker överlappande mot alla enheter, parallellt med beräkningarna.
+
+Med den här konfigurationen ökar I/O-prestandan i proportion till antalet enheter i arrayen.
+
+I följande jämförande test körs samma modell med 1, 2 och 4 diskar.
+
+||1 disk|2 diskar|4 diskar|8GB PRAM|
+|---|---|---|---|---|
+|Uppmätt diskgenomströmning (MB/sek)|55|112|206|3000 motsvarande|
+|Matrislösning (timmar)|0.546|0.282|0.163|0.033|
+|Ökning av lösningshastighet|1x|1.9x|3.3x|16x|
+|Total analystid (4 kärnor)|0.640|0.376|0.257|0.107|
+|Total hastighetsökning|1x|1.7x|2.5x|6x|
+
+Diskarna som används i det här testet är äldre enheter med 50-60 MB/sek (Seagate Barracuda 7200.7). Nyare mekaniska diskar presterar med 100 MB/sek (Seagate Momentus 7200.4). SATA2-SSD:er kan ge över 250 MB/sek per enhet. SATA3-SSD:er kan ge över 500 MB/sek per enhet. Flera SSD:er och/eller NVMe-enheter kan förväntas prestera nästan lika snabbt som PRAM. Observera att vissa moderkort har begränsningar för den sammanlagda genomströmningen och kan kräva extra styrkort.
+
+Om du vill ta reda på om du har licens för alternativet flera processorer/flera enheter, kontrollera Analysis > Options > #Threads.
+
+Om du har licens för alternativet flera processorer/flera enheter kan högre diskhastigheter uppnås om du ställer in behörigheten SE_MANAGE_VOLUME_NAME.
+
+Den här funktionen finns i följande versioner av Windows:
+
+- Windows NT 4.0, Windows 2000 Professional och Server (högst 4 GB).
+
+- Windows 2000 Advanced Server (högst 8 GB).
+
+- Windows 2000 Datacenter Server (högst 32 GB).
+
+- Windows XP Professional och Windows Server 2003 (högst 4 GB).
+
+- Windows Server 2003 Enterprise Edition (högst 32 GB).
+
+- Windows Server 2003 Datacenter Edition (högst 64 GB).
+
+- Windows 10 och 11 Pro (Home-versionen stöder inte detta).
+
+Gör så här för att ställa in behörigheten "SE_MANAGE_VOLUME_NAME":
+
+Control Panel > Administrative Tools > Local Security Policies
+
+Ställ sedan in
+
+Local Policies > User Rights Assignment > Perform Volume Maintenance Tasks > Add User or Group > Everyone
+
+Du måste starta om datorn för att inställningen ska träda i kraft.
+
+Anmärkningar:
+
+Den här funktionen måste vara markerad innan Map3D BEM-analysen genomförs
+
+#### Analysis > BEM Analysis
+
+Ange den snabbaste enheten i systemet. Du kan testa enhetens prestanda med
+
+Tools > Disk Performance Test

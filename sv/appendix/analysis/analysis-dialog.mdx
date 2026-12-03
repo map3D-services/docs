@@ -1,0 +1,71 @@
+---
+title: "Analysdialog"
+---
+
+Visar en rullningsbar dialogruta med analysaktivitet, bland annat:
+
+INFO: meddelanden som beskriver pågående operationer. WARNING: meddelanden som beskriver möjliga inkonsekvenser som kan orsaka problem.
+
+ERROR: meddelanden som beskriver fel som leder till att programkörningen avbryts.
+
+Under matrislösningen försöker Map3D steg för steg lösa de simultana ekvationerna som sparats i koefficientmatrisen, tillsammans med eventuella andra ekvationer som beskriver zoner med alternativt material, förkastningsglidning, krypning med mera. En konvergerad lösning anses ha erhållits när det maximala ytspänningsfelet
+
+Plot > Surface Components > Serr Stress Error
+
+och det maximala felet i brottkriteriet
+
+Plot > Surface Components > Ferr Failure Error
+
+har minskat till under den av användaren angivna spänningstoleransen _STOL_
+
+Analysis > CParams > STOL
+
+Allteftersom lösningen fortskrider visas sammanfattande information om lösningen:
+
+is=1   it=3   ser=-1.29E+01   fer= 0.00E+00   rms=5.85E+00   ratio=0.414   converging
+
+is - aktuellt tidsstegsnummer.
+
+- Denna räknare används endast för icke-linjära krypningsanalyser (inklusive förkastningsglidning och tredimensionell materialicke-linjäritet).
+
+- Map3D använder en implicit lösningsmetod för att lösa den viskoplastiska delen av krypningsproblem.
+
+- Varje gång Map3D når en jämviktslösning för krypning läggs krypningstöjningsinkrementen till de totala plastiska töjningarna och ett nytt tidssteg påbörjas (dvs. is-räknaren räknas upp).
+
+it - aktuellt iterationsantal.
+
+- Map3D använder en iterativ lösningsmetod för att lösa de simultana ekvationerna som sparats i koefficientmatrisen.
+
+- Denna räknare anger det ackumulerade antalet utförda iterationer.
+
+ser - maximalt ytspänningsfel.
+
+- Iterativa lösare fungerar genom att bestämma felet i den aktuella lösningen för varje simultan ekvation och sedan minska dessa fel genom successiva approximationer.
+
+- Parametern anger det maximala felet för samtliga ekvationer.
+
+fer - maximalt fel i brottkriteriet.
+
+- Denna parameter används endast för icke-linjära krypningsanalyser (inklusive förkastningsglidning och tredimensionell materialicke-linjäritet).
+
+- Parametern bör alltid ligga nära noll, om inte viss viskositet har angetts och problemet blir icke-linjärt.
+
+- I det senare fallet kan viskös krypning tillåta spänningstillstånd över brottkriteriet, vilket indikerar att statisk jämvikt saknas.
+
+- Parametern anger den maximala viskösa spänningen för samtliga ekvationer.
+
+rms - kvadratroten ur medelvärdet av kvadraterna för alla ytspänningsfel.
+
+ratio - kvoten mellan det aktuella värdet på rms och värdet på rms vid föregående iteration.
+
+- Detta ger en indikation på hur snabbt lösningen fortskrider.
+
+converging - indikator på att problemet konvergerar.
+
+- Indikatorn kan också visa diverging om kvoten är större än ett.
+
+Anteckningar:
+
+Eftersom mjuk rullning begränsar den hastighet med vilken information kan skrivas till informationsområdet kan den avsevärt sakta ned Map3D-analysen. Det rekommenderas att mjuk rullning inte används
+
+Tools > Smooth Scroll

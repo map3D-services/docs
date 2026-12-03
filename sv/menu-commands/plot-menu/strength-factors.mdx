@@ -1,0 +1,1143 @@
+---
+title: "Strength Factors"
+---
+
+## 5.3.6.1 Bergmassparametrar
+
+### 5.3.6.1.1 Rockmass Strength Parameters
+
+Ställer in hållfasthetsparametrarna för framställning av isolinjeplottar av hållfasthetsfaktorer uttryckta i huvudspänningskomponenter.
+
+Dessa komponenter nås via verktygsfältet Strength Factor Components enligt följande:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Verktygsfältet kan ändras till vertikal orientering genom att dra det mot antingen höger eller vänster kant av huvudfönstret.
+
+Det kan ändras tillbaka till horisontell orientering genom att dra det mot antingen övre eller nedre kanten av huvudfönstret.
+
+Om du väljer knappen i verktygsfältet Contours aktiveras verktygsfältet Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Vid elastisk analys kan den största och den minsta huvudspänningen användas tillsammans med hållfasthetskriterierna Mohr-Coulomb, Hoek-Brown eller Drucker-Prager för att uppskatta skadans omfattning på grund av överbelastning. Eftersom ingen av parametrarna är orienteringskänslig är kriteriet representativt för stabiliteten hos en homogen bergmassa.
+
+Vid icke-linjär analys kan spänningarna däremot aldrig överstiga hållfastheten om inte någon krypning används. I det senare fallet kan viskös krypning tillåta spänningstillstånd över brottkriteriet, vilket tyder på att statisk jämvikt saknas. Vid icke-linjär analys betraktar man därför normalt direkt den icke-linjära töjningen eller töjningshastigheten som modellen förutsäger
+
+Mohr-Coulomb in 3D FF blocks.
+
+#### Mohr-Coulomb
+
+![Figure from page 249](/images/page-249-img-1.png)
+
+Material # anger materialnumret. Material #1 representerar värdmaterialet. Övriga materialnummer används för att definiera alternativa materialzoner, till exempel malm, förkastningslera, återfyllning med mera.
+
+Standard Deviation anger osäkerheten i brottkriteriet, mätt i s1-riktningen.
+
+Material Type anger materialtypen: Mohr-Coulomb, Hoek-Brown, Drucker-Prager eller None.
+
+Tension Cutoff, UCS, Friction Angle – Mohr-Coulomb-kriteriet definierar hållfastheten i termer av huvudspänningar enligt följande:
+
+#### Mohr-Coulomb
+
+![Figure from page 249](/images/page-249-img-7.png)
+
+Tension cutoff och UCS anges i spänningsenheter (MPa eller psi). Friktionsvinkeln anges i grader.
+
+Apply – genererar isolinjeplotten på nytt.
+
+Acc Dam – plottar ackumulerad skada. Se Accumulated Damage
+
+#### Hoek-Brown
+
+![Figure from page 250](/images/page-250-img-6.png)
+
+Material # anger materialnumret. Material #1 representerar värdmaterialet. Övriga materialnummer används för att definiera alternativa materialzoner, till exempel malm, förkastningslera, återfyllning med mera.
+
+Material Type anger materialtypen: Mohr-Coulomb, Hoek-Brown, Drucker-Prager eller None.
+
+Standard Deviation anger osäkerheten i brottkriteriet, mätt i s1-riktningen (anges i spänningsenheter, MPa eller psi).
+
+Tension Cutoff, Sigma:C, m och s – Hoek-Brown-kriteriet definierar hållfastheten i termer av huvudspänningar enligt följande:
+
+#### Hoek-Brown
+
+![Figure from page 251](/images/page-251-img-2.png)
+
+Tension cutoff och Sigma:C anges i spänningsenheter (MPa eller psi).
+
+Apply – genererar isolinjeplotten på nytt.
+
+Acc Dam – plottar ackumulerad skada. Se Accumulated Damage
+
+#### Drucker-Prager
+
+![Figure from page 251](/images/page-251-img-7.png)
+
+Material # anger materialnumret. Material #1 representerar värdmaterialet. Övriga materialnummer används för att definiera alternativa materialzoner, till exempel malm, förkastningslera, återfyllning med mera. Material Type anger materialtypen: Mohr-Coulomb, Hoek-Brown, Drucker-Prager eller None.
+
+Standard Deviation anger osäkerheten i brottkriteriet, mätt i toct-riktningen.
+
+Tension Cutoff, UCS, Friction Angle – Drucker-Prager-kriteriet definierar hållfastheten i termer av huvudspänningar enligt följande:
+
+#### Drucker-Prager
+
+![Figure from page 252](/images/page-252-img-4.png)
+
+där
+
+toct = ¹/3 [(s1 - s2)² + (s2 - s3)² +(s3 - s1)²]<sup>½</sup>
+
+smean = ¹/3 (s1 + s2 + s3)
+
+Tension cutoff och UCS anges i spänningsenheter (MPa eller psi). Friktionsvinkeln anges i grader.
+
+Observera att hållfasthetsparametrarna har valts så att kriteriet förenklas till Mohr-Coulomb-kriteriet när s2 är lika med s3.
+
+Apply – genererar isolinjeplotten på nytt.
+
+Acc Dam – plottar ackumulerad skada. Se Accumulated Damage
+
+#### Relaterade ämnen:
+
+Plot > Strength Factor > Probability N-distribution
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > dTmax - Excess Stress
+
+Plot > Strength Factors > dToct - Excess Stress
+
+Plot > Strength Factors > In-plane Parameters
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.2 Accumulated Damage
+
+Plottar ackumulerad skada.
+
+Den här komponenten nås via verktygsfältet Strength Factor Components enligt följande:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Verktygsfältet kan ändras till vertikal orientering genom att dra det mot antingen höger eller vänster kant av huvudfönstret.
+
+Det kan ändras tillbaka till horisontell orientering genom att dra det mot antingen övre eller nedre kanten av huvudfönstret.
+
+Om du väljer knappen i verktygsfältet Contours aktiveras verktygsfältet Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+När Acc inte är aktiverat plottas Excess Stress, Probability of Failure, Strength Factor och RCF för de aktuella spänningsvärdena.
+
+När Acc är aktiverat spåras skadan från steg 1 till det aktuella steget genom hela modellens belastningshistorik, och det värsta fallet för Excess Stress, Probability of Failure, Strength Factor eller RCF plottas.
+
+Det gör att resultaten från elastisk spänningsanalys kan användas på ett sätt som liknar ackumulerad töjning i en plasticitetsmodell.
+
+Skadespårningen görs separat för följande 5 fall:
+
+1. Brott i bergmassan (Excess S1 Stress, Probability, Strength Factor) 2. Skjuvbrott i planet (Excess Shear Stress, Probability, Strength Factor) 3. Skjuvbrott i ubikvitärt plan (Excess Shear Stress, Probability, Strength Factor)
+
+4. Överskottsväggspänning i planet (Excess Stress, RCF)
+
+5. Överskottsväggspänning i ubikvitärt plan (Excess Stress, RCF)
+
+Observera att både det steg där första plasticeringen sker, MStep 1st Yield, och det steg där den största överskottsspänningen uppstår, MStep Max Yield, spåras och kan visas som banetiketter.
+
+### 5.3.6.1.3 S1 Excess Stress
+
+Ritar isolinjer för överskottet av största huvudspänning och hållfasthetsfaktor med metod "A". Dessa komponenter nås via verktygsfältet Strength Factor Components enligt följande:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Verktygsfältet kan ändras till vertikal orientering genom att dra det mot antingen höger eller vänster kant av huvudfönstret.
+
+Det kan ändras tillbaka till horisontell orientering genom att dra det mot antingen övre eller nedre kanten av huvudfönstret.
+
+Om du väljer
+
+knappen i verktygsfältet Contours aktiveras verktygsfältet Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Vid elastisk analys kan den största och den minsta huvudspänningen användas tillsammans med hållfasthetskriterierna Mohr-Coulomb eller Hoek-Brown
+
+#### Plot > Strength Factors > Strength Parameters
+
+för att uppskatta skadans omfattning på grund av överbelastning. Eftersom ingen av parametrarna är orienteringskänslig är kriteriet representativt för stabiliteten hos en homogen bergmassa.
+
+Vid icke-linjär analys kan spänningarna däremot aldrig överstiga hållfastheten om inte någon krypning används. I det senare fallet kan viskös krypning tillåta spänningstillstånd över brottkriteriet, vilket tyder på att statisk jämvikt saknas. Vid icke-linjär analys betraktar man därför normalt direkt den icke-linjära töjningen eller töjningshastigheten som modellen förutsäger
+
+Mohr-Coulomb in 3D FF blocks.
+
+Metod "A" förutsätter att spänningsvägen till brott sker genom att s1 ökar utan förlust av omslutningstryck. Detta är representativt för ett pelarbrott där s1 anses vara den drivande kraften.
+
+#### Mohr-Coulomb
+
+![Figure from page 255](/images/page-255-img-2.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress kan bestämmas som ( _UCS_ + _q_ s3 )/ s1 Plot > Strength Factors > SF/A   Stress/Strength kan bestämmas som s1 / ( _UCS_ + _q_ s3 ) Plot > Strength Factors > Ds1   överskottsspänningen kan bestämmas som Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   Sannolikhet enligt normalfördelningen.
+
+detsamma som i metod "B".
+
+#### Hoek-Brown
+
+![Figure from page 255](/images/page-255-img-11.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress kan bestämmas som [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+Plot > Strength Factors > SF/A   Stress/Strength kan bestämmas som s1 / [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > Ds1   överskottsspänningen kan bestämmas som Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   Sannolikhet enligt normalfördelningen.
+
+detsamma som i metod "B".
+
+Drucker-Prager definieras endast med metod "C".
+
+Hållfasthetsparametrarna ställs in med
+
+Plot > Strength Factors > Strength Parameters
+
+Relaterade ämnen:
+
+Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.4 Tmax Excess Stress
+
+Ritar isolinjer för överskottsskjuvspänning eller hållfasthetsfaktor med metod "C". Dessa komponenter nås via verktygsfältet Strength Factor Components enligt följande:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Verktygsfältet kan ändras till vertikal orientering genom att dra det mot antingen höger eller vänster kant av huvudfönstret.
+
+Det kan ändras tillbaka till horisontell orientering genom att dra det mot antingen övre eller nedre kanten av huvudfönstret.
+
+Om du väljer knappen i verktygsfältet Contours aktiveras verktygsfältet Strength Factor Components.
+
+![Figure from page 256](/images/page-256-img-24.png)
+
+Vid elastisk analys kan den största och den minsta huvudspänningen användas tillsammans med hållfasthetskriterierna Mohr-Coulomb eller Hoek-Brown
+
+Plot > Strength Factors > Strength Parameters
+
+för att uppskatta skadans omfattning på grund av överbelastning. Eftersom ingen av parametrarna är orienteringskänslig är kriteriet representativt för stabiliteten hos en homogen bergmassa.
+
+Vid icke-linjär analys kan spänningarna däremot aldrig överstiga hållfastheten om inte någon krypning används. I det senare fallet kan viskös krypning tillåta spänningstillstånd över brottkriteriet, vilket tyder på att statisk jämvikt saknas. Vid icke-linjär analys betraktar man därför normalt direkt den icke-linjära töjningen eller töjningshastigheten som modellen förutsäger
+
+Mohr-Coulomb in 3D FF blocks.
+
+Metod "C" förutsätter att spänningsvägen till brott sker genom att s1 ökar samtidigt som omslutningstrycket avtar. Detta är representativt för ett brott i en stödzon där s1 - s3 anses vara den drivande kraften.
+
+![Figure from page 257](/images/page-257-img-6.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress kan bestämmas som [ _UCS_ + ½(s1+s3) ( _q_ - 1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+Plot > Strength Factors > SF/C   Stress/Strength kan bestämmas som [ ½(s1 - s3)( _q_ +1) ]/ [ _UCS_ + ½(s1+s3) ( _q_ -1) ]
+
+Plot > Strength Factors > Dtmax   överskottsspänningen kan bestämmas som
+
+Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1)
+
+= [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+#### Hoek-Brown
+
+![Figure from page 258](/images/page-258-img-2.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress kan bestämmas som &#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+Plot > Strength Factors > SF/C   Stress/Strength kan bestämmas som (s1 - s3)/&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+Plot > Strength Factors > Dtmax   överskottsspänningen kan bestämmas som
+
+Dtmax = ½(s1 - s3) - ½&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+#### Drucker-Prager
+
+![Figure from page 258](/images/page-258-img-9.png)
+
+SF-C Strength/Stress   kan bestämmas som [ _UCS_ + ( _q_ –1) smean ] Ö(2) /[ toct ( _q_ +2) ]
+
+SF-C Stress/Strength   kan bestämmas som toct /[ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2) Dtoct Excess   kan bestämmas som toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+där
+
+_q_ = tan²(45+j/2) toct = ¹/3 Ö[( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²] smean = ¹/3 ( s1 + s2 + s3 )
+
+Observera att hållfasthetsparametrarna har valts så att kriteriet förenklas till Mohr-Coulomb-kriteriet när s2 är lika med s3.
+
+Hållfasthetsparametrarna ställs in med
+
+Plot > Strength Factors > Strength Parameters
+
+Relaterade ämnen:
+
+Plot > Strength Factor > SF-A - Stress/Strength Plot > Strength Factors > SF-B - Stress/Strength Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+5.3.6.1.6  NS1 Normal Probability
+
+Ritar isolinjer för överskottet av största huvudspänning och hållfasthetsfaktor med metod "A". Dessa komponenter nås via verktygsfältet Strength Factor Components enligt följande:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Verktygsfältet kan ändras till vertikal orientering genom att dra det mot antingen höger eller vänster kant av huvudfönstret.
+
+Det kan ändras tillbaka till horisontell orientering genom att dra det mot antingen övre eller nedre kanten av huvudfönstret.
+
+Om du väljer knappen i verktygsfältet Contours aktiveras verktygsfältet Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Vid elastisk analys kan den största och den minsta huvudspänningen användas tillsammans med hållfasthetskriterierna Mohr-Coulomb eller Hoek-Brown
+
+Plot > Strength Factors > Strength Parameters
+
+för att uppskatta skadans omfattning på grund av överbelastning. Eftersom ingen av parametrarna är orienteringskänslig är kriteriet representativt för stabiliteten hos en homogen bergmassa.
+
+Vid icke-linjär analys kan spänningarna däremot aldrig överstiga hållfastheten om inte någon krypning används. I det senare fallet kan viskös krypning tillåta spänningstillstånd över brottkriteriet, vilket tyder på att statisk jämvikt saknas. Vid icke-linjär analys betraktar man därför normalt direkt den icke-linjära töjningen eller töjningshastigheten som modellen förutsäger
+
+Mohr-Coulomb in 3D FF blocks.
+
+Metod "A" förutsätter att spänningsvägen till brott sker genom att s1 ökar utan förlust av omslutningstryck. Detta är representativt för ett pelarbrott där s1 anses vara den drivande kraften.
+
+![Figure from page 260](/images/page-260-img-5.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress kan bestämmas som ( _UCS_ + _q_ s3 )/ s1 Plot > Strength Factors > SF/A   Stress/Strength kan bestämmas som s1 / ( _UCS_ + _q_ s3 ) Plot > Strength Factors > Ds1   överskottsspänningen kan bestämmas som Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   Sannolikhet enligt normalfördelningen.
+
+detsamma som i metod "B".
+
+#### Hoek-Brown
+
+![Figure from page 261](/images/page-261-img-2.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress kan bestämmas som [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+Plot > Strength Factors > SF/A   Stress/Strength kan bestämmas som s1 / [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > Ds1   överskottsspänningen kan bestämmas som Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   Sannolikhet enligt normalfördelningen.
+
+detsamma som i metod "B".
+
+Drucker-Prager definieras endast med metod "C".
+
+Hållfasthetsparametrarna ställs in med
+
+Plot > Strength Factors > Strength Parameters
+
+Relaterade ämnen:
+
+Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.8 SF-B Strength/Stress
+
+Ritar isolinjer för överskottet av största huvudspänning och hållfasthetsfaktor med metod "B". Dessa komponenter nås via verktygsfältet Strength Factor Components enligt följande:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Verktygsfältet kan ändras till vertikal orientering genom att dra det mot antingen höger eller vänster kant av huvudfönstret.
+
+Det kan ändras tillbaka till horisontell orientering genom att dra det mot antingen övre eller nedre kanten av huvudfönstret.
+
+Om du väljer
+
+knappen i verktygsfältet Contours aktiveras verktygsfältet Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Vid elastisk analys kan den största och den minsta huvudspänningen användas tillsammans med hållfasthetskriterierna Mohr-Coulomb eller Hoek-Brown
+
+#### Plot > Strength Factors > Strength Parameters
+
+för att uppskatta skadans omfattning på grund av överbelastning. Eftersom ingen av parametrarna är orienteringskänslig är kriteriet representativt för stabiliteten hos en homogen bergmassa.
+
+Vid icke-linjär analys kan spänningarna däremot aldrig överstiga hållfastheten om inte någon krypning används. I det senare fallet kan viskös krypning tillåta spänningstillstånd över brottkriteriet, vilket tyder på att statisk jämvikt saknas. Vid icke-linjär analys betraktar man därför normalt direkt den icke-linjära töjningen eller töjningshastigheten som modellen förutsäger
+
+Mohr-Coulomb in 3D FF blocks.
+
+Metod "B" förutsätter att spänningsvägen till brott sker genom att s1 ökar utan förlust av omslutningstryck. Detta är representativt för ett pelarbrott där s1 - s3 anses vara den drivande kraften.
+
+#### Mohr-Coulomb
+
+![Figure from page 263](/images/page-263-img-2.png)
+
+Plot > Strength Factors > SF-B   Strength/Stress kan bestämmas som ( _UCS_ + _q_ s3 - s3 )/(s1 - s3)
+
+Plot > Strength Factors > SF/B   Stress/Strength kan bestämmas som (s1 - s3)/( _UCS_ + _q_ s3 - s3 )
+
+Plot > Strength Factors > Ds1   överskottsspänningen kan bestämmas som Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   Sannolikhet enligt normalfördelningen.
+
+detsamma som i metod "A".
+
+#### Hoek-Brown
+
+![Figure from page 263](/images/page-263-img-11.png)
+
+Plot > Strength Factors > SF-B   Strength/Stress kan bestämmas som Ö( _m_ scs3 + _s_ sc²)/(s1 - s3) Plot > Strength Factors > SF/B   Stress/Strength kan bestämmas som (s1 - s3)/Ö( _m_ scs3 + _s_ sc²) Plot > Strength Factors > Ds1   överskottsspänningen kan bestämmas som Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   Sannolikhet enligt normalfördelningen.
+
+detsamma som i metod "A".
+
+Drucker-Prager definieras endast med metod "C".
+
+Hållfasthetsparametrarna ställs in med
+
+Plot > Strength Factors > Strength Parameters
+
+Relaterade ämnen:
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.9 SF-C Strength/Stress
+
+Ritar isolinjer för överskottsskjuvspänning eller hållfasthetsfaktor med metod "C". Dessa komponenter nås via verktygsfältet Strength Factor Components enligt följande:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Verktygsfältet kan ändras till vertikal orientering genom att dra det mot antingen höger eller vänster kant av huvudfönstret.
+
+Det kan ändras tillbaka till horisontell orientering genom att dra det mot antingen övre eller nedre kanten av huvudfönstret.
+
+Om du väljer knappen i verktygsfältet Contours aktiveras verktygsfältet Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Vid elastisk analys kan den största och den minsta huvudspänningen användas tillsammans med hållfasthetskriterierna Mohr-Coulomb eller Hoek-Brown
+
+#### Plot > Strength Factors > Strength Parameters
+
+för att uppskatta skadans omfattning på grund av överbelastning. Eftersom ingen av parametrarna är orienteringskänslig är kriteriet representativt för stabiliteten hos en homogen bergmassa.
+
+Vid icke-linjär analys kan spänningarna däremot aldrig överstiga hållfastheten om inte någon krypning används. I det senare fallet kan viskös krypning tillåta spänningstillstånd över brottkriteriet, vilket tyder på att statisk jämvikt saknas. Vid icke-linjär analys betraktar man därför normalt direkt den icke-linjära töjningen eller töjningshastigheten som modellen förutsäger
+
+Mohr-Coulomb in 3D FF blocks.
+
+Metod "C" förutsätter att spänningsvägen till brott sker genom att s1 ökar samtidigt som omslutningstrycket avtar. Detta är representativt för ett brott i en stödzon där s1 - s3 anses vara den drivande kraften.
+
+![Figure from page 265](/images/page-265-img-7.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress kan bestämmas som [ _UCS_ + ½(s1+s3) ( _q_ - 1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+Plot > Strength Factors > SF/C   Stress/Strength kan bestämmas som [ ½(s1 - s3)( _q_ +1) ]/ [ _UCS_ + ½(s1+s3) ( _q_ -1) ]
+
+Plot > Strength Factors > Dtmax   överskottsspänningen kan bestämmas som
+
+Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1)
+
+= [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+#### Hoek-Brown
+
+![Figure from page 258](/images/page-258-img-2.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress kan bestämmas som &#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+Plot > Strength Factors > SF/C   Stress/Strength kan bestämmas som (s1 - s3)/&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+Plot > Strength Factors > Dtmax   överskottsspänningen kan bestämmas som
+
+Dtmax = ½(s1 - s3) - ½&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+#### Drucker-Prager
+
+![Figure from page 258](/images/page-258-img-9.png)
+
+SF-C Strength/Stress   kan bestämmas som [ _UCS_ + ( _q_ –1) smean ] Ö(2) /[ toct ( _q_ +2) ]
+
+SF-C Stress/Strength   kan bestämmas som toct /[ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2) Dtoct Excess   kan bestämmas som toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+där
+
+_q_ = tan²(45+j/2) toct = ¹/3 Ö[( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²] smean = ¹/3 ( s1 + s2 + s3 )
+
+Observera att hållfasthetsparametrarna har valts så att kriteriet förenklas till Mohr-Coulomb-kriteriet när s2 är lika med s3.
+
+Hållfasthetsparametrarna ställs in med
+
+Plot > Strength Factors > Strength Parameters
+
+Relaterade ämnen:
+
+Plot > Strength Factor > SF-A - Stress/Strength Plot > Strength Factors > SF-B - Stress/Strength Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.10 SF/A Stress/Strength
+
+Ritar isolinjer för överskottet av största huvudspänning och hållfasthetsfaktor med metod "A". Dessa komponenter nås via verktygsfältet Strength Factor Components enligt följande:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Verktygsfältet kan ändras till vertikal orientering genom att dra det mot antingen höger eller vänster kant av huvudfönstret.
+
+Det kan ändras tillbaka till horisontell orientering genom att dra det mot antingen övre eller nedre kanten av huvudfönstret.
+
+Om du väljer knappen i verktygsfältet Contours aktiveras verktygsfältet Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Vid elastisk analys kan den största och den minsta huvudspänningen användas tillsammans med hållfasthetskriterierna Mohr-Coulomb eller Hoek-Brown
+
+Plot > Strength Factors > Strength Parameters
+
+för att uppskatta skadans omfattning på grund av överbelastning. Eftersom ingen av parametrarna är orienteringskänslig är kriteriet representativt för stabiliteten hos en homogen bergmassa.
+
+Vid icke-linjär analys kan spänningarna däremot aldrig överstiga hållfastheten om inte någon krypning används. I det senare fallet kan viskös krypning tillåta spänningstillstånd över brottkriteriet, vilket tyder på att statisk jämvikt saknas. Vid icke-linjär analys betraktar man därför normalt direkt den icke-linjära töjningen eller töjningshastigheten som modellen förutsäger
+
+Mohr-Coulomb in 3D FF blocks.
+
+Metod "A" förutsätter att spänningsvägen till brott sker genom att s1 ökar utan förlust av omslutningstryck. Detta är representativt för ett pelarbrott där s1 anses vara den drivande kraften.
+
+![Figure from page 260](/images/page-260-img-5.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress kan bestämmas som ( _UCS_ + _q_ s3 )/ s1 Plot > Strength Factors > SF/A   Stress/Strength kan bestämmas som s1 / ( _UCS_ + _q_ s3 ) Plot > Strength Factors > Ds1   överskottsspänningen kan bestämmas som Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   Sannolikhet enligt normalfördelningen.
+
+detsamma som i metod "B".
+
+#### Hoek-Brown
+
+![Figure from page 261](/images/page-261-img-2.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress kan bestämmas som [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+Plot > Strength Factors > SF/A   Stress/Strength kan bestämmas som s1 / [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > Ds1   överskottsspänningen kan bestämmas som Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   Sannolikhet enligt normalfördelningen.
+
+detsamma som i metod "B".
+
+Drucker-Prager definieras endast med metod "C".
+
+Hållfasthetsparametrarna ställs in med
+
+Plot > Strength Factors > Strength Parameters
+
+Relaterade ämnen:
+
+Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.11 SF/B Stress/Strength
+
+Ritar isolinjer för överskottet av största huvudspänning och hållfasthetsfaktor med metod "B". Dessa komponenter nås via verktygsfältet Strength Factor Components enligt följande:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Verktygsfältet kan ändras till vertikal orientering genom att dra det mot antingen höger eller vänster kant av huvudfönstret.
+
+Det kan ändras tillbaka till horisontell orientering genom att dra det mot antingen övre eller nedre kanten av huvudfönstret.
+
+Om du väljer
+
+knappen i verktygsfältet Contours aktiveras verktygsfältet Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Vid elastisk analys kan den största och den minsta huvudspänningen användas tillsammans med hållfasthetskriterierna Mohr-Coulomb eller Hoek-Brown
+
+#### Plot > Strength Factors > Strength Parameters
+
+för att uppskatta skadans omfattning på grund av överbelastning. Eftersom ingen av parametrarna är orienteringskänslig är kriteriet representativt för stabiliteten hos en homogen bergmassa.
+
+Vid icke-linjär analys kan spänningarna däremot aldrig överstiga hållfastheten om inte någon krypning används. I det senare fallet kan viskös krypning tillåta spänningstillstånd över brottkriteriet, vilket tyder på att statisk jämvikt saknas. Vid icke-linjär analys betraktar man därför normalt direkt den icke-linjära töjningen eller töjningshastigheten som modellen förutsäger
+
+Mohr-Coulomb in 3D FF blocks.
+
+Metod "B" förutsätter att spänningsvägen till brott sker genom att s1 ökar utan förlust av omslutningstryck. Detta är representativt för ett pelarbrott där s1 - s3 anses vara den drivande kraften.
+
+#### Mohr-Coulomb
+
+![Figure from page 263](/images/page-263-img-2.png)
+
+Plot > Strength Factors > SF-B   Strength/Stress kan bestämmas som ( _UCS_ + _q_ s3 - s3 )/(s1 - s3)
+
+Plot > Strength Factors > SF/B   Stress/Strength kan bestämmas som (s1 - s3)/( _UCS_ + _q_ s3 - s3 )
+
+Plot > Strength Factors > Ds1   överskottsspänningen kan bestämmas som Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   Sannolikhet enligt normalfördelningen.
+
+detsamma som i metod "A".
+
+#### Hoek-Brown
+
+![Figure from page 263](/images/page-263-img-11.png)
+
+Plot > Strength Factors > SF-B   Strength/Stress kan bestämmas som Ö( _m_ scs3 + _s_ sc²)/(s1 - s3) Plot > Strength Factors > SF/B   Stress/Strength kan bestämmas som (s1 - s3)/Ö( _m_ scs3 + _s_ sc²) Plot > Strength Factors > Ds1   överskottsspänningen kan bestämmas som Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   Sannolikhet enligt normalfördelningen.
+
+detsamma som i metod "A".
+
+Drucker-Prager definieras endast med metod "C".
+
+Hållfasthetsparametrarna ställs in med
+
+Plot > Strength Factors > Strength Parameters
+
+Relaterade ämnen:
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.12 SF/C Stress/Strength
+
+Ritar isolinjer för överskottsskjuvspänning eller hållfasthetsfaktor med metod "C". Dessa komponenter nås via verktygsfältet Strength Factor Components enligt följande:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Verktygsfältet kan ändras till vertikal orientering genom att dra det mot antingen höger eller vänster kant av huvudfönstret.
+
+Det kan ändras tillbaka till horisontell orientering genom att dra det mot antingen övre eller nedre kanten av huvudfönstret.
+
+Om du väljer knappen i verktygsfältet Contours aktiveras verktygsfältet Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Vid elastisk analys kan den största och den minsta huvudspänningen användas tillsammans med hållfasthetskriterierna Mohr-Coulomb eller Hoek-Brown
+
+#### Plot > Strength Factors > Strength Parameters
+
+för att uppskatta skadans omfattning på grund av överbelastning. Eftersom ingen av parametrarna är orienteringskänslig är kriteriet representativt för stabiliteten hos en homogen bergmassa.
+
+Vid icke-linjär analys kan spänningarna däremot aldrig överstiga hållfastheten om inte någon krypning används. I det senare fallet kan viskös krypning tillåta spänningstillstånd över brottkriteriet, vilket tyder på att statisk jämvikt saknas. Vid icke-linjär analys betraktar man därför normalt direkt den icke-linjära töjningen eller töjningshastigheten som modellen förutsäger
+
+Mohr-Coulomb in 3D FF blocks.
+
+Metod "C" förutsätter att spänningsvägen till brott sker genom att s1 ökar samtidigt som omslutningstrycket avtar. Detta är representativt för ett brott i en stödzon där s1 - s3 anses vara den drivande kraften.
+
+![Figure from page 265](/images/page-265-img-7.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress kan bestämmas som [ _UCS_ + ½(s1+s3) ( _q_ - 1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+Plot > Strength Factors > SF/C   Stress/Strength kan bestämmas som [ ½(s1 - s3)( _q_ +1) ]/ [ _UCS_ + ½(s1+s3) ( _q_ -1) ]
+
+Plot > Strength Factors > Dtmax   överskottsspänningen kan bestämmas som
+
+Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1)
+
+= [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+#### Hoek-Brown
+
+![Figure from page 258](/images/page-258-img-2.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress kan bestämmas som &#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+Plot > Strength Factors > SF/C   Stress/Strength kan bestämmas som (s1 - s3)/&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+Plot > Strength Factors > Dtmax   överskottsspänningen kan bestämmas som
+
+Dtmax = ½(s1 - s3) - ½&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+#### Drucker-Prager
+
+![Figure from page 258](/images/page-258-img-9.png)
+
+SF-C Strength/Stress   kan bestämmas som [ _UCS_ + ( _q_ –1) smean ] Ö(2) /[ toct ( _q_ +2) ]
+
+SF-C Stress/Strength   kan bestämmas som toct /[ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2) Dtoct Excess   kan bestämmas som toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+där
+
+_q_ = tan²(45+j/2) toct = ¹/3 Ö[( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²] smean = ¹/3 ( s1 + s2 + s3 )
+
+Observera att hållfasthetsparametrarna har valts så att kriteriet förenklas till Mohr-Coulomb-kriteriet när s2 är lika med s3.
+
+Hållfasthetsparametrarna ställs in med
+
+Plot > Strength Factors > Strength Parameters
+
+Relaterade ämnen:
+
+Plot > Strength Factor > SF-A - Stress/Strength Plot > Strength Factors > SF-B - Stress/Strength Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+## 5.3.6.2 Parametrar i planet
+
+5.3.6.2.1  In-plane parameters
+
+Ställer in hållfasthetsparametrarna för framställning av isolinjeplottar av hållfasthetsfaktorer uttryckta i spänningskomponenter i planet.
+
+Dessa komponenter nås via verktygsfältet Strength Factor Components enligt följande:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Verktygsfältet kan ändras till vertikal orientering genom att dra det mot antingen höger eller vänster kant av huvudfönstret.
+
+Det kan ändras tillbaka till horisontell orientering genom att dra det mot antingen övre eller nedre kanten av huvudfönstret.
+
+Om du väljer knappen i verktygsfältet Contours aktiveras verktygsfältet Strength Factor Components.
+
+![Figure from page 275](/images/page-275-img-26.png)
+
+För att beräkna skjuv- och normalspänningarna i planet vrids spänningstillståndet i varje punkt på nätplanet för att bestämma den största skjuvspänningen parallellt med nätplanet och spänningen vinkelrätt mot nätplanet.
+
+![Figure from page 276](/images/page-276-img-2.png)
+
+Vid elastisk analys kan den största skjuv- och normalspänningen i planet användas tillsammans med hållfasthetskriteriet Mohr-Coulomb för att uppskatta glidningens omfattning på grund av överbelastning, på en förkastning, en sprickuppsättning eller ett skiktplan med samma orientering som nätplanet. Eftersom parametrarna är orienteringsberoende är kriteriet representativt för stabiliteten hos en anisotrop bergmassa.
+
+Vid icke-linjär analys kan spänningarna däremot aldrig överstiga hållfastheten om inte någon krypning används. I det senare fallet kan viskös krypning tillåta spänningstillstånd över brottkriteriet, vilket tyder på att statisk jämvikt saknas. Vid icke-linjär analys betraktar man därför normalt direkt den icke-linjära töjningen eller töjningshastigheten som modellen förutsäger
+
+Mohr-Coulomb in DD planes Fault-Gouge in DD planes Backfill-Hyperbolic in DD planes
+
+![Figure from page 277](/images/page-277-img-1.png)
+
+Mohr-Coulomb-kriteriet definierar skjuvhållfastheten i termer av skjuvspänning och normalspänning enligt följande:
+
+#### Mohr-Coulomb
+
+![Figure from page 277](/images/page-277-img-4.png)
+
+Tension cutoff, UCS och Cohesion anges i spänningsenheter (MPa eller psi).
+
+Friktionsvinkeln anges i grader.
+
+Standard Deviation anger osäkerheten i brottkriteriet, mätt i tip-riktningen (anges i spänningsenheter, MPa eller psi).
+
+Acc Dam – plottar ackumulerad skada. Se Accumulated Damage
+
+Apply – genererar isolinjeplotten på nytt.
+
+Relaterade ämnen:
+
+Plot > Strength Factor > Probability N-distribution Plot > Strength Factor > SF-ip - Stress/Strength Plot > Strength Factors > SF-ub - Stress/Strength Plot > Strength Factors > dTip - Excess Stress Plot > Strength Factors > dTub - Excess Stress Plot > Strength Factors > Rockmass Strength Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.2.2 Accumulated Damage
+
+Plottar ackumulerad skada.
+
+Den här komponenten nås via verktygsfältet Strength Factor Components enligt följande:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Verktygsfältet kan ändras till vertikal orientering genom att dra det mot antingen höger eller vänster kant av huvudfönstret.
+
+Det kan ändras tillbaka till horisontell orientering genom att dra det mot antingen övre eller nedre kanten av huvudfönstret.
+
+Om du väljer knappen i verktygsfältet Contours aktiveras verktygsfältet Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+När Acc inte är aktiverat plottas Excess Stress, Probability of Failure, Strength Factor och RCF för de aktuella spänningsvärdena.
+
+När Acc är aktiverat spåras skadan från steg 1 till det aktuella steget genom hela modellens belastningshistorik, och det värsta fallet för Excess Stress, Probability of Failure, Strength Factor eller RCF plottas.
+
+Det gör att resultaten från elastisk spänningsanalys kan användas på ett sätt som liknar ackumulerad töjning i en plasticitetsmodell.
+
+Skadespårningen görs separat för följande 5 fall:
+
+1. Brott i bergmassan (Excess S1 Stress, Probability, Strength Factor) 2. Skjuvbrott i planet (Excess Shear Stress, Probability, Strength Factor) 3. Skjuvbrott i ubikvitärt plan (Excess Shear Stress, Probability, Strength Factor)
+
+4. Överskottsväggspänning i planet (Excess Stress, RCF)
+
+5. Överskottsväggspänning i ubikvitärt plan (Excess Stress, RCF)
+
+Observera att både det steg där första plasticeringen sker, MStep 1st Yield, och det steg där den största överskottsspänningen uppstår, MStep Max Yield, spåras och kan visas som banetiketter.
+
+### 5.3.6.2.3 In-plane Excess Shear Stress
+
+Ritar isolinjer för hållfastheten mot skjuvning i planet.
+
+Dessa komponenter nås via verktygsfältet Strength Factor Components enligt följande:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Verktygsfältet kan ändras till vertikal orientering genom att dra det mot antingen höger eller vänster kant av huvudfönstret.
+
+Det kan ändras tillbaka till horisontell orientering genom att dra det mot antingen övre eller nedre kanten av huvudfönstret.
+
+Om du väljer
+
+knappen i verktygsfältet Contours aktiveras verktygsfältet Strength Factor Components.
+
+![Figure from page 279](/images/page-279-img-10.png)
+
+För att beräkna skjuv- och normalspänningarna i planet vrids spänningstillståndet i varje punkt på nätplanet för att bestämma den största skjuvspänningen parallellt med nätplanet och spänningen vinkelrätt mot nätplanet.
+
+![Figure from page 229](/images/page-229-img-14.png)
+
+Vid elastisk analys kan den största skjuv- och normalspänningen i planet användas tillsammans med hållfasthetskriteriet Mohr-Coulomb
+
+#### Plot > Strength Factors > In-plane Parameters
+
+för att uppskatta glidningens omfattning på grund av överbelastning, på en förkastning, en sprickuppsättning eller ett skiktplan med samma orientering som nätplanet. Eftersom parametrarna är orienteringsberoende är kriteriet representativt för stabiliteten hos en anisotrop bergmassa.
+
+Vid icke-linjär analys kan spänningarna däremot aldrig överstiga hållfastheten om inte någon krypning används. I det senare fallet kan viskös krypning tillåta spänningstillstånd över brottkriteriet, vilket tyder på att statisk jämvikt saknas. Vid icke-linjär analys betraktar man därför normalt direkt den icke-linjära töjningen eller töjningshastigheten som modellen förutsäger
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes
+
+Här antas att spänningsvägen till brott sker genom att tip ökar utan förlust av omslutningstryck.
+
+#### Mohr-Coulomb
+
+![Figure from page 280](/images/page-280-img-6.png)
+
+SF-ip Strength/Stress   kan bestämmas som [ Cohesion + sip tan(j) ] / tip SF-ip Stress/Strength   kan bestämmas som tip / [ Cohesion + sip tan(j) ] dTip Excess   kan bestämmas som Dtip = tip - [ Cohesion + sip tan(j) ]
+
+NTip Probability   kan bestämmas som N(Dtip /std)
+
+Hållfasthetsparametrarna ställs in med
+
+Plot > Strength Factors > In-plane Parameters
+
+Relaterade ämnen:
+
+Plot > Stress > Tip - In-plane Shear Plot > Stress > Sip - In-plane Normal Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTub Excess
+
+Plot > Strength Factors > NSub Probability
+
+### 5.3.6.2.4 In-plane Excess Wall Stress
+
+Ritar isolinjer för hållfastheten mot väggspänning i planet. Dessa komponenter nås via verktygsfältet Strength Factor Components enligt följande:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Verktygsfältet kan ändras till vertikal orientering genom att dra det mot antingen höger eller vänster kant av huvudfönstret.
+
+Det kan ändras tillbaka till horisontell orientering genom att dra det mot antingen övre eller nedre kanten av huvudfönstret.
+
+Om du väljer
+
+knappen i verktygsfältet Contours aktiveras verktygsfältet Strength Factor Components.
+
+![Figure from page 279](/images/page-279-img-10.png)
+
+För att beräkna väggspänningen i planet vrids spänningstillståndet i varje punkt på nätplanet för att bestämma den största och den minsta tangentiella spänningen parallellt med nätplanet.
+
+Den största väggspänningen för en virtuell cirkulär utbrytning orienterad vinkelrätt mot nätplanet kan sedan bestämmas som [ 3 s1i - s3i ].
+
+Observera att sip är orienterad vinkelrätt mot nätplanet och parallellt med linjenätets riktning. Observera också att sip, s1i och s3i är vinkelräta mot varandra.
+
+![Figure from page 219](/images/page-219-img-2.png)
+
+- stupningsriktningen mäts positiv medurs från y-axeln.
+
+- planets stupning mäts positiv nedåt från horisontalplanet (det vill säga i stupningsriktningen).
+
+- normalens stupning mäts positiv nedåt (det vill säga negativ uppåt) från horisontalplanet.
+
+dSip Excess   kan bestämmas som Dsip = [ 3 s1i - s3i ] - UCS
+
+RCFip   kan bestämmas som RCFip = [ 3 s1i - s3i ]/UCS
+
+Hållfasthetsparametrarna ställs in med
+
+Plot > Strength Factors > In-plane Parameters
+
+Relaterade ämnen:
+
+Plot > Stress > Tip - In-plane Shear Plot > Stress > Sip - In-plane Normal Plot > Stress > S1i - In-plane Maximum Plot > Stress > S3i - In-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTub Excess Plot > Strength Factors > dSub Excess Plot > Strength Factors > NSub Probability
+
+### 5.3.6.2.6 NTip Normal Probability
+
+Ritar isolinjer för hållfastheten mot skjuvning i planet. Dessa komponenter nås via verktygsfältet Strength Factor Components enligt följande:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Verktygsfältet kan ändras till vertikal orientering genom att dra det mot antingen höger eller vänster kant av huvudfönstret.
+
+Det kan ändras tillbaka till horisontell orientering genom att dra det mot antingen övre eller nedre kanten av huvudfönstret.
+
+Om du väljer knappen i verktygsfältet Contours aktiveras verktygsfältet Strength Factor Components.
+
+![Figure from page 279](/images/page-279-img-10.png)
+
+För att beräkna skjuv- och normalspänningarna i planet vrids spänningstillståndet i varje punkt på nätplanet för att bestämma den största skjuvspänningen parallellt med nätplanet och spänningen vinkelrätt mot nätplanet.
+
+![Figure from page 283](/images/page-283-img-2.png)
+
+Vid elastisk analys kan den största skjuv- och normalspänningen i planet användas tillsammans med hållfasthetskriteriet Mohr-Coulomb
+
+#### Plot > Strength Factors > In-plane Parameters
+
+för att uppskatta glidningens omfattning på grund av överbelastning, på en förkastning, en sprickuppsättning eller ett skiktplan med samma orientering som nätplanet. Eftersom parametrarna är orienteringsberoende är kriteriet representativt för stabiliteten hos en anisotrop bergmassa.
+
+Vid icke-linjär analys kan spänningarna däremot aldrig överstiga hållfastheten om inte någon krypning används. I det senare fallet kan viskös krypning tillåta spänningstillstånd över brottkriteriet, vilket tyder på att statisk jämvikt saknas. Vid icke-linjär analys betraktar man därför normalt direkt den icke-linjära töjningen eller töjningshastigheten som modellen förutsäger
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes
+
+Här antas att spänningsvägen till brott sker genom att tip ökar utan förlust av omslutningstryck.
+
+#### Mohr-Coulomb
+
+![Figure from page 280](/images/page-280-img-6.png)
+
+SF-ip Strength/Stress   kan bestämmas som [ Cohesion + sip tan(j) ] / tip SF-ip Stress/Strength   kan bestämmas som tip / [ Cohesion + sip tan(j) ] dTip Excess   kan bestämmas som Dtip = tip - [ Cohesion + sip tan(j) ]
+
+NTip Probability   kan bestämmas som N(Dtip /std)
+
+Hållfasthetsparametrarna ställs in med
+
+Plot > Strength Factors > In-plane Parameters
+
+Relaterade ämnen:
+
+Plot > Stress > Tip - In-plane Shear Plot > Stress > Sip - In-plane Normal Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTub Excess
+
+Plot > Strength Factors > NSub Probability
+
+## 5.3.6.3 Parametrar för ubikvitärt plan
+
+5.3.6.3.1  Ubiquitous parameters
+
+Ställer in hållfasthetsparametrarna för framställning av isolinjeplottar av hållfasthetsfaktorer uttryckta i spänningskomponenter i ubikvitärt plan.
+
+Dessa komponenter nås via verktygsfältet Strength Factor Components enligt följande:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Verktygsfältet kan ändras till vertikal orientering genom att dra det mot antingen höger eller vänster kant av huvudfönstret.
+
+Det kan ändras tillbaka till horisontell orientering genom att dra det mot antingen övre eller nedre kanten av huvudfönstret.
+
+Om du väljer
+
+knappen i verktygsfältet Contours aktiveras verktygsfältet Strength Factor Components.
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+För att beräkna den ubikvitära skjuv- och normalspänningen vrids spänningstillståndet i varje punkt på nätplanet för att bestämma den största skjuvspänningen parallellt med det ubikvitära skjuvplanet och spänningen vinkelrätt mot det ubikvitära skjuvplanet.
+
+![Figure from page 285](/images/page-285-img-10.png)
+
+Vid elastisk analys kan den största skjuv- och normalspänningen i ubikvitärt plan användas tillsammans med hållfasthetskriteriet Mohr-Coulomb för att uppskatta glidningens omfattning på grund av överbelastning, på en förkastning, en sprickuppsättning eller ett skiktplan med angiven orientering. Eftersom parametrarna är orienteringsberoende är kriteriet representativt för stabiliteten hos en anisotrop bergmassa.
+
+Vid icke-linjär analys kan spänningarna däremot aldrig överstiga hållfastheten om inte någon krypning används. I det senare fallet kan viskös krypning tillåta spänningstillstånd över brottkriteriet, vilket tyder på att statisk jämvikt saknas. Vid icke-linjär analys betraktar man därför normalt direkt den icke-linjära töjningen eller töjningshastigheten som modellen förutsäger
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes
+
+![Figure from page 286](/images/page-286-img-1.png)
+
+Cohesion och Friction Angle – Mohr-Coulomb-kriteriet definierar hållfastheten i termer av huvudspänningar enligt följande:
+
+#### Mohr-Coulomb
+
+![Figure from page 286](/images/page-286-img-4.png)
+
+Tension cutoff, UCS och Cohesion anges i spänningsenheter (MPa eller psi). Friktionsvinkeln anges i grader.
+
+Standard Deviation anger osäkerheten i brottkriteriet, mätt i tip-riktningen (anges i spänningsenheter, MPa eller psi).
+
+Dip of plane – anger det ubikvitära planets stupning (i grader). Normalens stupning justeras automatiskt när det här värdet ändras.
+
+Dip Direction – anger det ubikvitära planets stupningsriktning (i grader).
+
+Dip of Normal – anger stupningen hos normalen till det ubikvitära planet (i grader). Planets stupning justeras automatiskt när det här värdet ändras.
+
+Grid Normal – sätter det ubikvitära planet parallellt med det för tillfället valda nätplanet. I det fallet blir alla resultat i planet identiska med resultaten för det ubikvitära planet.
+
+Acc Dam – plottar ackumulerad skada. Se Accumulated Damage
+
+Plot UB DIsks – växlar mellan visning av en plan isolinjeplot och skivor som representerar det ubikvitära planets orientering.
+
+Scaled Size – skalar storleken på den ubikvitära skivan efter storleken på värdet.
+
+UB DIsk Radius – anger radien för de ubikvitära skivorna.
+
+Apply – genererar isolinjeplotten på nytt.
+
+UB#2 & UB#3 – aktiverar hållfasthetsparametrar för ubikvitärt plan #2 och/eller #3. När alternativet är markerat presenteras
+
+minimivärdet för alla aktiva ubikvitära plan för alla hållfasthetsparametrar ( Plot > Strength Factor > Probability N-distribution, Plot > Strength Factors > SF-ub - Stress/Strength och Plot > Strength Factors > dTub - Excess Stress). För att avgöra vilket ubikvitärt plan som har den lägsta hållfastheten kan du plotta Plot > Strength Factors > UB# with minimum strength) eller vänsterklicka på en plot av en hållfasthetsparameter.
+
+Relaterade ämnen:
+
+Plot > Strength Factor > Probability N-distribution Plot > Strength Factors > SF-ub - Stress/Strength Plot > Strength Factor > SF-ip - Stress/Strength Plot > Strength Factors > dTub - Excess Stress Plot > Strength Factors > dTip - Excess Stress Plot > Strength Factors > UB# with minimum strength Plot > Strength Factors > Rockmass Strength Parameters
+
+Plot > Strength Factors > In-plane Parameters
+
+### 5.3.6.3.2 Accumulated Damage
+
+Plottar ackumulerad skada. Den här komponenten nås via verktygsfältet Strength Factor Components enligt följande:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Verktygsfältet kan ändras till vertikal orientering genom att dra det mot antingen höger eller vänster kant av huvudfönstret.
+
+Det kan ändras tillbaka till horisontell orientering genom att dra det mot antingen övre eller nedre kanten av huvudfönstret.
+
+Om du väljer knappen i verktygsfältet Contours aktiveras verktygsfältet Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+När Acc inte är aktiverat plottas Excess Stress, Probability of Failure, Strength Factor och RCF för de aktuella spänningsvärdena.
+
+När Acc är aktiverat spåras skadan från steg 1 till det aktuella steget genom hela modellens belastningshistorik, och det värsta fallet för Excess Stress, Probability of Failure, Strength Factor eller RCF plottas.
+
+Det gör att resultaten från elastisk spänningsanalys kan användas på ett sätt som liknar ackumulerad töjning i en plasticitetsmodell.
+
+Skadespårningen görs separat för följande 5 fall:
+
+1. Brott i bergmassan (Excess S1 Stress, Probability, Strength Factor) 2. Skjuvbrott i planet (Excess Shear Stress, Probability, Strength Factor) 3. Skjuvbrott i ubikvitärt plan (Excess Shear Stress, Probability, Strength Factor)
+
+4. Överskottsväggspänning i planet (Excess Stress, RCF)
+
+5. Överskottsväggspänning i ubikvitärt plan (Excess Stress, RCF)
+
+Observera att både det steg där första plasticeringen sker, MStep 1st Yield, och det steg där den största överskottsspänningen uppstår, MStep Max Yield, spåras och kan visas som banetiketter.
+
+- 5.3.6.3.3  Ubiquitous Excess Shear Stress
+
+Ritar isolinjer för hållfastheten mot skjuvning i ubikvitärt plan. Dessa komponenter nås via verktygsfältet Strength Factor Components enligt följande:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Verktygsfältet kan ändras till vertikal orientering genom att dra det mot antingen höger eller vänster kant av huvudfönstret.
+
+Det kan ändras tillbaka till horisontell orientering genom att dra det mot antingen övre eller nedre kanten av huvudfönstret.
+
+Om du väljer knappen i verktygsfältet Contours aktiveras verktygsfältet Strength Factor Components.
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+För att beräkna den ubikvitära skjuv- och normalspänningen vrids spänningstillståndet i varje punkt på nätplanet för att bestämma den största skjuvspänningen parallellt med det ubikvitära skjuvplanet och spänningen vinkelrätt mot det ubikvitära skjuvplanet.
+
+![Figure from page 289](/images/page-289-img-2.png)
+
+Det ubikvitära skjuvplanets orientering ställs in med
+
+#### Plot > Strength Factors > Ubiquitous Parameters
+
+Vid elastisk analys kan den största skjuv- och normalspänningen i ubikvitärt plan användas tillsammans med hållfasthetskriteriet Mohr-Coulomb för att uppskatta glidningens omfattning på grund av överbelastning, på en förkastning, en sprickuppsättning eller ett skiktplan med angiven orientering. Eftersom parametrarna är orienteringsberoende är kriteriet representativt för stabiliteten hos en anisotrop bergmassa.
+
+Vid icke-linjär analys kan spänningarna däremot aldrig överstiga hållfastheten om inte någon krypning används. I det senare fallet kan viskös krypning tillåta spänningstillstånd över brottkriteriet, vilket tyder på att statisk jämvikt saknas. Vid icke-linjär analys betraktar man därför normalt direkt den icke-linjära töjningen eller töjningshastigheten som modellen förutsäger
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes
+
+Här antas att spänningsvägen till brott sker genom att tub ökar utan förlust av omslutningstryck.
+
+#### Mohr-Coulomb
+
+![Figure from page 286](/images/page-286-img-4.png)
+
+SF-ub Strength/Stress   kan bestämmas som [ Cohesion + sub tan(j) ] / tub SF-ub Stress/Strength   kan bestämmas som tub / [ Cohesion + sub tan(j) ] dTub Excess   kan bestämmas som Dtub = tub - [ Cohesion + sub tan(j) ] NTub Probability   kan bestämmas som N(Dtub /std)
+
+Hållfasthetsparametrarna ställs in med
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+Relaterade ämnen:
+
+Plot > Stress > Tub - Ubiquitous-plane Shear Plot > Stress > Sub - Ubiquitous-plane Normal Plot > Stress > S1u - Ubiquitous-plane Maximum Plot > Stress > S3u - Ubiquitous-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTip Excess Plot > Strength Factors > dSip Excess Plot > Strength Factors > NTip Probability
+
+UB#2 & UB#3 – aktiverar hållfasthetsparametrar för ubikvitärt plan #2 och/eller #3. När alternativet är markerat presenteras minimivärdet för alla aktiva ubikvitära plan för alla hållfasthetsparametrar ( Plot > Strength Factor > Probability N-distribution, Plot > Strength Factors > SF-ub - Stress/Strength och
+
+Plot > Strength Factors > dTub - Excess Stress). För att avgöra vilket ubikvitärt plan som har den lägsta hållfastheten kan du plotta Plot > Strength Factors > UB# with minimum strength) eller vänsterklicka på en plot av en hållfasthetsparameter.
+
+### 5.3.6.3.4 Ubiquitous Plane Excess Wall Stress
+
+Ritar isolinjer för hållfastheten mot väggspänning i det ubikvitära planet.
+
+Dessa komponenter nås via verktygsfältet Strength Factor Components enligt följande:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Verktygsfältet kan ändras till vertikal orientering genom att dra det mot antingen höger eller vänster kant av huvudfönstret.
+
+Det kan ändras tillbaka till horisontell orientering genom att dra det mot antingen övre eller nedre kanten av huvudfönstret.
+
+Om du väljer knappen i verktygsfältet Contours aktiveras verktygsfältet Strength Factor Components.
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+För att beräkna väggspänningen i det ubikvitära planet vrids spänningstillståndet i varje punkt på nätplanet för att bestämma den största och den minsta tangentiella spänningen parallellt med det ubikvitära planet.
+
+Den största väggspänningen för en virtuell cirkulär utbrytning orienterad vinkelrätt mot det ubikvitära planet kan sedan bestämmas som [ 3 s1u - s3u ].
+
+Observera att sub är orienterad vinkelrätt mot det ubikvitära planet. Observera också att sub, s1 och s3u är vinkelräta mot varandra.
+
+![Figure from page 291](/images/page-291-img-13.png)
+
+- stupningsriktningen mäts positiv medurs från y-axeln.
+
+- planets stupning mäts positiv nedåt från horisontalplanet (det vill säga i stupningsriktningen).
+
+- normalens stupning mäts positiv nedåt (det vill säga negativ uppåt) från horisontalplanet.
+
+dSub Excess   kan bestämmas som Dsub = [ 3 s1u - s3u ] - UCS
+
+RCFub   kan bestämmas som RCFub = [ 3 s1u - s3u ]/UCS
+
+Det ubikvitära skjuvplanets orientering ställs in med
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+Relaterade ämnen:
+
+Plot > Stress > Tub - Ubiquitous-plane Shear Plot > Stress > Sub - Ubiquitous-plane Normal Plot > Stress > S1u - Ubiquitous-plane Maximum Plot > Stress > S3u - Ubiquitous-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTip Excess Plot > Strength Factors > dSip Excess Plot > Strength Factors > NTip Probability
+
+### 5.3.6.3.6 NTub Normal Probability
+
+Ritar isolinjer för hållfastheten mot skjuvning i ubikvitärt plan. Dessa komponenter nås via verktygsfältet Strength Factor Components enligt följande:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Verktygsfältet kan ändras till vertikal orientering genom att dra det mot antingen höger eller vänster kant av huvudfönstret.
+
+Det kan ändras tillbaka till horisontell orientering genom att dra det mot antingen övre eller nedre kanten av huvudfönstret.
+
+Om du väljer knappen i verktygsfältet Contours aktiveras verktygsfältet Strength Factor Components.
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+För att beräkna den ubikvitära skjuv- och normalspänningen vrids spänningstillståndet i varje punkt på nätplanet för att bestämma den största skjuvspänningen parallellt med det ubikvitära skjuvplanet och spänningen vinkelrätt mot det ubikvitära skjuvplanet.
+
+![Figure from page 289](/images/page-289-img-2.png)
+
+Det ubikvitära skjuvplanets orientering ställs in med
+
+#### Plot > Strength Factors > Ubiquitous Parameters
+
+Vid elastisk analys kan den största skjuv- och normalspänningen i ubikvitärt plan användas tillsammans med hållfasthetskriteriet Mohr-Coulomb för att uppskatta glidningens omfattning på grund av överbelastning, på en förkastning, en sprickuppsättning eller ett skiktplan med angiven orientering. Eftersom parametrarna är orienteringsberoende är kriteriet representativt för stabiliteten hos en anisotrop bergmassa.
+
+Vid icke-linjär analys kan spänningarna däremot aldrig överstiga hållfastheten om inte någon krypning används. I det senare fallet kan viskös krypning tillåta spänningstillstånd över brottkriteriet, vilket tyder på att statisk jämvikt saknas. Vid icke-linjär analys betraktar man därför normalt direkt den icke-linjära töjningen eller töjningshastigheten som modellen förutsäger
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes
+
+Här antas att spänningsvägen till brott sker genom att tub ökar utan förlust av omslutningstryck.
+
+#### Mohr-Coulomb
+
+![Figure from page 286](/images/page-286-img-4.png)
+
+SF-ub Strength/Stress   kan bestämmas som [ Cohesion + sub tan(j) ] / tub SF-ub Stress/Strength   kan bestämmas som tub / [ Cohesion + sub tan(j) ] dTub Excess   kan bestämmas som Dtub = tub - [ Cohesion + sub tan(j) ] NTub Probability   kan bestämmas som N(Dtub /std)
+
+Hållfasthetsparametrarna ställs in med
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+Relaterade ämnen:
+
+Plot > Stress > Tub - Ubiquitous-plane Shear Plot > Stress > Sub - Ubiquitous-plane Normal Plot > Stress > S1u - Ubiquitous-plane Maximum Plot > Stress > S3u - Ubiquitous-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTip Excess Plot > Strength Factors > dSip Excess Plot > Strength Factors > NTip Probability
+
+UB#2 & UB#3 – aktiverar hållfasthetsparametrar för ubikvitärt plan #2 och/eller #3. När alternativet är markerat presenteras minimivärdet för alla aktiva ubikvitära plan för alla hållfasthetsparametrar ( Plot > Strength Factor > Probability N-distribution, Plot > Strength Factors > SF-ub - Stress/Strength och
+
+Plot > Strength Factors > dTub - Excess Stress). För att avgöra vilket ubikvitärt plan som har den lägsta hållfastheten kan du plotta Plot > Strength Factors > UB# with minimum strength) eller vänsterklicka på en plot av en hållfasthetsparameter.

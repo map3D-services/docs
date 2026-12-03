@@ -1,0 +1,57 @@
+---
+title: "Import model from DXF or PNT"
+---
+
+Läser in en modell från en DXF-fil (AutoCAD-DXF) eller en PNT-fil (Point file format).
+
+När modellen har lästs in kan användaren köra valfritt Map3D-analyssteg (Map3D Analysis Stage).
+
+Om du vill lägga till eller redigera brytningsblock och ställa in Map3D-analysen använder du
+
+#### Analysis > Go to CAD.
+
+När modellen läses in kontrollerar Map3D att modelleringsparametrarna är grundläggande konsekventa (t.ex. om ett material används måste dess egenskaper anges i materiallistan).
+
+Du uppmanas att söka efter modellfilens namn, plats och filformat. Modeller kan läsas in från flera filtyper:
+
+- AutoCAD-DXF-formatet är en vanlig utbytesfil för ritningar med filändelsen ".DXF". Formatet är användbart för att utbyta modelldata med annan CAD-programvara.
+
+- Point file format är en universell ASCII-datafil med filändelsen ".PNT". Formatet är användbart för att utbyta rå modelldata med annan CAD-programvara.
+
+De geometriska data och materialdata som läses in kan antingen skriva över befintliga modelldata eller slås samman med dem. Alternativen för att skriva över eller slå samman:
+
+Observera att geometrisk information importeras som element av typen fiktiv kraft (FF) (används för tredimensionella objekt som utbrytningar, alternativa materialzoner, återfyllda brytningsrum osv.). Om du vill använda dessa som element av typen förskjutningsdiskontinuitet (DD) (används för tabulär brytning, sprickor och förkastningsplan) måste du redigera dem med CAD > Edit > Entity Properties och ändra elementtypen.
+
+- File > Open > Merge Geometries
+
+- · File > Open > Merge Materials
+
+visas längst ned i dialogrutan för att öppna filer.
+
+#### Sammanslagning av flera filer till en modell
+
+Du kan markera flera filer samtidigt genom att hålla ned de vanliga Windows-tangenterna Shift eller Ctrl.
+
+Dessa filer slås samman till en modell/databas.
+
+Då kan du hålla olika delar av modelldata i separata filer och enkelt slå samman dem till en modell/databas.
+
+Ett annat sätt att slå samman flera filer är att välja alternativet "Merge Geometries" innan du väljer den ytterligare fil som du vill lägga till i den befintliga modellen/databasen. Det är användbart om du redan har en modell öppen och vill lägga till mer modelldata i den.
+
+#### Anmärkningar:
+
+För snabb åtkomst vid en senare session sparas filens namn varje gång du öppnar en fil under
+
+#### File > Recent Files
+
+och arbetsmappen sparas under
+
+File > Open > Recent Directories.
+
+Om du vill läsa in analysresultat använder du
+
+File > Open Analysis Results.
+
+Om du vill starta om en analys som har avbrutits av ett strömavbrott eller en krasch i operativsystemet använder du
+
+File > Restart an Analysis.
