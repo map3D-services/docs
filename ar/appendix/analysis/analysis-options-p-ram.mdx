@@ -1,0 +1,45 @@
+---
+title: "التحليل > الخيارات > P-ram"
+---
+
+يخزّن جزءًا من مصفوفة المعاملات في ذاكرة الوصول العشوائي (RAM) الفعلية – أثناء تحليل Map3D BEM.
+
+إذا كان في حاسوبك قدر كبير من ذاكرة RAM، فقد يسرّع هذا الخيار التنفيذ بدرجة ملحوظة، لأن استرجاع البيانات من ذاكرة RAM أسرع بكثير من استرجاعها من القرص. ورغم أن نظام Windows بإصدار 32 بت لا يسمح لكل عملية بعنونة أكثر من 2GB، فإن المستخدمين الذين لديهم قدر كبير من ذاكرة RAM في حواسيبهم يمكنهم الوصول إلى ذاكرة RAM الفعلية باستخدام AWE (Address Windowing Extensions). تتيح AWE الوصول إلى كامل ذاكرة RAM المتاحة في حاسوبك. تدعم معظم الأنظمة 4GB من ذاكرة RAM، وبعضها يدعم أكثر من 64GB. وتوفر الإصدارات المختلفة من Windows مستويات مختلفة من دعم AWE تتراوح من 1GB إلى 512GB. يتوافر دعم AWE في الإصدارات التالية من Windows:
+
+- Windows 10 Professional وServer (بحد أقصى 4 GB).
+
+- Windows NT 4.0 وWindows 2000 Professional وServer (بحد أقصى 4 GB).
+
+- Windows 2000 Advanced Server (بحد أقصى 8 GB).
+
+- Windows 2000 Datacenter Server (بحد أقصى 32 GB).
+
+- Windows XP Professional وWindows Server 2003 (بحد أقصى 4 GB).
+
+- Windows Server 2003 Enterprise Edition (بحد أقصى 32 GB).
+
+- Windows Server 2003 Datacenter Edition (بحد أقصى 64 GB).
+
+- Windows 7 و8.
+
+- Windows 10 و11 Pro (لا يدعم الإصدار المنزلي ذلك).
+
+تتطلب AWE الامتياز "SE_LOCK_MEMORY". لتفعيل AWE، اتبع الخطوات التالية:
+
+Control Panel > Administrative Tools > Local Security Policies
+
+ثم عيّن
+
+Local Policies > User Rights Assignment > Lock Pages in Memory > Add User or Group > Everyone
+
+يجب إعادة تشغيل الحاسوب لكي يسري هذا الإعداد.
+
+ملاحظات:
+
+يجب تحديد هذه الوظيفة قبل إجراء تحليل Map3D BEM
+
+#### Analysis > BEM Analysis.
+
+يجب أن تخصص فقط مقدار ذاكرة RAM الذي تريد أن يستخدمه Map3D، مع التأكد من ترك مساحة كافية لأي تطبيقات أخرى تنوي تشغيلها.
+
+يجب ألا تعيّن هذا المعامل بقيمة أكبر من ذاكرة RAM المتاحة، لأن ذلك سيؤدي إلى إفراط نظام التشغيل في استخدام ملف التبديل (paging)، مما يبطئ التحليل بدرجة كبيرة.

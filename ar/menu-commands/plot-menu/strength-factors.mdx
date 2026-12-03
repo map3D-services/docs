@@ -1,0 +1,1143 @@
+---
+title: "عوامل المقاومة"
+---
+
+## 5.3.6.1 معاملات الكتلة الصخرية
+
+### 5.3.6.1.1 معاملات مقاومة الكتلة الصخرية
+
+يضبط معاملات المقاومة لإنشاء رسوم كنتورية لعوامل المقاومة بدلالة مركّبات الإجهاد الرئيسية.
+
+يمكن الوصول إلى هذه المركّبات عبر شريط أدوات Strength Factor Components على النحو التالي:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+يمكن تغيير اتجاه شريط الأدوات هذا إلى الاتجاه الرأسي بسحبه إلى الحافة اليمنى أو اليسرى للنافذة الرئيسية.
+
+ويمكن إعادته إلى الاتجاه الأفقي بسحبه إلى الحافة العليا أو السفلى للنافذة الرئيسية.
+
+يؤدي اختيار الزر الموجود على شريط أدوات Contours إلى تفعيل شريط أدوات Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+في التحليل المرن، يمكن استخدام الإجهادين الرئيسيين الأكبر والأصغر مع معايير المقاومة Mohr-Coulomb أو Hoek-Brown أو Drucker-Prager لتقدير مقدار الضرر الناتج عن الإجهاد الزائد. ولأن أيًا من المعاملات لا يتأثر بالاتجاه، فإن هذا المعيار ممثِّل لاستقرار الكتلة الصخرية المتجانسة.
+
+وفي المقابل، لا يمكن في التحليل اللاخطي أن تتجاوز الإجهادات المقاومة ما لم يُستخدم قدر من الزحف. وفي هذه الحالة الأخيرة، يمكن للزحف اللزج أن يسمح بحالات إجهاد تتجاوز معيار الانهيار، مما يدل على غياب التوازن الساكن. ولذلك يُنظر عادةً في التحليل اللاخطي مباشرة إلى مقدار الانفعال اللاخطي أو معدل الانفعال الذي يتنبأ به النموذج
+
+Mohr-Coulomb in 3D FF blocks.
+
+#### Mohr-Coulomb
+
+![Figure from page 249](/images/page-249-img-1.png)
+
+Material # يحدد رقم المادة. تمثل المادة رقم 1 المادة المضيفة. وتُستخدم أرقام المواد الأخرى لتعريف مناطق المواد البديلة مثل الخام وطين الصدع والردم وغيرها.
+
+Standard Deviation يحدد عدم اليقين في معيار الانهيار المقيس في الاتجاه s1.
+
+Material Type يحدد نوع المادة: Mohr-Coulomb أو Hoek-Brown أو Drucker-Prager أو None.
+
+Tension Cutoff وUCS وFriction Angle: يعرّف معيار Mohr-Coulomb المقاومة بدلالة الإجهادات الرئيسية على النحو التالي:
+
+#### Mohr-Coulomb
+
+![Figure from page 249](/images/page-249-img-7.png)
+
+يُحدَّد Tension cutoff وUCS بوحدات الإجهاد (MPa أو psi). وتُحدَّد زاوية الاحتكاك بالدرجات.
+
+Apply – يعيد إنشاء الرسم الكنتوري.
+
+Acc Dam – يرسم الضرر المتراكم. راجع الضرر المتراكم
+
+#### Hoek-Brown
+
+![Figure from page 250](/images/page-250-img-6.png)
+
+Material # يحدد رقم المادة. تمثل المادة رقم 1 المادة المضيفة. وتُستخدم أرقام المواد الأخرى لتعريف مناطق المواد البديلة مثل الخام وطين الصدع والردم وغيرها.
+
+Material Type يحدد نوع المادة: Mohr-Coulomb أو Hoek-Brown أو Drucker-Prager أو None.
+
+Standard Deviation يحدد عدم اليقين في معيار الانهيار المقيس في الاتجاه s1 (بوحدات الإجهاد، MPa أو psi).
+
+Tension Cutoff وSigma:C وm وs: يعرّف معيار Hoek-Brown المقاومة بدلالة الإجهادات الرئيسية على النحو التالي:
+
+#### Hoek-Brown
+
+![Figure from page 251](/images/page-251-img-2.png)
+
+يُحدَّد Tension cutoff وSigma:C بوحدات الإجهاد (MPa أو psi).
+
+Apply – يعيد إنشاء الرسم الكنتوري.
+
+Acc Dam – يرسم الضرر المتراكم. راجع الضرر المتراكم
+
+#### Drucker-Prager
+
+![Figure from page 251](/images/page-251-img-7.png)
+
+Material # يحدد رقم المادة. تمثل المادة رقم 1 المادة المضيفة. وتُستخدم أرقام المواد الأخرى لتعريف مناطق المواد البديلة مثل الخام وطين الصدع والردم وغيرها. Material Type يحدد نوع المادة: Mohr-Coulomb أو Hoek-Brown أو Drucker-Prager أو None.
+
+Standard Deviation يحدد عدم اليقين في معيار الانهيار المقيس في الاتجاه toct.
+
+Tension Cutoff وUCS وFriction Angle: يعرّف معيار Drucker-Prager المقاومة بدلالة الإجهادات الرئيسية على النحو التالي:
+
+#### Drucker-Prager
+
+![Figure from page 252](/images/page-252-img-4.png)
+
+حيث
+
+toct = ¹/3 [(s1 - s2)² + (s2 - s3)² +(s3 - s1)²]<sup>½</sup>
+
+smean = ¹/3 (s1 + s2 + s3)
+
+يُحدَّد Tension cutoff وUCS بوحدات الإجهاد (MPa أو psi). وتُحدَّد زاوية الاحتكاك بالدرجات.
+
+لاحظ أن معاملات المقاومة اختيرت بحيث يتبسط المعيار إلى معيار Mohr-Coulomb عندما يساوي s2 القيمة s3.
+
+Apply – يعيد إنشاء الرسم الكنتوري.
+
+Acc Dam – يرسم الضرر المتراكم. راجع الضرر المتراكم
+
+#### المواضيع ذات الصلة:
+
+Plot > Strength Factor > Probability N-distribution
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > dTmax - Excess Stress
+
+Plot > Strength Factors > dToct - Excess Stress
+
+Plot > Strength Factors > In-plane Parameters
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.2 الضرر المتراكم
+
+يرسم الضرر المتراكم.
+
+يمكن الوصول إلى هذه المركّبة عبر شريط أدوات Strength Factor Components على النحو التالي:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+يمكن تغيير اتجاه شريط الأدوات هذا إلى الاتجاه الرأسي بسحبه إلى الحافة اليمنى أو اليسرى للنافذة الرئيسية.
+
+ويمكن إعادته إلى الاتجاه الأفقي بسحبه إلى الحافة العليا أو السفلى للنافذة الرئيسية.
+
+يؤدي اختيار الزر الموجود على شريط أدوات Contours إلى تفعيل شريط أدوات Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+عندما لا يكون Acc مفعّلًا، تُرسم قيم الإجهاد الزائد (Excess Stress) واحتمالية الانهيار (Probability of Failure) وعامل المقاومة (Strength Factor) وRCF لقيم الإجهاد الحالية.
+
+وعندما يكون Acc مفعّلًا، يُتتبع الضرر من الخطوة 1 إلى الخطوة الحالية على امتداد تاريخ تحميل النموذج، ومن ثم تُرسم أسوأ حالة للإجهاد الزائد أو احتمالية الانهيار أو عامل المقاومة أو RCF.
+
+ويتيح ذلك استخدام نتائج تحليل الإجهاد المرن بطريقة مماثلة للانفعال المتراكم في نموذج اللدونة.
+
+يُجرى تتبع الضرر على نحو منفصل للحالات الخمس التالية:
+
+1. انهيار الكتلة الصخرية (الإجهاد الزائد S1، الاحتمالية، عامل المقاومة) 2. انهيار القص داخل المستوى (إجهاد القص الزائد، الاحتمالية، عامل المقاومة) 3. انهيار القص في المستوى الشامل (إجهاد القص الزائد، الاحتمالية، عامل المقاومة)
+
+4. إجهاد الجدار الزائد داخل المستوى (الإجهاد الزائد، RCF)
+
+5. إجهاد الجدار الزائد في المستوى الشامل (الإجهاد الزائد، RCF)
+
+لاحظ أنه تُتتبع كل من الخطوة التي يحدث فيها أول خضوع MStep 1st Yield والخطوة التي يحدث فيها أقصى إجهاد زائد MStep Max Yield، ويمكن عرضهما كتسميات للمسارات.
+
+### 5.3.6.1.3 الإجهاد الزائد S1
+
+يرسم الخطوط الكنتورية للإجهاد الرئيسي الأكبر الزائد وعامل المقاومة باستخدام الطريقة "A". يمكن الوصول إلى هذه المركّبات عبر شريط أدوات Strength Factor Components على النحو التالي:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+يمكن تغيير اتجاه شريط الأدوات هذا إلى الاتجاه الرأسي بسحبه إلى الحافة اليمنى أو اليسرى للنافذة الرئيسية.
+
+ويمكن إعادته إلى الاتجاه الأفقي بسحبه إلى الحافة العليا أو السفلى للنافذة الرئيسية.
+
+يؤدي اختيار الزر
+
+الموجود على شريط أدوات Contours إلى تفعيل شريط أدوات Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+في التحليل المرن، يمكن استخدام الإجهادين الرئيسيين الأكبر والأصغر مع معياري المقاومة Mohr-Coulomb أو Hoek-Brown
+
+#### Plot > Strength Factors > Strength Parameters
+
+لتقدير مقدار الضرر الناتج عن الإجهاد الزائد. ولأن أيًا من المعاملات لا يتأثر بالاتجاه، فإن هذا المعيار ممثِّل لاستقرار الكتلة الصخرية المتجانسة.
+
+وفي المقابل، لا يمكن في التحليل اللاخطي أن تتجاوز الإجهادات المقاومة ما لم يُستخدم قدر من الزحف. وفي هذه الحالة الأخيرة، يمكن للزحف اللزج أن يسمح بحالات إجهاد تتجاوز معيار الانهيار، مما يدل على غياب التوازن الساكن. ولذلك يُنظر عادةً في التحليل اللاخطي مباشرة إلى مقدار الانفعال اللاخطي أو معدل الانفعال الذي يتنبأ به النموذج
+
+Mohr-Coulomb in 3D FF blocks.
+
+تفترض الطريقة "A" أن مسار الإجهاد نحو الانهيار يحدث بزيادة s1 دون فقدان الإحصار. وهذا ممثِّل لانهيار دعامة يُعدّ فيه s1 القوة الدافعة.
+
+#### Mohr-Coulomb
+
+![Figure from page 255](/images/page-255-img-2.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress يُحسب بالعلاقة ( _UCS_ + _q_ s3 )/ s1 Plot > Strength Factors > SF/A   Stress/Strength يُحسب بالعلاقة s1 / ( _UCS_ + _q_ s3 ) Plot > Strength Factors > Ds1   excess stress يُحسب بالعلاقة Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   الاحتمالية باستخدام التوزيع الطبيعي.
+
+مماثل لما في الطريقة "B".
+
+#### Hoek-Brown
+
+![Figure from page 255](/images/page-255-img-11.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress يُحسب بالعلاقة [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+Plot > Strength Factors > SF/A   Stress/Strength يُحسب بالعلاقة s1 / [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > Ds1   excess stress يُحسب بالعلاقة Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   الاحتمالية باستخدام التوزيع الطبيعي.
+
+مماثل لما في الطريقة "B".
+
+لا يُعرَّف Drucker-Prager إلا باستخدام الطريقة "C".
+
+تُضبط معاملات المقاومة باستخدام
+
+Plot > Strength Factors > Strength Parameters
+
+المواضيع ذات الصلة:
+
+Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.4 الإجهاد الزائد Tmax
+
+يرسم الخطوط الكنتورية لإجهاد القص الزائد أو عامل المقاومة باستخدام الطريقة "C". يمكن الوصول إلى هذه المركّبات عبر شريط أدوات Strength Factor Components على النحو التالي:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+يمكن تغيير اتجاه شريط الأدوات هذا إلى الاتجاه الرأسي بسحبه إلى الحافة اليمنى أو اليسرى للنافذة الرئيسية.
+
+ويمكن إعادته إلى الاتجاه الأفقي بسحبه إلى الحافة العليا أو السفلى للنافذة الرئيسية.
+
+يؤدي اختيار الزر الموجود على شريط أدوات Contours إلى تفعيل شريط أدوات Strength Factor Components.
+
+![Figure from page 256](/images/page-256-img-24.png)
+
+في التحليل المرن، يمكن استخدام الإجهادين الرئيسيين الأكبر والأصغر مع معياري المقاومة Mohr-Coulomb أو Hoek-Brown
+
+Plot > Strength Factors > Strength Parameters
+
+لتقدير مقدار الضرر الناتج عن الإجهاد الزائد. ولأن أيًا من المعاملات لا يتأثر بالاتجاه، فإن هذا المعيار ممثِّل لاستقرار الكتلة الصخرية المتجانسة.
+
+وفي المقابل، لا يمكن في التحليل اللاخطي أن تتجاوز الإجهادات المقاومة ما لم يُستخدم قدر من الزحف. وفي هذه الحالة الأخيرة، يمكن للزحف اللزج أن يسمح بحالات إجهاد تتجاوز معيار الانهيار، مما يدل على غياب التوازن الساكن. ولذلك يُنظر عادةً في التحليل اللاخطي مباشرة إلى مقدار الانفعال اللاخطي أو معدل الانفعال الذي يتنبأ به النموذج
+
+Mohr-Coulomb in 3D FF blocks.
+
+تفترض الطريقة "C" أن مسار الإجهاد نحو الانهيار يحدث بزيادة s1 مع فقدان الإحصار. وهذا ممثِّل لانهيار الركيزة الجانبية، حيث يُعدّ s1 - s3 القوة الدافعة.
+
+![Figure from page 257](/images/page-257-img-6.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress يُحسب بالعلاقة [ _UCS_ + ½(s1+s3) ( _q_ - 1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+Plot > Strength Factors > SF/C   Stress/Strength يُحسب بالعلاقة [ ½(s1 - s3)( _q_ +1) ]/ [ _UCS_ + ½(s1+s3) ( _q_ -1) ]
+
+Plot > Strength Factors > Dtmax   excess stress يُحسب بالعلاقة
+
+Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1)
+
+= [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+#### Hoek-Brown
+
+![Figure from page 258](/images/page-258-img-2.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress يُحسب بالعلاقة &#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+Plot > Strength Factors > SF/C   Stress/Strength يُحسب بالعلاقة (s1 - s3)/&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+Plot > Strength Factors > Dtmax   excess stress يُحسب بالعلاقة
+
+Dtmax = ½(s1 - s3) - ½&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+#### Drucker-Prager
+
+![Figure from page 258](/images/page-258-img-9.png)
+
+SF-C Strength/Stress   يُحسب بالعلاقة [ _UCS_ + ( _q_ –1) smean ] Ö(2) /[ toct ( _q_ +2) ]
+
+SF-C Stress/Strength   يُحسب بالعلاقة toct /[ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2) Dtoct Excess   يُحسب بالعلاقة toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+حيث
+
+_q_ = tan²(45+j/2) toct = ¹/3 Ö[( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²] smean = ¹/3 ( s1 + s2 + s3 )
+
+لاحظ أن معاملات المقاومة اختيرت بحيث يتبسط المعيار إلى معيار Mohr-Coulomb عندما يساوي s2 القيمة s3.
+
+تُضبط معاملات المقاومة باستخدام
+
+Plot > Strength Factors > Strength Parameters
+
+المواضيع ذات الصلة:
+
+Plot > Strength Factor > SF-A - Stress/Strength Plot > Strength Factors > SF-B - Stress/Strength Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+5.3.6.1.6  الاحتمالية الطبيعية NS1
+
+يرسم الخطوط الكنتورية للإجهاد الرئيسي الأكبر الزائد وعامل المقاومة باستخدام الطريقة "A". يمكن الوصول إلى هذه المركّبات عبر شريط أدوات Strength Factor Components على النحو التالي:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+يمكن تغيير اتجاه شريط الأدوات هذا إلى الاتجاه الرأسي بسحبه إلى الحافة اليمنى أو اليسرى للنافذة الرئيسية.
+
+ويمكن إعادته إلى الاتجاه الأفقي بسحبه إلى الحافة العليا أو السفلى للنافذة الرئيسية.
+
+يؤدي اختيار الزر الموجود على شريط أدوات Contours إلى تفعيل شريط أدوات Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+في التحليل المرن، يمكن استخدام الإجهادين الرئيسيين الأكبر والأصغر مع معياري المقاومة Mohr-Coulomb أو Hoek-Brown
+
+Plot > Strength Factors > Strength Parameters
+
+لتقدير مقدار الضرر الناتج عن الإجهاد الزائد. ولأن أيًا من المعاملات لا يتأثر بالاتجاه، فإن هذا المعيار ممثِّل لاستقرار الكتلة الصخرية المتجانسة.
+
+وفي المقابل، لا يمكن في التحليل اللاخطي أن تتجاوز الإجهادات المقاومة ما لم يُستخدم قدر من الزحف. وفي هذه الحالة الأخيرة، يمكن للزحف اللزج أن يسمح بحالات إجهاد تتجاوز معيار الانهيار، مما يدل على غياب التوازن الساكن. ولذلك يُنظر عادةً في التحليل اللاخطي مباشرة إلى مقدار الانفعال اللاخطي أو معدل الانفعال الذي يتنبأ به النموذج
+
+Mohr-Coulomb in 3D FF blocks.
+
+تفترض الطريقة "A" أن مسار الإجهاد نحو الانهيار يحدث بزيادة s1 دون فقدان الإحصار. وهذا ممثِّل لانهيار دعامة يُعدّ فيه s1 القوة الدافعة.
+
+![Figure from page 260](/images/page-260-img-5.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress يُحسب بالعلاقة ( _UCS_ + _q_ s3 )/ s1 Plot > Strength Factors > SF/A   Stress/Strength يُحسب بالعلاقة s1 / ( _UCS_ + _q_ s3 ) Plot > Strength Factors > Ds1   excess stress يُحسب بالعلاقة Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   الاحتمالية باستخدام التوزيع الطبيعي.
+
+مماثل لما في الطريقة "B".
+
+#### Hoek-Brown
+
+![Figure from page 261](/images/page-261-img-2.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress يُحسب بالعلاقة [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+Plot > Strength Factors > SF/A   Stress/Strength يُحسب بالعلاقة s1 / [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > Ds1   excess stress يُحسب بالعلاقة Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   الاحتمالية باستخدام التوزيع الطبيعي.
+
+مماثل لما في الطريقة "B".
+
+لا يُعرَّف Drucker-Prager إلا باستخدام الطريقة "C".
+
+تُضبط معاملات المقاومة باستخدام
+
+Plot > Strength Factors > Strength Parameters
+
+المواضيع ذات الصلة:
+
+Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.8 SF-B المقاومة/الإجهاد
+
+يرسم الخطوط الكنتورية للإجهاد الرئيسي الأكبر الزائد وعامل المقاومة باستخدام الطريقة "B". يمكن الوصول إلى هذه المركّبات عبر شريط أدوات Strength Factor Components على النحو التالي:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+يمكن تغيير اتجاه شريط الأدوات هذا إلى الاتجاه الرأسي بسحبه إلى الحافة اليمنى أو اليسرى للنافذة الرئيسية.
+
+ويمكن إعادته إلى الاتجاه الأفقي بسحبه إلى الحافة العليا أو السفلى للنافذة الرئيسية.
+
+يؤدي اختيار الزر
+
+الموجود على شريط أدوات Contours إلى تفعيل شريط أدوات Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+في التحليل المرن، يمكن استخدام الإجهادين الرئيسيين الأكبر والأصغر مع معياري المقاومة Mohr-Coulomb أو Hoek-Brown
+
+#### Plot > Strength Factors > Strength Parameters
+
+لتقدير مقدار الضرر الناتج عن الإجهاد الزائد. ولأن أيًا من المعاملات لا يتأثر بالاتجاه، فإن هذا المعيار ممثِّل لاستقرار الكتلة الصخرية المتجانسة.
+
+وفي المقابل، لا يمكن في التحليل اللاخطي أن تتجاوز الإجهادات المقاومة ما لم يُستخدم قدر من الزحف. وفي هذه الحالة الأخيرة، يمكن للزحف اللزج أن يسمح بحالات إجهاد تتجاوز معيار الانهيار، مما يدل على غياب التوازن الساكن. ولذلك يُنظر عادةً في التحليل اللاخطي مباشرة إلى مقدار الانفعال اللاخطي أو معدل الانفعال الذي يتنبأ به النموذج
+
+Mohr-Coulomb in 3D FF blocks.
+
+تفترض الطريقة "B" أن مسار الإجهاد نحو الانهيار يحدث بزيادة s1 دون فقدان الإحصار. وهذا ممثِّل لانهيار دعامة يُعدّ فيه s1 - s3 القوة الدافعة.
+
+#### Mohr-Coulomb
+
+![Figure from page 263](/images/page-263-img-2.png)
+
+Plot > Strength Factors > SF-B   Strength/Stress يُحسب بالعلاقة ( _UCS_ + _q_ s3 - s3 )/(s1 - s3)
+
+Plot > Strength Factors > SF/B   Stress/Strength يُحسب بالعلاقة (s1 - s3)/( _UCS_ + _q_ s3 - s3 )
+
+Plot > Strength Factors > Ds1   excess stress يُحسب بالعلاقة Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   الاحتمالية باستخدام التوزيع الطبيعي.
+
+مماثل لما في الطريقة "A".
+
+#### Hoek-Brown
+
+![Figure from page 263](/images/page-263-img-11.png)
+
+Plot > Strength Factors > SF-B   Strength/Stress يُحسب بالعلاقة Ö( _m_ scs3 + _s_ sc²)/(s1 - s3) Plot > Strength Factors > SF/B   Stress/Strength يُحسب بالعلاقة (s1 - s3)/Ö( _m_ scs3 + _s_ sc²) Plot > Strength Factors > Ds1   excess stress يُحسب بالعلاقة Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   الاحتمالية باستخدام التوزيع الطبيعي.
+
+مماثل لما في الطريقة "A".
+
+لا يُعرَّف Drucker-Prager إلا باستخدام الطريقة "C".
+
+تُضبط معاملات المقاومة باستخدام
+
+Plot > Strength Factors > Strength Parameters
+
+المواضيع ذات الصلة:
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.9 SF-C المقاومة/الإجهاد
+
+يرسم الخطوط الكنتورية لإجهاد القص الزائد أو عامل المقاومة باستخدام الطريقة "C". يمكن الوصول إلى هذه المركّبات عبر شريط أدوات Strength Factor Components على النحو التالي:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+يمكن تغيير اتجاه شريط الأدوات هذا إلى الاتجاه الرأسي بسحبه إلى الحافة اليمنى أو اليسرى للنافذة الرئيسية.
+
+ويمكن إعادته إلى الاتجاه الأفقي بسحبه إلى الحافة العليا أو السفلى للنافذة الرئيسية.
+
+يؤدي اختيار الزر الموجود على شريط أدوات Contours إلى تفعيل شريط أدوات Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+في التحليل المرن، يمكن استخدام الإجهادين الرئيسيين الأكبر والأصغر مع معياري المقاومة Mohr-Coulomb أو Hoek-Brown
+
+#### Plot > Strength Factors > Strength Parameters
+
+لتقدير مقدار الضرر الناتج عن الإجهاد الزائد. ولأن أيًا من المعاملات لا يتأثر بالاتجاه، فإن هذا المعيار ممثِّل لاستقرار الكتلة الصخرية المتجانسة.
+
+وفي المقابل، لا يمكن في التحليل اللاخطي أن تتجاوز الإجهادات المقاومة ما لم يُستخدم قدر من الزحف. وفي هذه الحالة الأخيرة، يمكن للزحف اللزج أن يسمح بحالات إجهاد تتجاوز معيار الانهيار، مما يدل على غياب التوازن الساكن. ولذلك يُنظر عادةً في التحليل اللاخطي مباشرة إلى مقدار الانفعال اللاخطي أو معدل الانفعال الذي يتنبأ به النموذج
+
+Mohr-Coulomb in 3D FF blocks.
+
+تفترض الطريقة "C" أن مسار الإجهاد نحو الانهيار يحدث بزيادة s1 مع فقدان الإحصار. وهذا ممثِّل لانهيار الركيزة الجانبية، حيث يُعدّ s1 - s3 القوة الدافعة.
+
+![Figure from page 265](/images/page-265-img-7.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress يُحسب بالعلاقة [ _UCS_ + ½(s1+s3) ( _q_ - 1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+Plot > Strength Factors > SF/C   Stress/Strength يُحسب بالعلاقة [ ½(s1 - s3)( _q_ +1) ]/ [ _UCS_ + ½(s1+s3) ( _q_ -1) ]
+
+Plot > Strength Factors > Dtmax   excess stress يُحسب بالعلاقة
+
+Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1)
+
+= [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+#### Hoek-Brown
+
+![Figure from page 258](/images/page-258-img-2.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress يُحسب بالعلاقة &#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+Plot > Strength Factors > SF/C   Stress/Strength يُحسب بالعلاقة (s1 - s3)/&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+Plot > Strength Factors > Dtmax   excess stress يُحسب بالعلاقة
+
+Dtmax = ½(s1 - s3) - ½&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+#### Drucker-Prager
+
+![Figure from page 258](/images/page-258-img-9.png)
+
+SF-C Strength/Stress   يُحسب بالعلاقة [ _UCS_ + ( _q_ –1) smean ] Ö(2) /[ toct ( _q_ +2) ]
+
+SF-C Stress/Strength   يُحسب بالعلاقة toct /[ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2) Dtoct Excess   يُحسب بالعلاقة toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+حيث
+
+_q_ = tan²(45+j/2) toct = ¹/3 Ö[( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²] smean = ¹/3 ( s1 + s2 + s3 )
+
+لاحظ أن معاملات المقاومة اختيرت بحيث يتبسط المعيار إلى معيار Mohr-Coulomb عندما يساوي s2 القيمة s3.
+
+تُضبط معاملات المقاومة باستخدام
+
+Plot > Strength Factors > Strength Parameters
+
+المواضيع ذات الصلة:
+
+Plot > Strength Factor > SF-A - Stress/Strength Plot > Strength Factors > SF-B - Stress/Strength Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.10 SF/A الإجهاد/المقاومة
+
+يرسم الخطوط الكنتورية للإجهاد الرئيسي الأكبر الزائد وعامل المقاومة باستخدام الطريقة "A". يمكن الوصول إلى هذه المركّبات عبر شريط أدوات Strength Factor Components على النحو التالي:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+يمكن تغيير اتجاه شريط الأدوات هذا إلى الاتجاه الرأسي بسحبه إلى الحافة اليمنى أو اليسرى للنافذة الرئيسية.
+
+ويمكن إعادته إلى الاتجاه الأفقي بسحبه إلى الحافة العليا أو السفلى للنافذة الرئيسية.
+
+يؤدي اختيار الزر الموجود على شريط أدوات Contours إلى تفعيل شريط أدوات Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+في التحليل المرن، يمكن استخدام الإجهادين الرئيسيين الأكبر والأصغر مع معياري المقاومة Mohr-Coulomb أو Hoek-Brown
+
+Plot > Strength Factors > Strength Parameters
+
+لتقدير مقدار الضرر الناتج عن الإجهاد الزائد. ولأن أيًا من المعاملات لا يتأثر بالاتجاه، فإن هذا المعيار ممثِّل لاستقرار الكتلة الصخرية المتجانسة.
+
+وفي المقابل، لا يمكن في التحليل اللاخطي أن تتجاوز الإجهادات المقاومة ما لم يُستخدم قدر من الزحف. وفي هذه الحالة الأخيرة، يمكن للزحف اللزج أن يسمح بحالات إجهاد تتجاوز معيار الانهيار، مما يدل على غياب التوازن الساكن. ولذلك يُنظر عادةً في التحليل اللاخطي مباشرة إلى مقدار الانفعال اللاخطي أو معدل الانفعال الذي يتنبأ به النموذج
+
+Mohr-Coulomb in 3D FF blocks.
+
+تفترض الطريقة "A" أن مسار الإجهاد نحو الانهيار يحدث بزيادة s1 دون فقدان الإحصار. وهذا ممثِّل لانهيار دعامة يُعدّ فيه s1 القوة الدافعة.
+
+![Figure from page 260](/images/page-260-img-5.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress يُحسب بالعلاقة ( _UCS_ + _q_ s3 )/ s1 Plot > Strength Factors > SF/A   Stress/Strength يُحسب بالعلاقة s1 / ( _UCS_ + _q_ s3 ) Plot > Strength Factors > Ds1   excess stress يُحسب بالعلاقة Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   الاحتمالية باستخدام التوزيع الطبيعي.
+
+مماثل لما في الطريقة "B".
+
+#### Hoek-Brown
+
+![Figure from page 261](/images/page-261-img-2.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress يُحسب بالعلاقة [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+Plot > Strength Factors > SF/A   Stress/Strength يُحسب بالعلاقة s1 / [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > Ds1   excess stress يُحسب بالعلاقة Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   الاحتمالية باستخدام التوزيع الطبيعي.
+
+مماثل لما في الطريقة "B".
+
+لا يُعرَّف Drucker-Prager إلا باستخدام الطريقة "C".
+
+تُضبط معاملات المقاومة باستخدام
+
+Plot > Strength Factors > Strength Parameters
+
+المواضيع ذات الصلة:
+
+Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.11 SF/B الإجهاد/المقاومة
+
+يرسم الخطوط الكنتورية للإجهاد الرئيسي الأكبر الزائد وعامل المقاومة باستخدام الطريقة "B". يمكن الوصول إلى هذه المركّبات عبر شريط أدوات Strength Factor Components على النحو التالي:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+يمكن تغيير اتجاه شريط الأدوات هذا إلى الاتجاه الرأسي بسحبه إلى الحافة اليمنى أو اليسرى للنافذة الرئيسية.
+
+ويمكن إعادته إلى الاتجاه الأفقي بسحبه إلى الحافة العليا أو السفلى للنافذة الرئيسية.
+
+يؤدي اختيار الزر
+
+الموجود على شريط أدوات Contours إلى تفعيل شريط أدوات Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+في التحليل المرن، يمكن استخدام الإجهادين الرئيسيين الأكبر والأصغر مع معياري المقاومة Mohr-Coulomb أو Hoek-Brown
+
+#### Plot > Strength Factors > Strength Parameters
+
+لتقدير مقدار الضرر الناتج عن الإجهاد الزائد. ولأن أيًا من المعاملات لا يتأثر بالاتجاه، فإن هذا المعيار ممثِّل لاستقرار الكتلة الصخرية المتجانسة.
+
+وفي المقابل، لا يمكن في التحليل اللاخطي أن تتجاوز الإجهادات المقاومة ما لم يُستخدم قدر من الزحف. وفي هذه الحالة الأخيرة، يمكن للزحف اللزج أن يسمح بحالات إجهاد تتجاوز معيار الانهيار، مما يدل على غياب التوازن الساكن. ولذلك يُنظر عادةً في التحليل اللاخطي مباشرة إلى مقدار الانفعال اللاخطي أو معدل الانفعال الذي يتنبأ به النموذج
+
+Mohr-Coulomb in 3D FF blocks.
+
+تفترض الطريقة "B" أن مسار الإجهاد نحو الانهيار يحدث بزيادة s1 دون فقدان الإحصار. وهذا ممثِّل لانهيار دعامة يُعدّ فيه s1 - s3 القوة الدافعة.
+
+#### Mohr-Coulomb
+
+![Figure from page 263](/images/page-263-img-2.png)
+
+Plot > Strength Factors > SF-B   Strength/Stress يُحسب بالعلاقة ( _UCS_ + _q_ s3 - s3 )/(s1 - s3)
+
+Plot > Strength Factors > SF/B   Stress/Strength يُحسب بالعلاقة (s1 - s3)/( _UCS_ + _q_ s3 - s3 )
+
+Plot > Strength Factors > Ds1   excess stress يُحسب بالعلاقة Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   الاحتمالية باستخدام التوزيع الطبيعي.
+
+مماثل لما في الطريقة "A".
+
+#### Hoek-Brown
+
+![Figure from page 263](/images/page-263-img-11.png)
+
+Plot > Strength Factors > SF-B   Strength/Stress يُحسب بالعلاقة Ö( _m_ scs3 + _s_ sc²)/(s1 - s3) Plot > Strength Factors > SF/B   Stress/Strength يُحسب بالعلاقة (s1 - s3)/Ö( _m_ scs3 + _s_ sc²) Plot > Strength Factors > Ds1   excess stress يُحسب بالعلاقة Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   الاحتمالية باستخدام التوزيع الطبيعي.
+
+مماثل لما في الطريقة "A".
+
+لا يُعرَّف Drucker-Prager إلا باستخدام الطريقة "C".
+
+تُضبط معاملات المقاومة باستخدام
+
+Plot > Strength Factors > Strength Parameters
+
+المواضيع ذات الصلة:
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.12 SF/C الإجهاد/المقاومة
+
+يرسم الخطوط الكنتورية لإجهاد القص الزائد أو عامل المقاومة باستخدام الطريقة "C". يمكن الوصول إلى هذه المركّبات عبر شريط أدوات Strength Factor Components على النحو التالي:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+يمكن تغيير اتجاه شريط الأدوات هذا إلى الاتجاه الرأسي بسحبه إلى الحافة اليمنى أو اليسرى للنافذة الرئيسية.
+
+ويمكن إعادته إلى الاتجاه الأفقي بسحبه إلى الحافة العليا أو السفلى للنافذة الرئيسية.
+
+يؤدي اختيار الزر الموجود على شريط أدوات Contours إلى تفعيل شريط أدوات Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+في التحليل المرن، يمكن استخدام الإجهادين الرئيسيين الأكبر والأصغر مع معياري المقاومة Mohr-Coulomb أو Hoek-Brown
+
+#### Plot > Strength Factors > Strength Parameters
+
+لتقدير مقدار الضرر الناتج عن الإجهاد الزائد. ولأن أيًا من المعاملات لا يتأثر بالاتجاه، فإن هذا المعيار ممثِّل لاستقرار الكتلة الصخرية المتجانسة.
+
+وفي المقابل، لا يمكن في التحليل اللاخطي أن تتجاوز الإجهادات المقاومة ما لم يُستخدم قدر من الزحف. وفي هذه الحالة الأخيرة، يمكن للزحف اللزج أن يسمح بحالات إجهاد تتجاوز معيار الانهيار، مما يدل على غياب التوازن الساكن. ولذلك يُنظر عادةً في التحليل اللاخطي مباشرة إلى مقدار الانفعال اللاخطي أو معدل الانفعال الذي يتنبأ به النموذج
+
+Mohr-Coulomb in 3D FF blocks.
+
+تفترض الطريقة "C" أن مسار الإجهاد نحو الانهيار يحدث بزيادة s1 مع فقدان الإحصار. وهذا ممثِّل لانهيار الركيزة الجانبية، حيث يُعدّ s1 - s3 القوة الدافعة.
+
+![Figure from page 265](/images/page-265-img-7.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress يُحسب بالعلاقة [ _UCS_ + ½(s1+s3) ( _q_ - 1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+Plot > Strength Factors > SF/C   Stress/Strength يُحسب بالعلاقة [ ½(s1 - s3)( _q_ +1) ]/ [ _UCS_ + ½(s1+s3) ( _q_ -1) ]
+
+Plot > Strength Factors > Dtmax   excess stress يُحسب بالعلاقة
+
+Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1)
+
+= [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+#### Hoek-Brown
+
+![Figure from page 258](/images/page-258-img-2.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress يُحسب بالعلاقة &#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+Plot > Strength Factors > SF/C   Stress/Strength يُحسب بالعلاقة (s1 - s3)/&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+Plot > Strength Factors > Dtmax   excess stress يُحسب بالعلاقة
+
+Dtmax = ½(s1 - s3) - ½&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+#### Drucker-Prager
+
+![Figure from page 258](/images/page-258-img-9.png)
+
+SF-C Strength/Stress   يُحسب بالعلاقة [ _UCS_ + ( _q_ –1) smean ] Ö(2) /[ toct ( _q_ +2) ]
+
+SF-C Stress/Strength   يُحسب بالعلاقة toct /[ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2) Dtoct Excess   يُحسب بالعلاقة toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+حيث
+
+_q_ = tan²(45+j/2) toct = ¹/3 Ö[( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²] smean = ¹/3 ( s1 + s2 + s3 )
+
+لاحظ أن معاملات المقاومة اختيرت بحيث يتبسط المعيار إلى معيار Mohr-Coulomb عندما يساوي s2 القيمة s3.
+
+تُضبط معاملات المقاومة باستخدام
+
+Plot > Strength Factors > Strength Parameters
+
+المواضيع ذات الصلة:
+
+Plot > Strength Factor > SF-A - Stress/Strength Plot > Strength Factors > SF-B - Stress/Strength Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+## 5.3.6.2 معاملات داخل المستوى
+
+5.3.6.2.1  معاملات داخل المستوى
+
+يضبط معاملات المقاومة لإنشاء رسوم كنتورية لعوامل المقاومة بدلالة مركّبات الإجهاد داخل المستوى.
+
+يمكن الوصول إلى هذه المركّبات عبر شريط أدوات Strength Factor Components على النحو التالي:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+يمكن تغيير اتجاه شريط الأدوات هذا إلى الاتجاه الرأسي بسحبه إلى الحافة اليمنى أو اليسرى للنافذة الرئيسية.
+
+ويمكن إعادته إلى الاتجاه الأفقي بسحبه إلى الحافة العليا أو السفلى للنافذة الرئيسية.
+
+يؤدي اختيار الزر الموجود على شريط أدوات Contours إلى تفعيل شريط أدوات Strength Factor Components.
+
+![Figure from page 275](/images/page-275-img-26.png)
+
+لحساب إجهادي القص والعمودي داخل المستوى، يُعاد توجيه حالة الإجهاد عند كل نقطة على مستوى الشبكة لتحديد أقصى إجهاد قص موازٍ لمستوى الشبكة والإجهاد العمودي على مستوى الشبكة.
+
+![Figure from page 276](/images/page-276-img-2.png)
+
+في التحليل المرن، يمكن استخدام أقصى إجهادي قص وعمودي داخل المستوى مع معيار المقاومة Mohr-Coulomb لتقدير مقدار الانزلاق الناتج عن الإجهاد الزائد على صدع أو مجموعة فواصل أو مستوى تطبق له الاتجاه نفسه لمستوى الشبكة. ولأن هذه المعاملات تعتمد على الاتجاه، فإن هذا المعيار ممثِّل لاستقرار الكتلة الصخرية متباينة الخواص.
+
+وفي المقابل، لا يمكن في التحليل اللاخطي أن تتجاوز الإجهادات المقاومة ما لم يُستخدم قدر من الزحف. وفي هذه الحالة الأخيرة، يمكن للزحف اللزج أن يسمح بحالات إجهاد تتجاوز معيار الانهيار، مما يدل على غياب التوازن الساكن. ولذلك يُنظر عادةً في التحليل اللاخطي مباشرة إلى مقدار الانفعال اللاخطي أو معدل الانفعال الذي يتنبأ به النموذج
+
+Mohr-Coulomb in DD planes Fault-Gouge in DD planes Backfill-Hyperbolic in DD planes
+
+![Figure from page 277](/images/page-277-img-1.png)
+
+يعرّف معيار Mohr-Coulomb مقاومة القص بدلالة إجهاد القص والإجهاد العمودي على النحو التالي:
+
+#### Mohr-Coulomb
+
+![Figure from page 277](/images/page-277-img-4.png)
+
+يُحدَّد Tension cutoff وUCS وCohesion بوحدات الإجهاد (MPa أو psi).
+
+تُحدَّد زاوية الاحتكاك بالدرجات.
+
+Standard Deviation يحدد عدم اليقين في معيار الانهيار المقيس في الاتجاه tip (بوحدات الإجهاد، MPa أو psi).
+
+Acc Dam – يرسم الضرر المتراكم. راجع الضرر المتراكم
+
+Apply – يعيد إنشاء الرسم الكنتوري.
+
+المواضيع ذات الصلة:
+
+Plot > Strength Factor > Probability N-distribution Plot > Strength Factor > SF-ip - Stress/Strength Plot > Strength Factors > SF-ub - Stress/Strength Plot > Strength Factors > dTip - Excess Stress Plot > Strength Factors > dTub - Excess Stress Plot > Strength Factors > Rockmass Strength Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.2.2 الضرر المتراكم
+
+يرسم الضرر المتراكم.
+
+يمكن الوصول إلى هذه المركّبة عبر شريط أدوات Strength Factor Components على النحو التالي:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+يمكن تغيير اتجاه شريط الأدوات هذا إلى الاتجاه الرأسي بسحبه إلى الحافة اليمنى أو اليسرى للنافذة الرئيسية.
+
+ويمكن إعادته إلى الاتجاه الأفقي بسحبه إلى الحافة العليا أو السفلى للنافذة الرئيسية.
+
+يؤدي اختيار الزر الموجود على شريط أدوات Contours إلى تفعيل شريط أدوات Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+عندما لا يكون Acc مفعّلًا، تُرسم قيم الإجهاد الزائد (Excess Stress) واحتمالية الانهيار (Probability of Failure) وعامل المقاومة (Strength Factor) وRCF لقيم الإجهاد الحالية.
+
+وعندما يكون Acc مفعّلًا، يُتتبع الضرر من الخطوة 1 إلى الخطوة الحالية على امتداد تاريخ تحميل النموذج، ومن ثم تُرسم أسوأ حالة للإجهاد الزائد أو احتمالية الانهيار أو عامل المقاومة أو RCF.
+
+ويتيح ذلك استخدام نتائج تحليل الإجهاد المرن بطريقة مماثلة للانفعال المتراكم في نموذج اللدونة.
+
+يُجرى تتبع الضرر على نحو منفصل للحالات الخمس التالية:
+
+1. انهيار الكتلة الصخرية (الإجهاد الزائد S1، الاحتمالية، عامل المقاومة) 2. انهيار القص داخل المستوى (إجهاد القص الزائد، الاحتمالية، عامل المقاومة) 3. انهيار القص في المستوى الشامل (إجهاد القص الزائد، الاحتمالية، عامل المقاومة)
+
+4. إجهاد الجدار الزائد داخل المستوى (الإجهاد الزائد، RCF)
+
+5. إجهاد الجدار الزائد في المستوى الشامل (الإجهاد الزائد، RCF)
+
+لاحظ أنه تُتتبع كل من الخطوة التي يحدث فيها أول خضوع MStep 1st Yield والخطوة التي يحدث فيها أقصى إجهاد زائد MStep Max Yield، ويمكن عرضهما كتسميات للمسارات.
+
+### 5.3.6.2.3 إجهاد القص الزائد داخل المستوى
+
+يرسم الخطوط الكنتورية للمقاومة للقص داخل المستوى.
+
+يمكن الوصول إلى هذه المركّبات عبر شريط أدوات Strength Factor Components على النحو التالي:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+يمكن تغيير اتجاه شريط الأدوات هذا إلى الاتجاه الرأسي بسحبه إلى الحافة اليمنى أو اليسرى للنافذة الرئيسية.
+
+ويمكن إعادته إلى الاتجاه الأفقي بسحبه إلى الحافة العليا أو السفلى للنافذة الرئيسية.
+
+يؤدي اختيار الزر
+
+الموجود على شريط أدوات Contours إلى تفعيل شريط أدوات Strength Factor Components.
+
+![Figure from page 279](/images/page-279-img-10.png)
+
+لحساب إجهادي القص والعمودي داخل المستوى، يُعاد توجيه حالة الإجهاد عند كل نقطة على مستوى الشبكة لتحديد أقصى إجهاد قص موازٍ لمستوى الشبكة والإجهاد العمودي على مستوى الشبكة.
+
+![Figure from page 229](/images/page-229-img-14.png)
+
+في التحليل المرن، يمكن استخدام أقصى إجهادي قص وعمودي داخل المستوى مع معيار المقاومة Mohr-Coulomb
+
+#### Plot > Strength Factors > In-plane Parameters
+
+لتقدير مقدار الانزلاق الناتج عن الإجهاد الزائد على صدع أو مجموعة فواصل أو مستوى تطبق له الاتجاه نفسه لمستوى الشبكة. ولأن هذه المعاملات تعتمد على الاتجاه، فإن هذا المعيار ممثِّل لاستقرار الكتلة الصخرية متباينة الخواص.
+
+وفي المقابل، لا يمكن في التحليل اللاخطي أن تتجاوز الإجهادات المقاومة ما لم يُستخدم قدر من الزحف. وفي هذه الحالة الأخيرة، يمكن للزحف اللزج أن يسمح بحالات إجهاد تتجاوز معيار الانهيار، مما يدل على غياب التوازن الساكن. ولذلك يُنظر عادةً في التحليل اللاخطي مباشرة إلى مقدار الانفعال اللاخطي أو معدل الانفعال الذي يتنبأ به النموذج
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes
+
+نفترض هنا أن مسار الإجهاد نحو الانهيار يحدث بزيادة tip دون فقدان الإحصار.
+
+#### Mohr-Coulomb
+
+![Figure from page 280](/images/page-280-img-6.png)
+
+SF-ip Strength/Stress   يُحسب بالعلاقة [ Cohesion + sip tan(j) ] / tip SF-ip Stress/Strength   يُحسب بالعلاقة tip / [ Cohesion + sip tan(j) ] dTip Excess   يُحسب بالعلاقة Dtip = tip - [ Cohesion + sip tan(j) ]
+
+NTip Probability   يُحسب بالعلاقة N(Dtip /std)
+
+تُضبط معاملات المقاومة باستخدام
+
+Plot > Strength Factors > In-plane Parameters
+
+المواضيع ذات الصلة:
+
+Plot > Stress > Tip - In-plane Shear Plot > Stress > Sip - In-plane Normal Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTub Excess
+
+Plot > Strength Factors > NSub Probability
+
+### 5.3.6.2.4 إجهاد الجدار الزائد داخل المستوى
+
+يرسم الخطوط الكنتورية للمقاومة لإجهاد الجدار داخل المستوى. يمكن الوصول إلى هذه المركّبات عبر شريط أدوات Strength Factor Components على النحو التالي:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+يمكن تغيير اتجاه شريط الأدوات هذا إلى الاتجاه الرأسي بسحبه إلى الحافة اليمنى أو اليسرى للنافذة الرئيسية.
+
+ويمكن إعادته إلى الاتجاه الأفقي بسحبه إلى الحافة العليا أو السفلى للنافذة الرئيسية.
+
+يؤدي اختيار الزر
+
+الموجود على شريط أدوات Contours إلى تفعيل شريط أدوات Strength Factor Components.
+
+![Figure from page 279](/images/page-279-img-10.png)
+
+لحساب إجهاد الجدار داخل المستوى، يُعاد توجيه حالة الإجهاد عند كل نقطة على مستوى الشبكة لتحديد الإجهاد المماسي الأكبر والأصغر الموازي لمستوى الشبكة.
+
+ويمكن عندئذ تحديد أقصى إجهاد جدار لحفر دائري افتراضي متعامد مع مستوى الشبكة بالعلاقة [ 3 s1i - s3i ].
+
+لاحظ أن sip موجه عموديًا على مستوى الشبكة وموازيًا لاتجاه شبكة الخط. ولاحظ أيضًا أن sip وs1i وs3i متعامدة فيما بينها.
+
+![Figure from page 219](/images/page-219-img-2.png)
+
+- يُقاس اتجاه الميل موجبًا باتجاه عقارب الساعة من المحور y.
+
+- يُقاس ميل المستوى موجبًا نحو الأسفل من الأفقي (أي اتجاه الميل).
+
+- يُقاس الانغماس للعمودي موجبًا نحو الأسفل (أي سالبًا نحو الأعلى) من الأفقي.
+
+dSip Excess   يُحسب بالعلاقة Dsip = [ 3 s1i - s3i ] - UCS
+
+RCFip   يُحسب بالعلاقة RCFip = [ 3 s1i - s3i ]/UCS
+
+تُضبط معاملات المقاومة باستخدام
+
+Plot > Strength Factors > In-plane Parameters
+
+المواضيع ذات الصلة:
+
+Plot > Stress > Tip - In-plane Shear Plot > Stress > Sip - In-plane Normal Plot > Stress > S1i - In-plane Maximum Plot > Stress > S3i - In-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTub Excess Plot > Strength Factors > dSub Excess Plot > Strength Factors > NSub Probability
+
+### 5.3.6.2.6 الاحتمالية الطبيعية NTip
+
+يرسم الخطوط الكنتورية للمقاومة للقص داخل المستوى. يمكن الوصول إلى هذه المركّبات عبر شريط أدوات Strength Factor Components على النحو التالي:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+يمكن تغيير اتجاه شريط الأدوات هذا إلى الاتجاه الرأسي بسحبه إلى الحافة اليمنى أو اليسرى للنافذة الرئيسية.
+
+ويمكن إعادته إلى الاتجاه الأفقي بسحبه إلى الحافة العليا أو السفلى للنافذة الرئيسية.
+
+يؤدي اختيار الزر الموجود على شريط أدوات Contours إلى تفعيل شريط أدوات Strength Factor Components.
+
+![Figure from page 279](/images/page-279-img-10.png)
+
+لحساب إجهادي القص والعمودي داخل المستوى، يُعاد توجيه حالة الإجهاد عند كل نقطة على مستوى الشبكة لتحديد أقصى إجهاد قص موازٍ لمستوى الشبكة والإجهاد العمودي على مستوى الشبكة.
+
+![Figure from page 283](/images/page-283-img-2.png)
+
+في التحليل المرن، يمكن استخدام أقصى إجهادي قص وعمودي داخل المستوى مع معيار المقاومة Mohr-Coulomb
+
+#### Plot > Strength Factors > In-plane Parameters
+
+لتقدير مقدار الانزلاق الناتج عن الإجهاد الزائد على صدع أو مجموعة فواصل أو مستوى تطبق له الاتجاه نفسه لمستوى الشبكة. ولأن هذه المعاملات تعتمد على الاتجاه، فإن هذا المعيار ممثِّل لاستقرار الكتلة الصخرية متباينة الخواص.
+
+وفي المقابل، لا يمكن في التحليل اللاخطي أن تتجاوز الإجهادات المقاومة ما لم يُستخدم قدر من الزحف. وفي هذه الحالة الأخيرة، يمكن للزحف اللزج أن يسمح بحالات إجهاد تتجاوز معيار الانهيار، مما يدل على غياب التوازن الساكن. ولذلك يُنظر عادةً في التحليل اللاخطي مباشرة إلى مقدار الانفعال اللاخطي أو معدل الانفعال الذي يتنبأ به النموذج
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes
+
+نفترض هنا أن مسار الإجهاد نحو الانهيار يحدث بزيادة tip دون فقدان الإحصار.
+
+#### Mohr-Coulomb
+
+![Figure from page 280](/images/page-280-img-6.png)
+
+SF-ip Strength/Stress   يُحسب بالعلاقة [ Cohesion + sip tan(j) ] / tip SF-ip Stress/Strength   يُحسب بالعلاقة tip / [ Cohesion + sip tan(j) ] dTip Excess   يُحسب بالعلاقة Dtip = tip - [ Cohesion + sip tan(j) ]
+
+NTip Probability   يُحسب بالعلاقة N(Dtip /std)
+
+تُضبط معاملات المقاومة باستخدام
+
+Plot > Strength Factors > In-plane Parameters
+
+المواضيع ذات الصلة:
+
+Plot > Stress > Tip - In-plane Shear Plot > Stress > Sip - In-plane Normal Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTub Excess
+
+Plot > Strength Factors > NSub Probability
+
+## 5.3.6.3 معاملات المستوى الشامل (UB)
+
+5.3.6.3.1  معاملات المستوى الشامل
+
+يضبط معاملات المقاومة لإنشاء رسوم كنتورية لعوامل المقاومة بدلالة مركّبات الإجهاد في المستوى الشامل.
+
+يمكن الوصول إلى هذه المركّبات عبر شريط أدوات Strength Factor Components على النحو التالي:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+يمكن تغيير اتجاه شريط الأدوات هذا إلى الاتجاه الرأسي بسحبه إلى الحافة اليمنى أو اليسرى للنافذة الرئيسية.
+
+ويمكن إعادته إلى الاتجاه الأفقي بسحبه إلى الحافة العليا أو السفلى للنافذة الرئيسية.
+
+يؤدي اختيار الزر
+
+الموجود على شريط أدوات Contours إلى تفعيل شريط أدوات Strength Factor Components.
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+لحساب إجهادي القص والعمودي للمستوى الشامل، يُعاد توجيه حالة الإجهاد عند كل نقطة على مستوى الشبكة لتحديد أقصى إجهاد قص موازٍ لمستوى القص الشامل والإجهاد العمودي على مستوى القص الشامل.
+
+![Figure from page 285](/images/page-285-img-10.png)
+
+في التحليل المرن، يمكن استخدام أقصى إجهادي قص وعمودي للمستوى الشامل مع معيار المقاومة Mohr-Coulomb لتقدير مقدار الانزلاق الناتج عن الإجهاد الزائد على صدع أو مجموعة فواصل أو مستوى تطبق بالاتجاه المحدد. ولأن هذه المعاملات تعتمد على الاتجاه، فإن هذا المعيار ممثِّل لاستقرار الكتلة الصخرية متباينة الخواص.
+
+وفي المقابل، لا يمكن في التحليل اللاخطي أن تتجاوز الإجهادات المقاومة ما لم يُستخدم قدر من الزحف. وفي هذه الحالة الأخيرة، يمكن للزحف اللزج أن يسمح بحالات إجهاد تتجاوز معيار الانهيار، مما يدل على غياب التوازن الساكن. ولذلك يُنظر عادةً في التحليل اللاخطي مباشرة إلى مقدار الانفعال اللاخطي أو معدل الانفعال الذي يتنبأ به النموذج
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes
+
+![Figure from page 286](/images/page-286-img-1.png)
+
+Cohesion وFriction Angle: يعرّف معيار Mohr-Coulomb المقاومة بدلالة الإجهادات الرئيسية على النحو التالي:
+
+#### Mohr-Coulomb
+
+![Figure from page 286](/images/page-286-img-4.png)
+
+يُحدَّد Tension cutoff وUCS وCohesion بوحدات الإجهاد (MPa أو psi). تُحدَّد زاوية الاحتكاك بالدرجات.
+
+Standard Deviation يحدد عدم اليقين في معيار الانهيار المقيس في الاتجاه tip (بوحدات الإجهاد، MPa أو psi).
+
+Dip of plane – يحدد ميل المستوى الشامل (بالدرجات). ويُضبط ميل العمودي تلقائيًا ليعكس التغيرات في هذه القيمة.
+
+Dip Direction – يحدد اتجاه ميل المستوى الشامل (بالدرجات).
+
+Dip of Normal – يحدد ميل العمودي على المستوى الشامل (بالدرجات). ويُضبط ميل المستوى تلقائيًا ليعكس التغيرات في هذه القيمة.
+
+Grid Normal – يضبط المستوى الشامل موازيًا لمستوى الشبكة المحدد حاليًا. وفي هذه الحالة تتطابق جميع النتائج داخل المستوى مع نتائج المستوى الشامل.
+
+Acc Dam – يرسم الضرر المتراكم. راجع الضرر المتراكم
+
+Plot UB DIsks – يبدّل بين عرض الرسم الكنتوري المستوي أو أقراص تمثل اتجاه المستوى الشامل (UB).
+
+Scaled Size – يغيّر مقياس حجم قرص UB وفق القيمة.
+
+UB DIsk Radius – يحدد نصف قطر أقراص UB.
+
+Apply – يعيد إنشاء الرسم الكنتوري.
+
+UB#2 & UB#3 – يفعّل معاملات المقاومة للمستوى الشامل رقم 2 و/أو رقم 3. وعند تحديده،
+
+يُعرض الحد الأدنى لجميع المستويات الشاملة النشطة لجميع معاملات المقاومة ( Plot > Strength Factor > Probability N-distribution, Plot > Strength Factors > SF-ub - Stress/Strength و Plot > Strength Factors > dTub - Excess Stress). ولتحديد المستوى الشامل ذي أدنى مقاومة يمكنك رسم Plot > Strength Factors > UB# with minimum strength) أو النقر بزر الفأرة الأيسر على أي رسم لمعاملات المقاومة.
+
+المواضيع ذات الصلة:
+
+Plot > Strength Factor > Probability N-distribution Plot > Strength Factors > SF-ub - Stress/Strength Plot > Strength Factor > SF-ip - Stress/Strength Plot > Strength Factors > dTub - Excess Stress Plot > Strength Factors > dTip - Excess Stress Plot > Strength Factors > UB# with minimum strength Plot > Strength Factors > Rockmass Strength Parameters
+
+Plot > Strength Factors > In-plane Parameters
+
+### 5.3.6.3.2 الضرر المتراكم
+
+يرسم الضرر المتراكم. يمكن الوصول إلى هذه المركّبة عبر شريط أدوات Strength Factor Components على النحو التالي:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+يمكن تغيير اتجاه شريط الأدوات هذا إلى الاتجاه الرأسي بسحبه إلى الحافة اليمنى أو اليسرى للنافذة الرئيسية.
+
+ويمكن إعادته إلى الاتجاه الأفقي بسحبه إلى الحافة العليا أو السفلى للنافذة الرئيسية.
+
+يؤدي اختيار الزر الموجود على شريط أدوات Contours إلى تفعيل شريط أدوات Strength Factor Components.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+عندما لا يكون Acc مفعّلًا، تُرسم قيم الإجهاد الزائد (Excess Stress) واحتمالية الانهيار (Probability of Failure) وعامل المقاومة (Strength Factor) وRCF لقيم الإجهاد الحالية.
+
+وعندما يكون Acc مفعّلًا، يُتتبع الضرر من الخطوة 1 إلى الخطوة الحالية على امتداد تاريخ تحميل النموذج، ومن ثم تُرسم أسوأ حالة للإجهاد الزائد أو احتمالية الانهيار أو عامل المقاومة أو RCF.
+
+ويتيح ذلك استخدام نتائج تحليل الإجهاد المرن بطريقة مماثلة للانفعال المتراكم في نموذج اللدونة.
+
+يُجرى تتبع الضرر على نحو منفصل للحالات الخمس التالية:
+
+1. انهيار الكتلة الصخرية (الإجهاد الزائد S1، الاحتمالية، عامل المقاومة) 2. انهيار القص داخل المستوى (إجهاد القص الزائد، الاحتمالية، عامل المقاومة) 3. انهيار القص في المستوى الشامل (إجهاد القص الزائد، الاحتمالية، عامل المقاومة)
+
+4. إجهاد الجدار الزائد داخل المستوى (الإجهاد الزائد، RCF)
+
+5. إجهاد الجدار الزائد في المستوى الشامل (الإجهاد الزائد، RCF)
+
+لاحظ أنه تُتتبع كل من الخطوة التي يحدث فيها أول خضوع MStep 1st Yield والخطوة التي يحدث فيها أقصى إجهاد زائد MStep Max Yield، ويمكن عرضهما كتسميات للمسارات.
+
+- 5.3.6.3.3  إجهاد القص الزائد للمستوى الشامل
+
+يرسم الخطوط الكنتورية للمقاومة لقص المستوى الشامل. يمكن الوصول إلى هذه المركّبات عبر شريط أدوات Strength Factor Components على النحو التالي:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+يمكن تغيير اتجاه شريط الأدوات هذا إلى الاتجاه الرأسي بسحبه إلى الحافة اليمنى أو اليسرى للنافذة الرئيسية.
+
+ويمكن إعادته إلى الاتجاه الأفقي بسحبه إلى الحافة العليا أو السفلى للنافذة الرئيسية.
+
+يؤدي اختيار الزر الموجود على شريط أدوات Contours إلى تفعيل شريط أدوات Strength Factor Components.
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+لحساب إجهادي القص والعمودي للمستوى الشامل، يُعاد توجيه حالة الإجهاد عند كل نقطة على مستوى الشبكة لتحديد أقصى إجهاد قص موازٍ لمستوى القص الشامل والإجهاد العمودي على مستوى القص الشامل.
+
+![Figure from page 289](/images/page-289-img-2.png)
+
+يُضبط اتجاه مستوى القص الشامل باستخدام
+
+#### Plot > Strength Factors > Ubiquitous Parameters
+
+في التحليل المرن، يمكن استخدام أقصى إجهادي قص وعمودي للمستوى الشامل مع معيار المقاومة Mohr-Coulomb لتقدير مقدار الانزلاق الناتج عن الإجهاد الزائد على صدع أو مجموعة فواصل أو مستوى تطبق بالاتجاه المحدد. ولأن هذه المعاملات تعتمد على الاتجاه، فإن هذا المعيار ممثِّل لاستقرار الكتلة الصخرية متباينة الخواص.
+
+وفي المقابل، لا يمكن في التحليل اللاخطي أن تتجاوز الإجهادات المقاومة ما لم يُستخدم قدر من الزحف. وفي هذه الحالة الأخيرة، يمكن للزحف اللزج أن يسمح بحالات إجهاد تتجاوز معيار الانهيار، مما يدل على غياب التوازن الساكن. ولذلك يُنظر عادةً في التحليل اللاخطي مباشرة إلى مقدار الانفعال اللاخطي أو معدل الانفعال الذي يتنبأ به النموذج
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes
+
+نفترض هنا أن مسار الإجهاد نحو الانهيار يحدث بزيادة tub دون فقدان الإحصار.
+
+#### Mohr-Coulomb
+
+![Figure from page 286](/images/page-286-img-4.png)
+
+SF-ub Strength/Stress   يُحسب بالعلاقة [ Cohesion + sub tan(j) ] / tub SF-ub Stress/Strength   يُحسب بالعلاقة tub / [ Cohesion + sub tan(j) ] dTub Excess   يُحسب بالعلاقة Dtub = tub - [ Cohesion + sub tan(j) ] NTub Probability   يُحسب بالعلاقة N(Dtub /std)
+
+تُضبط معاملات المقاومة باستخدام
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+المواضيع ذات الصلة:
+
+Plot > Stress > Tub - Ubiquitous-plane Shear Plot > Stress > Sub - Ubiquitous-plane Normal Plot > Stress > S1u - Ubiquitous-plane Maximum Plot > Stress > S3u - Ubiquitous-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTip Excess Plot > Strength Factors > dSip Excess Plot > Strength Factors > NTip Probability
+
+UB#2 & UB#3 – يفعّل معاملات المقاومة للمستوى الشامل رقم 2 و/أو رقم 3. وعند تحديده، يُعرض الحد الأدنى لجميع المستويات الشاملة النشطة لجميع معاملات المقاومة ( Plot > Strength Factor > Probability N-distribution, Plot > Strength Factors > SF-ub - Stress/Strength و
+
+Plot > Strength Factors > dTub - Excess Stress). ولتحديد المستوى الشامل ذي أدنى مقاومة يمكنك رسم Plot > Strength Factors > UB# with minimum strength) أو النقر بزر الفأرة الأيسر على أي رسم لمعاملات المقاومة.
+
+### 5.3.6.3.4 إجهاد الجدار الزائد للمستوى الشامل
+
+يرسم الخطوط الكنتورية للمقاومة لإجهاد الجدار في المستوى الشامل.
+
+يمكن الوصول إلى هذه المركّبات عبر شريط أدوات Strength Factor Components على النحو التالي:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+يمكن تغيير اتجاه شريط الأدوات هذا إلى الاتجاه الرأسي بسحبه إلى الحافة اليمنى أو اليسرى للنافذة الرئيسية.
+
+ويمكن إعادته إلى الاتجاه الأفقي بسحبه إلى الحافة العليا أو السفلى للنافذة الرئيسية.
+
+يؤدي اختيار الزر الموجود على شريط أدوات Contours إلى تفعيل شريط أدوات Strength Factor Components.
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+لحساب إجهاد الجدار في المستوى الشامل، يُعاد توجيه حالة الإجهاد عند كل نقطة على مستوى الشبكة لتحديد الإجهاد المماسي الأكبر والأصغر الموازي للمستوى الشامل.
+
+ويمكن عندئذ تحديد أقصى إجهاد جدار لحفر دائري افتراضي متعامد مع المستوى الشامل بالعلاقة [ 3 s1u - s3u ].
+
+لاحظ أن sub موجه عموديًا على المستوى الشامل. ولاحظ أيضًا أن sub وs1 وs3u متعامدة فيما بينها.
+
+![Figure from page 291](/images/page-291-img-13.png)
+
+- يُقاس اتجاه الميل موجبًا باتجاه عقارب الساعة من المحور y.
+
+- يُقاس ميل المستوى موجبًا نحو الأسفل من الأفقي (أي اتجاه الميل).
+
+- يُقاس الانغماس للعمودي موجبًا نحو الأسفل (أي سالبًا نحو الأعلى) من الأفقي.
+
+dSub Excess   يُحسب بالعلاقة Dsub = [ 3 s1u - s3u ] - UCS
+
+RCFub   يُحسب بالعلاقة RCFub = [ 3 s1u - s3u ]/UCS
+
+يُضبط اتجاه مستوى القص الشامل باستخدام
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+المواضيع ذات الصلة:
+
+Plot > Stress > Tub - Ubiquitous-plane Shear Plot > Stress > Sub - Ubiquitous-plane Normal Plot > Stress > S1u - Ubiquitous-plane Maximum Plot > Stress > S3u - Ubiquitous-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTip Excess Plot > Strength Factors > dSip Excess Plot > Strength Factors > NTip Probability
+
+### 5.3.6.3.6 الاحتمالية الطبيعية NTub
+
+يرسم الخطوط الكنتورية للمقاومة لقص المستوى الشامل. يمكن الوصول إلى هذه المركّبات عبر شريط أدوات Strength Factor Components على النحو التالي:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+يمكن تغيير اتجاه شريط الأدوات هذا إلى الاتجاه الرأسي بسحبه إلى الحافة اليمنى أو اليسرى للنافذة الرئيسية.
+
+ويمكن إعادته إلى الاتجاه الأفقي بسحبه إلى الحافة العليا أو السفلى للنافذة الرئيسية.
+
+يؤدي اختيار الزر الموجود على شريط أدوات Contours إلى تفعيل شريط أدوات Strength Factor Components.
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+لحساب إجهادي القص والعمودي للمستوى الشامل، يُعاد توجيه حالة الإجهاد عند كل نقطة على مستوى الشبكة لتحديد أقصى إجهاد قص موازٍ لمستوى القص الشامل والإجهاد العمودي على مستوى القص الشامل.
+
+![Figure from page 289](/images/page-289-img-2.png)
+
+يُضبط اتجاه مستوى القص الشامل باستخدام
+
+#### Plot > Strength Factors > Ubiquitous Parameters
+
+في التحليل المرن، يمكن استخدام أقصى إجهادي قص وعمودي للمستوى الشامل مع معيار المقاومة Mohr-Coulomb لتقدير مقدار الانزلاق الناتج عن الإجهاد الزائد على صدع أو مجموعة فواصل أو مستوى تطبق بالاتجاه المحدد. ولأن هذه المعاملات تعتمد على الاتجاه، فإن هذا المعيار ممثِّل لاستقرار الكتلة الصخرية متباينة الخواص.
+
+وفي المقابل، لا يمكن في التحليل اللاخطي أن تتجاوز الإجهادات المقاومة ما لم يُستخدم قدر من الزحف. وفي هذه الحالة الأخيرة، يمكن للزحف اللزج أن يسمح بحالات إجهاد تتجاوز معيار الانهيار، مما يدل على غياب التوازن الساكن. ولذلك يُنظر عادةً في التحليل اللاخطي مباشرة إلى مقدار الانفعال اللاخطي أو معدل الانفعال الذي يتنبأ به النموذج
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes
+
+نفترض هنا أن مسار الإجهاد نحو الانهيار يحدث بزيادة tub دون فقدان الإحصار.
+
+#### Mohr-Coulomb
+
+![Figure from page 286](/images/page-286-img-4.png)
+
+SF-ub Strength/Stress   يُحسب بالعلاقة [ Cohesion + sub tan(j) ] / tub SF-ub Stress/Strength   يُحسب بالعلاقة tub / [ Cohesion + sub tan(j) ] dTub Excess   يُحسب بالعلاقة Dtub = tub - [ Cohesion + sub tan(j) ] NTub Probability   يُحسب بالعلاقة N(Dtub /std)
+
+تُضبط معاملات المقاومة باستخدام
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+المواضيع ذات الصلة:
+
+Plot > Stress > Tub - Ubiquitous-plane Shear Plot > Stress > Sub - Ubiquitous-plane Normal Plot > Stress > S1u - Ubiquitous-plane Maximum Plot > Stress > S3u - Ubiquitous-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTip Excess Plot > Strength Factors > dSip Excess Plot > Strength Factors > NTip Probability
+
+UB#2 & UB#3 – يفعّل معاملات المقاومة للمستوى الشامل رقم 2 و/أو رقم 3. وعند تحديده، يُعرض الحد الأدنى لجميع المستويات الشاملة النشطة لجميع معاملات المقاومة ( Plot > Strength Factor > Probability N-distribution, Plot > Strength Factors > SF-ub - Stress/Strength و
+
+Plot > Strength Factors > dTub - Excess Stress). ولتحديد المستوى الشامل ذي أدنى مقاومة يمكنك رسم Plot > Strength Factors > UB# with minimum strength) أو النقر بزر الفأرة الأيسر على أي رسم لمعاملات المقاومة.
