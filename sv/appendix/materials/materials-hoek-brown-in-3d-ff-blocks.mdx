@@ -1,0 +1,87 @@
+---
+title: "Material > Hoek-Brown in 3D FF Blocks"
+---
+
+Hoek-Brown-material kan endast användas som brottkriterium för elastiska analyser i Map3D Fault-Slip.
+
+![Figure from page 547](/images/page-547-img-3.png)
+
+Material Name – anger ett beskrivande namn för materialet.
+
+Material # – anger materialnumret.
+
+- Material #1 är reserverat för värdmaterialet.
+
+- Övriga materialnummer används för att definiera alternativa materialzoner, till exempel malm, förkastningslera, återfyllning med mera.
+
+Material Type – anger materialtypen (Mohr-Coulomb, Hoek-Brown, Drucker-Prager, Fault-Gouge, Hyperbolic-Backfill, Quadratic-Backfill, Equilibrated-Gouge, Yielding-Pillar eller none).
+
+- Hoek-Brown – definierar brottgränsen som en krökt linje.
+
+- För 3D FF-block definierar Hoek-Brown-kriteriet hållfastheten i termer av huvudspänningar enligt följande:
+
+**Hoek-Brown in 3D FF blocks**
+
+![Figure from page 548](/images/page-548-img-2.png)
+
+- Tension cutoff och sc anges i spänningsenheter (MPa eller psi).
+
+- Endast toppvärdena används.
+
+Young's Modulus och Poisson's Ratio – ange elasticitetsmodulen (bergmassans skala – deformation) i spänningsenheter (MPa eller psi).
+
+- Endast toppvärdena används.
+
+Standard Deviation – ange standardavvikelsen i spänningsenheter (MPa eller psi).
+
+- Parametern beskriver osäkerheten i hållfasthetsparametrarna.
+
+- Parametern används endast för att plotta sannolikheten för skjuvbrott Plot > Strength Factors > Rockmass Probability N-distribution.
+
+Viscous Modulus ( _Gn_ och _Gs_ ) – Dessa parametrar används inte för Hoek-Brown-material.
+
+Expansion Coefficient och Conductivity används endast i Map3D Thermal-Fluid Flow. Map3D Thermal-Fluid Flow kan användas för att samtidigt lösa stationärt värme- och vätskeflöde kopplat till spänningsanalysen.
+
+Elastic only – när alternativet är markerat reagerar materialet endast elastiskt, det vill säga hållfasthetsparametrarna används inte.
+
+- Detta kan användas för att definiera zoner med olika elastiska egenskaper och/eller initiala spänningstillstånd. Det kan till exempel gälla styva gångar, mjuka malmzoner, återfyllning eller förstärkningselement.
+
+Elasto-Plastic – när alternativet är markerat reagerar materialet elasto-visko-plastiskt, det vill säga hållfasthetsparametrarna används som flödesregel.
+
+- Detta kan användas för att definiera zoner med både olika elastiska egenskaper och olika hållfasthetsparametrar.
+
+- Observera att i Map3D Fault-Slip får endast DD-element (det vill säga förkastningslera) reagera icke-linjärt.
+
+- I Map3D Non-Linear kan även den tredimensionella bergmassan flyta plastiskt.
+
+- Plastisk flytning av Hoek-Brown-material stöds inte för närvarande.
+
+Inactive – när alternativet är markerat används inte materialet i spänningsanalysen och påverkar därmed inte de beräknade spänningarna, töjningarna eller förskjutningarna.
+
+- Detta kan användas för att definiera zoner med olika hållfasthetsparametrar som används vid framställning av isolinjer för hållfasthetsfaktorer.
+
+User Defined – gör det möjligt att ange användardefinierade parametrar som används vid isolinjeplottning.
+
+- Olika parametrar definieras för varje materialnummer.
+
+      - Plot > Stress > User
+
+   - Dessa parametrar används med
+
+- Detta kan användas för att definiera zoner med olika hållfasthetsparametrar som används vid framställning av isolinjer för hållfasthetsfaktorer.
+
+Dump to File – gör det möjligt att exportera alla data om materialegenskaper till en fil för visning i Notepad eller Excel.
+
+Copy from material – gör det möjligt att kopiera materialegenskaper från ett materialnummer till ett annat. Alla egenskaper, inklusive spänningstillståndet, kopieras.
+
+Stress State – anger det initiala spänningstillståndet (fjärrfältet) för materialet.
+
+- De flesta material placeras i block med samma spänningstillstånd (fjärrfält).
+
+- Material som stämp eller återfyllning placeras med initiala spänningar nära noll.
+
+Relaterade ämnen:
+
+Mohr_Coulomb in 3D FF blocks
+
+Drucker-Prager in 3D FF blocks

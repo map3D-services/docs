@@ -1,0 +1,147 @@
+---
+title: "Om Map3D"
+---
+
+Map3D utvecklas och stöds av Dr. Terry Wiles (support@map3d.com) vid Map3D International Ltd. Utvecklingen av Map3D började i slutet av 1970-talet och programmet har sedan dess genomgått många större revisioner. Det har funnits kommersiellt tillgängligt sedan 1990. Programmet utvecklas ständigt och stöds av dedikerade yrkesverksamma som har arbetat med bergmekanik och numerisk modellering i över 50 år.
+
+Programmet används av hundratals gruv-, anläggnings- och geotekniska företag, konsulter, forskningscentra och universitet runt om i världen (bland annat Argentina, Armenien, Australien, Österrike, Belgien, Bolivia, Botswana, Brasilien, Bulgarien, Burkina Faso, Kanada, Kina, Colombia, Demokratiska republiken Kongo, Dominikanska republiken, Ecuador, Egypten, El Salvador, Eritrea, Finland, Ghana, Grekland, Guatemala, Honduras, Indien, Indonesien, Irland, Italien, Japan, Kazakstan, Korea, Mali, Mexiko, Marocko, Mongoliet, Namibia, Nicaragua, Papua Nya Guinea, Peru, Filippinerna, Portugal, Ryssland, Saudiarabien, Sydafrika, Spanien, Sverige, Schweiz, Tanzania, Turkiet, Storbritannien, USA, Zambia och Zimbabwe). Map3D anges ofta som ett krav i platsannonser. Demoversionen (demo_version) används över hela världen för att undervisa studenter i grunderna i numerisk modellering och 3D-CAD.
+
+Programmet har använts i många projekt, bland annat utformning av underjords- och dagbrottsgruvor, bedömning av gruvstabilitet, utformning av slutförvar för kärnavfall, simulering av sprickpropagering, problem med förkastningsglidning, återanalys av in situ-spänningar, utformning av stenbrott, släntstabilitet i dagbrott, hydraulisk sprickpropagering, jordslänters brott med mera. Den pågående forskningen och utvecklingen inriktas på kvantitativa dimensioneringsmetoder, 3D-plastisk modellering, simulering av bergförstärkning, möjligheten att bedöma risken för bergslag, simulering av skivning (discing) och integrering av modellering med seismisk övervakning.
+
+**Randelementmetoden** - Map3D bygger på den mycket effektiva indirekta randelementmetoden och använder samtidigt fiktiv kraft (FF), förskjutningsdiskontinuitet (DD) och särskilda egenutvecklade randelement för de versioner som avser termisk, icke-linjär och visko-plastisk analys (Map3D Versions).
+
+Forskning och utveckling under de senaste 50 åren har gjort det möjligt att övervinna många av de förmodade begränsningarna hos randelementmetoden. Programmet kan hantera brytningssekvenser i flera steg, flera materialzoner med olika materialegenskaper och spänningstillstånd samt diskontinuerlig bergrespons med ett begränsat antal diskreta strukturer. Både 3D-zoner och DD-zoner kan bete sig icke-linjärt och/eller plastiskt. Flera korsande förkastningsplan kan glida och öppnas enligt användardefinierad skjuvhållfasthet. Kopplad stationär termisk/fluidspänningsanalys kan simuleras. Tidsberoende krypning och relaxation kan hanteras med explicit tidsstegning.
+
+**Elastisk kontra plastisk modellering** - Förespråkare för plastisk modellering hävdar ofta unika förmågor jämfört med elastisk modellering, till exempel:
+
+- Förmåga att förutsäga skadans storlek, läge, tidpunkt och orientering.
+
+- Förmåga att simulera spänningsomfördelning på grund av plasticering.
+
+- Förmåga att följa ackumulerad skada i takt med att brytningen fortskrider.
+
+Även om Map3D kan analysera fullständig plasticitet i den tredimensionella bergmassan kan programmet också hantera alla dessa förmodat unika plastiska förmågor med elastisk modellering.
+
+Detta är möjligt tack vare nya analysverktyg som har byggts in i programmet:
+
+- Elastiska Map3D-modeller kan fullt ut förutsäga skadans storlek, läge, tidpunkt och orientering genom beräkning av överskottsspänning.
+
+- Tre huvudsakliga brottmoder kan bedömas:
+
+   - Brott i bergmassan.
+
+   - Brott av förkastningstyp i planet.
+
+UB-plan, strukturellt orienterad svaghet (med upp till 3 sprickset).
+
+- Spänningsomfördelning kan simuleras genom att inkludera mjuknade zoner.
+
+- Det finns ny funktionalitet för att följa ackumulerad skada (överskottsspänning) i elastiska modeller: Skadan följs i takt med att brytningen fortskrider.
+
+   - Det maximala värdet av överskottsspänning som uppnås under den fortskridande brytningen följs och kan plottas allteftersom brytningsstegen fortskrider.
+
+Både det första plasticeringssteget och de maximala plasticeringsstegen lagras och kan visas som bannummer.
+
+De nya funktionerna i MAP3D gör det möjligt att hantera många beteenden som tidigare endast var möjliga med icke-linjär och plastisk modellering.
+
+Detta sker samtidigt som den elastiska modelleringens fördelar i användarvänlighet och beräkningsprestanda bibehålls.
+
+Dessa funktioner gör i stort sett de fördelar som plastisk modellering erbjuder överflödiga.
+
+Om plastisk simulering krävs:
+
+- Map3D Visco-Plastic kan fullt ut simulera plasticering i bergmassan med samma modellfiler.
+
+- Map3D Fault-Slip kan fullt ut simulera plasticering vid förkastningsglidning med samma modellfiler.
+
+**Programmets noggrannhet** - Lösningens noggrannhet styrs av en automatisk diskretiseringsprocedur. Elementen kan automatiskt koncentreras till intressanta områden enligt användarstyrda parametrar. Det befriar användaren från den tidsödande manuella diskretiseringen av modellen samtidigt som noggrannheten ökar och problemstorleken minimeras.
+
+**Problemstorlek** - Map3D kan hantera över 24 miljoner frihetsgrader på en PC med några GB diskutrymme. Små problem kan lösas på några minuter, men de största problemen kan kräva en natt eller några dagar. Denna enorma effektivitet uppnås genom matrisgruppering. Det gör det möjligt för användare att i detalj ange befintlig brytningsgeometri för hela gruvan och lägga till ny brytning efter behov. Det minskar avsevärt arbetet med att förbereda och köra analyser och gör det möjligt att beakta hela gruvan när det behövs.
+
+**Flerprocessor och flera diskar** - Map3D har fullt stöd för parallell bearbetning, så att beräkningstiden skalar linjärt med antalet processorer (processorer med 6 kärnor löser problem 6 gånger snabbare än en enda kärna). Dessutom har programmet inbyggd funktionalitet för överlappande diskåtkomst, så att läs- och skrivhastigheterna skalar linjärt med antalet diskar (med 4 diskar är läs- och skrivhastigheterna 4 gånger högre än med en enda disk).
+
+**Förbehandling** - Ett komplett CAD-paket ingår i Map3D, med många möjligheter att utbyta data med andra CAD-paket. Många funktioner, bland annat de automatiska funktionerna för spårning och extrudering, gör det enkelt att bygga komplexa modeller. Omfattande felkontroll och automatiska korrigeringsrutiner gör att nästan vilken modellgeometri som helst kan användas. Booleska skärningsrutiner rättar överlappande och felanslutna blockförbindelser utan ingripande från användaren. Import och export av geometrifiler i antingen DXF- eller PNT-format (ASCII) stöds fullt ut.
+
+**Efterbehandling** - Ett komplett visningspaket ingår, med hundratals funktioner för plottning och dataexport. Användardefinierade plottar och visuellt valda datautdrag underlättar tolkning och rapportering. Datautdrag kan göras direkt till Excel och diagram skapas automatiskt.
+
+#### Varför använda Map3D
+
+Map3D har utvecklats specifikt för gruvtillämpningar från grunden. Programmet är utformat för att du snabbt ska få mycket exakta svar och kunna ägna dig åt ingenjörsarbetet i stället för modelleringen. Stora, komplexa problem kan enkelt byggas antingen i Map3D:s eget CAD-gränssnitt eller utanför programmet och sedan importeras i en rad olika format. Inget annat program kan hantera de analyser som Map3D klarar vad gäller tid (körning samt för- och efterbearbetning), kostnad (många gånger billigare) och enkelhet (Map3D kan användas på plats för rutinanalyser). Några av Map3D:s fördelar är följande:
+
+- Bekväm uppgraderingsväg från elastisk analys, förkastningsglidning, termisk/fluidflödes-, icke-linjär och visko-plastisk analys (Map3D Versions) med samma gränssnitt
+
+- Omfattande utbildningsprogram både för programmets funktioner och för tolkning av detaljerade tekniska resultat (se Map3D Training)
+
+- Kraftfullt integrerat CAD-gränssnitt - ingen programvara från tredje part krävs
+
+- Enkel konstruktion av enkla eller komplexa 3D-former.
+
+- Mycket stora problem löses enkelt på en stationär dator (24,000,000 frihetsgrader)
+
+- Automatiserad funktion för att skapa Excel-diagram från isolinjedata
+
+- Plottar över brottsannolikhet
+
+- Automatiserad blockskärning befriar användaren från manuellt konstruktionsarbete
+
+- Möjliggör återfyllning
+
+- Brytningssekvenser i flera steg
+
+- Element med hög noggrannhet (kräver hälften så många element som de flesta program för att nå samma noggrannhet)
+
+- Tack vare avancerade grupperingsprocedurer är körtiderna mycket korta jämfört med andra program
+
+- Upp till 100 olika materialzoner
+
+- Visko-plastiska simuleringar av förkastningsglidning
+
+- Tabulär brytning med eftergivande pelare
+
+- Automatiserad diskretisering säkerställer en lätt styrd och konsekvent noggrannhet
+
+- Kraftfull integrerad resultatvisare
+
+- Enkel hantering av resultat för tolkning av brott i bergmassan, glidning på förkastningsplan, resultat längs orienterade borrhål och ubikvitär glidning på skiktplan eller sprickset
+
+- Integrerad interaktiv visualiseringsdatabas som möjliggör visning och isolinjeplottning av seismiska data
+
+- Isolinjeplottning av användardefinierade funktioner
+
+- Programsupport ingår
+
+- Kontinuerlig utveckling och förbättringar i över 26 år
+
+- Stöd för både element av typen fiktiv kraft och förskjutningsdiskontinuitet (samt särskilda element för termiskt/fluidflöde och 3D-plasticitet).
+
+- Högre ordningens element för böjningsproblem
+
+- Plana rutnät, linjerutnät och punktrutnät för att visa resultat
+
+- Isotropa och anisotropa brottkriterier
+
+- RCF-plottar (Rock wall Condition Factor)
+
+- Integrerade accelererade, förkonditionerade och konjugatgradientbaserade lösare samverkar för snabba, tillförlitliga och exakta lösningar
+
+- Import-/exportfunktion för indata till andra CAD-program
+
+- Import-/exportfunktion för analysresultat till andra program
+
+- Inga dyra engångsavgifter - Map3D licensieras på årsbasis
+
+- Direkt gränssnitt till Deswik, som gör det möjligt för användare att skapa Map3D-geometrier, inklusive angivande av Map3D-blocknamn, färger och brytningssekvens.
+
+- Direkt export till Excel, 3D-PDF, VRML med mera.
+
+**Några användare** - Några nuvarande och tidigare användare av Map3D är: University of Toronto (Canada), Vale (formerly CRVD INCO Ontario) (Creighton Mine, Stobie Mine, Frood Mine, South Mine, Garson Mine, Levack Mine, Mines Research, Mines Technology - Methods & Design), INCO Manitoba (Canada), Noranda (Canada), CNG Softeck Co. (Korea), Anglo Gold (South Africa), Golder Associates (Canada and Australia), Placer Dome Western Area Joint Venture (South Africa), Mount Isa Mines (Australia), Brunswick Mining and Smelting (Canada), Goldcorp (Canada), Mincad Systems (Australia), Kanowna Belle Gold Mines (Australia), U. of British Columbia (Canada), U. of Western Australia, U. of New South Wales (Australia), Laval U. (Canada), McGill U. (Canada), Rock Mechanics Technology (England), Endeavor Mine (Australia), Australian Mining Consultants, Aur Resources (Canada), CSIR Division of Mining Technology (South Africa), Snowden Mining Industry Consultants (South Africa and Australia), Tara Mines (Ireland), Georock Inc. (Canada), Romec n.v. (Belgium), Agnico Eagle - Division Laronde (Canada), Queensland University (Australia), Geomechanics Research Centre Laurentian U. (Canada), Agnew Gold (Australia), Western Mining Corp. (Australia), Tao Lekoa Mine (South Africa), AngloGold Ashanti (South Africa and Australia), Kalgoorlie Consolidated Gold Mines (Australia), INWE Rock Engineering, Lourence Geotechnical (Australia), Western Deep Levels (South Mine, West Mine, Regional Office), Zinkgruvan Mining AB (Sweden), Elandsrand Gold Mine (South Africa), TWP Consulting (South Africa), Tshepong Mine (South Africa), CAMBIOR Inc. (Canada), Natural Resources Canada, Avmin Target Mine (South Africa), SRK Consulting (South Africa, Australia, Sweden), U. of Waterloo (Canada), St Ives Gold (Australia), Mine Geant Dormant (Canada), Normandy Jundee Operation (Australia), KULeuven - Unit Mining (Belgium), Leinster Nickel Operation (Australia), Doyon Mine (Canada), ISS International (South Africa), ISS Pacific (Australia), Musselwhite Mine (Canada), Finsch Diamond Mine (South Africa), Queen's University (Canada), Plutonic Gold Mine (Australia), Campbell Mine (Canada), JCI Travistock Colliery (South Africa), Strata Control Technology (Australia), Cayeli Bakir Isletmeleri A. S. (Turkey), Asker - Thabazimbi ISCOR (South Africa), Douglas Partners (Australia), U. of Queensland (Australia), Bambanani Mine (South Africa), Palabora Mining Company Ltd. (South Africa), Newcrest Mining Ltd. (Australia), Delft U. of Technology (The Netherlands), ANGLOVAAL (South Africa), Impala Platinum (South Africa), Battle Mountain Canada, Black Mountain (South Africa), Tsumeb - Otjihase Mine (Namibia), Kloof, Division of Kloof G.M. Co. Ltd. (South Africa), Rustenburg Platinum Mines Ltd. (South Africa), Savuka Mine (South Africa), BCL Botswana (Botswana), Terra Sancta (Australia), Mines Aurizon - Casa Berardi (Canada), Rockland Ltd. (Canada), Darlot Gold Mine (Australia), Forrestania Gold NL (Australia), WA Department of Minerals and Energy (Australia), Great Central Mines - Wiluna Gold (Australia), Central Mines Engineering Group - Inco Ltd (Canada), Kundana Gold (Australia), Henty Gold Mine - Goldfields Ltd. (Australia), Elura Mine (Australia), Western Australia School of Mines, Cannington - BHP World Minerals (Australia), WMC Olympic Dam Operations (Australia), BFP Consultants Pty Ltd (Australia), Julius Kruttschnitt Mineral Research Centre (Australia), Mountan U. of Leoben (Austria), CNR-C.S. Problemi Minerari (Italy), Japan Nuclear Development Institute (Japan), Lassonde Mineral Engineering (Canada), Coffey Geosciences Pty Ltd (Australia), Pajingo Joint Venture (Australia), TauTona Mine (South Africa), Bronzewing - McClure Gold Operations (Australia), Normandy Golden Grove Operation (Australia), McArther River Mining Pty Ltd (Australia), Boulby Mine - Cleveland Potash Limited (United Kingdom), AngloGold Ashanti Mineracao: Cuiaba (Brasil), Harmony Gold Mining Company Limited (Australia), Mirarco Mining Innovation (Canada), Northam Platinum Limited Zondereinde Division (South Africa), Open House Management Solutions (South Africa), Great Noligwa Mine (South Africa), Konkola Copper Mines (Zambia), Osborne Mines (Australia), Politecnico di Torino (Italy), Atomic Energy Canada, Ekati Diamond Mine (Canada), Musslewhite Mine (Canada), Cadia Holdings Ltd. (Australia), INGWE Rock Engineering (South Africa), Mountan University of Technology (Austria), Australian Centre for Geomechanics, Granites Gold Mine (Australia), Northparkes Mines (Australia), Basis Soft Inc. (Korea), Ritsumeikan University (Japan), Science & Technology Central South University (Changsha, Hunan China), Groundwork Consulting (Australia), LionOre Australia, MPI Mines (Australia), Lisheen Mine (Ireland), Northeastern University (Shengyang, Liaoning, P.R.China), Beck Arndt Engineering (Australia), La Mine Niobec (Canada), Second Avenue Subway (New York USA), Anglo Platinum (South Africa), Ressources MSV Inc. (Canada), Selwyn Operations (Australia), Newmont Australia Technical Services (Australia), Kigam - Geotechnical Engineering Division (Korea), Dempers and Seymour P/L (Australia), Cobar Management Pty Ltd (Australia), Big Bell Mining Operations (Australia), Auriongold Kalgoorlie Operations (Australia), Peak Gold Mines (Australia), Driefontein Consolidated (Pty) Ltd (South Africa), Newmont - Pajingo Joint Venture (Australia), AurionGold - Paddington Gold Pty Limited (Australia), Mincor Operations (Australia), Falconbridge Ltd. (Canada), Sons of Gwalia - Southern Cross Operations (Australia), E-Mining Technology S.A. (Chile), Beaconsfield Gold (Australia), MMG Rosebery Mine (Australia), Instituto Innovacion en Mineria y Metalurgia (Chile), IRSM of Chinese Academy of Sciences (China), Brently, Lucas & Associates (South Africa), Kirkland Lake Gold Inc.(Canada), Chelopech Mining AD (Bulgaria), Northwind Enterprises (Australia), Cameco Corporation (Canada), Barrick Goldstrike Mines (USA), Barrick Gold -Lawlers Gold Mine (Australia), RMIT - Faculty of Engineering (Australia), Perilya Broken Hill Ltd (Australia), Placer (PNG) - Porgera Joint Venture (Papua New Guinea), Codelco Chile - Division Andina (Chile), Codelco Chile - Division El Teniente (Chile), Codelco Chile - Division Norte (Chile), IM2 S.A. - Filial Codelco (Chile), Codelco Chile - Division Salvador, Geo-Engineering Technology Limitada (Chile), Xstrata Copper (Australia), Xstrata Nickel (Australia), Mining Geotechnical Solutions (Australia), Freeport McMoRan Copper & Gold (USA), Kopanang Gold Mine (South Africa), Seoul National University (Korea), Lawlers Gold Mine (Australia), Bendigo Mining Limited (Australia), Codelco, Gerencia Corporativa (Chile), Stawell Gold Mines (Australia), Samancor - Western Chrome Mines (South Africa), Mponeng Mine (South Africa), KMCL - Bulyanhulu Site (Tanzania), Ballarat Goldfields (Australia), Goldfields Mine Management (Australia), Dynatec Corporation (Canada), P.T. Freeport Indonesia, EKJV Management (Australia), BHPB Nickel West - Leinster Nickel Operation (Australia), Birla - Mt. Gordon (Australia), Ridgeway Project - Cadia Holdings (Australia), U. of South Australia, Sunrise Dam Gold Mine (Australia), Oxiana Golden Grove (Australia), Moab Khotsong Mine (South Africa), MIDD & MIDDindi Consulting (South Africa), Redco Ltda (Chile), Mining One Pty Ltd (Australia), Birla Nifty - Nifty Copper (Australia), Cracow Gold Mine (Australia), Beta-Hunt Mine (Australia), Universidad de Chile - Facultad de Ciencias Fisicas y Mathematicas, Geotechnical Consulting Pty Ltd (Australia), NVI Mining Ltd. Myra Falls (Australia), East Bolder Mine - Stillwater Mining (USA), Cambior - La Mine Geant-Dormant (Canada), University of Quebec Chicoutimia (Canada), New Gold Afton Project (Australia), A Karzulovic & Associates (Chile), Strata Engineering (Australia), Peter O'Bryan & Associates (Australia), Barrick Granny Smith (Australia), Xstrata Nickel - Raglan Mine (Canada), Genivar (Canada), President Steyn Gold Mine (South Africa), GFL Mining Services Limited (South Africa), Mopani Copper Mine (Zambia), Tau Lekoa Mine (South Africa), Stanford University Department of Geophysics (USA), Simon Fraser University - Department of Earth Sciences (Canada), Resolution Copper Company (Canada), North American Tungsten Corporation (Canada), Gold Fields Technical Services (South Africa), Maggie Hays - Lake Johnston Operations (Australia), Nickel West Cliffs Project - BHP Billiton (Australia), Ditton Geotechnical Services (Australia), GeoMech Services (Australia), Outokumpu Torino Works (Finland), Wardell Armstrong International Ltd (UK), Cosmos Nickel Project - Jubilee Mines NL (Australia), Long Nickel Project - Lighting Nickel Pty (Australia), RESPEC (USA), Xstrata Nickel - Craig Mine (Canada), Northern 3500 Orebody - Xstrata Copper (Australia), Xstrata Zinc - Mount Isa Mines (Australia), Goldfields - Beatrix 4 Shaft (South Africa), Omya Central Europe (Austria), Pyhasalmi Mine Oy (Finland), Outokumpu Torino Works (Finland), Mining One Pty Ltd (Australia), P.T. Newmont Tenggara (Indonesia), Peak Gold Mines (Australia), Argyle Diamond Mine (Australia), Bullant Gold Mine (Australia), Geosinergia Ingenieria y Medio Ambiente Ltd (Chile), Lonmin Platinum (South Africa), DERK Ingenieria y Geologia Ltda (Chile), Montana Exploradora de Guatemala S.A.(Guatemala), St. Barbara Limited (Australia), Boliden Mineral AB (Sweden), Vattenfall Power Consultant (Sweden), Lulea University of Technology (Sweden), LKAB Mining Technology (Sweden), Associacao Instituto Technologio Vale - ITV (Brasil), Mina San Rafael, S.A. - Mina El Escobal (Guatemala), Hecla - Lucky Friday Mine (USA), Kittila Mine - Agnico-Eagle Finland Oy (Finland), Central Institute of Mining and Fuel Research (India), Sibanye Gold (South Africa), Global Mine Design (UK), Eagle Mine LLC (USA), Newmont USA Limited - Leeville Operation (USA), Agnico Eagle Mines Limited (Mexico), NIOSH OMSHR Pittsburg Mining Research Division (USA), ARANZ Geo Limited (New Zealand), Thiess Pty Ltd (Australia), Glencore - Ernest Henry - Copper (Australia), Syama Mine, Society des Mines de Syama (Mali), Glencore Mount Isa Mines Ltd (Australia), La Mancha Resources - Frogs Leg Mine (Australia), Northern Star Resources Limited (Australia), Dundee Precious Metals - Kapan (Armenia), Minera Cuzcatlan (Mexico), Minera Candelaria (Chile), SVS Ingenieros (Chile), ENAMI CHILE (Chile), Kibali Gold Mine - Randgold Resources Ltd. (Democratic Republic of Congo), Unki Mines (Pvt) Ltd (Zimbabwe), Lady Loretta - Zinc Assets Australia (Australia), Salt Lake Mining Pty Ltd (Australia), Mt Carlton and Pajingo - Evolution Mining (Australia), NIOSH OMSHR Spokane Research Lab (USA), Rubicon Minerals Corporation (Canada), Les Mines Opinaca Ltee, Projet Eleonore (Canada), Lac des Iles Mine - North American Palladium (Canada), Pakalnis and Associates (Canada), Nyrstar - Langlois Mine (Canada), Mufulira Mine - Mopani Copper Mines Plc (Zambia), Black Mountain (South Africa), Bindura Nickel Corporation, Trojan Nickel Mine (Zimbabwe), Fosterville Gold Mine Pty Ltd (Australia), Ranger 3 Deeps - E.R.A. (Australia), Kazzinc Ltd (Kazakhstan), Independence Group - Jabiru - Jaguar Limited (Australia), MMG - Dugald River Mine (Australia), AuRico Gold Inc (Canada), Nyrstar Myra Falls Ltd (Canada), Universidad de Chile (Chile), GMT Ltda (Chile), MINSUR S.A. (Peru), AMEC Chile (Chile), Compania Minera El Toqui (Chile), Devourge Industries Ltd (Zambia), Assmang Manganese - Black Rock Mine Operation (South Africa), School of Engineering and ICT, U. of Tasmania (Australia), Primero Gold Canada Inc (Canada), AMEC Earth and Environmental (Canada), Mine Westwood - IAMGOLD (Canada), Stantec Inc (Canada), Knight Piesold Ltd (Canada), Osisko Mining Corporation (Canada), Kinross Gold Corporation - Technical Services (Canada), Silver Lake Resources, Daisy Milano Mine Site (Australia), Minerals and Metals Group, Golden Grove (Australia), South32 Cannington Pty Ltd (Australia), Morobe Mining, Nine Mile, Awilunga Estate (Papua New Guinea), Copper Mines of Tasmania (Australia), AngloGold Ashanti Mineracao: Cuiaba (Brasil), Mineracao Serra Grande (Brasil), Xstrata Zinc, Mine Matagami (Canada), St. Andrew Goldfields Ltd., Holt-Holloway Mine (Canada), Hecla Quebec - Casa Berardi (Canada), Barrick Cortez (USA), Barrick Gold Corp. - Hemlo Operations (Canada), ASDR Industries (Canada), Centre for Excellence in Mining Innovation (Canada), Two Rivers Platinum (Pty) Ltd (South Africa), Chibuluma Copper South Mine PLC (Zambia), Loulo Mine, Randgold Resources Limited (Zambia), Santiago University (Chile), Tomas Fernando Villegas Barba (Mexico), ACE [Arab Consulting Engineers] (Egypt), Growth & Intl Projects, GoldFields Australasia (Australia), Tritton Resources Pty Limited (Australia), Compania Minera San Geronimo (Chile), Jacobina Mineracao - Yamana Gold Inc (Brasil), FF GeoMechanics (Chile), Minera Florida Ltda (Chile), Minera Triton S.A. (Nicaragua), Minera Sierra Gorda SCM (Chile), Sociedad Minera El Brocal S.A.A. (Peru), GFI Mining SA (Pty) Ltd, Kloof Division (South Africa), Anglogold Ashanti - Obuasi Mine (Ghana), ARMgold/Harmony Freegold JV (South Africa), BCG Engineering Inc (Canada), University of New South Wales (Australia), Agnico-Eagle - Division Goldex (Canada), McArthur River Mine - Cameco Corporation (Canada), Thinkrox Inc (Canada), New Gold Inc., New Afton (Canada), Snap Lake Mine, De Beers Canada Inc (Canada), Mine Design Engineering (Canada), DB Operating Corporation (Canada), BCD Resources (Operations) NL - Tasmania Mine (Australia), Minera El Toqui (Chile), Capstone Gold S.A. (Mexico), Universidad De La Serena (Chile), Segala Mining Co SA (SEMICO SA) (Mali), Bariq Mining Limited (Saudi Arabia), TREM Rock Engineering (South Africa), U. of Saskatchewan, Civil & Geological Eng. (Canada), Call & Nicholas Inc (USA), LVI Geotechnical (Australia), Camborne School of Mines, U. of Exeter (UK), PUCOBRE (Chile), Compania Minera Dona Ines de Collahuasi (Chile), Compania Minera Nevada SpA (Chile), Mining Plus Pty Ltd (Australia), Flying Fox Mine - Forrestania Nickel Project (Australia), Oceana Gold Didipio Operations (Philippines), Sandfire Resources NL (Australia), MineGeoTech Pty Ltd (Australia), 2M Engineering (Indonesia), MINERA MILPO S.A.A  (Peru), Siga Ingenieria Y Consultores S.A. (Chile), Bluestone Mines Tasmania Joint Venture (Australia), Barrick (Australia Pacific) Yilgarn (Australia), Apex Gold Pty Ltd (Australia), Jennmar Australia Pty Ltd (Australia), Tecnologia Y Geociencias Limitada (Chile), Kazakhmys Services Limited (Kazakhstan), Cairo University - Faculty of Engineering (Egypt), Isa Ashari Qudraturrahman (CV PRJ) (Australia), Ezulwini Mine - First Uranium Corporation (South Africa), University of Pretoria (South Africa), Eldorado Gold Corporation (China), Carpentaria Gold - Ravenswood Operations (Australia), Anglo Coal Australia Pty Ltd (Australia), Eastplats Ltd - Crocodile River Mine (South Africa), Great Noligwa Mine (South Africa), Randfontein Estates - Harmony Gold Mining Co (South Africa), PipeFlo (South Africa), Haldeman Mining Company S.A. (Chile), ARCADIS CHILE S.A (Chile), Geomechanicos Consultores Ltda (Chile), Otter Juan Mine - Goldfields Mine Management (Australia), Straits Resources Limited (Australia), Halcrow Group Limited (Australia), Mine-concept Engineering Services (Canada), Diavik Diamond Mines Inc (Canada), Green Geotechnical Pty Ltd (Australia), Custom GeoEng Solutions Inc (Canada), Ingenieria de Rocas Limitada (Chile), BHP Billiton Energy Coal South Africa Ltd (South Africa), Luanshya Copper Mines Plc (Zambia), Brentley, Lucas & Associates Pty Ltd (South Africa), Oz Minerals (Australia), Rio Tinto - Technology and Innovation (USA), InnovExplo Inc (Canada), AMEC Foster Wheeler Americas (Canada), Geohart Consultants Pty Ltd (Australia), ROCKLAND LTD (Canada), Sudbury Integrated Nickel Operations, Glencore (Canada), East Boulder Mine - Stillwater Mining (USA), Breakwater Resources Ltd (Canada), School of Resources & Safety Eng - Central SU (China), Manxmin Pty. Ltd (Australia).
+
+Map3D utvecklas och stöds av:
+
+![Figure from page 25](/images/page-25-img-3.png)
+
+Dr. Terry D. Wiles Map3D International Ltd. Email: support@map3d.com Website: [www.map3d.com](https://www.map3d.com)
+
+Map3D licensieras, inte säljs. Användningen av Map3D sker genom ett licensavtal som styrs av en tidsbaserad skyddsnyckel. Programmet licensieras normalt på årsbasis, men fleråriga licenser kan förhandlas i förväg.
+
+Försäljning och support tillhandahålls av Map3D International Ltd och via ett nätverk av agenter över hela världen i Australien, Brasilien, Kanada, Chile, Kina, Indien, Indonesien, Kazakstan och Sydafrika (www.map3d.com/how_to_buy).

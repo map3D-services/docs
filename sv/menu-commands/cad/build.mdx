@@ -1,0 +1,1233 @@
+---
+title: "Build"
+---
+
+## 5.5.1.1 Block
+
+Bygger ett helt tredimensionellt block av typen FF (Fictitious Force, fiktiv kraft). Dessa används för 3D-utbrytningar, alternativa materialzoner (malmzoner eller gångar) och återfyllda zoner. Blockytorna delas senare i programmet upp ytterligare i randelement. I Map3D Non-Linear kan dessa zoner plasticeras och bete sig icke-linjärt.
+
+Flera block kan kombineras för att skapa komplexa 3D-former. Rutinen FFLoop ( CAD > Build > FF Loop) kan användas för att extrudera en serie 3D FF-block från ett golvplan eller en sektion och kan användas för att interpolera mellan flera golvplan eller sektioner.
+
+![Figure from page 347](/images/page-347-img-18.png)
+
+När rutinen startas uppmanas användaren att välja de fyra första hörnen som definierar en sida (t.ex. botten) av ett sexsidigt block. När dessa har angetts uppmanas användaren att ange ytterligare fyra hörn (hörn 5, 6, 7 och 8) som definierar blockets motsatta sida (t.ex. toppen).
+
+Hörnen kan anges i antingen medurs eller moturs ordning, förutsatt att toppen och botten anges i samma ordning, så att hörnen 5, 6, 7 och 8 på ovansidan ligger direkt ovanför hörnen 1, 2, 3 och 4 på undersidan.
+
+![Figure from page 348](/images/page-348-img-3.png)
+
+Vilket hörn som helst kan upprepas för att definiera tresidiga former och kilar.
+
+![Figure from page 348](/images/page-348-img-5.png)
+
+När basen har definierats (hörn 1, 2, 3 och 4) kan de återstående hörnen (5, 6, 7 och 8) genereras genom förskjutning eller extrudering
+
+#### CAD > Build > Offset Remaining
+
+Hörnens koordinater kan skrivas in från tangentbordet
+
+#### CAD > Build > Enter Point
+
+väljas genom frihandsritning, hämtas från andra objekt (andra block eller konstruktionslinjer) eller digitaliseras
+
+#### CAD > Digitizer Setup > Activate
+
+Ett stort antal ritverktyg finns tillgängliga som hjälp vid visuellt val av punkter i modellen
+
+#### CAD > Snap
+
+Hörn kan avmarkeras med
+
+#### CAD > Build > Undo Point
+
+Hörn kan väljas på nytt med
+
+#### CAD > Build > Redo Point
+
+Blocket anses vara färdigt när antingen det åttonde hörnet har angetts eller användaren väljer
+
+När blockbyggandet är slutfört uppmanas användaren att ange blockets egenskaper. Här kan du ange olika parametrar, bland annat blockets färg och brytningssekvens.
+
+![Figure from page 349](/images/page-349-img-1.png)
+
+Block Volume - visar blockets volym.
+
+Block Name - anger ett beskrivande namn för blocket.
+
+Element Type - anger vilken typ av randelement som används för blocket.
+
+- Fictitious Force - FF-element ska användas för tredimensionella objekt som utbrytningar, alternativa materialzoner, återfyllda brytningsrum osv.
+
+- Displacement Discontinuity - DD-element ska användas för tabulära brytningsutbrytningar, sprickor och förkastningsplan.
+
+- Inaktiva element kan användas för att visa objekt som endast ska tas med för visualisering och inte användas i själva spänningsanalysen.
+
+Block Colour - anger det färgnummer som används för att visa blocket.
+
+Anger det färgnummer som tilldelas varje knapp. Totalt 10 färger är tillgängliga för visning. De är numrerade
+
+1 till 10, 11 till 20, 21 till 30 osv.,
+
+så att samma färg visas för numren
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33... osv.
+
+Fixed Element Width - anger den användardefinierade elementbredden.
+
+Den här parametern kan användas för att tvinga fram enhetlig diskretisering på valda objekt. Var mycket försiktig när du anger värdet, eftersom ett litet värde lätt kan leda till en enorm problemstorlek.
+
+I allmänhet bör alternativet inte användas (rutan avmarkerad) och diskretiseringen bör överlåtas åt parametrarna _AL_ och _AG_. Dessa parametrar koncentrerar element endast där analysresultat efterfrågas, vilket optimerar användningen av element och minimerar problemstorleken. Se vidare
+
+#### CAD > Properties Control Parameters
+
+Parametern kan också användas för att undvika att skapa ytor med sidor som är större än värdet under skärningsanalysen. Ytor vars sidlängd överstiger värdet slås inte samman
+
+#### Analysis > Options > Collapse
+
+Under diskretiseringen delas alla ytor vars sidlängd överstiger värdet upp, så att inga ytor med större sidor än så uppstår.
+
+Ett exempel på hur parametern används finns i Tabular Mining Example
+
+Matl_Code LERD/MStep - anger den materialkod som sätts in i blocket vid LERD/LSS-beräkningen.
+
+Den första rutan gäller materialkoden.
+
+Den andra rutan anger vilket brytningssteg beräkningen ska göras för. Om rutan lämnas tom görs LERD-beräkningen för alla steg.
+
+#### Analysis > Options > LERD/LSS.
+
+- Mining Step n - anger den materialkod som används för det här blocket i brytningssteg n. I exemplet ovan finns blocket inte i steg 1, material nr 2 (malm) sätts in i det i steg 2, det bryts ut i steg 3 (materialkod 0 betyder utbrytning) och slutligen sätts material nr 5 (återfyllning) in i steg 4. När du använder ett positivt materialnummer placeras materialet i blocket med det angivna initiala spänningstillståndet och får sedan deformeras enligt de elastiska/plastiska egenskaper som du har angett för materialnumret. När du använder ett negativt materialnummer placeras materialet i blocket med det angivna initiala spänningstillståndet, men spänningstillståndet hålls vid dessa värden oavsett deformationer, vilket ger ett spänningsrandvillkor.
+
+More Steps - gör det möjligt att ange ytterligare brytningssteg.
+
+Clear All Steps - rensar alla brytningssteg (1-100).
+
+Undo - avmarkerar den senast angivna punkten och återgår till rutinen för blockbyggande
+
+#### CAD > Build > Undo Point
+
+Copy From… - gör att du kan välja ett annat block att kopiera objektegenskaperna från.
+
+Mesh - bygger blocket med ytor som delats upp i mindre delar med det angivna blocknätets avstånd.
+
+Build - slutför blockbyggandet och lägger in blocket i modelldatabasen.
+
+När du har slutfört åtgärden har du en sista chans att ångra den och ta bort blocket från modelldatabasen genom att välja
+
+#### CAD > Build > Undo Build
+
+Cancel avbryter blockbyggandet.
+
+Observera att det är möjligt att skapa block med volymen noll, till exempel genom att ange en förskjutningsvektor med längden noll. Det gör att användare vid behov kan konstruera enskilda FF-ytor. Det är tillåtet men rekommenderas inte, eftersom det kan leda till ej slutna volymer.
+
+FF-block kan när som helst plattas ihop till DD-plan genom att elementtypen ändras
+
+#### CAD > Edit > Entity Properties
+
+I så fall blir blockets bas (sidan som definieras av hörnen 1, 2, 3 och 4) DD-planet och blockets övriga sidor kasseras.
+
+Anmärkningar:
+
+Använd olika färgnummer för att representera logiska grupperingar av block (t.ex. för olika nivåer, sektioner eller logiska brytningsenheter som förberedelse, brytning osv.). Färgerna kan definieras av användaren
+
+#### Tools > Custom Colours
+
+Alla block med samma färgnummer kombineras automatiskt av Map3D till enskilda komplexa former.
+
+Eftersom det är enkelt att slå på och av visningen av specifika blockfärgsnummer
+
+#### View > Hide Block Colours
+
+är detta ett effektivt sätt att arbeta med komplexa modelldata.
+
+För en genomgång av aspekter på modellbyggnad, se:
+
+#### Model Building and Editing
+
+För handledningar om modellbyggnad, se:
+
+#### Model Building Tutorials
+
+Genom att trycka på mellanslagstangenten aktiveras automatiskt den senast använda byggfunktionen.
+
+## 5.5.1.2 FF Loop
+
+Bygger helt tredimensionella block av typen FF (Fictitious Force, fiktiv kraft). Dessa används för 3D-utbrytningar, alternativa materialzoner (malmzoner eller gångar) och återfyllda zoner. Blockytorna delas senare i programmet upp ytterligare i randelement. I Map3D Non-Linear kan dessa zoner plasticeras och bete sig icke-linjärt.
+
+Några exempel som visar rutinen finns under Model Building Tutorials. Se särskilt
+
+- Videodemonstration av FFLoop-modellbyggnad med flera slingor
+
+- Videodemonstration av FFLoop-modellförenkling med skivning
+
+- FFLoop Drift Example
+
+- FFLoop Stope Example
+
+- Bulk Mining Example
+
+#### FFLoops
+
+När rutinen startas uppmanas användaren att välja de hörn som definierar omkretsen på en serie golvplaner eller sektioner. Riktningen som varje slinga följs i spelar ingen roll. Så många slingor som önskas kan definieras samtidigt. Antalet punkter behöver inte vara detsamma på varje
+
+slinga. Start- och slutpunkterna på varje slinga (t.ex. punkterna 1 och 11 på den första slingan och punkterna 12 och 22 på den andra) måste ligga på samma plats för att definiera en serie slutna slingor.
+
+![Figure from page 352](/images/page-352-img-2.png)
+
+#### Snap > Trace
+
+Enskilda punkter kan väljas en i taget, eller alla punkter längs ett konstruktionslinjesegment kan väljas med fångstfunktionen CAD > Snap > Trace CLoop.
+
+#### Snap > Win
+
+Enskilda punkter kan väljas en i taget, eller alla punkter längs flera konstruktionslinjer kan väljas med fångstfunktionen CAD > Snap > Window.
+
+#### Close
+
+FFLoop-rutinen anses vara färdig när ett av följande två villkor är uppfyllt:
+
+- användaren väljer den sista slingpunkten (dvs. punkt 22) en tredje gång
+
+- CAD > Build > FFLoop
+
+![Figure from page 352](/images/page-352-img-11.png)
+
+Slingorna delas sedan upp i en serie tre- eller fyrsidiga FF-element. Dessa ytor delas senare i programmet upp ytterligare i randelement. Rutinen som gör uppdelningen söker efter hörn som ligger nära varandra, så användaren bör definiera slingan så att förbindelserna blir enkla. I exemplet ovan rekommenderas att punkterna 4 och 5 väljs eller genereras.
+
+#### Guide Lines
+
+![Figure from page 353](/images/page-353-img-2.png)
+
+
+För mer komplexa former kan styrlinjer (visas i gult) definieras som tvingar sidorna att delas upp längs dessa linjer. De definieras helt enkelt som konstruktionslinjer. Ett exempel finns på [https://www.map3d.com/ffloop.htm](https://www.map3d.com/ffloop.htm). Styrlinjer får inte skära eller korsa varandra.
+
+#### Extrusion using Offset
+
+När den första slutna slingan har angetts kan de återstående punkterna genereras genom att förskjuta dem med CAD > Build > Offset Remaining
+
+![Figure from page 353](/images/page-353-img-6.png)
+
+#### Miscellaneous
+
+Hörnens koordinater kan skrivas in från tangentbordet
+
+#### CAD > Build > Enter Point
+
+väljas genom frihandsritning, hämtas från andra objekt (andra block eller konstruktionslinjer) eller digitaliseras
+
+#### CAD > Digitizer Setup > Activate
+
+Ett stort antal ritverktyg finns tillgängliga som hjälp vid visuellt val av punkter i modellen
+
+#### CAD > Snap
+
+Hörn kan avmarkeras med
+
+#### CAD > Build > Undo Point
+
+Hörn kan väljas på nytt med
+
+#### CAD > Build > Redo Point
+
+När blockbyggandet är slutfört uppmanas användaren att ange blockets egenskaper. Här kan du ange olika parametrar, bland annat blockets färg och brytningssekvens.
+
+![Figure from page 354](/images/page-354-img-8.png)
+
+Block Volume - visar blockets volym.
+
+Block Name - anger ett beskrivande namn för blocket.
+
+Element Type - anger vilken typ av randelement som används för blocket.
+
+- Fictitious Force - FF-element ska användas för tredimensionella objekt som utbrytningar, alternativa materialzoner, återfyllda brytningsrum osv.
+
+- Displacement Discontinuity - DD-element ska användas för tabulära brytningsutbrytningar, sprickor och förkastningsplan.
+
+- Inaktiva element kan användas för att visa objekt som endast ska tas med för visualisering och inte användas i själva spänningsanalysen.
+
+Block Colour - anger det färgnummer som används för att visa blocket.
+
+Anger det färgnummer som tilldelas varje knapp. Totalt 10 färger är tillgängliga för visning. De är numrerade
+
+1 till 10, 11 till 20, 21 till 30 osv.,
+
+så att samma färg visas för numren
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33... osv.
+
+Fixed Element Width - anger den användardefinierade elementbredden.
+
+Den här parametern kan användas för att tvinga fram enhetlig diskretisering på valda objekt. Var mycket försiktig när du anger värdet, eftersom ett litet värde lätt kan leda till en enorm problemstorlek.
+
+I allmänhet bör alternativet inte användas (rutan avmarkerad) och diskretiseringen bör överlåtas åt parametrarna _AL_ och _AG_. Dessa parametrar koncentrerar element endast där analysresultat efterfrågas, vilket optimerar användningen av element och minimerar problemstorleken. Se vidare
+
+#### CAD > Properties Control Parameters
+
+Parametern kan också användas för att undvika att skapa ytor med sidor som är större än värdet under skärningsanalysen. Ytor vars sidlängd överstiger värdet slås inte samman
+
+#### Analysis > Options > Collapse
+
+Under diskretiseringen delas alla ytor vars sidlängd överstiger värdet upp, så att inga ytor med större sidor än så uppstår.
+
+Ett exempel på hur parametern används finns i Tabular Mining Example
+
+Matl_Code LERD/MStep - anger den materialkod som sätts in i blocket vid LERD/LSS-beräkningen.
+
+Den första rutan gäller materialkoden.
+
+Den andra rutan anger vilket brytningssteg beräkningen ska göras för. Om rutan lämnas tom görs LERD-beräkningen för alla steg.
+
+#### Analysis > Options > LERD/LSS.
+
+- Mining Step n - anger den materialkod som används för det här blocket i brytningssteg n. I exemplet ovan finns blocket inte i steg 1, material nr 2 (malm) sätts in i det i steg 2, det bryts ut i steg 3 (materialkod 0 betyder utbrytning) och slutligen sätts material nr 5 (återfyllning) in i steg 4. När du använder ett positivt materialnummer placeras materialet i blocket med det angivna initiala spänningstillståndet och får sedan deformeras enligt de elastiska/plastiska egenskaper som du har angett för materialnumret. När du använder ett negativt materialnummer placeras materialet i blocket med det angivna initiala spänningstillståndet, men spänningstillståndet hålls vid dessa värden oavsett deformationer, vilket ger ett spänningsrandvillkor.
+
+Create Zone Blocks - om du bygger block med flera slingor kan du ange om gränsytor ska skapas mellan blocken, så att varje block kan behandlas som en separat brytningsenhet. Varje delområde tilldelas ett eget färgnummer, vilket gör det enkelt att dölja och visa dem med Hide Block Colours. Om du inte anger det här alternativet skapas ett enda stort block.
+
+![Figure from page 356](/images/page-356-img-1.png)
+
+Extrude into 3D - gör att du kan förskjuta en plan slinga för att extrudera blocket till en 3D-form. Åtgärden kan också utföras med Extrude/Offset Remaining.
+
+More Steps - gör det möjligt att ange ytterligare brytningssteg.
+
+Clear All Steps - rensar alla brytningssteg (1-1000).
+
+Undo - avmarkerar den senast angivna punkten och återgår till rutinen för blockbyggande
+
+#### CAD > Build > Undo Point
+
+Copy From… - gör att du kan välja ett annat block att kopiera objektegenskaperna från.
+
+Mesh - bygger blocket med ytor som delats upp i mindre delar med det angivna blocknätets avstånd.
+
+Build - slutför blockbyggandet och lägger in blocket i modelldatabasen.
+
+När du har slutfört åtgärden har du en sista chans att ångra den och ta bort blocket från modelldatabasen genom att välja
+
+#### CAD > Build > Undo Build
+
+Cancel avbryter blockbyggandet.
+
+Observera att det är möjligt att skapa block med volymen noll, till exempel genom att ange en förskjutningsvektor med längden noll. Det gör att användare vid behov kan konstruera enskilda FF-ytor. Det är tillåtet men rekommenderas inte, eftersom det kan leda till ej slutna volymer.
+
+FF-block kan när som helst plattas ihop till DD-plan genom att elementtypen ändras
+
+#### CAD > Edit > Entity Properties
+
+I så fall blir blockets bas (sidan som definieras av hörnen 1, 2, 3 och 4) DD-planet och blockets övriga sidor kasseras.
+
+Anmärkningar:
+
+Använd olika färgnummer för att representera logiska grupperingar av block (t.ex. för olika nivåer, sektioner eller logiska brytningsenheter som förberedelse, brytning osv.). Färgerna kan definieras av användaren
+
+#### Tools > Custom Colours
+
+Alla block med samma färgnummer kombineras automatiskt av Map3D till enskilda komplexa former.
+
+Eftersom det är enkelt att slå på och av visningen av specifika blockfärgsnummer
+
+#### View > Hide Block Colours
+
+är detta ett effektivt sätt att arbeta med komplexa modelldata.
+
+För en genomgång av aspekter på modellbyggnad, se:
+
+#### Model Building and Editing
+
+För handledningar om modellbyggnad, se:
+
+#### Model Building Tutorials
+
+Genom att trycka på mellanslagstangenten aktiveras automatiskt den senast använda byggfunktionen.
+
+## 5.5.1.3 DD Loop
+
+Bygger block av typen DD (Displacement Discontinuity, förskjutningsdiskontinuitet). Dessa används för tabulär brytning, tunna flötsar eller förkastningsplan. I alla versioner av Map3D kan dessa zoner plasticeras och bete sig icke-linjärt. Flera DD-element kan kombineras för att skapa komplexa förskjutna och böljande former.
+
+Några exempel som visar rutinen finns under Model Building Tutorials. Se särskilt
+
+- Videodemonstration av DDLoop-modellbyggnad med subparallella linjer
+
+- Videodemonstration av DDLoop-modellbyggnad med inre slingor
+
+- DDLoop Pillar Example
+
+- Tabular Mining Example
+
+#### DDLoop
+
+När rutinen startas uppmanas användaren att välja en serie slingor som definierar omkretsen på de önskade zonerna. Riktningen som varje slinga följs i spelar ingen roll. Start- och slutpunkten för varje slinga (t.ex. punkterna 1 och 11 eller 12 och 22) måste ligga på samma plats för att definiera slutna slingor.
+
+![Figure from page 357](/images/page-357-img-20.png)
+
+#### Snap > Trace
+
+Enskilda punkter kan väljas en i taget, eller alla punkter längs ett konstruktionslinjesegment kan väljas med fångstfunktionen CAD > Snap > Trace CLoop.
+
+#### Snap > Win
+
+Enskilda punkter kan väljas en i taget, eller alla punkter längs flera konstruktionslinjer kan väljas med fångstfunktionen CAD > Snap > Window.
+
+#### Close
+
+DDLoop-rutinen anses vara färdig när ett av följande två villkor är uppfyllt:
+
+- användaren väljer den sista slingpunkten (dvs. punkt 12,22) en tredje gång
+
+- CAD > Build > DDLoop
+
+![Figure from page 358](/images/page-358-img-7.png)
+
+Slingorna delas sedan upp i en serie tre- eller fyrsidiga DD-element. Dessa ytor delas senare i programmet upp ytterligare i randelement. Rutinen som gör uppdelningen söker efter hörn som ligger nära varandra, så användaren bör definiera slingan så att förbindelserna blir enkla. I exemplet ovan rekommenderas att punkterna 4 och 5 väljs eller genereras.
+
+Byggfunktionen Mesh (se nedan) kan användas för att bygga blocket med ytor som delats upp i mindre delar med det angivna blocknätets avstånd. Rutinen genererar inre punkter efter behov för att bibehålla välformade element.
+
+#### Guide Lines
+
+Flera inre zoner kan spåras samtidigt genom att definiera styrlinjer (visas i gult).
+
+![Figure from page 358](/images/page-358-img-12.png)
+
+De definieras helt enkelt som konstruktionslinjer. Ett exempel finns på [https://www.map3d.com/t.htm](https://www.map3d.com/t.htm). Styrlinjer måste gå över omkretsslingan från kant till kant. Flera styrlinjer som skär varandra kan definieras och definierar då flera zoner.
+
+![Figure from page 359](/images/page-359-img-1.png)
+
+#### Interior Zones
+
+Flera inre zoner (t.ex. pelare) kan definieras genom att spåra runt deras periferi enligt nedan. Riktningen som den inre zonen följs i spelar ingen roll. Så många inre zoner som önskas kan definieras på detta sätt.
+
+![Figure from page 359](/images/page-359-img-4.png)
+
+Alternativt kan dessa inre zoner enkelt konstrueras genom att spåra runt den yttre omkretsen ( CAD > Snap > Trace CLoop) och använda styrlinjer för att definiera de önskade inre formerna.
+
+![Figure from page 359](/images/page-359-img-6.png)
+
+Create Zone Blocks - om du bygger DD-plan med flera slingor kan du ange om gränsytor ska skapas mellan varje delområde, så att varje delområde kan behandlas som en separat grupp DD-plan. Varje delområde tilldelas ett eget färgnummer, vilket gör det enkelt att dölja och visa dem med Hide Block Colours. Om du inte anger det här alternativet skapas en enda stor grupp DD-plan.
+
+#### Extrusion using Offset
+
+När minst två punkter har angetts kan de återstående punkterna genereras genom att förskjuta dem med CAD > Build > Offset Remaining
+
+![Figure from page 360](/images/page-360-img-3.png)
+
+Observera också att DD-element kan extruderas till FF-zoner genom att helt enkelt ändra elementtypen från DD till FF.
+
+#### Miscellaneous
+
+Hörnens koordinater kan skrivas in från tangentbordet
+
+#### CAD > Build > Enter Point
+
+väljas genom frihandsritning, hämtas från andra objekt (andra block eller konstruktionslinjer) eller digitaliseras
+
+#### CAD > Digitizer Setup > Activate
+
+Ett stort antal ritverktyg finns tillgängliga som hjälp vid visuellt val av punkter i modellen
+
+#### CAD > Snap
+
+Hörn kan avmarkeras med
+
+#### CAD > Build > Undo Point
+
+Hörn kan väljas på nytt med
+
+#### CAD > Build > Redo Point
+
+
+
+När blockbyggandet är slutfört uppmanas användaren att ange blockets egenskaper. Här kan du ange olika parametrar, bland annat blockets färg och brytningssekvens.
+
+![Figure from page 361](/images/page-361-img-1.png)
+
+DDPlane Area - visar den sammanlagda arean för alla DD-plan som ingår i DDLoop.
+
+Block Name - anger ett beskrivande namn för blocket.
+
+Element Type - anger vilken typ av randelement som används för blocket.
+
+- Displacement Discontinuity - DD-element ska användas för tabulära brytningsutbrytningar, sprickor och förkastningsplan.
+
+- Fictitious Force - FF-element ska användas för tredimensionella objekt som utbrytningar, alternativa materialzoner, återfyllda brytningsrum osv.
+
+- Inaktiva element kan användas för att visa objekt som endast ska tas med för visualisering och inte användas i själva spänningsanalysen.
+
+Block Colour - anger det färgnummer som används för att visa blocket.
+
+Anger det färgnummer som tilldelas varje knapp. Totalt 10 färger är tillgängliga för visning. De är numrerade
+
+1 till 10, 11 till 20, 21 till 30 osv.,
+
+så att samma färg visas för numren
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33... osv.
+
+Fixed Element Width - anger den användardefinierade elementbredden.
+
+Den här parametern kan användas för att tvinga fram enhetlig diskretisering på valda objekt. Var mycket försiktig när du anger värdet, eftersom ett litet värde lätt kan leda till en enorm problemstorlek.
+
+I allmänhet bör alternativet inte användas (rutan avmarkerad) och diskretiseringen bör överlåtas åt parametrarna _AL_ och _AG_. Dessa parametrar koncentrerar element endast där analysresultat efterfrågas, vilket optimerar användningen av element och minimerar problemstorleken. Se vidare
+
+#### CAD > Properties Control Parameters
+
+Parametern kan också användas för att undvika att skapa ytor med sidor som är större än värdet under skärningsanalysen. Ytor vars sidlängd överstiger värdet slås inte samman
+
+#### Analysis > Options > Collapse
+
+Under diskretiseringen delas alla ytor vars sidlängd överstiger värdet upp, så att inga ytor med större sidor än så uppstår.
+
+Ett exempel på hur parametern används finns i Tabular Mining Example
+
+Matl_Code LERD/MStep - anger den materialkod som sätts in i blocket vid LERD/LSS-beräkningen.
+
+Den första rutan gäller materialkoden.
+
+Den andra rutan anger vilket brytningssteg beräkningen ska göras för. Om rutan lämnas tom görs LERD-beräkningen för alla steg.
+
+#### Analysis > Options > LERD/LSS.
+
+#### Analysis > Options > LERD/LSS
+
+DDPlane Thickness - anger tjockleken på materialet som sätts in i DD-elementet (dvs. förkastningslera, flötsbredd, brytningsbredd eller pelarhöjd).
+
+Normalförskjutningen (konvergensen) hos objektet när det är fyllt begränsas till denna tjocklek. Normalförskjutningen (konvergens) och skjuvförskjutningen (glidning) divideras också med tjockleken för att bestämma den töjning som uppstår i fyllnadsmaterialet
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes Equilibrated-Gouge in DD planes
+
+Mohr-Coulomb in DD planes
+
+Parametern ska anges i samma enheter som koordinatpositionerna (t.ex. meter eller fot).
+
+- Mining Step n - anger den materialkod som används för det här blocket i brytningssteg n. I exemplet ovan finns blocket inte i steg 1, material nr 2 (malm) sätts in i det i steg 2, det bryts ut i steg 3 (materialkod 0 betyder utbrytning) och slutligen sätts material nr 5 (återfyllning) in i steg 4. När du använder ett positivt materialnummer placeras materialet i blocket med det angivna initiala spänningstillståndet och får sedan deformeras enligt de elastiska/plastiska egenskaper som du har angett för materialnumret. När du använder ett negativt materialnummer placeras materialet i blocket med det angivna initiala spänningstillståndet, men spänningstillståndet hålls vid dessa värden oavsett deformationer, vilket ger ett spänningsrandvillkor.
+
+Extrude into FFs - gör att du kan extrudera ett DD-plan till ett FF-block. Du uppmanas ange extruderingsvektorn
+
+More Steps - gör det möjligt att ange ytterligare brytningssteg.
+
+Clear All Steps - rensar alla brytningssteg (1-1000).
+
+Undo - avmarkerar den senast angivna punkten och återgår till rutinen för blockbyggande
+
+#### CAD > Build > Undo Point
+
+Copy From… - gör att du kan välja ett annat block att kopiera objektegenskaperna från.
+
+Mesh - bygger blocket med ytor som delats upp i mindre delar med det angivna blocknätets avstånd. Rutinen genererar inre punkter efter behov för att bibehålla välformade element.
+
+Build - slutför blockbyggandet och lägger in blocket i modelldatabasen.
+
+När du har slutfört åtgärden har du en sista chans att ångra den och ta bort blocket från modelldatabasen genom att välja
+
+#### CAD > Build > Undo Build
+
+Cancel avbryter blockbyggandet.
+
+Observera att det är möjligt att skapa block med volymen noll, till exempel genom att ange en förskjutningsvektor med längden noll. Det gör att användare vid behov kan konstruera enskilda FF-ytor. Det är tillåtet men rekommenderas inte, eftersom det kan leda till ej slutna volymer.
+
+DD-block kan när som helst extruderas till 3D FF-block genom att elementtypen ändras
+
+#### CAD > Edit > Entity Properties
+
+![Figure from page 363](/images/page-363-img-19.png)
+
+I så fall definierar hörnen 1 till 8 blockets bas. Toppen och sidorna genereras automatiskt under extruderingen.
+
+Observera att det är möjligt att skapa block med volymen noll, till exempel genom att ange en förskjutningsvektor med längden noll. Det gör att användare vid behov kan konstruera enskilda FF-ytor. Det är tillåtet men rekommenderas inte, eftersom det kan leda till ej slutna volymer.
+
+Anmärkningar:
+
+Använd olika färgnummer för att representera logiska grupperingar av block (t.ex. för olika nivåer, sektioner eller logiska brytningsenheter som förberedelse, brytning osv.). Färgerna kan definieras av användaren
+
+#### Tools > Custom Colours
+
+Alla block med samma färgnummer kombineras automatiskt av Map3D till enskilda komplexa former.
+
+Eftersom det är enkelt att slå på och av visningen av specifika blockfärgsnummer
+
+#### View > Hide Block Colours
+
+är detta ett effektivt sätt att arbeta med komplexa modelldata.
+
+För en genomgång av aspekter på modellbyggnad, se:
+
+#### Model Building and Editing
+
+För handledningar om modellbyggnad, se:
+
+#### Model Building Tutorials
+
+Genom att trycka på mellanslagstangenten aktiveras automatiskt den senast använda byggfunktionen.
+
+## 5.5.1.4 Tunnel
+
+Bygger en tunnel (FF-block, Fictitious Force). Funktionen används för att konstruera en 3D-tunnel genom att extrudera ett tvärsnitt längs tunnelns bana. Tunnelytorna delas senare i programmet upp ytterligare i randelement.
+
+#### Tunnel
+
+Tunnelbyggandet sker i tre steg:
+
+- 1) Välj tunnelprofilen;
+
+- 2) Välj tunnelns referenspunkt;
+
+- 3) Välj tunnelns bana/layout.
+
+**Steg 1 - Tunnelprofil**
+
+![Figure from page 364](/images/page-364-img-19.png)
+
+När rutinen startas uppmanas användaren att välja en tunnelprofil:
+
+- den måste bilda en sluten slinga
+
+- den kan konstrueras i valfri orientering (x-y, y-z, x-z eller valfri användardefinierad orientering) `o` observera att om profilen konstrueras i x-y-planet används y-riktningen som uppåt `o` om profilen i stället konstrueras i y-z- eller x-z-planet används z-riktningen som uppåt
+
+- tänk på att tunnelprofilen extruderas bort från din synvinkel (som de röda pilarna nedan visar)
+
+- den kan väljas som en serie punkter på ett sätt som liknar hur konstruktionslinjer väljs CAD > Build > Construction Lines
+
+- alternativt kan en form som redan definierats med konstruktionslinjer väljas med till exempel CAD > Snap > Trace CLoop
+
+- alla fångst- och byggfunktioner kan användas under profilvalet, bland annat CAD > Build > Offset Remaining
+
+Här visas en tunnelprofil i grönt. De röda pilarna visar i vilken riktning tunneln extruderas under steg 3 - tunnelns bana/layout.
+
+![Figure from page 365](/images/page-365-img-5.png)
+
+Map3D identifierar en färdig tunnelprofil när slingan är sluten. Du leds sedan till steg 2 - tunnelns referenspunkt.
+
+**Steg 2 - Tunnelns referenspunkt**
+
+![Figure from page 365](/images/page-365-img-8.png)
+
+Tunnelns referenspunkt är den plats på tunnelprofilen som används för att placera profilen på tunnelns bana/layout.
+
+Nedan har det nedre högra hörnet valts som referenspunkt.
+
+![Figure from page 366](/images/page-366-img-1.png)
+
+När referenspunkten har valts leds du till steg 3 - tunnelns bana/layout.
+
+Observera att om fel referenspunkt har valts ångrar du valet med antingen CAD > Build > Undo Build eller genom att trycka på Esc.
+
+**Steg 3 - Tunnelns bana/layout**
+
+![Figure from page 366](/images/page-366-img-5.png)
+
+Tunnelns bana/layout kan nu väljas:
+
+- den profil som valdes ovan extruderas längs banan/layouten
+
+- banan/layouten kan väljas på ett sätt som liknar hur konstruktionslinjer väljs CAD > Build > Construction Lines
+
+- alternativt kan banan/layouten väljas längs en uppsättning befintliga konstruktionslinjer
+
+- slutna tunnelslingor är tillåtna
+
+- lutande tunnelbanor är tillåtna
+
+- alla fångst- och byggfunktioner kan användas under profilvalet, bland annat CAD > Build > Offset Remaining
+
+![Figure from page 367](/images/page-367-img-1.png)
+
+![Figure from page 368](/images/page-368-img-1.png)
+
+Ovan till vänster har de två första punkterna på banan valts i horisontalplanet (stigande eller fallande mindre än 45°), och därför extruderas tunneln som en horisontell ort med tvärsnittet orienterat vertikalt enligt bilden. Till höger har de två första punkterna på banan valts i vertikalplanet (stigande eller fallande mer än 45°), och därför extruderas tunneln som ett vertikalt schakt med tvärsnittet orienterat nästan horisontellt enligt bilden.
+
+Tunnelns bana/layout anses vara färdig när ett av följande två villkor är uppfyllt:
+
+- användaren väljer den sista punkten en andra gång
+
+- CAD > Build > Tunnel
+
+Efter slutförandet byggs tunneln enligt nedan.
+
+![Figure from page 369](/images/page-369-img-1.png)
+
+![Figure from page 370](/images/page-370-img-2.png)
+
+#### Miscellaneous
+
+Hörnens koordinater kan skrivas in från tangentbordet
+
+#### CAD > Build > Enter Point
+
+väljas genom frihandsritning, hämtas från andra objekt (andra block eller konstruktionslinjer) eller digitaliseras
+
+CAD > Digitizer Setup > Activate
+
+Ett stort antal ritverktyg finns tillgängliga som hjälp vid visuellt val av punkter i modellen
+
+CAD > Snap
+
+Hörn kan avmarkeras med
+
+#### CAD > Build > Undo Point
+
+Hörn kan väljas på nytt med
+
+CAD > Build > Redo Point
+
+När blockbyggandet är slutfört uppmanas användaren att ange blockets egenskaper. Här kan du ange olika parametrar, bland annat blockets färg och brytningssekvens.
+
+![Figure from page 371](/images/page-371-img-2.png)
+
+Block Volume - visar blockets volym.
+
+Block Name - anger ett beskrivande namn för blocket.
+
+Element Type - anger vilken typ av randelement som används för blocket.
+
+- Fictitious Force - FF-element ska användas för tredimensionella objekt som utbrytningar, alternativa materialzoner, återfyllda brytningsrum osv.
+
+- Inaktiva element kan användas för att visa objekt som endast ska tas med för visualisering och inte användas i själva spänningsanalysen.
+
+Block Colour - anger det färgnummer som används för att visa blocket.
+
+Anger det färgnummer som tilldelas varje knapp. Totalt 10 färger är tillgängliga för visning. De är numrerade
+
+1 till 10, 11 till 20, 21 till 30 osv.,
+
+så att samma färg visas för numren
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33... osv.
+
+Fixed Element Width - anger den användardefinierade elementbredden.
+
+Den här parametern kan användas för att tvinga fram enhetlig diskretisering på valda objekt. Var mycket försiktig när du anger värdet, eftersom ett litet värde lätt kan leda till en enorm problemstorlek.
+
+I allmänhet bör alternativet inte användas (rutan avmarkerad) och diskretiseringen bör överlåtas åt parametrarna _AL_ och _AG_. Dessa parametrar koncentrerar element endast där analysresultat efterfrågas, vilket optimerar användningen av element och minimerar problemstorleken. Se vidare
+
+#### CAD > Properties Control Parameters
+
+Parametern kan också användas för att undvika att skapa ytor med sidor som är större än värdet under skärningsanalysen. Ytor vars sidlängd överstiger värdet slås inte samman
+
+#### Analysis > Options > Collapse
+
+Under diskretiseringen delas alla ytor vars sidlängd överstiger värdet upp, så att inga ytor med större sidor än så uppstår.
+
+Ett exempel på hur parametern används finns i Tabular Mining Example
+
+Matl_Code LERD/MStep - anger den materialkod som sätts in i blocket vid LERD/LSS-beräkningen.
+
+Den första rutan gäller materialkoden.
+
+Den andra rutan anger vilket brytningssteg beräkningen ska göras för. Om rutan lämnas tom görs LERD-beräkningen för alla steg.
+
+#### Analysis > Options > LERD/LSS.
+
+- Mining Step n - anger den materialkod som används för det här blocket i brytningssteg n. I exemplet ovan finns blocket inte i steg 1, material nr 2 (malm) sätts in i det i steg 2, det bryts ut i steg 3 (materialkod 0 betyder utbrytning) och slutligen sätts material nr 5 (återfyllning) in i steg 4. När du använder ett positivt materialnummer placeras materialet i blocket med det angivna initiala spänningstillståndet och får sedan deformeras enligt de elastiska/plastiska egenskaper som du har angett för materialnumret. När du använder ett negativt materialnummer placeras materialet i blocket med det angivna initiala spänningstillståndet, men spänningstillståndet hålls vid dessa värden oavsett deformationer, vilket ger ett spänningsrandvillkor.
+
+Generate Separate Loop Blocks - Du kan ange om gränsytor ska skapas mellan varje block, så att varje block kan behandlas som en separat brytningsenhet (som visas nedan). Om du inte anger det här alternativet skapas ett enda stort block.
+
+![Figure from page 373](/images/page-373-img-1.png)
+
+More Steps - gör det möjligt att ange ytterligare brytningssteg.
+
+Clear All Steps - rensar alla brytningssteg (1-100).
+
+Undo - avmarkerar den senast angivna punkten och återgår till rutinen för tunnelbyggande
+
+#### CAD > Build > Undo Point
+
+Copy From… - gör att du kan välja ett annat block att kopiera objektegenskaperna från.
+
+Mesh - bygger blocket med ytor som delats upp i mindre delar med det angivna blocknätets avstånd.
+
+Build - slutför blockbyggandet och lägger in blocket i modelldatabasen.
+
+När du har slutfört åtgärden har du en sista chans att ångra den och ta bort blocket från modelldatabasen genom att välja
+
+#### CAD > Build > Undo Build
+
+Cancel avbryter blockbyggandet.
+
+Anmärkningar:
+
+Använd olika färgnummer för att representera logiska grupperingar av block (t.ex. för olika nivåer, sektioner eller logiska brytningsenheter som förberedelse, brytning osv.). Färgerna kan definieras av användaren
+
+#### Tools > Custom Colours
+
+Alla block med samma färgnummer kombineras automatiskt av Map3D till enskilda komplexa former.
+
+Eftersom det är enkelt att slå på och av visningen av specifika blockfärgsnummer
+
+#### View > Hide Block Colours
+
+är detta ett effektivt sätt att arbeta med komplexa modelldata.
+
+För en genomgång av aspekter på modellbyggnad, se:
+
+#### Model Building and Editing
+
+För handledningar om modellbyggnad, se:
+
+Model Building Tutorials
+
+Genom att trycka på mellanslagstangenten aktiveras automatiskt den senast använda byggfunktionen.
+
+## 5.5.1.5 Grid Plane
+
+Bygger ett rutnätsplan. Analysresultat (spänningar, töjningar och förskjutningar) beräknas på dessa rutnätsplan. Varje rutnätsplan delas senare i programmet upp ytterligare.
+
+Funktionen använder samma konstruktionsfunktioner som CAD > Build > DDLoop
+
+CAD > Build > Grid Line.
+
+Observera att linjerutnät kan skapas med
+
+![Figure from page 374](/images/page-374-img-18.png)
+
+När rutinen startas uppmanas användaren att välja en sluten slinga av hörn som definierar rutnätsplanets omkrets. Rutnätsplanet anses vara färdigt när antingen den sista hörnpunkten väljs på samma plats som den första eller användaren väljer verktygsfältsknappen build GPlane
+
+CAD > Build > Grid Plane
+
+**Snap > Trace**
+
+Enskilda punkter kan väljas en i taget, eller alla punkter längs ett konstruktionslinjesegment kan väljas med fångstfunktionen CAD > Snap > Trace CLoop.
+
+#### Snap > Win
+
+Enskilda punkter kan väljas en i taget, eller alla punkter längs flera konstruktionslinjer kan
+
+väljas med fångstfunktionen CAD > Snap > Window.
+
+![Figure from page 375](/images/page-375-img-3.png)
+
+När minst två punkter har angetts kan de återstående punkterna genereras genom förskjutning
+
+#### CAD > Build > Offset Remaining
+
+Hörnens koordinater kan skrivas in från tangentbordet
+
+#### CAD > Build > Enter Point
+
+väljas genom frihandsritning, hämtas från andra objekt (andra block eller konstruktionslinjer) eller digitaliseras
+
+#### CAD > Digitizer Setup > Activate
+
+Ett stort antal ritverktyg finns tillgängliga som hjälp vid visuellt val av punkter i modellen
+
+#### CAD > Snap
+
+Hörn kan avmarkeras med
+
+#### CAD > Build > Undo Point
+
+Hörn kan väljas på nytt med
+
+#### CAD > Build > Redo Point
+
+När rutnätsplanet är konstruerat uppmanas användaren att ange egenskaperna. Här kan du ange ett namn för rutnätsplanet.
+
+![Figure from page 375](/images/page-375-img-23.png)
+
+Name - anger ett beskrivande namn för rutnätet.
+
+Grid Type - anger om rutnätet ska vara aktivt (används i spänningsanalysen) eller inaktivt (används inte i spänningsanalysen).
+
+Fixed Grid Spacing - anger det användardefinierade rutnätsavståndet.
+
+Den här parametern kan användas för att tvinga fram enhetlig diskretisering på valda rutnät. Var mycket försiktig när du anger värdet, eftersom ett litet värde lätt kan leda till en enorm problemstorlek.
+
+I allmänhet bör alternativet inte användas (rutan avmarkerad) och diskretiseringen bör överlåtas åt parametern _AG_. Den här parametern koncentrerar element endast där analysresultat efterfrågas, vilket optimerar användningen av element och minimerar problemstorleken.
+
+#### CAD > Properties Control Parameters
+
+Create Zone Blocks - om du bygger rutnätsplan med flera slingor kan du ange om gränsytor ska skapas mellan varje delområde, så att varje delområde kan behandlas som en separat grupp GPlane. Varje delområde tilldelas ett eget färgnummer, vilket gör det enkelt att dölja och visa dem med Hide Grid Colours. Om du inte anger det här alternativet skapas en enda stor grupp GPlane.
+
+Undo - avmarkerar den senast angivna punkten och återgår till rutinen för rutnätsbyggande
+
+#### CAD > Build > Undo Point
+
+Build - slutför rutnätsbyggandet och lägger in rutnätet i modelldatabasen.
+
+När du har slutfört åtgärden har du en sista chans att ångra den och ta bort rutnätet från modelldatabasen genom att välja
+
+#### CAD > Build > Undo Build
+
+Cancel - avbryter rutnätsbyggandet.
+
+Exempel på hur fältpunktsrutnätsplan används finns under:
+
+#### Model Building Tutorials
+
+Genom att trycka på mellanslagstangenten aktiveras automatiskt den senast använda byggfunktionen.
+
+## 5.5.1.6 Grid Line
+
+Bygger en rutnätslinje. Analysresultat (spänningar, töjningar och förskjutningar) beräknas på dessa rutnätslinjer. Varje rutnätslinje delas senare i programmet upp ytterligare.
+
+#### CAD > Build > Construction Lines
+
+
+Funktionen använder samma konstruktionsfunktioner som
+
+#### CAD > Build > Grid Plane.
+
+Observera att rutnätsplan kan skapas med
+
+**2**
+
+**1**
+
+När rutinen startas uppmanas användaren att välja flera hörn som definierar punkter längs rutnätslinjen.
+
+Rutnätslinjen anses vara färdig när antingen den sista hörnpunkten väljs två gånger eller användaren väljer
+
+CAD > Build > Grid Line
+
+![Figure from page 377](/images/page-377-img-2.png)
+
+När den första punkten har angetts kan den återstående punkten genereras genom förskjutning
+
+#### CAD > Build > Offset Remaining
+
+Hörnens koordinater kan skrivas in från tangentbordet
+
+#### CAD > Build > Enter Point
+
+väljas genom frihandsritning, hämtas från andra objekt (andra block eller konstruktionslinjer) eller digitaliseras
+
+#### CAD > Digitizer Setup > Activate
+
+Ett stort antal ritverktyg finns tillgängliga som hjälp vid visuellt val av punkter i modellen
+
+#### CAD > Snap
+
+Hörn kan avmarkeras med
+
+#### CAD > Build > Undo Point
+
+Hörn kan väljas på nytt med
+
+#### CAD > Build > Redo Point
+
+När rutnätslinjen är konstruerad uppmanas användaren att ange egenskaperna. Här kan du ange ett namn för rutnätslinjen.
+
+![Figure from page 377](/images/page-377-img-22.png)
+
+Name - anger ett beskrivande namn för rutnätet.
+
+Grid Type - anger om rutnätet ska vara aktivt (används i spänningsanalysen) eller inaktivt (används inte i spänningsanalysen).
+
+Fixed Grid Spacing - anger det användardefinierade rutnätsavståndet.
+
+Den här parametern kan användas för att tvinga fram enhetlig diskretisering på valda rutnät. Var mycket försiktig när du anger värdet, eftersom ett litet värde lätt kan leda till en enorm problemstorlek.
+
+I allmänhet bör alternativet inte användas (rutan avmarkerad) och diskretiseringen bör överlåtas åt parametern _AG_. Den här parametern koncentrerar element endast där analysresultat efterfrågas, vilket optimerar användningen av element och minimerar problemstorleken.
+
+#### CAD > Properties Control Parameters
+
+Undo - avmarkerar den senast angivna punkten och återgår till rutinen för rutnätsbyggande
+
+#### CAD > Build > Undo Point
+
+Build - slutför rutnätsbyggandet och lägger in rutnätet i modelldatabasen.
+
+När du har slutfört åtgärden har du en sista chans att ångra den och ta bort rutnätet från modelldatabasen genom att välja
+
+#### CAD > Build > Undo Build
+
+Cancel - avbryter rutnätsbyggandet.
+
+Exempel på hur fältpunktsrutnätsplan används finns under:
+
+#### Model Building Tutorials
+
+Genom att trycka på mellanslagstangenten aktiveras automatiskt den senast använda byggfunktionen.
+
+## 5.5.1.7 Construction Lines
+
+Bygger konstruktionslinjer. De är avsedda att representera brytningskonturer och används som hjälp vid modellbyggandet. Konstruktionslinjer digitaliseras vanligtvis från ritningar eller importeras från andra CAD-paket.
+
+![Figure from page 378](/images/page-378-img-15.png)
+
+När rutinen startas uppmanas användaren att välja en serie hörn som definierar omkretsen på den önskade zonen. Konstruktionslinjen anses vara färdig när antingen det första hörnet upprepas eller användaren väljer
+
+CAD > Build > Construction Lines
+
+![Figure from page 378](/images/page-378-img-19.png)
+
+När minst två punkter har angetts kan de återstående punkterna genereras genom förskjutning
+
+#### CAD > Build > Offset Remaining
+
+Hörnens koordinater kan skrivas in från tangentbordet
+
+#### CAD > Build > Enter Point
+
+väljas genom frihandsritning, hämtas från andra objekt (andra block eller konstruktionslinjer) eller digitaliseras
+
+#### CAD > Digitizer Setup > Activate
+
+Ett stort antal ritverktyg finns tillgängliga som hjälp vid visuellt val av punkter i modellen
+
+#### CAD > Snap
+
+Hörn kan avmarkeras med
+
+#### CAD > Build > Undo Point
+
+Hörn kan väljas på nytt med
+
+#### CAD > Build > Redo Point
+
+När blockbyggandet är slutfört uppmanas användaren att ange egenskaperna. Här kan du ange konstruktionslinjens färg.
+
+![Figure from page 379](/images/page-379-img-17.png)
+
+Colour - anger det färgnummer som används för att visa konstruktionslinjen. Totalt 10 färger är tillgängliga för visning. De är numrerade
+
+1 till 10, 11 till 20, 21 till 30 osv.,
+
+så att samma färg visas för numren
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33... osv.
+
+Undo - avmarkerar den senast angivna punkten och återgår till rutinen för byggande av konstruktionslinjer.
+
+#### CAD > Build > Undo Point
+
+Build - slutför rutnätsbyggandet och lägger in blocket i modelldatabasen.
+
+När du har slutfört åtgärden har du en sista chans att ångra den och ta bort rutnätet från modelldatabasen genom att välja
+
+#### CAD > Build > Undo Build
+
+Cancel - avbryter linjebyggandet.
+
+Anmärkningar
+
+Använd olika färgnummer för att representera logiska grupperingar av konstruktionslinjer (t.ex. för olika nivåer, sektioner eller logiska brytningsenheter som förberedelse, brytning osv.). Färgerna kan definieras av användaren
+
+#### Tools > Custom Colours
+
+Eftersom det är enkelt att slå på och av visningen av specifika färgnummer för konstruktionslinjer
+
+#### View > Hide Block Colours
+
+är detta ett effektivt sätt att arbeta med komplexa data för konstruktionslinjer.
+
+Exempel på hur konstruktionslinjer används vid modellbyggande finns under:
+
+#### Model Building Tutorials
+
+Genom att trycka på mellanslagstangenten aktiveras automatiskt den senast använda byggfunktionen.
+
+## 5.5.1.8 Enter Point
+
+Hörnens koordinater kan skrivas in från tangentbordet under konstruktionen av följande objekt:
+
+#### CAD > Build > Block
+
+CAD > Build > FF Loop
+
+CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+#### CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+![Figure from page 380](/images/page-380-img-26.png)
+
+X, Y and Z – coordinate anger punktens koordinater.
+
+Pick - aktiverar markörens hårkors så att punkten kan väljas interaktivt från modellen.
+
+För att underlätta visuellt val av punkter i modellen finns alla fångstfunktioner tillgängliga.
+
+#### CAD > Snap
+
+När punkten har valts visas dess koordinater i dialogrutan.
+
+## 5.5.1.9 Extrude/Offset Remaining
+
+Extruderar ett delvis konstruerat objekt som hjälp för att generera de återstående punkterna under konstruktionen av följande objekt:
+
+#### CAD > Build > Block
+
+CAD > Build > FF Loop
+
+CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+![Figure from page 83](/images/page-83-img-1.png)
+
+X, Y and Z – offset anger förskjutningsvektorns komponenter. Alla markerade objekt flyttas med detta belopp.
+
+Pick - aktiverar markörens hårkors så att förskjutningsvektorn kan väljas interaktivt från modellen. Du måste välja två punkter för att definiera vektorn.
+
+Length, Plunge and Direction - anger förskjutningsvektorns komponenter (längd, stupning och riktning). Alla markerade objekt flyttas med detta belopp.
+
+Norm - aktiverar markören så att en yta kan väljas interaktivt som förskjutningsvektorn ska vara normal mot. Du måste välja två punkter för att definiera vektorn. När ytan har valts visas förskjutningsvektorns komponenter i dialogrutan.
+
+För att underlätta visuellt val av punkter i modellen finns alla fångstfunktioner tillgängliga.
+
+#### CAD > Snap
+
+När vektorn har valts visas dess komponenter i dialogrutan.
+
+![Figure from page 382](/images/page-382-img-8.png)
+
+Om du till exempel har konstruerat basen på ett 3D-block (punkterna 1, 2, 3 och 4) och vill generera de återstående punkterna (5, 6, 7 och 8) en meter ovanför basen anger du helt enkelt förskjutningsvektorn som (0,0,1).
+
+![Figure from page 382](/images/page-382-img-10.png)
+
+Observera att det är möjligt att skapa block med volymen noll, till exempel genom att ange en förskjutningsvektor med längden noll. Det gör att användare vid behov kan konstruera enskilda FF-ytor. Det är tillåtet men rekommenderas inte, eftersom det kan leda till ej slutna volymer.
+
+## 5.5.1.10 Undo Point
+
+Under blockbyggandet väljs punkter i följd. Det gör att punkter kan avmarkeras under konstruktionen av följande objekt:
+
+CAD > Build > Block
+
+CAD > Build > FF Loop
+
+CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 116](/images/page-116-img-10.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+Avmarkerade punkter kan väljas på nytt med
+
+#### CAD > Build > Redo Point
+
+När du har slutfört blockbyggandet kan du ångra det och ta bort blocket från modelldatabasen genom att välja (10 nivåer av ångra/gör om stöds)
+
+#### CAD > Build > Undo Build
+
+Du kan sedan göra om blockbyggandet. Det gör att du kan upprepa valfri provkörning av nätuppdelning.
+
+CAD > Build > Undo Redo
+
+## 5.5.1.11 Redo Point
+
+Under blockbyggandet väljs punkter i följd. Det gör att avmarkerade punkter kan väljas på nytt under konstruktionen av följande objekt:
+
+#### CAD > Build > Block
+
+#### CAD > Build > FF Loop
+
+#### CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 116](/images/page-116-img-10.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+CAD > Build > Construction Lines
+
+Punkter kan avmarkeras med
+
+#### CAD > Build > Undo Point
+
+När du har slutfört blockbyggandet kan du ångra det och ta bort blocket från modelldatabasen genom att välja (10 nivåer av ångra/gör om stöds)
+
+#### CAD > Build > Undo Build
+
+Du kan sedan göra om blockbyggandet. Det gör att du kan upprepa valfri provkörning av nätuppdelning.
+
+CAD > Build > Undo Redo
+
+## 5.5.1.12 Undo Build
+
+Under blockbyggandet väljs punkter i följd. Det gör att punkter kan avmarkeras under konstruktionen av följande objekt:
+
+CAD > Build > Block
+
+CAD > Build > FF Loop
+
+#### CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+Avmarkerade punkter kan väljas på nytt med
+
+#### CAD > Build > Redo Point
+
+När du har slutfört blockbyggandet kan du ångra det och ta bort blocket från modelldatabasen genom att välja (10 nivåer av ångra/gör om stöds)
+
+#### CAD > Build > Undo Build
+
+Du kan sedan göra om blockbyggandet. Det gör att du kan upprepa valfri provkörning av nätuppdelning.
+
+#### CAD > Build > Undo Redo
+
+## 5.5.1.13 Redo Build
+
+Under blockbyggandet väljs punkter i följd. Det gör att avmarkerade punkter kan väljas på nytt under konstruktionen av följande objekt:
+
+#### CAD > Build > Block
+
+CAD > Build > FF Loop
+
+CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+Punkter kan avmarkeras med
+
+CAD > Build > Undo Point
+
+När du har slutfört blockbyggandet kan du ångra det och ta bort blocket från modelldatabasen genom att välja (10 nivåer av ångra/gör om stöds)
+
+#### CAD > Build > Undo Build
+
+Du kan sedan göra om blockbyggandet. Det gör att du kan upprepa valfri provkörning av nätuppdelning.
+
+CAD > Build > Undo Redo

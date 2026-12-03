@@ -1,0 +1,125 @@
+---
+title: "Contour Plane Options"
+---
+
+Möjliggör inställning av det plan som används för att rita isolinjer för visualiseringspunktdata (se Visualisering).
+
+![Figure from page 469](/images/page-469-img-3.png)
+
+**X-centre** – x-koordinatvärdet för isolinjeplanets centrum.
+
+**Y-centre** – y-koordinatvärdet för isolinjeplanets centrum. **Z-centre** – z-koordinatvärdet för isolinjeplanets centrum. **Dip of plane** – isolinjeplanets stupning.
+
+**Dip direction** – isolinjeplanets stupningsriktning.
+
+**Dip of normal** – stupningen för normalen till isolinjeplanet (detta värde ligger 90° från planets stupning).
+
+**Pick Normal** - aktiverar markören så att du interaktivt kan välja en yta. Isolinjeplanets centrum, stupning och stupningsriktning ställs in parallellt med den valda ytan.
+
+**Copy from Grid#** – kopierar läges- och orienteringsparametrarna från ett rutnätsplan i modellen. **Linear regression** – hittar det plan som bäst passar de seismiska data genom att minimera det vinkelräta
+
+avståndet från alla punkter till planet.
+
+**Make Grid** – skapar ett rutnätsplan i modellen utifrån isolinjeplanet.
+
+**Make Map3Di file** – genererar en datafil från de data som ritats som isolinjer, för användning som seismisk last i en **Map3Di**-analys (se mer nedan).
+
+#### Contour Plane Options:
+
+**Num in voxel** – antalet punkter inom varje voxel ritas som isolinjer. **Sum in voxel** – summan av plottekvationens värden för alla punkter som ligger i voxeln ritas som isolinjer.
+
+**Sum/Num in voxel** – kvoten mellan de två värdena ritas som isolinjer.
+
+![Figure from page 470](/images/page-470-img-3.png)
+
+![Figure from page 470](/images/page-470-img-4.png)
+
+- **Grid spacing** – det rutnätsavstånd som används för att rita isolinjer för de seismiska data. Eftersom voxeln är centrerad vid varje rutnätshörn styr denna parameter voxlarnas täthet. Observera att om rutnätsavståndet är mindre än voxelbredden överlappar intilliggande voxlar varandra.
+
+**Voxel width** – voxelbredden mäts parallellt med rutnätsplanets kanter.
+
+**Voxel height** – voxelhöjden mäts vinkelrätt mot rutnätsplanet. Detta gör det möjligt för användaren att
+
+begränsa det avstånd från rutnätsplanet inom vilket data tas med i isolinjeritningen.
+
+**Outlines** – ritar de faktiska voxelkonturerna.
+
+- **Persist** – när alternativet är markerat ritas punkterna om varje gång modellen vrids, förflyttas eller zoomas. Eftersom detta kan ta lång tid för stora modeller är alternativet inte alltid önskvärt.
+
+**Translucent** - ritar punkterna som genomskinliga sfärer.
+
+**Zero Contour** - när alternativet inte är markerat ritas inte isolinjer under det lägsta isolinjeintervallet. Det
+
+är användbart för att visa isolinjer där endast den övre delen av intervallet är intressant. **Range** – anger minimum, maximum och intervall för radieskalning och isolinjeritning.
+
+- Plot ritar om plotten. Den här knappen kan placeras antingen i verktygsfältet View (Tools >
+
+- View Toolbar Configure) eller i verktygsfältet Contour (Tools > Contour Toolbar Configure).
+
+#### Linear Regression:
+
+Den linjära regressionen genomförs genom att hitta det plan som har det minsta **_rms_**-värdet (kvadratiskt medelvärde, eller medelavståndet från alla punkter till det anpassade planet).
+
+Standardteorin om korrelationskoefficienten är inte lämplig som mått på anpassningens kvalitet i det här fallet. Det beror på att vi inte är intresserade av "måttet på graden av samband mellan variabler" utan snarare vill ha ett mått på hur väl det anpassade planet representerar våra data. Observera att om alla data ligger i ett enda horisontellt plan har vi en perfekt planpassning. Per definition är korrelationen dock noll
+
+(och korrelationskoefficienten är därmed noll) eftersom z-värdet inte beror på x- eller y-värdena. Det är inte vad vi vill ha.
+
+Här definieras en parameter som liknar en variationskoefficient (ett mått på variabiliteten dividerat med storleken). **_Cv_** definieras helt enkelt som värdet **_rms_** (medelavståndet från alla punkter till det anpassade planet) dividerat med medelavståndet från alla punkter till tyngdpunkten. Detta mäter hur väl planet representerar data. Kvoten uttrycks vanligen i procent. Med denna definition ger slumpmässiga data **Cv** =100 % (100 % variabilitet). En perfekt anpassning ger **_Cv_** =0 (0 % variabilitet). Observera att **_Cv_** kan överstiga 100 %. Du kan se parametern som kvoten mellan variabiliteten kring planet och datamängdens fysiska bredd.
+
+Detta liknar mycket den formella definitionen av variationskoefficient, som är standardavvikelsen dividerad med medelvärdet. De flesta geologiska material har egenskaper med **_Cv_** i storleksordningen 20 till 30 %. **_Cv_** kan omvandlas till en motsvarande korrelationskoefficient med
+
+**_r_ = (1-** **_Cv_ ²)**<sup>**½**</sup>
+
+men detta är egentligen inte rätt parameter att använda, och det finns definitionsproblem när **_Cv_** överstiger 1.
+
+Både **rms** och **_Cv_** visas för det aktuella planet varje gång data plottas.
+
+#### Make Map3Di file:
+
+För att skapa en Map3Di-lastfil måste man bestämma fördelningen av skjuvförskjutning (ride) som seismiciteten anger. Detta kräver flera antaganden (se A. McGarr, "Some Applications of Seismic Source Mechanism Studies to Assessing Underground Hazard", Proc. 1st International Symposium on Rockbursts and Seismicity in Mines, SAIMM, Johannesburg, 1984, s. 199-208, och Hoffman, G, R. Sewjee och G. van Aswegan, "First steps in the integration of numerical modelling and seismic monitoring", 5th International Symposium on Rockburst and Seismicity in Mines, SAIMM, Johannesburg, 2000, s. 397-404.) som sammanfattas här:
+
+1) Antagande av en glidningsmodell. Här kan vi antingen använda en elliptisk sprickmodell (Brune) eller en ojämnhetsmodell (asperity) med mjuka kanter på grund av krypning (Walsh, J.J. och J. Waterson, "Distribution of cumulative displacements and seismic slip on a single normal fault surface", J. Struct. Geol., V. 9, 1987, s. 1039-1046). I allmänhet används en cirkulär (penny-formad) form, om inte användaren har något sätt att definiera en annan form.
+
+2) Medelvärdet av glidningen kan bestämmas utifrån det seismiska momentet **_Mo_ =** m **_AD_**, där m är skjuvmodulen, **_A_** är källytan (bestämd utifrån källradien) och **_D_** är medelglidningen över förkastningen. Det kan också bestämmas utifrån "Seismic Strain Drop".
+
+3) Glidytans radie kan uppskattas utifrån Brune-radien, där b är skjuvvågshastigheten och **_fo_** är hörnfrekvensen. För en ojämnhetsmodell (asperity) är radien **_a_ = 2.34** b **/(2** p **_fo_ )** , där b bestäms utifrån radien för "Apparent Volume", vilket sannolikt är lämpligare.
+
+4) Glidningens orientering kan bestämmas utifrån det seismiska momenttensorn om den finns tillgänglig, eller utifrån spänningstillståndet från modelleringen.
+
+Utifrån dessa fyra punkter kan du bestämma den glidningsprofil som den seismiska händelsen anger.
+
+För en elliptisk profil ges fördelningen av skjuvförskjutning (ride) av
+
+**1.50** **_D_ (1-** **_r_ ²/** **_a_ ²)**<sup>**½**</sup>
+
+För en ojämnhetsprofil (asperity) ges fördelningen av skjuvförskjutning (ride) av
+
+#### 2.89 _D_ (1- _r_ / _a_ )(1+2 _r_ / _a_ -3 _r_ ²/ _a_ ²)<sup>½</sup>
+
+En seismisk lastfil kan skapas för Map3Di på följande sätt:
+
+- 1) Skapa en seismisk datafil som en serie punkter:
+
+**x1 y1 z1 f1 f2 … x2 y2 z2 f1 f2 … x3 y3 z3 f1 f2 … ...**
+
+där **xi yi zi** anger koordinaterna för varje punkt,
+
+**f1** anger medelglidningen **_D_** och **f2** anger källradien **_a_** .
+
+- 2) Ange med visualiseringsrutinen plottekvationen för en elliptisk profil som
+
+   - **1.50*f1*sqrt(1-rip^2/f2^2)**
+
+För en ojämnhetsprofil (asperity) används
+
+#### 2.89*f1*(1-rip/f2)*sqrt(1+2*rip/f2-3*rip^2/f2^2)
+
+3) Välj önskat plan och rutnätsavstånd samt ställ in önskad voxelhöjd och voxelbredd. Voxelhöjden kan användas för att klippa bort händelser utanför planet. Det är viktigt att välja en voxelbredd som är lika med den största önskade händelseradien, så att skjuvförskjutningen (ride) fördelas över alla berörda voxlar.
+
+- 4) Ställ in Plotting Options till "Sum in Voxel" och välj Plot.
+
+- 5) Make Map3Di file.
+
+- 6) Visa Map3Di-filen med CAD > Properties > Map3Di Setup och visa parametern f2.
+
+Se **CAD > Properties > Map3Di** för information om dataformatet.

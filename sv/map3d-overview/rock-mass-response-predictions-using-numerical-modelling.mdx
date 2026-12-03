@@ -1,0 +1,157 @@
+---
+title: "Prediktion av bergmassans respons med numerisk modellering"
+---
+
+Det enkla målet med numerisk modellering är att förutsäga (med noggrannhet och tillförlitlighet) hur bergmassan kommer att reagera på brytning. Vi anger belastningsförhållandena och geometrin (den kan omfatta gångar, förkastningar, skiktning med mera), kräver jämvikt och kontinuitet, antar att elasticitet och/eller icke-linjäritet gäller och löser sedan ekvationerna för spänningar, töjningar, förskjutningar med mera i hela bergmassan.
+
+Genom att granska resultaten från spänningsanalysen kan vi till exempel identifiera platser som är överbelastade eller plasticerar. Vi kan avgöra vilka platser som behöver bergförstärkning och vilken typ av förstärkning som är lämplig, med mera.
+
+Det yttersta målet är att veta vilka problem som kan förväntas, och när och var de uppstår. Det gör att du kan jämföra alternativa gruvlayouter och brytningsföljder och utveckla strategier för att hantera problem när de uppstår. Det förhindrar oväntade produktionsavbrott. Det gör att du kan fastställa fasta dimensioneringsvärden för förstärkningsbehov, specifika pelarbredder, godtagbara brytningsrumshöjder med mera. Kort sagt ger det ett verktyg som hjälper dig att utforma din gruva. Numerisk modellering är relativt enkel, men det är en mycket större utmaning att tolka resultaten. Numerisk modellering för prediktion av bergmassans respons är ingen exakt vetenskap. Det kommer alltid att finnas egenskaper hos bergmassan som man inte har förutsett eller förstått.
+
+Följande citat av Starfield och Cundall (1988) antyder flera skäl till att det är så.
+
+_Bergmekaniska modeller hör till klassen "databegränsade problem": man vet sällan tillräckligt mycket om bergmassans egenskaper och beteende för att modellera den entydigt. Det följer att man inte kan använda modeller inom bergmekaniken på ett konventionellt sätt (till exempel som inom elektroteknik eller flygteknik), och att det finns ett behov av att anta en särskild och lämplig metodik för bergmekanisk modellering._
+
+![Figure from page 32](/images/page-32-img-4.png)
+
+Problemen är ofta illa ställda, vilket leder till svårigheter att tolka resultaten och den ständiga frågan om huruvida rätt problem har modellerats. Modellens utformning bör styras av de frågor som modellen ska besvara snarare än av detaljerna i det system som modelleras. Det bidrar till att förenkla och kontrollera modellen.
+
+En modell är en förenkling av verkligheten snarare än en imitation av den. Den är ett intellektuellt verktyg som måste utformas eller väljas för en specifik uppgift. Det grundläggande problemet är upplösningen. Man är orolig för att förenkla problemet för mycket.
+
+Det är meningslöst att någonsin förvänta sig att ha tillräckliga data för att modellera bergmassor på det konventionella sättet (till exempel som inom elektroteknik eller flygteknik). När man tar med fler och fler detaljer förlorar man den intellektuella kontrollen över modellen, så att den blir mindre effektiv i stället för mer effektiv.
+
+#### Vilket är det konventionella tillvägagångssättet för att tillämpa numerisk modellering vid gruvdimensionering?
+
+Inom de flesta andra ingenjörsdiscipliner (elektroteknik eller flygteknik) baseras numerisk modellering normalt på att förutsäga responsen utifrån laboratoriemätta materialegenskaper. Det fungerar i allmänhet bra om materialen, geometrin och belastningsförhållandena är väl kända.
+
+Den konventionella metoden för att tillämpa numerisk modellering vid gruvdimensionering bygger däremot på "Terzaghis observationsmetod för dimensionering".
+
+Inledningsvis (det vill säga före brytning) kan du genomföra parameterstudier. Du kan jämföra alternativa utformningar och identifiera viktiga faktorer som påverkar stabiliteten. Du kan finna att vissa orienteringar är gynnsammare än andra, eller att vissa brytningsföljder är bättre val än andra. Du kan göra en grov uppskattning av kostnadsnyttan av ökad produktion jämfört med ökade behov av underhåll och bergförstärkning.
+
+Att veta vilken typ av problem som kan förväntas och vilka platser som är särskilt känsliga är absolut användbar information, eftersom det gör att du kan utveckla strategier för att hantera problem om och när de uppstår. Men om du vill använda modellering för att fastställa fasta dimensioneringsvärden för förstärkningsbehov, specifika pelarbredder, godtagbara brytningsrumshöjder och faktiska kostnader måste du kunna lita på prediktionernas noggrannhet.
+
+Det vore till exempel meningslöst att, utifrån en modellprediktion, ange att en pelare ska vara 1,2 m bred om du inte hade någon aning om hur tillförlitlig prediktionen var. Du skulle aldrig låta personal gå under en brytkant utifrån modelleringsresultat som visade att kanten var säker, om du inte också var säker på att prediktionerna var tillförlitliga.
+
+Det är grundläggande att känna till en prediktions tillförlitlighet för att kunna bedöma risker och basera kostnadsnyttobeslut på den.
+
+Det är värt att stanna upp ett ögonblick och fundera över detta påstående. Jag kan inte komma på något exempel där prediktioner med okänd tillförlitlighet är av något värde. Du kan erkänna att tillförlitligheten i din prediktion är låg och att dina prediktioner kan ha ett fel på ±100 %, eller så kan du ha belägg för att tillförlitligheten i din prediktion är mycket hög och att den har ett fel på mindre än ±10 %. Alla som fattar beslut behöver känna till detta så att de kan väga in det i sina kostnadsnyttoöverväganden.
+
+Betrakta dessa två frågor:
+
+Om du hade bevisat att modellprediktionerna var 99 % tillförlitliga (±1 % fel), varför skulle du inte använda dem?
+
+Om du hade bevisat att modellprediktionerna var 1 % tillförlitliga (±99 % fel), varför skulle du använda dem?
+
+Kärnan i saken är tillförlitligheten! Vi måste veta hur tillförlitliga våra prediktioner är, annars har vi ingenting (Wiles 2006 och Wiles 2007).
+
+Hur får man då tillförlitliga konstruktioner? Lösningen på problemet är samma beprövade tillvägagångssätt för dimensionering som alla ingenjörer använder. Förfarandet för att fastställa tillförlitligheten kallas "Terzaghis observationsmetod för dimensionering" (Terzaghi och Peck, 1967):
+
+- Besluta om en första gruvlayout – parameterstudier.
+
+- Påbörja brytningen.
+
+- Övervaka bergmassans respons – normalt visuellt.
+
+- Omkonstruera utifrån det observerade beteendet – modellkalibrering.
+
+Denna process utgör modellkalibrering. Oavsett om vi använder modellering eller inte är detta i grunden det tillvägagångssätt vi alla använder för att dimensionera våra gruvor.
+
+![Figure from page 33](/images/page-33-img-15.png)
+
+_Dimensionering utifrån de mest ogynnsamma antagandena är oundvikligen oekonomisk, men inget annat förfarande ger konstruktören, före byggandet, försäkran om att den jordburna konstruktionen inte kommer att utveckla oförutsedda defekter. Om projektet tillåter ändringar av konstruktionen under byggtiden kan dock betydande besparingar göras genom att dimensionera utifrån de mest sannolika snarare än de mest ogynnsamma möjligheterna. Luckorna i den tillgängliga informationen fylls genom att dimensionera under byggtiden, och konstruktionen ändras i enlighet med resultaten. Denna dimensioneringsgrund kan kallas observationsmetoden._
+
+![Figure from page 34](/images/page-34-img-3.png)
+
+_För att kunna använda observationsmetoden i markbyggnad måste två krav vara uppfyllda. För det första måste de svaga zonernas förekomst och allmänna egenskaper framgå av resultaten från undersökningen av underjorden före byggandet. För det andra måste särskilda åtgärder vidtas för att inhämta kvantitativ information om dessa zoners oönskade egenskaper under byggtiden, innan det är för sent att ändra konstruktionen i enlighet med resultaten. Dessa krav kunde inte uppfyllas förrän växelverkan mellan jord och vatten var väl förstådd och tillräckliga observationsmetoder hade utvecklats. Beroende på projektets art erhålls de data som krävs för att tillämpa observationsmetoden genom mätning av portryck och grundvattennivåer, laster och spänningar, horisontella, vertikala och vinkelförskjutningar samt läckagemängd._
+
+Även om texten är daterad är idéerna sunda. Att tillämpa dessa idéer på prediktion av bergmassans respons med numerisk modellering leder till följande rekommendationer:
+
+1) Se till att du innan du börjar är helt klar över varför du bygger en modell och vilka frågor du försöker besvara. Formulera hypoteser om möjliga modelleringsresultat och de beslut som kommer att fattas till följd av dem. Om du inte kan fatta dessa beslut före modelleringen kan du sannolikt inte fatta dem efter den heller. Några exempel på hur detta kan gå till är följande:
+
+   - Pelarbredden väljs utifrån att högst 50 % av pelarens tvärsnitt plasticerar.
+
+   - Återfyllning måste vara klar innan 10 % utspädning förutsägs.
+
+   - Bergkonditionering krävs när icke-linjära deformationer överstiger 1 % töjning.
+
+   - Långsiktig instabilitet i berget uppstår när elastisk överbelastning överstiger 1,6 gånger hållfastheten.
+
+2) Använd modellen så tidigt som möjligt i ett projekt för att generera både data och förståelse. Modeller kan ofta användas för att hjälpa dig förstå vad som pågår.
+
+![Figure from page 35](/images/page-35-img-9.png)
+
+3) Leta efter problemets styrande mekanik. Försök identifiera viktiga mekanismer, deformationsmoder och sannolika brottmoder. Använd modellen för att genomföra "numeriska experiment" för att klargöra motstridiga uppfattningar om vad som pågår i fält. Några exempel på styrande mekanik är följande:
+
+- Tryckplasticering i hängväggspelaren som bildas mellan brytningsrum och hängväggsförkastning är orsaken till utspädningen.
+
+- Bristande omslutningstryck på hängväggen är orsaken till utspädningen.
+
+- För stor spännvidd är orsaken till utspädningen.
+
+4) Använd den enklaste möjliga modell som låter de viktiga mekanismerna uppstå (2D, 3D, elastisk, plastisk, förkastningar, vatten, värme, dynamik med mera). Genomför denna modell och kontrollera att den antingen stämmer med dina förväntningar, eller, om den inte gör det, identifiera svagheten (i modellen eller i dina förväntningar) och justera.
+
+- Även om tvådimensionell analys kan vara tillämplig tidigt i brytningen vid mycket låga uttagsgrader, och sent i brytningen vid mycket höga uttagsgrader, är tredimensionell analys vanligtvis nödvändig.
+
+- Glidning på en svag förkastning kan dominera spänningsomlagringen, vilket kräver simuleringar av förkastningsglidning.
+
+- Pelarplasticering kan ge upphov till betydande spänningsomlagring, vilket kräver icke-linjär analys.
+
+5) När du har lärt dig allt du kan av enkla modeller kan du vilja köra mer komplexa och detaljerade modeller för att förfina noggrannheten och undersöka de aspekter av geologin och bergmassans respons som försummades i de enkla modellerna.
+
+6) Ta fram enkla trender ur resultaten för användning vid dimensionering. Bedöm hur känsliga dessa trender är för olika parametrar som antagits i modellen. Statistik kan vara användbar här för att definiera prediktionernas tillförlitlighet. Några användbara trender som kan presenteras är:
+
+- Utspädningsvolym jämfört med spännvidd.
+
+![Figure from page 36](/images/page-36-img-13.png)
+
+- Andel intakt pelare jämfört med pelarbredd (%).
+
+![Figure from page 36](/images/page-36-img-15.png)
+
+- Bergets stabilitet jämfört med förutsagt spänningstillstånd.
+
+![Figure from page 37](/images/page-37-img-2.png)
+
+7) Övervaka bergmassans respons allteftersom utbrytningen fortskrider. Kontrollera att den observerade responsen stämmer tillräckligt väl överens med de förutsagda resultaten. Modellera om vid behov när ny information och ökad förståelse för mekaniken framkommer. Hur väl fungerar detta tillvägagångssätt?
+
+Värdet i detta tillvägagångssätt är att du under brytningens gång lär dig hur tillförlitlig (eller otillförlitlig) din modell är. Observera att observationer av bergmassans respons traditionellt görs visuellt och ofta kompletteras med glest placerade instrument. Genom att göra observationer av bergmassans respons över tid får du bokstavligen se när modellen fungerar och när den inte gör det. Du lär dig vilka egenskaper som måste ingå i modellen (till exempel förkastningsplan, litologi, belastningsförhållanden med mera). Du lär dig inte bara hur du använder modellen för att förutsäga bergmassans respons, utan får också förtroende för prediktionerna och känner igen situationer där modellens prediktioner är tvivelaktiga.
+
+Kort sagt lär du dig hur tillförlitliga (eller otillförlitliga) dina prediktioner är.
+
+När du har fastställt tillförlitligheten kan du finjustera din dimensionering. En väl kalibrerad modell ger dig en glimt av framtiden: att förutsäga hur bergmassan kommer att reagera.
+
+När förfarandet tillämpas på rätt sätt är det synnerligen värdefullt. Du kan slimma pelare och ändra utformningen med trygghet, så att malm lämnas kvar endast där det behövs. Du undviker oväntade produktionsavbrott. Du kan bryta med förtroende.
+
+För att förstärka detta begrepp betraktar vi ett verkligt exempel. Tänk på flera våldsamma pelarbrott som inträffade under flera års brytning. För varje brott kördes en numerisk modell för att bestämma spänningstillståndet vid tidpunkten och på platsen för brottet. Om vi plottar alla dessa spänningsprediktioner mot ett par axlar med s1 mot s3 får vi följande:
+
+![Figure from page 37](/images/page-37-img-9.png)
+
+Figuren visar att det finns en stark korrelation mellan spänningstillståndet vid tidpunkten för varje brott och ett linjärt hållfasthetskriterium. Korrelationskoefficienten för dessa data är 0,90. Vi uttrycker det på ett annat sätt. Om du beräknar skillnaden mellan spänningstillståndet för varje pelare och den bäst anpassade linjen och sedan tar medelvärdet av dessa fel finner du att medelfelet i prediktionen av s1 är ungefär 17 MPa. Det ger en variationskoefficient på endast ±9 %.
+
+Det är uppenbart att detta tillvägagångssätt i det här exemplet kan fungera mycket bra: det spänningstillstånd som förutsägs med numerisk modellering är en mycket tillförlitlig indikator på tidpunkten och platsen för pelarbrott. Man skulle förvisso inte förvänta sig att pelare med spänningstillstånd långt under den bäst anpassade linjen (mer än 17 MPa) går till brott. Man skulle också förvänta sig att pelare långt över den bäst anpassade linjen (mer än 17 MPa) redan har gått till brott i något tidigare brytningssteg.
+
+Det är värt att fråga sig om detta verkligen är en tillämpning av Terzaghis observationsmetod för dimensionering. Ja, det är det faktiskt. Gruvdriftsföretaget prövade många olika ändringar av layouten under studiens år. De ändringar som prövades styrdes av den typ av respons som observerades under jord. Till en början fann man att även om man inte kunde undvika pelarbrott kunde man utöva betydande kontroll över när i brytningsföljden de inträffade. Till slut fann man att man genom bergkonditionering kunde utlösa pelarbrotten vid de tidpunkter som passade bäst.
+
+Implementering av modellering i gruvdesignprocessen
+
+#### Vilka är nackdelarna med detta tillvägagångssätt?
+
+Det finns några betydande nackdelar med detta tillvägagångssätt. För det första krävs många varv i slingan bryta/övervaka/omkonstruera för att lära sig hur tillförlitliga modellens prediktioner är. Det tar tid, arbetskraft och fortsatt engagemang (många färder under jord). Att övervaka bergmassans respons är ingen trivial uppgift. Det kan ta flera år innan du med någon säkerhet har fastställt tillförlitligheten. Bara du kan avgöra om insatsen kan motiveras, det vill säga om det är värt att fullfölja.
+
+Det finns andra mindre uppenbara begränsningar. Det kan finnas geologiska egenskaper som inte kan karakteriseras tillräckligt väl för modellering. Till exempel är detaljerna om läge, form, utsträckning och tillstånd hos olika förkastningar ofta inte tillräckligt välkända för att kunna ingå i en numerisk modell med någon noggrannhet. Om sådana egenskaper utelämnas kan modellresultaten bli ogiltiga. Genom korrekt tillämpning av Terzaghis observationsmetod för dimensionering kan du konstatera att modellens prediktioner inte har någon tillförlitlighet och stå inför en oförutsägbar situation (åtminstone oförutsägbar vad gäller din befintliga modell). "Geologi in: geologi ut"
+
+Slutligen, om lokala förhållanden som spänningar före brytning, litologi eller sprickbildning varierar snabbt från plats till plats kan det vara opraktiskt att övervaka med tillräcklig upplösning för att identifiera effekterna av sådana föränderliga egenskaper. Det finns modelleringsexempel där dessa föränderliga förhållanden har beaktats. De resulterande spänningsanalyserna gav prediktioner med anmärkningsvärt god överensstämmelse med de observerade deformationerna. Åtminstone i dessa fall visar det att variationen i resultaten beror på föränderliga lokala förhållanden, inte på modellfel.
+
+Denna typ av variation beaktas normalt inte och syns som stor spridning i dina prediktioner, vilket minskar din tillförlitlighet.
+
+Även om Terzaghis observationsmetod är sund kan den bara visa hur bristfällig tillförlitlighet du egentligen har.
+
+Vi vill uppenbarligen hitta ett sätt att komma runt dessa problem:
+
+- Vi vill förkorta kalibreringsslingan.
+
+- Vi vill också kunna karakterisera geologiska egenskaper tillräckligt väl för att kunna införliva dem i numerisk modellering.
+
+- Slutligen vill vi minska spridningen och ta fram en modell med hög tillförlitlighet.
+
+Hur ska vi förbättra dessa brister? En lovande forskningsväg är att integrera numerisk modellering med seismisk övervakning, Map3Di.

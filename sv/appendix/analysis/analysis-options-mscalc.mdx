@@ -1,0 +1,119 @@
+---
+title: "Analys > Alternativ > MSCALC"
+---
+
+Beräknar resultat i användardefinierade punkter – under Map3D BEM-analys.
+
+Analysresultat kan beräknas i användardefinierade koordinatpositioner.
+
+När du väljer MSCALC uppmanas du ange ett datafilnamn och önskat utdataformat enligt följande.
+
+#### Datafilformat:
+
+Datafilen är en enkel textfil (*.txt) med en lista över de koordinatpositioner där resultaten ska beräknas.
+
+Filformatet kräver en uppsättning koordinater per rad
+
+x1 y1 z1 x2 y2 z2 x3 y3 z3 x4 y4 z4 ...
+
+där x y z representerar koordinaterna för varje punkt.
+
+Vid behov kan x y z dipub ddrub anges. Dessutom kan x y z dipub ddrub so phi anges
+
+Här representerar dipub ddrub stupning respektive stupningsriktning för önskat UB-plan
+
+- dessa används endast om vissa UB-komponenter beräknas, till exempel su tu
+
+so och phi representerar kohesion respektive friktionsvinkel
+
+- dessa används endast om vissa UB-hållfasthetsparametrar beräknas, till exempel sfu rcfu dsu ntu
+
+#### Utdatafilformat:
+
+Resultaten skrivs tillbaka till samma datafil med x y z-koordinater följda av användardefinierade parametrar.
+
+![Figure from page 490](/images/page-490-img-10.png)
+
+#### Spänningar:
+
+s1 ts1 ps1 största huvudspänning s1 samt dess riktning och stupning. s2 ts2 ps2 mellersta huvudspänning s2 samt dess riktning och stupning. s3 ts3 ps3 minsta huvudspänning s3 samt dess riktning och stupning. user Användardefinierat värde. sxx syy szz sxy syz sxz kartesiska spänningskomponenter. tmax maximal skjuvspänning tmax=½ ( s1 - s3 ) toct oktaedrisk skjuvspänning toct=¹/3 [( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²]1/2 smean medelspänning smean=¹/3 ( s1 + s2 + s3 ) ti tti pti maximal skjuvspänning i rutnätsplanet samt dess riktning och stupning. si tsi psi normalspänning i rutnätsplanet samt dess riktning och stupning. s1i ts1i ps1i maximal spänning tangentiellt mot rutnätsplanet samt dess riktning och stupning. s3i ts3i ps3i minsta spänning tangentiellt mot rutnätsplanet samt dess riktning och stupning. tu ttu ptu maximal skjuvspänning i det ubikvitära planet samt dess riktning och stupning. su tsu psu spänning normalt mot det ubikvitära planet samt dess riktning och stupning. s1u ts1u ps1u maximal spänning tangentiellt mot det ubikvitära planet samt dess riktning och stupning. s3u ts3u ps3u minsta spänning tangentiellt mot det ubikvitära planet samt dess riktning och stupning. Det ubikvitära planets orientering anges i
+
+Plot > Strength Factors > Ubiquitous Parameters Effective/Total effektiva spänningskomponenter eller totala spänningskomponenter. Dessa alternativ används endast i Map3D Thermal-Fluid Flow, eftersom denna kod medger beräkning av portrycksfördelningar i stationärt tillstånd. Induced/Absolute Inducerad spänning är spänningen utan bidraget från spänningen före brytning. Den representerar spänningsförändringen sedan tillståndet före brytning. Absolut spänning är spänningen inklusive bidraget från spänningen före brytning.
+
+#### Töjningar:
+
+e1 te1 pe1 största huvudtöjning e1 samt dess riktning och stupning. e2 te2 pe2 mellersta huvudtöjning e2 samt dess riktning och stupning. e3 te3 pe3 minsta huvudtöjning e3 samt dess riktning och stupning. exx eyy ezz exy eyz exz kartesiska töjningskomponenter. emax maximal skjuvtöjning emax=½ ( e1 - e3 ) eoct oktaedrisk skjuvtöjning eoct=¹/3 [( e1 - e2 )² + ( e2 - e3 )² +( e3 - e1 )²]1/2 evol volymtöjning evol=( e1 + e2 + e3 ) esi tesi pesi maximal skjuvtöjning i rutnätsplanet samt dess riktning och stupning. eni teni peni normaltöjning i rutnätsplanet samt dess riktning och stupning. e1i te1i pe1i maximal töjning tangentiellt mot rutnätsplanet samt dess riktning och stupning. e3i te3i pe3i minsta töjning tangentiellt mot rutnätsplanet samt dess riktning och stupning. esu tesu pesu maximal skjuvtöjning i det ubikvitära planet samt dess riktning och stupning. enu tenu penu töjning normalt mot det ubikvitära planet samt dess riktning och stupning. e1u te1u pe1u maximal töjning tangentiellt mot det ubikvitära planet samt dess riktning och stupning. e3u te3u pe3u minsta töjning tangentiellt mot det ubikvitära planet samt dess riktning och stupning. Elastic/Plastic/Total elastiska, plastiska eller totala töjningskomponenter. Dessa alternativ används endast i Map3D Non-Linear, eftersom denna kod medger beräkning av icke-linjära töjningar. Induced/Absolute Inducerad töjning är töjningen utan bidraget från tillståndet före brytning. Den representerar töjningsförändringen sedan tillståndet före brytning. Absolut töjning är töjningen inklusive bidraget från töjningen före brytning.
+
+#### Förskjutningar:
+
+ut tut put total förskjutning samt dess riktning och stupning. ux uy uz kartesiska förskjutningskomponenter. uni tuni puni förskjutning normalt mot rutnätsplanet samt dess riktning och stupning. umi tumi pumi maximal förskjutning tangentiellt mot rutnätsplanet samt dess riktning och stupning. unu tunu punu förskjutning normalt mot det ubikvitära planet samt dess riktning och stupning. umu tumu pumu maximal förskjutning tangentiellt mot det ubikvitära planet samt dess riktning och stupning.
+
+#### Flöde:
+
+t temperatur/tryckhöjd.
+
+qt tqt pqt totalt flöde samt dess riktning och stupning. qx qy qz kartesiska flödeskomponenter.
+
+qni tqni pqni förskjutning normalt mot rutnätsplanet samt dess riktning och stupning.
+
+qmi tqmi pqmi maximal förskjutning tangentiellt mot rutnätsplanet samt dess riktning och stupning. qnu tqnu pqnu förskjutning normalt mot det ubikvitära planet samt dess riktning och stupning. qmu tqmu pqmu maximal förskjutning tangentiellt mot det ubikvitära planet samt dess riktning och stupning.
+
+#### Hållfasthet:
+
+- ds1 överskott av största huvudspänning Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+- dtmax överskott av maximal skjuvspänning Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1) = [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+- dtoct överskott av oktaedrisk skjuvspänning Dtoct = toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+- NS1 sannolikhet enligt normalfördelningen N(Ds1 /std)
+
+- SF-A hållfasthet/spänning kan bestämmas som ( _UCS_ + _q_ s3 )/ s1
+
+- SF-B hållfasthet/spänning kan bestämmas som ( _UCS_ + _q_ s3 - s3 )/(s1 - s3)
+
+- SF-C hållfasthet/spänning kan bestämmas som [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+- dTip överskott av skjuvspänning i planet Dtip = tip - [ Cohesion + sip tan(j) ]
+
+- NTip sannolikhet enligt normalfördelningen N(Dtip /std)
+
+- SFip hållfasthet/spänning kan bestämmas som [ Cohesion + sip tan(j) ] / tip
+
+- dSip överskott av väggspänning i planet Dsip = [ 3 s1i - s3i ] - UCS
+
+- RCFip bergkvalitetsfaktor (Rock Condition Factor) för väggspänningen i planet RCFip = [ 3 s1i - s3i ]/UCS
+
+- dTub överskott av skjuvspänning i det ubikvitära planet Dtub
+
+- NTub sannolikhet enligt normalfördelningen N(Dtub /std)
+
+- SFub hållfasthet/spänning kan bestämmas som [ Cohesion + sub tan(j) ] / tub
+
+- dSub överskott av väggspänning i ub-planet Dsub = [ 3 s1ub - s3ub ] - UCS
+
+- RCFub bergkvalitetsfaktor (Rock Condition Factor) för väggspänningen i ub-planet RCFip = [ 3 s1ub - s3ub ]/UCS
+
+- UB# Plottar numret på den UB-uppsättning (1, 2 eller 3) som har det största värdet på Dtub
+
+#### Diverse:
+
+matl# numret på det material som punkten ligger i. Värdmaterialet har materialnummer 1. I problem där flera material används kan resultat beräknas i en alternativ materialzon.
+
+step# brytningsstegets nummer.
+
+ubd, ubt, ubn representerar stupning, stupningsriktning respektive normal för det ubikvitära planet.
+
+#### Övrigt:
+
+Cartesian   konfigurerar utdata av kartesiska spänningskomponenter. Principal   konfigurerar utdata av huvudspänningskomponenter.
+
+#### Anmärkningar:
+
+Den här funktionen måste vara markerad innan diskretiseringsanalysen genomförs
+
+Analysis > Discretization.
+
+Valfritt antal punkter kan anges.
+
+Modellen diskretiseras enligt de angivna punkternas lägen.

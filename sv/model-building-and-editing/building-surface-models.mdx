@@ -1,0 +1,47 @@
+---
+title: "Bygga ytmodeller"
+---
+
+![Figure from page 43](/images/page-43-img-6.png)
+
+Modeller kan byggas upp av enskilda ytelement.
+
+CAD > Build > Block
+
+#### CAD > Build > DD Loop
+
+Dessa definieras av polygoner med 3 eller 4 sidor som inte behöver vara plana. Hörnen kan anges i medurs eller moturs ordning. Vilket hörn som helst kan upprepas för att definiera triangulära former och kilar.
+
+![Figure from page 44](/images/page-44-img-1.png)
+
+Ytelement kan också användas för att konstruera utbrytningsytor och komplexa malmgränser vid behov. Rutinen
+
+#### CAD > Build > FF Loop
+
+kan hjälpa dig att enkelt konstruera komplexa utföranden enligt verkligt utförande. Rutinen fungerar genom att följa konturerna i flera nivåplaner eller sektioner och sedan automatiskt länka ihop dem.
+
+Detta är ofta det bästa tillvägagångssättet, särskilt när man försöker konstruera modeller av befintliga strukturer där den exakta formen är väl känd. Metoden är användbar för mycket detaljerade analyser av många typer av anläggningar inom samhällsbyggnad, där spänningskoncentrationer och bedömning av lokala instabiliteter är av primärt intresse.
+
+Dessa former kan konstrueras med de CAD-funktioner som är inbyggda i Map3D eller importeras från andra CAD-program i endera
+
+- AutoCAD-DXF-format. Detta är en vanlig fil för utbyte av ritningar med filnamnstillägget ".DXF".
+
+- Punktfilformat, en universell ASCII-datafil med filnamnstillägget ".PNT".
+
+Även för enkla former kan denna konstruktionsprocedur snabbt bli ohanterlig. Eftersom det är nödvändigt att skapa en serie ytelement som tillsammans bildar ett sömlöst, icke-överlappande, sammanhängande skal får det inte finnas några luckor eller hål.
+
+När modeller byggs på detta sätt kontrollerar Map3D att slutna ytor bildas
+
+#### Analysis > Options > Closure
+
+Dessutom numreras alla ytor om på ett konsekvent sätt för att säkerställa att de bildar positiva volymer
+
+#### Analysis > Options > Renumber
+
+Omnumreringen kan misslyckas om ytorna är oslutna, dvs. om det finns hål i utbrytningen på grund av saknade delar.
+
+![Figure from page 45](/images/page-45-img-2.png)
+
+Till skillnad från andra analysprogram (isoparametriska randelementmetoder samt finita element- eller finita differensmetoder) är det inte nödvändigt att dessa plattor delar gemensamma hörnpunkter. Användaren kan fritt definiera element med underindelningar mitt längs kanterna, förutsatt att inga luckor finns. Även om modeller kan byggas med denna ytmodelleringsteknik är en enklare och mer tillförlitlig teknik att använda solidmodellering
+
+Bygga modeller av block

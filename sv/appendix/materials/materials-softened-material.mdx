@@ -1,0 +1,71 @@
+---
+title: "Material > Softened Material"
+---
+
+Mjukade material kan användas för att simulera plasticering i berget och de spänningsomfördelningseffekter som följer av den. Plasticitetsmodellering är utan tvekan den bästa metoden för detta, men materialmjukning kan också användas för att simulera plasticering i berget, spänningsomfördelning och därmed den möjliga påverkan på omgivande områden. Fördelen med denna metod är att den gör det möjligt för ingenjören att snabbt och enkelt undersöka icke-linjärt beteende.
+
+Teorin bakom mjukning förklaras utförligt i **Elastic softening to simulate plastic yielding.pdf** . Nedan följer en kort sammanfattning.
+
+I numerisk modellering åstadkoms avlastning av en elastisk bergmassa genom att plastiska töjningar tillåts. Dessa töjningar avlastar det överskott av spänning som den elastiska responsen anger. En alternativ metod för att framkalla plastiska deformationer visas i figuren nedan. Här minskas spännings-töjningsmodulen successivt i storlek. Även om detta tekniskt sett minskar styvheten i den elastiska spännings-töjningsresponsen kan det tolkas som likvärdigt med inkrement (De<sup>p</sup> ) av plastisk töjning.
+
+![Figure from page 569](/images/page-569-img-1.png)
+
+Brott i berget förstås i allmänhet som ett resultat av skjuvbrott och kan simuleras med reducerad skjuvmodul, medan volymförändringar hänger samman med dilatation eller kompaktion beroende på spänningsförhållandena och bergets egen beskaffenhet. Reducerad skjuvmodul kan användas för att minska spänningsdifferensen (s1-s3), och reducerad kompressionsmodul kan användas för att styra volymtöjningen
+
+(evolume=e1+e2+e3). Detta ger oberoende kontroll över skjuvbrottsprocessen och dilatationsresponsen. Oavsett om mjukningen är automatiserad eller görs manuellt måste man givetvis vara noga med att avlasta med en realistisk mängd, så att slutspänningstillståndet i de berörda pelarna uppfyller ett väl kalibrerat hållfasthetskriterium.
+
+Den icke-mjukade kompressionsmodulen **_B_** och skjuvmodulen **_G_** kan bestämmas utifrån elasticitetsmodulen **_E_** och tvärkontraktionstalet enligt följande:
+
+**_B = E/3/(1-2_** n **_) G = E/2/(1+_** n **_)_**
+
+Den mjukade kompressionsmodulen **_Bs_** och den mjukade skjuvmodulen **_Gs_** bestäms med hjälp av volymmjukningsparametern **_b_** och skjuvmjukningsparametern **_g_** i tabellen nedan, så att
+
+**_Bs = B×b Gs = G×g_**
+
+![Figure from page 570](/images/page-570-img-1.png)
+
+Skjuvmjukning med **_g=1_** innebär till exempel ingen mjukning, medan skjuvmjukning med **_g=0.5_** innebär en minskning av skjuvmodulen med 50 %...
+
+För att visa hur enkel mjukningsproceduren är presenteras ett exempel med en överbelastad tunnel där sidoväggen plasticerar. Observera att syftet med exemplet inte är att återskapa resultat från plastisk modellering, och man bör inte heller förvänta sig att kunna göra det. Exemplet visar dock mjukning av sidovägg, avlastning, spänningsöverföring och plasticering. Här önskas det visas att med mjukning:
+
+- kan spänningar avledas till omgivande stödzoner,
+
+- kan större töjningar och förskjutningar som hör samman med plasticitet genereras.
+
+#### Resultat för plastisk modell
+
+Betrakta en cirkulär tunnel med 1 m radie och homogena ursprungsspänningar på 30 MPa före brytning. Ett Mohr-Coulomb-brottkriterium har använts genomgående med UCS på 11.9 MPa, friktionsvinkel på 30°, elasticitetsmodul på 6780 MPa och tvärkontraktionstal på 0.21. Modellen har analyserats med Map3D Visco-Plastic. Elastiskt/perfekt plastiskt beteende har använts med dilatationshastigheten satt till noll. Nedan visas den största huvudspänningen till vänster och förskjutningen till höger.
+
+![Figure from page 571](/images/page-571-img-1.png)
+
+![Figure from page 571](/images/page-571-img-2.png)
+
+Dessa resultat från Map3D Visco-Plastic överensstämmer väl med den slutna analytiska lösningen för plastiska spänningar och förskjutningar. Som referens visas även den elastiska analytiska lösningen.
+
+![Figure from page 571](/images/page-571-img-4.png)
+
+![Figure from page 571](/images/page-571-img-5.png)
+
+#### Resultat för mjukad modell
+
+För att modellera ovanstående med mjukning har en zon kring tunnelns sidoväggar mjukats enligt nedan, där orten visas i blått och den mjukade zonen i lila. Den mjukade zonen har valts till samma storlek som den plastiska zonen som bestämdes ovan (radie 1.74 m).
+
+![Figure from page 571](/images/page-571-img-8.png)
+
+I detta fall önskas det visas att plastisk konvergens kan efterliknas med en enkel mjukad modell.
+
+Här mjukades den elastiska skjuvmodulen med faktorn **_g=0.2_** , medan kompressionsmodulen hölls konstant. Nedan visas den största huvudspänningen till vänster och förskjutningen till höger.
+
+![Figure from page 572](/images/page-572-img-1.png)
+
+![Figure from page 572](/images/page-572-img-2.png)
+
+De mjukade resultaten uppvisar en utmärkt överensstämmelse för både den plastiska minsta huvudspänningen och förskjutningen. Observera att även om de faktiska mjukade värdena för största huvudspänning inte i detalj överensstämmer med de plastiska resultaten i plasticeringszonen ligger de i genomsnitt på ungefär rätt nivå. Spänningen har dessutom omfördelats till det elastiska "stödområdet" mycket noggrant, med nästan exakt den förväntade spänningskoncentrationen.
+
+![Figure from page 572](/images/page-572-img-4.png)
+
+![Figure from page 572](/images/page-572-img-5.png)
+
+Även om resultaten för mjukning inte överensstämmer perfekt med resultaten från den plastiska analysen har de uppenbarligen simulerat plasticering av sidoväggsmaterialet och fört de elastiska resultaten mycket närmare dem från den plastiska modellen. Det förefaller som att materialmjukning kan användas för att simulera plasticering i berget, spänningsomfördelning och därmed den möjliga påverkan på omgivande områden. Fördelen med denna metod är att den, jämfört med plastisk modellering, gör det möjligt för ingenjören att snabbt och enkelt undersöka icke-linjärt beteende. Mjukade modeller kräver mycket lite längre analystid jämfört med enkla elastiska modeller.
+
+En mer detaljerad beskrivning och exempel finns i **Elastic softening to simulate plastic yielding.pdf** .

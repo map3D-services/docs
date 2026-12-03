@@ -1,0 +1,471 @@
+---
+title: "Exempel på storskalig brytning"
+---
+
+För att visa hur modeller byggs med hjälp av digitaliserade gruvkartor bygger vi en enkel geometri för storskalig VRM-brytning.
+
+Konstruktionslinjer används för att definiera detaljerade lägen för underjordiska objekt som utbrytningar, kontakter, strukturer med mera. En Map3D-modell byggs normalt ovanpå dessa konstruktionslinjedata.
+
+Gruvkartorna har tidigare digitaliserats med Map3D
+
+#### CAD > Digitizer Setup
+
+eller något annat CAD-program. Dessa kartor kan sparas i antingen:
+
+Point file format är en universell ASCII-datafil med filändelsen ".PNT". Formatet är användbart för att utbyta råa konstruktionslinjedata med annan CAD-programvara.
+
+AutoCAD-DXF format är en populär utbytesfil för ritningar med filändelsen ".DXF". Formatet är användbart för att utbyta konstruktionslinjedata med annan CAD-programvara.
+
+Vi vill börja med ett tomt blad, så vi väljer
+
+#### File > New (Model)
+
+Innan du börjar bör du notera att du kan hålla muspekaren över valfri knapp för att få ett verktygstips som anger knappens funktion. Du kan också högerklicka på valfritt objekt för att få detaljerad hjälp om den funktionen.
+
+#### Importera digitaliserade gruvkartor
+
+Först måste vi öppna en fil som innehåller de digitaliserade gruvkartorna. Det görs med
+
+#### File > Open (Construction Lines)
+
+I det här fallet har konstruktionslinjerna sparats i DXF-format, så ändra "Files of Type" till *.dxf
+
+Filen "BULK.dxf" ingår i Map3D-installationen och bör finnas tillgänglig för import.
+
+![Figure from page 102](/images/page-102-img-12.png)
+
+Tillfartsorterna är ungefär 5 m breda och 5 m höga, och avståndet mellan nivåerna är 25 m.
+
+#### Flytta vyn
+
+Under blockbyggandet, eller när som helst, kan användaren fritt flytta (translatera, rotera eller zooma) geometrin för att underlätta visualiseringen. Det görs enkelt på flera sätt (se Rotating the Model och Translating the Model). Det enklaste sättet att rotera är att hålla ned vänster musknapp medan du drar muspekaren över skärmen. Translation sker genom att hålla ned höger musknapp. Modellen kan zoomas in eller ut genom att hålla ned båda musknapparna.
+
+Placera vyn så att konstruktionslinjerna syns tydligt.
+
+#### Bygga liggväggens tillfartsorter och tvärorter
+
+Det finns många metoder som kan användas för att bygga dessa objekt. I den här handledningen visas några olika tekniker.
+
+#### Bygga block ett i taget
+
+Det enklaste (men mest tidskrävande) tillvägagångssättet är att bygga en serie block med 8 hörn ett i taget.
+
+![Figure from page 103](/images/page-103-img-10.png)
+
+För att bygga det första blocket använder du CAD > Build > FFLoop. Funktionen kan väljas från verktygsfältet CAD på följande sätt (aktivera verktygsfältet CAD om det inte syns med Tools > CAD Toolbar):
+
+Välj CAD > Build i verktygsfältet CAD
+
+Du får då undermenyn med byggfunktioner
+
+Välj nu
+
+#### CAD > Build > FFLoop
+
+Eftersom vi vill fånga mot konstruktionslinjer måste vi ställa in fångstläget. Det görs med CAD > Snap > Nearest Edge. Funktionen kan väljas från verktygsfältet Build Entity
+
+![Figure from page 104](/images/page-104-img-2.png)
+
+Aktivera fångst mot närmaste kant genom att välja
+
+#### CAD > Snap > Nearest Edge
+
+(detta behöver bara göras om knappen för fångst mot närmaste kant inte redan är markerad).
+
+I det här läget visas en urvalsruta i hårkorsets skärningspunkt.
+
+**Den närmaste punkten på kanten väljs**
+
+Även om koordinaterna för den aktuella markörpositionen visas i statusfältet väljs konstruktionslinjens hörn om urvalsrutan ligger över hörnet, annars väljs den närmaste punkten på kanten av den konstruktionslinje som ligger under urvalsrutan. I båda fallen är alla tre koordinatvärden (x, y och z) entydigt angivna.
+
+Du ser att byggrutinen FFLoop i statusfältet ber dig ange blockets första hörn
+
+Input: Select Point 1
+
+![Figure from page 105](/images/page-105-img-1.png)
+
+Flytta markören tills du hittar punkt 1. Välj punkten genom att klicka en gång med vänster musknapp.
+
+Du uppmanas nu att ange nästa hörn på blocket
+
+#### Input: Select Point 2
+
+När du flyttar markören ser du att inte bara den aktuella markörpositionen visas i displayens nedre vänstra hörn, utan också förskjutningen från den senast valda punkten (dvs. förskjutningsvektorn från punkt 1 till punkt 2). Välj punkt 2. Upprepa urvalet för punkt 3 och 4.
+
+Om du väljer fel plats för en punkt kan du helt enkelt ångra urvalet med knappen för att ångra
+
+CAD > Build > Undo Point och sedan försöka igen.
+
+Välj slutligen den första punkten (dvs. punkt 1) på nytt.
+
+När den första punkten har valts på nytt är blockets bas helt färdig. Du får meddelandet
+
+Loop complete: Start next loop.
+
+För att slutföra blocket skapar vi de återstående 4 punkterna från de första 4 hörnen genom att lägga till en förskjutning. För att använda den senare metoden väljer du förskjutningsfunktionen i verktygsfältet Build Entity
+
+#### CAD > Build > Extrude/Offset Remaining
+
+Du uppmanas ange förskjutningsvektorn enligt följande
+
+![Figure from page 106](/images/page-106-img-1.png)
+
+Ange förskjutningen som:
+
+X-offset > 0 Y-offset > 0 Z-offset > 5
+
+Punkterna 5, 6, 7 och 8 skapas från punkterna 1, 2, 3 respektive 4 genom att förskjutningsvärdena läggs till deras koordinater.
+
+![Figure from page 106](/images/page-106-img-5.png)
+
+När blocket är färdigbyggt uppmanas du automatiskt att ange blockets egenskaper ( CAD > Build > FFLoop)
+
+![Figure from page 80](/images/page-80-img-3.png)
+
+Ange följande:
+
+Block Name: Intersection Element Type: Fictitious Force Block Colour: 1
+
+Detta korsningsblock ska brytas ut vid brytningssteg 1. Det anges genom att ange Mining Step 1: 0
+
+Nu är vi klara och kan bygga blocket genom att klicka på knappen
+
+.
+
+![Figure from page 108](/images/page-108-img-1.png)
+
+Genom att upprepa ovanstående FFLoop-procedur kan hela nivån byggas som en serie block.
+
+#### Bygga komplexa block
+
+Låt oss nu bygga block med mer komplexa former.
+
+![Figure from page 108](/images/page-108-img-5.png)
+
+Det kan göras med samma FFLoop-teknik som beskrivs ovan, förutom att vi väljer alla 14 punkter som planlösning. När punkt 14 har valts måste du välja punkt 1 på nytt för att slutföra blockets bas. Du får meddelandet
+
+#### Loop complete: Start next loop.
+
+För att slutföra blocket väljer du förskjutningsfunktionen i verktygsfältet Build Entity som tidigare.
+
+#### CAD > Build > Extrude/Offset Remaining
+
+Denna byggprocedur skapar ett enda stort sammanhängande block som täcker hela planlösningen. Om så önskas kan användaren bygga ett block med punktföljden 1-2-3-4-5-6-9-10-13-14-1 för hängväggsorten, och sedan 13-10-11-12 och 9-6-7-8 för tvärorterna som separata block. Den senare proceduren vore önskvärd om tvärorterna ska brytas vid ett annat brytningssteg än hängväggsorten.
+
+Bygg nu tillfartsorterna på den undre nivån med samma procedur.
+
+#### Bygga VRM-fält
+
+VRM-fälten kan nu byggas. De byggs med FFLoop-block med 8 hörn.
+
+![Figure from page 109](/images/page-109-img-9.png)
+
+Börja bygga genom att välja
+
+#### CAD > Build > FFLoop
+
+Eftersom vi vill fånga mot hörn på tidigare byggda block måste vi ställa in fångstläget till CAD > Snap > Nearest Corner. Funktionen kan väljas från verktygsfältet Build Entity
+
+![Figure from page 109](/images/page-109-img-14.png)
+
+Aktivera fångst mot närmaste hörn genom att välja
+
+#### CAD > Snap > Nearest Corner
+
+(detta behöver bara göras om knappen för fångst mot närmaste kant inte redan är markerad).
+
+![Figure from page 109](/images/page-109-img-19.png)
+
+I hörnfångstläget visas en urvalsruta i hårkorsets skärningspunkt. Det närmaste hörnet på objektet eller konstruktionslinjen under urvalsrutan väljs (fångas), så att alla tre koordinatvärden (x, y och z) är entydigt angivna.
+
+Vi skulle faktiskt kunna använda kantfångst här
+
+#### CAD > Snap > Nearest Edge
+
+eftersom blockens hörn ändå skulle väljas (så länge hörnet ligger inom urvalsrutan). Med hörnfångst kan vi dock vara slarvigare i urvalet eftersom endast hörn kan väljas.
+
+Välj de första 4 punkterna enligt bilden nedan. Kom ihåg att välja punkt 1 på nytt för att slutföra planlösningsslingan.
+
+![Figure from page 110](/images/page-110-img-7.png)
+
+För att välja punkterna 5 till 8 behöver vi rotera modellen så att vi tittar uppåt underifrån. Det görs enkelt genom att hålla ned vänster musknapp medan du drar muspekaren uppåt på skärmen.
+
+Välj punkterna 5 till 8 enligt bilden nedan. Kom ihåg att välja punkt 5 på nytt för att slutföra den övre planslingan.
+
+![Figure from page 111](/images/page-111-img-2.png)
+
+Som tidigare får du meddelandet
+
+Loop complete: Start next loop.
+
+För att slutföra blocket väljer du byggknappen i verktygsfältet Build Entity
+
+![Figure from page 109](/images/page-109-img-14.png)
+
+När blocket är färdigbyggt uppmanas du automatiskt att ange blockets egenskaper ( CAD > Build > FFLoop)
+
+![Figure from page 112](/images/page-112-img-1.png)
+
+Ange följande:
+
+Block Name: VRM Panel Element Type: Fictitious Force Block Colour: 4
+
+Vi låter detta block vara obrutet vid steg 1 och brytas ut vid steg 2. Det anges genom att lämna
+
+Mining Step 1: (leave this field blank) Mining Step 2: 0
+
+Nu är vi klara och kan bygga blocket. Det intilliggande fältet kan byggas med samma procedur, vilket ger den slutliga geometrin.
+
+![Figure from page 113](/images/page-113-img-1.png)
+
+#### Spara geometrin
+
+Nu har vi byggt liggväggens tillfartsorter och två VRM-fält. Innan vi går vidare är det en bra idé att spara modellen i dess nuvarande skick. Det gör vi genom att välja
+
+File > Save Model As
+
+Vi sparar med namnet "VRM.INP"
+
+#### Bygga rutnätsplan
+
+Vi måste nu bestämma var vi vill att resultat ska beräknas. I detta exempel är vi intresserade av spänningen i den pelare som bildas mellan de två VRM-fälten. Vi definierar därför ett horisontellt rutnätsplan som går genom pelarens mitt på höjden.
+
+Vi kommer att använda fångstrutnätsfunktionen. Den kan ställas in nu eller efter att vi har startat funktionen för att bygga rutnätsplan. För att ställa in den nu väljer du knappen i verktygsfältet CAD
+
+Eftersom vi ska rita fritt måste vi ställa in fångstrutnätet. Det görs med CAD > Snap > Rectangular Grid Snap. Funktionen kan väljas från verktygsfältet Snap
+
+För att aktivera fångstrutnätet väljer du
+
+#### CAD > Snap > Rectangular Grid Snap
+
+(detta behöver bara göras om knappen för fångstrutnät inte redan är markerad).
+
+Koordinaterna för den aktuella markörpositionen visas i statusfältet. Du ser att x- och y-värdena ändras när du flyttar markören, men inte z-värdet. För att ställa in det aktuella z-värdet klickar du på CAD > Snap > Cursor/Grid Setup, varvid du uppmanas enligt följande:
+
+![Figure from page 78](/images/page-78-img-1.png)
+
+Vi väljer denna plats grafiskt med funktionen Pick.
+
+Eftersom vi vill ha fångstbasen på halva höjden av VRM-fälten ändrar vi fångstläget till linjens mittpunkt
+
+#### CAD > Snap > Midpoint of Line
+
+Innan du fortsätter måste du säkerställa att rätt fångstläge är inställt, antingen genom att kontrollera att menyalternativet CAD > Snap > Midpoint of Line är markerat eller att knappen för mittpunkt är markerad
+
+Välj Cursor/Snap Base Origin på VRM-fältets vertikala kant.
+
+![Figure from page 115](/images/page-115-img-1.png)
+
+Punkten på halva höjden av denna kant väljs. Z-värdet ska vara
+
+Z Origin: 1012.5
+
+Vi bör också ange
+
+Snap Spacing: 10
+
+för att underlätta val av punkter.
+
+Om markörens hårkors inte rör sig i x-y-planet väljer du knappen
+
+.
+
+Innan vi börjar bygga rutnätsplanet bör vi först orientera om geometrin till en planvy. Det görs med
+
+#### View > View XY Plane
+
+Nu bygger vi rutnätsplanet.
+
+![Figure from page 116](/images/page-116-img-1.png)
+
+Det byggs med ett plan med 4 hörn. För att bygga planet väljer du menyfunktionen för rutnätsbyggande
+
+#### CAD > Build > Grid Plane
+
+Funktionen kan också väljas från verktygsfältet CAD på följande sätt:
+
+Välj CAD > Build i verktygsfältet CAD
+
+Du får då undermenyn med byggfunktioner
+
+Välj nu
+
+![Figure from page 116](/images/page-116-img-10.png)
+
+#### CAD > Build > Grid Plane
+
+Eftersom vi ska rita fritt måste vi se till att CAD > Snap > Rectangular Grid Snap är aktiverat. Funktionen kan väljas från verktygsfältet Build Entity
+
+![Figure from page 91](/images/page-91-img-14.png)
+
+För att aktivera fångstrutnätet väljer du
+
+#### CAD > Snap > Rectangular Grid Snap
+
+(detta behöver bara göras om knappen för fångstrutnät inte redan är markerad).
+
+Du ser att rutinen för att bygga rutnätsplan ber dig ange planets första hörn
+
+Input: Select Point 1
+
+Välj planets fyra hörn.
+
+**3**
+
+![Figure from page 117](/images/page-117-img-2.png)
+
+När den fjärde punkten har valts uppmanas du automatiskt att ange rutnätsplanets egenskaper (
+
+![Figure from page 116](/images/page-116-img-10.png)
+
+#### CAD > Build > Grid Plane).
+
+![Figure from page 117](/images/page-117-img-6.png)
+
+Ange ett beskrivande Name för rutnätsplanet, kontrollera att Grid Type är Active och lämna rutan Fixed Grid Spacing omarkerad.
+
+#### Ange materialegenskaper för värdbergmassan
+
+Vi måste nu ange egenskaper för värdmaterialet. De anges med materialegenskapsfunktionen
+
+#### CAD > Properties > Material Properties
+
+När du väljer detta alternativ öppnas en undermeny med alternativ för redigering av materialegenskaper. Observera att materialnummer 1 per definition är värdmaterialet. Övriga materialnummer används för att definiera zoner med alternativt
+
+material, till exempel malm, förkastningslera, återfyllning med mera. Du uppmanas först ange det materialnummer som ska redigeras. Vi definierar först egenskaperna för värdmaterialet
+
+![Figure from page 118](/images/page-118-img-3.png)
+
+Ange följande:
+
+Material Name: Sandstone Host Material # : 1 Young's (deformation) Modulus: 60000 MPa Poisson's Ratio: 0.25
+
+De viskösa modulerna kan sättas till noll eftersom de endast används för att simulera krypning i icke-linjär analys.
+
+Vi vill använda brottkriteriet Mohr-Coulomb här. Det gör vi genom att ange
+
+Material Type: Mohr-Coulomb UCS: 60 MPa
+
+Kohesionsparametern används inte i detta fall och kan därför sättas till noll.
+
+Friction Angle: 30°
+
+Dilatationsvinkeln används inte i detta fall och kan därför sättas till noll.
+
+Spänningstillståndet före brytning kan nu anges
+
+CAD > Properties > Material Properties > Stress State
+
+![Figure from page 119](/images/page-119-img-1.png)
+
+Lämpligt spänningstillstånd i fjärrfältet för denna modell är
+
+sa constant:  30 MPa sb constant:  20 MPa sc constant:  20 MPa
+
+Vi sätter spänningens variation med djupet till noll
+
+Dsa variation:  -0.027 MPa/m Dsb variation:  -0.013 MPa/m Dsc variation:  -0.013 MPa/m
+
+Spänningsorienteringarna (riktning och stupning) bör också sättas till noll, vilket definierar sa och sb som horisontella och sc som vertikal.
+
+Datum kan sättas till 1000 meter för att definiera variationen med djupet som
+
+s + Ds ( _z_ - _Datum_ )
+
+Definierad på detta sätt är spänningen sa lika med 30 MPa på djupet z lika med 1000 m, och den ökar med 0,027 MPa per meter djup.
+
+#### Ange styrparametrar
+
+Vi måste nu ange parametrar som styr modellens diskretisering och lösning. De anges med funktionen för styrparametrar
+
+#### CAD > Properties > Control Parameters
+
+När du väljer detta alternativ öppnas en dialogruta med alternativ för styrparametrarna
+
+![Figure from page 120](/images/page-120-img-5.png)
+
+Ange följande:
+
+Job Title: VRM Mining
+
+Alla parametrar kan lämnas på sina standardvärden utom spänningstoleransen, elementlängden och rutnätsavståndet.
+
+Stress Tolerance: 0.03 MPa
+
+bör sättas till cirka 0,1 % av spänningstillståndet i fjärrfältet. Detta säkerställer att ytspänningarna under lösningen beräknas med en numerisk noggrannhet på 0,03 MPa.
+
+#### Element Length: 10
+
+bör sättas lika med två gånger ortens höjd eller två gånger pelarens bredd. Parametern används för att styra den minsta randelementstorleken som används där smala gångar eller pelare förekommer. Det säkerställer att ett välkonditionerat, lätt lösbart problem formuleras.
+
+#### Grid Spacing: 2
+
+bör sättas till ungefär hälften av pelarens bredd. Parametern används för att styra den minsta randelementstorleken och det minsta avståndet på rutnätsplanet som används där det passerar nära eller skär modellen. Noggranna resultat kan erhållas ända ned till ett avstånd på hälften av detta avstånd från modellens ytor. Parametern säkerställer också att ett tillräckligt antal spänningspunkter beräknas i pelaren för att ge jämna isolinjer.
+
+Användaren kan fritt välja ett större värde för rutnätsavståndet. Det ger ett mindre problem och därmed kortare körtider. Med större randelement blir dock resultaten mindre noggranna, särskilt nära modellens ytor, och med ett större rutnätsavstånd kan jämna isolinjer inte skapas.
+
+Föreslagna värden för diskretiserings- och grupperingsparametrarna är följande:
+
+_DON_ =0.5, _DOL_ = _DOC_ =1, _DOE_ = _DOG_ =2 för 10-20 % fel
+
+_DON_ =0.5, _DOL_ = _DOC_ =2, _DOE_ = _DOG_ =4 för 5-10 % fel _DON_ =1.0, _DOL_ =DOC=4, _DOE_ = _DOG_ =8 för &lt; 5 % fel
+
+Grov analys rekommenderas för alla problem utom de där ökad noggrannhet krävs. Med denna inställning kan numeriska fel på 10-20 % i spänningsberäkningarna förväntas. Inställningarna för detaljerad analys ger 5-10 % numeriskt fel. Inställningarna för hög noggrannhet ger mindre än 5 % numeriskt fel. Användaren kan fritt ange högre noggrannhetsinställningar för dessa parametrar, men det ger ett större problem och därmed längre körtider.
+
+#### Köra en Map3D-analys
+
+Nu har vi slutfört modellbygget och är redo att påbörja en analys. Om du använder Map3D Fault-Slip får du en elastisk lösning på detta problem. Om du använder Map3D NonLinear utförs en fullständig icke-linjär analys.
+
+Analysen startas från huvudmenyn.
+
+![Figure from page 100](/images/page-100-img-6.png)
+
+Du kan köra hela analysen genom att välja
+
+#### BEM Analysis
+
+Här gör vi det i etapper. Välj därför först
+
+#### Discretization
+
+Om du har ändrat modellen på något sätt sedan du senast sparade uppmanas du spara ändringarna.
+
+När analyserna Intersections och Discretization är klara väljer du
+
+#### Analysis > Graphics
+
+I grafikläget bör du välja alternativet för diskretiserad vy
+
+#### View > Render > Discretize
+
+Då kan du se hur blockytorna har diskretiserats till randelement. Du måste ha aktiverat konturer för att kunna se de enskilda elementen
+
+#### View > Render > Block Outlines
+
+För att se hur rutnätet har diskretiserats (aktivera verktygsfältet Contour om det inte syns med Tools > CAD Toolbar) måste du välja
+
+#### Plot > Grid Selection > Grid #1
+
+i isolinjeverktygsfältet
+
+Diskretiseringsanalysen kan upprepas så många gånger som önskas med olika värden på rutnätsavstånd, diskretiserings- och grupperingsparametrar tills önskad täthet av randelement och rutnätspunkter har uppnåtts.
+
+När du är nöjd kan du gå vidare till BEM Analysis (matrisuppbyggnad och lösning) genom att välja
+
+#### Analysis
+
+i huvudmenyn och sedan välja
+
+#### BEM Analysis
+
+När analysen är klar väljer du
+
+#### Analysis > Graphics
+
+I grafikläget kan du rita isolinjer för valfri parameter. Om du till exempel vill visa isolinjer för största huvudspänning väljer du
+
+#### Plot > Stress > S1 Major Principal Stress
+
+Detta skapar en isolinjeplott på rutnätsplanet.
+
+Tolkningen av resultaten diskuteras inte här.

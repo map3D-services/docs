@@ -1,0 +1,85 @@
+---
+title: "Vanliga problem vid modellbyggnad"
+---
+
+I det här avsnittet beskrivs några vanliga konstruktionsfel tillsammans med förslag på hur de undviks och åtgärdas.
+
+#### Ansluta en tvärort till en rak ort
+
+I det här exemplet är det enkelt att konstruera tvärorten genom att fånga dess hörn mot kanten på ingångsorten. Fångstläget "nearest edge"
+
+#### CAD > Snap > Nearest Edge
+
+ska användas för att välja de markerade punkterna. Map3D:s inbyggda booleska skärningsfunktioner skapar automatiskt skärningen mellan de två blocken under steg 2 i analysen. Den här konstruktionen fungerar bra.
+
+För enkla geometrier fungerar detta bra, men i många situationer är anslutningen inte lika enkel.
+
+Låt oss betrakta en mer komplex geometri där segmenten i liggväggsorten inte ligger i linje med de önskade lägena för tvärorterna.
+
+#### Ansluta en tvärort till en komplex ort
+
+![Figure from page 56](/images/page-56-img-1.png)
+
+I det här exemplet ansluter tvärorten inte korrekt till liggväggsorten. En tunn pelare bildas vid tvärortens ände. Map3D upptäcker pelaren och försöker analysera den, förmodligen utan framgång. Precis som detta objekt skulle vara fysiskt instabilt i verkligheten är det också numeriskt instabilt. Map3D kan faktiskt genomföra en lyckad analys av objektet, men bara om pelarens angränsande ytor diskretiseras med randelement vars storlek liknar pelarens tjocklek. Det är dock inte ett önskvärt tillvägagångssätt, eftersom det skulle kräva ett stort antal element och pelaren inte existerar i verkligheten.
+
+![Figure from page 56](/images/page-56-img-3.png)
+
+För att undvika problemet kan ett extra kopplingsblock byggas enligt den intilliggande sprängvyn. Fångstläget "nearest corner" ska användas så att det nya blocket ansluter korrekt till orten och tvärorten. Kopplingsblocket bryter i praktiken ut den oönskade pelaren och ansluter därmed tvärorten korrekt till liggväggsorten.
+
+![Figure from page 57](/images/page-57-img-1.png)
+
+Observera att kopplingsblocket bara har tre punkter upptill och nedtill. Det kan enkelt konstrueras genom att välja ett av hörnen två gånger på samma plats (t.ex. punkterna 3 och 4 samt 7 och 8).
+
+![Figure from page 57](/images/page-57-img-3.png)
+
+Problemet kan undvikas helt om vi konstruerar liggväggsortens segment så att de ligger i linje med de önskade lägena för tvärorterna. Det görs enkelt genom att dela upp liggväggsorten enligt bilden. Ofta underlättar det konstruktionen att tänka framåt.
+
+#### Ansluta brytningsblock som inte passar ihop
+
+![Figure from page 58](/images/page-58-img-1.png)
+
+Ofta uppstår situationen att flera brytningsblock måste förenas längs sina gemensamma kanter.
+
+Om det övre blockets botten och det nedre blockets topp i det här exemplet låg på samma nivå skulle Map3D:s inbyggda booleska skärningsfunktioner automatiskt skapa skärningen mellan de två blocken under steg 2 i analysen. Den här konstruktionen fungerar bra.
+
+Problemet uppstår under konstruktionen när man försöker fånga det ena blockets hörn så att de förenas längs det andra blockets sida. I det här exemplet har det övre blocket fångats till det nedre blockets överkant, vilket lämnar ett glapp.
+
+![Figure from page 58](/images/page-58-img-5.png)
+
+För att eliminera glappet kan man fånga det nedre blockets hörn mot det övre blockets underkant med funktionen stretch. Det skapar dock en överlappning och löser därför inte problemet.
+
+![Figure from page 59](/images/page-59-img-2.png)
+
+Alternativet är att skapa ett kopplingsblock enligt beskrivningen ovan. Ett enklare alternativ är dock att skapa konstruktionslinjer som spänner över problemområdet och fånga hörn från det övre och det nedre blocket till dessa linjer. Det här förfarandet måste genomföras för både bak- och framsidan av brytningsblocken.
+
+![Figure from page 59](/images/page-59-img-4.png)
+
+Metoden har nackdelen att den ändrar brytningsblockens form, möjligen på oönskade sätt.
+
+![Figure from page 60](/images/page-60-img-1.png)
+
+Det bästa alternativet är förmodligen att dela upp ett av brytningsblocken eller båda. Det är den effektivaste tekniken för att eliminera glapp och förena block som inte passar ihop.
+
+#### Ansluta förskjutna brytningsblock
+
+Ofta uppstår situationen att ett brytningsblocks form inte matchar det angränsande brytningsblocket.
+
+![Figure from page 60](/images/page-60-img-5.png)
+
+Situationen kan enkelt hanteras med Map3D:s inbyggda booleska skärningsfunktioner. Programmet skapar automatiskt skärningen mellan de två blocken under steg 2 i analysen.
+
+Rutinerna fungerar bäst om alla punkter på det övre blockets undersida och alla punkter på det nedre blockets översida ligger på samma nivå. Det kan uppnås med
+
+#### CAD > Edit > Move Vertices to Z
+
+Rutinerna fungerar till och med om det övre blockets undersida och det nedre blockets översida inte är plana och ligger på olika nivåer, så länge de faktiskt skär varandra. I det senare fallet kan den resulterande skärningen dock innehålla många komplexa element. Dessa former fungerar bra, men de kan göra analysen långsammare på grund av sitt stora antal och det faktum att de ofta måste diskretiseras kraftigt.
+
+#### Ansluta en ort till ett brytningsblock
+
+Ofta uppstår situationen att man vill låta en ort skära ett brytningsblock.
+
+![Figure from page 61](/images/page-61-img-8.png)
+
+Som ovan kan situationen enkelt hanteras med Map3D:s inbyggda booleska skärningsfunktioner. Programmet skapar automatiskt skärningen mellan orten och brytningsblocket under steg 2 i analysen.
+
+Rutinerna fungerar bäst om de skärande ytorna är plana och parallella. Rutinerna fungerar till och med om de skärande ytorna inte är plana eller parallella, så länge de faktiskt skär varandra. I det senare fallet kan den resulterande skärningen dock innehålla många komplexa element. Dessa former fungerar bra, men de kan göra analysen avsevärt långsammare på grund av sitt stora antal och det faktum att de ofta måste diskretiseras kraftigt.

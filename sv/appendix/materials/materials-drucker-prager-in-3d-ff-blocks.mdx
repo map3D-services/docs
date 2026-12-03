@@ -1,0 +1,103 @@
+---
+title: "Material > Drucker-Prager in 3D FF Blocks"
+---
+
+Hoek-Brown-material kan endast användas som brottkriterium för elastiska analyser i Map3D Fault-Slip.
+
+![Figure from page 549](/images/page-549-img-15.png)
+
+Material Name - anger ett beskrivande namn för materialet.
+
+Material # - anger materialnumret.
+
+- Material nr 1 är reserverat för värdmaterialet.
+
+- Övriga materialnummer används för att definiera alternativa materialzoner, till exempel malm, förkastningslera, återfyllning med mera.
+
+Material Type - anger materialtypen (Mohr-Coulomb, Hoek-Brown, Drucker-Prager, Fault-Gouge, Hyperbolic-Backfill, Quadratic-Backfill, Equilibrated-Gouge, Yielding-Pillar eller none).
+
+- Drucker-Prager - definierar brottkurvan som en rät linje.
+
+- För 3D FF-block definierar Drucker-Prager-kriteriet hållfastheten med hjälp av huvudspänningarna enligt följande:
+
+**Drucker-Prager in 3D FF blocks**
+
+![Figure from page 550](/images/page-550-img-6.png)
+
+där
+
+toct  = ¹/3 [( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²]½
+
+sm = ¹/3 ( s1 + s2 + s3 )
+
+_q_ = tan²(45+½ j)
+
+- Observera att hållfasthetsparametrarna har valts så att kriteriet förenklas till Mohr-Coulomb-kriteriet när s2 är lika med s3.
+
+- Tension cutoff och _UCS_ - anges i spänningsenheter (MPa eller psi).
+
+- Friction angle och dilation angle anges i grader.
+
+- Cohesion används inte för 3D FF-block.
+
+- Endast toppvärdena används.
+
+Young's Modulus and Poisson's Ratio - ange elasticitetsmodulen (deformationsmodul i bergmassans skala) i spänningsenheter (MPa eller psi).
+
+- Endast toppvärdena används.
+
+Standard Deviation - ange standardavvikelsen i spänningsenheter (MPa eller psi).
+
+- Parametern beskriver osäkerheten i hållfasthetsparametrarna.
+
+- Parametern används endast för att plotta sannolikheten för skjuvbrott i Plot > Strength Factors > Rockmass Probability N-distribution.
+
+Viscous Modulus ( _Gn_ och _Gs_ ) - Dessa parametrar används inte för Drucker-Prager-materialet.
+
+Expansion Coefficient and Conductivity används endast i Map3D Thermal-Fluid Flow. Map3D Thermal- Fluid Flow kan användas för att samtidigt lösa stationärt värme-/fluidflöde kopplat till spänningsanalysen.
+
+Elastic only - när detta alternativ är markerat reagerar materialet endast elastiskt, det vill säga hållfasthetsparametrarna används inte.
+
+- Detta kan användas för att definiera zoner med olika elastiska egenskaper och/eller initiala spänningstillstånd. Det kan till exempel gälla styva gångar, mjuka malmzoner, återfyllning eller förstärkningselement.
+
+Elasto-Plastic - när detta alternativ är markerat reagerar materialet elasto-visko-plastiskt, det vill säga hållfasthetsparametrarna används som flödesregel.
+
+- Detta kan användas för att definiera zoner med både olika elastiska egenskaper och olika hållfasthetsparametrar.
+
+- Observera att i Map3D Fault-Slip får endast DD-element (det vill säga förkastningslera) reagera icke-linjärt.
+
+- I Map3D Non-Linear kan även den tredimensionella bergmassan plasticeras.
+
+- Plasticering av Drucker-Prager-material stöds inte för närvarande.
+
+Inactive - när detta alternativ är markerat används materialet inte i spänningsanalysen och påverkar därför inte de beräknade spänningarna, töjningarna eller förskjutningarna.
+
+- Detta kan användas för att definiera zoner med olika hållfasthetsparametrar som används när isolinjer för hållfasthetsfaktorer genereras.
+
+User Defined - gör det möjligt att ange användardefinierade parametrar som används vid isolinjeplottning.
+
+- Olika parametrar definieras för varje materialnummer.
+
+      - Plot > Stress > User
+
+   - Dessa parametrar används med
+
+- Detta kan användas för att definiera zoner med olika hållfasthetsparametrar som används när isolinjer för hållfasthetsfaktorer genereras.
+
+Dump to File - gör att du kan exportera alla materialegenskapsdata till en fil som kan öppnas i Notepad eller Excel.
+
+Copy from material - gör att du kan kopiera materialegenskaperna från ett materialnummer till ett annat.
+
+- Alla egenskaper, inklusive spänningstillståndet, kopieras.
+
+Stress State - anger det initiala spänningstillståndet (fjärrfältet) för materialet.
+
+- De flesta material sätts in i block med samma spänningstillstånd (fjärrfältet).
+
+- Material som stämp eller återfyllning placeras med initiala spänningar nära noll.
+
+Related Topics:
+
+Mohr_Coulomb in 3D FF blocks
+
+Hoek-Brown in 3D FF blocks

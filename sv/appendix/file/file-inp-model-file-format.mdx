@@ -1,0 +1,361 @@
+---
+title: "Fil > INP Model File Format"
+---
+
+INP-format är en redigerbar ASCII-datafil med filnamnstillägget ".INP".
+
+Detta är det rekommenderade modellformatet för Map3D. All funktionalitet i Map3D stöds med detta format.
+
+Filen är indelad i 7 avsnitt:
+
+1. Jobbtitel
+
+2. Kontrollparametrar
+
+3. Blockspecifikation
+
+4. Koordinatspecifikation
+
+5. Specifikation av materialegenskaper
+
+6. Rutnätsspecifikation
+
+7. Specifikation av brytningssteg
+
+Kommentarsrader måste börja med en asterisk "*" i kolumn 1.
+
+Tomma rader hoppas över.
+
+Maximal radlängd är 256 tecken.
+
+Kommatecken eller mellanslag kan användas för att avgränsa datafält.
+
+#### 1. Jobbtitel
+
+I detta avsnitt anger användaren en beskrivande projekttitel: 1 rad med data måste anges. Citattecken behövs inte. Endast de första 70 tecknen används.
+
+#### 2. Kontrollparametrar
+
+I detta avsnitt anger användaren parametrar för jobbstyrning.
+
+#### _NLD,NIT,NPS RPAR,STOL AL,AG DOL,DON DOC,DOE,DOG,DOR_
+
+1 rad med data måste anges. Alla parametrar måste stå på en rad.
+
+Endast de första 7 parametrarna ( **_NLD,NIT,NPS  RPAR,STOL  AL,AG_** ) måste anges. Övriga parametrar tilldelas standardvärden, som kan vara lämpliga eller olämpliga för din tillämpning.
+
+En detaljerad beskrivning av parametrarna finns i CAD > Properties > Control Parameters
+
+**_NPS_** Detta objekt anger antalet symmetriplan som ska användas i analysen. Normalt används inga symmetriplan. Om symmetri används måste fjärrfältsspänningarna (Stress State) vara orienterade längs symmetriaxeln.
+
+**_NPS_** =0   ingen symmetri **_NPS_** =1 _x_ &lt;=> _-x_ , geometrin speglas i planet _y-z_ **_NPS_** =2 _x_ &lt;=> _-x_ och _y_ &lt;=> _-y_ , geometrin speglas i planen _y-z_ och _x-z_ **_NPS_** =3 _x_ &lt;=> _-x, y_ &lt;=> _-y_ och _z_ &lt;=> _-z_ , geometrin speglas i planen _y-z_, _x-z_ och _x-y_
+
+**_RPAR_** Under matrislösningen ändrar programmet fortlöpande relaxationsparametern i syfte att uppnå konvergens med så få iterationer som möjligt. Denna parameter begränsar det maximala värde som används. Det föreslagna värdet 1.2 rekommenderas för välkonditionerade problem. För mycket dåligt konditionerade problem bör värdet 0.8 användas.
+
+#### 3. Blockspecifikation
+
+I detta avsnitt definierar användaren modellens geometri. 3D FF-block och DD-plan konstrueras här.
+
+**_N  'Block_Name' I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** **_Type  Thickness,Width_**
+
+1 rad med data per block måste anges.
+
+Alla parametrar måste stå på en rad. Endast de första 5 parametrarna ( **_N I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** ) måste anges. Använd **_N_** =0 för att avsluta blocklistan. En detaljerad beskrivning av parametrarna finns i
+
+CAD > Build > Block
+
+CAD > Build > FF Loop
+
+#### CAD > Build > DD Loop
+
+- **_N_** anger blockets färgnummer. Det används för att identifiera blocket när materialkoder anges och även för att ställa in blockets färg i den grafiska visningen. Olika färgnummer bör användas för att representera logiska grupperingar av block (t.ex. för olika nivåer, sektioner eller logiska brytningsenheter såsom ortdrivning, brytning etc.). Så många block som möjligt bör använda samma blocknummer.
+
+Totalt finns 10 färger tillgängliga för visning. Dessa numreras enligt följande
+
+1 till 10, 11 till 20, 21 till 30 osv.,
+
+så att samma färg visas för numren
+
+1, 11, 21...,
+
+- 2, 22, 32...,
+
+3, 23, 33..., etc.
+
+- **_'Block_Name'_** anger ett beskrivande namn på blocket (t.ex. brytningsrum 4540). Programmet använder detta namn när det lämnar information om blockets volym, fel och varningar. Blocknamnet är valfritt, men om det används måste det stå inom enkla citattecken. Endast de första 20 tecknen i ett blocknamn används.
+
+- **_I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** anger numren på de koordinatpunkter som bildar blockets hörn. Dessa beskrivs i detalj nedan.
+
+- **_Type_** anger vilken typ av randelement som ska användas. Inaktiva element (98 för inaktiva FF och 99 för inaktiva DD) kan användas för att visa objekt som endast ska ingå i visualiseringssyfte och inte användas i den egentliga spänningsanalysen.
+
+- För tredimensionella objekt såsom utbrytningar, alternativa materialzoner, återfyllda brytningsrum etc. bör element av **_Type_** =1 (fiktiv kraft) användas.
+
+![Figure from page 533](/images/page-533-img-7.png)
+
+- De första 4 hörnen ( **_I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** ) anger koordinatnummer som definierar en sida (t.ex. botten) av ett block med 6 sidor. De följande 4 hörnen ( **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** ) definierar blockets motsatta sida (t.ex. toppen). Hörnen kan anges medurs eller moturs. Vilket hörn som helst kan upprepas för att definiera former med 3 sidor och kilar. Block kan länkas samman till större och mer komplexa utbrytningsformer genom att gemensamma koordinatnummer används för angränsande block.
+
+![Figure from page 533](/images/page-533-img-9.png)
+
+- Vid behov kan ytor konstrueras med ytor med 3 eller 4 sidor genom att endast de första 4 hörnen används ( **_I1,I2,I3,I4_** ). De följande 4 hörnen ( **_I5,I6,I7,I8_** ) ska anges som nollor. Hörnen kan anges medurs eller moturs. Vilket hörn som helst kan upprepas för att definiera former med 3 sidor och kilar.
+
+- Dessa ytor kan länkas samman till större och mer komplexa utbrytningsformer genom att gemensamma koordinatnummer används för att ange angränsande plattor. Användaren måste se till att fullständigt slutna ytor konstrueras utan hål eller saknade plattor.
+
+- Element av **_Type_** =2 (förskjutningsdiskontinuitet) bör användas för tabulära brytningsutbrytningar, sprickor och förkastningsplan.
+
+![Figure from page 534](/images/page-534-img-1.png)
+
+- Ytor konstrueras med ytor med 3 eller 4 sidor genom att endast de första 4 hörnen används ( **_I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** ). De följande 4 hörnen ( **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** ) ska anges som nollor. Hörnen kan anges medurs eller moturs. Vilket hörn som helst kan upprepas för att definiera former med 3 sidor och kilar.
+
+- Dessa ytor kan länkas samman till större och mer komplexa former genom att gemensamma koordinatnummer används för att ange angränsande ytor.
+
+- **_Thickness_** Denna parameter används endast för element av typ 2 (förskjutningsdiskontinuitet), där den anger den skenbara tjockleken på fyllnadsmaterialet (dvs. förkastningslera, flötsens mäktighet, brytningsbredd eller pelarhöjd). Den normala förskjutningen (konvergensen) hos objektet när det är fyllt begränsas till denna tjocklek. Dessutom divideras den normala förskjutningen (konvergensen) och skjuvförskjutningen (glidningen) med _Thickness_ för att bestämma den töjning som uppstår i fyllnadsmaterialet. Denna parameter ska anges i samma enheter som används för koordinatpositionerna (dvs. meter eller fot).
+
+- **_Width_** anger den maximalt tillåtna bredden.
+
+- Denna parameter kan användas för att tvinga fram enhetlig diskretisering av valda objekt. Var mycket försiktig när du anger detta värde, eftersom ett litet värde lätt kan leda till ett enormt problem.
+
+- I allmänhet bör denna parameter lämnas tom (dvs. inte användas), och diskretiseringen bör överlåtas åt parametrarna **_AL_** och **_AG_**. Dessa parametrar koncentrerar element endast där analysresultat efterfrågas, vilket optimerar användningen av element och minimerar problemets storlek.
+
+- Ett exempel på hur denna parameter används finns i Tabular Mining Example.
+
+#### Ett enkelt exempel
+
+![Figure from page 535](/images/page-535-img-1.png)
+
+För att illustrera modellbyggnad med tredimensionella byggblock kan vi betrakta konstruktionen av en enkel utlastningspunktskonfiguration. Modellen har satts samman av 7 block. Block 1, 2 och 3 bildar utlastningsorten, block 4 bildar tvärorten, block 5 och 6 representerar utlastningspunkten och block 7 representerar brytningsrummet. Map3D identifierar och tar bort de ytor som är gemensamma för angränsande block.
+
+Många block kan dela samma blocknummer (färg), vilket gör att en grupp block kan användas för att konstruera komplexa utbrytningsformer. Det är viktigt att så få blocknummer som möjligt används, eftersom alla ytor mellan block med olika blocknummer behålls i databasen.
+
+![Figure from page 535](/images/page-535-img-4.png)
+
+Koordinatnumren för samma utlastningspunktskonfiguration behövs om man vill konstruera modellen med hjälp av Map3D:s indatafilspecifikation. Blocken skulle numreras enligt följande:
+
+- Block Specification
+
+- N 'Block Name' I1,I2,I3,I4 I5,I6,I7,I8 Type,Thic,Width
+
+- 1 'Block 1' 1 2 7 8 9 10 15 16 1 0 0
+
+- 1 'Block 2' 2 3 6 7 10 11 14 15 1 0 0
+
+- 1 'Block 3' 3 4 5 6 11 12 13 14 1 0 0
+
+- 1 'Block 4' 7 6 26 25 15 14 30 29 1 0 0
+
+- 2 'Block 5' 25 26 27 28 29 30 31 32 1 0 0
+
+- 2 'Block 6' 21 22 23 24 25 26 27 28 1 0 0
+
+- 2 'Block 7' 17 18 19 20 21 22 23 24 1 0 0
+
+0
+
+#### 4. Koordinatspecifikation
+
+I detta avsnitt anger användaren de koordinatpositioner som används för att definiera hörnen på block, DD-plan och rutnätsplan.
+
+#### _M X,Y,Z_
+
+1 rad med data per koordinatpunkt måste anges. Alla parametrar måste stå på en rad. Alla 4 parametrar ( **_M X,Y,Z_** ) måste anges. Använd N=0 för att avsluta koordinatlistan.
+
+**_M_** Denna parameter är koordinatnumret. Koordinater kan anges i valfri ordning.
+
+- **_X,Y,Z_** Dessa parametrar anger koordinatpositionen. Det rekommenderas att **_X_** används för öst, **_Y_** för nord och **_Z_** för höjd (positivt uppåt). Värdena ska anges i längdenheter (meter eller fot).
+
+#### 5. Specifikation av materialegenskaper
+
+I detta avsnitt anger användaren egenskaperna för varje material som används i modellen. Egenskaperna för varje material definieras i grupper om tre rader som anger spänningstillstånd, konstitutiva parametrar respektive hållfasthetsparametrar.
+
+**_M_ sa, sb, sc   Dsa, Dsb, Dsc** **_Ta,Pa,Tc   Datum   t/h_ ,D** **_t/h Mt   E_ p** **_,E_ r** **_v_ p** **_,v_ r** **_G_ n** **_,G_ s** **_A,C   'Material Name'_**
+
+#### _Mf T_ o p , _T_ o r _UCS_ p , _UCS_ r _Cohesion_ p , _Cohesion_ r fp , fr fi
+
+En detaljerad beskrivning av parametrarna finns i CAD > Properties > Material Properties
+
+- 3 rader med data per material måste anges, använd _N=0_ för att avsluta listan.
+
+#### Specifikation av materialegenskaper - rad 1 - spänningstillstånd
+
+Denna datarad anger utgångsspänningstillståndet för material nummer **_N_** . Material nummer 1 är reserverat för värdbergmassan.
+
+**_M_ sa, sb, sc   Dsa, Dsb, Dsc** **_Ta,Pa,Tc   Datum   t/h_ ,D** **_t/h_**
+
+1 rad med numeriska data per material måste anges. Alla parametrar måste stå på en rad. Endast de första 4 parametrarna ( **_M_ sa, sb, sc** ) måste anges. En detaljerad beskrivning av parametrarna finns i Stress State
+
+#### Specifikation av materialegenskaper - rad 2 - konstitutiva egenskaper
+
+Konstitutiva egenskaper kan anges på fem olika sätt,
+
+**_Mt_ =1** **_E_ p** **_,E_ r** **_v_ p** **_,v_ r** **_G_ n** **_,G_ s** **_0,0   A,C   'Material Name'_**
+
+- där **_E_ p** **_,E_ r** **_v_ p** **_,v_ r** representerar topp- respektive restvärdena för elasticitetsmodulen (bergmassans skala - deformationsmodul) och tvärkontraktionstalet
+
+#### _E_ = 9 _BS_ /(3 _B_ + _S_ )
+
+#### _v_ = (3 _B_ -2 _S_ )/(6 _B_ +2 _S_ )
+
+**_G_ n** **_,G_ s** representerar den normala respektive den skjuvande viskösa modulen,
+
+- **_A,C_** representerar expansionskoefficienten respektive konduktiviteten (används endast i Map3D Thermal-Fluid Flow).
+
+Mer information finns i
+
+**Mohr-Coulomb in 3D FF Blocks**
+
+**Mohr-Coulomb in DD Planes**
+
+- **_Mt_ =2** **_B_ p** **_,B_ r** **_S_ p** **_,S_ r** **_G_ n** **_,G_ s** **_0,0   A,C   'Material Name'_**
+
+   - där **_B_ p** **_,B_ r** **_S_ p** **_,S_ r** representerar topp- respektive restvärdena för kompressionsmodulen och skjuvmodulen,
+
+**_B_ =** **_E_ (1-2** **_v_ )/3**
+
+**_S_ =** **_E_ / [ 2(1+** **_v_ ) ]**
+
+**_G_ n** **_,G_ s** representerar den normala respektive den skjuvande viskösa modulen,
+
+   - **_A,C_** representerar expansionskoefficienten respektive konduktiviteten (används endast i Map3D Thermal-Fluid Flow).
+
+- **_Mt_ =3** **_Kn_ p** **_,Kn_ r** **_Ks_ p** **_,Ks_ r** **_G_ n** **_,G_ s** **_0,0   A,C   'Material Name'_**
+
+   - där **_Kn_ p** **_,Kn_ r** **_Ks_ p** **_,Ks_ r** representerar topp- respektive restvärdena för normal- och skjuvstyvheten,
+
+#### _K_ n = _N/Thickness K_ s = _S/Thickness_
+
+**_G_ n** **_,G_ s** representerar den normala respektive den skjuvande viskösa modulen,
+
+- **_A,C_** representerar expansionskoefficienten respektive konduktiviteten (används endast i Map3D Thermal-Fluid Flow).
+
+Denna materialtyp kan endast användas i DD-plan.
+
+**_Mt_ =4** **_N_ p** **_,N_ r** **_S_ p** **_,S_ r** **_G_ n** **_,G_ s** **_B,Et   A,C   'Material Name'_**
+
+- där **_N_ p** **_,N_ r** **_S_ p** **_,S_ r** representerar topp- respektive restvärdena för normal- och skjuvmodulerna,
+
+- **_G_ n** **_,G_ s** representerar den normala respektive den skjuvande viskösa modulen,
+
+- **_A,C_** representerar expansionskoefficienten respektive konduktiviteten (används endast i Map3D Thermal-Fluid Flow).
+
+Denna materialtyp kan endast användas i DD-plan.
+
+Mer information finns i **Fault-Gouge in DD planes**
+
+**_Mt_ =5** **_N_ p** **_,N_ r** **_S_ p** **_,S_ r** **_G_ n** **_,G_ s** **_B,Et   A,C   'Material Name'_**
+
+- där **_N_ p** **_,N_ r** **_S_ p** **_,S_ r** representerar topp- respektive restvärdena för normal- och skjuvmodulerna,
+
+- **_G_ n** **_,G_ s** representerar den normala respektive den skjuvande viskösa modulen,
+
+- **_B,Et_** representerar tryckgränsen respektive övergångstöjningen,
+
+- **_A,C_** representerar expansionskoefficienten respektive konduktiviteten (används endast i Map3D Thermal-Fluid Flow).
+
+Denna materialtyp kan endast användas i DD-plan. Mer information finns i **Backfill-Hyperbolic in DD planes**
+
+För värdbergmassan och inhomogena zoner som omges av FF-element måste värdet för **_Mt_** vara 1 eller 2. För fyllnadsmaterial som placeras i DD-element kan vilket värde som helst för **_Mt_** användas.
+
+Vid elastisk analys används endast toppvärdet. Vid icke-linjär analys (förkastningsglidning eller materialplasticering i Map3D Non-Linear) används restvärdet först efter att materialet har plasticerat.
+
+![Figure from page 538](/images/page-538-img-3.png)
+
+#### Specifikation av materialegenskaper - rad 3 - hållfasthetsparametrar
+
+1 rad med numeriska data per material måste anges.
+
+Alla parametrar måste stå på en rad.
+
+Alla parametrar måste anges om **_Mf_** inte är noll. Hållfasthetsparametrar kan anges på fyra olika sätt:
+
+#### _Mf_ =0
+
+Inget brottkriterium används.
+
+**_Mf_ =1** **_To_ p** **_,To_ r** **_UCS_ p** **_,UCS_ r** **_Cohesion_ p** **_,Cohesion_ r wp** **_,_ wr wi**
+
+Dessa parametrar definieras i detalj i
+
+**Mohr-Coulomb in 3D FF Blocks**
+
+**Mohr-Coulomb in DD Planes**
+
+**_Mf_ =2** **_To_ p** **_,To_ r sc p** **_,_ sc r** **_m_ p** **_,m_ r** **_s_ p** **_,s_ r** Dessa parametrar definieras i detalj i
+
+**Hoek-Brown in 3D FF Blocks**
+
+#### _Mf_ =3 _To_ p _,To_ r _UCS_ p _,UCS_ r _Cohesion_ p _,Cohesion_ r wp _,_ wr
+
+Dessa parametrar definieras i detalj i
+
+**Drucker-Prager in 3D FF Blocks**
+
+#### 6. Rutnätsspecifikation
+
+I detta avsnitt anger användaren placeringen av de rutnätsplan där analysresultat beräknas.
+
+**_N  'Gird_Name' I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** 0,0,0,0
+
+**_N  'Grid_Name' I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** **_Type  Thickness,Width_**
+
+1 rad med data per block måste anges.
+
+Alla parametrar måste stå på en rad.
+
+Använd **_N_** =0 för att avsluta rutnätslistan.
+
+- **_N_** Denna parameter är rutnätsnumret. Rutnät bör numreras löpande från 1, men kan anges i valfri ordning.
+
+**_I3 I2_**
+
+**_I4 I1_**
+
+- **_'Grid_Name'_** Denna parameter gör det möjligt för användaren att ange ett beskrivande namn på rutnätet (t.ex. HW-rutnät genom brytningsrum 4540). Programmet använder detta namn när det lämnar information om rutnätet. Rutnätsnamnet är valfritt, men om det används måste det stå inom enkla citattecken. Endast de första 20 tecknen i ett rutnätsnamn används.
+
+- **_I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** Dessa parametrar anger numren på de koordinatpunkter som bildar rutnätets hörn.
+
+Rutnät konstrueras med plan med 4 sidor. Hörnen kan anges medurs eller moturs.
+
+**_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** Dessa parametrar används inte och ska anges som nollor. **_Thickness_** Denna parameter används inte och ska anges som noll. **_Spacing_** anger det maximalt tillåtna avståndet.
+
+- Denna parameter kan användas för att tvinga fram enhetlig diskretisering av rutnätet. Var mycket försiktig när du anger detta värde, eftersom ett litet värde lätt kan leda till ett enormt problem.
+
+- I allmänhet bör denna parameter sättas till noll (dvs. inte användas), och diskretiseringen bör överlåtas åt parametrarna **_AL_** och **_AG_**. Dessa parametrar koncentrerar element endast där analysresultat efterfrågas, vilket optimerar användningen av element och minimerar problemets storlek.
+
+#### 7. Specifikation av brytningssteg
+
+I detta avsnitt anger användaren vilken materialkod som ska tilldelas de valda objekten vid varje brytningssteg.
+
+#### _'Mining_Step_Title'_
+
+#### _N, Mc_
+
+1 rad med numeriska data per blockspecifikation måste anges.
+
+Alla parametrar måste stå på en rad.
+
+2 parametrar ( **_N,Mc_** ) måste anges.
+
+Brytningssekvensen definieras genom att en lista med materialkoder anges upprepade gånger. Varje lista avslutas med **_N_** =0. Vid varje brytningssteg behöver endast de materialkoder som ändras anges. Block förblir inaktiva tills en materialkod har tilldelats.
+
+Block som aldrig tilldelas en materialkod tilldelas blocktyp 98 eller 99 (dvs. inaktiva). Dessa block ingår i databasen endast i visualiseringssyfte, de används inte i analysen och några skärningar skapas inte för dessa ytor.
+
+- **_'Mining_Step_Title'_** Denna parameter gör det möjligt för användaren att ange ett beskrivande namn för varje brytningssteg. Programmet använder detta namn när det lämnar information om brytningssteget. Parametern är valfri, men om den används måste den stå inom enkla citattecken.
+
+- **_N_** Denna parameter är det blocknummer som används för att identifiera vilka block som tilldelas den angivna materialkoden. Dessa kan anges i valfri ordning. 0 anger slutet på varje brytningssteglista.
+
+**_Mc_** Denna parameter anger blockets materialkod. **_Mc_** _=0_ ytspänningarna är lika med noll. Detta används normalt för att ange spänningsfria utbrytningsytor.
+
+**_Mc=-M_** Ett negativt materialnummer lägger in (applicerar) materialets initiala spänningstillstånd som ett randvillkor. Detta gör det möjligt att ange önskade ytbelastningsförhållanden. Det motsvarar i praktiken att lägga in ett material med styvheten noll, som därmed varken kan ackumulera eller avleda spänning. Detta används normalt för att ange utbrytningar med ett visst invändigt spänningstillstånd på grund av bergförstärkning, återfyllning eller aktiv trycksättning.
+
+I de flesta analyser är värdbergmassan så styv jämfört med återfyllningen att mängden spänning som ackumuleras eller avleds är obetydlig. Undantaget är icke-linjär materialdeformation eller stora konvergensområden.
+
+**_Mc=+M_** Ett positivt materialnummer **_M_** anger att material nummer **_M_** läggs in med det initiala spänningstillstånd som anges för materialet. Materialet placeras med ett utgångsspänningstillstånd lika med materialets initiala spänningstillstånd och får sedan ackumulera eller avleda spänning med deformationen. Spänningsändringens storlek beror på det inlagda materialets styvhet. Detta alternativ används för att tilldela alternativa materialegenskaper till zoner som definieras av block av typ 1, eller för att placera förkastningslera eller återfyllningsmaterial i element av typ 2 (förskjutningsdiskontinuiteter) för att simulera förkastningar eller återfyllda tabulära brytningszoner.
+
+- Ett enkelt exempel som illustrerar denna funktion visas i följande tabell:
+
+* Mining Step Specification * Mining Step #1 * N,Mc
+
+'Block #1 is assigned properties of Ore Material #2' 1   2 0
+
+'Block #1 is excavated'
+
+1   0 0 'Block #1 is backfilled with Material #3' 1   3 0

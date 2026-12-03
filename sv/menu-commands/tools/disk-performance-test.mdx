@@ -1,0 +1,27 @@
+---
+title: "Disk Performance Test"
+---
+
+Testar hårddisksystemets prestanda.
+
+Testet simulerar Map3D:s beteende under lösningssteget i BEM-analysen.
+
+Buffer Size - Storleken på bufferten som används för läsning och skrivning till disk. Map3D använder en buffert på 256K för filläsning och filskrivning.
+
+Write Through - Instruerar systemet att skriva förbi eventuell mellanliggande cache och direkt till disk. Map3D använder "Write Through" för sina filskrivningar.
+
+No Buffering - Instruerar systemet att skriva till filen utan mellanliggande buffring eller cachelagring. Map3D använder "No Buffering" för sina filskrivningar.
+
+Asynchronous I/O - Instruerar systemet att tillåta att mer än en läs- och/eller skrivoperation utförs samtidigt. Det här alternativet stöds endast under Window NT/2000. Map3D kan instrueras att använda funktionen med
+
+#### Analysis > Options > Async I/O
+
+Size MB - Filstorlek som används för testet. Det rekommenderas att testet utförs med en stor filstorlek (betydligt större än mängden RAM). Drive - Diskenhet som används för testet.
+
+De viktiga resultaten är:
+
+Write rate - antalet MByte som skrivs till disken per sekund. Förvänta dig mer än 5-10 MB/sekund.
+
+Read rate - antalet MByte som läses från disken per sekund. Förvänta dig mer än 5-10 MB/sekund.
+
+Multiply/sec - antalet flyttalsmultiplikationer som utförs per sekund. Förvänta dig mer än 50 MFLOPS.

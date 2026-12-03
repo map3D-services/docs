@@ -1,0 +1,619 @@
+---
+title: "Frihandsskissning - rum-och-pelarbrytning"
+---
+
+![Figure from page 76](/images/page-76-img-2.png)
+
+För att demonstrera frihandsskissning börjar vi med att bygga en enkel geometri för rum-och-pelarbrytning i kol. Orterna är 2 m breda och 2 m höga, och kolpelarna mäter 6 m åt öster och 4 m åt väster.
+
+Vi vill börja från en tom modell och väljer därför
+
+File > New Model
+
+Observera innan du börjar att användaren kan hålla muspekaren över en knapp för att få ett verktygstips som anger knappens funktion. Användaren kan också högerklicka på ett objekt för att få detaljerad hjälp om den funktionen.
+
+#### Bygga korsningen
+
+![Figure from page 77](/images/page-77-img-3.png)
+
+Börja med att konstruera en korsning. Den konstrueras med block med 8 hörn. Använd CAD > Build > FFLoop för att konstruera det första blocket. Funktionen kan väljas i verktygsfältet CAD enligt följande (aktivera verktygsfältet CAD om det inte syns med Tools > CAD Toolbar):
+
+#### Välj CAD > Build i verktygsfältet CAD
+
+Undermenyn med byggfunktioner visas
+
+Välj nu
+
+#### CAD > Build > FFLoop
+
+Eftersom vi ska skissa fritt måste snaprutnätet ställas in. Det görs med CAD > Snap > Rectangular Grid Snap. Funktionen kan väljas i verktygsfältet Build Entity
+
+![Figure from page 77](/images/page-77-img-13.png)
+
+Välj följande för att aktivera snaprutnätet
+
+#### CAD > Snap > Rectangular Grid Snap
+
+(detta behöver bara göras om knappen för rutnätssnap inte redan är markerad).
+
+Koordinaterna för markörens aktuella position visas i statusfältet. Observera att x- och y-värdena ändras när markören flyttas, men inte z-värdet. Om du vill ställa in det aktuella z-värdet klickar du på CAD > Snap > Cursor/Grid Setup, varvid följande visas:
+
+![Figure from page 78](/images/page-78-img-1.png)
+
+Ställ in origo och snapavstånd enligt följande:
+
+X-Origin > 0 Y-Origin > 0 Z-Origin > 0 Snap spacing > 1
+
+Om hårkorset inte rör sig i x-y-planet, välj
+
+knappen.
+
+Detta ställer in snapläget till rutnät. I det här läget visas ingen valruta där hårkorset korsar, och markörens rörelse begränsas till det angivna rutnätsavståndet. När markören flyttas över bilden hoppar den från position till position med rutnätsavståndet (1 meter i det här fallet).
+
+Du ser att byggrutinen FFLoop i statusfältet uppmanar dig att ange blockets första hörn
+
+Input: Select Point 1
+
+Flytta markören tills den första punkten hittas
+
+x,y,z >  0  0  0
+
+Välj punkten genom att klicka en gång med vänster musknapp.
+
+Nästa blockhörn efterfrågas nu
+
+Input: Select Point 2
+
+När markören flyttas visas inte bara markörens aktuella position i nedre vänstra hörnet av bilden, utan också avståndet från den senast valda punkten (dvs. förskjutningsvektorn från punkt 1 till punkt 2). Välj punkt 2 vid
+
+x,y,z >  2  0  0
+
+Upprepa detta val för punkt 3
+
+x,y,z >  2  2  0
+
+och punkt 4
+
+x,y,z >  0  2  0
+
+Om du väljer fel position för en punkt kan du enkelt ångra valet med ångra-knappen
+
+#### CAD > Build > Undo Point och försök sedan igen.
+
+Välj slutligen den första punkten igen
+
+x,y,z >  0  0  0
+
+När den första punkten har valts igen är blockets bas helt formad. Följande meddelande visas
+
+Loop complete: Start next loop.
+
+För att slutföra blocket kan du antingen ändra höjdnivån och välja de återstående 4 punkterna (dvs. punkterna 5, 6, 7 och 8), eller generera dem från de första 4 hörnen genom att lägga till en förskjutning. Om du vill använda det senare förfarandet väljer du förskjutningsfunktionen i verktygsfältet Build Entity
+
+#### CAD > Build > Extrude/Offset Remaining
+
+Du ombeds ange förskjutningsvektorn enligt följande
+
+![Figure from page 79](/images/page-79-img-12.png)
+
+Ange förskjutningen som:
+
+X-offset > 0 Y-offset > 0 Z-offset > 2
+
+Punkterna 5, 6, 7 och 8 genereras från punkterna 1, 2, 3 respektive 4 genom att förskjutningsvärdena läggs till deras koordinater.
+
+![Figure from page 79](/images/page-79-img-16.png)
+
+När blockkonstruktionen är klar uppmanas du automatiskt att ange blockets egenskaper ( CAD > Build > FFLoop)
+
+![Figure from page 80](/images/page-80-img-3.png)
+
+Ange följande:
+
+Block Name: Intersection Element Type: Fictitious Force Block Colour: 1
+
+Det här korsningsblocket ska brytas ut i brytningssteg 1. Detta anges genom att ange
+
+Mining Step 1: 0
+
+Vi är nu klara och kan bygga blocket genom att klicka på
+
+knappen.
+
+![Figure from page 81](/images/page-81-img-1.png)
+
+#### Flytta vyn
+
+Under blockbyggandet, eller när som helst annars, kan användaren fritt flytta vyn av geometrin (förflytta, rotera eller zooma) för att underlätta visualiseringen. Det görs enkelt på flera sätt (se Rotera modellen och Förflytta modellen).
+
+#### Bygga ort 1
+
+Fler block kan nu konstrueras genom att välja byggfunktionen FFLoop igen
+
+#### CAD > Build > FFLoop
+
+Bygg nästa block intill det första. Välj punkt 1 vid
+
+x,y,z >  2  0  0
+
+Vi vill välja punkt 2 vid
+
+x,y,z >  8  0  0
+
+![Figure from page 82](/images/page-82-img-1.png)
+
+men den positionen ligger utanför bildens gränser. Zooma helt enkelt ut för att komma runt problemet (Förflytta modellen).
+
+Punkt 2 kan nu enkelt väljas.
+
+Välj punkt 3 vid
+
+x,y,z >  8  2  0
+
+Välj punkt 4 vid
+
+x,y,z >  2  2  0
+
+Välj slutligen den första punkten igen
+
+x,y,z >  2  0  0
+
+När den första punkten har valts igen är blockets bas helt formad. Du får samma meddelande som tidigare:
+
+Loop complete: Start next loop.
+
+Förskjut nu de återstående punkterna för det här blocket med förskjutningsfunktionen
+
+#### CAD > Build > Extrude/Offset Remaining
+
+Du ombeds ange förskjutningsvektorn enligt följande
+
+![Figure from page 83](/images/page-83-img-1.png)
+
+Ange förskjutningen som:
+
+X-offset > 0 Y-offset > 0 Z-offset > 2
+
+När blockkonstruktionen är klar uppmanas du automatiskt att ange objektets egenskaper ( CAD > Build > FFLoop)
+
+![Figure from page 80](/images/page-80-img-3.png)
+
+Ange följande:
+
+Block Name: Roadway
+
+Element Type: Fictitious Force Block Colour: 1
+
+Det här ortsblocket ska brytas ut i brytningssteg 1. Detta anges genom att ange Mining Step 1: 0
+
+Vi är nu klara och kan bygga blocket genom att klicka på knappen.
+
+#### Bygga ort 2
+
+Konstruera ett tredje block
+
+![Figure from page 84](/images/page-84-img-6.png)
+
+genom att välja punkt 1 vid
+
+x,y,z >  2  2  0
+
+Välj punkt 2 vid
+
+x,y,z >  2  6  0
+
+Välj punkt 3 vid
+
+x,y,z >  0  6  0
+
+Välj punkt 4 vid
+
+x,y,z >  0  2  0
+
+Välj den första punkten igen för att slutföra basen
+
+x,y,z >  2  0  0
+
+och förskjut sedan de återstående punkterna som tidigare
+
+CAD > Build > Extrude/Offset Remaining
+
+Därmed är konstruktionen av orten klar.
+
+#### Bygga kolpelaren
+
+![Figure from page 85](/images/page-85-img-4.png)
+
+Nu bör en korsning och två orter vara klara. Konstruera därefter en kolpelare.
+
+#### CAD > Build > FFLoop
+
+genom att välja punkt 1 vid
+
+x,y,z >  2  2  0
+
+Välj punkt 2 vid
+
+x,y,z >  8  2  0
+
+Välj punkt 3 vid
+
+x,y,z >  8  6  0
+
+Välj punkt 4 vid
+
+x,y,z >  2  6  0
+
+Välj den första punkten igen för att slutföra basen
+
+x,y,z >  2  2  0
+
+och förskjut sedan de återstående punkterna som tidigare
+
+CAD > Build > Extrude/Offset Remaining
+
+Därmed är konstruktionen av kolpelaren klar.
+
+När blockkonstruktionen är klar uppmanas du automatiskt att ange blockets egenskaper ( CAD > Build > FFLoop). Vi måste ange att blocket ska vara en kolpelare i stället för en utbrytning (standardinställningen). Följande visas:
+
+![Figure from page 86](/images/page-86-img-3.png)
+
+Ange följande:
+
+Block Name: Coal Pillar Element Type: Fictitious Force Block Colour: 3
+
+Vi måste ange att blocket har materialegenskaperna för kol. Det görs genom att definiera materialnummer 2 för kol i brytningssteg 1. Detta anges genom att ange
+
+Mining Step 1: 2
+
+Samma pelare kan brytas ut i steg 2 genom att ange materialkoden
+
+Mining Step 2: 0
+
+Vi är nu klara och kan bygga blocket.
+
+#### Spara geometrin
+
+Nu har vi konstruerat ett litet hörn av den önskade brytningsgeometrin. Innan vi går vidare är det lämpligt att spara modellen i dess nuvarande skick. För att göra det väljer vi
+
+#### File > Save Model As
+
+Spara med namnet "COAL.INP"
+
+#### Utöka geometrin
+
+Den konstruerade modellen utgör bara en liten del av den slutliga modellen. Det är enkelt att upprepa mönstret genom att kopiera det flera gånger. För att göra det måste vi välja kopieringsfunktionen
+
+CAD > Edit > Copy Entities
+
+Funktionen kan också väljas i verktygsfältet CAD enligt följande:
+
+Välj CAD > Edit i verktygsfältet CAD
+
+Undermenyn med redigeringsfunktioner visas
+
+![Figure from page 87](/images/page-87-img-7.png)
+
+Välj följande för att aktivera kopieringsfunktionen
+
+#### CAD > Edit > Copy Entities
+
+Nu uppmanas du att bygga upp en lista över objekt som ska kopieras
+
+![Figure from page 87](/images/page-87-img-12.png)
+
+Håll ned Shift-tangenten och dra upp ett markeringsfönster (alternativt kan du välja funktionen för korsande fönster).
+
+**Second corner of window**
+
+Alla objekt inom markeringsfönstret (dvs. korsningen, orterna och kolpelaren) ska nu vara markerade.
+
+Du kan nu kopiera de markerade objekten genom att klicka på kopieringsknappen
+
+Du ombeds ange kopieringsförskjutningsvektorn enligt följande:
+
+![Figure from page 88](/images/page-88-img-8.png)
+
+Det finns många sätt att välja kopieringsförskjutningsvektorn. Du kan skriva in önskad förskjutning som (8  0 0).
+
+Det går också enkelt att göra grafiskt genom att peka ut två punkter som definierar vektorn. Ställ först in snapläget till
+
+#### CAD > Snap > Rectangular Grid Snap
+
+(detta behöver bara göras om knappen för rutnätssnap inte redan är markerad).
+
+![Figure from page 89](/images/page-89-img-5.png)
+
+Du ombeds (överst på skärmen) peka ut förskjutningsvektorns första ände
+
+INPUT: Select first offset point
+
+Välj den här punkten vid
+
+x,y,z >  0  0  0
+
+Därefter ombeds du peka ut förskjutningsvektorns andra ände
+
+INPUT: Select second offset point
+
+Välj den här punkten vid
+
+x,y,z >  8  0  0
+
+Förskjutningen (8  0  0) visas nu i dialogrutan.
+
+Klicka nu på OK, så kopieras de markerade objekten genom att förskjutningsvektorn läggs till alla koordinater.
+
+![Figure from page 90](/images/page-90-img-1.png)
+
+Om du vill upprepa kopieringen bygger du antingen upp markeringsmängden på nytt eller väljer att återställa den föregående markeringsmängden, och kopierar sedan de markerade objekten genom att välja kopieringsfunktionen igen
+
+#### CAD > Edit > Copy Entities
+
+Vid behov kan kopieringen upprepas hur många gånger som helst för att duplicera brytningsmönstret i x- och y-riktningarna.
+
+Nu kan geometrin anses vara klar. Vi måste nu definiera placeringen av de rutnätsplan där resultat ska beräknas och ange materialegenskaperna.
+
+#### Bygga rutnätsplan
+
+**3 2 4 1**
+
+Vi måste nu bestämma var resultat ska beräknas. I det här exemplet är vi intresserade av spänningen i kolpelarna. Vi definierar därför ett rutnätsplan i tvärsnitt som går genom mitten av en av pelarna. Det konstrueras med ett plan med 4 hörn. För att konstruera planet väljer du menyfunktionen för rutnätsbyggande
+
+#### CAD > Build > Grid Plane
+
+Funktionen kan också väljas i verktygsfältet CAD enligt följande:
+
+Välj CAD > Build i verktygsfältet CAD
+
+Undermenyn med byggfunktioner visas
+
+Välj nu
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+#### CAD > Build > Grid Plane
+
+Eftersom vi ska skissa fritt måste snaprutnätet ställas in. Det görs med CAD > Snap > Rectangular Grid Snap. Funktionen kan väljas i verktygsfältet Build Entity
+
+![Figure from page 91](/images/page-91-img-14.png)
+
+Välj följande för att aktivera snaprutnätet
+
+#### CAD > Snap > Rectangular Grid Snap
+
+(detta behöver bara göras om knappen för rutnätssnap inte redan är markerad).
+
+Koordinaterna för markörens aktuella position visas i statusfältet. Om du vill ställa in det aktuella z-värdet klickar du på CAD > Snap > Cursor/Grid Setup, varvid följande visas:
+
+![Figure from page 78](/images/page-78-img-1.png)
+
+Ställ in origo och snapavstånd enligt följande:
+
+X-Origin > 0 Y-Origin > 0 Z-Origin > -2 Snap spacing > 1
+
+Om hårkorset inte rör sig i x-y-planet, välj
+
+knappen.
+
+Du ser att byggrutinen för rutnätsplan uppmanar dig att ange planets första hörn
+
+INPUT: Select point 1
+
+Flytta markören tills den önskade punkten hittas
+
+x,y,z >  9  4  -2
+
+Välj punkten genom att klicka en gång med vänster musknapp.
+
+Nästa hörn efterfrågas nu
+
+INPUT: Select point 2
+
+Välj punkt 2 vid
+
+x,y,z >  17  4  -2
+
+Om du väljer fel position för en punkt kan du enkelt ångra valet
+
+CAD > Build > Undo Point
+
+och försöka igen.
+
+När punkt 2 har valts är en kant av planet helt formad. För att slutföra planet kan du antingen ändra höjdnivån och välja de återstående 2 punkterna (dvs. punkterna 3 och 4), eller generera dem från de första 2 hörnen genom att lägga till en förskjutning. Om du vill använda det senare förfarandet väljer du förskjutningsfunktionen i verktygsfältet Build Entity
+
+CAD > Build > Offset Remaining
+
+![Figure from page 93](/images/page-93-img-1.png)
+
+Du ombeds ange förskjutningsvektorn enligt följande
+
+![Figure from page 83](/images/page-83-img-1.png)
+
+Ange förskjutningen som:
+
+X-offset > 0 Y-offset > 0 Z-offset > 6
+
+Punkterna 3 och 4 genereras från punkterna 2 respektive 1 genom att förskjutningsvärdena läggs till deras koordinater.
+
+![Figure from page 94](/images/page-94-img-1.png)
+
+Därmed är konstruktionen av rutnätsplanet klar (
+
+![Figure from page 95](/images/page-95-img-1.png)
+
+Ange ett beskrivande namn för rutnätsplanet och lämna kryssrutan Fixed Grid Spacing omarkerad.
+
+#### Ange materialegenskaper för sandstensvärdbergarten
+
+Vi måste nu ange egenskaper för värdmaterialet. Dessa anges med funktionen för materialegenskaper
+
+#### CAD > Properties > Material Properties.
+
+När detta alternativ väljs öppnas en undermeny med alternativ för redigering av materialegenskaper. Observera att materialnummer 1 per definition är värdmaterialet. Andra materialnummer används för att definiera alternativa materialzoner, till exempel kol, förkastningslera, återfyllning osv. Användaren uppmanas först ange det materialnummer som ska redigeras. Definiera först egenskaperna för värdmaterialet
+
+![Figure from page 95](/images/page-95-img-7.png)
+
+Ange följande:
+
+Material Name: Sandstone Host Material # : 1 Young's (deformation) Modulus: 11000 MPa Poisson's Ratio: 0.16
+
+De viskösa modulerna kan sättas till noll eftersom de endast används för att simulera krypresponsen i icke-linjär analys.
+
+Här vill vi använda Mohr-Coulomb-kriteriet. Ställ därför in
+
+Material Type: Mohr-Coulomb UCS: 60 MPa
+
+Kohesionsparametern används inte i det här fallet och kan därför sättas till noll.
+
+Friction Angle: 30°
+
+Dilatationsvinkeln används inte i det här fallet och kan därför sättas till noll.
+
+Spänningstillståndet före brytning kan nu anges
+
+CAD > Properties > Material Properties > Stress State
+
+![Figure from page 96](/images/page-96-img-11.png)
+
+Lämpligt fjärrfältsspänningstillstånd för den här modellen är
+
+sHmax constant:  5 MPa sHmin constant:  5 MPa sVert constant: 10 MPa
+
+Vi sätter spänningens variation med djupet till noll
+
+DsHmax variation:  0 MPa/m DsHmin variation:  0 MPa/m DsVert variation:  0 MPa/m
+
+Spänningsorienteringarna (riktning och stupning) ska också sättas till noll, så att sa och sb definieras som horisontella och sc som vertikal.
+
+Datum kan också sättas till noll eftersom det endast används för att definiera variationen med djupet.
+
+#### Ange materialegenskaper för kolflötsen
+
+Vi måste nu ange egenskaper för kolflötsen. Dessa anges med funktionen för materialegenskaper
+
+#### CAD > Properties > Material Properties
+
+När detta alternativ väljs öppnas en undermeny med alternativ för redigering av materialegenskaper. Kom ihåg att vi vid byggandet av kolpelaren angav att materialnummer 2 skulle användas för det blocket.
+
+Sätt Material # till 2.
+
+![Figure from page 97](/images/page-97-img-9.png)
+
+Ange följande:
+
+Material Name: Coal Seam Young's  (deformation) Modulus: 3500 MPa Poisson's Ratio: 0.25
+
+De viskösa modulerna kan sättas till noll eftersom de endast används för att simulera krypresponsen i icke-linjär analys.
+
+Här vill vi använda Mohr-Coulomb-kriteriet. Ställ därför in
+
+Material Type: Mohr-Coulomb UCS: 7.2 MPa
+
+Kohesionsparametern används inte i det här fallet och kan därför sättas till noll.
+
+Friction Angle: 27°
+
+Dilatationsvinkeln används inte i det här fallet och kan därför sättas till noll.
+
+Spänningstillståndet före brytning kan nu anges
+
+#### CAD > Properties > Material Properties > Stress State
+
+![Figure from page 98](/images/page-98-img-9.png)
+
+Vi vill att den initiala spänningen i kolet ska vara densamma som i sandstensvärdbergarten, så använd Copy from material 1.
+
+#### Ange styrparametrar
+
+Vi måste nu ange parametrar för att styra modellens diskretisering och lösning. Dessa anges med funktionen för styrparametrar
+
+#### CAD > Properties > Control Parameters
+
+När detta alternativ väljs öppnas en dialogruta med alternativ för styrparametrarna
+
+![Figure from page 99](/images/page-99-img-1.png)
+
+Ange följande:
+
+Job Title: Coal Pillar Model
+
+Alla parametrar kan lämnas på sina standardvärden utom spänningstolerans, elementlängd och rutnätsavstånd.
+
+Stress Tolerance: 0.01 MPa
+
+ska sättas till cirka 0.1% av fjärrfältets spänningstillstånd. Detta säkerställer att ytspänningarna under lösningen beräknas med 0.01 MPa numerisk noggrannhet.
+
+Element Length: 4
+
+ska sättas lika med två gånger kolflötsens tjocklek. Parametern styr den minsta randelementstorleken som används där smala flötsar eller pelare finns. Detta säkerställer att ett välkonditionerat och lätt lösbart problem formuleras.
+
+Grid Spacing: 0.5
+
+ska sättas till cirka en fjärdedel av flötsens tjocklek. Parametern styr den minsta randelementstorleken och det minsta avståndet på rutnätsplanet som används där det passerar nära eller skär modellen. Noggranna resultat kan fås ända ned till ett avstånd av hälften av detta avstånd från modellens ytor. Parametern säkerställer också att ett tillräckligt antal spänningspunkter beräknas inom pelaren för att ge jämna isolinjer.
+
+Användaren kan fritt välja ett större värde för rutnätsavståndet. Det ger ett mindre problem och därmed kortare körtider. Med större randelement blir dock resultaten mindre noggranna, särskilt nära modellens ytor, och med ett större rutnätsavstånd kan jämna isolinjer inte genereras.
+
+Föreslagna värden för diskretiserings- och grupperingsparametrarna är följande:
+
+_DON_ =0.5, _DOL_ = _DOC_ =1, _DOE_ = _DOG_ =2 för 10-20% fel _DON_ =0.5, _DOL_ = _DOC_ =2, _DOE_ = _DOG_ =4 för 5-10% fel _DON_ =1.0, _DOL_ =DOC=4, _DOE_ = _DOG_ =8 för &lt; 5% fel
+
+Grova analysresultat rekommenderas för alla problem utom de där ökad noggrannhet krävs. Med den här inställningen kan numeriska fel på 10-20% förväntas i spänningsprognoser. Inställningarna för detaljerade analysresultat ger 5-10% numeriskt fel. Inställningarna för resultat med hög noggrannhet ger mindre än 5% numeriskt fel. Användaren kan fritt ange högre noggrannhetsinställningar för dessa parametrar, men det ger ett större problem och därmed längre körtider.
+
+#### Köra en Map3D-analys
+
+Nu är modellkonstruktionen klar och vi är redo att starta en analys. Om du använder Map3D Fault-Slip får du en elastisk lösning på problemet. Om du använder Map3D NonLinear genomförs en fullständig icke-linjär analys.
+
+Analysen startas från huvudmenyn.
+
+![Figure from page 100](/images/page-100-img-6.png)
+
+Du kan köra hela analysen genom att välja
+
+#### BEM Analysis
+
+Här gör vi det i etapper. Välj först
+
+#### Discretization
+
+Om du har ändrat modellen sedan den senast sparades uppmanas du att spara ändringarna.
+
+När analyserna Intersections och Discretization är klara väljer du
+
+#### Analysis > Graphics
+
+I grafikläge ska du välja alternativet för diskretiserad vy
+
+#### View > Render > Discretize
+
+Då kan du se hur blockytorna har diskretiserats i randelement. Konturlinjer måste vara påslagna för att de enskilda elementen ska synas
+
+#### View > Render > Block Outlines
+
+För att se hur rutnätet har diskretiserats (aktivera verktygsfältet Contour om det inte syns med Tools > CAD Toolbar) väljer du
+
+#### Plot > Grid Selection > Grid #1
+
+i verktygsfältet Contour
+
+Diskretiseringsanalysen kan upprepas hur många gånger som helst med olika värden för rutnätsavstånd samt diskretiserings- och grupperingsparametrar, tills önskad täthet av randelement och rutnätspunkter har uppnåtts.
+
+När du är nöjd kan du fortsätta med BEM-analysen (matrisuppbyggnad och lösning) genom att välja
+
+#### Analysis
+
+i huvudmenyn och sedan välja
+
+#### BEM Analysis
+
+När analysen är klar väljer du
+
+#### Analysis > Graphics
+
+I grafikläge kan du plotta isolinjer för valfri parameter. Om du till exempel vill visa isolinjer för största huvudspänning väljer du
+
+Plot > Stress > S1 Major Principal Stress
+
+Då genereras en isolinjeplot på rutnätsplanet.
+
+Tolkning av resultaten behandlas inte här.

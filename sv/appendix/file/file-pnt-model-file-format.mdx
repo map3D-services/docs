@@ -1,0 +1,53 @@
+---
+title: "Fil > PNT Model File Format"
+---
+
+PNT-formatet är en universell ASCII-datafil med filändelsen ".PNT".
+
+Formatet är användbart för att utbyta rådata från modeller med annan CAD-programvara.
+
+Kommentarsrader måste börja med en asterisk "*" i kolumn 1.
+
+Map3D FF-block och DD-plan lagras som en serie polylinjer enligt följande:
+
+**x1 y1 z1 3 colour mtype x2 y1 z1 2 x3 y3 z3 2 x4 y4 z4 2 x5 y5 z5 1 x6 y6 z6 1 x7 y7 z7 1 x8 y8 z8 1**
+
+där **xi yi zi** anger koordinaterna för varje punkt,
+
+- **3** anger att punkten är början på en ny polylinje,
+
+**2** anger att punkten ingår i blockets botten,
+
+- **1** anger att punkten ingår i blockets topp. Det här värdet används endast för att definiera 3D-blockformer.
+
+**colour** anger det färgnummer som används för att visa blocket.
+
+Totalt 10 färger är tillgängliga för visning.
+
+- De är numrerade 1 till 10, 11 till 20, 21 till 30 osv., så att samma färg visas för nummer 1, 11, 21, 31..., 2, 22, 32... osv.
+
+**mtype** anger vilken typ av randelement som används för blocket.
+
+För tredimensionella objekt som utbrytningar, områden med alternativt material, återfyllda brytningsrum osv. ska element av typen fiktiv kraft (Fictitious Force) typ 1 användas
+
+CAD > Build > Block och CAD > Build > Block för mer information.
+
+- Element av typen förskjutningsdiskontinuitet (Displacement Discontinuity) typ 2 ska användas för tabulära brytningsutbrytningar, sprickor och förkastningsplan
+
+CAD > Build > DDLoop för mer information.
+
+Inaktiva element (98 för inaktiva 3D-block och 99 för inaktiva DD-plan) kan användas för att visa objekt som endast ska tas med för visualisering och inte användas i själva spänningsanalysen.
+
+Ytterligare polylinjer anges genom att upprepa sekvensen (dvs. börja en ny rad med talet **3**).
+
+#### Anmärkningar
+
+Använd olika färgnummer för att representera logiska grupperingar av block (t.ex. för olika nivåer, sektioner eller logiska brytningsenheter som förberedelse, brytning osv.). Färgerna kan definieras av användaren med
+
+#### Tools > Custom Colours
+
+Map3D kombinerar automatiskt alla block med samma färgnummer till enskilda komplexa former.
+
+Eftersom det är enkelt att slå på och av visningen av specifika blockfärgsnummer är detta ett effektivt sätt att arbeta med komplexa modelldata
+
+#### View > Hide Block Colours

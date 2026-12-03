@@ -1,0 +1,35 @@
+---
+title: "Pack and Renumber Clines"
+---
+
+Packar och numrerar om alla konstruktionslinjer.
+
+Koordinatpunkter som ligger mycket nära varandra slås samman. Hörn på konstruktionslinjer som har samma läge använder samma koordinatpunktsnummer och flyttas därför tillsammans vid alla koordinatredigeringar (Cad > Edit). Funktionen är användbar för att eliminera små glapp och överlappningar mellan intilliggande konstruktionslinjer.
+
+Alla möjliga konstruktionslinjesegment med samma färg länkas samman till sammanhängande linjer mellan skärningspunkter.
+
+**6**
+
+![Figure from page 445](/images/page-445-img-2.png)
+
+I detta exempel bildas tre linjesegment som består av följande punktgrupper
+
+- Linjesegment 1:  10, 1, 2, 3, 4.
+
+- Linjesegment 2:  4, 5, 6, 7, 8, 9, 10.
+
+- Linjesegment 3:  4, 10.
+
+När du startar funktionen ombeds du ange en sökradie för packningen
+
+![Figure from page 443](/images/page-443-img-14.png)
+
+Radius. Detta värde används för att slå samman punkter som ligger nära varandra. Värdet noll innebär att parametern inte används. Map3D slår då i stället samman punkter som ligger inom en sökradie på en tusendel av kantlängden från linjen. Var mycket försiktig när du anger ett värde skilt från noll, eftersom stora värden kan orsaka fler problem än de löser genom att för många punkter slås samman.
+
+Alla oanvända koordinatnummer tas bort från koordinatlistan.
+
+Funktionen bör användas innan funktionen CAD > Edit > Smooth Construction lines används.
+
+Funktionen bör användas innan funktionen CAD > Snap > Trace Cline Snap används.
+
+Konstruktionslinjer kan packas upp med funktionen CAD > Unpack Clines.

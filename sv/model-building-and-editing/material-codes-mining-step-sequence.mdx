@@ -1,0 +1,45 @@
+---
+title: "Materialkoder - sekvens av brytningssteg"
+---
+
+Sekvensen av brytningssteg anges helt enkelt genom att lämpliga materialkoder anges vid önskat brytningssteg. Materialkoden anger numret på det material som finns inuti blocket. Som standard är värdmaterialet materialnummer 1. Varje område som har andra egenskaper än värdmaterialet (initialspänning, elastiskt svar eller hållfasthet) ska helt enkelt tilldelas ett positivt materialkodnummer som anger vilka egenskaper som ska höra till varje grupp av block.
+
+Materialkod 0 anger att elementet har ytspänningar lika med noll. Detta är standardvärdet och används normalt för utbrytningsytor, markyta och dagbrottsväggar.
+
+Materialkod -M (t.ex. -2) anger att elementet har ytspänningar som motsvarar det spänningstillstånd som hör till materialnummer M. Detta är användbart för att modellera trycksatta öppningar eller spänningar som varierar med djupet (t.ex. återfyllning).
+
+Materialkod +M (t.ex. 2) anger att det omslutna området ska uppföra sig enligt de egenskaper som hör till materialnummer M. Koden används för att ange områden med andra egenskaper än värdmaterialet (t.ex. malm, gång, återfyllning osv.).
+
+Materialkoder tilldelas under modellbyggnaden med
+
+CAD > Build > Block
+
+CAD > Build > DD Loop
+
+CAD > Build > FF Loop
+
+Materialkoder kan tilldelas när som helst med
+
+CAD > Edit > Entity Properties
+
+Du uppmanas enligt följande
+
+![Figure from page 50](/images/page-50-img-1.png)
+
+I det här exemplet används det valda blocket inte i steg 1. Vid brytningssteg 2 tilldelas det egenskaperna för materialnummer 2. Vid brytningssteg 3 grävs blocket ut. Slutligen, vid brytningssteg 4, återfylls blocket med materialnummer 4.
+
+Det här förfarandet kan användas med element av typen fiktiv kraft för att definiera tredimensionella zoner med olika spänningar och materialegenskaper (t.ex. styva gångar, mjuka malmzoner eller plasticerande zoner). Det kan också användas med element av typen förskjutningsdiskontinuitet för att definiera plana zoner med olika spänningar och materialegenskaper (t.ex. förkastningar fyllda med förkastningslera, tabulär brytning med plasticerande pelare).
+
+Materialkoderna kan ges olika värden vid varje brytningssteg. Om ingen materialkod tilldelas (dvs. materialkoden lämnas tom) förblir blocket inaktivt.
+
+Det är viktigt att komma ihåg konventionen att högre materialnummer (materialkoder) har företräde framför lägre materialnummer. Konventionen har införts för att undvika tvetydighet när skärningen mellan flera olika objekt beaktas, till exempel en förkastning med en gång, eller återfyllning som placerats i en del av ett brytningsrum. För att undvika problem bör du använda de högsta materialnumren för återfyllning.
+
+Vid simulering av styva förstärkningssystem som bågar, stålramar, stämp, tjocka beklädnader, kistor, stark återfyllning osv. är det nödvändigt att modellera bergets rörelse fram till den tidpunkt då förstärkningen placeras och sedan lägga in förstärkningselementen antingen i ett spännings- och töjningsfritt tillstånd eller med en angiven förspänning. För att göra detta måste du först gräva ut det önskade förstärkningselementet (antingen ett 3D FF-block eller ett DD-plan) till det önskade förspända tillståndet (använd materialkod noll för noll spänning eller ett negativt materialnummer för ett angivet spänningstillstånd) och sedan, i ett följande brytningssteg, lägga in förstärkningsmaterialet (använd ett positivt materialnummer för detta). När alternativet Analysis > Options > Zero Strain Support Placement är markerat utför Map3D de beräkningar som krävs för att placera förstärkningselement i ett spännings- och töjningsfritt tillstånd eller med en angiven förspänning vid det aktuella brytningssteget. Att gräva ut till ett tillstånd med noll eller angiven spänning och sedan lägga in ett annat material signalerar till Map3D att utföra de nödvändiga beräkningarna.
+
+Det här förfarandet är särskilt användbart för simulering av konstruktiva förstärkningselement och kan hantera placering, ändring av egenskaper och efterföljande borttagning vid behov. Alternativet har aktiverats för användning med 3D FF-block och/eller DD-plan.
+
+Utan det här alternativet placeras alla material i deformationstillståndet före brytning. Det kan ge felaktigt stora spänningar, särskilt i styva förstärkningselement.
+
+Den uppnådda brytningssekvensen kan visas i Map3D grafikläge genom att helt enkelt växla mellan brytningsstegen med
+
+File > Mining Step

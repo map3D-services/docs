@@ -1,0 +1,207 @@
+---
+title: "User defined plot"
+---
+
+Isolinjeplottar en användardefinierad spänningskomponent.
+
+![Figure from page 242](/images/page-242-img-18.png)
+
+#### Spänningar:
+
+- S1 S2 S3 huvudspänningskomponenter s1 s2 s3
+
+- Sxx Syy Szz Sxy Syz Sxz kartesiska spänningskomponenter sxx syy szz txy tyz tzx
+
+- Tmax maximal skjuvspänning ½(s1 - s3)
+
+- Toct oktaedrisk skjuvspänning toct = ¹/3 [(s1 - s2)² + (s2 - s3)² +(s3 - s1)²]<sup>½</sup>
+
+- Smean medelspänning smean = ¹/3 (s1 + s2 + s3)
+
+- Ti Si maximal skjuv- och normalspänning i rutnätsplanet tip sip
+
+- S1i S3i största och minsta spänning tangentiellt mot rutnätsplanet s1i s3i
+
+- Tu Su maximal skjuv- och normalspänning i det ubikvitära planet tub sub. Det ubikvitära skjuvplanets orientering ställs in med
+
+- S1u S3u största och minsta spänning tangentiellt mot det ubikvitära planet s1u s3u \]
+
+- Effective/Total effektiv spänning eller totala spänningskomponenter. Dessa alternativ används endast i Map3D Thermal-Fluid Flow, eftersom denna kod medger beräkning av stationära porvattentrycksfördelningar.
+
+- Induced/Absolute inducerad spänning eller absoluta spänningskomponenter (dvs. spänningen utan bidraget från ursprungsspänningen).
+
+#### Töjningar:
+
+- e1 e2 e3 största huvudtöjning e1 e2 e3
+
+- exx eyy ezz exy eyz exz kartesiska töjningskomponenter exx eyy ezz exy eyz ezx
+
+- emax maximal skjuvtöjning ½(e1 - e3)
+
+- eoct oktaedrisk skjuvtöjning eoct = ¹/3 [(e1 - e2)² + (e2 - e3)² +(e3 - e1)²]<sup>½</sup>
+
+- evol volymtöjning evol = (e1 + e2 + e3)
+
+- esi eni maximal skjuv- och normaltöjning i rutnätsplanet esi eni
+
+- e1i e3i största och minsta töjning tangentiellt mot rutnätsplanet e1i e3i
+
+- esu enu maximal skjuv- och normaltöjning i det ubikvitära planet esu enu
+
+- e1u e3u största och minsta töjning tangentiellt mot det ubikvitära planet e1u e3u
+
+- Elastic/Plastic/Total elastiska, plastiska eller totala töjningskomponenter. Dessa alternativ används endast i Map3D Non-Linear, eftersom denna kod medger beräkning av icke-linjära töjningar.
+
+- Induced/Absolute inducerad töjning eller absoluta töjningskomponenter (dvs. töjningen utan bidraget från ursprungsspänningen).
+
+#### Förskjutningar:
+
+- ut total förskjutning, dess riktning och stupning dt
+
+- · ux uy uz kartesiska förskjutningskomponenter dx dy dz
+
+- uni förskjutning normalt mot rutnätsplanet dni
+
+- umi maximal förskjutning tangentiellt mot rutnätsplanet dmi
+
+- unu förskjutning normalt mot det ubikvitära planet dnu
+
+- umu maximal förskjutning tangentiellt mot det ubikvitära planet dmu
+
+#### Termiskt flöde/vätskeflöde:
+
+- t temperatur/hydraulisk höjd
+
+- qt totalt flöde, dess riktning och stupning.
+
+- qx qy qz kartesiska flödeskomponenter.
+
+- qni förskjutning normalt mot rutnätsplanet.
+
+- qmi maximal förskjutning tangentiellt mot rutnätsplanet.
+
+- qnu förskjutning normalt mot det ubikvitära planet.
+
+- qmu maximal förskjutning tangentiellt mot det ubikvitära planet.
+
+#### Funktioner:
+
+- sin() cos() tan()   trigonometriska funktionerna sinus, cosinus och tangens.
+
+- asin() acos() atan()   inversa trigonometriska funktioner.
+
+- sqrt()   kvadratrotsfunktion.
+
+- log()   naturlig logaritmfunktion.
+
+- log10()   tiologaritmfunktion.
+
+- exp()   exponentialfunktion (antilogaritm).
+
+- abs()   absolutbelopp.
+
+- n() an()   normal och invers normal sannolikhetsfördelning. Argumentet som används med normalfördelningen är (Ds1/ _s_ ), vilket representerar överskottet av största huvudspänning dividerat med standardavvikelsen (se ).
+
+- t(,) at(,)   t- och invers t-sannolikhetsfördelning. Argumentet som används med t-fördelningen är (Ds1/ ( _sg),n_ -2), där Ds1 representerar överskottet av största huvudspänning, _s_ representerar standardavvikelsen, _n_ representerar antalet datapunkter och _g_ representerar faktorn  [1 + 1/ _n_ + (s3 - sm) ²/s3²/( _n_ -1)]<sup>½</sup>, där sm representerar medelvärdet av s3 och s3 representerar standardavvikelsen för s3.
+
+- sgn()   teckenfunktion som returnerar +1 för positiva värden, -1 för negativa värden och 0 för värden med en storlek mindre än 10<sup>-12</sup> .
+
+#### Hållfasthet:
+
+- ds1 överskott av största huvudspänning Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+- dtmax överskott av maximal skjuvspänning Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1) = [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+- dtoct överskott av oktaedrisk skjuvspänning Dtoct = toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+- NS1 sannolikhet enligt normalfördelningen N(Ds1 /std)
+
+- SFA Hållfasthet/spänning kan bestämmas för Mohr-Coulomb som ( _UCS_ + _q_ s3 )/ s1
+
+- eller för Hoek-Brown som [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+- SFB Hållfasthet/spänning kan bestämmas för Mohr-Coulomb som ( _UCS_ + _q_ s3 - s3 )/(s1 - s3) eller för Hoek-Brown som [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / (s1 - s3)
+
+- SFC Hållfasthet/spänning kan bestämmas för Mohr-Coulomb som [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+eller för Hoek-Brown som &#123;Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+- dTip överskott av skjuvspänning i planet Dtip = tip - [ Cohesion + sip tan(j) ]
+
+- NTip sannolikhet enligt normalfördelningen N(Dtip /std)
+
+- SFip Hållfasthet/spänning kan bestämmas som [ Cohesion + sip tan(j) ] / tip
+
+- dSip överskott av väggspänning i planet Dsip = [ 3 s1i - s3i ] - UCS
+
+- RCFip bergtillståndsfaktor (Rock Condition Factor) för väggspänningen i planet RCFip = [ 3 s1i - s3i ]/UCS
+
+- dTub överskott av skjuvspänning i det ubikvitära planet Dtub
+
+- NTub sannolikhet enligt normalfördelningen N(Dtub /std)
+
+- SFub Hållfasthet/spänning kan bestämmas som [ Cohesion + sub tan(j) ] / tub
+
+- dSub överskott av väggspänning i ub-planet Dsub = [ 3 s1ub - s3ub ] - UCS
+
+- RCFub bergtillståndsfaktor (Rock Condition Factor) för väggspänningen i ub-planet RCFip = [ 3 s1ub - s3ub ]/UCS
+
+- UB# Plottar numret på den UB-uppsättning (1, 2 eller 3) som har det största värdet på Dtub
+
+- _UCS phi q_ Mohr-Coulomb-hållfasthetsparametrar som definieras med Plot > Strength Factors > Rockmass Strength Parameters. Observera att dessa parametrar endast är definierade om du har angett hållfasthetskriteriet Mohr-Coulomb eller Druker-Prager
+
+- _RMa_ Bergmassans hållfasthet definierad för Mohr-Coulomb som ( _UCS_ + _q_ s3 )
+
+eller för Hoek-Brown som [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+- _RMb_ Bergmassans hållfasthet definierad för Mohr-Coulomb som ( _UCS_ + _q_ s3 - s3 )
+
+- eller för Hoek-Brown som [ Ö( _m_ scs3 + _s_ sc²) ]
+
+- _RMc_ Bergmassans hållfasthet definierad för Mohr-Coulomb som [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1) eller för Hoek-Brown som &#123;Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/2
+
+- _IP_ Hållfasthet i planet definierad med Mohr-Coulomb som [ Cohesion + sip tan(j) ]
+
+- _UB_ Ubikvitär hållfasthet definierad med Mohr-Coulomb som [ Cohesion + sub tan(j) ]
+
+- _sc_ Hoek-Brown-hållfasthetsparameter som definieras med Plot > Strength Factors > Rockmass Strength Parameters. Observera att denna parameter endast är definierad om du har angett hållfasthetskriteriet Hoek-Brown
+
+#### Läge:
+
+- x y z   rutnätspunktens koordinater.
+
+#### Övrigt:
+
+- Dgrid avstånd till närmaste yta från varje rutnätspunkt.
+
+- Dol avstånd till närmaste rutnät _Dgrid_ dividerat med rutnätsavståndet _Lgrid_ .
+
+- f1 f2... användardefinierade materialparametrar. Dessa kan definieras med Plot > Properties > Material Properties > User defined Parameters.
+
+#### Operatorer:
+
+- + - * / ^   operatorerna för addition, subtraktion, multiplikation, division och exponentiering. Observera att exponentiering beräknas först, därefter multiplikation och division och slutligen addition och subtraktion.
+
+- () [] &#123;&#125;   parentestyper. Parentespar måste stämma överens.
+
+- >   maximivärde. Om plottekvationen till exempel anges som s1 > 10 plottas det större av s1 och 10.
+
+- &lt;   minimivärde. Om plottekvationen till exempel anges som s1 &lt; 10 plottas det mindre av s1 och 10.
+
+- " "   kommentar.
+
+#### Övrigt:
+
+- phi:   atan(Ti/Si) plottar den friktionsvinkel som krävs för att motstå glidning på en förkastning, en sprickuppsättning eller ett lagerplan som har samma orientering som rutnätsplanet.
+
+- Mohr-Coulomb:   60 + S3*tan(45+30/2)^2   plottar hållfastheten för ett Mohr-Coulomb-kriterium med en UCS på 60 och friktionsvinkel 30°. Ekvationen _UCS_ + S3* _q_ eller alternativt _UCS_ +S3*tan(45+ _phi_ /2)^2 kan också användas här om hållfasthetsparametrarna tidigare har
+
+- definierats med Plot > Strength Factors > Rockmass Strength Parameters.
+
+- Hoek:     S3 + sqrt( 0.1*60*S3 + 0.005*60^2 )   plottar hållfastheten för ett Hoek-Brown-kriterium med sc 60, m 0.1 och s 0.005.
+
+- Range – ställer in isolinjeintervallet.
+
+- Plot – genererar isolinjeplotten på nytt.
+
+Med rullgardinslistan kan upp till 20 olika ekvationer sparas. De sparas mellan Map3D-sessioner i filen map3d.ini.

@@ -1,0 +1,43 @@
+---
+title: "Konstruktion av alternativa materialzoner"
+---
+
+Modeller som använder flera material byggs upp med liknande principer som vanliga utbrytningsmodeller. I stället för att definiera ett blocks insida som utbruten (dvs. materialkod noll) anger man helt enkelt numret på det material som finns inuti blocket.
+
+Som standard är omgivande material materialnummer 1. Varje område som har en annan uppsättning egenskaper (initialspänning, elastisk respons eller hållfasthet) måste definieras på samma sätt som en utbrytning definieras, med randelement av typen fiktiv kraft. I stället för att tilldela dessa block ett nollvärde (för att ange noll ytspänning) eller ett negativt materialkodnummer (för att ange ett visst angivet spänningstillstånd) tilldelas de helt enkelt ett positivt materialkodnummer som anger de egenskaper som ska höra till varje enskild grupp av block.
+
+Kom ihåg att komplexa utbrytningsformer byggs genom att flera block med samma blocknummer kombineras till den önskade formen. På exakt samma sätt bildas separata områden, vart och ett med en egen uppsättning materialegenskaper, genom att den önskade formen byggs av många block som har samma blocknummer.
+
+Det är viktigt att använda så få blocknummer som möjligt, eftersom alla ytor mellan grupper av block med olika blocknummer bevaras i databasen.
+
+Det finns två metoder för att definiera områden som ska tilldelas materialnummer 2 eller högre (dvs. ett annat materialnummer än det omgivande materialet).
+
+![Figure from page 47](/images/page-47-img-4.png)
+
+I den första metoden byggs områden med olika materialnummer av block som ser ut precis som utbrytningar.
+
+Tekniken är användbar för att definiera detaljer, till exempel zoner med låg elasticitetsmodul runt utbrytningarnas periferi. Det är också den bästa metoden för att definiera isolerade objekt såsom styva gångar eller sprängskadade pelare.
+
+![Figure from page 47](/images/page-47-img-7.png)
+
+Den andra metoden för att definiera områden är ett mer globalt angreppssätt där ett helt utbrytningssystem (eller en del av det) omges av en uppsättning block som definierar till exempel malmzonen. Det är tillåtet att omsluta ett hölje med ett annat (dvs. som skalen på en lök) och att låta höljen överlappa varandra. Orter får till exempel sticka ut genom malmzonen in i den omgivande bergmassan. Map3D skapar de skärningar som krävs.
+
+De två metoderna kan användas samtidigt. Det är tillåtet att använda block som definierar ett globalt område enligt den andra metoden. Dessa block kan antingen helt eller endast delvis omsluta andra utbrytningar som har definierats enligt den första metoden.
+
+![Figure from page 48](/images/page-48-img-2.png)
+
+Det enda som strikt måste beaktas vid definition av flera materialzoner är konventionen att högre materialnummer har företräde framför lägre. Konventionen har införts för att undanröja tvetydigheten när skärningen mellan två olika strukturer beaktas, till exempel en förkastning och en gång. När en förkastning och en gång skär varandra är det inte uppenbart om förkastningen ska antas fortsätta genom gången eller tvärtom. Ett annat exempel är en gång som skär en malmzon. Ska gången antas vara genomgående och skära genom malmen, eller ska malmen antas vara genomgående och skära av gången?
+
+I båda fallen är det den struktur som har tilldelats det högre materialnumret som är genomgående. Om förkastningen tilldelades materialnummer 4, gången materialnummer 3 och malmen materialnummer 2 skulle förkastningen vara genomgående. Eftersom den har det högsta materialnumret skulle förkastningen vara obruten genom malmen och genom gången, men givetvis inte genom utbrytningar. Eftersom malmen har det lägsta materialnumret skulle den inte skära genom gången, utan i stället skulle gången skära genom malmen.
+
+Följande döljfunktioner kan användas för att avgöra vilket material som skär genom andra material:
+
+#### View > Hide > Solids
+
+#### View > Hide > Unused
+
+Logik har byggts in för att stödja skärning mellan upp till fem strukturer samtidigt (dvs. skärning mellan block med fem olika blocknummer). Ett obegränsat antal block kan skära varandra, men högst fem kan skära varandra på samma plats. Detta gör det möjligt att till exempel ange malmzoner med flera lager, med utbrytningar på båda sidor om kontakten och en förkastning som löper längs kontakten. Map3D upptäcker automatiskt block som är delvis eller helt inneslutna i andra block samt block som gränsar till andra block, vilket gör att ett praktiskt taget obegränsat antal områden med olika materialtyper kan beaktas i en analys.
+
+När utbrytningsgeometrin visas i grafikläge kan användaren flytta muspekaren över ett block av intresse. När en musknapp trycks ned visas blocknumret och blocknamnet. Dessutom visas materialkoden som är tilldelad blocket och materialkoden för det område som gränsar till eller omsluter blockytan. För blockytor som gränsar till det omgivande materialet är till exempel den angränsande materialkoden ett (kom ihåg att material ett representerar den omgivande bergmassan). Om blockytan gränsar till en utbrytning som har tilldelats materialkod 2 blir den angränsande materialkoden 2.
+
+Under analysen genereras resultat på fältpunktsrutnät. Map3D avgör automatiskt om rutnätspunkter ligger inuti utbrytningar eller inom områden med andra materialegenskaper. När isolinjeresultat visas kan användaren flytta muspekaren över den fältpunkt som är av intresse. När en musknapp trycks ned visas materialkoden för det område där fältpunkten ligger, tillsammans med koordinater, förskjutningar och spänningstillstånd. Observera att beräkningar av hållfasthetsfaktor görs med de materialegenskaper som är angivna för det området. Detta gör det möjligt att bedöma hållfasthet, som kan skilja sig från ett område till ett annat.

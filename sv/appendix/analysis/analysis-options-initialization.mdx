@@ -1,0 +1,25 @@
+---
+title: "Analys > Alternativ > Initialization"
+---
+
+Initialisera modellen så att analysen fortsätter från den punkt där en tidigare analys avslutades.
+
+Med det här alternativet kan du starta en ny analys från den punkt där en tidigare modell avslutades. Alla icke-linjära komponenter, komponenter för nolltöjning och seismisk belastning (seismisk belastning endast i Map3Di) förs över från den tidigare analysen till den nya modellen.
+
+För att funktionen ska fungera korrekt måste den nya modellen innehålla alla modelldata (geometri) som initialiseringsmodellen har, samt eventuella nya data, brytningssteg eller rutnät. Det finns inget krav på att använda samma diskretisering eller samma rutnätsplan.
+
+För att initialisering ska fungera måste följande filer vara intakta:
+
+file.00n där n anger numret på det brytningssteg där den tidigare analysen avslutades. file.dms används endast med alternativet för nolltöjning (Analysis > Options > Zero Strain Support Placement).
+
+file.hms används endast av Map3Di och används för att ackumulera fältbelastningen allteftersom analysen fortskrider.
+
+Anmärkningar:
+
+Den här funktionen måste vara markerad innan Map3D BEM-analysen genomförs
+
+#### Analysis > BEM Analysis
+
+Det här alternativet kräver ytterligare beräkningar och ökar därför analystiden.
+
+Se Analysis > Options > Restart för att starta om en analys som har avbrutits eller stoppats av ett strömavbrott eller en krasch i operativsystemet.

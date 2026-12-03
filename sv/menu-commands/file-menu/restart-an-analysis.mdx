@@ -1,0 +1,21 @@
+---
+title: "Restart an Analysis"
+---
+
+Startar om en analys som avbrutits eller avbröts av ett strömavbrott eller en krasch i operativsystemet.
+
+Funktionen går igenom alla brytningssteg som hör till den valda omstartsfilen för att avgöra vid vilket brytningssteg analysen avbröts. Därefter kontrolleras att alla temporära filer som krävs för omstart finns tillgängliga. Slutligen visas denna information, och om det är möjligt erbjuds alternativet att starta om analysen från den punkt där den avbröts.
+
+För att kunna starta om måste följande temporära filer vara intakta:
+
+- file.00n, där n är numret på det brytningssteg där analysen avbröts.
+
+- file.1 och file.2 - dessa filer används för att starta om lösaren.
+
+- file.dms - denna fil används endast med alternativet för noll töjning (Analysis > Options > Zero Strain Support Placement).
+
+- file.hms - denna fil används endast av Map3Di och används för att ackumulera fältbelastningen allteftersom analysen fortskrider.
+
+Anmärkningar:
+
+Se Analysis > Options > Initialize för att starta en ny analys från den punkt där en tidigare modell avslutades.

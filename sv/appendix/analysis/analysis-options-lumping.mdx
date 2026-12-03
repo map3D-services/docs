@@ -1,0 +1,19 @@
+---
+title: "Analys > Alternativ > Lumping"
+---
+
+Förberäkna koefficientmatrisens storlek – under diskretiseringsanalysen.
+
+För att exakt kunna avgöra hur mycket tillfälligt diskutrymme som krävs för att lagra koefficientmatrisen under en Map3D BEM-analys måste en grupperingsprocedur genomföras. Det här alternativet utför grupperingsproceduren under diskretiseringsanalysen (dvs. före Map3D BEM-analysen).
+
+Randelementmetoden genererar en helt fylld koefficientmatris med storleken 4•n² byte, där n är antalet frihetsgrader. Även för små problem kan kraven på diskutrymme och analystid bli mycket stora (t.ex. kräver 20,000 frihetsgrader 2 GByte diskutrymme utan gruppering). Stora problem blir snabbt omöjliga att lösa i praktiken (t.ex. kräver 200,000 frihetsgrader 160 GByte diskutrymme utan gruppering). För att komma runt detta problem utförs en procedur som kallas matrisgruppering i Map3D. Den minskar vanligtvis koefficientmatrisens storlek med en faktor 10 för små problem och mer än 100 för större problem.
+
+Anmärkningar
+
+Den här funktionen måste vara markerad innan diskretiseringsanalysen genomförs
+
+#### Analysis > Discretization.
+
+Matrisgrupperingen genomförs under Map3D BEM-analysen oavsett om det här alternativet är valt eller inte.
+
+Det är en tidskrävande procedur som bara bör genomföras om du behöver exakt bestämma diskutrymmeskraven före Map3D BEM-analysen.

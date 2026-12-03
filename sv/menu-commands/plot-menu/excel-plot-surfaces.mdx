@@ -1,0 +1,141 @@
+---
+title: "Excel Plot (Surfaces)"
+---
+
+Plottar angivna ytkomponenter i Excel.
+
+Du måste ta fram isolinjer för ytresultaten för att kunna välja dem för Excel-plottning (t.ex. Plot > Surface Components > Ts Shear Stress).
+
+Den första parametern används som x-axel (dvs. abskissa). Ytterligare parametrar definierar y-axlarna (dvs. serier eller ordinator). Flera parametrar för y-axlar kan anges.
+
+Två typer av Excel-plottar kan skapas:
+
+- valda isolinjepunkter.
+
+- en serie punkter längs en polylinje.
+
+Excel-plottning via Map3D underlättas av tilläggsrutinen Map3D.xla
+
+- Rutinen läses automatiskt in när Map3D startar Excel.
+
+- Du måste tillåta att makrot körs för att Map3D:s plottningsrutiner ska fungera.
+
+![Figure from page 340](/images/page-340-img-11.png)
+
+Fully populated   Anger att alla saknade isolinjepunkter genereras genom interpolering.
+
+- Alternativet gäller endast plottning av valda isolinjepunkter (Points, Window och sluten Polyline).
+
+- Alternativet gäller inte plottning på en öppen polylinje.
+
+- Map3D beräknar resultat på ett glest befolkat rutnät för att spara analystid.
+
+- Om du vill se var de faktiska isolinjepunkterna ligger aktiverar du visning av banor (Plot > Options > Trajectories).
+
+- När alternativet är avmarkerat tas endast de faktiska isolinjepunkterna med i plotten.
+
+- När alternativet är markerat tas alla saknade isolinjepunkter med i plotten.
+
+Line interpolation width   Anger önskat avstånd med vilket isolinjepunkter genereras genom interpolering.
+
+- Alternativet gäller endast plottning på en öppen polylinje.
+
+- Alternativet gäller inte plottning av valda isolinjepunkter.
+
+- Om Line interpolation width är satt till noll plottas endast den öppna polylinjens ändpunkter.
+
+- Annars genereras punkter längs polylinjen genom interpolering med angiven Line interpolation width.
+
+Step # only   Anger att endast resultaten för steg # exporteras (# är det för tillfället visade inlästa brytningssteget).
+
+Steps 1-5   Anger att resultaten för alla steg exporteras.
+
+- Observera att det kan ta mycket lång tid för stora datamängder, så du måste ha tålamod och vänta medan Map3D går igenom alla steg.
+
+Use Commas   Anger att resultaten som exporteras till Excel får kommatecken i stället för decimalpunkter i talformatet.
+
+Restart Excel   Om Map3D tappar kontakten med Excel måste du välja Restart Excel för att återupprätta kommunikationen.
+
+Points   aktiverar grafiskt val av enskilda punkter.
+
+- Den punkt som ligger närmast den valda punkten plottas.
+
+- Om du vill se var de faktiska isolinjepunkterna ligger aktiverar du visning av banor (Plot > Options > Trajectories). Isolinjepunkterna ligger där banorna ritas.
+
+Window   aktiverar ett rektangulärt valfönster.
+
+- Du uppmanas välja fönstrets två hörn genom att klicka på vart och ett med ett enda musklick.
+
+- Endast rutnätspunkter som ligger inom fönstret tas med i plotten.
+
+- Om du vill se var de faktiska isolinjepunkterna ligger aktiverar du visning av banor (Plot > Options > Trajectories). Isolinjepunkterna ligger där banorna ritas.
+
+Polyline (closed)   aktiverar en grafisk valpolygon.
+
+- Du måste hålla ned Skift-tangenten så att flera linjesegment kan väljas.
+
+- En sluten polygonform definieras genom att polylinjen stängs genom att startpunkten väljs.
+
+- Om du definierar en sluten polygonform plottas de isolinjepunkter som ligger inom polygonen.
+
+- Om du definierar en öppen polylinjeform plottas en serie punkter längs polylinjens längd.
+
+- Om du vill se var de faktiska isolinjepunkterna ligger aktiverar du visning av banor (Plot > Options > Trajectories). Isolinjepunkterna ligger där banorna ritas.
+
+Polyline (open)   aktiverar en grafisk valpolygon.
+
+- Du kan välja två punkter för att definiera ett enda linjesegment.
+
+- Om du håller ned Skift-tangenten kan flera linjesegment väljas.
+
+- Du kan ange önskat avstånd med vilket isolinjepunkter genereras genom interpolering med parametern Line interpolation width.
+
+- Det kan vara praktiskt att lägga ett regelbundet rutnät över isolinjerna (View > Render > Grid Lines) som hjälp vid val av polylinjens läge.
+
+- Om Line interpolation width är satt till noll plottas endast den öppna polylinjens ändpunkter.
+
+- Om du definierar en öppen polylinjeform plottas en serie punkter längs polylinjens längd.
+
+- Om du definierar en sluten polygonform plottas de isolinjepunkter som ligger inom polygonen.
+
+#### Excel-diagramstyrning:
+
+New chart - skapar ett nytt Excel-diagram.
+
+Extend existing chart - lägger till data i det befintliga Excel-diagrammet. Alla plottparametrar måste vara desamma som de som användes tidigare.
+
+Change series - ändrar eller lägger till nya serier i ett befintligt Excel-diagram. Endast den första plottparametern måste vara densamma. Ytterligare plottparametrar kan anges efter önskemål.
+
+#### Spänningar:
+
+sn tsn psn spänning normalt mot ytan samt dess riktning och stupning.
+
+ts tts pts maximal skjuvspänning i ytans plan samt dess riktning och stupning. ts1 ts2   skjuvspänningskomponenter i ytans plan. ts1 är parallell med den första sidan (dvs. sidan som definieras av x1 y1 z1 – x2 y2 z2). ts2 är vinkelrät mot ts1 i riktningen för den andra sidan (dvs. sidan som definieras av x2 y2 z2 – x3 y3 z3).
+
+ser ytspänningsfel. Iterativa lösare fungerar genom att bestämma felet i den aktuella lösningen för varje simultan ekvation och sedan minska felen genom successiva approximationer. Parametern anger felet för varje ekvation.
+
+fer brottkriteriefel. Parametern används endast för icke-linjära krypningsanalyser (inklusive förkastningsglidning och 3D-materialets icke-linjäritet). Parametern bör alltid ligga nära noll om inte viss viskositet har angetts och problemet blir icke-linjärt. I det senare fallet kan viskös krypning tillåta spänningstillstånd över brottkriteriet, vilket tyder på att statisk jämvikt saknas. Parametern anger den viskösa spänningen för varje ekvation.
+
+smax tsmax psmax maximal tangentiell spänning samt dess riktning och stupning. smin tsmin psmin minimal tangentiell spänning samt dess riktning och stupning. Effective/Total – effektiva spänningskomponenter eller totala spänningskomponenter. Alternativen används endast i Map3D Thermal-Fluid Flow, eftersom den koden tillåter beräkning av stationära portrycksfördelningar. Induced/Absolute inducerade spänningskomponenter eller absoluta spänningskomponenter (dvs. spänningen utan bidraget från spänningen före brytning).
+
+#### Töjningar:
+
+en ten pen töjning i riktningen normalt mot ytan samt dess riktning och stupning. Parametern används endast för DD-plan och beräknas som normalförskjutningen (konvergensen) dividerad med tjockleken. es tes pes maximal skjuvtöjning i ytans plan samt dess riktning och stupning. Parametern används endast för DD-plan och beräknas som skjuvförskjutningen (glidningen) dividerad med tjockleken.
+
+es1 es2   skjuvtöjningskomponenter i ytans plan. es1 är parallell med den första sidan (dvs. sidan som definieras av x1 y1 z1 – x2 y2 z2). es2 är vinkelrät mot es1 i riktningen för den andra sidan (dvs. sidan som definieras av x2 y2 z2 – x3 y3 z3).
+
+Elastic/Plastic/Total elastiska, plastiska eller totala töjningskomponenter. Alternativen används för DD-plan i Map3D Fault-Slip och även i Map3D Non-Linear, eftersom den koden tillåter beräkning av icke-linjära töjningar.
+
+Induced/Absolute inducerade töjningskomponenter eller absoluta töjningskomponenter (dvs. spänningen utan bidraget från spänningen före brytning).
+
+#### Förskjutningar:
+
+dn tdn pdn normalförskjutning (konvergens) i riktningen normalt mot ytan samt dess riktning och stupning. Parametern används endast för DD-plan. Observera att det elastiska, plastiska eller totala värdet kan anges.
+
+ds tds pds maximal skjuvförskjutning (glidning) i ytans plan samt dess riktning och stupning. Parametern används endast för DD-plan. Observera att det elastiska, plastiska eller totala värdet kan anges.
+
+ds1 ds2   komponenter av skjuvförskjutning (glidning) i ytans plan. ds1 är parallell med den första sidan (dvs. sidan som definieras av x1 y1 z1 – x2 y2 z2). ds2 är vinkelrät mot ds1 i riktningen för den andra sidan (dvs. sidan som definieras av x2 y2 z2 – x3 y3 z3).
+
+#### Övrigt:
+
+L  Längd längs en linje. Använd kommandot Polyline för att välja önskad linje. X  koordinatvärde. Y  koordinatvärde. Z  koordinatvärde. area   ytans area. matl# numret på det material som tilldelats ytan. step# brytningsstegets nummer. blk#   blocknumret. name blockets namn. dof#   frihetsgradens nummer. ERR   plott av energiutlösningshastighet.

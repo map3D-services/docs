@@ -1,0 +1,59 @@
+---
+title: "Definiera förkastningsplan och tabulära brytningszoner"
+---
+
+![Figure from page 52](/images/page-52-img-7.png)
+
+Modeller kan byggas upp av enskilda ytfält. Dessa definieras av polygoner med 3 eller 4 sidor som inte behöver vara plana. Hörnen kan anges i antingen medurs eller moturs ordning. Vilket hörn som helst kan upprepas för att definiera former med 3 sidor och kilar.
+
+#### CAD > Build > DD Loop
+
+Dessa former kan konstrueras med CAD-funktionerna i Map3D eller importeras från andra CAD-program i något av formaten:
+
+- AutoCAD-DXF-format. Detta är en vanlig utbytesfil för ritningar med filändelsen ".DXF".
+
+- Punktfilformat är en universell ASCII-datafil med filändelsen ".PNT".
+
+![Figure from page 53](/images/page-53-img-1.png)
+
+Till skillnad från andra analysprogram (isoparametriska randelementmetoder samt finita elementmetoden och finita differensmetoden) är det inte nödvändigt att dessa plattor delar gemensamma hörnpunkter. Användaren kan fritt definiera element med delningar mitt på kanterna, förutsatt att inga luckor finns.
+
+Förkastningsplan och tabulär brytning byggs upp enligt samma principer som modeller med vanliga utbrytningar. Dessa objekt anges helt enkelt tillsammans med andra utbrytningar och flera materialzoner och kan användas samtidigt med alla andra funktioner i Map3D.
+
+![Figure from page 53](/images/page-53-img-4.png)
+
+Förkastningsplan och tabulära brytningszoner definieras med förskjutningsdiskontinuitetselement. Dessa kan endast anges med hjälp av plattdefinitioner. Plattans fyra hörn definierar förskjutningsdiskontinuitetens ytterkanter. Förskjutningsdiskontinuiteter kan skära utbrytningar på valfri plats, eftersom Map3D bygger kantskärningar internt.
+
+Liksom i avsnittet ovan är det enda som måste följas strikt vid definition av förkastningsplan konventionen att högre materialnummer har företräde framför lägre materialnummer. När skärningen mellan två olika objekt, till exempel en förkastning och en gång, betraktas är det objektet med det högre materialnumret som fortsätter genom det andra.
+
+En fråga som måste hanteras vid icke-linjär modellering (oavsett om det gäller förkastningsglidning eller generaliserad plasticering i Map3D Non-Linear) är att fjärrfältsspänningen inte får överstiga hållfastheten. Om fjärrfältsspänningarna överstiger bergmassans hållfasthet blir bergmassan själv instabil. Även om detta kan vara tillåtet i vissa krypningsproblem är det i allmänhet inte acceptabelt, och lösningar i stationärt tillstånd (dvs. utan krypning) är inte möjliga.
+
+![Figure from page 54](/images/page-54-img-4.png)
+
+Denna begränsning är allvarligare vid simulering av förkastningar. Varje förkastning kan befinna sig i eller mycket nära statisk jämvikt (dvs. spänningar lika med hållfastheten) med fjärrfältets spänningstillstånd. För svaga förkastningar vid höga spänningsförhållanden måste huvudspänningarna vara orienterade nästan vinkelrätt mot eller parallellt med förkastningsplanet, annars blir förkastningen instabil och glider även utan någon brytning. Detta tillstånd är i allmänhet inte acceptabelt eftersom lösningar i stationärt tillstånd (dvs. utan krypning) inte är möjliga.
+
+För det fall där s1 är orienterad i vinkeln J från förkastningsplanet ges skjuvspänningen och normalspänningen som verkar på förkastningen av
+
+ts = ( s1 - s2 ) sin(J) cos(J)
+
+sn = s1 sin² (J) +  s2 cos² (J)
+
+Genom att sätta in dessa i skjuvhållfasthetsrelationen
+
+|ts| = Cohesion + sn tan(j)
+
+kan man finna att spänningstillståndet måste uppfylla
+
+|( s1 - s2 ) sin(J) cos(J)| = Cohesion + [ s1 sin² (J) +  s2 cos² (J) ] tan(j)
+
+Med till exempel
+
+s1 = 32 MPa s2 = 16 MPa Cohesion = 0 j = 10°
+
+måste J vara mindre än 11° eller mellan 69° och 90°.
+
+Med
+
+s1 = 60 MPa s2 = 16 MPa Cohesion = 0 j = 30°
+
+måste J vara mindre än 15° eller mellan 45° och 90°.

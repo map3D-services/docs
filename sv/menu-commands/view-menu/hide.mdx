@@ -1,0 +1,111 @@
+---
+title: "Hide"
+---
+
+- **5.2.1.1** **Off**
+
+Dessa verktyg gör det enkelt att dölja olika delar av geometrin.
+
+![Figure from page 202](/images/page-202-img-11.png)
+
+Genom att välja knappen i verktygsfältet View aktiveras verktygsfältet Hide
+
+![Figure from page 202](/images/page-202-img-13.png)
+
+Observera att om knappen inte finns i verktygsfältet View kan den läggas till med knappen och sedan Hide > Hide More.
+
+View > Hide > Off   Stänger av döljfunktionen.
+
+View > Hide > Surfaces   Döljer ytor genom att du markerar dem en i taget.
+
+View > Hide > Blocks   Döljer alla ytor som ingår i det valda blocket.
+
+View > Hide > Numbers   Döljer alla ytor med det valda blockets färgnummer.
+
+View > Hide > Colour   Döljer alla ytor med den valda färgen.
+
+View > Hide > Materials   Döljer alla ytor med det valda materialnumret. Samma block kan innehålla olika material beroende på vilket brytningssteg som är aktivt.
+
+När du använder den senare funktionen, se till att välja rätt brytningssteg
+
+File > Mining Step
+
+View > Hide > Names   Döljer alla ytor med det valda blocknamnet.
+
+View > Hide > Steps   Döljer alla ytor som bryts i det valda steget.
+
+View > Hide > Window   Döljer alla ytor inom det valda fönstret. Objekt väljs bara om hela objektet ligger inom fönstret.
+
+View > Hide > Crossing   Döljer alla ytor inom korsningsfönstret. Objekt väljs om så mycket som en del av objektet ligger inom fönstret.
+
+View > Hide > Undo last Hide   Ångrar den senaste döljningen (högst 10 sparas för närvarande).
+
+View > Hide > Redo last Hide   Gör om den föregående döljningen (högst 10 sparas för närvarande).
+
+View > Hide > Unhide All   Visar alla ytor som för närvarande är dolda.
+
+View > Hide > Inactive   När funktionen är aktiverad visas inaktiva element. Inaktiva ytor används för att visa objekt som bara ska ingå i visualiseringen och inte användas i själva spänningsanalysen
+
+#### CAD > Edit > Entity Properties
+
+View > Hide > Solids   När funktionen är aktiverad döljs solider. Solider är 3D-block eller DD-plan som inte är utbrutna.
+
+Allteftersom brytningssekvensen fortskrider
+
+#### File > Mining Step
+
+bryts olika block ut. Aktivera det här alternativet om du bara vill visa utbrytningar.
+
+View > Hide > Excavations   När funktionen är aktiverad döljs utbrytningar.
+
+View > Hide > Unused   När funktionen är aktiverad döljs oanvända element. Oanvända element är 3D-blockytor eller DD-plan som inte används i analysen. Sådana element finns där en förkastning skär genom en utbrytning, eller där ett material med lägre materialnummer finns inom en zon med högre materialnummer (t.ex. en gång som skär genom en malmzon).
+
+Allteftersom brytningssekvensen fortskrider
+
+#### File > Mining Step
+
+kan detta ändras. Aktivera det här alternativet om du vill dölja oanvända ytor. Se
+
+Analysis > Options > Closure
+
+#### Constructing Alternate Material Zones
+
+för ytterligare diskussion.
+
+View > Hide > Translucent   När funktionen är aktiverad visas dolda ytor genomskinliga.
+
+View > Hide > Show Errors   Döljer/visar fel (när funktionen är aktiverad visas bara elementfel). Observera att det här alternativet kan användas tillsammans med alternativet View > Hide > Translucent.
+
+View > Hide > Hide Errors   Döljer/visar fel (när funktionen är aktiverad visas inte element
+
+#### fel).
+
+I CAD-fasen anger de olika färgerna följande problem:
+
+- Lila - luckor har hittats och fyllts igen, vilket åtgärdar problemet. Meddelandet anger inte något fel och ges som användarinformation.
+
+- Grön - dubbla block har hittats och tagits bort, vilket åtgärdar problemet. Meddelandet anger inte något fel och ges som användarinformation.
+
+- Blå - smala luckor har upptäckts. Luckorna anger inte något fel och är inte nödvändigtvis ett problem, men om problem uppstår under skärningsanalysen eller BEM-analysen är dessa platser de mest sannolika orsakerna. Meddelandet anger inte något fel och ges som en varning till användaren.
+
+- Vit - kanter som länkar åt fel håll har upptäckts. Slutna block måste ha alla kanter länkade på ett konsekvent sätt så att blockets insida och utsida kan avgöras entydigt. Vita kanter uppfyller inte detta krav. Meddelandet anger ett fel som bör åtgärdas innan du fortsätter med analysen.
+
+- Orange - kanter som inte länkar till andra kanter har upptäckts. Slutna block måste ha alla kanter länkade till en annan kant för att bilda ett slutet block. Orange kanter uppfyller inte detta krav. Meddelandet anger ett fel som bör åtgärdas innan du fortsätter med analysen.
+
+- Gul - kanter som länkar till mer än en annan kant har upptäckts. Slutna block måste ha alla kanter länkade till endast en annan kant för att bilda ett slutet block. Gula kanter uppfyller inte detta krav. Meddelandet anger ett fel som bör åtgärdas innan du fortsätter med analysen.
+
+- Röd - markerar visko-plastiska zoner med ogiltiga hexaederformer. I Map3D Visco-Plastic får plastiska zoner bara ha hexaederform (4 hörn upptill och 4 hörn nedtill) eller någon degenererad variant av denna form, till exempel tetraeder.
+
+I INTERSECTION-fasen anger de olika färgerna följande problem:
+
+- Lila - en yta har inaktiverats på grund av en kontakt som inte kan lösas. När kontakterna mellan olika blockytor analyserades gick det inte att lösa hur den här ytan gränsade mot en annan yta, så ytan inaktiverades och används därför inte i BEM-spänningsanalysen. Den mest sannolika orsaken är en mycket udda form, till exempel en extremt smal triangel. Även om detta är ett fel kan sådana fel normalt ignoreras, eftersom extremt smala former bidrar föga till analysresultaten.
+
+- Grön - en yta har inaktiverats på grund av en slutning som inte kan lösas. När slutningen av ett block analyserades gick det inte att lösa hur den här ytan gränsade mot blocket, så ytan inaktiverades och används därför inte i BEM-spänningsanalysen. Den mest sannolika orsaken är en mycket udda form, till exempel en extremt smal triangel. Även om detta är ett fel kan sådana fel normalt ignoreras, eftersom extremt smala former bidrar föga till analysresultaten.
+
+- Blå - smala luckor har upptäckts. Luckorna anger inte något fel och är inte nödvändigtvis ett problem, men om problem uppstår under skärningsanalysen eller BEM-analysen är dessa platser de mest sannolika orsakerna. Meddelandet anger inte något fel och ges som en varning till användaren.
+
+- Vit - ej slutna ytor har upptäckts. När slutningen av ett block analyserades visade det sig att blockets insida och utsida inte kunde avgöras entydigt. Meddelandet anger ett fel som bör åtgärdas innan du fortsätter med analysen.
+
+- Orange - kanter som inte länkar till andra kanter har upptäckts. Slutna block måste ha alla kanter länkade till en annan kant för att bilda ett slutet block. Orange kanter uppfyller inte detta krav. Meddelandet anger ett fel som bör åtgärdas innan du fortsätter med analysen.
+
+- Gul - en yta har inaktiverats på grund av en form som inte kan lösas. Den mest sannolika orsaken är en mycket udda form, till exempel en extremt smal triangel. Även om detta är ett fel kan sådana fel normalt ignoreras, eftersom extremt smala former bidrar föga till analysresultaten.
