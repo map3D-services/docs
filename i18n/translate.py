@@ -6,7 +6,7 @@ usage: translate.py --lang ru [--pages 'menu-commands/file-menu/*'] [--limit N] 
 import argparse, fnmatch, os, re, sys, time
 sys.path.insert(0, os.path.dirname(__file__))
 from common import (load_glossary, CONFIG, LANGS, english_pages, read, write, split_frontmatter, get_title,
-                    page_hash, llm_translate, keep_terms, load_status, save_status)
+                    page_hash, llm_translate, keep_terms, load_status, save_status, update_status)
 from protect import protect, restore
 
 HEAD = re.compile(r'^(\s*#{1,6}\s+)(.*)$')
@@ -145,7 +145,7 @@ def main():
             continue
         write(os.path.join(LANGS[a.lang]['dir'], p), text)
         st[key] = {'page': p, 'lang': a.lang, 'en_hash': page_hash(en), 'state': 'draft', 'model': CONFIG['model']}
-        save_status(st)
+        update_status(st[key])
         print(f'{p}  {time.time()-t0:5.1f}s  failed_lines={failed}', flush=True)
         done += 1
         if a.limit and done >= a.limit:

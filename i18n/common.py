@@ -13,7 +13,7 @@ SKIP_TOP = NON_EN_DIRS | {'i18n', 'node_modules', '.git'}
 SCRIPTS = {
     'cyrillic': r'[Ѐ-ӿ]', 'han': r'[一-鿿]',
     'japanese': r'[぀-ヿ一-鿿]', 'hangul': r'[가-힯]',
-    'arabic': r'[؀-ۿ]',
+    'arabic': r'[؀-ۿ]', 'greek': r'[Ͱ-Ͽἀ-῿]', 'devanagari': r'[ऀ-ॿ]',
 }
 
 
@@ -112,6 +112,22 @@ def load_status():
         return {}
     with open(STATUS_PATH, newline='', encoding='utf-8') as f:
         return {(r['page'], r['lang']): r for r in csv.DictReader(f)}
+
+
+def update_status(row):
+    """Merge one (page, lang) row into status.csv under a file lock, so parallel runs for different languages cannot overwrite each other."""
+    import csv, fcntl
+    with open(STATUS_PATH + '.lock', 'w') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        st = load_status()
+        st[(row['page'], row['lang'])] = row
+        tmp = STATUS_PATH + '.tmp'
+        with open(tmp, 'w', newline='', encoding='utf-8') as f:
+            w = csv.DictWriter(f, STATUS_FIELDS)
+            w.writeheader()
+            for k in sorted(st):
+                w.writerow(st[k])
+        os.replace(tmp, STATUS_PATH)
 
 
 def save_status(st):
