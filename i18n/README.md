@@ -31,3 +31,7 @@ See `TRANSLATION-PLAN.md` and `IMPLEMENTATION-PLAN.md`. Standard library only, P
 - Menu paths such as `Plot > Stress > S1` stay in English, like the existing translations.
 - Regression: `check.py` passes the five finished languages (`for l in es fr de pt-br cn; do python3 i18n/check.py --lang $l; done`).
 - The 4B model mistranslates domain terms and short UI strings (for example "Stress" became "Стресс"), so the Claude review pass is required.
+
+## Running several languages at once
+
+`translate.py` merges each finished page into `status.csv` under a file lock, so runs for different languages can share one working tree. The local model serves one request at a time by default; to get a real speedup set `OLLAMA_NUM_PARALLEL=4` (macOS app: `launchctl setenv OLLAMA_NUM_PARALLEL 4`, then restart Ollama). A 4-slot setup measured about 2.5x on short sentences, but long pages dominate the run time (one page can take minutes to hours), so expect far less in practice. `.gitattributes` marks `status.csv` as `merge=union` so parallel language branches rebase without conflicts (GitHub's web merge ignores this; rebase locally first).
