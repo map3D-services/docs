@@ -1,0 +1,49 @@
+---
+title: "Analyysi > Options > Linear & Quad"
+---
+
+Käytä korkeamman asteen reunaelementtejä Map3D BEM -analyysin aikana.
+
+Reunaelementtimenetelmä käyttää numeerista approksimaatiota siitä, miten jännityksen tai siirtymäepäjatkuvuuden pintakomponenttien intensiteetti jakautuu reunoille. Yksinkertaisin oletus on, että nämä pintakomponentit jakautuvat tasaisesti kunkin reunaelementin yli. Map3D:n käyttökokemus on osoittanut, että tällä approksimaatiolla saadaan tarkkoja tuloksia kaikissa muissa paitsi rajatussa joukossa ongelmia, joissa taivutusvaikutukset ovat merkittäviä. Myös tällaisissa ongelmissa saadaan edelleen tarkkoja tuloksia kaikissa paikoissa paitsi reunapintojen läheisyydessä.
+
+Tarkkojen tulosten saamiseksi sellaisten ongelmien reunojen läheisyydessä, joissa taivutusvaikutukset ovat merkittäviä, on käytettävä korkeamman asteen reunaelementtejä. Taivutusvaikutukset tulevat yleensä tärkeiksi ongelmissa, joissa jännevälit ovat suuria ja muodot epäsäännöllisiä. Tämä korostuu erityisesti reunan taitekohdissa, joita voi syntyä eri kohteiden leikkauksissa.
+
+Kun **linear**- tai **quad**-valintaa ei ole valittu, jännityksen tai siirtymäepäjatkuvuuden pintakomponenttien intensiteetti jakautuu **vakioarvoina**.
+
+Kun **linear**-asetus on valittu, jännityksen tai siirtymäepäjatkuvuuden pintakomponenttien intensiteetti jakautuu reunaelementtien yli ensimmäisen asteen polynomijakaumana. Kolmioille käytetään seuraavaa jakaumaa
+
+_a + b x + c y_
+
+Nelikulmioille käytetään seuraavaa jakaumaa
+
+_a + b x + c y + d xy_
+
+Kun **quad**-asetus on valittu, jännityksen tai siirtymäepäjatkuvuuden pintakomponenttien intensiteetti jakautuu reunaelementtien yli toisen asteen polynomijakaumana. Kolmioille käytetään seuraavaa jakaumaa
+
+_a + b x + c y + d x_ ² _+ e xy + f y_ ²
+
+Nelikulmioille käytetään seuraavaa jakaumaa
+
+_a + b x + c y + d x_ ² _+ e xy + f y_ ² _+ g x_ ²y _+ h x_ ² _y_ ² _+ i y_ ²x
+
+Huomautuksia:
+
+Tämä asetus on valittava ennen Map3D BEM -analyysin suorittamista
+
+#### Analysis > BEM Analysis
+
+Tämä asetus kasvattaa ongelman kokoa ja siten analyysiaikaa, koska korkeamman asteen elementit vaativat enemmän interpolointisolmuja rajapinnoilla.
+
+Jos käyttäjä on epävarma mallinsa herkkyydestä tälle approksimaatiolle, suositellaan ajamaan jokin mallin osajoukko sekä lineaaristen elementtien kanssa että ilman niitä vertailua varten.
+
+Alla olevassa esimerkissä on kuvattu louhinta, jossa on lovi. Pystyjännitys on esitetty tasa-arvokäyrinä kolmessa tapauksessa: ei **linear**- eikä **quad**-valintaa, sitten **linear** ja lopuksi **quad**. Huomaa vakiojakauman tapauksessa loven kärjessä esiintyvä poikkeava jännityskeskittymä. Tämä vaikutus poistuu **linear**-jakaumalla ja pienenee edelleen **quad**-jakaumalla.
+
+![Figure from page 499](/images/page-499-img-7.png)
+
+#### linear-jakauma
+
+![Figure from page 499](/images/page-499-img-7.png)
+
+**quad**-jakauma
+
+![Figure from page 499](/images/page-499-img-7.png)

@@ -1,0 +1,71 @@
+---
+title: "Analyysin valintaikkuna"
+---
+
+Näyttää vieritettävän valintaikkunan, jossa esitetään analyysin tapahtumat, mukaan lukien:
+
+INFO: viestit, jotka kuvaavat käynnissä olevia toimintoja. WARNING: viestit, jotka kuvaavat mahdollisia epäjohdonmukaisuuksia, jotka voivat aiheuttaa ongelmia.
+
+ERROR: viestit, jotka kuvaavat virheitä, jotka johtavat ohjelman suorituksen päättymiseen.
+
+Matriisiratkaisun aikana Map3D pyrkii ratkaisemaan vähitellen kerroinmatriisiin tallennetut yhtälöryhmät sekä kaikki muut yhtälöt, jotka kuvaavat vaihtoehtoisia materiaalivyöhykkeitä, siirroksen liukumaa, virumista jne. Suppenevan ratkaisun oletetaan saadun, kun pinnan suurin jännitysvirhe
+
+Plot > Surface Components > Serr Stress Error
+
+ja suurin murtokriteerin virhe
+
+Plot > Surface Components > Ferr Failure Error
+
+alittavat käyttäjän määrittämän jännitystoleranssin _STOL_
+
+Analysis > CParams > STOL
+
+Ratkaisun edetessä näytetään ratkaisua koskevat yhteenvetotiedot:
+
+is=1   it=3   ser=-1.29E+01   fer= 0.00E+00   rms=5.85E+00   ratio=0.414   converging
+
+is - nykyisen aikavaiheen numero.
+
+- Tätä laskuria käytetään vain epälineaarisissa virumisanalyyseissä (mukaan lukien siirroksen liukuma ja 3D-materiaalin epälineaarisuus).
+
+- Map3D käyttää implisiittistä ratkaisumenetelmää virumisongelmien viskoplastisen osan ratkaisemiseen.
+
+- Aina kun Map3D saavuttaa tasapainoisen virumisratkaisun, virumisvenymän lisäykset lisätään kokonaisplastisiin venymiin ja aloitetaan uusi aikavaihe (eli is-laskuria kasvatetaan).
+
+it - nykyinen iteraatiokierros.
+
+- Map3D käyttää iteratiivista ratkaisumenetelmää kerroinmatriisiin tallennettujen yhtälöryhmien ratkaisemiseen.
+
+- Tämä laskuri ilmaisee suoritettujen iteraatioiden kumulatiivisen määrän.
+
+ser - pinnan suurin jännitysvirhe.
+
+- Iteratiiviset ratkaisimet toimivat määrittämällä kunkin yhtälön virheen nykyisessä ratkaisussa ja pienentämällä näitä virheitä peräkkäisten approksimaatioiden avulla.
+
+- Tämä parametri ilmaisee kaikkien yhtälöiden suurimman virheen.
+
+fer - suurin murtokriteerin virhe.
+
+- Tätä parametria käytetään vain epälineaarisissa virumisanalyyseissä (mukaan lukien siirroksen liukuma ja 3D-materiaalin epälineaarisuus).
+
+- Tämän parametrin tulisi aina olla lähellä nollaa, ellei viskositeettia ole määritetty ja ongelma muutu epälineaariseksi.
+
+- Jälkimmäisessä tapauksessa viskoosi viruminen voi sallia murtokriteerin ylittäviä jännitystiloja, mikä osoittaa staattisen tasapainon puuttumista.
+
+- Tämä parametri ilmaisee kaikkien yhtälöiden suurimman viskoosin jännityksen.
+
+rms - kaikkien pinnan jännitysvirheiden neliöllinen keskiarvo.
+
+ratio - rms:n nykyisen arvon suhde rms:n arvoon edellisellä iteraatiolla.
+
+- Tämä kertoo, kuinka nopeasti ratkaisu etenee.
+
+converging - ilmaisin, joka osoittaa, että ongelma suppenee.
+
+- Tämä ilmaisin voi näyttää myös arvon diverging, jos suhde on suurempi kuin yksi.
+
+Huomautuksia:
+
+Koska tasainen vieritys rajoittaa nopeutta, jolla tietoa voidaan kirjoittaa tietoalueelle, se voi hidastaa Map3D-analyysia huomattavasti. Tasaisen vierityksen käyttöä ei suositella
+
+Tools > Smooth Scroll

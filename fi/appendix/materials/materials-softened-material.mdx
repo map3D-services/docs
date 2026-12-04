@@ -1,0 +1,71 @@
+---
+title: "Materiaalit > Softened Material"
+---
+
+Pehmennettyjä materiaaleja voidaan käyttää maan myötäämisen ja siitä seuraavien jännitysten uudelleenjakautumisvaikutusten simulointiin. Vaikka plastisuusmallinnus on kiistatta paras tapa tähän, materiaalin pehmennystä voidaan käyttää myös maan myötäämisen, jännitysten uudelleenjakautumisen ja siten ympäröiviin alueisiin mahdollisesti kohdistuvan vaikutuksen simulointiin. Menetelmän etuna on, että insinööri voi tutkia epälineaarista käyttäytymistä nopeasti ja helposti.
+
+Pehmennyksen teoria on selitetty yksityiskohtaisesti tiedostossa **Elastic softening to simulate plastic yielding.pdf** . Seuraavassa on lyhyt yhteenveto.
+
+Numeerisessa mallinnuksessa kimmoisen kalliomassan jännitysten purkautuminen toteutetaan sallimalla plastiset venymät. Nämä venymät purkavat kimmoisen vasteen osoittamaa ylimääräistä jännitystä. Vaihtoehtoinen tapa saada aikaan plastisia muodonmuutoksia on esitetty alla olevassa kuvassa. Tässä jännitys-venymä-moduulin suuruutta pienennetään asteittain. Vaikka tämä teknisesti pienentää kimmoisen jännitys-venymä-vasteen jäykkyyttä, sen voidaan tulkita vastaavan plastisen venymän lisäyksiä (De<sup>p</sup> ).
+
+![Figure from page 569](/images/page-569-img-1.png)
+
+Kallion murtumisen ymmärretään yleensä johtuvan leikkausmurtumasta, ja sitä voidaan simuloida pienentämällä liukumoduulia. Tilavuudenmuutokset puolestaan liittyvät dilataatioon tai tiivistymiseen jännitysolosuhteista ja kallion ominaisuuksista riippuen. Liukumoduulin pienentämisellä voidaan vähentää jännityseroa (s1-s3), ja tilavuusmoduulin pienentämisellä voidaan hallita tilavuuden venymää
+
+(evolume=e1+e2+e3). Näin leikkausmurtumisprosessia ja dilataatiovastetta voidaan hallita toisistaan riippumatta. Pehmennys tehdään sitten automaattisesti tai käsin, jännitysten purkamisessa on selvästi noudatettava realistista määrää, jotta vaikutusalueen pilarien lopullinen jännitystila täyttää hyvin kalibroidun lujuuskriteerin.
+
+Pehmentämätön tilavuusmoduuli **_B_** ja liukumoduuli **_G_** voidaan määrittää kimmomoduulista **_E_** ja Poissonin luvusta seuraavasti:
+
+**_B = E/3/(1-2_** n **_) G = E/2/(1+_** n **_)_**
+
+Pehmennetty tilavuusmoduuli **_Bs_** ja pehmennetty liukumoduuli **_Gs_** määritetään alla olevan taulukon Volume Softening -parametrin **_b_** ja Shear Softening -parametrin **_g_** avulla siten, että
+
+**_Bs = B×b Gs = G×g_**
+
+![Figure from page 570](/images/page-570-img-1.png)
+
+Esimerkiksi leikkauspehmennys arvolla **_g=1_** tarkoittaa, ettei pehmennystä tapahdu, kun taas leikkauspehmennys arvolla **_g=0.5_** tarkoittaa liukumoduulin pienenemistä 50 %...
+
+Pehmennysmenettelyn yksinkertaisuuden osoittamiseksi esitetään esimerkki ylijännitetystä tunnelista, jonka sivuseinä myötää. Huomaa, että esimerkin tarkoituksena ei ole toistaa plastisuusmallinnuksen tuloksia, eikä sitä tule odottaakaan. Esimerkki kuitenkin havainnollistaa sivuseinän pehmennystä, jännitysten purkautumista, jännitysten siirtymistä ja myötäämistä. Tavoitteena on osoittaa, että pehmennyksellä
+
+- jännitykset voidaan purkaa ympäröiviin tukipilareihin,
+
+- voidaan tuottaa plastisuuteen liittyviä suurempia venymiä ja siirtymiä.
+
+#### Plastisen mallin tulokset
+
+Tarkastellaan pyöreää tunnelia, jonka säde on 1 m ja jossa vallitsee homogeeninen 30 MPa:n louhintaa edeltävä jännitystila. Koko mallissa on käytetty Mohr-Coulombin murtokriteeriä, jossa UCS (yksiaksiaalinen puristuslujuus) on 11.9 MPa, kitkakulma 30°, kimmomoduuli 6780 MPa ja Poissonin luku 0.21. Malli on analysoitu Map3D Visco-Plastic -ohjelmalla. Käyttäytyminen on oletettu kimmoiseksi ja täysin plastiseksi, ja dilataationopeus on asetettu nollaan. Alla vasemmalla on esitetty suurin pääjännitys ja oikealla siirtymä.
+
+![Figure from page 571](/images/page-571-img-1.png)
+
+![Figure from page 571](/images/page-571-img-2.png)
+
+Nämä Map3D Visco-Plastic -mallin tulokset vastaavat tarkasti plastisten jännitysten ja siirtymän suljettua analyyttistä ratkaisua. Vertailun vuoksi esitetään myös kimmoinen analyyttinen ratkaisu.
+
+![Figure from page 571](/images/page-571-img-4.png)
+
+![Figure from page 571](/images/page-571-img-5.png)
+
+#### Pehmennetyn mallin tulokset
+
+Edellä esitetyn mallintamiseksi pehmennyksellä tunnelin sivuseinien ympärillä oleva vyöhyke on pehmennetty alla esitetyllä tavalla. Tunneli on esitetty sinisellä ja pehmennetty vyöhyke violetilla. Pehmennetyn vyöhykkeen koko on valittu samaksi kuin edellä määritetyn plastisen vyöhykkeen (säde 1.74 m).
+
+![Figure from page 571](/images/page-571-img-8.png)
+
+Tässä tapauksessa halutaan osoittaa, että plastinen sulkeuma voidaan jäljitellä yksinkertaisella pehmennetyllä mallilla.
+
+Tässä kimmoista liukumoduulia pehmennettiin kertoimella **_g=0.2_**, kun taas tilavuusmoduuli pidettiin vakiona. Alla vasemmalla on esitetty suurin pääjännitys ja oikealla siirtymä.
+
+![Figure from page 572](/images/page-572-img-1.png)
+
+![Figure from page 572](/images/page-572-img-2.png)
+
+Pehmennetyt tulokset vastaavat erinomaisesti sekä plastista pienintä pääjännitystä että siirtymää. Huomaa, että vaikka pehmennetyn mallin suurimman pääjännityksen arvot eivät myötövyöhykkeessä täsmää yksityiskohtaisesti plastisten tulosten kanssa, ne ovat keskimäärin suunnilleen oikean suuruisia. Lisäksi jännitys on jakautunut kimmoiseen "tukipilariin" varsin tarkasti, ja jännityskeskittymä on lähes täsmälleen odotetun suuruinen.
+
+![Figure from page 572](/images/page-572-img-4.png)
+
+![Figure from page 572](/images/page-572-img-5.png)
+
+Vaikka pehmennyksen tulokset eivät täysin vastaa plastisen analyysin tuloksia, niillä on selvästi simuloitu sivuseinämateriaalin myötäämistä, ja kimmoiset tulokset ovat siirtyneet huomattavasti lähemmäs plastisen mallin tuloksia. Näyttää siltä, että materiaalin pehmennystä voidaan käyttää maan myötäämisen, jännitysten uudelleenjakautumisen ja siten ympäröiviin alueisiin mahdollisesti kohdistuvan vaikutuksen simulointiin. Menetelmän etuna plastisuusmallinnukseen verrattuna on, että insinööri voi tutkia epälineaarista käyttäytymistä nopeasti ja helposti. Pehmennetyt mallit vaativat vain vähän lisää analyysiaikaa yksinkertaisiin kimmoisiin malleihin verrattuna.
+
+Tarkempi kuvaus ja esimerkkejä esitetään tiedostossa **Elastic softening to simulate plastic yielding.pdf** .

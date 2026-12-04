@@ -1,0 +1,21 @@
+---
+title: "Analyysi > Options > Closure"
+---
+
+Suorittaa sulkeutuneisuuden ja päällekkäisyyden tarkistuksen sekä ratkaisee Boolen leikkaukset leikkausanalyysin aikana.
+
+Monimutkaisten louhintamuotojen rajapinnat tarkistetaan sen varmistamiseksi, että ne muodostavat yhtenäisen vaipan ilman aukkoja tai puuttuvia pintoja. Paikat, joissa havaitaan aukko, ilmoitetaan lähialueen koordinaattiarvoilla.
+
+Map3D ratkaisee automaattisesti toisensa leikkaavien kohteiden, kuten siirroksen ja malmivyöhykkeen, väliset ristiriidat. Pinnat jaetaan osiin, jolloin syntyy reunat näiden kohteiden kohtaamiskohtiin. Tämän jälkeen suoritetaan kiinteiden kappaleiden mallinnuksen Boolen operaatio, jolla määritetään, kumpi kohde jatkuu toisen läpi. Koska ei ole selvää, jatkuuko siirros malmin läpi vai malmi siirroksen läpi, Map3D:ssä on otettu käyttöön käytäntö, jonka mukaan suuremman materiaalinumeron saanut kohde on etusijalla pienemmän materiaalinumeron saaneeseen kohteeseen nähden. Jos esimerkiksi malmille on annettu materiaalinumero 2 ja siirrokselle materiaalinumero 3, siirroksen oletetaan jatkuvan malmin läpi. Huomaa, että louhintojen oletetaan leikkaavan kaikkien muiden kohteiden läpi.
+
+Lisätietoja on kohdassa
+
+#### Vaihtoehtoisten materiaalivyöhykkeiden rakentaminen.
+
+#### Huomautuksia
+
+Tämä toiminto on valittava ennen leikkausanalyysin suorittamista
+
+#### Analysis > Intersections.
+
+Tämän vaihtoehdon valitseminen on suositeltavaa.

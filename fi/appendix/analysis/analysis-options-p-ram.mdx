@@ -1,0 +1,45 @@
+---
+title: "Analyysi > Options > P-ram"
+---
+
+Tallenna osa kerroinmatriisista fyysiseen RAM-muistiin - Map3D:n BEM-analyysin aikana.
+
+Jos tietokoneeseesi on asennettu paljon RAM-muistia, tämä vaihtoehto voi nopeuttaa ajoa merkittävästi, koska tiedot haetaan RAM-muistista paljon nopeammin kuin levyltä. Vaikka 32-bittinen Windows sallii kunkin prosessin osoittaa vain 2 Gt, käyttäjät, joilla on tietokoneessaan paljon RAM-muistia, voivat käyttää fyysistä RAM-muistia AWE:n (Address Windowing Extensions) avulla. AWE mahdollistaa pääsyn kaikkeen tietokoneen käytettävissä olevaan RAM-muistiin. Useimmat järjestelmät tukevat 4 Gt RAM-muistia. Joissakin järjestelmissä tuettu määrä on yli 64 Gt. Windowsin eri versiot tarjoavat eritasoista AWE-tukea, joka vaihtelee 1 Gt:sta 512 Gt:hen. AWE-tuki on saatavilla seuraavissa Windows-versioissa:
+
+- Windows 10 Professional ja Server (enintään 4 GB).
+
+- Windows NT 4.0, Windows 2000 Professional ja Server (enintään 4 GB).
+
+- Windows 2000 Advanced Server (enintään 8 GB).
+
+- Windows 2000 Datacenter Server (enintään 32 GB).
+
+- Windows XP Professional ja Windows Server 2003 (enintään 4 GB).
+
+- Windows Server 2003 Enterprise Edition (enintään 32 GB).
+
+- Windows Server 2003 Datacenter Edition (enintään 64 GB).
+
+- Windows 7 ja 8.
+
+- Windows 10 ja 11 Pro (kotiversio ei tue tätä).
+
+AWE vaatii "SE_LOCK_MEMORY"-oikeuden. Ota AWE käyttöön seuraavasti:
+
+Control Panel > Administrative Tools > Local Security Policies
+
+Määritä sitten
+
+Local Policies > User Rights Assignment > Lock Pages in Memory > Add User or Group > Everyone
+
+Asetus tulee voimaan vasta uudelleenkäynnistyksen jälkeen.
+
+Huomautuksia:
+
+Tämä toiminto on valittava ennen Map3D:n BEM-analyysin suorittamista
+
+#### Analysis > BEM Analysis.
+
+Varaa vain se määrä RAM-muistia, jonka haluat Map3D:n käyttävän, ja varmista, että muille käyttämillesi sovelluksille jää riittävästi tilaa.
+
+Älä koskaan aseta tätä parametria suuremmaksi kuin käytettävissä oleva RAM-muisti, koska se aiheuttaa käyttöjärjestelmän liiallista sivutusta, mikä hidastaa analyysia merkittävästi.

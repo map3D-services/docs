@@ -1,0 +1,35 @@
+---
+title: "Materiaalit > Expansion Coefficient and Conductivity"
+---
+
+Map3D Thermal-Fluid Flow -toiminnolla voidaan ratkaista samanaikaisesti vakiotilainen lämmön- tai nesteenvirtaus, joka on kytketty jännitysanalyysiin. Ohjelma on rakennettu niin, että käyttäjän tarvitsee määrittää vain lämpötilan tai painekorkeuden reunaehdot, minkä jälkeen kytketty lämmön- tai nesteenvirtauksen ja jännitysten ongelma ratkaistaan samanaikaisesti. Ominaisuus on hyödyllinen lämmitys- tai jäähdytysvaikutusten sekä maaperän salaojitetun tai salaojittamattoman käyttäytymisen simuloinnissa.
+
+Vakiotilainen lämmön- tai nesteenvirtausongelma ratkaistaan Laplacen yhtälön mukaan kolmessa ulottuvuudessa. Se kytkeytyy suoraan jännitysanalyysiin laajenemiskertoimen A kautta, jolloin lämpötilan muutos tai nestepaineen muutos (taustaarvosta) aiheuttaa alkujännitykset
+
+s° = _A_ D _T_
+
+Jännitykset voidaan esittää joko ilman alkujännityksiä s° tai niiden kanssa.
+
+Plot > Stress > Value > Seff Effective Stress
+
+Plot > Stress > Value > Stotal Total Stress
+
+Nesteenvirtausongelmissa laajenemiskerroin tulee asettaa yhdeksi (positiivinen yksi) kyllästyneelle väliaineelle
+
+_A_ = 1
+
+Lämpöongelmissa laajenemiskerroin tulee määrittää negatiivisena suureena, jonka antaa
+
+_A_ = -a _E_ /(1-2n)
+
+missä a, _E_ ja n edustavat lämpölaajenemiskerrointa (eli lineaarista lämpölaajenemista), kimmomoduulia (kalliomassan mittakaavassa – muodonmuutos) ja Poissonin lukua.
+
+On myös määritettävä johtavuus _C_. Tämä parametri liittää gradientin vuohon _q_ x siten, että
+
+_q_ x = - _C_ ¶ _T_ /¶ _x_
+
+Suositeltu yksikkö suureelle _C_ on J/(m s 8C).
+
+Eri virtausparametrit voidaan piirtää valinnalla
+
+Plot > Flow

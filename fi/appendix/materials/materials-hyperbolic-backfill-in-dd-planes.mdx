@@ -1,0 +1,201 @@
+---
+title: "Materiaalit > Hyperbolic-Backfill in DD Planes"
+---
+
+Hyperbolic-Backfill-materiaalia voidaan käyttää kuvaamaan epälineaarista vastetta DD-tasoissa sekä Map3D Fault-Slip-, Map3D Non-Linear- että Map3D Visco-Plastic -ohjelmissa.
+
+![Figure from page 573](/images/page-573-img-2.png)
+
+Material Name - määrittää materiaalin kuvaavan nimen.
+
+Material # - määrittää materiaalin numeron.
+
+- Materiaali #1 on varattu isäntämateriaalille.
+
+- Muita materiaalinumeroita käytetään vaihtoehtoisten materiaalivyöhykkeiden, kuten malmin, siirrosmurskeen ja louhostäytteen, määrittämiseen.
+
+Material Type - määrittää materiaalityypin (Mohr-Coulomb, Hoek-Brown, Drucker-Prager, Fault-Gouge, Hyperbolic-Backfill, Quadratic-Backfill, Equilibrated-Gouge, Yielding-Pillar tai none).
+
+- Hyperbolic-Backfill - määrittää murtoverhokäyrän suorana viivana samaan tapaan kuin Mohr-Coulomb DD-tasoissa, mutta ilman _UCS_-arvoa.
+
+- Lujuus määritetään tasossa vaikuttavien leikkaus- ja normaalijännitysten avulla seuraavasti:
+
+#### Hyperbolic-Backfill in DD planes
+
+![Figure from page 574](/images/page-574-img-2.png)
+
+- Tension Cutoff ja Cohesion annetaan jännityksen yksiköissä (MPa tai psi).
+
+- Kitkakulma ja dilataatiokulma annetaan asteina.
+
+- Koheesio ja kitkakulma määrittävät leikkausvasteen.
+
+- Vetoraja (tension cutoff) määrittää vasteen leikkaustasoa vastaan kohtisuorassa suunnassa.
+
+- Näiden parametrien huippuarvoja käytetään myötäämiseen asti.
+
+- Myötäämisen jälkeen käytetään jäännösarvoja, jotta saadaan venymäpehmenemisvaste.
+
+- Jäännösarvot jätetään huomiotta kimmoisissa analyyseissä.
+
+- Jos huokosnestepaine on määritetty osana tilaa Stress State, käytetään tehokasta normaalijännitystä (sn-p), jossa p on huokosnestepaine.
+
+B, et - DD-tasoille Hyperbolic-Backfill-kriteeri määrittää hyperbolisen normaalivasteen seuraavasti:
+
+#### Hyperbolic-Backfill in DD planes
+
+![Figure from page 574](/images/page-574-img-13.png)
+
+- Normaalijännitys vaihtelee hyperbolisen riippuvuuden mukaan.
+
+- Kun venymä lähestyy arvoa _B_, normaalijännitys kasvaa nopeasti äärettömäksi, mikä rajoittaa mahdollisen normaalisiirtymän (sulkeuman) määrää.
+
+Normal and Shear Modulus - määrittävät moduulit jännityksen yksiköissä (MPa tai psi).
+
+- Normaalivaste on määritetty edellä. _N_ on normaalijännityksen arvo (kun s<sup>f</sup> =0) kohdassa en=½(e<sup>t</sup> + _B_ ).
+
+- Elementtien pinnoilla vaikuttavat leikkausjännitykset liittyvät leikkaussiirtymän kimmoiseen osaan (ride) leikkausmoduulin kautta, kuten Fault-Gouge-mallissa.
+
+Standard Deviation - määrittää keskihajonnan jännityksen yksiköissä (MPa tai psi).
+
+- Tämä parametri kuvaa lujuusparametreihin liittyvää epävarmuutta.
+
+- Parametria käytetään vain leikkausmurtumisen todennäköisyyden piirtämiseen: Plot > Strength Factors > InPlane Probability N-distribution.
+
+Viscous Modulus ( _Gn_ ja _Gs_ ) - Näitä parametreja käytetään vain epälineaarisissa analyyseissä (3D FF -lohkot Map3D Non-Linear -ohjelmassa ja DD-tasot Map3D Fault-Slip -ohjelmassa).
+
+- Viskoosimoduuli kuvaa virumisvastetta. Virumisvastus määritetään virumiskertoimen _C_ ja plastisen venymänopeuden tulona. Huomaa, että käyttäjän on valittava sekä virumiskerroin _C_ että aika-askelen koko D _t_ ja annettava näiden osamäärä viskoosimoduulina _G_ .
+
+- _Gn_ ei ole käytössä hyperbolisessa mallissa.
+
+- Anna viskoosimoduuli jännityksen yksiköissä (MPa tai psi).
+
+Expansion Coefficient and Conductivity ovat käytössä vain Map3D Thermal-Fluid Flow -ohjelmassa.
+
+- Map3D Thermal-Fluid Flow -ohjelmalla voidaan ratkaista samanaikaisesti tasapainotilan lämmön- ja nesteenvirtaus kytkettynä jännitysanalyysiin.
+
+Elastic only - kun tämä on valittu, materiaali käyttäytyy vain kimmoisesti eli lujuusparametreja ei käytetä.
+
+- Tällä voidaan määrittää vyöhykkeitä, joilla on erilaiset kimmo-ominaisuudet ja/tai alkujännitystilat. Esimerkkeinä jäykät juonet, pehmeät malmivyöhykkeet, louhostäyte tai tukielementit.
+
+Elasto-Plastic - kun tämä on valittu, materiaali käyttäytyy kimmo-visko-plastisesti eli lujuusparametreja käytetään virtaussääntönä.
+
+- Tällä voidaan määrittää vyöhykkeitä, joilla on sekä erilaiset kimmo-ominaisuudet että lujuusparametrit.
+
+- Huomaa, että Map3D Fault-Slip -ohjelmassa vain DD-elementit (eli siirrosmurske) voivat käyttäytyä epälineaarisesti.
+
+- Map3D Non-Linear- ja Map3D Visco-Plastic -ohjelmissa myös 3D-kalliomassa voi myötää plastisesti.
+
+Inactive - kun tämä on valittu, materiaalia ei käytetä jännitysanalyysissä, eikä se siksi vaikuta ennustettuihin jännityksiin, venymiin tai siirtymiin.
+
+- Tällä voidaan määrittää vyöhykkeitä, joilla on erilaiset lujuusparametrit lujuuskerrointen tasa-arvokäyrien muodostamista varten.
+
+User Defined - mahdollistaa käyttäjän määrittelemien parametrien antamisen tasa-arvokäyrien piirtämistä varten.
+
+- Kullekin materiaalinumerolle määritetään omat parametrit.
+
+      - Plot > Stress > User
+
+   - Näitä parametreja käytetään yhdessä komennon
+
+- Tällä voidaan määrittää vyöhykkeitä, joilla on erilaiset lujuusparametrit lujuuskerrointen tasa-arvokäyrien muodostamista varten.
+
+Dump to File - mahdollistaa kaikkien materiaaliominaisuuksien tallentamisen tiedostoon, jota voi tarkastella Notepadissa tai Excelissä.
+
+Copy from material - mahdollistaa materiaaliominaisuuksien kopioinnin materiaalinumerosta toiseen. Kaikki ominaisuudet, myös jännitystila, kopioidaan.
+
+Stress State - määrittää materiaalin alkuperäisen (kaukokentän) jännitystilan.
+
+- Useimmat materiaalit sijoitetaan lohkoihin, joilla on sama (kaukokentän) jännitystila.
+
+- Materiaalit, kuten tuet tai louhostäyte, sijoitetaan lähes nollan alkujännitykseen.
+
+Ylijännittyminen voidaan esittää usealla tavalla, esimerkiksi:
+
+Plot > Strength Factors > dTip In-Plane excess shear stress
+
+Plot > Strength Factors > dTub Ubiquitous-plane excess shear stress
+
+Plot > Strength Factors > SF-ip Strength/Stress
+
+Plot > Strength Factors > SF-ub Strength/Stress
+
+Sen sijaan epälineaarisessa analyysissä jännitykset eivät voi koskaan ylittää lujuutta, ellei käytetä virumista (jälkimmäisessä tapauksessa viskoosi viruminen sallii murtokriteerin ylittäviä jännitystiloja, mikä osoittaa staattisen tasapainon puutetta). Siksi epälineaarisessa analyysissä vaurion indikaattorina tarkastellaan yleensä suoraan mallin ennustamaa plastista venymää tai plastisen venymän nopeutta.
+
+DD-tasoissa kimmoiset venymät määritetään jännityksistä kaavoilla
+
+ts = t<sup>f</sup> + _Shear Modulus_ eselastic sn = s<sup>f</sup> + _Normal Modulus_ (enelastic- et )/( _B_ - enelastic)
+
+missä _Shear Modulus_ ja _Normal Modulus_ ovat siirrosmurskemateriaalin kimmomoduulit leikkaus- ja normaalisuunnassa, tf ja sf ovat alkujännitystila leikkaus- ja normaalisuunnassa, ja
+
+> elastic / _Thickness_ eselastic =  ds
+
+> elastic / _Thickness_ enelastic =  dn
+
+missä dselastic ja dnelastic ovat leikkaussiirtymän (ride) ja normaalisiirtymän (sulkeuma) kimmoiset osuudet ja _Thickness_ on DD-tason paksuus (eli siirrosmurskeen paksuus, juonteen leveys, louhintaleveys tai pilarin korkeus). DD-tason paksuus asetetaan komennolla
+
+CAD > Build > DDLoop
+
+ja sitä voi muokata komennolla
+
+CAD > Edit > Entity Properties
+
+DD-elementeissä, jos leikkausjännitys ylittää lujuuden, plastinen venymä voidaan määrittää rajoittamalla jännitystä
+
+ts - ts° - _C_ Desplastic /D _t_ = _Cohesion_ + tan(j) ( sn - sn° - _C_ Denplastic /D _t_ )
+
+missä
+
+ts° = _Shear Modulus_ esplastic sn° = _Normal Modulus_ enplastic
+
+Kertynyt plastinen venymä e<sup>plastic</sup> määritetään plastisten virumisinkrementtien De<sup>plastic</sup> summana kaikille virumisaskelille.
+
+Jos normaalijännitys laskee vetorajan alapuolelle, plastinen venymä voidaan määrittää rajoittamalla jännitystä
+
+sn - sn° - _C_ Denplastic /D _t_ = _To_
+
+Leikkausmurtuman tapauksessa plastisella normaalivenymällä voi olla myös dilataatiokomponentti
+
+plastic enplastic = tan( _dilation angle_ ) es
+
+Kokonaisvenymä on kimmoisen ja plastisen osan summa.
+
+Viruminen simuloidaan lineaarisella (Binghamin) virumismallilla.
+
+![Figure from page 556](/images/page-556-img-3.png)
+
+Jokaisella virumisaskeleella kaikkien myötäävien elementtien (elementit, joissa jännitys ylittää lujuuden) jännitystila lasketaan lujuuden ja virumisvastuksen summana
+
+_Strength_ + _C_ Denplastic /D _t_
+
+_C_ = _G_ D _t_
+
+missä virumisvastus määritetään virumiskertoimen _C_ ja plastisen venymänopeuden tulona. Huomaa, että käyttäjän on valittava sekä virumiskerroin _C_ että aika-askelen koko D _t_ ja annettava näiden osamäärä viskoosimoduulina _G_ . Virumisvastusta voidaan käyttää joko epälineaaristen deformaatioiden vaimennuskeinona tai todelliseen ajasta riippuvaan virumisen simulointiin
+
+Analysis > Options > Creep
+
+Venymät, leikkaussiirtymä (ride) ja normaalisiirtymä (sulkeuma) voidaan esittää usealla tavalla, esimerkiksi:
+
+Plot > Surface > Value > Elastic Plot > Surface > Value > Plastic Plot > Surface > Value > Total
+
+Plot > Strain > E1 - Major principal strain
+
+Plot > Surface > Es Shear Strain
+
+Plot > Surface > En Normal Strain Plot > Surface > ds Shear Displacement (Ride)
+
+Plot > Surface > dn Normal Displacement (Closure)
+
+Kiinnostava on myös plastinen virumisinkrementti Deplastic, joka on viskoosin elementin osuus leikkausvastukseen
+
+Dts   = _C_ Desplastic /D _t_
+
+Plot > Surface > dEs Incremental Shear Strain
+
+Plot > Surface > dTs Excess Shear Stress
+
+Aiheeseen liittyvää:
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes

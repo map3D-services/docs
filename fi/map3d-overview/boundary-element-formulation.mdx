@@ -1,0 +1,79 @@
+---
+title: "Reunaelementtiformulaatio"
+---
+
+Numeerinen mallinnus on yritys simuloida matemaattisesti, miten kalliomassa reagoi louhintaan. Tämä tehdään ottamalla huomioon seuraavat tekijät:
+
+- Kuormitusolosuhteet - Ennen louhintaa kalliomassaan kohdistuvat peitteen ja tektoniset voimat.
+
+- Rakenteelliset tukielementit - Kuormia voivat aiheuttaa myös mekaaninen kallion tuenta, louhostäyte, lämmitys jne.
+
+- Geometria - Kun louhitaan, nämä olemassa olevat kuormat jakautuvat uudelleen louhosten ympärille ja keskittyvät tukipilareihin ja pilareihin. Myös jäykät juonet ja pehmeät malmivyöhykkeet vaikuttavat vasteeseen.
+
+- Kimmoisuus - Kohdissa, joissa jännitykset eivät ylitä lujuutta, kallio deformoituu enemmän tai vähemmän kimmoisesti. Tämä tarkoittaa yksinkertaisesti, että deformaatiot ovat suuruudeltaan suhteellisen pieniä ja suurelta osin palautuvia.
+
+- Epälineaarisuus - Kohdissa, joissa jännitykset keskittyvät niin suuriksi, että ne ylittävät lujuuden, kallio myötää näiden kuormien alaisena ja deformoituu. Tämä tarkoittaa, että deformaatiot voivat olla suuruudeltaan suhteellisen suuria ja suurelta osin palautumattomia. Tähän voivat kuulua siirroksen liukuman, murtumisen ja yleistetyn 3D-epälineaarisen myötäämisen vaikutukset.
+
+#### Miten numeerinen mallinnus toimii?
+
+Numeerinen mallinnus toteuttaa tämän simuloinnin käyttämällä tiettyjä fysikaalisia rajoitteita sille, miten kalliomassa voi reagoida:
+
+**Tasapaino** – Kohdistettujen voimien on aina oltava tasapainossa toistensa kanssa kaikissa mallin pisteissä. Jos leikkaat irti pienen materiaalikuution ja tarkastelet siihen vaikuttavia jännityksiä, näiden jännitysten on oltava tasapainossa.
+
+- ¶sxx /¶ _x_ + ¶txy /¶ _y_ + ¶txz /¶ _z_ + _X_ = 0
+
+- ¶txy /¶ _x_ + ¶syy/¶ _y_ + ¶tyz /¶ _z_ + _Y_ = 0
+
+- ¶txz /¶ _x_ + ¶tyz /¶ _y_ + ¶szz /¶ _z_ + _Z_ = 0
+
+Huomaa, että termit _X_, _Y_ ja _Z_ edustavat tilavuusvoimia, joilla voidaan soveltaa mitä tahansa ulkoista kenttäkuormitusta. Tällainen kenttäkuormitus voi johtua lämmityksestä, nestepaineista, materiaalin epälineaarisuudesta jne. Lisäksi ne voidaan määrittää monenlaisista maastossa tehtävistä seurantamittauksista, kuten nestepaineista (esim. kaivon pinnanalennus, padot, hydraulinen murtaminen), lämmityksestä (esim. luonnollinen lämpeneminen, ydinjätteen varastointi), deformaatioista (esim. ekstensometreillä mitattuna) ja seismisestä aktiivisuudesta (esim. siirroksen liukuman tai materiaalin epälineaarisuuden määrittäminen seismisestä datasta). Näitä termejä käytetään numeerisen mallinnuksen ja seismisen seurannan yhdistämiseen Map3Di:ssä.
+
+**Jatkuvuus** – Kalliomassan jatkumossa materiaalin massan on säilyttävä. Materiaalia ei voi hävitä eikä syntyä.
+
+- ¶²exx /¶ _y_ ² + ¶²eyy/¶ _x_ ² = 2 ¶²exy/¶ _x_ /¶ _y_
+
+- ¶²eyy /¶ _z_ ² + ¶²ezz/¶ _y_ ² = 2 ¶²eyz/¶ _y_ /¶ _z_
+
+- ¶²ezz /¶ _x_ ²  + ¶²exx/¶ _z_ ² = 2 ¶²ezx/¶ _z_ /¶ _x_
+
+- ¶²exx /¶ _y_ /¶ _z_ = ¶/¶ _x ( -_ ¶eyz /¶ _x +_ ¶ezx /¶ _y +_ ¶exy /¶ _z )_
+
+- ¶²eyy/¶ _z_ /¶ _x_ = ¶/¶ _y ( -_ ¶ezx /¶ _y +_ ¶exy/¶ _z +_ ¶eyz /¶ _x )_
+
+- ¶²ezz /¶ _x_ /¶ _y_ = ¶/¶ _z ( -_ ¶exy/¶ _z +_ ¶eyz /¶ _x +_ ¶ezx /¶ _y )_
+
+**Kimmoisuus** - Kohdissa, joissa jännitykset eivät ylitä lujuutta, kallio deformoituu lineaarisen kimmoisesti: jännitykset vaihtelevat suoraan verrannollisina kimmoisiin venymiin.
+
+sxx  = s°xx + [ (1-u) exx + u ( eyy + ezz  ) ] _E_ /[(1+u)(1-2u)] syy = s°yy + [ (1-u) eyy + u ( ezz + exx  ) ] _E_ /[(1+u)(1-2u)] szz  = s°zz  + [ (1-u) ezz  + u ( exx + eyy ) ] _E_ /[(1+u)(1-2u)] txy  = t°xy + exy _E_ /(1+u) tyz  = t°yz + eyz _E_ /(1+u) tzx  = t°zx  + ezx _E_ /(1+u)
+
+Huomaa, että tässä kohdassa louhintaa edeltävät tai kaukokentän jännitykset (s°) otetaan mukaan fysiikkaan.
+
+**Epälineaarisuus** - Kohdissa, joissa jännitykset keskittyvät niin suuriksi, että ne ylittävät lujuuden, kallio myötää näiden kuormien alaisena ja deformoituu. Deformaatioiden annetaan edetä, kunnes jännitykset relaksoituvat lujuuden tasolle. Tähän voi liittyä dilataatiota. Tähän voivat kuulua siirroksen liukuman, murtumisen ja yleistetyn 3D-epälineaarisen myötäämisen vaikutukset.
+
+Huomaa, että tasapaino- ja jatkuvuusyhtälöt esitetään differentiaaliyhtälöinä. Niiden ratkaisemiseksi ne on integroitava kalliomassan tilavuuden yli siten, että asianmukaiset reunaehdot täyttyvät. Tämä voidaan tehdä monella tavalla. Reunaelementtimenetelmät (Boundary Element Methods) integroivat yhtälöt analyyttisesti ja käyttävät sitten numeerista approksimaatiota reunaehtojen toteuttamiseen. Elementtimenetelmät (Finite Element Methods) ja differenssimenetelmät (Finite Difference Methods) käyttävät numeerista integrointimenetelmää differentiaaliyhtälöiden integroimiseen.
+
+Käytettiinpä mitä menetelmää tahansa, kaikki käyttävät lopulta jonkinlaista numeerista approksimaatiota, ja tuloksena on suuri yhtälöjoukko, joka kuvaa, miten kalliomassan eri osat vaikuttavat toisiinsa. BEM:ssä tuloksena olevat yhtälöt ovat muotoa
+
+ssurface = sfar_field + _M P_
+
+missä _M_ on simultaanisten yhtälöiden joukko ja _P_ edustaa kuormia tai deformaatioita, jotka on kohdistettava, jotta jännitykset louhinnan pinnoilla ovat nolla. Tämä muodostaa matemaattisen kuvauksen siitä, miten kalliomassa reagoi. Kaikki numeeriset mallit käyttävät jotakin muunnelmaa tästä lähestymistavasta.
+
+Nämä yhtälöt on ratkaistava samanaikaisesti siten, että reunaehdot täyttyvät. Ratkaisemalla nämä yhtälöt koko kalliomassassa yhdessä kuormitusolosuhteiden ja geometrian kanssa suoritat "jännitysanalyysin".
+
+Map3D perustuu erittäin tehokkaaseen epäsuoraan reunaelementtimenetelmään (Banerjee ja Butterfield, 1981), ja siinä käytetään samanaikaisesti sekä fiktiivisiä voimia että siirtymäepäjatkuvuuselementtejä. Lämpö- ja epälineaarisen analyysin versioissa on käytössä erityisiä, patentoituja reunaelementtejä.
+
+Tämä reunaelementtiformulaatio tarjoaa monia etuja muihin jännitysanalyysimenetelmiin verrattuna. Suorat reunaelementtiformulaatiot vaativat reunaelementtimatriisin kokoamiseen ja ratkaisemiseen noin kaksinkertaisen laskentatyön verrattuna Map3D:ssä käytettyyn epäsuoraan menetelmään.
+
+Matriisin ryhmittelytekniikoilla pienennetään matriisin kokoa, minkä ansiosta hyvin suuria ongelmia (yli 333333 elementtiä - 1000000 vapausastetta) voidaan käsitellä PC-alustoilla. Ilman ryhmittelyä 64000 elementin ongelma vaatisi 147 GB levytilaa. Ryhmittelyn avulla tämä voidaan pienentää alle 1 GB:hen. Näin käyttäjät voivat määrittää nykyisen louhintageometrian yksityiskohtaisesti ja lisätä uutta louhintaa tarpeen mukaan. Tämä vähentää merkittävästi analyysien asettamiseen ja ajamiseen tarvittavaa työtä ja mahdollistaa koko kaivoksen huomioimisen tarvittaessa.
+
+Reunaelementtiformulaatiossa aloitetaan äärettömästä homogeenisesta kimmoisesta väliaineesta (kalliomassasta). Mallinrakennus koostuu louhintojen tekemisestä sekä epähomogeenisten vyöhykkeiden (juonet, malmivyöhykkeet tai myötäävät vyöhykkeet) ja kaikkien siirrosten tai rakojen, joilla liukumaa voi tapahtua, päällekkäin asettamisesta. Koska aloitetaan äärettömästä väliaineesta, kaukokentän rajat otetaan huomioon automaattisesti.
+
+Tämä poikkeaa alueformulaatioista, kuten elementtimenetelmästä (Finite Element) tai differenssimenetelmästä (Finite Difference), joissa aloitetaan tyhjästä tilasta. Näissä jälkimmäisissä menetelmissä mallinrakennus tarkoittaa koko kalliomassan ja kaikkien sen osien kokoamista. Elementit on koottava kaukokentän rajalle asti, usean halkaisijan päähän louhinnoista.
+
+Vaikka elementti- ja differenssimenetelmät on kehitetty erittäin pitkälle epälineaarisiin ongelmiin, kuten plastisuuteen, ohimenevään lämmön- ja nestevirtaukseen sekä dynaamisiin simulointeihin, ne ovat myös erittäin vaikeita käyttää ja vaativat hyvin pitkiä ajoaikoja. Käytön vaikeus johtuu isäntäkalliomassan diskretisointiin tarvittavasta suuresta tietomäärästä. Vaikka tätä voidaan vähentää verkkogeneraattoreilla ja tehokkailla graafisilla käyttöliittymillä, käyttöliittymän oppimisen kustannus ja vaiva ylittävät sen yksinkertaisuuden, jolla Map3D:n reunaelementtianalyysit voidaan suorittaa.
+
+Nämä perustavanlaatuiset erot tekevät reunaelementtimenetelmästä paljon soveltuvamman ja taloudellisemman (analyysiajan kannalta) kalliomassaongelmiin.
+
+Monet reunaelementtimenetelmän oletetuista rajoituksista on ylitetty Map3D:ssä. Ohjelma pystyy käsittelemään monivaiheisia louhintajärjestyksiä sekä useita materiaalivyöhykkeitä, joilla on erilaiset materiaaliominaisuudet ja jännitystilat. Nämä vyöhykkeet voivat käyttäytyä epälineaarisesti. Useat toisensa leikkaavat siirrostasot voivat liukua ja aueta käyttäjän määrittämän leikkauslujuuden mukaan. Myös tasapainotilan lämpö- ja nestejännitysanalyysi voidaan simuloida.
+
+Sisäänrakennettu kiinteiden kappaleiden mallinnusteknologia tekee mallin rakentamisesta hyvin suoraviivaista, koska monimutkaiset leikkauskohdat muodostetaan sisäisesti. Map3D:hen sisäänrakennetut diskretisointirutiinit vapauttavat käyttäjän yrittämästä optimoida elementtien käyttöä, kun ne keskittävät elementit automaattisesti vain sinne, missä tuloksia pyydetään. Sisäiset ryhmittelymenettelyt pienentävät sekä matriisin kokoa että laskentatyötä siten, että ne riippuvat ongelman koosta lähes lineaarisesti.

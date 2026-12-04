@@ -1,0 +1,157 @@
+---
+title: "Kalliomassan käyttäytymisen ennustaminen numeerisella mallinnuksella"
+---
+
+Numeerisen mallinnuksen yksinkertainen tavoite on ennustaa (tarkasti ja luotettavasti), miten kalliomassa reagoi louhintaan. Määritämme kuormitusolosuhteet ja geometrian (tähän voi kuulua esimerkiksi juonia, siirroksia, kerroksellisuutta jne.), edellytämme tasapainoa ja jatkuvuutta, oletamme kimmoisuuden ja/tai epälineaarisuuden pätevän ja ratkaisemme sitten nämä yhtälöt jännityksille, venymille, siirtymille jne. koko kalliomassassa.
+
+Jännitysanalyysin tuloksia tarkastelemalla voimme tunnistaa kohdat, jotka ovat esimerkiksi ylijännittyneitä tai myötäämässä. Voimme määrittää, mitkä kohdat tarvitsevat tuentaa ja minkä tyyppinen tuenta on tarkoituksenmukaista jne.
+
+Perimmäinen tavoite on tietää, mitä ongelmia on odotettavissa sekä milloin ja missä ne ilmenevät. Tämä mahdollistaa vaihtoehtoisten kaivosasemointien ja louhintajärjestysten vertailun sekä strategioiden kehittämisen ongelmien varalle. Se välttää odottamattomat tuotantokatkokset. Sen avulla voidaan määrittää tarkat mitoitusarvot tuentavaatimuksille, tietyille pilarileveyksille, hyväksyttäville louhoskorkeuksille jne. Lyhyesti sanottuna se on työkalu, joka auttaa kaivoksen suunnittelussa. Vaikka numeerinen mallinnus on suhteellisen suoraviivaista, tulosten tulkinta on huomattavasti haastavampaa. Kalliomassan käyttäytymisen numeerinen ennustaminen ei ole tarkka tiede. Kalliomassassa on aina piirteitä, joita ei osata odottaa tai ymmärretä.
+
+Seuraava Starfieldin ja Cundallin (1988) lainaus esittää useita syitä tähän.
+
+_Kallioperän mekaniikan mallit kuuluvat "tietorajoitteisten ongelmien" luokkaan: kalliomassan piirteistä ja käyttäytymisestä tiedetään harvoin tarpeeksi, jotta sitä voitaisiin mallintaa yksiselitteisesti. Tästä seuraa, ettei kalliomekaniikassa voida käyttää malleja tavanomaisella tavalla (esimerkiksi sähkö- tai ilmailutekniikassa) ja että kalliomekaniikan mallinnukseen on omaksuttava erityinen ja tarkoituksenmukainen menetelmä._
+
+![Figure from page 32](/images/page-32-img-4.png)
+
+Ongelmat ovat usein huonosti asetettuja, mikä vaikeuttaa tulosten tulkintaa ja herättää jatkuvasti kysymyksen siitä, onko oikeaa ongelmaa mallinnettu. Mallin suunnittelua tulisi ohjata ne kysymykset, joihin mallin on tarkoitus vastata, eikä mallinnettavan järjestelmän yksityiskohdat. Tämä auttaa yksinkertaistamaan ja hallitsemaan mallia.
+
+Malli on todellisuuden yksinkertaistus eikä sen jäljitelmä. Se on älyllinen työkalu, joka on suunniteltava tai valittava tiettyä tehtävää varten. Perusongelma on resoluutio. Ongelman liiallista yksinkertaistamista pelätään.
+
+On turhaa odottaa koskaan saavansa riittävästi dataa kalliomassojen mallintamiseen tavanomaisella (esimerkiksi sähkö- tai ilmailutekniikan) tavalla. Mitä enemmän yksityiskohtia mukaan otetaan, sitä enemmän mallin älyllinen hallinta heikkenee, jolloin siitä tulee vähemmän eikä enemmän tehokas.
+
+#### Mikä on tavanomainen tapa soveltaa numeerista mallinnusta kaivossuunnitteluun?
+
+Useimmilla muilla tekniikan aloilla (sähkö- tai ilmailutekniikka) numeerinen mallinnus perustuu yleensä käyttäytymisen ennustamiseen materiaalien laboratoriossa mitattujen ominaisuuksien pohjalta. Tämä toimii yleensä hyvin, jos materiaalit, geometria ja kuormitusolosuhteet tunnetaan hyvin.
+
+Sen sijaan tavanomainen tapa soveltaa numeerista mallinnusta kaivossuunnitteluun perustuu "Terzaghin havainnointiin perustuvaan suunnittelumenetelmään".
+
+Aluksi (eli ennen louhintaa) voit tehdä parametritutkimuksia. Voit verrata vaihtoehtoisia suunnitelmia ja tunnistaa vakauteen vaikuttavat tärkeät tekijät. Voit havaita, että tietyt suuntaukset ovat edullisempia kuin toiset tai että tietyt louhintajärjestykset ovat parempia valintoja. Voit tehdä karkean arvion lisääntyneen tuotannon ja lisääntyvien kunnossapito- ja tuentavaatimusten kustannus-hyötysuhteesta.
+
+Tieto siitä, minkä tyyppisiä ongelmia on odotettavissa ja mitkä paikat ovat erityisen herkkiä, on varmasti hyödyllistä, sillä sen avulla voit kehittää strategioita ongelmien varalle. Jos kuitenkin haluat käyttää mallinnusta tarkkojen mitoitusarvojen määrittämiseen tuentavaatimuksille, tietyille pilarileveyksille, hyväksyttäville louhoskorkeuksille ja todellisille kustannuksille, ennusteidesi tarkkuuteen on voitava luottaa.
+
+Ei olisi esimerkiksi mitään järkeä määrätä pilarin leveydeksi 1,2 m mallin ennusteen perusteella, jos et tietäisi, kuinka luotettava ennuste on. Et myöskään koskaan sallisi henkilöstön kulkea louhoksen reunakallion alla mallinnustulosten perusteella, jotka osoittavat reunakallion olevan turvallinen, ellet olisi myös varma ennusteiden luotettavuudesta.
+
+On perustavanlaatuisen tärkeää tuntea ennusteen luotettavuus, jotta riskiä voidaan arvioida ja kustannus-hyötypäätökset perustaa siihen.
+
+Tämän väitteen äärellä kannattaa pysähtyä hetkeksi. En keksi yhtään esimerkkiä, jossa tuntemattoman luotettavuuden ennusteilla olisi mitään arvoa. Voit myöntää, että ennusteesi luotettavuus on alhainen ja että ennusteissasi voi olla ±100 % virhe, tai vaihtoehtoisesti sinulla voi olla näyttöä siitä, että ennusteesi luotettavuus on erittäin korkea ja että ennusteen virhe on alle ±10 %. Jokaisen päätöksentekoasemassa olevan on tiedettävä tämä, jotta hän voi ottaa sen huomioon kustannus-hyötyarvioissaan.
+
+Pohdi näitä kahta kysymystä:
+
+Jos sinulla olisi osoitettavissa oleva todiste siitä, että mallin ennusteet ovat 99 % luotettavia (±1 % virhe), miksi et käyttäisi niitä?
+
+Jos sinulla olisi osoitettavissa oleva todiste siitä, että mallin ennusteet ovat 1 % luotettavia (±99 % virhe), miksi käyttäisit niitä?
+
+Asian ydin on todella luotettavuus! Meidän on tiedettävä, kuinka luotettavia ennusteemme ovat, tai meillä ei ole mitään (Wiles 2006 ja Wiles 2007).
+
+Miten sitten saadaan luotettavia suunnitelmia? Ratkaisu on sama koeteltu ja todettu suunnittelutapa, jota kaikki insinöörit käyttävät. Luotettavuuden määrittämiseen käytettyä menettelyä kutsutaan "Terzaghin havainnointiin perustuvaksi suunnittelumenetelmäksi" (Terzaghi ja Peck, 1967):
+
+- Päätä jonkinlainen alustava kaivosasemointi - parametritutkimukset.
+
+- Aloita louhinta.
+
+- Seuraa kalliomassan käyttäytymistä – yleensä silmämääräisesti.
+
+- Suunnittele uudelleen havaitun käyttäytymisen perusteella - mallin kalibrointi.
+
+Tämä prosessi on mallin kalibrointia. Käytimmepä mallinnusta tai emme, tämä on pohjimmiltaan lähestymistapa, jota me kaikki käytämme kaivostemme suunnitteluun.
+
+![Figure from page 33](/images/page-33-img-15.png)
+
+_Epäedullisimpiin oletuksiin perustuva suunnittelu on väistämättä epätaloudellista, mutta mikään muu menettely ei anna suunnittelijalle ennen rakentamista varmuutta siitä, ettei maan varaan perustettuun rakenteeseen kehity odottamattomia vikoja. Jos hanke kuitenkin sallii suunnitelman muuttamisen rakentamisen aikana, merkittäviä säästöjä voidaan saavuttaa suunnittelemalla todennäköisimpien eikä epäedullisimpien mahdollisuuksien perusteella. Käytettävissä olevan tiedon aukot täytetään suunnittelemalla rakentamisen aikana, ja suunnitelmaa muutetaan havaintojen mukaisesti. Tätä suunnitteluperustetta voidaan kutsua havainnointimenettelyksi._
+
+![Figure from page 34](/images/page-34-img-3.png)
+
+_Jotta havainnointimenettelyä voidaan käyttää maanrakennustekniikassa, on täytettävä kaksi vaatimusta. Ensinnäkin heikkousvyöhykkeiden olemassaolo ja yleiset ominaisuudet on paljastettava pohjamaatutkimusten tuloksilla ennen rakentamista. Toiseksi on tehtävä erityisjärjestelyt, joilla näiden vyöhykkeiden epäedullisista ominaisuuksista saadaan määrällistä tietoa rakentamisen aikana, ennen kuin on liian myöhäistä muuttaa suunnitelmaa havaintojen mukaisesti. Näitä vaatimuksia ei voitu täyttää ennen kuin maan ja veden välisen vuorovaikutuksen mekaniikka oli selvästi ymmärretty ja riittävät havainnointikeinot oli kehitetty. Hankkeen luonteesta riippuen havainnointimenettelyn harjoittamiseen tarvittavat tiedot saadaan mittaamalla huokospaineita ja pietsometrisiä korkeuksia, kuormia ja jännityksiä, vaakasuuntaisia, pystysuuntaisia ja kulmasiirtymiä sekä suotovesimäärää._
+
+Vaikka tämä teksti on vanhentunut, ajatukset ovat päteviä. Näiden ajatusten soveltaminen kalliomassan käyttäytymisen ennustamiseen numeerisella mallinnuksella johtaa seuraaviin suosituksiin:
+
+1) Varmista ennen aloittamista, että tiedät täsmälleen, miksi mallia rakennetaan ja mihin kysymyksiin yrität vastata. Esitä hypoteeseja mahdollisista mallinnustuloksista ja niiden perusteella tehtävistä päätöksistä. Jos et pysty tekemään näitä päätöksiä ennen mallinnusta, et todennäköisesti pysty tekemään niitä mallinnuksenkaan jälkeen. Joitakin esimerkkejä tämän lähestymistavan soveltamisesta:
+
+   - Pilarin leveys valitaan sen perusteella, että enintään 50 % pilarin poikkileikkauksesta myötää.
+
+   - Louhostäyttö on saatava valmiiksi ennen kuin 10 %:n laimentuminen ennustetaan.
+
+   - Kallion uudelleenkunnostus vaaditaan, kun epälineaariset muodonmuutokset ylittävät 1 %:n venymän.
+
+   - Pitkäaikainen kallion epästabiilisuus ilmenee, kun kimmoinen ylijännittyminen ylittää lujuuden 1,6-kertaisesti.
+
+2) Käytä mallia mahdollisimman varhaisessa hankkeen vaiheessa sekä datan että ymmärryksen tuottamiseen. Malleilla voidaan usein ymmärtää, mitä tapahtuu.
+
+![Figure from page 35](/images/page-35-img-9.png)
+
+3) Etsi ongelman hallitseva mekaniikka. Yritä tunnistaa tärkeät mekanismit, muodonmuutostavat ja todennäköiset murtumistavat. Käytä mallia "numeeristen kokeiden" tekemiseen, jotta ristiriitaiset käsitykset kentällä tapahtuvasta voidaan selventää. Joitakin esimerkkejä hallitsevasta mekaniikasta:
+
+- Louhosten ja riippuvaseinän siirroksen väliin muodostuvan riippuvaseinäpilarin puristusmyötääminen aiheuttaa laimentumisen.
+
+- Riippuvaseinän tuennan puute aiheuttaa laimentumisen.
+
+- Liian suuri jänneväli aiheuttaa laimentumisen.
+
+4) Käytä yksinkertaisinta mahdollista mallia, joka sallii tärkeiden mekanismien esiintymisen (2D, 3D, kimmoinen, plastinen, siirrokset, vesi, lämpö, dynamiikka jne.). Toteuta tämä malli ja varmista, että se vastaa odotuksiasi, tai jos ei, tunnista heikkous (mallissa tai odotuksissasi) ja tee korjaus.
+
+- Vaikka kaksiulotteinen analyysi voi olla sovellettavissa louhinnan alkuvaiheessa hyvin pienillä louhintasuhteilla ja louhinnan loppuvaiheessa hyvin suurilla louhintasuhteilla, kolmiulotteinen analyysi on yleensä tarpeen.
+
+- Heikon siirroksen liukuma voi hallita jännitysten uudelleenjakautumista, mikä edellyttää siirroksen liukuman simulointia.
+
+- Pilarin myötääminen voi aiheuttaa merkittävää jännitysten uudelleenjakautumista, mikä edellyttää epälineaarisen analyysin käyttöä.
+
+5) Kun olet oppinut yksinkertaisista malleista kaiken mahdollisen, voit ajaa monimutkaisempia ja yksityiskohtaisempia malleja tarkkuuden parantamiseksi ja tutkiaksesi niitä geologian ja kalliomassan käyttäytymisen piirteitä, jotka yksinkertaisissa malleissa on jätetty huomiotta.
+
+6) Kehitä tuloksista yksinkertaisia suuntauksia suunnittelukäyttöön. Arvioi näiden suuntausten herkkyys mallissa oletetuille eri parametreille. Tilastot voivat olla hyödyllisiä ennusteiden luotettavuuden määrittämisessä. Joitakin hyödyllisiä esitettäviä suuntauksia ovat:
+
+- Laimentumistilavuus suhteessa jännevälin pituuteen.
+
+![Figure from page 36](/images/page-36-img-13.png)
+
+- Ehjänä säilyvän pilarin osuus (%) suhteessa pilarin leveyteen.
+
+![Figure from page 36](/images/page-36-img-15.png)
+
+- Kallion vakaus suhteessa ennustettuun jännitystilaan.
+
+![Figure from page 37](/images/page-37-img-2.png)
+
+7) Seuraa kalliomassan käyttäytymistä louhinnan edetessä. Varmista, että havaittu käyttäytyminen vastaa riittävän hyvin ennustettuja tuloksia. Mallinna uudelleen tarpeen mukaan, kun uutta tietoa ja ymmärrystä mekaniikasta kertyy. Kuinka hyvin tämä lähestymistapa toimii?
+
+Tämän lähestymistavan arvo on siinä, että louhinnan edetessä opit, kuinka luotettava (tai epäluotettava) mallisi on. Huomaa, että kalliomassan käyttäytymistä on perinteisesti havainnoitu silmämääräisesti, ja havaintoja täydennetään usein harvakseltaan sijoitetuilla mittalaitteilla. Kalliomassan käyttäytymistä havainnoimalla näet ajan myötä kirjaimellisesti, milloin malli toimii ja milloin ei. Opit, mitkä piirteet on sisällytettävä malliin (esim. siirrostasot, litologia, kuormitusolosuhteet jne.). Opit paitsi käyttämään mallia kalliomassan käyttäytymisen ennustamiseen, myös saat luottamusta ennusteisiin ja opit tunnistamaan tilanteet, joissa mallin ennusteet ovat epäluotettavia.
+
+Lyhyesti sanottuna opit, kuinka luotettavia (tai epäluotettavia) ennusteesi ovat.
+
+Kun luotettavuus on määritetty, voit hienosäätää suunnitelmaasi. Hyvin kalibroitu malli antaa sinulle vilauksen tulevaisuuteen: voit ennustaa, miten kalliomassa reagoi.
+
+Oikein sovellettuna tämä menettely on erittäin arvokas. Voit pienentää pilareita ja muokata suunnitelmaa luottavaisin mielin ja jättää malmia vain sinne, missä sitä tarvitaan. Vältät odottamattomat tuotantokatkokset. Voit louhia luottavaisin mielin.
+
+Vahvistetaan tätä ajatusta tarkastelemalla todellista esimerkkiä. Tarkastellaan useita rajuja pilarimurtumia, jotka tapahtuivat usean louhintavuoden aikana. Jokaisen murtuman osalta ajettiin numeerinen malli, jolla määritettiin jännitystila murtuman hetkellä ja paikassa. Jos kaikki nämä jännitysennusteet piirretään s1- ja s3-akseleille, saadaan seuraava kuva:
+
+![Figure from page 37](/images/page-37-img-9.png)
+
+Kuva osoittaa, että jännitystilan kunkin murtuman hetkellä ja lineaarisen lujuuskriteerin välillä on vahva korrelaatio. Tämän aineiston korrelaatiokerroin on 0,90. Sanotaan se toisin. Jos lasketaan kunkin pilarin jännitystilan ja parhaiten sopivan suoran välinen erotus ja otetaan näiden virheiden keskiarvo, havaitaan, että s1:n ennusteen keskimääräinen virhe on noin 17 MPa. Tämä antaa variaatiokertoimeksi vain ±9 %.
+
+On selvää, että tässä nimenomaisessa esimerkissä tämä lähestymistapa voi toimia erittäin hyvin: numeerisella mallinnuksella ennustettu jännitystila on erittäin luotettava ennuste pilarimurtumien ajankohdalle ja paikalle. Ei varmastikaan voida odottaa, että pilarit, joiden jännitystila on selvästi parhaiten sopivan suoran alapuolella (yli 17 MPa), murtuisivat. Voidaan myös odottaa, että pilarit, jotka ovat selvästi parhaiten sopivan suoran yläpuolella (yli 17 MPa), ovat murtuneet jossakin aiemmassa louhintavaiheessa.
+
+On syytä kysyä, onko tämä todella Terzaghin havainnointiin perustuvan suunnittelumenetelmän sovellus. Kyllä on. Kaivoksen käyttäjät kokeilivat tämän tutkimuksen vuosien aikana monia erilaisia muutoksia asemointiin. Kokeilut ohjasi maan alla havaittu käyttäytyminen. Aluksi he havaitsivat, että vaikka he eivät voineet välttää pilarimurtumia, he pystyivät vaikuttamaan huomattavasti siihen, missä vaiheessa louhintajärjestystä ne tapahtuivat. Lopulta he havaitsivat, että soveltamalla kallion esikäsittelyä he pystyivät laukaisemaan pilarimurtumat heille parhaiten sopivina ajankohtina.
+
+Mallinnuksen sisällyttäminen kaivossuunnitteluprosessiin
+
+#### Mitkä ovat tämän lähestymistavan puutteet?
+
+Tässä lähestymistavassa on muutamia merkittäviä puutteita. Ensinnäkin mallin ennusteiden luotettavuuden selvittäminen vaatii monta kierrosta louhinta-, seuranta- ja uudelleensuunnittelusilmukassa. Tämä vie aikaa, työvoimaa ja jatkuvaa sitoutumista (paljon käyntejä maan alla). Kalliomassan käyttäytymisen seuranta ei ole mikään yksinkertainen tehtävä. Luotettavuuden selvittäminen luotettavasti voi kestää useita vuosia. Vain sinä voit päättää, onko vaiva perusteltu, eli kannattaako tämä viedä loppuun.
+
+On myös muita vähemmän ilmeisiä rajoituksia. Mallinnusta varten ei välttämättä pystytä kuvaamaan riittävästi kaikkia geologisia piirteitä. Esimerkiksi eri siirrosten sijainti, muoto, laajuus ja tila tunnetaan usein liian huonosti, jotta ne voitaisiin sisällyttää numeeriseen malliin tarkasti. Tällaisten piirteiden jättäminen pois voi mitätöidä mallin tulokset. Soveltamalla Terzaghin havainnointiin perustuvaa suunnittelumenetelmää oikein voit todeta, ettei mallin ennusteilla ole luotettavuutta, ja jäädä tilanteeseen, jota ei voi ennustaa (ainakaan nykyisen mallisi kannalta). "Geologia sisään: geologia ulos"
+
+Lopuksi, jos paikalliset olosuhteet, kuten louhintaa edeltävät jännitykset, litologia tai ruhjeisuus, vaihtelevat nopeasti paikasta toiseen, voi olla epäkäytännöllistä seurata riittävällä erotuskyvyllä tällaisten muuttuvien piirteiden vaikutusten tunnistamiseksi. On olemassa mallinnusesimerkkejä, joissa nämä muuttuvat olosuhteet on otettu huomioon. Tuloksena olleet jännitysanalyysit tuottivat ennusteita, jotka vastasivat huomattavan hyvin havaittuja muodonmuutoksia. Ainakin näissä tapauksissa tämä osoittaa, että tulosten vaihtelu johtuu muuttuvista paikallisista olosuhteista eikä mallivirheestä.
+
+Tällaista vaihtelua ei yleensä oteta huomioon, ja se näkyy ennusteiden suurena hajontana, mikä heikentää luotettavuuttasi.
+
+Vaikka Terzaghin havainnointiin perustuva menetelmä on pätevä, se voi vain osoittaa, kuinka vähän luotettavuutta sinulla todellisuudessa on.
+
+On selvää, että haluaisimme löytää keinon kiertää nämä ongelmat:
+
+- Haluaisimme lyhentää kalibrointisilmukkaa.
+
+- Haluaisimme myös pystyä kuvaamaan geologiset piirteet riittävän hyvin, jotta ne voidaan sisällyttää numeeriseen mallinnukseen.
+
+- Lopuksi haluaisimme vähentää hajontaa ja kehittää malli, jolla on korkea luotettavuus.
+
+Miten näitä puutteita voidaan parantaa? Yksi lupaava tutkimussuunta on numeerisen mallinnuksen yhdistäminen seismiseen seurantaan Map3Di:llä.

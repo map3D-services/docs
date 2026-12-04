@@ -1,0 +1,59 @@
+---
+title: "Siirrostasojen ja levymäisten louhintavyöhykkeiden määrittäminen"
+---
+
+![Figure from page 52](/images/page-52-img-7.png)
+
+Mallit voidaan rakentaa yksittäisistä pintalaatoista. Ne määritetään 3- tai 4-sivuisina monikulmioina, joiden ei tarvitse olla tasomaisia. Kulmat voi syöttää joko myötä- tai vastapäivään. Mitä tahansa kulmaa voi toistaa 3-sivuisten muotojen ja kiilojen määrittämiseksi.
+
+#### CAD > Build > DD Loop
+
+Nämä muodot voi rakentaa Map3D:n sisäänrakennetuilla CAD-toiminnoilla tai tuoda muista CAD-ohjelmista jommassakummassa seuraavista muodoista:
+
+- AutoCAD-DXF-muoto. Tämä on yleinen piirustusten siirtotiedosto, jonka tiedostopääte on ".DXF".
+
+- Pistetiedostomuoto on yleinen ASCII-tiedosto, jonka tiedostopääte on ".PNT".
+
+![Figure from page 53](/images/page-53-img-1.png)
+
+Toisin kuin muissa analyysiohjelmissa (isoparametriset reunaelementtimenetelmät sekä elementti- ja differenssimenetelmät), näiden laattojen ei tarvitse jakaa yhteisiä kulmapisteitä. Käyttäjä voi vapaasti määrittää elementtejä, joiden reunoilla on jakopisteitä reunan puolivälissä, kunhan aukkoja ei ole.
+
+Siirrostasot ja levymäinen louhinta rakennetaan samoilla periaatteilla kuin tavalliset louhintatyyppiset mallit. Nämä kohteet määritetään yksinkertaisesti muiden louhintojen ja useiden materiaalivyöhykkeiden rinnalla, ja niitä voi käyttää samanaikaisesti kaikkien muiden Map3D:n ominaisuuksien kanssa.
+
+![Figure from page 53](/images/page-53-img-4.png)
+
+Siirrostasot ja levymäiset louhintavyöhykkeet määritetään siirtymäepäjatkuvuuselementeillä (displacement discontinuity). Ne voi määrittää vain laattamäärityksinä. Laatan neljä kulmaa määrittävät siirtymäepäjatkuvuuden ääripisteet. Siirtymäepäjatkuvuudet voivat leikata louhintoja missä tahansa kohdassa, koska Map3D muodostaa reunaleikkaukset sisäisesti.
+
+Kuten edellisessä osiossa, ainoa seikka, jota on noudatettava tarkasti siirrostasoja määritettäessä, on sääntö, että korkeammat materiaalinumerot ovat etusijalla matalampiin materiaalinumeroihin nähden. Kun tarkastellaan kahden eri kohteen, kuten siirroksen ja juonen, leikkausta, kohde, jolle on annettu korkeampi materiaalinumero, säilyy toisen läpi.
+
+Epälineaarista mallinnusta käytettäessä (olipa kyse siirroksen liukumasta tai yleisestä myötäämisestä Map3D Non-Linear -ohjelmassa) on huomioitava, että kaukokentän jännitys ei saa ylittää lujuutta. Jos kaukokentän jännitykset ylittävät kalliomassan lujuuden, kalliomassa itse on epästabiili. Vaikka tämä voi olla hyväksyttävää joissakin virumistehtävissä, yleensä se ei ole hyväksyttävää, eikä tasapainotilan (eli virumattomia) ratkaisuja voi saada.
+
+![Figure from page 54](/images/page-54-img-4.png)
+
+Tämä rajoitus on vakavampi siirroksia simuloitaessa. Mikä tahansa siirros voi olla staattisessa tasapainossa (eli jännitykset ovat yhtä suuret kuin lujuus) kaukokentän jännitystilan kanssa tai hyvin lähellä sitä. Heikoilla siirroksilla suurilla jännityssuhteilla pääjännitysten on oltava lähes kohtisuorassa tai yhdensuuntaisia siirrostason kanssa, muuten siirros on epästabiili ja liukuu jopa ilman louhintaa. Tämä tilanne ei yleensä ole hyväksyttävä, koska tasapainotilan (eli virumattomia) ratkaisuja ei voi saada.
+
+Kun s1 on suunnattu kulmaan J siirrostasosta, siirrokseen vaikuttava leikkausjännitys ja normaalijännitys ovat
+
+ts = ( s1 - s2 ) sin(J) cos(J)
+
+sn = s1 sin² (J) +  s2 cos² (J)
+
+Sijoittamalla nämä leikkauslujuuden yhtälöön
+
+|ts| = Cohesion + sn tan(j)
+
+havaitaan, että jännitystilan on täytettävä ehto
+
+|( s1 - s2 ) sin(J) cos(J)| = Cohesion + [ s1 sin² (J) +  s2 cos² (J) ] tan(j)
+
+Esimerkiksi arvoilla
+
+s1 = 32 MPa s2 = 16 MPa Cohesion = 0 j = 10°
+
+J:n on oltava pienempi kuin 11° tai välillä 69° - 90°.
+
+Arvoilla
+
+s1 = 60 MPa s2 = 16 MPa Cohesion = 0 j = 30°
+
+J:n on oltava pienempi kuin 15° tai välillä 45° - 90°.

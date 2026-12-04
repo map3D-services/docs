@@ -1,0 +1,169 @@
+---
+title: "Materiaalit > Mohr-Coulomb in 3D FF Blocks"
+---
+
+Mohr-Coulomb-materiaalilla voidaan kuvata epälineaarista käyttäytymistä 3D FF -lohkoissa Map3D NonLinear -ohjelmassa. Sitä voidaan käyttää myös murtokriteerinä kimmoisissa analyyseissä Map3D Fault-Slip -ohjelmassa.
+
+![Figure from page 542](/images/page-542-img-4.png)
+
+Material Name - määrittää materiaalin kuvaavan nimen.
+
+Material # - määrittää materiaalin numeron.
+
+- Materiaali #1 on varattu isäntämateriaalille.
+
+- Muita materiaalinumeroita käytetään vaihtoehtoisten materiaalivyöhykkeiden, kuten malmin, siirrosmurskeen, louhostäytteen ja pehmenneiden materiaalien, määrittämiseen.
+
+Material Type - määrittää materiaalityypin (Mohr-Coulomb, Hoek-Brown, Drucker-Prager, Fault-Gouge, Equilibrated-Gouge, Yielding-Pillar, Hyperbolic-Backfill, Quadratic-Backfill, Softened-Material tai none).
+
+- Mohr-Coulomb - määrittää murtoverhokäyrän suorana viivana.
+
+- 3D FF -lohkoissa Mohr-Coulomb-kriteeri määrittää lujuuden pääjännitysten avulla seuraavasti:
+
+#### Mohr-Coulomb in 3D FF blocks
+
+![Figure from page 543](/images/page-543-img-2.png)
+
+- Tension cutoff ja _UCS_ annetaan jännityksen yksiköissä (MPa tai psi).
+
+- Kitkakulma ja dilataatiokulma annetaan asteina.
+
+- Koheesio liittyy arvoihin _UCS_ ja kitkakulma yhtälöllä _UCS_ =2 _Coh_ tan(45+j/2). Jos koheesio on annettu, _UCS_ määritetään tästä yhtälöstä.
+
+- Näiden parametrien huippuarvoja käytetään murtumiseen asti. Myötäämisen jälkeen käytetään jäännösarvoja, jotta saadaan venymäpehmenemisvaste.
+
+- Jäännösarvot jätetään huomiotta kimmoisissa analyyseissä.
+
+Young's Modulus ja Poisson's Ratio - määrittävät kimmomoduulin (kalliomassan mittakaava - muodonmuutos) jännityksen yksiköissä (MPa tai psi).
+
+- Näiden parametrien huippuarvoja käytetään murtumiseen asti.
+
+- Myötäämisen jälkeen käytetään jäännösarvoja. Jäännösarvot jätetään huomiotta kimmoisissa analyyseissä.
+
+Standard Deviation - määrittää keskihajonnan jännityksen yksiköissä (MPa tai psi).
+
+- Tämä parametri kuvaa lujuusparametreihin liittyvää epävarmuutta.
+
+- Tätä parametria käytetään vain leikkausmurtumisen todennäköisyyden piirtämiseen: Plot > Strength Factors > Rockmass Probability N-distribution.
+
+Viscous Modulus ( _Gn_ ja _Gs_ ) - Näitä parametreja käytetään vain epälineaarisissa analyyseissä (3D FF -lohkot Map3D Non-Linear -ohjelmassa ja DD-tasot Map3D Fault-Slip -ohjelmassa). 3D FF -lohkoille käytetään vain parametria _Gs_.
+
+- Viskoosimoduuli kuvaa virumisvastetta. Virumisvastus määritetään virumiskertoimen _C_ ja plastisen venymänopeuden tulona. Huomaa, että käyttäjän on valittava sekä virumiskerroin _C_ että aika-askeleen koko D _t_ ja annettava sitten näiden osamäärä viskoosimoduulina _G_.
+
+- Anna viskoosimoduuli jännityksen yksiköissä (MPa tai psi).
+
+Expansion Coefficient ja Conductivity ovat käytössä vain Map3D Thermal-Fluid Flow -ohjelmassa.
+
+- Map3D Thermal-Fluid Flow -ohjelmalla voidaan ratkaista samanaikaisesti jännitysanalyysiin kytketty tasaisen tilan lämmön- ja nestevirtaus.
+
+Elastic only - kun tämä on valittu, materiaali reagoi vain kimmoisesti, eli lujuusparametreja ei käytetä.
+
+- Tällä voidaan määrittää vyöhykkeitä, joilla on erilaiset kimmo-ominaisuudet ja/tai alkujännitystilat. Näitä voivat olla esimerkiksi jäykät juonet, pehmeät malmivyöhykkeet, louhostäyte tai tukielementit.
+
+Elasto-Plastic - kun tämä on valittu, materiaali reagoi kimmo-viskoplastisesti, eli lujuusparametreja käytetään virtaussääntönä.
+
+- Tällä voidaan määrittää vyöhykkeitä, joilla on sekä erilaiset kimmo-ominaisuudet että lujuusparametrit.
+
+- Huomaa, että Map3D Fault-Slip -ohjelmassa vain DD-elementit (eli siirrosmurske) saavat reagoida epälineaarisesti.
+
+- Map3D Non-Linear -ohjelmassa myös 3D-kalliomassa voi myötää plastisesti.
+
+Inactive - kun tämä on valittu, materiaalia ei käytetä jännitysanalyysissä, eikä se siten vaikuta ennustettuihin jännityksiin, venymiin tai siirtymiin.
+
+- Tällä voidaan määrittää vyöhykkeitä, joilla on erilaiset lujuusparametrit lujuuskerroinkäyrien tuottamista varten.
+
+User Defined - mahdollistaa käyttäjän määrittämien parametrien antamisen tasa-arvokäyrien piirtämistä varten.
+
+- Jokaiselle materiaalinumerolle määritetään eri parametrit.
+
+   - Plot > Stress > User
+
+- Näitä parametreja käytetään yhdessä komennon kanssa
+
+- Tällä voidaan määrittää vyöhykkeitä, joilla on erilaiset lujuusparametrit lujuuskerroinkäyrien tuottamista varten.
+
+Dump to File - mahdollistaa kaikkien materiaalin ominaisuustietojen tallentamisen tiedostoon, jota voi tarkastella Notepadilla tai Excelissä.
+
+Copy from material - mahdollistaa materiaalin ominaisuuksien kopioimisen materiaalinumerosta toiseen. Kaikki ominaisuudet kopioidaan, mukaan lukien jännitystila.
+
+Stress State - määrittää materiaalin alkuperäisen (kaukokentän) jännitystilan.
+
+- Useimmat materiaalit lisätään lohkoihin, joilla on sama (kaukokentän) jännitystila.
+
+- Sellaiset materiaalit kuin tukipuut tai louhostäyte asetetaan lähes nollan suuruisiin alkujännityksiin.
+
+Kimmoisessa analyysissä pääjännityksiä käytetään yleensä yhdessä Mohr-Coulomb- tai Hoek-Brown-lujuuskriteerin kanssa arvioitaessa ylijännityksestä johtuvan vaurion määrää. Voidaan odottaa, että suurempi ylijännitys kimmoisessa analyysissä korreloi yleensä suurempien plastisten venymien kanssa epälineaarisessa analyysissä. Koska mikään parametreista ei riipu suunnasta, tämä kriteeri edustaa homogeenisen kalliomassan stabiiliutta.
+
+#### Mohr-Coulomb in 3D FF blocks
+
+![Figure from page 544](/images/page-544-img-21.png)
+
+Ylijännitys voidaan esittää usealla tavalla, muun muassa:
+
+Plot > Strength Factors > dS1 - Excess Stress
+
+Plot > Strength Factors > dTmax - Excess Stress
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factor > SF-B - Strength/Stress
+
+Plot > Strength Factors > SF-C - Strength/Stress
+
+Epälineaarisessa analyysissä sen sijaan jännitykset eivät voi koskaan ylittää lujuutta, ellei käytetä virumista (tässä jälkimmäisessä tapauksessa viskoosi viruminen voi sallia murtokriteerin ylittäviä jännitystiloja, mikä osoittaa staattisen tasapainon puuttumista). Siksi epälineaarisessa analyysissä vaurion indikaattorina tarkastellaan yleensä suoraan mallin ennustamaa plastista venymää tai plastisen venymän nopeutta.
+
+3D FF -lohkoissa kimmoiset venymät määritetään jännityksistä yhtälöillä
+
+sxx   = sxxf  + [ (1-n) exxelastic + n ( eyyelastic + ezzelastic ) ] _E_ / [ (1+n) (1-2n) ] syy  = syyf + [ (1-n) eyyelastic + n ( ezzelastic + exxelastic  ) ] _E_ / [ (1+n) (1-2n) ] szz   = szzf  + [ (1-n) ezzelastic  + n ( exxelastic + eyyelastic ) ] _E_ / [ (1+n) (1-2n) ] txy  = txyf +  exyelastic _E_ / (1+n) tyz  = tyzf  +  eyzelastic _E_ / (1+n) txz  = txzf  +  exzelastic _E_ / (1+n)
+
+missä _E_ ja n edustavat vastaavasti kimmomoduulia (kalliomassan mittakaava - muodonmuutos) ja Poissonin lukua, ja sf ja tf edustavat alkuperäistä (louhintaa edeltävää) jännitystilaa
+
+Map3D Non-Linear -ohjelmassa, jos jännitys ylittää lujuuden, plastinen venymä voidaan määrittää rajoittamalla jännitystä
+
+missä
+
+s1 - s1° - _C_ De1plastic /D _t_ = _UCS_ + _q_ ( s3 - s3° - _C_ De3plastic /D _t_ ) s1°  = [ (1-n) e1plastic + n ( e2plastic + e3plastic ) ] _E_ / [ (1+n) (1-2n) ] s2°  = [ (1-n) e2plastic + n ( e3plastic + e1plastic ) ] _E_ / [ (1+n) (1-2n) ] s3°  = [ (1-n) e3plastic + n ( e1plastic + e2plastic ) ] _E_ / [ (1+n) (1-2n) ]
+
+Kertynyt plastinen venymä eplastic määritetään kaikkien virumisaskelten plastisten virumisinkrementtien Deplastic summana.
+
+Jos jännitys alittaa vetolujuuden katkaisuarvon, plastinen venymä voidaan määrittää rajoittamalla jännitystä
+
+s3 - s3° - _C_ De3plastic /D _t_ = _To_
+
+Plastisella tilavuusvenymällä voi olla myös dilataatiokomponentti
+
+evolume = ( e1plastic + e2plastic + e3plastic ) = tan( _dilation angle_ ) e1plastic
+
+Kokonaisvenymä on yhtä suuri kuin kimmoisen ja plastisen osan summa.
+
+Viruminen simuloidaan lineaarisella (Binghamin) virumismallilla.
+
+![Figure from page 546](/images/page-546-img-1.png)
+
+Kussakin virumisaskeleessa kaikkien myötäävien elementtien (elementtien, joissa jännitys ylittää lujuuden) jännitystila lasketaan lujuuden ja virumisvastuksen summana
+
+s = _Strength_ + _C_ Deplastic /D _t_
+
+_C_ = _G_ D _t_
+
+missä virumisvastus määritetään virumiskertoimen _C_ ja plastisen venymänopeuden tulona. Huomaa, että käyttäjän on valittava sekä virumiskerroin _C_ että aika-askeleen koko D _t_ ja annettava sitten näiden osamäärä viskoosimoduulina _G_. Virumisvastusta voidaan käyttää yksinkertaisesti epälineaaristen muodonmuutosten vaimennuskeinona tai todelliseen ajasta riippuvaan virumissimulointiin
+
+#### Analysis > Options > Creep
+
+Venymät voidaan esittää usealla tavalla, muun muassa:
+
+Plot > Strain > Value > Elastic
+
+Plot > Strain > Value > Plastic Plot > Strain > Value > Total
+
+Plot > Strain > E1 - Major principal strain Plot > Strain > E2 - Intermediate principal strain
+
+Plot > Strain > E3 - Minor principal strain
+
+Plot > Strain > Emax - Maximum shear strain
+
+Plot > Strain > Evolume - Volumetric shear strain
+
+Liittyvät aiheet:
+
+Hoek-Brown in 3D FF blocks
+
+Drucker-Prager in 3D FF blocks

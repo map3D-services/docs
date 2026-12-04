@@ -1,0 +1,131 @@
+---
+title: "Visualisointi (EVP-tiedostot)"
+---
+
+Tämä vaihtoehto mahdollistaa pistedatan visualisoinnin EVP-tiedostomuodossa (IMS-seismisistä järjestelmistä). Pisteet voidaan esittää valonlähteen mukaan varjostettuina palloina, joiden halkaisija ja/tai väri vaihtelee magnitudin mukaan, ja ne voidaan esittää tasa-arvokäyrinä tasolla esimerkiksi tiheyden havainnollistamiseksi.
+
+Map3D tukee myös tekstimuotoisten tiedostojen visualisointia.
+
+Kuhunkin pisteeseen voidaan liittää sarja seuraavia:
+
+- numeerisia arvoja (esim. väri, magnitudi, suuntaus jne.)
+
+- tekstiviestejä
+
+- tiedostonimiä (esim. grafiikkatiedostoja, asiakirjoja, taulukkolaskentatiedostoja jne.)
+
+Kun pistettä napsautetaan hiiren vasemmalla painikkeella, sijainti, magnitudi ja tekstiviesti näytetään tilariviltä.
+
+Pisteen napsauttaminen hiiren kakkospainikkeella ottaa käyttöön Visual Databasen. Tällä ominaisuudella voidaan näyttää hyödyllisten geologisten tietojen tietokanta, kuten pitoisuus (grade) ja kalliomassan laatu. Kuhunkin pisteeseen voidaan liittää sarja seuraavia:
+
+- numeerisia arvoja (esim. väri, magnitudi, suuntaus jne.)
+
+- tekstiviestejä
+
+- tiedostonimiä (esim. grafiikkatiedostoja, asiakirjoja, taulukkolaskentatiedostoja jne.)
+
+![Figure from page 464](/images/page-464-img-1.png)
+
+#### Event File:
+
+Tapahtumatiedosto on *.EVP-tiedostomuodossa.
+
+EVP-tapahtumatiedostoja tuottavat IMS-seismiset järjestelmät.
+
+Seismiset tiedot tallennetaan pistesarjana seuraavasti:
+
+**date time le x1 y1 z1 M  E Mp Ep Ms Es trigs... "text message" "file name"... date time le x2 y2 z2 M  E Mp Ep Ms Es trigs... "text message" "file name"... date time le x3 y3 z3 M  E Mp Ep Ms Es trigs... "text message" "file name"...**
+
+missä **xi yi zi** ovat kunkin pisteen koordinaatit,
+
+**M** on seisminen momentti, **E** on säteilty energia, **trigs** on laukaisujen lukumäärä,
+
+**text message** tarkoittaa valinnaista tekstijonojen sarjaa, jonka on oltava lainausmerkeissä. **file name** tarkoittaa valinnaista tiedostonimien sarjaa, jonka on oltava lainausmerkeissä.
+
+- Tekstiviesti ja tiedostonimi näytetään näytön alareunan tilarivillä, kun tapahtuma valitaan hiiren vasemmalla painikkeella.
+
+- Niitä voi myös muokata valitsemalla tapahtuman hiiren oikealla painikkeella.
+
+- Valinta hiiren oikealla painikkeella mahdollistaa myös tiedoston näyttämisen, jos tiedostonimi on liitetty sovellukseen (katso Windowsin ohjeista, miten tiedosto liitetään ohjelmaan).
+
+#### Merging multiple files into one database
+
+Voit valita useita tiedostoja samanaikaisesti pitämällä Windowsin vakiomukaisia Shift- tai Ctrl-näppäimiä painettuna.
+
+Nämä tiedostot yhdistetään yhdeksi tietokannaksi.
+
+Näin voit pitää visualisointidatan eri osat erillisissä tiedostoissa ja yhdistää ne helposti yhdeksi tietokannaksi.
+
+#### Magnitude Equation:
+
+Määrittää piirrettävän parametrin, esim. **(0.516*log10(M) + 0.344*log10(E) - 6.572**
+
+Alasvetoluettelo mahdollistaa enintään 20 eri yhtälön tallentamisen. Ne tallennetaan Map3D-istuntojen välillä tiedostoon map3d.ini.
+
+#### Plot Variables:
+
+**E M** tapahtumatiedoston datakentät.
+
+#### Functions:
+
+**sin() cos() tan()** sini-, kosini- ja tangenttifunktiot **asin() acos() atan()** käänteiset trigonometriset funktiot **sqrt()** neliöjuurifunktio
+
+**log()** luonnollinen logaritmifunktio **log10()** kymmenkantainen logaritmifunktio **abs()** itseisarvo **exp()** eksponenttifunktio (antilogaritmi) **n() t(,)** normaalijakauma ja t-jakauma **an() at(,)** käänteinen normaalijakauma ja t-jakauma
+
+#### Location:
+
+**x y z** ruudukkopisteen koordinaatit.
+
+#### Operators:
+
+- **+ - * /** ^   yhteenlasku-, vähennyslasku-, kerto- ja jakolasku- sekä potenssiinkorotusoperaattorit. Huomaa, että potenssit lasketaan ensin, sitten kerto- ja jakolaskut ja lopuksi yhteen- ja vähennyslaskut.
+
+- **() [] &#123;&#125;** sulkeiden tyypit. Sulkeiden on oltava pareittain.
+
+- maksimiarvo. Jos esimerkiksi piirtoyhtälö on f1 > 10, piirretään f1:n ja 10:n suurempi arvo.
+
+- **&lt;** minimiarvo. Jos esimerkiksi piirtoyhtälö on f1 &lt; 10, piirretään f1:n ja 10:n pienempi arvo.
+
+#### Filters:
+
+**Start/End Time** – päivämäärä- ja aikasuodattimen ala- ja ylärajat. **Mag Min/Max** – magnitudisuodattimen ala- ja ylärajat. **Trig Min/Max** – laukaisujen lukumäärän suodattimen ala- ja ylärajat.
+
+**Polygon File** – monikulmiosuodattimen sisältävän tiedoston nimi. Tiedoston on oltava *.pnt-tiedostomuodossa. Tämän tiedoston luomisen helpottamiseksi **Plane**-toiminnolla voit asettaa UDCS:n (käyttäjän määrittämä koordinaatisto) sovittamaan parhaiten sopivaan tasoon.
+
+**Offset Z-/Z+** – Z-siirtymän ala- ja ylärajat monikulmiosuodattimesta.
+
+#### Point Plotting Options:
+
+**Filled** – pisteet täytetään määritetyllä värillä, tasa-arvokäyrävärillä ja/tai varjostuksella. **Contoured Colours** – täyttöväriä muutetaan **Plot Equation** -yhtälöstä määritetyn magnitudin mukaan.
+
+- **Dark** – täyttöväri varjostetaan siten, että pisteet näyttävät valonlähteen mukaan varjostetuilta palloilta tummaa, runsasta väriasua käyttäen.
+
+- **Light** – täyttöväri varjostetaan siten, että pisteet näyttävät valonlähteen mukaan varjostetuilta palloilta kirkasta, kiiltävää väriasua käyttäen.
+
+**Outlined** – pisteet piirretään ääriviivoin määritetyllä värillä tai tasa-arvokäyrävärillä.
+
+**Contoured Outline** – pisteet piirretään tasa-arvokäyrävärein, joita muutetaan **Plot Equation** -yhtälöstä määritetyn magnitudin mukaan.
+
+**Contour Plane** – ottaa käyttöön tai poistaa käytöstä tasa-arvokäyrätason näytön (katso **Plane**).
+
+**Fixed Radius** – pisteet piirretään palloina, joilla on **Radius:**-parametrilla määritetty säde.
+
+**Magnitude Scaled Radius** – pisteet piirretään palloina, joiden säde skaalataan magnitudin mukaan (määritetty **Magnitude Equation** -yhtälöstä) siten, että jos magnitudi on tasa-arvokäyrävälin minimiä pienempi, pallo piirretään **Radius:**-parametrilla määritetyllä pienimmällä säteellä (Min). Jos magnitudi ylittää tasa-arvokäyrävälin maksimin, pallo piirretään **Radius:**-parametrilla määritetyllä suurimmalla säteellä (Max).
+
+#### Other:
+
+- **Persist** – kun tämä on valittuna, pisteet piirretään uudelleen aina, kun mallin suuntaa muutetaan tai sitä siirretään tai zoomataan. Koska tämä voi olla aikaa vievää suurilla malleilla, tätä asetusta ei aina haluta käyttää.
+
+**Translucent** - piirtää pisteet läpikuultavina palloina.
+
+**Min Contour** - kun tämä ei ole valittuna, tasa-arvokäyrän minimiarvon alapuolisia käyriä ei piirretä. Tämä on hyödyllistä, kun näytetään tasa-arvokäyriä, joissa vain arvoalueen yläosa on tärkeä.
+
+**Max Contour** - kun tämä ei ole valittuna, tasa-arvokäyrän maksimiarvon yläpuolisia käyriä ei piirretä. Tämä
+
+on hyödyllistä, kun näytetään tasa-arvokäyriä, joissa vain arvoalueen alaosa on tärkeä. **Make Point** - lisää uuden pisteen.
+
+**Plane** – mahdollistaa tasa-arvokäyrätason määrittämisen.
+
+**Range** – määritä minimi, maksimi ja väli säteen skaalausta ja tasa-arvokäyrien muodostamista varten.
+
+Plot luo kuvan uudelleen. Tämän painikkeen voi sijoittaa joko View Toolbar -työkalupalkkiin (Tools > View Toolbar Configure) tai Contour Toolbar -työkalupalkkiin (Tools > Contour Toolbar Configure).

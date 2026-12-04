@@ -1,0 +1,337 @@
+---
+title: "Properties"
+---
+
+## 5.3.12.1 Control Parameters
+
+Analyysin ohjausparametrien määritys.
+
+![Figure from page 324](/images/page-324-img-7.png)
+
+**Job Title** - määrittää kuvaavan projektin otsikon.
+
+**Maximum # of Time Steps (** **_NLD_ )** - määrittää analyysissä käytettävien askelten enimmäismäärän. Tämä parametri on merkityksellinen vain, jos suoritat epälineaarisen virumisanalyysin
+
+#### Analysis > Options > Creep
+
+jolloin se rajoittaa aika-askelten todellista määrää.
+
+Jos tämä parametri ylittyy, ohjelma pysähtyy ja käyttäjältä kysytään, miten jatketaan. Parametria voi muuttaa ratkaisun aikana.
+
+Jos käyttäjällä ei ole erityistä syytä rajoittaa aika-askelten määrää, parametri tulee asettaa mielivaltaisen suureksi.
+
+**Maximum # of Iterations (** **_NIT_ )** - määrittää matriisiratkaisussa käytettävien iteraatioiden enimmäismäärän.
+
+Jos tämä parametri ylittyy, ohjelma pysähtyy ja käyttäjältä kysytään, miten jatketaan. Parametria voi muuttaa ratkaisun aikana.
+
+Jos käyttäjällä ei ole erityistä syytä rajoittaa iteraatioiden määrää, parametri tulee asettaa mielivaltaisen suureksi.
+
+**Stress Tolerance (** **_STOL_ )** - määrittää matriisiratkaisun vaaditun tarkkuuden.
+
+Matriisiratkaisun aikana tarkkuus paranee asteittain jokaisella iteraatiolla. Kun suurin jännitysvirhe alittaa tämän arvon, matriisin katsotaan olevan ratkaistu.
+
+Suositeltu arvo parametrille on 0,1 % kaukokentän jännitystilasta tarkasteltavalla syvyydellä. _STOL_ tulee antaa samoissa yksiköissä kuin kaukokentän jännitystila (esim. MPa tai psi).
+
+**Relaxation Parameter (** **_RPAR_ )** - määrittää matriisiratkaisussa käytettävän relaksaatioarvon enimmäisarvon.
+
+Matriisiratkaisun aikana ohjelma muuttaa relaksaatioparametria jatkuvasti pyrkien konvergoitumaan mahdollisimman pienellä iteraatiomäärällä. Tämä parametri rajoittaa käytettävää enimmäisarvoa.
+
+Arvoa 1,2 suositellaan hyvin ehdollistetuille ongelmille. Huonosti ehdollistetuille ongelmille tulee käyttää arvoa 0,8.
+
+**Element Length (** **_AL_ )** - määrittää elementin pienimmän pituuden.
+
+Diskretisoinnin aikana kaikki mallin pinnat (FF-lohkojen ja DD-tasojen pinnat) jaetaan reunaelementeiksi, joiden sivun pituus on
+
+_Lelem = Delem/DON_
+
+missä _Delem_ on Map3D:n määrittämä pienin etäisyys vierekkäisten mallipintojen välillä. Koska etäisyys _Delem_ voi joissakin kohdissa olla nolla, elementin sivun pienin pituus _AL_ on määritettävä.
+
+_AL_ tulee asettaa kaksinkertaiseksi pienimpään pilarin tai louhoksen leveyteen nähden. Käytä samoja yksiköitä kuin koordinaattien määrityksessä (esim. metrit tai jalat).
+
+Kun diskretisointi on valmis, etäisyys _Delem_ voidaan piirtää valinnalla
+
+Plot > Miscellaneous > Delem distance to nearest element on surfaces.
+
+Huomaa, että halutessasi tämän toiminnan voi ohittaa elementtikohtaisesti määrittämällä kullekin elementille suurimman leveyden
+
+#### CAD > Edit > Entity Properties > Maximum Width
+
+Tämä mahdollistaa tiheän ja tasaisen diskretisoinnin pakottamisen pinnoille alueilla, joilla ei ole ruudukkotasoja.
+
+**Grid Spacing (** **_AG_ )** - määrittää ruudukon pienimmän välin.
+
+Diskretisoinnin aikana kaikki kenttäpisteruudukot ja mallipinnat jaetaan elementeiksi, joiden sivun pituus on
+
+_Lgrid = Dgrid/DOL_
+
+missä _Dgrid_ on Map3D:n määrittämä pienin etäisyys mallipintojen ja ruudukkotasojen välillä. Koska etäisyys _Dgrid_ voi joissakin kohdissa olla nolla, ruudukon pienin väli _AG_ on määritettävä. Samaa menettelyä käytetään kenttäpisteruudukoiden lähellä olevien mallipintojen (FF-lohkojen ja DD-tasojen pintojen) diskretisointiin.
+
+_AG_ tulee asettaa pienimmäksi kiinnostavaksi mitaksi. Jos käyttäjän on esimerkiksi nähtävä jännitysjakauma 2 m leveän pilarin poikki, _AG_-arvo 0,5 antaa riittävän määrän kenttäpisteitä tarkkoja tasa-arvokäyriä varten. Käytä samoja yksiköitä kuin koordinaattien määrityksessä (esim. metrit tai jalat).
+
+Kun diskretisointi on valmis, etäisyys _Dgrid_ voidaan piirtää mallipinnoille valinnalla
+
+Plot > Surface Components > Dgird distance to nearest grid
+
+tai ruudukoille valinnalla
+
+Plot > Miscellaneous > Delem distance to nearest element on grids.
+
+Huomaa, että halutessasi tämän toiminnan voi ohittaa ruudukkokohtaisesti määrittämällä kullekin ruudukolle suurimman välin
+
+#### CAD > Edit > Entity Properties > Maximum Width
+
+Tämä mahdollistaa tiheän ja tasaisen diskretisoinnin pakottamisen ruudukoille.
+
+**Grid Discretize (** **_DOL_ ) -** määrittää halutun etäisyyden ja elementin pituuden suhteen, jonka perusteella ruudukon väli määritetään kaavasta
+
+_Lgrid = Dgrid/DOL_
+
+missä _Dgrid_ on Map3D:n määrittämä pienin etäisyys mallipintojen ja ruudukkotasojen välillä.
+
+_DOL_-arvo 1,0 on yleensä riittävä, ja sillä voidaan odottaa saatavan ratkaisuja, joiden virhe on 10-20 %. Jos tarvitaan suurempaa tarkkuutta, _DOL_-arvolla 2,0 virhe on 5-10 %. Käytä arvoa 4,0, kun virheen tulee olla alle 5 %. Vaikka suuremmat _DOL_-arvot tuottavat enemmän reunaelementtejä ja siten pidempiä ajoaikoja, tämä on tarpeen tarkkuuden parantamiseksi.
+
+Kun diskretisointi on valmis, suhde _Dgrid/Lelem_ voidaan piirtää mallipinnoille valinnalla
+
+Plot > Miscellaneous > Dgrid/Lelem _DOL_ ratio on surfaces
+
+tai suhde _Dgrid/Lgrid_ ruudukoille valinnalla
+
+Plot > Miscellaneous > Dgrid/Lgrid _DOL_ ratio on grids.
+
+**Element Discretize (** **_DON_ ) -** määrittää halutun etäisyyden ja elementin pituuden suhteen, jonka perusteella elementin sivun pituus määritetään kaavasta
+
+_Lelem = Delem/DON_
+
+missä _Delem_ on etäisyys lähimpään mallipintaan.
+
+_DON_-arvo 0,5 on yleensä riittävä kaikille ongelmille paitsi hyvin kapeille louhoksille tai pilareille. Jälkimmäisessä tapauksessa suositellaan _DON_-arvoa 1,0. Vaikka suuremmat _DON_-arvot tuottavat enemmän reunaelementtejä ja siten pidempiä ajoaikoja, tämä on tarpeen, jotta hyvin kapeille louhoksille tai pilareille saadaan hyvin ehdollistettu, ratkaistavissa oleva ongelma.
+
+Kun diskretisointi on valmis, suhde _Delem/Lelem_ voidaan piirtää valinnalla
+
+Plot > Miscellaneous > Delem/Lelem _DON_ ratio on surfaces.
+
+**Matrix Lumping (** **_DOC_ ) -** määrittää halutun etäisyyden ja elementin pituuden suhteen. Matriisin muodostuksessa kaikki elementit, jotka mahtuvat mittaan
+
+#### _Delem/DOC_
+
+ryhmitellään yhteen. _Delem_ on etäisyys lähimpään mallipintaan.
+
+Kuten _DOL_:n kohdalla, _DOC_-arvo 1,0 on yleensä riittävä, ja sillä voidaan odottaa saatavan ratkaisuja, joiden virhe on 10-20 %. Jos tarvitaan suurempaa tarkkuutta, _DOC_-arvolla 2,0 virhe on 5-10 %. Käytä arvoa 4,0, kun virheen tulee olla alle 5 %. Vaikka suuremmat _DOC_-arvot tuottavat suurempia kerroinmatriiseja ja siten pidempiä ajoaikoja, tämä on tarpeen tarkkuuden parantamiseksi.
+
+Kun diskretisointi on valmis, etäisyys _Delem_ voidaan piirtää valinnalla
+
+Plot > Miscellaneous > Delem distance to nearest element on surfaces.
+
+**Element Lumping (** **_DOE_ ) -** määrittää halutun etäisyyden ja elementin pituuden suhteen. Ruudukon muodostuksessa kaikki elementit, jotka mahtuvat mittaan
+
+#### _Dgrid/DOE_
+
+ryhmitellään yhteen. _Dgrid_ on etäisyys lähimpään kenttäpisteruudukon pintaan.
+
+_DOE_-arvo 2,0 on yleensä riittävä, ja sillä voidaan odottaa saatavan ratkaisuja, joiden virhe on 10-20 %. Jos tarvitaan suurempaa tarkkuutta, _DOE_-arvolla 4,0 virhe on 5-10 %. Käytä arvoa 8,0, kun virheen tulee olla alle 5 %. Vaikka suuremmat _DOE_-arvot pidentävät ajoaikoja, tämä on tarpeen tarkkuuden parantamiseksi.
+
+Kun diskretisointi on valmis, etäisyys _Dgrid_ voidaan piirtää ruudukoille valinnalla
+
+Plot > Miscellaneous > Delem distance to nearest element on grids.
+
+**Grid Lumping (** **_DOG_ ) -** määrittää halutun etäisyyden ja elementin pituuden suhteen. Ruudukon muodostuksessa kaikki ruudukkopisteet, jotka mahtuvat mittaan
+
+#### _Dgrid/DOG_
+
+ryhmitellään yhteen. _Dgrid_ on etäisyys lähimpään kenttäpisteruudukon pintaan.
+
+_DOG_-arvo 2,0 on yleensä riittävä, ja sillä voidaan odottaa saatavan ratkaisuja, joiden virhe on 10-20 %. Jos tarvitaan suurempaa tarkkuutta, _DOG_-arvolla 4,0 virhe on 5-10 %. Käytä arvoa 8,0, kun virheen tulee olla alle 5 %. Vaikka suuremmat _DOG_-arvot pidentävät ajoaikoja, tämä on tarpeen tarkkuuden parantamiseksi.
+
+Kun diskretisointi on valmis, etäisyys _Dgrid_ voidaan piirtää ruudukoille valinnalla
+
+Plot > Miscellaneous > Delem distance to nearest element on grids.
+
+**Aspect Ratio (** **_DOR_ ) -** määrittää halutun elementin sivusuhteen. _DOR_-arvoa 5,0 suositellaan kaikille ongelmille, paitsi jos käyttäjä haluaa jakaa kapeat elementit tasaisemman muotoisiksi.
+
+Asettaa arvot _DON_ =0,5, _DOL=DOC_ =1, _DOE=DOG_ =2 virheelle 10-20 %. Asettaa arvot _DON_ =0,5, _DOL=DOC_ =2, _DOE=DOG_ =4 virheelle 5-10 %. Asettaa arvot _DON_ =1, _DOL=DOC_ =4, _DOE=DOG_ =8 virheelle &lt; 5 %.
+
+**Comments -** mahdollistaa ajon mukana tallennettavien kommenttien määrittämisen.
+
+#### Summary:
+
+- _STOL_ tulee asettaa yhtä suureksi kuin 0,1 % kaukokentän jännitystilasta tarkasteltavalla syvyydellä. Käytä samoja yksiköitä kuin kaukokentän jännitystilassa (esim. MPa tai psi).
+
+- _AL_ tulee asettaa kaksinkertaiseksi pienimpään pilarin tai louhoksen leveyteen nähden. Käytä samoja yksiköitä kuin koordinaattien määrityksessä (esim. metrit tai jalat).
+
+- _AG_ tulee asettaa pienimmäksi kiinnostavaksi mitaksi. Käytä samoja yksiköitä kuin koordinaattien määrityksessä (esim. metrit tai jalat).
+
+- Elementit diskretisoidaan sivun pituuteen, joka on pienempi arvoista _Delem/DON_ ja _Dgrid/DOL_, siten että se ei voi olla pienempi kuin _AL_ eikä suurempi kuin suurin leveys.
+
+- Ruudukot diskretisoidaan välillä, joka määräytyy lausekkeesta _Dgrid/DOL_, siten että se ei voi olla pienempi kuin _AG_ eikä suurempi kuin suurin väli.
+
+- Matriisin muodostuksessa kaikki elementit, jotka mahtuvat mittaan _Delem/DOC_, ryhmitellään yhteen.
+
+- Ruudukon muodostuksessa kaikki elementit, jotka mahtuvat mittaan _Dgrid/DOE_, ryhmitellään yhteen.
+
+- Ruudukon muodostuksessa kaikki ruudukkopisteet, jotka mahtuvat mittaan _Dgrid/DOG_, ryhmitellään yhteen.
+
+#### Notes:
+
+Lisätietoja diskretisoinnista ja ryhmittelystä on kohdassa
+
+- Discretization and Lumping.
+
+## 5.3.12.2 Mining Step Titles
+
+Kuvaavan otsikon määritys kullekin louhintavaiheelle.
+
+![Figure from page 329](/images/page-329-img-3.png)
+
+## 5.3.12.3 Material Properties
+
+Materiaaliominaisuuksien määritys.
+
+Näkyviin tulee useita eri valintaikkunoita valitun materiaalityypin mukaan: Mohr-Coulomb, Hoek-Brown, Drucker-Prager, Backfill Hyperbolic ja None.
+
+Mohr-Coulomb 3D FF -lohkoissa voidaan käyttää virtaussääntönä epälineaariselle materiaalikäyttäytymiselle ohjelmissa Map3D Non-Linear ja Map3D Visco-Plastic. Sitä voidaan käyttää myös murtokriteerinä 3D FF -lohkoissa tai ympäröivässä kivilajissa (host) ohjelmassa Map3D Fault-Slip.
+
+Hoek-Brown 3D FF -lohkoissa voidaan käyttää murtokriteerinä 3D FF -lohkoissa tai ympäröivässä kivilajissa (host) ohjelmassa Map3D Fault-Slip.
+
+Drucker-Prager 3D FF -lohkoissa voidaan käyttää murtokriteerinä 3D FF -lohkoissa tai ympäröivässä kivilajissa (host) ohjelmassa Map3D Fault-Slip.
+
+Fault-Gouge DD-tasoissa voidaan käyttää virtaussääntönä DD-tasoissa ohjelmissa Map3D Fault-Slip, Map3D NonLinear tai Map3D Visco-Plastic.
+
+Equilibrated-Gouge DD-tasoissa voidaan käyttää virtaussääntönä DD-tasoissa ohjelmissa Map3D Fault-Slip, Map3D Non-Linear tai Map3D Visco-Plastic.
+
+Yielding-Pillar DD-tasoissa voidaan käyttää virtaussääntönä DD-tasoissa ohjelmissa Map3D Fault-Slip, Map3D NonLinear tai Map3D Visco-Plastic.
+
+Hyperbolic-Backfill DD-tasoissa voidaan käyttää virtaussääntönä DD-tasoissa ohjelmissa Map3D Fault-Slip, Map3D Non-Linear tai Map3D Visco-Plastic.
+
+Quadratic-Backfill DD-tasoissa voidaan käyttää virtaussääntönä DD-tasoissa ohjelmissa Map3D Fault-Slip, Map3D Non-Linear tai Map3D Visco-Plastic.
+
+Softened Material 3D FF -lohkoissa tai DD-tasoissa voidaan käyttää kimmoisen materiaalin pehmentämiseen kallion myötäämisen ja siitä johtuvan jännitysten uudelleenjakautumisen simuloimiseksi.
+
+Stress State määrittää louhintaa edeltävän jännitystilan.
+
+Kimmoisissa analyyseissä murtokriteeriä käytetään vain lujuuskerrointen laskentaan ja tasa-arvokäyrien piirtoon, eikä se vaikuta analyysin tuloksiin.
+
+Epälineaarisissa analyyseissä (3D FF -lohkot ohjelmassa Map3D Non-Linear, 3D FF -lohkot ohjelmassa Map3D Visco-Plastic ja DD-tasot ohjelmassa Map3D Fault-Slip) murtokriteeriä käytetään virtaussääntönä myötäämisen ja epälineaaristen muodonmuutosten ohjaamiseen.
+
+## 5.3.12.4 Map3Di Setup
+
+Määrittää Map3Di-analyysin asetukset.
+
+Map3Di mahdollistaa ulkoisten kenttäkuormitusvaikutusten superponoinnin Map3D-malliin. Lisätietoja tästä ominaisuudesta on kohdassa Map3Di.
+
+Kun valitset Map3Di-kuormitustiedoston käyttöön, sinua pyydetään hakemaan tiedostonimi ja sijainti. Jos haku onnistuu, tiedosto valitaan.
+
+Map3Di-kuormitustiedosto määritetään murtoviivatiedostomuodossa. Lisätietoja Map3Di-kuormitustiedoston luomisesta on kohdassa Contour Plane Options.
+
+Kommenttirivien on alettava tähdellä "*" sarakkeessa 1.
+
+2D-tasot tallennetaan sarjana kolmio- tai nelikulmiomurtoviivoja seuraavasti:
+
+x1 y1 z1 3 values1 x2 y2 z2 2 values2 x3 y3 z3 2 values3 x4 y4 z4 2 values4 ...
+
+3D-lohkot tallennetaan sarjana tetraedri- tai heksaedrimurtoviivoja seuraavasti:
+
+x1 y1 z1 3 values1 x2 y2 z2 2 values2 x3 y3 z3 2 values3 x4 y4 z4 2 values4 x5 y5 z5 1 values5 x6 y6 z6 1 values6
+
+x7 y7 z7 1 values7
+
+x8 y8 z8 1 values8
+
+missä **xi yi zi** ovat kunkin pisteen koordinaatit.
+
+- 3 osoittaa, että tämä piste on uuden murtoviivan alku.
+
+- 2 osoittaa, että tämä piste kuuluu lohkon pohjaan.
+
+- 1 osoittaa, että tämä piste kuuluu lohkon yläosaan. Tätä käytetään vain 3D-lohkomuotojen määrittelyssä.
+
+Lisämurtoviivat määritetään toistamalla sarja (eli aloittamalla uusi murtoviiva numerolla **3** ).
+
+Mitä tahansa pisteistä voi toistaa tai ohittaa kolmionmuotoisten sivujen tai tetraedrien määrittämiseksi.
+
+- valuesi määrittää kenttäkuormituksen suuruuden keskipisteessä tai kussakin kulmassa. Jos vain values1 on määritetty (eli values2 … jätetään tyhjiksi), kyseistä arvoa sovelletaan tasaisesti koko kohteeseen.
+
+- Jos valuesi on määritetty kaikille kulmille, kenttäkuormitusta sovelletaan korkeamman asteen polynomijakauman mukaisesti.
+
+2D-pintakolmioille käytetään lineaarista jakaumaa
+
+_a_ + _b x_ + _c y_
+
+2D-nelikulmioille käytetään seuraavaa jakaumaa
+
+_a_ + _b x_ + _c y_ + _d x y_
+
+3D-lohkomuodoille käytetään jakauman mahdollisimman monta termiä
+
+_a_ + _b x_ + _c y_ + _d z_ + _e x y_ + _f y z_ + _g z x_ + _h x y z_
+
+Todelliset kenttäkuormitusvaikutukset voi määrittää usealla tavalla.
+
+#### 2D Planes
+
+2D-tasot määrittävät siirtymäepäjatkuvuuden (Displacement Discontinuity), jolla on määritetty normaalisiirtymä (sulkeuma) dn ja leikkaussiirtymä (liukuma) ds, jolloin valuesi voidaan antaa joko muodossa
+
+dn ds tai dn ds1 ds2
+
+Jos vain dn ds on määritetty, leikkaussiirtymä (liukuma) kohdistetaan yhdensuuntaiseksi 2D-tason suurimman tasossa vaikuttavan leikkausjännityksen kanssa.
+
+Jos kaikki dn ds1 ds2 on määritetty, leikkaussiirtymäkomponentti (liukuma) ds1 kohdistetaan yhdensuuntaiseksi ensimmäisen sivun kanssa (eli sivun, jonka määrittävät x1 y1 z1 – x2 y2 z2). ds2 kohdistetaan kohtisuoraan ds1:een nähden toisen sivun suunnassa (eli sivun, jonka määrittävät x2 y2 z2 - x3 y3 z3).
+
+Leikkaussiirtymä (liukuma) ja normaalisiirtymä (sulkeuma) annetaan siirtymäyksiköissä (eli samoissa yksiköissä kuin geometria on määritetty (metreinä)).
+
+Leikkaussiirtymä (liukuma) ja normaalisiirtymä (sulkeuma) voidaan määrittää leikkauksen, sulkeuman ja/tai raon aukeaman in situ- tai laboratoriomittauksista tai toisesta numeerisen mallinnuksen ohjelmasta, kuten säiliö- tai hydraulisen murtumisen simulaattorista. Ne voidaan myös arvioida seismisen monitoroinnin datasta.
+
+#### 3D Blocks
+
+3D-lohkot määrittävät vyöhykkeen, jolla on määritetty venymä e, joko muodossa
+
+e1 e2 e3 tai exx eyy ezz exy eyz ezx
+
+Jos vain e1 e2 e3 on määritetty, nämä päävenymät kohdistetaan yhdensuuntaisiksi pääjännitysten kanssa. Venymien avulla määritetään alkujännitys s° kaavoilla
+
+s1° = [ ( _1-_ n) e1 + n ( e2 + e3 ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] s2° = [ ( _1-_ n) e2 + n ( e3 + e1 ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] s3° = [ ( _1-_ n) e3 + n ( e1 + e2 ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ]
+
+Jos kaikki exx eyy ezz exy eyz ezx on määritetty, nämä venymät kohdistetaan karteesisina komponentteina. Venymien avulla määritetään alkujännitys s° kaavoilla
+
+sxx°  = [ ( _1-_ n) exx + n ( eyy + ezz ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] syy° = [ ( _1-_ n) eyy + n ( ezz + exx ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] szz°  = [ ( _1-_ n) ezz + n ( exx + eyy ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] txy° = exy _E_ / ( _1+_ n) tyz° = eyz _E_ / ( _1+_ n) tzx° = ezx _E_ / ( _1+_ n)
+
+Venymät annetaan dimensiottomina venymäyksiköinä (eli 0,001 tarkoittaa 1000 mikrovenymää).
+
+_E_ ja n ovat vastaavasti kimmomoduuli (kalliomassan mittakaava - deformaatiomoduuli) ja Poissonin luku. Map3D määrittää automaattisesti, minkä materiaalin sisällä 3D-lohkon kulma sijaitsee, ja käyttää sitä vastaavia materiaaliominaisuuksia.
+
+Venymät voidaan määrittää lämpötilan tai nestepaineen in situ- tai laboratoriomittauksista tai toisesta numeerisen mallinnuksen ohjelmasta, kuten lämpöanalyysiohjelmasta. Ne voidaan myös arvioida seismisen monitoroinnin datasta.
+
+Sovellettavat venymät voidaan määrittää lämpötilasta laajenemiskertoimen _A_ avulla, jolloin lämpötilan muutos tai nestepaineen muutos (taustaarvosta) aiheuttaa alkujännitykset
+
+s1° **=** s2° **=** s3° = _A_ D _T_
+
+Nestevirtausongelmissa laajenemiskerroin _A_ tulee asettaa ykköseksi (positiivinen yksi) kyllästyneelle väliaineelle. Lämpöongelmissa laajenemiskerroin tulee antaa negatiivisena suureena, joka saadaan lausekkeesta
+
+_A_ = a _E /(1-2_ n _)_
+
+missä a on lämpölaajenemiskerroin (eli lineaarinen laajenemiskerroin).
+
+#### Notes
+
+Tämä toiminto on määritettävä ennen Map3D:n BEM-analyysin suorittamista
+
+Analysis > BEM Analysis.
+
+CAD > Properties > Map3Di Setup > View mahdollistaa Map3Di-datan katselun.
+
+## 5.3.12.5 Model Information
+
+Näyttää seuraavien mallin parametrien nykyisen lukumäärän:
+
+- mallin geometrian määrittävien pintojen lukumäärä,
+
+- pintojen määrittämiseen käytettyjen koordinaattien lukumäärä,
+
+- louhintavaiheiden lukumäärä.
+
+Seuraavat parametrit näytetään vasta diskretisointianalyysin (Analysis > Discretization) valmistuttua:
+
+- reunaelementtien lukumäärä,
+
+- reunasolmujen lukumäärä (käytetään vain korkeamman asteen elementeille (Analysis > Options > Linear),
+
+- käyttäjän määrittämien ruudukkojen kenttäpisteiden lukumäärä.

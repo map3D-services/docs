@@ -1,0 +1,43 @@
+---
+title: "Vaihtoehtoisten materiaalivyöhykkeiden rakentaminen"
+---
+
+Useita materiaaleja käyttävät mallit rakennetaan samoilla periaatteilla kuin tavalliset louhintatyyppiset mallit. Sen sijaan, että lohkon sisäosa määritettäisiin louhituksi (eli materiaalikoodi nolla), määritetään yksinkertaisesti lohkon sisällä olevan materiaalin numero.
+
+Oletuksena isäntämateriaali on materiaali numero 1. Kaikki alueet, joilla on erilaiset ominaisuudet (alkujännitys, kimmovaste tai lujuus), on määritettävä aivan kuten louhintatila määritettäisiin käyttämällä Fictitious Force -tyyppisiä reunaelementtejä. Sen sijaan, että näille lohkoille annettaisiin nolla (osoittamaan nollapintajännityksiä) tai negatiivinen materiaalikoodi (osoittamaan jotakin määritettyä jännitystilaa), niille annetaan yksinkertaisesti positiivinen materiaalikoodi, joka osoittaa kuhunkin lohkoryhmään liittyvät ominaisuudet.
+
+Muista, että monimutkaiset louhintatilan muodot rakennetaan yhdistämällä useita samalla lohkonumerolla olevia lohkoja halutuksi muodoksi. Aivan samalla tavalla erilliset alueet, joilla kullakin on erilaiset materiaaliominaisuudet, muodostetaan rakentamalla haluttu muoto monesta lohkosta, joilla on sama lohkonumero.
+
+Tärkeää on käyttää mahdollisimman vähän lohkonumeroita, koska kaikki eri lohkonumeroita käyttävien lohkoryhmien väliset pinnat säilytetään tietokannassa.
+
+Alueiden määrittämiseen, joille annetaan materiaalinumero 2 tai suurempi (eli eri materiaalinumero kuin isäntämateriaalilla), on kaksi menetelmää.
+
+![Figure from page 47](/images/page-47-img-4.png)
+
+Ensimmäisessä menetelmässä alueet, joilla on eri materiaalinumerot, rakennetaan lohkoista, jotka näyttävät täsmälleen louhintatiloilta.
+
+Tämä tekniikka soveltuu esimerkiksi louhintatilojen reunojen ympärillä olevien pehmeän moduulin vyöhykkeiden yksityiskohtien määrittämiseen. Se on myös paras tapa määrittää erillisiä piirteitä, kuten jäykkiä juonia tai räjäytysvaurioituneita pilareita.
+
+![Figure from page 47](/images/page-47-img-7.png)
+
+Toinen alueiden määrittämistapa on kokonaisvaltaisempi: koko louhintajärjestelmä (tai sen osa) ympäröidään lohkojoukolla, joka määrittää esimerkiksi malmivyöhykkeen. Yhden verhon voi sulkea toisen sisään (eli kuin sipulin kuoret) ja verhot voivat limittyä. Esimerkiksi tunnelit saavat ulottua malmivyöhykkeen läpi isäntäkalliomassaan. Map3D muodostaa tarvittavat leikkaukset.
+
+Näitä kahta menetelmää voidaan käyttää samanaikaisesti. Voit käyttää lohkoja, jotka määrittävät globaalin alueen toisella menetelmällä. Nämä lohkot voivat ympäröidä ensimmäisellä menetelmällä määritettyjä louhintatiloja joko kokonaan tai vain osittain.
+
+![Figure from page 48](/images/page-48-img-2.png)
+
+Ainoa seikka, jota on noudatettava tiukasti määritettäessä useita materiaalivyöhykkeitä, on käytäntö, jonka mukaan korkeammat materiaalinumerot ovat etusijalla matalampiin nähden. Käytäntö on otettu käyttöön epäselvyyden poistamiseksi tilanteissa, joissa kaksi eri piirrettä, esimerkiksi siirros ja juoni, leikkaavat toisensa. Kun siirros ja juoni leikkaavat, ei ole selvää, pitäisikö siirroksen olettaa jatkuvan juonen läpi vai päinvastoin. Toinen esimerkki on tapaus, jossa juoni leikkaa malmivyöhykkeen. Pitäisikö juonen olettaa olevan jatkuva ja leikkaavan malmin läpi vai pitäisikö malmin olettaa olevan jatkuva ja katkaisevan juoni?
+
+Kummassakin tapauksessa jatkuva on se piirre, jolle on annettu korkeampi materiaalinumero. Jos siirrokselle on annettu materiaalinumero 4, juonelle materiaalinumero 3 ja malmille materiaalinumero 2, siirros jatkuisi läpi koko alueen. Koska sillä on korkein materiaalinumero, siirros olisi jatkuva malmin ja juonen läpi, mutta ei tietenkään louhintatilojen läpi. Koska malmilla on matalin materiaalinumero, se ei katkaisisi juonta, vaan juoni leikkaisi malmin.
+
+Voit käyttää seuraavia piilotustoimintoja selvittääksesi, mikä materiaali leikkaa muiden materiaalien läpi:
+
+#### View > Hide > Solids
+
+#### View > Hide > Unused
+
+Ohjelmaan on rakennettu logiikka, joka tukee jopa viiden piirteen samanaikaista leikkausta (eli viiden eri lohkonumeron lohkojen leikkausta). Leikkaavia lohkoja voi olla rajaton määrä, mutta samassa kohdassa voi leikata enintään viisi. Tämä mahdollistaa esimerkiksi monikerroksisten malmivyöhykkeiden määrittämisen siten, että kontaktin molemmilla puolilla on louhintatiloja ja kontaktia pitkin kulkee siirros. Map3D tunnistaa automaattisesti lohkot, jotka ovat osittain tai kokonaan muiden lohkojen sisällä, sekä lohkot, jotka ovat muiden lohkojen vieressä, joten analyysissa voidaan käsitellä käytännössä rajaton määrä alueita, joilla on eri materiaalityypit.
+
+Kun louhintageometriaa tarkastellaan grafiikkatilassa, käyttäjä voi siirtää hiiren osoittimen kiinnostavan lohkon päälle. Hiiren painiketta painettaessa näytetään lohkon numero ja lohkon nimi. Lisäksi näytetään kyseiselle lohkolle annettu materiaalikoodi sekä lohkon pinnan vieressä olevan tai sen ympäröivän alueen materiaalikoodi. Esimerkiksi isäntämateriaalin viereisillä lohkopinnoilla "adjacent material code" on yksi (muista, että materiaali yksi edustaa isäntäkalliomassaa). Jos lohkon pinta on materiaalikoodin 2 saaneen louhintatilan vieressä, "adjacent material code" on 2.
+
+Analyysin aikana tulokset muodostetaan kenttäpisteruudukoille. Map3D tunnistaa automaattisesti, sijaitsevatko ruudukkopisteet louhintatilojen sisällä vai alueilla, joilla on eri materiaaliominaisuudet. Kun tasa-arvokäyrätulokset näytetään, käyttäjä voi siirtää hiiren osoittimen kiinnostavan kenttäpisteen päälle. Hiiren painiketta painettaessa näytetään sen alueen materiaalikoodi, jolla kyseinen kenttäpiste sijaitsee, sekä koordinaatit, siirtymät ja jännitystilatiedot. Huomaa, että lujuuskertoimet lasketaan kyseiselle alueelle määritetyillä materiaaliominaisuuksilla. Tämä mahdollistaa lujuuden arvioinnin, joka voi vaihdella alueittain.

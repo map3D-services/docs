@@ -1,0 +1,85 @@
+---
+title: "Yleisiä ongelmia mallin rakentamisessa"
+---
+
+Tässä osiossa kuvataan joitakin yleisiä rakennusvirheitä sekä ehdotuksia siitä, miten nämä ongelmat voidaan välttää ja korjata.
+
+#### Poikkiajon liittäminen suoraan tunneliin
+
+Tässä esimerkissä poikkiajo on helppo rakentaa tarttumalla sen kulmat pääsytunnelin reunaan. Tartuntatilaa "nearest edge"
+
+#### CAD > Snap > Nearest Edge
+
+tulee käyttää osoitettujen pisteiden valintaan. Map3D:n sisäänrakennetut Boolen leikkaustoiminnot luovat automaattisesti kahden lohkon välisen leikkauksen analyysin vaiheessa 2. Tämä rakenne toimii hyvin.
+
+Vaikka tämä toimii yksinkertaisilla geometrioilla hyvin, monissa tilanteissa liitos ei ole näin suoraviivainen.
+
+Tarkastellaan monimutkaisempaa geometriaa, jossa makuuseinän pääsytunnelin osat eivät kohdistu poikkiajojen haluttuihin sijainteihin.
+
+#### Poikkiajon liittäminen monimutkaiseen tunneliin
+
+![Kuva sivulta 56](/images/page-56-img-1.png)
+
+Tässä esimerkissä poikkiajo ei liity makuuseinän pääsytunneliin oikein. Poikkiajon päähän muodostuu ohut pilari. Map3D tunnistaa tämän pilarin ja yrittää analysoida sen, todennäköisesti tuloksetta. Aivan kuten tämä kohde olisi todellisuudessa fyysisesti epästabiili, se on epästabiili myös numeerisesti. Map3D voi itse asiassa tehdä onnistuneen analyysin tästä kohteesta, mutta vain jos pilarin viereiset pinnat diskretisoidaan reunaelementeillä, joiden koko on samaa suuruusluokkaa kuin pilarin paksuus. Tämä ei kuitenkaan ole suositeltava lähestymistapa, koska se vaatisi suuren määrän elementtejä, eikä tätä pilaria todellisuudessa ole olemassa.
+
+![Kuva sivulta 56](/images/page-56-img-3.png)
+
+Ongelman välttämiseksi voidaan rakentaa ylimääräinen liitoslohko viereisessä räjäytyskuvassa esitetyllä tavalla. Tartuntatilaa "nearest corner" tulee käyttää, jotta tämä uusi lohko liittyy tunneliin ja poikkiajoon oikein. Tämä liitoslohko louhii tehokkaasti pois ei-toivotun pilarin ja liittää siten poikkiajon oikein makuuseinän pääsytunneliin.
+
+![Kuva sivulta 57](/images/page-57-img-1.png)
+
+Huomaa, että liitoslohkossa on vain kolme pistettä ylä- ja alareunan ympärillä. Tämä voidaan helposti rakentaa valitsemalla yksi kulmista kahdesti samaan paikkaan (esim. pisteet 3 ja 4 sekä 7 ja 8).
+
+![Kuva sivulta 57](/images/page-57-img-3.png)
+
+Ongelma voidaan välttää kokonaan, jos makuuseinän pääsytunnelin osat rakennetaan siten, että ne kohdistuvat poikkiajojen haluttuihin sijainteihin. Tämä onnistuu helposti jakamalla makuuseinän pääsytunneli osiin esitetyllä tavalla. Usein pieni ennakointi helpottaa rakentamista.
+
+#### Epäsopivien louhoslohkojen liittäminen
+
+![Kuva sivulta 58](/images/page-58-img-1.png)
+
+Usein tulee vastaan tilanne, jossa useita louhoslohkoja on liitettävä yhteisiä reunojaan pitkin.
+
+Jos tässä esimerkissä ylemmän lohkon alapinta ja alemman lohkon yläpinta olisivat samalla korkeudella, Map3D:n sisäänrakennetut Boolen leikkaustoiminnot loisivat automaattisesti kahden lohkon välisen leikkauksen analyysin vaiheessa 2. Tämä rakenne toimisi hyvin.
+
+Ongelma syntyy rakennusvaiheessa, kun yhden lohkon kulmat yritetään kiinnittää tarttumalla toisen lohkon sivuun. Tässä esimerkissä ylempi lohko on kiinnitetty tarttumalla alemman lohkon yläreunaan, jolloin väliin jää rako.
+
+![Kuva sivulta 58](/images/page-58-img-5.png)
+
+Raon poistamiseksi voitaisiin kiinnittää alemman lohkon kulmat ylemmän lohkon alareunaan venytystoiminnolla. Tämä kuitenkin aiheuttaa päällekkäisyyden, eikä siten korjaa ongelmaa.
+
+![Kuva sivulta 59](/images/page-59-img-2.png)
+
+Vaihtoehtona on luoda liitoslohko edellä kuvatulla tavalla. Yksinkertaisempi vaihtoehto on kuitenkin luoda ongelma-alueen yli ulottuvia apuviivoja ja kiinnittää ylemmän ja alemman lohkon kulmat näihin viivoihin tarttumalla. Tämä menettely olisi tehtävä sekä louhoslohkojen taka- että etupinnoille.
+
+![Kuva sivulta 59](/images/page-59-img-4.png)
+
+Tämän menetelmän haittana on, että se muuttaa louhoslohkojen muotoa, mahdollisesti ei-toivotulla tavalla.
+
+![Kuva sivulta 60](/images/page-60-img-1.png)
+
+Paras vaihtoehto on todennäköisesti jakaa toinen louhoslohkoista tai molemmat osiin. Tämä on tehokkain tekniikka rakojen poistamiseen ja epäsopivien lohkojen liittämiseen.
+
+#### Siirtyneiden louhoslohkojen liittäminen
+
+Usein tulee vastaan tilanne, jossa yhden louhoslohkon muoto ei vastaa viereistä louhoslohkoa.
+
+![Kuva sivulta 60](/images/page-60-img-5.png)
+
+Map3D:n sisäänrakennetut Boolen leikkaustoiminnot hoitavat tämän tilanteen helposti. Ohjelma luo automaattisesti kahden lohkon välisen leikkauksen analyysin vaiheessa 2.
+
+Nämä toiminnot toimivat parhaiten, jos kaikki ylemmän lohkon alapuolen pisteet ja alemman lohkon yläpuolen pisteet ovat samalla korkeudella. Tämä voidaan saavuttaa komennolla
+
+#### CAD > Edit > Move Vertices to Z
+
+Toiminnot toimivat jopa silloin, kun ylemmän lohkon alapuoli ja alemman lohkon yläpuoli ovat ei-tasomaisia ja eri korkeuksilla, kunhan ne todella leikkaavat toisensa. Tässä jälkimmäisessä tapauksessa syntyvä leikkaus voi kuitenkin sisältää monia monimutkaisia elementtejä. Vaikka nämä muodot toimivat hyvin, ne voivat hidastaa analyysia suuren lukumääränsä vuoksi ja koska ne on usein diskretisoitava tiheästi.
+
+#### Tunnelin liittäminen louhoslohkoon
+
+Usein tulee vastaan tilanne, jossa tunneli halutaan leikata louhoslohkon kanssa.
+
+![Kuva sivulta 61](/images/page-61-img-8.png)
+
+Kuten edellä, Map3D:n sisäänrakennetut Boolen leikkaustoiminnot hoitavat tämän tilanteen helposti. Ohjelma luo automaattisesti tunnelin ja louhoslohkon välisen leikkauksen analyysin vaiheessa 2.
+
+Nämä toiminnot toimivat parhaiten, jos leikkaavat pinnat ovat tasomaisia ja yhdensuuntaisia. Toiminnot toimivat jopa silloin, kun leikkaavat pinnat ovat ei-tasomaisia ja ei-yhdensuuntaisia, kunhan ne todella leikkaavat toisensa. Tässä jälkimmäisessä tapauksessa syntyvä leikkaus voi kuitenkin sisältää monia monimutkaisia elementtejä. Vaikka nämä muodot toimivat hyvin, ne voivat hidastaa analyysia huomattavasti suuren lukumääränsä vuoksi ja koska ne on usein diskretisoitava tiheästi.

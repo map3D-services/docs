@@ -1,0 +1,131 @@
+---
+title: "Visualisointi (tekstitiedostot)"
+---
+
+Tämä toiminto mahdollistaa pistetietojen visualisoinnin tekstitiedostomuodossa. Pisteet voidaan näyttää valonlähteellä varjostettuina palloina, joiden halkaisija ja/tai väri vaihtelee suuruuden mukaan, ja ne voidaan esittää tasa-arvokäyrinä tasolla esimerkiksi tiheyden näyttämiseksi.
+
+Map3D tukee myös EVP-muotoisten tiedostojen visualisointia.
+
+Jokaiseen pisteeseen voidaan liittää sarja seuraavia tietoja:
+
+- numeerisia arvoja (esim. väri, suuruus, suunta jne.)
+
+- tekstiviestejä
+
+- tiedostonimiä (esim. grafiikkatiedostoja, asiakirjoja, taulukkolaskentatiedostoja jne.)
+
+Kun pistettä napsautetaan hiiren vasemmalla painikkeella, sijainti, suuruus ja tekstiviesti näytetään tilarivillä.
+
+Pisteen napsauttaminen hiiren oikealla painikkeella aktivoi Visual Databasen. Tällä ominaisuudella voidaan näyttää hyödyllisiä geologisia tietoja sisältävä tietokanta, kuten pitoisuus ja kalliomassan laatu. Jokaiseen pisteeseen voidaan liittää sarja seuraavia tietoja:
+
+- numeerisia arvoja (esim. väri, suuruus, suunta jne.)
+
+- tekstiviestejä
+
+- tiedostonimiä (esim. grafiikkatiedostoja, asiakirjoja, taulukkolaskentatiedostoja jne.)
+
+![Figure from page 460](/images/page-460-img-1.png)
+
+#### Tapahtumatiedosto:
+
+Tapahtumatiedosto on tekstitiedosto (*.txt).
+
+Tämä muoto soveltuu mallin raakatietojen vaihtoon muiden CAD-ohjelmien kanssa.
+
+Kommenttirivien on alettava tähdellä "*" tai ristikkomerkillä "#".
+
+Seismiset tiedot tallennetaan pistesarjana seuraavasti:
+
+**x1 y1 z1 f1 f2 f3 … "text message" "file name"... x2 y2 z2 f1 f2 f3 … "text message" "file name"... x3 y3 z3 f1 f2 f3 … "text message" "file name"...**
+
+missä **xi yi zi** ovat kunkin pisteen koordinaatit,
+
+**f1 f2 f3…** ilmaisee valinnaisen sarjan numeerisia arvoja (esim. väri, suuruus, suunta jne.), **text message** ilmaisee valinnaisen sarjan tekstijonoja, jotka on suljettava kaksoislainausmerkkeihin. **file name** ilmaisee valinnaisen sarjan tiedostonimiä, jotka on suljettava kaksoislainausmerkkeihin.
+
+- Tekstiviesti ja tiedostonimi näytetään näytön alareunan tilarivillä, kun tapahtuma valitaan hiiren vasemmalla painikkeella.
+
+- Niitä voi myös muokata valitsemalla tapahtuman hiiren oikealla painikkeella.
+
+- Hiiren oikealla painikkeella valitseminen mahdollistaa myös tiedoston näyttämisen, jos tiedostonimi on liitetty sovellukseen (katso Windowsin ohjeista, miten tiedosto liitetään ohjelmaan).
+
+#### Useiden tiedostojen yhdistäminen yhdeksi tietokannaksi
+
+Voit valita useita tiedostoja samanaikaisesti pitämällä Windowsin vakiomukaisesti "shift"- tai "ctrl"-näppäintä painettuna.
+
+Nämä tiedostot yhdistetään yhdeksi tietokannaksi.
+
+Näin voit pitää visualisointitiedon eri osat erillisissä tiedostoissa ja yhdistää ne helposti yhdeksi tietokannaksi.
+
+#### Plot Equation:
+
+Määrittää piirrettävän parametrin, esim. **(f1-f2)/2** tai vastaavasti **(sig1-sig3)/2**
+
+- Avattavan luettelon avulla voi tallentaa enintään 20 eri yhtälöä. Ne säilyvät Map3D-istuntojen välillä map3d.ini-tiedostossa.
+
+#### Plot Variables:
+
+**f1 f2 f3…** tapahtumatiedoston tietokentät.
+
+Käyttäjän määrittämiä muuttujia (esimerkiksi **sig1 sig3 …** ) voi käyttää sarakeotsikoina, jotka vastaavat kenttiä **f1 f2 f3…**
+
+Ne voi määrittää kommenttirivillä, eli rivillä, joka alkaa merkillä "*" tai "#" **.** Anna käyttäjän määrittämät piirtomuuttujat esimerkiksi seuraavasti:
+
+*** x y z sig1 sig2 ...**
+
+#### Funktiot:
+
+**sin() cos() tan()** sinin, kosinin ja tangentin trigonometriset funktiot **asin() acos() atan()** käänteiset trigonometriset funktiot **sqrt()** neliöjuurifunktio **log()** luonnollinen logaritmifunktio **log10()** kymmenkantainen logaritmifunktio **abs()** itseisarvo **exp()** eksponenttifunktio (antilogaritmi) **n() t(,)** normaalijakauma ja t-jakauma **an() at(,)** käänteinen normaalijakauma ja t-jakauma
+
+#### Sijainti:
+
+**x y z** ruudukkopisteen koordinaatit.
+
+#### Operaattorit:
+
+- **+ - * /** ^   yhteen-, vähennys-, kerto- ja jakolasku sekä potenssiin korotus. Huomaa, että potenssit lasketaan ensin, sitten kerto- ja jakolaskut ja lopuksi yhteen- ja vähennyslaskut.
+
+- **() [] &#123;&#125;** sulkutyylit. Sulkeiden on oltava pareittain.
+
+- suurin arvo. Jos esimerkiksi piirtoyhtälöksi määritetään f1 > 10, piirretään suurempi arvoista f1 ja 10.
+
+- **&lt;** pienin arvo. Jos esimerkiksi piirtoyhtälöksi määritetään f1 &lt; 10, piirretään pienempi arvoista f1 ja 10.
+
+#### Point Plotting Options:
+
+**Filled** – pisteet täytetään määritetyllä värillä, tasa-arvokäyrän värillä ja/tai varjostuksella.
+
+**Contoured Colours** – täyttöväriä säädetään **Plot Equation** -yhtälöstä määritetyn suuruuden mukaan.
+
+**Dark** – täyttöväri varjostetaan siten, että pisteet näyttävät valonlähteellä varjostetuilta palloilta tummaa, runsasta värimaailmaa käyttäen.
+
+**Light** – täyttöväri varjostetaan siten, että pisteet näyttävät valonlähteellä varjostetuilta palloilta kirkasta, kiiltävää värimaailmaa käyttäen.
+
+**Outlined** – pisteet rajataan määritetyllä värillä tai tasa-arvokäyrän värillä.
+
+**Contoured Outline** – pisteet piirretään tasa-arvokäyrän väreillä, joita säädetään **Plot Equation** -yhtälöstä määritetyn suuruuden mukaan.
+
+**Contour Plane** – ottaa käyttöön tai poistaa käytöstä tasa-arvokäyrätason näytön (katso **Plane** ).
+
+**Fixed Radius** – pisteet piirretään palloina, joiden säde on **Radius:**-parametrin mukainen.
+
+**Scaled Radius** – pisteet piirretään palloina, joiden säde skaalataan suuruuden mukaan (määritetään
+
+**Plot Equation** -yhtälöstä) siten, että jos suuruus on pienempi kuin tasa-arvokäyrien alueen minimi, pallo piirretään nollasäteellä. Jos suuruus on yhtä suuri kuin tasa-arvokäyrien alueen maksimi, vektori piirretään **Radius:**-parametrin määrittämällä säteellä.
+
+#### Other:
+
+**Persist** – kun valittuna, pisteet piirretään uudelleen aina, kun mallin suuntaa muutetaan tai sitä siirretään tai zoomataan. Koska tämä voi olla hidasta suurilla malleilla, valinta ei aina ole toivottava.
+
+**Translucent** - piirtää pisteet läpikuultavina palloina.
+
+**Zero Contour** - kun valinta on poistettu, tasa-arvokäyriä, jotka jäävät tasa-arvokäyrien alueen minimin alapuolelle, ei piirretä. Tämä
+
+on hyödyllistä esitettäessä tasa-arvokäyriä, joissa vain alueen yläosa on tärkeä.
+
+**Make Point** - lisää uuden pisteen.
+
+**Plane** – mahdollistaa tasa-arvokäyrätason asetusten määrityksen.
+
+**Range** – määrittää minimin, maksimin ja välin säteen skaalausta ja tasa-arvokäyrien piirtoa varten.
+
+Plot piirtää kuvan uudelleen. Tämän painikkeen voi sijoittaa joko View Toolbar -työkalupalkkiin (Tools > View Toolbar Configure) tai Contour Toolbar -työkalupalkkiin (Tools > Contour Toolbar Configure).

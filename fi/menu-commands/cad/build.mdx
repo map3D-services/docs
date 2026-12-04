@@ -1,0 +1,1229 @@
+---
+title: "Build"
+---
+
+## 5.5.1.1 Block
+
+Muodostaa täysin kolmiulotteisen FF-tyyppisen (Fictitious Force, fiktiivinen voima) lohkon. Niitä käytetään 3D-louhoksille, vaihtoehtoisille materiaalivyöhykkeille (malmivyöhykkeet tai juonet) ja louhostäytetyille vyöhykkeille. Lohkon pinnat jaetaan myöhemmin ohjelman jatkovaiheessa reunaelementeiksi. Ohjelmassa Map3D Non-Linear nämä vyöhykkeet voivat myötää ja käyttäytyä epälineaarisesti.
+
+Useista lohkoista voi yhdistää monimutkaisia 3D-muotoja. FFLoop-toiminnolla ( CAD > Build > FF Loop) voi pursottaa sarjan 3D FF -lohkoja lattiatasosta tai leikkauksesta, ja sillä voi interpoloida useiden lattiatasojen tai leikkausten välillä.
+
+![Figure from page 347](/images/page-347-img-18.png)
+
+Kun toiminto käynnistetään, käyttäjää pyydetään valitsemaan neljä ensimmäistä kulmaa, jotka määrittävät kuusisivuisen lohkon yhden sivun (esim. pohjan). Kun nämä on annettu, käyttäjää pyydetään valitsemaan vielä neljä kulmaa (kulmat 5, 6, 7 ja 8), jotka määrittävät lohkon vastakkaisen sivun (esim. yläpinnan).
+
+Kulmat voi järjestää joko myötä- tai vastapäivään, kunhan ylä- ja alapinta annetaan samassa järjestyksessä siten, että yläpinnan kulmat 5, 6, 7 ja 8 ovat suoraan alapinnan kulmien 1, 2, 3 ja 4 yläpuolella.
+
+![Figure from page 348](/images/page-348-img-3.png)
+
+Mitä tahansa kulmaa voi toistaa kolmisivuisten muotojen ja kiilojen määrittämiseksi.
+
+![Figure from page 348](/images/page-348-img-5.png)
+
+Kun pohja on määritetty (kulmat 1, 2, 3 ja 4), jäljellä olevat kulmat (5, 6, 7 ja 8) voi muodostaa siirtämällä tai pursottamalla
+
+#### CAD > Build > Offset Remaining
+
+Kulmien koordinaatit voi kirjoittaa näppäimistöltä
+
+#### CAD > Build > Enter Point
+
+valita vapaakätisellä piirtämisellä, poimia muista kohteista (muista lohkoista tai apuviivoista) tai digitoida
+
+#### CAD > Digitizer Setup > Activate
+
+Käytettävissä on laaja valikoima piirtotyökaluja, jotka auttavat valitsemaan pisteitä mallista visuaalisesti
+
+#### CAD > Snap
+
+Kulmien valinnan voi kumota komennolla
+
+#### CAD > Build > Undo Point
+
+Kulmat voi valita uudelleen komennolla
+
+#### CAD > Build > Redo Point
+
+Lohko katsotaan valmiiksi, kun kahdeksas kulma on annettu tai käyttäjä valitsee
+
+Lohkon rakentamisen valmistuttua käyttäjää pyydetään antamaan lohkon ominaisuudet. Näin voit määrittää erilaisia parametreja, kuten lohkon värin ja louhintajärjestyksen.
+
+![Figure from page 349](/images/page-349-img-1.png)
+
+Block Volume - näyttää lohkon tilavuuden.
+
+Block Name - määrittää lohkolle kuvaavan nimen.
+
+Element Type - määrittää lohkolle käytettävän reunaelementin tyypin.
+
+- Fictitious Force - FF-elementtejä tulee käyttää kolmiulotteisille kohteille, kuten louhoksille, vaihtoehtoisille materiaalivyöhykkeille ja louhostäytetyille louhoksille.
+
+- Displacement Discontinuity - DD-elementtejä tulee käyttää levymäisille louhoksille, murtumille ja siirrostasoille.
+
+- Passiivisia elementtejä voi käyttää kohteille, jotka sisällytetään vain visualisointia varten ja joita ei käytetä varsinaisessa jännitysanalyysissä.
+
+Block Colour - määrittää lohkon näyttämiseen käytettävän värinumeron.
+
+Määrittää kullekin painikkeelle annettavan värinumeron. Näytölle on käytettävissä yhteensä 10 väriä. Ne on numeroitu seuraavasti
+
+1-10, 11-20, 21-30 jne.
+
+siten, että sama väri näytetään numeroille
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33... jne.
+
+Fixed Element Width - määrittää käyttäjän määrittämän elementtileveyden.
+
+Tämän parametrin avulla voi pakottaa tasaisen diskretisoinnin valituille kohteille. Arvoa määritettäessä on noudatettava äärimmäistä varovaisuutta, koska pieni arvo voi helposti johtaa valtavaan ongelman kokoon.
+
+Yleensä tätä asetusta ei tule käyttää (valinta poistettuna), vaan diskretisointi tulee jättää parametrien _AL_ ja _AG_ varaan. Nämä jälkimmäiset parametrit keskittävät elementit vain alueille, joilta analyysitulokset pyydetään, mikä optimoi elementtien käytön ja minimoi ongelman koon. Lisätietoja on kohdassa
+
+#### CAD > Properties Control Parameters
+
+Tällä parametrilla voi myös estää sellaisten pintojen muodostumisen, joiden sivut ovat tätä suurempia, leikkausanalyysin aikana. Pintoja, joiden sivun pituus ylittää tämän mitan, ei romahdeteta
+
+#### Analysis > Options > Collapse
+
+Diskretisoinnin aikana jokainen pinta, jonka sivun pituus ylittää tämän mitan, jaetaan osiin, jotta pintojen sivut eivät ylitä tätä mittaa.
+
+Esimerkki tämän parametrin käytöstä on kohdassa Tabular Mining Example
+
+Matl_Code LERD/MStep - määrittää materiaalikoodin, joka korvataan lohkoon LERD/LSS-laskentaa varten.
+
+Ensimmäinen ruutu on materiaalikoodia varten.
+
+Toiseen ruutuun annetaan louhintavaiheen numero, jossa laskenta tehdään. Jos tämä ruutu jätetään tyhjäksi, LERD-laskenta tehdään kaikille vaiheille.
+
+#### Analysis > Options > LERD/LSS.
+
+- Mining Step n - määrittää materiaalikoodin, jota tässä lohkossa käytetään louhintavaiheessa n. Yllä olevassa esimerkissä lohkoa ei ole vaiheessa 1, siihen sijoitetaan materiaali nro 2 (malmi) vaiheessa 2, se louhitaan vaiheessa 3 (materiaalikoodi 0 tarkoittaa louhintaa) ja lopuksi vaiheessa 4 siihen sijoitetaan materiaali nro 5 (louhostäyte). Kun käytät positiivista materiaalinumeroa, materiaali sijoitetaan lohkoon määritettyyn alkujännitystilaan, ja sen annetaan sen jälkeen deformoitua kyseiselle materiaalinumerolle asettamiesi kimmoisten ja plastisten ominaisuuksien mukaan. Kun käytät negatiivista materiaalinumeroa, materiaali sijoitetaan lohkoon määritettyyn alkujännitystilaan, mutta jännitystila pidetään näissä arvoissa deformaatioista riippumatta, jolloin saadaan jännitysreunaehto.
+
+More Steps - mahdollistaa lisälouhintavaiheiden määrittämisen.
+
+Clear All Steps - tyhjentää kaikki louhintavaiheet (1-100).
+
+Undo - kumoaa viimeksi annetun pisteen valinnan ja palaa lohkon rakennustoimintoon
+
+#### CAD > Build > Undo Point
+
+Copy From… - mahdollistaa toisen lohkon valinnan, josta lohkon ominaisuudet kopioidaan.
+
+Mesh - rakentaa lohkon siten, että pinnat jaetaan pienempiin osiin määritetyllä lohkoruudukon välillä.
+
+Build - viimeistelee lohkon rakentamisen ja lisää lohkon mallin tietokantaan.
+
+Kun tämä toimenpide on tehty, sinulla on vielä yksi mahdollisuus kumota se ja poistaa lohko mallin tietokannasta valitsemalla
+
+#### CAD > Build > Undo Build
+
+Cancel keskeyttää lohkon rakentamisen.
+
+Huomaa, että nollatilavuuksisia lohkoja voi muodostaa esimerkiksi antamalla nollapituisen siirtovektorin. Näin käyttäjä voi halutessaan muodostaa yksittäisiä FF-pintoja. Vaikka tämä on sallittua, sitä ei suositella, koska se voi johtaa sulkeumattomiin tilavuuksiin.
+
+FF-lohkot voi romahduttaa DD-tasoiksi milloin tahansa vaihtamalla elementtityypin
+
+#### CAD > Edit > Entity Properties
+
+Tällöin lohkon pohjasta (kulmien 1, 2, 3 ja 4 määrittämä sivu) tulee DD-taso ja lohkon muut sivut hylätään.
+
+Huomautuksia:
+
+Eri värinumeroita tulee käyttää esittämään lohkojen loogisia ryhmiä (esim. eri tasoja, osioita tai loogisia louhintayksiköitä, kuten avausta ja louhoslouhintaa). Nämä värit ovat käyttäjän määritettävissä
+
+#### Tools > Custom Colours
+
+Map3D yhdistää automaattisesti kaikki lohkot, joilla on sama värinumero, yksittäisiksi monimutkaisiksi muodoiksi.
+
+Koska tiettyjen lohkojen värinumeroiden näytön voi helposti kytkeä päälle ja pois
+
+#### View > Hide Block Colours
+
+Tämä on tehokas tapa käsitellä monimutkaisia mallitietoja.
+
+Mallin rakentamisen näkökohtia käsitellään kohdassa:
+
+#### Model Building and Editing
+
+Mallin rakentamisen opetusohjelmat ovat kohdassa:
+
+#### Model Building Tutorials
+
+Välilyönnin painaminen aktivoi automaattisesti viimeksi käytetyn rakennustoiminnon.
+
+## 5.5.1.2 FF Loop
+
+Muodostaa täysin kolmiulotteisia FF-tyyppisiä (Fictitious Force, fiktiivinen voima) lohkoja. Niitä käytetään 3D-louhoksille, vaihtoehtoisille materiaalivyöhykkeille (malmivyöhykkeet tai juonet) ja louhostäytetyille vyöhykkeille. Lohkon pinnat jaetaan myöhemmin ohjelman jatkovaiheessa reunaelementeiksi. Ohjelmassa Map3D Non-Linear nämä vyöhykkeet voivat myötää ja käyttäytyä epälineaarisesti.
+
+Muutamia tätä toimintoa havainnollistavia esimerkkejä on kohdassa Model Building Tutorials. Katso erityisesti
+
+- Videoesittely FFLoop-mallin rakentamisesta usealla silmukalla
+
+- Videoesittely FFLoop-mallin yksinkertaistamisesta viipaloinnilla
+
+- FFLoop Drift Example
+
+- FFLoop Stope Example
+
+- Bulk Mining Example
+
+#### FFLoops
+
+Kun toiminto käynnistetään, käyttäjää pyydetään valitsemaan kulmat, jotka määrittävät sarjan pohjapiirrosten tai leikkausten ulkorajan. Silmukan kiertosuunnalla ei ole merkitystä. Samanaikaisesti voi määrittää niin monta silmukkaa kuin haluaa. Pisteiden lukumäärän ei tarvitse olla sama jokaisessa
+
+silmukassa. Kunkin silmukan alku- ja loppupisteen (esim. ensimmäisen silmukan pisteet 1 ja 11 sekä toisen silmukan pisteet 12 ja 22) on oltava samassa paikassa suljettujen silmukoiden määrittämiseksi.
+
+![Figure from page 352](/images/page-352-img-2.png)
+
+#### Snap > Trace
+
+Yksittäiset pisteet voi valita yksi kerrallaan, tai apuviivan segmentin kaikki pisteet voi valita tartuntatoiminnolla CAD > Snap > Trace CLoop.
+
+#### Snap > Win
+
+Yksittäiset pisteet voi valita yksi kerrallaan, tai usean apuviivan kaikki pisteet voi valita
+
+#### Close
+
+FFLoop-toiminto katsotaan valmiiksi, kun jompikumpi seuraavista ehdoista täyttyy:
+
+- käyttäjä valitsee viimeisen silmukkapisteen (eli pisteen nro 22) kolmannen kerran
+
+- CAD > Build > FFLoop
+
+![Figure from page 352](/images/page-352-img-11.png)
+
+Silmukat jaetaan tämän jälkeen sarjaksi kolmi- tai nelisivuisia FF-elementtejä. Nämä pinnat jaetaan myöhemmin ohjelman jatkovaiheessa reunaelementeiksi. Jaon tekevä toiminto etsii toistensa lähellä olevia kulmia, joten käyttäjän tulee huolehtia siitä, että silmukka määritetään siten, että liitokset ovat selkeitä. Yllä olevassa esimerkissä suositellaan, että pisteet 4 ja 5 valitaan tai muodostetaan.
+
+#### Ohjausviivat
+
+![Figure from page 353](/images/page-353-img-2.png)
+
+Monimutkaisempia muotoja varten voi määrittää ohjausviivoja (näytetään keltaisina), jotka pakottavat sivut jakautumaan näitä viivoja pitkin. Ne määritetään yksinkertaisesti apuviivoina. Esimerkki on osoitteessa [https://www.map3d.com/ffloop.htm](https://www.map3d.com/ffloop.htm). Ohjausviivat eivät saa leikata tai ylittää toisiaan.
+
+#### Pursotus siirtämällä
+
+Kun ensimmäinen suljettu silmukka on annettu, jäljellä olevat pisteet voi muodostaa siirtämällä niitä komennolla CAD > Build > Offset Remaining
+
+![Figure from page 353](/images/page-353-img-6.png)
+
+#### Muuta
+
+Kulmien koordinaatit voi kirjoittaa näppäimistöltä
+
+#### CAD > Build > Enter Point
+
+valita vapaakätisellä piirtämisellä, poimia muista kohteista (muista lohkoista tai apuviivoista) tai digitoida
+
+#### CAD > Digitizer Setup > Activate
+
+Käytettävissä on laaja valikoima piirtotyökaluja, jotka auttavat valitsemaan pisteitä mallista visuaalisesti
+
+#### CAD > Snap
+
+Kulmien valinnan voi kumota komennolla
+
+#### CAD > Build > Undo Point
+
+Kulmat voi valita uudelleen komennolla
+
+#### CAD > Build > Redo Point
+
+Lohkon rakentamisen valmistuttua käyttäjää pyydetään antamaan lohkon ominaisuudet. Näin voit määrittää erilaisia parametreja, kuten lohkon värin ja louhintajärjestyksen.
+
+![Figure from page 354](/images/page-354-img-8.png)
+
+Block Volume - näyttää lohkon tilavuuden.
+
+Block Name - määrittää lohkolle kuvaavan nimen.
+
+Element Type - määrittää lohkolle käytettävän reunaelementin tyypin.
+
+- Fictitious Force - FF-elementtejä tulee käyttää kolmiulotteisille kohteille, kuten louhoksille, vaihtoehtoisille materiaalivyöhykkeille ja louhostäytetyille louhoksille.
+
+- Displacement Discontinuity - DD-elementtejä tulee käyttää levymäisille louhoksille, murtumille ja siirrostasoille.
+
+- Passiivisia elementtejä voi käyttää kohteille, jotka sisällytetään vain visualisointia varten ja joita ei käytetä varsinaisessa jännitysanalyysissä.
+
+Block Colour - määrittää lohkon näyttämiseen käytettävän värinumeron.
+
+Määrittää kullekin painikkeelle annettavan värinumeron. Näytölle on käytettävissä yhteensä 10 väriä. Ne on numeroitu seuraavasti
+
+1-10, 11-20, 21-30 jne.
+
+siten, että sama väri näytetään numeroille
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33... jne.
+
+Fixed Element Width - määrittää käyttäjän määrittämän elementtileveyden.
+
+Tämän parametrin avulla voi pakottaa tasaisen diskretisoinnin valituille kohteille. Arvoa määritettäessä on noudatettava äärimmäistä varovaisuutta, koska pieni arvo voi helposti johtaa valtavaan ongelman kokoon.
+
+Yleensä tätä asetusta ei tule käyttää (valinta poistettuna), vaan diskretisointi tulee jättää parametrien _AL_ ja _AG_ varaan. Nämä jälkimmäiset parametrit keskittävät elementit vain alueille, joilta analyysitulokset pyydetään, mikä optimoi elementtien käytön ja minimoi ongelman koon. Lisätietoja on kohdassa
+
+#### CAD > Properties Control Parameters
+
+Tällä parametrilla voi myös estää sellaisten pintojen muodostumisen, joiden sivut ovat tätä suurempia, leikkausanalyysin aikana. Pintoja, joiden sivun pituus ylittää tämän mitan, ei romahdeteta
+
+#### Analysis > Options > Collapse
+
+Diskretisoinnin aikana jokainen pinta, jonka sivun pituus ylittää tämän mitan, jaetaan osiin, jotta pintojen sivut eivät ylitä tätä mittaa.
+
+Esimerkki tämän parametrin käytöstä on kohdassa Tabular Mining Example
+
+Matl_Code LERD/MStep - määrittää materiaalikoodin, joka korvataan lohkoon LERD/LSS-laskentaa varten.
+
+Ensimmäinen ruutu on materiaalikoodia varten.
+
+Toiseen ruutuun annetaan louhintavaiheen numero, jossa laskenta tehdään. Jos tämä ruutu jätetään tyhjäksi, LERD-laskenta tehdään kaikille vaiheille.
+
+#### Analysis > Options > LERD/LSS.
+
+- Mining Step n - määrittää materiaalikoodin, jota tässä lohkossa käytetään louhintavaiheessa n. Yllä olevassa esimerkissä lohkoa ei ole vaiheessa 1, siihen sijoitetaan materiaali nro 2 (malmi) vaiheessa 2, se louhitaan vaiheessa 3 (materiaalikoodi 0 tarkoittaa louhintaa) ja lopuksi vaiheessa 4 siihen sijoitetaan materiaali nro 5 (louhostäyte). Kun käytät positiivista materiaalinumeroa, materiaali sijoitetaan lohkoon määritettyyn alkujännitystilaan, ja sen annetaan sen jälkeen deformoitua kyseiselle materiaalinumerolle asettamiesi kimmoisten ja plastisten ominaisuuksien mukaan. Kun käytät negatiivista materiaalinumeroa, materiaali sijoitetaan lohkoon määritettyyn alkujännitystilaan, mutta jännitystila pidetään näissä arvoissa deformaatioista riippumatta, jolloin saadaan jännitysreunaehto.
+
+Create Zone Blocks - jos rakennat usean silmukan lohkoja, voit määrittää, muodostetaanko jokaisen lohkon välille rajapinnat, jolloin kutakin lohkoa voi käsitellä erillisenä louhintayksikkönä. Kullekin osa-alueelle annetaan eri värinumero, mikä helpottaa niiden piilottamista ja näyttämistä Hide Block Colours -toiminnolla katseltaessa. Jos et valitse tätä asetusta, muodostetaan yksi suuri lohko.
+
+![Figure from page 356](/images/page-356-img-1.png)
+
+Extrude into 3D - mahdollistaa tasosilmukan siirtämisen, jolloin lohko pursotetaan 3D-muotoon. Tämän voi tehdä myös toiminnolla Extrude/Offset Remaining.
+
+More Steps - mahdollistaa lisälouhintavaiheiden määrittämisen.
+
+Clear All Steps - tyhjentää kaikki louhintavaiheet (1-1000).
+
+Undo - kumoaa viimeksi annetun pisteen valinnan ja palaa lohkon rakennustoimintoon
+
+#### CAD > Build > Undo Point
+
+Copy From… - mahdollistaa toisen lohkon valinnan, josta lohkon ominaisuudet kopioidaan.
+
+Mesh - rakentaa lohkon siten, että pinnat jaetaan pienempiin osiin määritetyllä lohkoruudukon välillä.
+
+Build - viimeistelee lohkon rakentamisen ja lisää lohkon mallin tietokantaan.
+
+Kun tämä toimenpide on tehty, sinulla on vielä yksi mahdollisuus kumota se ja poistaa lohko mallin tietokannasta valitsemalla
+
+#### CAD > Build > Undo Build
+
+Cancel keskeyttää lohkon rakentamisen.
+
+Huomaa, että nollatilavuuksisia lohkoja voi muodostaa esimerkiksi antamalla nollapituisen siirtovektorin. Näin käyttäjä voi halutessaan muodostaa yksittäisiä FF-pintoja. Vaikka tämä on sallittua, sitä ei suositella, koska se voi johtaa sulkeumattomiin tilavuuksiin.
+
+FF-lohkot voi romahduttaa DD-tasoiksi milloin tahansa vaihtamalla elementtityypin
+
+#### CAD > Edit > Entity Properties
+
+Tällöin lohkon pohjasta (kulmien 1, 2, 3 ja 4 määrittämä sivu) tulee DD-taso ja lohkon muut sivut hylätään.
+
+Huomautuksia:
+
+Eri värinumeroita tulee käyttää esittämään lohkojen loogisia ryhmiä (esim. eri tasoja, osioita tai loogisia louhintayksiköitä, kuten avausta ja louhoslouhintaa). Nämä värit ovat käyttäjän määritettävissä
+
+#### Tools > Custom Colours
+
+Map3D yhdistää automaattisesti kaikki lohkot, joilla on sama värinumero, yksittäisiksi monimutkaisiksi muodoiksi.
+
+Koska tiettyjen lohkojen värinumeroiden näytön voi helposti kytkeä päälle ja pois
+
+#### View > Hide Block Colours
+
+Tämä on tehokas tapa käsitellä monimutkaisia mallitietoja.
+
+Mallin rakentamisen näkökohtia käsitellään kohdassa:
+
+#### Model Building and Editing
+
+Mallin rakentamisen opetusohjelmat ovat kohdassa:
+
+#### Model Building Tutorials
+
+Välilyönnin painaminen aktivoi automaattisesti viimeksi käytetyn rakennustoiminnon.
+
+## 5.5.1.3 DD Loop
+
+Muodostaa DD-tyyppisen (Displacement Discontinuity, siirtymäepäjatkuvuus) lohkon. Niitä käytetään levymäiseen louhintaan, ohuisiin siimoihin tai siirrostasoihin. Kaikissa Map3D-versioissa nämä vyöhykkeet voivat myötää ja käyttäytyä epälineaarisesti. Useista DD-tasoista voi yhdistää monimutkaisia porrastettuja ja aaltoilevia muotoja.
+
+Muutamia tätä toimintoa havainnollistavia esimerkkejä on kohdassa Model Building Tutorials. Katso erityisesti
+
+- Videoesittely DDLoop-mallin rakentamisesta lähes yhdensuuntaisilla viivoilla
+
+- Videoesittely DDLoop-mallin rakentamisesta sisäisillä silmukoilla
+
+- DDLoop Pillar Example
+
+- Tabular Mining Example
+
+#### DDLoop
+
+Kun toiminto käynnistetään, käyttäjää pyydetään valitsemaan sarja silmukoita, jotka määrittävät haluttujen vyöhykkeiden ulkorajan. Silmukan kiertosuunnalla ei ole merkitystä. Kunkin silmukan alku- ja loppupisteen (esim. pisteet 1 ja 11 tai 12 ja 22) on oltava samassa paikassa suljettujen silmukoiden määrittämiseksi.
+
+![Figure from page 357](/images/page-357-img-20.png)
+
+#### Snap > Trace
+
+Yksittäiset pisteet voi valita yksi kerrallaan, tai apuviivan segmentin kaikki pisteet voi valita tartuntatoiminnolla CAD > Snap > Trace CLoop.
+
+#### Snap > Win
+
+Yksittäiset pisteet voi valita yksi kerrallaan, tai usean apuviivan kaikki pisteet voi valita
+
+#### Close
+
+DDLoop-toiminto katsotaan valmiiksi, kun jompikumpi seuraavista ehdoista täyttyy:
+
+- käyttäjä valitsee viimeisen silmukkapisteen (eli pisteen nro 12,22) kolmannen kerran
+
+- CAD > Build > DDLoop
+
+![Figure from page 358](/images/page-358-img-7.png)
+
+Silmukat jaetaan tämän jälkeen sarjaksi kolmi- tai nelisivuisia DD-elementtejä. Nämä pinnat jaetaan myöhemmin ohjelman jatkovaiheessa reunaelementeiksi. Jaon tekevä toiminto etsii toistensa lähellä olevia kulmia, joten käyttäjän tulee huolehtia siitä, että silmukka määritetään siten, että liitokset ovat selkeitä. Yllä olevassa esimerkissä suositellaan, että pisteet 4 ja 5 valitaan tai muodostetaan.
+
+Mesh-rakennustoiminnolla (katso jäljempänä) lohkon voi rakentaa siten, että pinnat jaetaan pienempiin osiin määritetyllä lohkoruudukon välillä. Tämä toiminto muodostaa tarvittaessa sisäpisteitä hyvin muodostuneiden elementtien säilyttämiseksi.
+
+#### Ohjausviivat
+
+Useita sisäisiä vyöhykkeitä voi jäljittää samanaikaisesti määrittämällä ohjausviivoja (näytetään keltaisina).
+
+![Figure from page 358](/images/page-358-img-12.png)
+
+Ne määritetään yksinkertaisesti apuviivoina. Esimerkki on osoitteessa [https://www.map3d.com/t.htm](https://www.map3d.com/t.htm). Ohjausviivojen on kuljettava ulkorajasilmukan poikki reunalta reunalle. Voit määrittää useita toisensa leikkaavia ohjausviivoja, jolloin muodostuu useita vyöhykkeitä.
+
+![Figure from page 359](/images/page-359-img-1.png)
+
+#### Sisäiset vyöhykkeet
+
+Useita sisäisiä vyöhykkeitä (esim. pilareita) voi määrittää jäljittämällä niiden ääriviivat alla esitetyllä tavalla. Sisäisen vyöhykkeen kiertosuunnalla ei ole merkitystä. Sisäisiä vyöhykkeitä voi määrittää näin niin monta kuin haluaa.
+
+![Figure from page 359](/images/page-359-img-4.png)
+
+Vaihtoehtoisesti nämä sisäiset vyöhykkeet voi kätevästi muodostaa jäljittämällä ulkoreunan ( CAD > Snap > Trace CLoop) ja määrittämällä haluamansa sisämuodot ohjausviivoilla.
+
+![Figure from page 359](/images/page-359-img-6.png)
+
+Create Zone Blocks - jos rakennat usean silmukan DD-tasoja, voit määrittää, muodostetaanko jokaisen osa-alueen välille rajapinnat, jolloin kutakin osa-aluetta voi käsitellä erillisenä DD-tasojen ryhmänä. Kullekin osa-alueelle annetaan eri värinumero, mikä helpottaa niiden piilottamista ja näyttämistä Hide Block Colours -toiminnolla katseltaessa. Jos et valitse tätä asetusta, muodostetaan yksi suuri DD-tasojen ryhmä.
+
+#### Pursotus siirtämällä
+
+Kun vähintään kaksi pistettä on annettu, jäljellä olevat pisteet voi muodostaa siirtämällä niitä komennolla CAD > Build > Offset Remaining
+
+![Figure from page 360](/images/page-360-img-3.png)
+
+Huomaa myös, että DD-elementit voi pursottaa FF-vyöhykkeiksi vaihtamalla elementtityypin DD-tyypistä FF-tyyppiin.
+
+#### Muuta
+
+Kulmien koordinaatit voi kirjoittaa näppäimistöltä
+
+#### CAD > Build > Enter Point
+
+valita vapaakätisellä piirtämisellä, poimia muista kohteista (muista lohkoista tai apuviivoista) tai digitoida
+
+#### CAD > Digitizer Setup > Activate
+
+Käytettävissä on laaja valikoima piirtotyökaluja, jotka auttavat valitsemaan pisteitä mallista visuaalisesti
+
+#### CAD > Snap
+
+Kulmien valinnan voi kumota komennolla
+
+#### CAD > Build > Undo Point
+
+Kulmat voi valita uudelleen komennolla
+
+#### CAD > Build > Redo Point
+
+Lohkon rakentamisen valmistuttua käyttäjää pyydetään antamaan lohkon ominaisuudet. Näin voit määrittää erilaisia parametreja, kuten lohkon värin ja louhintajärjestyksen.
+
+![Figure from page 361](/images/page-361-img-1.png)
+
+DDPlane Area - näyttää kaikkien DDLoop-toimintoon sisältyvien DD-tasojen yhteenlasketun pinta-alan.
+
+Block Name - määrittää lohkolle kuvaavan nimen.
+
+Element Type - määrittää lohkolle käytettävän reunaelementin tyypin.
+
+- Displacement Discontinuity - DD-tyyppisiä elementtejä tulee käyttää levymäisille louhoksille, murtumille ja siirrostasoille.
+
+- Fictitious Force - FF-tyyppisiä elementtejä tulee käyttää kolmiulotteisille kohteille, kuten louhoksille, vaihtoehtoisille materiaalivyöhykkeille ja louhostäytetyille louhoksille.
+
+- Passiivisia elementtejä voi käyttää kohteille, jotka sisällytetään vain visualisointia varten ja joita ei käytetä varsinaisessa jännitysanalyysissä.
+
+Block Colour - määrittää lohkon näyttämiseen käytettävän värinumeron.
+
+Määrittää kullekin painikkeelle annettavan värinumeron. Näytölle on käytettävissä yhteensä 10 väriä. Ne on numeroitu seuraavasti
+
+1-10, 11-20, 21-30 jne.
+
+siten, että sama väri näytetään numeroille
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33... jne.
+
+Fixed Element Width - määrittää käyttäjän määrittämän elementtileveyden.
+
+Tämän parametrin avulla voi pakottaa tasaisen diskretisoinnin valituille kohteille. Arvoa määritettäessä on noudatettava äärimmäistä varovaisuutta, koska pieni arvo voi helposti johtaa valtavaan ongelman kokoon.
+
+Yleensä tätä asetusta ei tule käyttää (valinta poistettuna), vaan diskretisointi tulee jättää parametrien _AL_ ja _AG_ varaan. Nämä jälkimmäiset parametrit keskittävät elementit vain alueille, joilta analyysitulokset pyydetään, mikä optimoi elementtien käytön ja minimoi ongelman koon. Lisätietoja on kohdassa
+
+#### CAD > Properties Control Parameters
+
+Tällä parametrilla voi myös estää sellaisten pintojen muodostumisen, joiden sivut ovat tätä suurempia, leikkausanalyysin aikana. Pintoja, joiden sivun pituus ylittää tämän mitan, ei romahdeteta
+
+#### Analysis > Options > Collapse
+
+Diskretisoinnin aikana jokainen pinta, jonka sivun pituus ylittää tämän mitan, jaetaan osiin, jotta pintojen sivut eivät ylitä tätä mittaa.
+
+Esimerkki tämän parametrin käytöstä on kohdassa Tabular Mining Example
+
+Matl_Code LERD/MStep - määrittää materiaalikoodin, joka korvataan lohkoon LERD/LSS-laskentaa varten.
+
+Ensimmäinen ruutu on materiaalikoodia varten.
+
+Toiseen ruutuun annetaan louhintavaiheen numero, jossa laskenta tehdään. Jos tämä ruutu jätetään tyhjäksi, LERD-laskenta tehdään kaikille vaiheille.
+
+#### Analysis > Options > LERD/LSS.
+
+#### Analysis > Options > LERD/LSS
+
+DDPlane Thickness - määrittää DD-elementtiin sijoitetun materiaalin paksuuden (eli siirrosmurskeen paksuuden, saumaleveyden, louhintaleveyden tai pilarin korkeuden).
+
+Kohteen normaalisiirtymä (sulkeuma) täytettynä rajoittuu tähän paksuuteen. Lisäksi normaalisiirtymä (sulkeuma) ja leikkaussiirtymä (liukuma) jaetaan paksuudella täyteaineessa syntyvän venymän määrittämiseksi
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes Equilibrated-Gouge in DD planes
+
+Mohr-Coulomb in DD planes
+
+Tämä parametri tulee antaa samoissa yksiköissä kuin koordinaattipaikat (esim. metreinä tai jalkoina).
+
+- Mining Step n - määrittää materiaalikoodin, jota tässä lohkossa käytetään louhintavaiheessa n. Yllä olevassa esimerkissä lohkoa ei ole vaiheessa 1, siihen sijoitetaan materiaali nro 2 (malmi) vaiheessa 2, se louhitaan vaiheessa 3 (materiaalikoodi 0 tarkoittaa louhintaa) ja lopuksi vaiheessa 4 siihen sijoitetaan materiaali nro 5 (louhostäyte). Kun käytät positiivista materiaalinumeroa, materiaali sijoitetaan lohkoon määritettyyn alkujännitystilaan, ja sen annetaan sen jälkeen deformoitua kyseiselle materiaalinumerolle asettamiesi kimmoisten ja plastisten ominaisuuksien mukaan. Kun käytät negatiivista materiaalinumeroa, materiaali sijoitetaan lohkoon määritettyyn alkujännitystilaan, mutta jännitystila pidetään näissä arvoissa deformaatioista riippumatta, jolloin saadaan jännitysreunaehto.
+
+Extrude into FFs - mahdollistaa DD-tason pursottamisen FF-lohkoksi. Ohjelma pyytää pursotusvektoria
+
+More Steps - mahdollistaa lisälouhintavaiheiden määrittämisen.
+
+Clear All Steps - tyhjentää kaikki louhintavaiheet (1-1000).
+
+Undo - kumoaa viimeksi annetun pisteen valinnan ja palaa lohkon rakennustoimintoon
+
+#### CAD > Build > Undo Point
+
+Copy From… - mahdollistaa toisen lohkon valinnan, josta lohkon ominaisuudet kopioidaan.
+
+Mesh - rakentaa lohkon siten, että pinnat jaetaan pienempiin osiin määritetyllä lohkoruudukon välillä. Tämä toiminto muodostaa tarvittaessa sisäpisteitä hyvin muodostuneiden elementtien säilyttämiseksi.
+
+Build - viimeistelee lohkon rakentamisen ja lisää lohkon mallin tietokantaan.
+
+Kun tämä toimenpide on tehty, sinulla on vielä yksi mahdollisuus kumota se ja poistaa lohko mallin tietokannasta valitsemalla
+
+#### CAD > Build > Undo Build
+
+Cancel keskeyttää lohkon rakentamisen.
+
+Huomaa, että nollatilavuuksisia lohkoja voi muodostaa esimerkiksi antamalla nollapituisen siirtovektorin. Näin käyttäjä voi halutessaan muodostaa yksittäisiä FF-pintoja. Vaikka tämä on sallittua, sitä ei suositella, koska se voi johtaa sulkeumattomiin tilavuuksiin.
+
+DD-lohkot voi pursottaa 3D FF -lohkoiksi milloin tahansa vaihtamalla elementtityypin
+
+#### CAD > Edit > Entity Properties
+
+![Figure from page 363](/images/page-363-img-19.png)
+
+Tässä tapauksessa kulmat 1-8 määrittävät lohkon pohjan. Yläpinta ja sivut muodostetaan automaattisesti pursotuksen aikana.
+
+Huomaa, että nollatilavuuksisia lohkoja voi muodostaa esimerkiksi antamalla nollapituisen siirtovektorin. Näin käyttäjä voi halutessaan muodostaa yksittäisiä FF-pintoja. Vaikka tämä on sallittua, sitä ei suositella, koska se voi johtaa sulkeumattomiin tilavuuksiin.
+
+Huomautuksia:
+
+Eri värinumeroita tulee käyttää esittämään lohkojen loogisia ryhmiä (esim. eri tasoja, osioita tai loogisia louhintayksiköitä, kuten avausta ja louhoslouhintaa). Nämä värit ovat käyttäjän määritettävissä
+
+#### Tools > Custom Colours
+
+Map3D yhdistää automaattisesti kaikki lohkot, joilla on sama värinumero, yksittäisiksi monimutkaisiksi muodoiksi.
+
+Koska tiettyjen lohkojen värinumeroiden näytön voi helposti kytkeä päälle ja pois
+
+#### View > Hide Block Colours
+
+Tämä on tehokas tapa käsitellä monimutkaisia mallitietoja.
+
+Mallin rakentamisen näkökohtia käsitellään kohdassa:
+
+#### Model Building and Editing
+
+Mallin rakentamisen opetusohjelmat ovat kohdassa:
+
+#### Model Building Tutorials
+
+Välilyönnin painaminen aktivoi automaattisesti viimeksi käytetyn rakennustoiminnon.
+
+## 5.5.1.4 Tunnel
+
+Muodostaa tunnelin (FF-tyyppinen lohko, Fictitious Force). Sillä rakennetaan 3D-tunneli pursottamalla poikkileikkaus tunnelin reittiä pitkin. Tunnelin pinnat jaetaan myöhemmin ohjelman jatkovaiheessa reunaelementeiksi.
+
+#### Tunnel
+
+Tunnelin rakentaminen etenee kolmessa vaiheessa:
+
+- 1) Valitse tunnelin profiili;
+
+- 2) Valitse tunnelin vertailupiste;
+
+- 3) Valitse tunnelin reitti/asettelu.
+
+**Vaihe 1 - tunnelin profiili**
+
+![Figure from page 364](/images/page-364-img-19.png)
+
+Kun toiminto käynnistetään, käyttäjää pyydetään valitsemaan tunnelin profiili:
+
+- profiilin on muodostettava suljettu silmukka
+
+- profiilin voi muodostaa missä tahansa haluamassasi suuntauksessa (x-y, y-z, x-z tai mikä tahansa käyttäjän määrittämä suuntaus) `o` huomaa, että jos profiili muodostetaan x-y-tasossa, y-suuntaa käytetään ylöspäin `o` muussa tapauksessa, jos profiili muodostetaan y-z- tai x-z-tasossa, z-suuntaa käytetään ylöspäin
+
+- valitessasi profiilia huomaa, että se pursotetaan pois katselusuunnastasi (kuten alla olevat punaiset nuolet osoittavat)
+
+- profiilin voi valita pistesarjana samaan tapaan kuin apuviivat CAD > Build > Construction Lines
+
+- vaihtoehtoisesti apuviivoilla valmiiksi määritetyn muodon voi valita esimerkiksi komennolla CAD > Snap > Trace CLoop
+
+- kaikkia tartunta- ja rakennustoimintoja voi käyttää profiilin valinnan aikana, mukaan lukien CAD > Build > Offset Remaining
+
+Tässä tunnelin profiili on esitetty vihreällä. Punaiset nuolet osoittavat suunnan, johon tunneli pursotetaan vaiheessa 3 (tunnelin reitti/asettelu).
+
+![Figure from page 365](/images/page-365-img-5.png)
+
+Map3D tunnistaa valmiin tunnelin profiilin, kun silmukka on suljettu. Sen jälkeen siirrytään vaiheeseen 2 (tunnelin vertailupiste).
+
+**Vaihe 2 - tunnelin vertailupiste**
+
+![Figure from page 365](/images/page-365-img-8.png)
+
+Tunnelin vertailupiste on profiilin piste, jonka avulla profiili sijoitetaan tunnelin reitille/asetteluun.
+
+Alla oikea alakulma on valittu vertailupisteeksi.
+
+![Figure from page 366](/images/page-366-img-1.png)
+
+Kun vertailupiste on valittu, siirrytään vaiheeseen 3 (tunnelin reitti/asettelu).
+
+Huomaa, että jos valitset väärän vertailupisteen, kumoa valinta yksinkertaisesti komennolla CAD > Build > Undo Build tai painamalla Esc-näppäintä.
+
+**Vaihe 3 - tunnelin reitti/asettelu**
+
+![Figure from page 366](/images/page-366-img-5.png)
+
+Tunnelin reitin/asettelun voi nyt valita:
+
+- edellä valittu profiili pursotetaan reittiä/asettelua pitkin
+
+- reitin/asettelun voi valita samaan tapaan kuin apuviivat CAD > Build > Construction Lines
+
+- vaihtoehtoisesti reitin/asettelun voi valita valmiiden apuviivojen mukaan
+
+- suljetut tunnelisilmukat ovat sallittuja
+
+- kallistetut tunnelireitit ovat sallittuja
+
+- kaikkia tartunta- ja rakennustoimintoja voi käyttää profiilin valinnan aikana, mukaan lukien CAD > Build > Offset Remaining
+
+![Figure from page 367](/images/page-367-img-1.png)
+
+![Figure from page 368](/images/page-368-img-1.png)
+
+Yllä vasemmalla reitin kaksi ensimmäistä pistettä on valittu vaakatasossa (nousu tai lasku alle 45°), joten tunneli pursotetaan vaakasuoraksi ajoksi ja poikkileikkaus suunnataan pystysuoraan kuvan mukaisesti. Oikealla reitin kaksi ensimmäistä pistettä on valittu pystytasossa (nousu tai lasku yli 45°), joten tunneli pursotetaan pystyaknaksi ja poikkileikkaus suunnataan lähes vaakasuoraan kuvan mukaisesti.
+
+Tunnelin reitti/asettelu katsotaan valmiiksi, kun jompikumpi seuraavista ehdoista täyttyy:
+
+- käyttäjä valitsee viimeisen pisteen toisen kerran
+
+- CAD > Build > Tunnel
+
+Valmistuttuaan tunneli muodostetaan alla esitetyllä tavalla.
+
+![Figure from page 369](/images/page-369-img-1.png)
+
+![Figure from page 370](/images/page-370-img-2.png)
+
+#### Muuta
+
+Kulmien koordinaatit voi kirjoittaa näppäimistöltä
+
+#### CAD > Build > Enter Point
+
+valita vapaakätisellä piirtämisellä, poimia muista kohteista (muista lohkoista tai apuviivoista) tai digitoida
+
+CAD > Digitizer Setup > Activate
+
+Käytettävissä on laaja valikoima piirtotyökaluja, jotka auttavat valitsemaan pisteitä mallista visuaalisesti
+
+CAD > Snap
+
+Kulmien valinnan voi kumota komennolla
+
+#### CAD > Build > Undo Point
+
+Kulmat voi valita uudelleen komennolla
+
+CAD > Build > Redo Point
+
+Lohkon rakentamisen valmistuttua käyttäjää pyydetään antamaan lohkon ominaisuudet. Näin voit määrittää erilaisia parametreja, kuten lohkon värin ja louhintajärjestyksen.
+
+![Figure from page 371](/images/page-371-img-2.png)
+
+Block Volume - näyttää lohkon tilavuuden.
+
+Block Name - määrittää lohkolle kuvaavan nimen.
+
+Element Type - määrittää lohkolle käytettävän reunaelementin tyypin.
+
+- Fictitious Force - FF-elementtejä tulee käyttää kolmiulotteisille kohteille, kuten louhoksille, vaihtoehtoisille materiaalivyöhykkeille ja louhostäytetyille louhoksille.
+
+- Passiivisia elementtejä voi käyttää kohteille, jotka sisällytetään vain visualisointia varten ja joita ei käytetä varsinaisessa jännitysanalyysissä.
+
+Block Colour - määrittää lohkon näyttämiseen käytettävän värinumeron.
+
+Määrittää kullekin painikkeelle annettavan värinumeron. Näytölle on käytettävissä yhteensä 10 väriä. Ne on numeroitu seuraavasti
+
+1-10, 11-20, 21-30 jne.
+
+siten, että sama väri näytetään numeroille
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33... jne.
+
+Fixed Element Width - määrittää käyttäjän määrittämän elementtileveyden.
+
+Tämän parametrin avulla voi pakottaa tasaisen diskretisoinnin valituille kohteille. Arvoa määritettäessä on noudatettava äärimmäistä varovaisuutta, koska pieni arvo voi helposti johtaa valtavaan ongelman kokoon.
+
+Yleensä tätä asetusta ei tule käyttää (valinta poistettuna), vaan diskretisointi tulee jättää parametrien _AL_ ja _AG_ varaan. Nämä jälkimmäiset parametrit keskittävät elementit vain alueille, joilta analyysitulokset pyydetään, mikä optimoi elementtien käytön ja minimoi ongelman koon. Lisätietoja on kohdassa
+
+#### CAD > Properties Control Parameters
+
+Tällä parametrilla voi myös estää sellaisten pintojen muodostumisen, joiden sivut ovat tätä suurempia, leikkausanalyysin aikana. Pintoja, joiden sivun pituus ylittää tämän mitan, ei romahdeteta
+
+#### Analysis > Options > Collapse
+
+Diskretisoinnin aikana jokainen pinta, jonka sivun pituus ylittää tämän mitan, jaetaan osiin, jotta pintojen sivut eivät ylitä tätä mittaa.
+
+Esimerkki tämän parametrin käytöstä on kohdassa Tabular Mining Example
+
+Matl_Code LERD/MStep - määrittää materiaalikoodin, joka korvataan lohkoon LERD/LSS-laskentaa varten.
+
+Ensimmäinen ruutu on materiaalikoodia varten.
+
+Toiseen ruutuun annetaan louhintavaiheen numero, jossa laskenta tehdään. Jos tämä ruutu jätetään tyhjäksi, LERD-laskenta tehdään kaikille vaiheille.
+
+#### Analysis > Options > LERD/LSS.
+
+- Mining Step n - määrittää materiaalikoodin, jota tässä lohkossa käytetään louhintavaiheessa n. Yllä olevassa esimerkissä lohkoa ei ole vaiheessa 1, siihen sijoitetaan materiaali nro 2 (malmi) vaiheessa 2, se louhitaan vaiheessa 3 (materiaalikoodi 0 tarkoittaa louhintaa) ja lopuksi vaiheessa 4 siihen sijoitetaan materiaali nro 5 (louhostäyte). Kun käytät positiivista materiaalinumeroa, materiaali sijoitetaan lohkoon määritettyyn alkujännitystilaan, ja sen annetaan sen jälkeen deformoitua kyseiselle materiaalinumerolle asettamiesi kimmoisten ja plastisten ominaisuuksien mukaan. Kun käytät negatiivista materiaalinumeroa, materiaali sijoitetaan lohkoon määritettyyn alkujännitystilaan, mutta jännitystila pidetään näissä arvoissa deformaatioista riippumatta, jolloin saadaan jännitysreunaehto.
+
+Generate Separate Loop Blocks - voit määrittää, muodostetaanko jokaisen lohkon välille rajapinnat, jolloin kutakin lohkoa voi käsitellä erillisenä louhintayksikkönä (alla esitetyllä tavalla). Jos et valitse tätä asetusta, muodostetaan yksi suuri lohko.
+
+![Figure from page 373](/images/page-373-img-1.png)
+
+More Steps - mahdollistaa lisälouhintavaiheiden määrittämisen.
+
+Clear All Steps - tyhjentää kaikki louhintavaiheet (1-100).
+
+Undo - kumoaa viimeksi annetun pisteen valinnan ja palaa tunnelin rakennustoimintoon
+
+#### CAD > Build > Undo Point
+
+Copy From… - mahdollistaa toisen lohkon valinnan, josta lohkon ominaisuudet kopioidaan.
+
+Mesh - rakentaa lohkon siten, että pinnat jaetaan pienempiin osiin määritetyllä lohkoruudukon välillä.
+
+Build - viimeistelee lohkon rakentamisen ja lisää lohkon mallin tietokantaan.
+
+Kun tämä toimenpide on tehty, sinulla on vielä yksi mahdollisuus kumota se ja poistaa lohko mallin tietokannasta valitsemalla
+
+#### CAD > Build > Undo Build
+
+Cancel keskeyttää lohkon rakentamisen.
+
+Huomautuksia:
+
+Eri värinumeroita tulee käyttää esittämään lohkojen loogisia ryhmiä (esim. eri tasoja, osioita tai loogisia louhintayksiköitä, kuten avausta ja louhoslouhintaa). Nämä värit ovat käyttäjän määritettävissä
+
+#### Tools > Custom Colours
+
+Map3D yhdistää automaattisesti kaikki lohkot, joilla on sama värinumero, yksittäisiksi monimutkaisiksi muodoiksi.
+
+Koska tiettyjen lohkojen värinumeroiden näytön voi helposti kytkeä päälle ja pois
+
+#### View > Hide Block Colours
+
+Tämä on tehokas tapa käsitellä monimutkaisia mallitietoja.
+
+Mallin rakentamisen näkökohtia käsitellään kohdassa:
+
+#### Model Building and Editing
+
+Mallin rakentamisen opetusohjelmat ovat kohdassa:
+
+Model Building Tutorials
+
+Välilyönnin painaminen aktivoi automaattisesti viimeksi käytetyn rakennustoiminnon.
+
+## 5.5.1.5 Grid Plane
+
+Muodostaa ruudukkotason. Analyysitulokset (jännitykset, venymät ja siirtymät) lasketaan näillä ruudukkotasoilla. Kukin ruudukkotaso jaetaan myöhemmin ohjelman jatkovaiheessa pienempiin osiin.
+
+Tämä toiminto käyttää samaa rakennustoiminnallisuutta kuin CAD > Build > DDLoop
+
+CAD > Build > Grid Line.
+
+Huomaa, että viivaruudukoita voi muodostaa komennolla
+
+![Figure from page 374](/images/page-374-img-18.png)
+
+Kun toiminto käynnistetään, käyttäjää pyydetään valitsemaan suljettu kulmasilmukka, joka määrittää ruudukkotason ulkorajan. Ruudukkotaso katsotaan valmiiksi, kun viimeinen kulma valitaan samaksi kuin ensimmäinen kulma tai käyttäjä valitsee rakennustyökalupalkin GPlane-painikkeen
+
+CAD > Build > Grid Plane
+
+**Snap > Trace**
+
+Yksittäiset pisteet voi valita yksi kerrallaan, tai apuviivan segmentin kaikki pisteet voi valita tartuntatoiminnolla CAD > Snap > Trace CLoop.
+
+#### Snap > Win
+
+Yksittäiset pisteet voi valita yksi kerrallaan, tai usean apuviivan kaikki pisteet voi valita
+
+tartuntatoiminnolla CAD > Snap > Window.
+
+![Figure from page 375](/images/page-375-img-3.png)
+
+Kun vähintään kaksi pistettä on annettu, jäljellä olevat pisteet voi muodostaa siirtämällä niitä
+
+#### CAD > Build > Offset Remaining
+
+Kulmien koordinaatit voi kirjoittaa näppäimistöltä
+
+#### CAD > Build > Enter Point
+
+valita vapaakätisellä piirtämisellä, poimia muista kohteista (muista lohkoista tai apuviivoista) tai digitoida
+
+#### CAD > Digitizer Setup > Activate
+
+Käytettävissä on laaja valikoima piirtotyökaluja, jotka auttavat valitsemaan pisteitä mallista visuaalisesti
+
+#### CAD > Snap
+
+Kulmien valinnan voi kumota komennolla
+
+#### CAD > Build > Undo Point
+
+Kulmat voi valita uudelleen komennolla
+
+#### CAD > Build > Redo Point
+
+Ruudukkotason rakentamisen valmistuttua käyttäjää pyydetään antamaan ominaisuudet. Näin voit antaa ruudukkotasolle nimen.
+
+![Figure from page 375](/images/page-375-img-23.png)
+
+Name - määrittää ruudukolle kuvaavan nimen.
+
+Grid Type - määrittää, onko ruudukko aktiivinen (käytetään jännitysanalyysissä) vai passiivinen (ei käytetä jännitysanalyysissä).
+
+Fixed Grid Spacing - määrittää käyttäjän määrittämän ruudukkovälin.
+
+Tämän parametrin avulla voi pakottaa tasaisen diskretisoinnin valituille ruudukoille. Arvoa määritettäessä on noudatettava äärimmäistä varovaisuutta, koska pieni arvo voi helposti johtaa valtavaan ongelman kokoon.
+
+Yleensä tätä asetusta ei tule käyttää (valinta poistettuna), vaan diskretisointi tulee jättää parametrin _AG_ varaan. Tämä jälkimmäinen parametri keskittää elementit vain alueille, joilta analyysitulokset pyydetään, mikä optimoi elementtien käytön ja minimoi ongelman koon.
+
+#### CAD > Properties Control Parameters
+
+Create Zone Blocks - jos rakennat usean silmukan ruudukkotasoja, voit määrittää, muodostetaanko jokaisen osa-alueen välille rajapinnat, jolloin kutakin osa-aluetta voi käsitellä erillisenä ruudukkotasojen (GPlane) ryhmänä. Kullekin osa-alueelle annetaan eri värinumero, mikä helpottaa niiden piilottamista ja näyttämistä Hide Grid Colours -toiminnolla katseltaessa. Jos et valitse tätä asetusta, muodostetaan yksi suuri ruudukkotasojen ryhmä.
+
+Undo - kumoaa viimeksi annetun pisteen valinnan ja palaa ruudukon rakennustoimintoon
+
+#### CAD > Build > Undo Point
+
+Build - viimeistelee apuviivan rakentamisen ja lisää sen mallin tietokantaan.
+
+Kun tämä toimenpide on tehty, sinulla on vielä yksi mahdollisuus kumota se ja poistaa ruudukko mallin tietokannasta valitsemalla
+
+#### CAD > Build > Undo Build
+
+Cancel - keskeyttää ruudukon rakentamisen.
+
+Esimerkkejä kenttäpisteruudukkotasojen käytöstä on kohdassa:
+
+#### Model Building Tutorials
+
+Välilyönnin painaminen aktivoi automaattisesti viimeksi käytetyn rakennustoiminnon.
+
+## 5.5.1.6 Grid Line
+
+Muodostaa viivaruudukon. Analyysitulokset (jännitykset, venymät ja siirtymät) lasketaan näillä viivaruudukoilla. Kukin viivaruudukko jaetaan myöhemmin ohjelman jatkovaiheessa pienempiin osiin.
+
+#### CAD > Build > Construction Lines
+
+Tämä toiminto käyttää samaa rakennustoiminnallisuutta kuin
+
+#### CAD > Build > Grid Plane.
+
+Huomaa, että ruudukkotasoja voi muodostaa komennolla
+
+**2**
+
+**1**
+
+Kun toiminto käynnistetään, käyttäjää pyydetään valitsemaan useita kulmia, jotka määrittävät viivaruudukon pisteet.
+
+Viivaruudukko katsotaan valmiiksi, kun viimeinen kulma valitaan kahdesti tai käyttäjä valitsee
+
+CAD > Build > Grid Line
+
+![Figure from page 377](/images/page-377-img-2.png)
+
+Kun ensimmäinen piste on annettu, jäljellä olevan pisteen voi muodostaa siirtämällä sitä
+
+#### CAD > Build > Offset Remaining
+
+Kulmien koordinaatit voi kirjoittaa näppäimistöltä
+
+#### CAD > Build > Enter Point
+
+valita vapaakätisellä piirtämisellä, poimia muista kohteista (muista lohkoista tai apuviivoista) tai digitoida
+
+#### CAD > Digitizer Setup > Activate
+
+Käytettävissä on laaja valikoima piirtotyökaluja, jotka auttavat valitsemaan pisteitä mallista visuaalisesti
+
+#### CAD > Snap
+
+Kulmien valinnan voi kumota komennolla
+
+#### CAD > Build > Undo Point
+
+Kulmat voi valita uudelleen komennolla
+
+#### CAD > Build > Redo Point
+
+Ruudukon rakentamisen valmistuttua käyttäjää pyydetään antamaan ominaisuudet. Näin voit antaa viivaruudukolle nimen.
+
+![Figure from page 377](/images/page-377-img-22.png)
+
+Name - määrittää ruudukolle kuvaavan nimen.
+
+Grid Type - määrittää, onko ruudukko aktiivinen (käytetään jännitysanalyysissä) vai passiivinen (ei käytetä jännitysanalyysissä).
+
+Fixed Grid Spacing - määrittää käyttäjän määrittämän ruudukkovälin.
+
+Tämän parametrin avulla voi pakottaa tasaisen diskretisoinnin valituille ruudukoille. Arvoa määritettäessä on noudatettava äärimmäistä varovaisuutta, koska pieni arvo voi helposti johtaa valtavaan ongelman kokoon.
+
+Yleensä tätä asetusta ei tule käyttää (valinta poistettuna), vaan diskretisointi tulee jättää parametrin _AG_ varaan. Tämä jälkimmäinen parametri keskittää elementit vain alueille, joilta analyysitulokset pyydetään, mikä optimoi elementtien käytön ja minimoi ongelman koon.
+
+#### CAD > Properties Control Parameters
+
+Undo - kumoaa viimeksi annetun pisteen valinnan ja palaa ruudukon rakennustoimintoon
+
+#### CAD > Build > Undo Point
+
+Build - viimeistelee apuviivan rakentamisen ja lisää sen mallin tietokantaan.
+
+Kun tämä toimenpide on tehty, sinulla on vielä yksi mahdollisuus kumota se ja poistaa ruudukko mallin tietokannasta valitsemalla
+
+#### CAD > Build > Undo Build
+
+Cancel - keskeyttää ruudukon rakentamisen.
+
+Esimerkkejä kenttäpisteruudukkotasojen käytöstä on kohdassa:
+
+#### Model Building Tutorials
+
+Välilyönnin painaminen aktivoi automaattisesti viimeksi käytetyn rakennustoiminnon.
+
+## 5.5.1.7 Construction Lines
+
+Muodostaa apuviivoja. Ne esittävät louhintojen ääriviivoja, ja niitä käytetään apuna mallin rakentamisessa. Apuviivat digitoidaan yleensä piirustuksista tai tuodaan muista CAD-ohjelmista.
+
+![Figure from page 378](/images/page-378-img-15.png)
+
+Kun toiminto käynnistetään, käyttäjää pyydetään valitsemaan sarja kulmia, jotka määrittävät halutun vyöhykkeen ulkorajan. Apuviiva katsotaan valmiiksi, kun ensimmäinen kulma toistetaan tai käyttäjä valitsee
+
+CAD > Build > Construction Lines
+
+![Figure from page 378](/images/page-378-img-19.png)
+
+Kun vähintään kaksi pistettä on annettu, jäljellä olevat pisteet voi muodostaa siirtämällä niitä
+
+#### CAD > Build > Offset Remaining
+
+Kulmien koordinaatit voi kirjoittaa näppäimistöltä
+
+#### CAD > Build > Enter Point
+
+valita vapaakätisellä piirtämisellä, poimia muista kohteista (muista lohkoista tai apuviivoista) tai digitoida
+
+#### CAD > Digitizer Setup > Activate
+
+Käytettävissä on laaja valikoima piirtotyökaluja, jotka auttavat valitsemaan pisteitä mallista visuaalisesti
+
+#### CAD > Snap
+
+Kulmien valinnan voi kumota komennolla
+
+#### CAD > Build > Undo Point
+
+Kulmat voi valita uudelleen komennolla
+
+#### CAD > Build > Redo Point
+
+Rakentamisen valmistuttua käyttäjää pyydetään antamaan ominaisuudet. Näin voit määrittää apuviivan värin.
+
+![Figure from page 379](/images/page-379-img-17.png)
+
+Colour - määrittää apuviivan näyttämiseen käytettävän värinumeron. Näytölle on käytettävissä yhteensä 10 väriä. Ne on numeroitu seuraavasti
+
+1-10, 11-20, 21-30 jne.
+
+siten, että sama väri näytetään numeroille
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33... jne.
+
+Undo - kumoaa viimeksi annetun pisteen valinnan ja palaa apuviivan rakennustoimintoon.
+
+#### CAD > Build > Undo Point
+
+Build - viimeistelee apuviivan rakentamisen ja lisää sen mallin tietokantaan.
+
+Kun tämä toimenpide on tehty, sinulla on vielä yksi mahdollisuus kumota se ja poistaa apuviiva mallin tietokannasta valitsemalla
+
+#### CAD > Build > Undo Build
+
+Cancel - keskeyttää viivan rakentamisen.
+
+Huomautuksia
+
+Eri värinumeroita tulee käyttää esittämään apuviivojen loogisia ryhmiä (esim. eri tasoja, osioita tai loogisia louhintayksiköitä, kuten avausta ja louhoslouhintaa). Nämä värit ovat käyttäjän määritettävissä
+
+#### Tools > Custom Colours
+
+Koska tiettyjen apuviivojen värinumeroiden näytön voi helposti kytkeä päälle ja pois
+
+#### View > Hide Block Colours
+
+Tämä on tehokas tapa käsitellä monimutkaisia apuviivatietoja.
+
+Esimerkkejä apuviivojen käytöstä mallin rakentamisessa on kohdassa:
+
+#### Model Building Tutorials
+
+Välilyönnin painaminen aktivoi automaattisesti viimeksi käytetyn rakennustoiminnon.
+
+## 5.5.1.8 Enter Point
+
+Kulmien koordinaatit voi kirjoittaa näppäimistöltä seuraavien kohteiden rakentamisen aikana:
+
+#### CAD > Build > Block
+
+CAD > Build > FF Loop
+
+CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+#### CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+![Figure from page 380](/images/page-380-img-26.png)
+
+X, Y and Z – coordinate määrittävät pisteen koordinaatit.
+
+Pick - aktivoi kohdistimen hiusristikon, jolla pisteen voi valita interaktiivisesti mallista.
+
+Kaikki tartuntatoiminnot ovat käytettävissä pisteiden valitsemiseksi visuaalisesti mallista
+
+#### CAD > Snap
+
+Valinnan jälkeen pisteen koordinaatit näytetään valintaikkunassa.
+
+## 5.5.1.9 Extrude/Offset Remaining
+
+Pursottaa osittain rakennetun kohteen, jotta jäljellä olevien pisteiden muodostaminen helpottuu seuraavien kohteiden rakentamisen aikana:
+
+#### CAD > Build > Block
+
+CAD > Build > FF Loop
+
+CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+![Figure from page 83](/images/page-83-img-1.png)
+
+X, Y and Z – offset määrittävät siirtovektorin komponentit. Kaikkia valittuja kohteita siirretään tämän verran.
+
+Pick - aktivoi kohdistimen hiusristikon, jolla siirtovektorin voi valita interaktiivisesti mallista. Tämä edellyttää kahden pisteen valintaa vektorin määrittämiseksi.
+
+Length, Plunge and Direction - määrittävät siirtovektorin komponentit. Kaikkia valittuja kohteita siirretään tämän verran.
+
+Norm - aktivoi kohdistimen, jolla voi valita pinnan, jonka normaalin suuntaiseksi siirtovektori tehdään. Tämä edellyttää kahden pisteen valintaa vektorin määrittämiseksi. Valinnan jälkeen siirtovektorin komponentit näytetään valintaikkunassa.
+
+Kaikki tartuntatoiminnot ovat käytettävissä pisteiden valitsemiseksi visuaalisesti mallista
+
+#### CAD > Snap
+
+Valinnan jälkeen siirtovektorin komponentit näytetään valintaikkunassa.
+
+![Figure from page 382](/images/page-382-img-8.png)
+
+Jos esimerkiksi olet rakentanut 3D-lohkon pohjan (pisteet 1, 2, 3 ja 4) ja haluat muodostaa jäljellä olevat pisteet (5, 6, 7 ja 8) yhden metrin korkeudelle pohjan yläpuolelle, anna siirtovektoriksi yksinkertaisesti (0,0,1).
+
+![Figure from page 382](/images/page-382-img-10.png)
+
+Huomaa, että nollatilavuuksisia lohkoja voi muodostaa esimerkiksi antamalla nollapituisen siirtovektorin. Näin käyttäjä voi halutessaan muodostaa yksittäisiä FF-pintoja. Vaikka tämä on sallittua, sitä ei suositella, koska se voi johtaa sulkeumattomiin tilavuuksiin.
+
+## 5.5.1.10 Undo Point
+
+Lohkon rakentamisen aikana pisteet valitaan peräkkäin. Tämä mahdollistaa pisteiden valinnan kumoamisen seuraavien kohteiden rakentamisen aikana:
+
+CAD > Build > Block
+
+CAD > Build > FF Loop
+
+CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 116](/images/page-116-img-10.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+Kaikki kumotut pisteet voi valita uudelleen komennolla
+
+#### CAD > Build > Redo Point
+
+Kun lohkon rakentaminen on valmis, voit kumota sen ja poistaa lohkon mallin tietokannasta valitsemalla (kumoamista ja uudelleen tekemistä tuetaan 10 tasoa)
+
+#### CAD > Build > Undo Build
+
+Voit sen jälkeen tehdä lohkon rakentamisen uudelleen. Näin voit toistaa minkä tahansa koemäisen verkotuksen.
+
+CAD > Build > Undo Redo
+
+## 5.5.1.11 Redo Point
+
+Lohkon rakentamisen aikana pisteet valitaan peräkkäin. Tämä mahdollistaa kumottujen pisteiden valitsemisen uudelleen seuraavien kohteiden rakentamisen aikana:
+
+#### CAD > Build > Block
+
+#### CAD > Build > FF Loop
+
+#### CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 116](/images/page-116-img-10.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+CAD > Build > Construction Lines
+
+Pisteiden valinnan voi kumota komennolla
+
+#### CAD > Build > Undo Point
+
+Kun lohkon rakentaminen on valmis, voit kumota sen ja poistaa lohkon mallin tietokannasta valitsemalla (kumoamista ja uudelleen tekemistä tuetaan 10 tasoa)
+
+#### CAD > Build > Undo Build
+
+Voit sen jälkeen tehdä lohkon rakentamisen uudelleen. Näin voit toistaa minkä tahansa koemäisen verkotuksen.
+
+CAD > Build > Undo Redo
+
+## 5.5.1.12 Undo Build
+
+Lohkon rakentamisen aikana pisteet valitaan peräkkäin. Tämä mahdollistaa pisteiden valinnan kumoamisen seuraavien kohteiden rakentamisen aikana:
+
+CAD > Build > Block
+
+CAD > Build > FF Loop
+
+#### CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+Kaikki kumotut pisteet voi valita uudelleen komennolla
+
+#### CAD > Build > Redo Point
+
+Kun lohkon rakentaminen on valmis, voit kumota sen ja poistaa lohkon mallin tietokannasta valitsemalla (kumoamista ja uudelleen tekemistä tuetaan 10 tasoa)
+
+#### CAD > Build > Undo Build
+
+Voit sen jälkeen tehdä lohkon rakentamisen uudelleen. Näin voit toistaa minkä tahansa koemäisen verkotuksen.
+
+#### CAD > Build > Undo Redo
+
+## 5.5.1.13 Redo Build
+
+Lohkon rakentamisen aikana pisteet valitaan peräkkäin. Tämä mahdollistaa kumottujen pisteiden valitsemisen uudelleen seuraavien kohteiden rakentamisen aikana:
+
+#### CAD > Build > Block
+
+CAD > Build > FF Loop
+
+CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+Pisteiden valinnan voi kumota komennolla
+
+CAD > Build > Undo Point
+
+Kun lohkon rakentaminen on valmis, voit kumota sen ja poistaa lohkon mallin tietokannasta valitsemalla (kumoamista ja uudelleen tekemistä tuetaan 10 tasoa)
+
+#### CAD > Build > Undo Build
+
+Voit sen jälkeen tehdä lohkon rakentamisen uudelleen. Näin voit toistaa minkä tahansa koemäisen verkotuksen.
+
+CAD > Build > Undo Redo

@@ -1,0 +1,47 @@
+---
+title: "Pintamallien rakentaminen"
+---
+
+![Figure from page 43](/images/page-43-img-6.png)
+
+Malleja voidaan rakentaa yksittäisistä pintalaatoista.
+
+CAD > Build > Block
+
+#### CAD > Build > DD Loop
+
+Nämä määritetään 3- tai 4-sivuisilla monikulmioilla, joiden ei tarvitse olla tasomaisia. Kulmat voidaan syöttää joko myötä- tai vastapäivään. Mikä tahansa kulmista voidaan toistaa 3-sivuisten muotojen ja kiilojen määrittämiseksi.
+
+![Figure from page 44](/images/page-44-img-1.png)
+
+Pintalaattoja voidaan halutessa käyttää myös louhintapintojen ja monimutkaisten malmin ääriviivojen rakentamiseen. Toiminto
+
+#### CAD > Build > FF Loop
+
+auttaa rakentamaan monimutkaisia toteutuneita asetelmia helposti. Toiminto jäljittää useiden tasokarttojen tai leikkausten ääriviivoja ja yhdistää ne sitten automaattisesti toisiinsa.
+
+Tämä on usein paras lähestymistapa erityisesti silloin, kun rakennetaan sellaisten rakenteiden toteutumamalleja, joiden tarkka muoto tunnetaan hyvin. Lähestymistapa soveltuu monien rakennustekniikan rakenteiden hyvin yksityiskohtaiseen analyysiin, jossa jännityskeskittymät ja paikallisten epästabiilisuuksien arviointi ovat ensisijaisia.
+
+Nämä muodot voidaan rakentaa Map3D:hen sisäänrakennetuilla CAD-toiminnoilla tai tuoda muista CAD-ohjelmista jommassakummassa seuraavista muodoista
+
+- AutoCAD-DXF-muoto. Tämä on suosittu piirustusten vaihtotiedostomuoto, jonka tiedostopääte on ".DXF".
+
+- Point-tiedostomuoto on yleinen ASCII-tiedosto, jonka tiedostopääte on ".PNT".
+
+Jo yksinkertaisissakin muodoissa tämä rakennustapa voi nopeasti käydä hallitsemattomaksi. Koska on luotava sarja pintalaattoja, jotka yhdessä muodostavat saumattoman, päällekkäisyydettömän ja yhtenäisen kuoren, aukkoja tai reikiä ei saa jättää.
+
+Kun malleja rakennetaan tällä tavalla, Map3D tarkistaa, että muodostuu suljettuja pintoja
+
+#### Analysis > Options > Closure
+
+Lisäksi kaikki pinnat numeroidaan uudelleen yhdenmukaisella tavalla sen varmistamiseksi, että ne muodostavat positiivisia tilavuuksia
+
+#### Analysis > Options > Renumber
+
+Uudelleennumerointi voi epäonnistua, jos pinnat eivät ole suljettuja eli louhinnassa on reikiä puuttuvien osien vuoksi.
+
+![Figure from page 45](/images/page-45-img-2.png)
+
+Toisin kuin muissa analyysiohjelmissa (isoparametriset reunaelementtimenetelmät sekä elementti- ja differenssimenetelmät), näiden laattojen ei tarvitse jakaa yhteisiä kulmapisteitä. Käyttäjä voi vapaasti määrittää elementtejä, joiden reunojen puolivälissä on jakopisteitä, kunhan aukkoja ei ole. Vaikka malleja voidaan rakentaa tällä pintamallinnustekniikalla, helpompi ja luotettavampi tekniikka on käyttää kiinteiden kappaleiden mallinnusta
+
+Mallien rakentaminen lohkoista
