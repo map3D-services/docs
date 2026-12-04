@@ -15,7 +15,8 @@ TOK = re.compile(r'⟦P\d+⟧')
 
 
 def words(s):
-    return len(re.findall(r'\w+', s))
+    # \w misses Devanagari vowel signs and splits Hindi words; include that range so word counts are right
+    return len(re.findall(r'[\w\u0900-\u097F]+', s))
 
 
 def check_page(path, lang, glossary):
