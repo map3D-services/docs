@@ -1,0 +1,125 @@
+---
+title: "Contour Plane Options"
+---
+
+Mahdollistaa visualisointipisteaineiston tasa-arvokäyrien piirtämiseen käytettävän tason määrittämisen (katso Visualisointi).
+
+![Figure from page 469](/images/page-469-img-3.png)
+
+**X-centre** – tasa-arvokäyrätason keskipisteen x-koordinaatin arvo.
+
+**Y-centre** – tasa-arvokäyrätason keskipisteen y-koordinaatin arvo. **Z-centre** – tasa-arvokäyrätason keskipisteen z-koordinaatin arvo. **Dip of plane** – tasa-arvokäyrätason kaade.
+
+**Dip direction** – tasa-arvokäyrätason kaateen suunta.
+
+**Dip of normal** – tasa-arvokäyrätason normaalin kaade (tämä arvo on 90° tason kaateesta).
+
+**Pick Normal** - aktivoi kohdistimen, jolla pinnan voi valita interaktiivisesti. Tasa-arvokäyrätason keskipiste, kaade ja kaateen suunta asetetaan valitun pinnan suuntaisiksi.
+
+**Copy from Grid#** – kopioi sijainti- ja suuntausparametrit mallin ruudukkotasolta. **Linear regression** – etsii seismisen datan läpi parhaiten sopivan tason minimoimalla kaikkien pisteiden kohtisuoran
+
+etäisyyden tasoon.
+
+**Make Grid** – muodostaa mallin ruudukkotason tasa-arvokäyrätasosta.
+
+**Make Map3Di file** – muodostaa tasa-arvokäyräaineistosta datatiedoston, jota käytetään seismiseen kuormitukseen **Map3Di**-analyysissä (lisää tästä jäljempänä).
+
+#### Contour Plane Options:
+
+**Num in voxel** – kunkin vokselin sisällä olevien pisteiden lukumäärästä piirretään tasa-arvokäyrät. **Sum in voxel** – vokselissa olevien kaikkien pisteiden piirtoyhtälön arvojen summasta piirretään tasa-arvokäyrät.
+
+**Sum/Num in voxel** – näiden kahden arvon osamäärästä piirretään tasa-arvokäyrät.
+
+![Figure from page 470](/images/page-470-img-3.png)
+
+![Figure from page 470](/images/page-470-img-4.png)
+
+- **Grid spacing** – seismisen datan tasa-arvokäyrien piirtämiseen käytettävä ruudukkoväli. Koska vokseli on keskitetty kuhunkin ruudukon kulmaan, tämä parametri säätelee vokselien tiheyttä. Huomaa, että jos ruudukkoväli on pienempi kuin vokselin leveys, vierekkäiset vokselit menevät päällekkäin.
+
+**Voxel width** – vokselin leveys mitataan ruudukkotason reunojen suuntaisesti.
+
+**Voxel height** – vokselin korkeus mitataan kohtisuoraan ruudukkotasoa vastaan. Näin käyttäjä voi
+
+rajoittaa etäisyyttä ruudukkotasosta, jonka sisällä olevat tiedot otetaan mukaan tasa-arvokäyriin.
+
+**Outlines** – piirtää vokselien todelliset ääriviivat.
+
+- **Persist** – kun asetus on valittu, pisteet piirretään uudelleen aina, kun mallin suuntausta muutetaan, mallia siirretään tai zoomataan. Koska tämä voi olla suurilla malleilla aikaa vievää, asetus ei välttämättä ole aina toivottava.
+
+**Translucent** - piirtää pisteet läpikuultavina palloina.
+
+**Zero Contour** - kun asetusta ei ole valittu, tasa-arvokäyrän vähimmäisarvon alapuolella olevia käyriä ei piirretä. Tämä
+
+on hyödyllistä, kun halutaan näyttää tasa-arvokäyriä, joissa vain arvoalueen yläosa on tärkeä. **Range** – määrittää säteen skaalauksen ja tasa-arvokäyrien vähimmäisarvon, enimmäisarvon ja välin.
+
+- Plot muodostaa kuvan uudelleen. Tämän painikkeen voi sijoittaa joko View Toolbariin (Tools >
+
+- View Toolbar Configure) tai Contour Toolbariin (Tools > Contour Toolbar Configure).
+
+#### Linear Regression:
+
+Lineaarinen regressio tehdään etsimällä taso, jolla **_rms_**-arvo (neliöllinen keskiarvo eli kaikkien pisteiden keskimääräinen etäisyys sovitettuun tasoon) on pienin.
+
+Korrelaatiokertoimen tavanomainen teoria ei sovellu sovituksen hyvyyden mittariksi tässä tapauksessa. Syynä on, että meitä ei kiinnosta "muuttujien välisen riippuvuuden asteen mitta" vaan se, kuinka hyvin sovitettu taso edustaa aineistoamme. Huomaa, että jos kaikki data on yhdellä vaakatasolla, tasosovitus on täydellinen. Määritelmän mukaan korrelaatio on kuitenkin nolla
+
+(ja siten korrelaatiokerroin on nolla), koska z-arvo ei riipu x- tai y-arvoista. Tämä ei ole se, mitä haluamme.
+
+Tässä määritellään variaatiokertoimen kaltainen parametri (vaihtelun mitta jaettuna suuruudella). **_Cv_** määritellään yksinkertaisesti **_rms_**-arvona (kaikkien pisteiden keskimääräinen etäisyys sovitettuun tasoon) jaettuna kaikkien pisteiden keskimääräisellä etäisyydellä painopisteestä. Tämä mittaa, kuinka hyvin taso edustaa dataa. Suhde ilmaistaan yleensä prosentteina. Näin määriteltynä satunnainen data antaa arvon **Cv** =100 % (100 %:n vaihtelu). Täydellinen sovitus antaa arvon **_Cv_** =0 (0 %:n vaihtelu). Huomaa, että **_Cv_** voi ylittää 100 %. Parametrin voi ajatella olevan tason ympärillä tapahtuvan vaihtelun suhde aineiston fyysiseen leveyteen.
+
+Tämä muistuttaa hyvin paljon variaatiokertoimen virallista määritelmää, joka on keskihajonta jaettuna keskiarvolla. Useimpien geologisten materiaalien ominaisuuksien **_Cv_** on suuruusluokkaa 20-30 %. **_Cv_**:n voi muuntaa vastaavaksi korrelaatiokertoimeksi kaavalla
+
+**_r_ = (1-** **_Cv_ ²)**<sup>**½**</sup>
+
+mutta tämä ei ole varsinaisesti oikea käytettävä parametri, ja määrittelyssä on ongelmia tapauksissa, joissa **_Cv_** ylittää arvon 1.
+
+Sekä **rms** että **_Cv_** näytetään nykyiselle tasolle aina, kun dataa piirretään.
+
+#### Make Map3Di file:
+
+Map3Di-kuormitustiedoston laatimiseksi on määritettävä seismisyyden osoittama leikkaussiirtymäjakauma (liukuma). Tämä edellyttää useita oletuksia (katso A. McGarr, "Some Applications of Seismic Source Mechanism Studies to Assessing Underground Hazard", Proc. 1st International Symposium on Rockbursts and Seismicity in Mines, SAIMM, Johannesburg, 1984, pp. 199-208, sekä Hoffman, G, R. Sewjee ja G. van Aswegan, "First steps in the integration of numerical modelling and seismic monitoring", 5th International Symposium on Rockburst and Seismicity in Mines, SAIMM, Johannesburg, 2000, pp. 397-404.), jotka esitetään tässä:
+
+1) Liukumallin valinta. Tässä voidaan käyttää joko elliptistä murtumamallia (Brune) tai virumisesta johtuvilla pehmeillä reunoilla varustettua epätasaisuusmallia (Walsh, J.J. ja J. Waterson, "Distribution of cumulative displacements and seismic slip on a single normal fault surface", J. Struct. Geol., V. 9, 1987, pp. 1039-1046). Yleensä käytetään ympyrän (kolikon) muotoa, ellei käyttäjällä ole keinoa määrittää vaihtoehtoista muotoa.
+
+2) Liukuman keskiarvo voidaan määrittää seismisestä momentista **_Mo_ =** m **_AD_**, missä m on liukumoduuli, **_A_** on lähdealue (määritetty lähdesäteestä) ja **_D_** on siirroksen keskimääräinen liukuma. Se voidaan määrittää myös "Seismic Strain Drop" -arvosta.
+
+3) Liukupinnan säde voidaan arvioida Brunen säteestä, jossa leikkausaallon nopeus ja **_fo_** on kulmataajuus. Epätasaisuusmallissa säde **_a_ = 2.34** b **/(2** p **_fo_ )**, missä b määritetään, on todennäköisesti sopivampaa määrittää "Apparent Volume" -arvon säteestä.
+
+4) Liukuman suuntaus voidaan määrittää seismisestä momenttitensorista, jos se on saatavilla, tai mallinnuksesta saatavasta jännitystilasta.
+
+Näistä neljästä kohdasta voi määrittää seismisen tapahtuman osoittaman liukuprofiilin.
+
+Elliptisessä profiilissa leikkaussiirtymän (liukuma) jakauma saadaan kaavalla
+
+**1.50** **_D_ (1-** **_r_ ²/** **_a_ ²)**<sup>**½**</sup>
+
+Epätasaisuusprofiilissa leikkaussiirtymän (liukuma) jakauma saadaan kaavalla
+
+#### 2.89 _D_ (1- _r_ / _a_ )(1+2 _r_ / _a_ -3 _r_ ²/ _a_ ²)<sup>½</sup>
+
+Map3Di:lle voi muodostaa seismisen kuormitustiedoston seuraavasti:
+
+- 1) Laadi seisminen datatiedosto pistesarjana:
+
+**x1 y1 z1 f1 f2 … x2 y2 z2 f1 f2 … x3 y3 z3 f1 f2 … ...**
+
+missä **xi yi zi** ovat kunkin pisteen koordinaatit,
+
+**f1** on keskimääräinen liukuma **_D_** ja **f2** on lähdesäde **_a_** .
+
+- 2) Anna Visualization-toiminnossa elliptiselle profiilille piirtoyhtälö
+
+   - **1.50*f1*sqrt(1-rip^2/f2^2)**
+
+Epätasaisuusprofiilille käytä yhtälöä
+
+#### 2.89*f1*(1-rip/f2)*sqrt(1+2*rip/f2-3*rip^2/f2^2)
+
+3) Valitse haluamasi taso ja ruudukkoväli sekä aseta vokselin korkeus ja leveys. Vokselin korkeuden avulla voi rajata tason ulkopuoliset tapahtumat pois. Vokselin leveys on tärkeää valita suurimman halutun tapahtumasäteen suuruiseksi, jotta leikkaussiirtymä (liukuma) jakautuu kaikille vaikutetuille vokseleille.
+
+- 4) Aseta Plotting Options -asetukseksi "Sum in Voxel" ja valitse Plot.
+
+- 5) Valitse Make Map3Di file.
+
+- 6) Tarkastele Map3Di-tiedostoa komennolla CAD > Properties > Map3Di Setup ja katso parametri f2.
+
+Lisätietoja tietomuodosta on kohdassa **CAD > Properties > Map3Di**.

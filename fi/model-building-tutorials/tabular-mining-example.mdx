@@ -1,0 +1,669 @@
+---
+title: "Levymäisen louhinnan esimerkki"
+---
+
+Tässä esimerkissä havainnollistetaan mallin rakentamista moniportaiselle levymäiselle louhinnalle.
+
+Apuviivoilla määritetään maanalaisten kohteiden, kuten louhosten, kontaktien ja rakenteiden, yksityiskohtaiset sijainnit. Map3D-malli rakennetaan yleensä tämän apuviivadatan päälle.
+
+Kaivoskartat on digitoitu aiemmin Map3D:llä
+
+#### CAD > Digitizer Setup
+
+tai jollakin muulla CAD-ohjelmalla. Nämä kartat voi tallentaa jompaankumpaan seuraavista muodoista:
+
+Pistetiedostomuoto on yleinen ASCII-datatiedosto, jonka tiedostopääte on ".PNT". Tämä muoto soveltuu apuviivadatan vaihtoon muiden CAD-ohjelmien kanssa.
+
+AutoCAD-DXF-muoto on suosittu piirustusten vaihtotiedostomuoto, jonka tiedostopääte on ".DXF". Tämä muoto soveltuu apuviivadatan vaihtoon muiden CAD-ohjelmien kanssa.
+
+Haluamme aloittaa puhtaalta pöydältä, joten valitsemme
+
+#### File > New Model
+
+Ennen aloittamista huomaa, että voit viedä osoittimen minkä tahansa painikkeen päälle nähdäksesi työkaluvihjeen, joka kertoo painikkeen toiminnon. Voit myös napsauttaa mitä tahansa kohdetta hiiren kakkospainikkeella saadaksesi yksityiskohtaisen ohjeen kyseisestä toiminnosta.
+
+#### Digitoitujen kaivoskarttojen tuonti
+
+Ensin on avattava tiedosto, joka sisältää digitoidut kaivoskartat. Se tehdään komennolla
+
+#### File > Open Construction Lines
+
+Tässä tapauksessa apuviivat on tallennettu PNT-muodossa. Tiedosto "TAB.pnt" sisältyy Map3D:n asennukseen, ja sen pitäisi olla tuotavissa.
+
+![Figure from page 124](/images/page-124-img-1.png)
+
+#### Näkymän uudelleenasettelu
+
+Lohkojen rakentamisen aikana tai milloin tahansa muulloin käyttäjä voi vapaasti asettaa geometrian näkymän uudelleen (siirtää, kiertää tai zoomata) visualisoinnin helpottamiseksi. Tämä onnistuu helposti usealla tavalla (katso Rotating the Model ja Translating the Model). Helpoin tapa kiertää on pitää hiiren vasenta painiketta painettuna ja vetää osoitinta näytön poikki. Siirto tehdään pitämällä hiiren oikeaa painiketta painettuna. Mallia voi zoomata lähemmäs tai kauemmas pitämällä molempia hiiren painikkeita painettuna.
+
+Aseta näkymä siten, että apuviivat näkyvät hyvin.
+
+#### Louhintavaiheen 1 rakentaminen
+
+Rakennetaan nyt levymäisen louhinnan vaihe 1. Se rakennetaan siirtymäepäjatkuvuuselementeillä, jotka määritetään louhintavyöhykkeen ulkorajalla.
+
+Ensimmäisen lohkon rakentamiseen käytetään komentoa CAD > Build > DDLoop. Toiminnon voi valita CAD-työkalupalkista seuraavasti (aktivoi CAD-työkalupalkki, jos se ei ole näkyvissä, komennolla Tools > CAD Toolbar):
+
+Valitse CAD-työkalupalkista CAD > Build
+
+Näyttöön tulee rakennustoimintojen alavalikko
+
+Valitse nyt
+
+#### CAD > Build > DDLoop
+
+Koska haluamme tarttua apuviivoihin, tartuntatila on asetettava. Se tehdään komennolla CAD > Snap > Nearest Edge. Toiminnon voi valita Build Entity -työkalupalkista
+
+![Figure from page 125](/images/page-125-img-10.png)
+
+Aktivoi lähimmän reunan tartunta valitsemalla
+
+#### CAD > Snap > Nearest Edge
+
+(tämä on tehtävä vain, jos lähimmän reunan tartuntapainike ei ole jo korostettuna).
+
+Tässä tilassa valintaruutu näytetään hiusristikon leikkauspisteessä. Vaikka kohdistimen nykyiset koordinaatit näkyvät tilarivillä, jos valintaruutu on apuviivan kulman kohdalla, kyseinen kulma valitaan, muuten valitaan valintaruudun alla olevan apuviivan reunan lähin piste. Kummassakin tapauksessa kaikki kolme koordinaattiarvoa (x, y ja z) määräytyvät yksiselitteisesti.
+
+Näet, että DDLoop-rakennustoiminto kehottaa tilarivillä syöttämään lohkon ensimmäisen kulman
+
+Input: Select Point 1
+
+![Figure from page 126](/images/page-126-img-1.png)
+
+Valitse pisteet 1-8 kuvan mukaisesti.
+
+Huomaa, että tässä voisi itse asiassa käyttää kulmatartuntatilaa
+
+#### CAD > Snap > Nearest Corner
+
+kaikille pisteille paitsi pisteille 2 ja 4.
+
+Jos valitset pisteelle väärän paikan, kumoa valinta yksinkertaisesti komennolla
+
+#### CAD > Build > Undo Point
+
+ja yritä uudelleen.
+
+Pisteet 2 ja 4 ovat valinnaisia, ja ne on valittu vain siistimmän näköisen mallin aikaansaamiseksi.
+
+Kun piste 8 on valittu, pohjapiirros on valmis. DDLoopin rakentaminen viimeistellään valitsemalla piste 1 uudelleen tai valitsemalla painike.
+
+Ohjelma kehottaa automaattisesti antamaan lohkon ominaisuudet ( CAD > Build > DDLoop)
+
+![Figure from page 127](/images/page-127-img-3.png)
+
+Anna seuraavat tiedot:
+
+Block Name: Mining Step #1 Element Type: Displacement Discontinuity Block Colour: 2 DDPlane Thickness: 1
+
+DDPlane Thickness tulee asettaa louhintapaksuuden suuruiseksi.
+
+Tämä levymäinen louhinta tulee louhia louhintavaiheessa 1. Se ilmaistaan antamalla
+
+Mining Step 1: 0
+
+Nyt olemme valmiita ja voimme rakentaa lohkon painamalla painiketta.
+
+#### Louhintavaiheen 2 rakentaminen
+
+Rakennetaan nyt levymäisen louhinnan vaihe 2. Se rakennetaan myös siirtymäepäjatkuvuuselementeillä, jotka määritetään louhintavyöhykkeen ulkorajalla. Aloita rakentaminen valitsemalla
+
+CAD > Build > DDLoop
+
+![Figure from page 128](/images/page-128-img-1.png)
+
+Valitse neljä pistettä kuvan mukaisesti.
+
+Kun piste 4 on valittu, pohjapiirros on valmis. DDLoopin rakentaminen viimeistellään valitsemalla piste 1 uudelleen tai valitsemalla painike.
+
+Ohjelma kehottaa automaattisesti antamaan lohkon ominaisuudet (
+
+![Figure from page 129](/images/page-129-img-1.png)
+
+Anna seuraavat tiedot:
+
+Block Name: Mining Step #2 Element Type: Displacement Discontinuity Block Colour: 3 DDPlane Thickness: 1
+
+DDPlane Thickness tulee asettaa louhintapaksuuden suuruiseksi.
+
+Tälle levymäiselle louhinnalle tulee antaa malmin ominaisuudet (materiaali nro 2) louhintavaiheessa 1 ja louhia se louhintavaiheessa 2. Se ilmaistaan antamalla
+
+Mining Step 1: 2 Mining Step 2: 0
+
+Nyt olemme valmiita ja voimme rakentaa lohkon painamalla painiketta.
+
+Rakenna nyt vaiheen 2 toinen osa samalla menettelyllä.
+
+![Figure from page 130](/images/page-130-img-1.png)
+
+#### Louhintavaiheen 3 rakentaminen
+
+Tämän louhinnan voi rakentaa samalla tavalla kuin vaiheen 2 louhinnan, paitsi että
+
+tälle levymäiselle louhinnalle tulee antaa malmin ominaisuudet (materiaali nro 2) sekä louhintavaiheessa 1 että 2 ja louhia se louhintavaiheessa 3.
+
+![Figure from page 131](/images/page-131-img-1.png)
+
+#### Tulosten saaminen
+
+Vaikka louhintageometria on nyt määritetty, on vielä määritettävä, missä haluamme saada jännitysennusteet. Oletuksena ne saadaan kaikilla louhimattomilla DD-tasoilla. Jos haluamme jännitykset myös riutan ulkopuolella tai louhintavyöhykkeen edellä, on näihin paikkoihin sijoitettava joko DD-tasoja tai ruudukkotasoja. Ruudukkotasot ovat paljon taloudellisempi vaihtoehto analyysiajan kannalta.
+
+Tässä tapauksessa valitsemme tulokset vain DD-tasoille. Haluamme pakottaa näiden tasojen diskretisoinnin sopivaan elementtikokoon Fixed Element Width -parametrilla. Käytä tähän komentoa CAD > Edit > Properties > Entity Properties. Toiminnon voi valita CAD-työkalupalkista seuraavasti (aktivoi CAD-työkalupalkki, jos se ei ole näkyvissä, komennolla Tools > CAD Toolbar):
+
+Valitse CAD-työkalupalkista CAD > Edit
+
+Näyttöön tulee muokkaustoimintojen alavalikko
+
+![Figure from page 87](/images/page-87-img-7.png)
+
+Valitse nyt
+
+CAD > Edit > Entity Properties
+
+Tämä avaa kohteiden muokkaustyökalupalkin
+
+![Figure from page 132](/images/page-132-img-1.png)
+
+Kun käynnistät tämän toiminnon, ohjelma kehottaa ensin muodostamaan luettelon muokattavista kohteista. Pidä vaihtonäppäintä (Shift) painettuna ja valitse kaikki louhintavaiheita esittävät DD-tasot.
+
+Kun olet valinnut kaikki louhinnat, voit valita
+
+#### CAD > Edit > Entity Properties
+
+uudelleen tai kaksoisnapsauttaa mitä tahansa kohdetta avataksesi Entity Properties -valintaikkunan.
+
+Jos jokin valintaikkunan kenttä näyttää arvon "Variable", se johtuu siitä, että valitsemillasi lohkoilla on eri ominaisuudet kyseisessä kentässä. Jos haluat jättää nämä ominaisuudet ennalleen (eli erilaisiksi kullekin lohkolle), jätä kentän arvoksi "Variable". Jos haluat muuttaa kentän arvon kaikille valituille lohkoille, anna haluamasi arvo.
+
+![Figure from page 132](/images/page-132-img-8.png)
+
+Tässä tapauksessa ainoa muutettava kenttä on
+
+Fixed Element Width:  20
+
+Aseta arvoksi 20 ja valitse OK.
+
+Tämä pakottaa Map3D:n jakamaan louhintavyöhykkeen diskretisoinnin aikana tasaisiksi elementeiksi, joiden leveys on 20 metriä. Parametrin voi asettaa myöhemmin pienemmäksi, jos halutaan hienompi diskretisointi.
+
+#### Geometrian tallentaminen
+
+Tässä esimerkissä oletetaan, että tähän mennessä määritetty geometria on tyydyttävä. Koska sekä lopullinen geometria että louhintajärjestys ovat nyt valmiit, malli kannattaa tallentaa. Valitse
+
+#### File > Save Model As
+
+Tallennetaan nimellä "TAB.INP"
+
+#### Juonen rakentaminen
+
+Lisähaasteena rakennetaan nyt juoni. Juonen rakentamiseen käytetään komentoa CAD > Build > FFLoop. Toiminnon voi valita CAD-työkalupalkista seuraavasti (aktivoi CAD-työkalupalkki, jos se ei ole näkyvissä, komennolla Tools > CAD Toolbar):
+
+Valitse CAD-työkalupalkista CAD > Build
+
+Näyttöön tulee rakennustoimintojen alavalikko
+
+Valitse nyt
+
+#### CAD > Build > FFLoop
+
+Koska haluamme tarttua apuviivojen kulmiin, tartuntatila on asetettava. Se tehdään komennolla CAD > Snap > Nearest Corner. Toiminnon voi valita Build Entity -työkalupalkista
+
+![Figure from page 133](/images/page-133-img-15.png)
+
+Aktivoi lähimmän kulman tartunta valitsemalla
+
+#### CAD > Snap > Nearest Corner
+
+(tämä on tehtävä vain, jos Nearest Corner Snap -painike ei ole jo korostettuna).
+
+Tässä voisi itse asiassa käyttää myös reunatartuntatilaa
+
+#### CAD > Snap > Nearest Edge
+
+koska apuviivojen kulmat tulisivat joka tapauksessa valituiksi (kunhan kulma on valintaruudun sisällä). Kulmatartunnan käyttö sallii kuitenkin epätarkemman valinnan, koska vain kulmat valitaan.
+
+Valitse kaikki neljä pistettä kuvan mukaisesti.
+
+![Figure from page 134](/images/page-134-img-1.png)
+
+Jos valitset pisteelle väärän paikan, kumoa valinta yksinkertaisesti kumoamispainikkeella
+
+#### CAD > Build > Undo Point ja yritä uudelleen.
+
+Valitse lopuksi ensimmäinen piste (eli piste 1) uudelleen.
+
+Kun ensimmäinen piste on valittu uudelleen, lohkon pohja on kokonaan muodostettu. Ohjelma näyttää viestin
+
+#### Loop complete: Start next loop.
+
+Lohkon rakentaminen viimeistellään muodostamalla jäljellä olevat neljä pistettä neljästä ensimmäisestä kulmasta lisäämällä niihin siirtymä. Tätä menettelyä varten valitse siirtotoiminto Build Entity -työkalupalkista
+
+#### CAD > Build > Extrude/Offset Remaining
+
+Ohjelma pyytää tätä siirtovektoria seuraavasti
+
+![Figure from page 135](/images/page-135-img-1.png)
+
+Anna siirtymä seuraavasti:
+
+X-offset > 0 Y-offset > 50 Z-offset > 200
+
+Pisteet 5, 6, 7 ja 8 muodostetaan pisteistä 1, 2, 3 ja 4 lisäämällä siirtymäarvot niiden koordinaatteihin.
+
+![Figure from page 79](/images/page-79-img-16.png)
+
+Kun lohkon rakentaminen on valmis, ohjelma kehottaa automaattisesti antamaan lohkon ominaisuudet ( CAD > Build > FFLoop)
+
+![Figure from page 136](/images/page-136-img-1.png)
+
+Anna seuraavat tiedot:
+
+Block Name: Dyke Element Type: Fictitious Force Block Colour: 9
+
+Fixed Element Width -asetuksen valinta tulee poistaa, jotta ominaisuus poistetaan käytöstä
+
+Tälle juonelle tulee antaa materiaali nro 3 louhintavaiheessa 1. Se ilmaistaan antamalla
+
+Mining Step 1: 3
+
+Nyt olemme valmiita ja voimme rakentaa lohkon painamalla
+
+painiketta.
+
+Juoni on ulotettava myös louhinnan alapuolelle. Se onnistuu kopioimalla lohko louhinnan alapuolelle. Valitse
+
+CAD > Edit CAD-työkalupalkista
+
+Tämä avaa muokkaustyökalupalkin
+
+![Figure from page 87](/images/page-87-img-7.png)
+
+Kohteiden kopiointia varten valitse
+
+CAD > Edit > Copy Entities
+
+Tämä avaa kohteiden kopiointityökalupalkin
+
+![Figure from page 137](/images/page-137-img-3.png)
+
+Kun käynnistät tämän toiminnon, ohjelma kehottaa ensin muodostamaan luettelon muokattavista kohteista. Napsauta juonta. Tämä avaa kopion siirtovektorin valintaikkunan
+
+![Figure from page 137](/images/page-137-img-5.png)
+
+Valitaan tämä sijainti graafisesti Pick-toiminnolla.
+
+![Figure from page 137](/images/page-137-img-7.png)
+
+Tämä määrittää siirtovektorin
+
+X - offset: 0
+
+Y - offset: -50
+
+Z - offset: -200
+
+Valitse nyt OK. Tämä kopioi juonen louhinnan alapuolelle.
+
+![Figure from page 138](/images/page-138-img-5.png)
+
+Mallin rakentaminen on nyt valmis.
+
+#### Isäntäkalliomassan materiaaliominaisuuksien määrittäminen
+
+Isäntämateriaalille on nyt määritettävä ominaisuudet. Ne annetaan materiaaliominaisuuksien toiminnolla
+
+#### CAD > Properties > Material Properties
+
+Tämän kohdan valinta avaa materiaaliominaisuuksien muokkaukseen liittyvän alavalikon. Huomaa, että materiaalinumero 1 on määritelmän mukaan isäntämateriaali. Muita materiaalinumeroita käytetään vaihtoehtoisten materiaalivyöhykkeiden, kuten malmin, siirrosmurskeen ja louhostäytteen, määrittämiseen. Ohjelma kehottaa ensin antamaan muokattavan materiaalin numeron. Määritetään ensin isäntämateriaalin ominaisuudet
+
+![Figure from page 139](/images/page-139-img-1.png)
+
+Anna seuraavat tiedot:
+
+Material Name: Granite Host Material #: 1 Young's (deformation) Modulus: 60000 MPa Poisson's Ratio: 0.25
+
+Viskoosimoduulit voi asettaa nollaksi, koska niitä käytetään vain viruman simulointiin epälineaarisessa analyysissä.
+
+Haluamme käyttää tässä Mohr-Coulomb-kriteeriä. Aseta sitä varten
+
+Material Type: Mohr-Coulomb UCS: 60 MPa
+
+Koheesioparametria ei käytetä tässä tapauksessa, joten sen voi asettaa nollaksi.
+
+Friction angle: 30°
+
+Dilataatiokulmaa ei käytetä tässä tapauksessa, joten sen voi asettaa nollaksi.
+
+Avaa jännitystilan valintaikkuna valitsemalla Stress State
+
+![Figure from page 119](/images/page-119-img-1.png)
+
+Tämän mallin kaukokentän jännitystila on seuraava
+
+sa constant:  30 MPa sb constant:  20 MPa sc constant:  20 MPa
+
+Asetamme jännityksen vaihtelun syvyyden mukaan nollaksi
+
+Dsa variation:  -0.027 MPa/m Dsb variation:  -0.013 MPa/m Dsc variation:  -0.013 MPa/m
+
+Lisäksi jännityssuuntaukset (suunta ja vajoama) tulee asettaa nollaksi, jolloin sa ja sb määräytyvät vaakasuuntaisiksi ja sc pystysuuntaiseksi.
+
+Datum-arvoksi voi asettaa 1000 metriä, jolloin jännityksen vaihtelu syvyyden mukaan määritetään kaavalla
+
+s + Ds ( _z_ - _Datum_ )
+
+Näin määriteltynä jännitys sa on 30 MPa syvyydellä z = 1000 m ja kasvaa nopeudella 0.027 MPa syvyysmetriä kohti.
+
+#### Malmin materiaaliominaisuuksien määrittäminen
+
+Malmille on nyt määritettävä ominaisuudet. Ne annetaan materiaaliominaisuuksien toiminnolla
+
+#### CAD > Properties > Material Properties
+
+Tämän kohdan valinta avaa materiaaliominaisuuksien muokkaukseen liittyvän alavalikon. Huomaa, että materiaalinumero 1 on määritelmän mukaan isäntämateriaali. Muita materiaalinumeroita käytetään vaihtoehtoisten materiaalivyöhykkeiden, kuten malmin, siirrosmurskeen ja louhostäytteen, määrittämiseen. Ohjelma kehottaa ensin antamaan muokattavan materiaalin numeron. Määritetään ensin isäntämateriaalin ominaisuudet
+
+Aseta Material # arvoon 2.
+
+![Figure from page 141](/images/page-141-img-4.png)
+
+Kaikki parametrit voi asettaa haluamallaan tavalla. Käyttäjän tulee olla tässä tapauksessa erityisen huolellinen, koska tämä materiaali sijoitetaan DD-tasoihin. Nämä kohteet voivat käyttäytyä epälineaarisesti myötäämällä puristuksessa ja leikkauksessa (katso kohta Mohr-Coulomb in DD Planes).
+
+Avaa jännitystilan valintaikkuna valitsemalla Stress State
+
+![Figure from page 119](/images/page-119-img-1.png)
+
+Haluamme, että malmin alkujännitys on sama kuin isäntäkivessä, joten valitse Copy from material 1.
+
+#### Juonen materiaaliominaisuuksien määrittäminen
+
+Juonelle on nyt määritettävä ominaisuudet. Ne annetaan materiaaliominaisuuksien toiminnolla
+
+#### CAD > Properties > Material Properties
+
+Tämän kohdan valinta avaa materiaaliominaisuuksien muokkaukseen liittyvän alavalikon. Huomaa, että materiaalinumero 1 on määritelmän mukaan isäntämateriaali. Muita materiaalinumeroita käytetään vaihtoehtoisten materiaalivyöhykkeiden, kuten malmin, siirrosmurskeen ja louhostäytteen, määrittämiseen. Ohjelma kehottaa ensin antamaan muokattavan materiaalin numeron. Määritetään ensin isäntämateriaalin ominaisuudet
+
+Aseta Material # arvoon 3.
+
+Kaikki parametrit voi asettaa haluamallaan tavalla. Jos käytössä on Map3D Non-Linear, käyttäjän tulee olla tässä tapauksessa erityisen huolellinen, koska tämä kohde voi käyttäytyä epälineaarisesti myötäämällä puristuksessa ja leikkauksessa (katso kohta Mohr-Coulomb in 3D FF Blocks).
+
+Muista avata jännitystilan valintaikkuna valitsemalla Stress State ja asettaa juonen jännitystila samaksi kuin isäntäkivessä (Copy from material 1).
+
+#### Ohjausparametrien määrittäminen
+
+Mallin diskretisoinnin ja ratkaisun ohjaamiseksi on nyt määritettävä parametrit. Ne annetaan ohjausparametrien toiminnolla
+
+#### CAD > Properties > Control Parameters
+
+Tämän kohdan valinta avaa ohjausparametreihin liittyvän valintaikkunan
+
+![Figure from page 143](/images/page-143-img-5.png)
+
+Anna seuraavat tiedot:
+
+Job Title: Tabular Mining
+
+Kaikki parametrit voi jättää oletusarvoihinsa paitsi jännitystoleranssin, elementin pituuden ja ruudukkovälin.
+
+Stress Tolerance: 0.03 MPa
+
+tulee asettaa noin 0,1 %:iin kaukokentän jännitystilasta. Näin varmistetaan, että ratkaisun aikana pintajännitykset lasketaan 0.03 MPa:n numeerisella tarkkuudella.
+
+Element Length: 20
+
+tulee asettaa kaksinkertaiseksi juonen paksuuteen nähden (juoni on 10 metriä paksu), koska se on mallin kapein kohde. Tällä parametrilla säädetään pienintä reunaelementin kokoa paikoissa, joissa on kapeita siimoja tai pilareita. Näin varmistetaan, että muodostettava ongelma on hyvin ehdollistettu ja helposti ratkaistavissa.
+
+Grid Spacing -parametria ei käytetä, koska emme ole määrittäneet kenttäpisteruudukoita.
+
+Diskretisointi- ja ryhmittelyparametreille ehdotetut arvot ovat seuraavat:
+
+_DON_ =0.5, _DOL_ = _DOC_ =1, _DOE_ = _DOG_ =2 10-20 %:n virheelle _DON_ =0.5, _DOL_ = _DOC_ =2, _DOE_ = _DOG_ =4 5-10 %:n virheelle _DON_ =1.0, _DOL_ =DOC=4, _DOE_ = _DOG_ =8 virheelle &lt; 5 %
+
+Karkeita analyysituloksia suositellaan kaikkiin ongelmiin paitsi niihin, joissa tarvitaan suurempaa tarkkuutta. Tällä asetuksella jännitysennusteissa voi odottaa 10-20 %:n numeerisia virheitä. Yksityiskohtaisten analyysitulosten asetukset antavat 5-10 %:n numeerisen virheen. Tarkkojen tulosten asetukset antavat alle 5 %:n numeerisen virheen. Käyttäjä voi määrittää näille parametreille suurempia tarkkuusasetuksia, mutta se kasvattaa ongelman kokoa ja siten pidentää ajoaikoja.
+
+#### Map3D-analyysin ajaminen
+
+Tässä vaiheessa mallin rakentaminen on valmis ja voimme aloittaa analyysin. Jos käytät Map3D Fault-Slip -ohjelmaa, saat tähän ongelmaan kimmoisen ratkaisun. Jos käytät Map3D Non-Linear -ohjelmaa, suoritetaan täydellinen epälineaarinen analyysi.
+
+Analyysi suoritetaan päävalikosta.
+
+![Figure from page 144](/images/page-144-img-5.png)
+
+Voit ajaa koko analyysin valitsemalla
+
+#### BEM Analysis
+
+mutta teemme sen tässä vaiheittain. Valitse ensin
+
+#### Discretization
+
+Jos olet muuttanut mallia millään tavalla edellisen tallennuksen jälkeen, ohjelma kehottaa tallentamaan nämä muutokset.
+
+Kun Intersections- ja Discretization-analyysit on suoritettu, valitse
+
+#### Analysis > Graphics
+
+Graafisessa tilassa valitse diskretisoitu näkymä
+
+#### View > Render > Discretize
+
+Tämän avulla näet, kuinka lohkojen pinnat on diskretisoitu reunaelementeiksi. Yksittäisten elementtien näkemiseksi ääriviivat on pitänyt asettaa päälle
+
+#### View > Render > Block Outlines
+
+Ruudukon diskretisoinnin näkemiseksi on valittava
+
+#### Plot > Grid Selection > Grid #1
+
+Jos kaikki on kunnossa, voit jatkaa BEM-analyysiin (matriisin muodostus ja ratkaisu) valitsemalla
+
+#### Analysis
+
+päävalikosta ja sen jälkeen
+
+#### BEM Analysis
+
+Kun analyysi on valmis, valitse
+
+#### Analysis > Graphics
+
+Graafisessa tilassa voit piirtää tasa-arvokäyrät mille tahansa halutulle parametrille. Esimerkiksi levymäisen louhinnan normaalisiirtymän (sulkeuman) esittämiseksi valitse
+
+#### Plot > Surface Components > Dn Normal Displacement (Closure)
+
+Tämä muodostaa tasa-arvokäyräkuvan DD-tasoille.
+
+#### Pääkulkuyhteyden rakentaminen
+
+Tämä rakennetaan piirtämällä pohjapiirros DDLoopilla ja pursottamalla se sitten 3D-lohkoksi.
+
+Tätä varten on palattava Map3D-analyysin CAD-vaiheeseen valitsemalla
+
+#### Analysis > Go to CAD
+
+analyysin valintaikkunasta. Valitse sitten
+
+#### Analysis > Graphics
+
+Aloita valitsemalla DDLoop-rakennusvalikkotoiminto
+
+#### CAD > Build > DD Loop
+
+Aseta tartuntatilaksi lähin reuna (tai lähin kulma)
+
+#### CAD > Snap > Nearest Edge
+
+tämä on tehtävä vain, jos reunatartuntapainike ei ole jo korostettuna
+
+).
+
+Näet, että DDLoop-rakennustoiminto kehottaa tilarivillä syöttämään lohkon ensimmäisen kulman
+
+Input: Select Point 1
+
+Valitse kaksi ensimmäistä pistettä kuvan mukaisesti.
+
+![Figure from page 146](/images/page-146-img-1.png)
+
+Pisteet 3 ja 4 muodostetaan siirtämällä niitä pisteiden 1 ja 2 määrittämältä viivalta. Valitse sitä varten
+
+#### CAD > Build > Offset Remaining
+
+jommastakummasta rakennustyökalupalkista.
+
+Ohjelma pyytää antamaan siirtovektorin.
+
+![Figure from page 146](/images/page-146-img-7.png)
+
+Anna siirtymä seuraavasti
+
+X - offset: 0
+
+Y - offset: 2
+
+#### Z - offset: 0
+
+Tämä muodostaa pisteet 3 ja 4 ja viimeistelee DDLoopin rakentamisen.
+
+Ohjelma kehottaa automaattisesti antamaan lohkon ominaisuudet
+
+![Figure from page 147](/images/page-147-img-5.png)
+
+Anna seuraavat tiedot:
+
+#### Block Name: Main Access
+
+#### Element Type: Fictitious Force
+
+Tällöin ohjelma kehottaa antamaan siirtovektorin, jota käytetään lohkon pursottamiseen.
+
+![Figure from page 147](/images/page-147-img-10.png)
+
+![Figure from page 148](/images/page-148-img-2.png)
+
+Anna siirtymä seuraavasti:
+
+X - offset: 0 Y - offset: 0 Z - offset: -2
+
+Block Colour: 1 Fixed Element Width:   (jätä valitsematta)
+
+Tämä kulkuyhteys tulee louhia louhintavaiheessa 1. Se ilmaistaan antamalla
+
+Mining Step 1: 0
+
+Nyt olemme valmiita ja voimme rakentaa lohkon.
+
+#### Rännin rakentaminen
+
+Rakenna nyt ränni samalla menettelyllä kuin edellä.
+
+Valitse kaksi ensimmäistä pistettä kuvan mukaisesti.
+
+![Figure from page 149](/images/page-149-img-1.png)
+
+Pisteet 3 ja 4 muodostetaan siirtämällä niitä pisteiden 1 ja 2 määrittämältä viivalta. Valitse sitä varten
+
+CAD > Build > Offset Remaining
+
+jommastakummasta rakennustyökalupalkista.
+
+Ohjelma pyytää antamaan siirtovektorin.
+
+![Figure from page 149](/images/page-149-img-7.png)
+
+Anna siirtymä seuraavasti:
+
+- X - offset: 1
+
+- Y - offset: 0
+
+- Z - offset: 0
+
+Tämä muodostaa pisteet 3 ja 4 ja viimeistelee DDLoopin rakentamisen.
+
+Ohjelma kehottaa automaattisesti antamaan lohkon ominaisuudet
+
+![Figure from page 147](/images/page-147-img-5.png)
+
+#### Anna seuraavat tiedot:
+
+#### Block Name: Gully
+
+#### Element Type: Fictitious Force
+
+Tällöin ohjelma kehottaa antamaan siirtovektorin, jota käytetään lohkon pursottamiseen.
+
+![Figure from page 150](/images/page-150-img-12.png)
+
+![Figure from page 148](/images/page-148-img-2.png)
+
+Anna siirtymä seuraavasti:
+
+X - offset: 0 Y - offset: 0 Z - offset: -1
+
+Block Colour: 1 Fixed Element Width:   (jätä valitsematta)
+
+Tämä ränni tulee louhia louhintavaiheessa 1. Se ilmaistaan antamalla
+
+Mining Step 1: 0
+
+Nyt olemme valmiita ja voimme rakentaa lohkon.
+
+#### Keskustelu
+
+Ennen analyysin jatkamista on muutettava ohjausparametria Element Length ( _AL_ ), jotta nämä mallin uudet lisäykset otetaan oikein huomioon
+
+#### CAD > Properties > Control Parameters
+
+AL tulee asettaa kaksinkertaiseksi rännin paksuuteen nähden (ränni on 1 metrin paksuinen), koska se on mallin kapein kohde.
+
+Kun malli diskretisoidaan nyt
+
+#### Analysis > Discretization
+
+tarkka katsominen osoittaa, että rännin ja pääkulkuyhteyden viereisten alueiden diskretisointiin käytetään suurta määrää reunaelementtejä. Nämä kohteet ovat selvästi kalliita analyysiajan kannalta. Jos nämä kohteet eivät ole merkittäviä vaikuttavia tekijöitä, analyysityötä voi vähentää huomattavasti poistamalla ne analyysistä. Tämä onnistuu asettamalla kohteet passiivisiksi.
+
+Valitse sitä varten
+
+#### Analysis > Go to CAD
+
+analyysin valintaikkunasta. Valitse sitten
+
+Analysis > Graphics
+
+Valitse nyt
+
+CAD-työkalupalkista
+
+Tämä avaa muokkaustyökalupalkin
+
+![Figure from page 87](/images/page-87-img-7.png)
+
+Kohteiden muokkausta varten valitse
+
+CAD > Edit > Entity Properties
+
+Tämä avaa kohteiden muokkaustyökalupalkin
+
+![Figure from page 152](/images/page-152-img-12.png)
+
+Kun käynnistät tämän toiminnon, ohjelma kehottaa ensin muodostamaan luettelon muokattavista kohteista. Pidä Shift-näppäintä painettuna ja valitse Gully ja Main Access. Älä valitse levymäistä louhintaa tai juonta.
+
+Kun olet valinnut nämä kohteet, voit valita
+
+CAD > Edit > Entity Properties
+
+uudelleen tai kaksoisnapsauttaa kohdetta Gully tai Main Access avataksesi Entity Properties -valintaikkunan.
+
+Jos jokin valintaikkunan kenttä näyttää arvon "Variable", se johtuu siitä, että valitsemillasi lohkoilla on eri ominaisuudet kyseisessä kentässä. Jos haluat jättää nämä ominaisuudet ennalleen (eli erilaisiksi kullekin lohkolle), jätä kentän arvoksi "Variable". Jos haluat muuttaa kentän arvon kaikille valituille lohkoille, anna haluamasi arvo.
+
+![Figure from page 147](/images/page-147-img-5.png)
+
+Tässä tapauksessa ainoa muutettava kenttä on parametri Element Type. Aseta sen arvoksi Inactive Fictitious Force
+
+Element Type: Inactive Fictitious Force
+
+ja valitse sitten OK.
+
+Voit nyt aloittaa BEM-analyysin uudelleen valitsemalla
+
+BEM Analysis
+
+![Figure from page 144](/images/page-144-img-5.png)

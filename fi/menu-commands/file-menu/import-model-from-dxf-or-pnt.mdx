@@ -1,0 +1,57 @@
+---
+title: "Import model from DXF or PNT"
+---
+
+Lataa mallin DXF- (AutoCAD-DXF) tai PNT- (pistetiedostomuoto) tiedostosta.
+
+Latauksen jälkeen käyttäjä voi suorittaa minkä tahansa halutun Map3D-analyysivaiheen.
+
+Louhintalohkojen lisäämiseen tai muokkaamiseen ja Map3D-analyysin määrittämiseen käytetään komentoa
+
+#### Analysis > Go to CAD.
+
+Mallia ladattaessa Map3D tarkistaa mallinnusparametrien perusjohdonmukaisuuden (esim. jos materiaalia käytetään, sen ominaisuudet on määritettävä materiaaliluettelossa).
+
+Ohjelma pyytää määrittämään mallitiedoston nimen, sijainnin ja tiedostomuodon. Malleja voi ladata useista tiedostotyypeistä:
+
+- AutoCAD-DXF-muoto on suosittu piirustusten vaihtotiedostomuoto, jonka tiedostopääte on ".DXF". Tämä muoto soveltuu mallitietojen vaihtoon muiden CAD-ohjelmien kanssa.
+
+- Pistetiedostomuoto on yleinen ASCII-datatiedosto, jonka tiedostopääte on ".PNT". Tämä muoto soveltuu mallin raakatietojen vaihtoon muiden CAD-ohjelmien kanssa.
+
+Ladattavat mallin geometria- ja materiaalitiedot voivat joko korvata olemassa olevat mallitiedot tai yhdistyä niihin. Korvaus- ja yhdistämisasetukset:
+
+Huomaa, että geometriatiedot tuodaan Fictitious Force - FF -tyyppisinä elementteinä (joita käytetään kolmiulotteisille kohteille, kuten louhoksille, vaihtoehtoisille materiaalivyöhykkeille ja louhostäytetyille louhoksille). Jos haluat käyttää niitä Displacement Discontinuity - DD -tyyppisinä elementteinä (joita käytetään levymäisten louhosten, murtumien ja siirrostasojen mallintamiseen), sinun on muokattava niitä komennolla CAD > Edit > Entity Properties ja vaihdettava elementin tyyppi.
+
+- File > Open > Merge Geometries
+
+- · File > Open > Merge Materials
+
+näkyy tiedoston avaamisen valintaikkunan alaosassa.
+
+#### Useiden tiedostojen yhdistäminen yhdeksi malliksi
+
+Voit valita useita tiedostoja samanaikaisesti pitämällä Windowsin vakiomukaisia "shift"- tai "ctrl"-näppäimiä painettuna.
+
+Nämä tiedostot yhdistetään yhdeksi malliksi/tietokannaksi.
+
+Näin voit säilyttää mallin eri osat erillisissä tiedostoissa ja yhdistää ne helposti yhdeksi malliksi/tietokannaksi.
+
+Toinen tapa yhdistää useita tiedostoja on valita asetus "Merge Geometries" ennen kuin valitset olemassa olevaan malliin/tietokantaan lisättävän tiedoston. Tämä on hyödyllistä, jos malli on jo auki ja haluat lisätä siihen mallitietoja.
+
+#### Huomautuksia:
+
+Nopeaa käyttöä varten myöhemmissä istunnoissa jokaisen avatun tiedoston nimi tallennetaan kohtaan
+
+#### File > Recent Files
+
+ja työhakemisto tallennetaan kohtaan
+
+File > Open > Recent Directories.
+
+Analyysitulosten lataamiseen käytetään komentoa
+
+File > Open Analysis Results.
+
+Virtakatkoksen tai käyttöjärjestelmän kaatumisen keskeyttämän analyysin uudelleenkäynnistämiseen käytetään komentoa
+
+File > Restart an Analysis.

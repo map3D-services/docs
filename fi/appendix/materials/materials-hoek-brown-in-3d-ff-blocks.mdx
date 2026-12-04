@@ -1,0 +1,87 @@
+---
+title: "Materiaalit > Hoek-Brown in 3D FF Blocks"
+---
+
+Hoek-Brown-materiaalia voidaan käyttää murtokriteerinä vain elastisissa analyyseissä Map3D Fault-Slip -ohjelmassa.
+
+![Figure from page 547](/images/page-547-img-3.png)
+
+Material Name - määrittää materiaalille kuvaavan nimen.
+
+Material # - määrittää materiaalin numeron.
+
+- Materiaali #1 on varattu isäntämateriaalille.
+
+- Muita materiaalinumeroita käytetään vaihtoehtoisten materiaalivyöhykkeiden, kuten malmin, siirrosmurskeen, louhostäytteen jne., määrittämiseen.
+
+Material Type - määrittää materiaalityypin (Mohr-Coulomb, Hoek-Brown, Drucker-Prager, Fault-Gouge, Hyperbolic-Backfill, Quadratic-Backfill, Equilibrated-Gouge, Yielding-Pillar tai none).
+
+- Hoek-Brown - määrittää murtoverhokäyrän kaarevana viivana.
+
+- 3D FF -lohkoissa Hoek-Brown-kriteeri määrittää lujuuden pääjännitysten avulla seuraavasti:
+
+**Hoek-Brown 3D FF -lohkoissa**
+
+![Figure from page 548](/images/page-548-img-2.png)
+
+- Tension cutoff ja sc annetaan jännityksen yksiköissä (MPa tai psi).
+
+- Käytetään vain huippuarvoja.
+
+Young's Modulus ja Poisson's Ratio - määritä kimmomoduuli (kalliomassan mittakaavan muodonmuutosmoduuli) jännityksen yksiköissä (MPa tai psi).
+
+- Käytetään vain huippuarvoja.
+
+Standard Deviation - määritä keskihajonta jännityksen yksiköissä (MPa tai psi).
+
+- Tämä parametri kuvaa lujuusparametreihin liittyvää epävarmuutta.
+
+- Tätä parametria käytetään vain leikkausmurtuman todennäköisyyden piirtämiseen: Plot > Strength Factors > Rockmass Probability N-distribution.
+
+Viscous Modulus ( _Gn_ ja _Gs_ ) - Näitä parametreja ei käytetä Hoek-Brown-materiaalille.
+
+Expansion Coefficient ja Conductivity ovat käytössä vain Map3D Thermal-Fluid Flow -ohjelmassa. Map3D Thermal-Fluid Flow -ohjelmalla voidaan ratkaista samanaikaisesti jännitysanalyysiin kytketty stationaarinen lämmön- ja nesteenvirtaus.
+
+Elastic only - kun tämä on valittuna, materiaali käyttäytyy vain kimmoisesti, eli lujuusparametreja ei käytetä.
+
+- Tällä voidaan määrittää vyöhykkeitä, joilla on erilaiset kimmo-ominaisuudet ja/tai alkujännitystilat. Näitä voivat olla esimerkiksi jäykät juonet, pehmeät malmivyöhykkeet, louhostäyte tai tukielementit.
+
+Elasto-Plastic - kun tämä on valittuna, materiaali käyttäytyy kimmo-viskoplastisesti, eli lujuusparametreja käytetään virtaussääntönä.
+
+- Tällä voidaan määrittää vyöhykkeitä, joilla on sekä erilaiset kimmo-ominaisuudet että lujuusparametrit.
+
+- Huomaa, että Map3D Fault-Slip -ohjelmassa vain DD-elementit (eli siirrosmurske) saavat käyttäytyä epälineaarisesti.
+
+- Map3D Non-Linear -ohjelmassa myös 3D-kalliomassa voi myötää plastisesti.
+
+- Hoek-Brown-materiaalien myötäämistä ei tueta tällä hetkellä.
+
+Inactive - kun tämä on valittuna, materiaalia ei käytetä jännitysanalyysissä, eikä se siten vaikuta ennustettuihin jännityksiin, venymiin tai siirtymiin.
+
+- Tällä voidaan määrittää vyöhykkeitä, joilla on erilaiset lujuusparametrit lujuuskertoimien tasa-arvokäyrien muodostamista varten.
+
+User Defined - mahdollistaa käyttäjän määrittämien parametrien antamisen tasa-arvokäyrien piirtämistä varten.
+
+- Kullekin materiaalinumerolle määritetään eri parametrit.
+
+      - Plot > Stress > User
+
+   - Näitä parametreja käytetään yhdessä kohdan
+
+- Tällä voidaan määrittää vyöhykkeitä, joilla on erilaiset lujuusparametrit lujuuskertoimien tasa-arvokäyrien muodostamista varten.
+
+Dump to File - mahdollistaa kaikkien materiaaliominaisuustietojen tallentamisen tiedostoon, jota voi tarkastella Notepadissa tai Excelissä.
+
+Copy from material - mahdollistaa materiaaliominaisuuksien kopioinnin materiaalinumerosta toiseen. Kaikki ominaisuudet, myös jännitystila, kopioidaan.
+
+Stress State - määrittää materiaalin alkuperäisen (kaukokentän) jännitystilan.
+
+- Useimmat materiaalit lisätään lohkoihin, joilla on sama (kaukokentän) jännitystila.
+
+- Tukipuun kaltaiset materiaalit ja louhostäyte sijoitetaan lähes nollan alkujännityksiin.
+
+Liittyvät aiheet:
+
+Mohr_Coulomb in 3D FF blocks
+
+Drucker-Prager in 3D FF blocks

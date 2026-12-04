@@ -1,0 +1,53 @@
+---
+title: "Analyysi > Options > Batch"
+---
+
+Määritä analyysien eräajojono.
+
+Jos käyttäjällä on useita ajettavia malleja, ne voi määrittää tähän eräajojonoon. Valitsemalla
+
+Analysis > Options > Batch > Execute Batch Queue
+
+kaikki valitut mallit ajetaan ilman, että käyttäjältä pyydetään interaktiivisia vastauksia.
+
+Kun valitset eräajotiedoston suoritettavaksi, sinua pyydetään hakemaan mallitiedoston nimi, sijainti ja tiedostomuoto. Jos haku onnistuu, malli valitaan.
+
+Batch File Setup -valintaikkunan toisessa sarakkeessa voit tarvittaessa määrittää analyysin asetuksia. Nämä asetukset ohittavat kaikki Analysis > Options -valintaikkunassa määritetyt asetukset.
+
+#### Console Mode:
+
+Map3D voidaan käynnistää Windowsin komentokehotteesta tai halutessasi *.bat-tiedostosta. Komentoriviasetuksia voi käyttää tekstitiedostokomentosarjassa tai antaa komentokehotteesta. Menettely on yksinkertaisesti luoda *.bat-tiedosto seuraavasti:
+
+**Map3D filename.inp -option1 - option2 ...** (missä "filename.inp" on analysoitavan mallitiedoston nimi).
+
+Asetukset ovat seuraavat:
+
+- **-analysis** (käskee Map3D:tä ajamaan analyysin - sinun on annettava myös "filename.inp").
+
+- **-console** (näyttää vain "Analysis Dialog" -ikkunan Map3D:n ollessa käynnissä).
+
+   - (ei näytä mitään Map3D:n ollessa käynnissä ja pysähtyy analyysin päätyttyä).
+
+- **-stop** (pysäyttää Map3D:n analyysin päätyttyä).
+
+Voit avata myös tulostiedostoja seuraavasti:
+
+**Map3D filename.001** (missä "filename.001" on näytettävän tulostiedoston nimi).
+
+Jos haluat esimerkiksi ajaa Map3D-analyysin siten, että näkyvissä on vain loki-ikkuna, käynnistä se seuraavasti:
+
+#### Map3D filename.inp -console -analysis
+
+Jos haluat esimerkiksi ajaa Map3D-analyysin ilman loki-ikkunaa, käynnistä se seuraavasti:
+
+#### Map3D filename.inp -silent -analysis
+
+#### Notes:
+
+Eräajon mallitiedostojen nimet tallennetaan ja palautetaan aina, kun Map3D käynnistetään.
+
+Mallitiedostoja, joita ei ole valittu, ei ajeta eräajossa.
+
+Eräajojonon voi keskeyttää milloin tahansa keskeyttämällä nykyisen analyysin
+
+Analysis > Abort

@@ -1,0 +1,207 @@
+---
+title: "Excel Plot (Grids)"
+---
+
+Piirtää määritetyt ruudukon komponentit Excelissä.
+
+Ruudukon tuloksista on muodostettava tasa-arvokäyrät, jotta ne voi valita Excel-piirtoon (esim. Plot > Stress > s1 Major Principal Stress).
+
+Ensimmäistä parametria käytetään x-akselina (eli abskissana). Muut parametrit määrittävät y-akselit (eli sarjat tai ordinaatat). Useita y-akselin parametreja voi määrittää.
+
+Excel-piirtoja voi luoda kahta tyyppiä:
+
+- valitut tasa-arvokäyrien pisteet.
+
+- pisteiden sarja murtoviivan pituudelta.
+
+Jos piirrät arvot "s3 s1", "si ti" tai "su tu", Map3D antaa tiedot parhaiten sopivasta suorasta (lineaarisen regression avulla), mukaan lukien:
+
+- Intercept
+
+- Slope
+
+- friction angle
+
+- standard deviation
+
+- coefficient of variation
+
+![Figure from page 335](/images/page-335-img-1.png)
+
+Fully populated   Määrittää, että kaikki puuttuvat tasa-arvokäyrän pisteet muodostetaan interpoloimalla.
+
+- Tämä asetus koskee vain valittujen tasa-arvokäyrän pisteiden piirtoa (Points, Window ja suljettu Polyline).
+
+- Tämä asetus ei koske piirtoa avoimelle murtoviivalle.
+
+- Map3D laskee tulokset harvalle ruudukolle analyysiajan säästämiseksi.
+
+- Voit tarkastella todellisten tasa-arvokäyrän pisteiden sijaintia ottamalla käyttöön trajektorien näytön (Plot > Options > Trajectories).
+
+- Kun asetus ei ole valittu, piirtoon sisällytetään vain todelliset tasa-arvokäyrän pisteet.
+
+- Kun asetus on valittu, piirtoon sisällytetään kaikki puuttuvat tasa-arvokäyrän pisteet.
+
+Line interpolation width   Määrittää halutun välin, jolla tasa-arvokäyrän pisteet muodostetaan interpoloimalla.
+
+- Tämä asetus koskee vain piirtoa avoimelle murtoviivalle.
+
+- Tämä asetus ei koske valittujen tasa-arvokäyrän pisteiden piirtoa.
+
+- Jos Line interpolation width on nolla, vain avoimen murtoviivan päätepisteet piirretään.
+
+- Muussa tapauksessa pisteet muodostetaan murtoviivan varrelle interpoloimalla määritetyllä Line interpolation width -arvolla.
+
+Step # only   Määrittää, että vain vaiheen # tulokset tallennetaan (# on tällä hetkellä näytettävä ladattu louhintavaihe).
+
+Steps 1-5   Määrittää, että kaikkien vaiheiden tulokset tallennetaan.
+
+   - Huomaa, että suurilla aineistoilla tämä voi kestää huomattavan kauan, joten odota kärsivällisesti, kunnes Map3D on käynyt kaikki vaiheet läpi.
+
+- 1st/Last   Määrittää, että kaikkien ensimmäisen ja viimeisen vaiheen väliin jäävien vaiheiden sekä näiden kahden vaiheen tulokset tallennetaan.
+
+   - Huomaa, että suurilla aineistoilla tämä voi kestää huomattavan kauan, joten odota kärsivällisesti, kunnes Map3D on käynyt kaikki vaiheet läpi.
+
+Use Commas   Määrittää, että Exceliin tallennettavissa tuloksissa käytetään desimaalipisteen sijaan desimaalipilkkua.
+
+Use Rows   Kun tallennetaan useita louhintavaiheita (ks. Steps 1-5 yllä), tulokset esitetään kertyvillä riveillä.
+
+Use Columns   Kun tallennetaan useita louhintavaiheita (ks. Steps 1-5 yllä), tulokset esitetään kertyvissä sarakkeissa.
+
+- Huomaa, että kannattaa ehkä valita All Points, jotta vastaavien rivien väliltä ei puutu pisteitä.
+
+All Points   Määrittää, että kaikki pisteet tallennetaan Exceliin, myös louhintojen sisällä olevat pisteet.
+
+Restart Excel   Jos Map3D:n yhteys Exceliin katkeaa, yhteys on muodostettava uudelleen valitsemalla Restart Excel.
+
+Points   aktivoi yksittäisten pisteiden graafisen valinnan.
+
+- Valintapistettä lähin piste piirretään.
+
+- Voit tarkastella todellisten tasa-arvokäyrän pisteiden sijaintia ottamalla käyttöön trajektorien näytön (Plot > Options > Trajectories). Tasa-arvokäyrän pisteet sijaitsevat trajektorien piirtokohdissa.
+
+Window   aktivoi suorakulmaisen valintaikkunan.
+
+- Sinua pyydetään valitsemaan ikkunan kaksi kulmaa napsauttamalla kumpaakin kerran hiirellä.
+
+- Piirtoon sisällytetään vain ikkunan sisään jäävät ruudukkopisteet.
+
+- Voit tarkastella todellisten tasa-arvokäyrän pisteiden sijaintia ottamalla käyttöön trajektorien näytön (Plot > Options > Trajectories). Tasa-arvokäyrän pisteet sijaitsevat trajektorien piirtokohdissa.
+
+Pline (open)   aktivoi graafisen valintamonikulmion.
+
+- Voit valita kaksi pistettä yhden viivasegmentin määrittämiseksi.
+
+- Jos pidät Shift-näppäintä painettuna, voit valita useita viivasegmenttejä.
+
+- Voit määrittää halutun välin, jolla tasa-arvokäyrän pisteet muodostetaan interpoloimalla, Line interpolation width -parametrilla.
+
+- Murtoviivan sijainnin valintaa voi helpottaa asettamalla säännöllisen ruudukon tasa-arvokäyrien päälle (Plot > Options > Grid Lines).
+
+- Jos Line interpolation width on nolla, vain avoimen murtoviivan päätepisteet piirretään.
+
+- Jos määrität avoimen murtoviivan, piirretään pisteiden sarja murtoviivan pituudelta.
+
+- Jos määrität suljetun monikulmion, piirretään monikulmion sisään jäävät tasa-arvokäyrän pisteet.
+
+Pline (closed)   aktivoi graafisen valintamonikulmion.
+
+- Sinun on pidettävä Shift-näppäintä painettuna, jotta useita viivasegmenttejä voi valita.
+
+- Suljettu monikulmio määritetään sulkemalla murtoviiva valitsemalla aloituspiste.
+
+- Jos määrität suljetun monikulmion, piirretään monikulmion sisään jäävät tasa-arvokäyrän pisteet.
+
+- Jos määrität avoimen murtoviivan, piirretään pisteiden sarja murtoviivan pituudelta.
+
+- Voit tarkastella todellisten tasa-arvokäyrän pisteiden sijaintia ottamalla käyttöön trajektorien näytön (Plot > Options > Trajectories). Tasa-arvokäyrän pisteet sijaitsevat trajektorien piirtokohdissa.
+
+Ploop (closed)   tämä on sama kuin Pline (closed), mutta murtoviiva suljetaan automaattisesti suljetuksi silmukaksi.
+
+- Sinun on pidettävä Shift-näppäintä painettuna, jotta useita viivasegmenttejä voi valita.
+
+#### Excel Chart Control:
+
+New chart - luo uuden Excel-kaavion.
+
+Extend existing chart - lisää tietoja olemassa olevaan Excel-kaavioon. Kaikkien piirtoparametrien on oltava samat kuin aiemmin käytetyt.
+
+Change series - muuttaa olemassa olevan Excel-kaavion sarjaa tai lisää siihen uusia sarjoja. Vain ensimmäisen piirtoparametrin on oltava sama. Muut piirtoparametrit voi määrittää vapaasti.
+
+#### Stresses:
+
+s1 ts1 ps1 suurin pääjännitys s1, sen suunta ja vajoama.
+
+s2 ts2 ps2 keskimmäinen pääjännitys s2, sen suunta ja vajoama. s3 ts3 ps3 pienin pääjännitys s3, sen suunta ja vajoama. sxx syy szz sxy syz sxz karteesiset jännityskomponentit. tmax suurin leikkausjännitys tmax = ½ ( s1 - s3 ) toct oktaedrinen leikkausjännitys toct = ¹/3 [( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²]<sup>½</sup> smean keskijännitys smean = ¹/3 ( s1 + s2 + s3 ) ti tti pti suurin leikkausjännitys ruudukkotasossa, sen suunta ja vajoama. si tsi psi normaalijännitys ruudukkotasossa, sen suunta ja vajoama. s1i ts1i ps1i suurin ruudukkotason suuntainen jännitys, sen suunta ja vajoama. s3i ts3i ps3i pienin ruudukkotason suuntainen jännitys, sen suunta ja vajoama. tu ttu ptu suurin leikkausjännitys ubiikkitasossa, sen suunta ja vajoama. su tsu psu ubiikkitasoa vastaan kohtisuora jännitys, sen suunta ja vajoama. s1u ts1u ps1u suurin ubiikkitason suuntainen jännitys, sen suunta ja vajoama. s3u ts3u ps3u pienin ubiikkitason suuntainen jännitys, sen suunta ja vajoama. Ubiikkitason suunta määritetään komennolla
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+Effective/Total efektiiviset jännityskomponentit tai kokonaisjännityskomponentit. Näitä asetuksia käytetään vain Map3D Thermal-Fluid Flow -ohjelmassa, koska se mahdollistaa tasapainotilan huokospaineen jakauman laskennan. Induced/Absolute indusoidut jännityskomponentit tai absoluuttiset jännityskomponentit (eli jännitys ilman louhintaa edeltävää jännitysosuutta).
+
+#### Strains:
+
+e1 te1 pe1 suurin päävenymä e1, sen suunta ja vajoama. e2 te2 pe2 keskimmäinen päävenymä e2, sen suunta ja vajoama. e3 te3 pe3 pienin päävenymä e3, sen suunta ja vajoama. exx eyy ezz exy eyz exz karteesiset venymäkomponentit. emax suurin leikkausvenymä emax = ½ ( e1 - e3 ) eoct oktaedrinen leikkausvenymä eoct = ¹/3 [( e1 - e2 )² + ( e2 - e3 )² +( e3 - e1 )²]<sup>½</sup> evol tilavuusvenymä evol = ( e1 + e2 + e3 ) esi tesi pesi suurin leikkausvenymä ruudukkotasossa, sen suunta ja vajoama. eni teni peni normaalivenymä ruudukkotasossa, sen suunta ja vajoama. e1i te1i pe1i suurin ruudukkotason suuntainen venymä, sen suunta ja vajoama. e3i te3i pe3i pienin ruudukkotason suuntainen venymä, sen suunta ja vajoama. esu tesu pesu suurin leikkausvenymä ubiikkitasossa, sen suunta ja vajoama. enu tenu penu ubiikkitasoa vastaan kohtisuora venymä, sen suunta ja vajoama. e1u te1u pe1u suurin ubiikkitason suuntainen venymä, sen suunta ja vajoama. e3u te3u pe3u pienin ubiikkitason suuntainen venymä, sen suunta ja vajoama. Elastic/Plastic/Total kimmoiset, plastiset tai kokonaisvenymäkomponentit. Näitä asetuksia käytetään vain Map3D Non-Linear -ohjelmassa, koska se mahdollistaa epälineaaristen venymien laskennan. Induced/Absolute indusoidut venymäkomponentit tai absoluuttiset venymäkomponentit (eli venymä ilman louhintaa edeltävää jännitysosuutta).
+
+#### Displacements:
+
+ut tut put kokonaissiirtymä, sen suunta ja vajoama. ux uy uz karteesiset siirtymäkomponentit. uni tuni puni ruudukkotasoa vastaan kohtisuora siirtymä, sen suunta ja vajoama. umi tumi pumi suurin ruudukkotason suuntainen siirtymä, sen suunta ja vajoama. unu tunu punu ubiikkitasoa vastaan kohtisuora siirtymä, sen suunta ja vajoama. umu tumu pumu suurin ubiikkitason suuntainen siirtymä, sen suunta ja vajoama.
+
+#### Flow:
+
+t lämpötila/painekorkeus.
+
+qt tqt pqt kokonaisvirtaus, sen suunta ja vajoama. qx qy qz karteesiset virtauskomponentit. qni tqni pqni ruudukkotasoa vastaan kohtisuora siirtymä, sen suunta ja vajoama. qmi tqmi pqmi suurin ruudukkotason suuntainen siirtymä, sen suunta ja vajoama. qnu tqnu pqnu ubiikkitasoa vastaan kohtisuora siirtymä, sen suunta ja vajoama. qmu tqmu pqmu suurin ubiikkitason suuntainen siirtymä, sen suunta ja vajoama.
+
+#### Strength:
+
+· ds1 ylimääräinen suurin pääjännitys Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+- dtmax ylimääräinen suurin leikkausjännitys Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1) = [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+- dtoct ylimääräinen oktaedrinen leikkausjännitys Dtoct = toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+- NS1 todennäköisyys normaalijakauman N(Ds1 /std) avulla
+
+- SF-A lujuus/jännitys voidaan määrittää kaavalla ( _UCS_ + _q_ s3 )/ s1
+
+- SF-B lujuus/jännitys voidaan määrittää kaavalla ( _UCS_ + _q_ s3 - s3 )/(s1 - s3)
+
+- SF-C lujuus/jännitys voidaan määrittää kaavalla [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+- dTip ylimääräinen tasossa vaikuttava leikkausjännitys Dtip = tip - [ Cohesion + sip tan(j) ]
+
+- NTip todennäköisyys normaalijakauman N(Dtip /std) avulla
+
+- SFip lujuus/jännitys voidaan määrittää kaavalla [ Cohesion + sip tan(j) ] / tip
+
+- dSip ylimääräinen tasossa vaikuttava seinämäjännitys Dsip = [ 3 s1i - s3i ] - UCS
+
+- RCFip tasossa vaikuttavan seinämäjännityksen kalliolaatukerroin (Rock Condition Factor) RCFip = [ 3 s1i - s3i ]/UCS
+
+- dTub ylimääräinen ubiikkitason leikkausjännitys Dtub
+
+- NTub todennäköisyys normaalijakauman N(Dtub /std) avulla
+
+- SFub lujuus/jännitys voidaan määrittää kaavalla [ Cohesion + sub tan(j) ] / tub
+
+- dSub ylimääräinen ub-tason seinämäjännitys Dsub = [ 3 s1ub - s3ub ] - UCS
+
+- RCFub ub-tason seinämäjännityksen kalliolaatukerroin (Rock Condition Factor) RCFip = [ 3 s1ub - s3ub ]/UCS
+
+- UB# Piirtää sen UB-joukon numeron (1, 2 tai 3), jolla Dtub:n arvo on suurin
+
+#### Miscellaneous:
+
+L  Pituus viivaa pitkin. Valitse haluttu viiva Polyline-komennolla.
+
+X  koordinaatin arvo. Y  koordinaatin arvo. Z  koordinaatin arvo. user käyttäjän määrittämä arvo.
+
+grid# sen ruudukon numero, jossa piste sijaitsee. col# sen ruudukon värinumero, jossa piste sijaitsee.
+
+matl# sen materiaalin numero, jossa piste sijaitsee. Isäntämateriaali on materiaali numero 1. Tehtävissä, joissa käytetään useita materiaaleja, tulokset voidaan laskea vaihtoehtoisessa materiaalivyöhykkeessä.
+
+step# louhintavaiheen numero. name sen ruudukon nimi, jossa piste sijaitsee.
+
+dof#   yksilöivä numero, joka määrittää pisteen tallennuspaikan Map3D-tietokannassa. area valittuun pisteeseen liittyvän segmentin pinta-ala GPlane-tasolla. dgrid etäisyys lähimpään pintaan kustakin ruudukkopisteestä. dol etäisyys lähimpään ruudukkoon _Dgrid_ jaettuna ruudukon välillä _Lgrid_ .
+
+f1 f2... käyttäjän määrittämät materiaaliparametrit. Ne voi määrittää komennolla Plot > Properties > Material Properties > User defined Parameters.

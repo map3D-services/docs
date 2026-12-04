@@ -1,0 +1,207 @@
+---
+title: "User defined plot"
+---
+
+Piirtää tasa-arvokäyrät käyttäjän määrittämälle jännityskomponentille.
+
+![Figure from page 242](/images/page-242-img-18.png)
+
+#### Jännitykset:
+
+- S1 S2 S3 pääjännityskomponentit s1 s2 s3
+
+- Sxx Syy Szz Sxy Syz Sxz karteesiset jännityskomponentit sxx syy szz txy tyz tzx
+
+- Tmax suurin leikkausjännitys ½(s1 - s3)
+
+- Toct oktaedrinen leikkausjännitys toct = ¹/3 [(s1 - s2)² + (s2 - s3)² +(s3 - s1)²]<sup>½</sup>
+
+- Smean keskijännitys smean = ¹/3 (s1 + s2 + s3)
+
+- Ti Si suurin leikkaus- ja normaalijännitys ruudukkotasossa tip sip
+
+- S1i S3i suurin ja pienin ruudukkotason suuntainen jännitys s1i s3i
+
+- Tu Su suurin leikkaus- ja normaalijännitys ubiikkitasossa tub sub. Ubiikin leikkaustason suuntaus asetetaan komennolla
+
+- S1u S3u suurin ja pienin ubiikkitason suuntainen jännitys s1u s3u \]
+
+- Effective/Total tehokkaat jännityskomponentit tai kokonaisjännityskomponentit. Näitä asetuksia käytetään vain ohjelmassa Map3D Thermal-Fluid Flow, koska se mahdollistaa tasapainotilan huokospainejakaumien laskennan.
+
+- Induced/Absolute indusoitu jännitys tai absoluuttiset jännityskomponentit (eli jännitys ilman louhintaa edeltävän jännityksen osuutta).
+
+#### Venymät:
+
+- e1 e2 e3 suurin pääveny e1 e2 e3
+
+- exx eyy ezz exy eyz exz karteesiset venymäkomponentit exx eyy ezz exy eyz ezx
+
+- emax suurin leikkausvenymä ½(e1 - e3)
+
+- eoct oktaedrinen leikkausvenymä eoct = ¹/3 [(e1 - e2)² + (e2 - e3)² +(e3 - e1)²]<sup>½</sup>
+
+- evol tilavuusvenymä evol = (e1 + e2 + e3)
+
+- esi eni suurin leikkaus- ja normaalivenymä ruudukkotasossa esi eni
+
+- e1i e3i suurin ja pienin ruudukkotason suuntainen venymä e1i e3i
+
+- esu enu suurin leikkaus- ja normaalivenymä ubiikkitasossa esu enu
+
+- e1u e3u suurin ja pienin ubiikkitason suuntainen venymä e1u e3u
+
+- Elastic/Plastic/Total kimmoiset, plastiset tai kokonaisvenymäkomponentit. Näitä asetuksia käytetään vain ohjelmassa Map3D Non-Linear, koska se mahdollistaa epälineaaristen venymien laskennan.
+
+- Induced/Absolute indusoitu venymä tai absoluuttiset venymäkomponentit (eli venymä ilman louhintaa edeltävän jännityksen osuutta).
+
+#### Siirtymät:
+
+- ut kokonaissiirtymä, sen suunta ja vajoama dt
+
+- · ux uy uz karteesiset siirtymäkomponentit dx dy dz
+
+- uni ruudukkotasoa vastaan kohtisuora siirtymä dni
+
+- umi ruudukkotason suuntainen suurin siirtymä dmi
+
+- unu ubiikkitasoa vastaan kohtisuora siirtymä dnu
+
+- umu ubiikkitason suuntainen suurin siirtymä dmu
+
+#### Lämpö- ja nestevirtaus:
+
+- t lämpötila/paine-korkeus
+
+- qt kokonaisvirtaus, sen suunta ja vajoama.
+
+- qx qy qz karteesiset virtauskomponentit.
+
+- qni ruudukkotasoa vastaan kohtisuora siirtymä.
+
+- qmi ruudukkotason suuntainen suurin siirtymä.
+
+- qnu ubiikkitasoa vastaan kohtisuora siirtymä.
+
+- qmu ubiikkitason suuntainen suurin siirtymä.
+
+#### Funktiot:
+
+- sin() cos() tan()   trigonometriset funktiot sini, kosini ja tangentti.
+
+- asin() acos() atan()   käänteiset trigonometriset funktiot.
+
+- sqrt()   neliöjuurifunktio.
+
+- log()   luonnollinen logaritmifunktio.
+
+- log10()   kymmenkantainen logaritmifunktio.
+
+- exp()   eksponenttifunktio (antilogaritmi).
+
+- abs()   itseisarvo.
+
+- n() an()   normaali ja käänteinen normaalijakauma. Normaalijakauman kanssa käytettävä argumentti on (Ds1/ _s_ ), joka esittää suuren pääjännityksen ylijännityksen jaettuna keskihajonnalla (katso ).
+
+- t(,) at(,)   t-jakauma ja käänteinen t-jakauma. T-jakauman kanssa käytettävä argumentti on (Ds1/ ( _sg),n_ -2), missä Ds1 on suurimman pääjännityksen ylijännitys, _s_ on keskihajonta, _n_ on datapisteiden lukumäärä ja _g_ on kerroin  [1 + 1/ _n_ + (s3 - sm) ²/s3²/( _n_ -1)]<sup>½</sup>, missä sm on s3:n keskiarvo ja s3 on s3:n keskihajonta.
+
+- sgn()   etumerkkifunktio, joka palauttaa +1 positiivisille arvoille, -1 negatiivisille arvoille ja 0 arvoille, joiden itseisarvo on pienempi kuin 10<sup>-12</sup> .
+
+#### Lujuus:
+
+- ds1 suurimman pääjännityksen ylijännitys Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+- dtmax suurimman leikkausjännityksen ylijännitys Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1) = [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+- dtoct oktaedrisen leikkausjännityksen ylijännitys Dtoct = toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+- NS1 todennäköisyys normaalijakaumalla N(Ds1 /std)
+
+- SFA Lujuus/jännitys voidaan määrittää Mohr-Coulombille muodossa ( _UCS_ + _q_ s3 )/ s1
+
+- tai Hoek-Brownille muodossa [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+- SFB Lujuus/jännitys voidaan määrittää Mohr-Coulombille muodossa ( _UCS_ + _q_ s3 - s3 )/(s1 - s3) tai Hoek-Brownille muodossa [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / (s1 - s3)
+
+- SFC Lujuus/jännitys voidaan määrittää Mohr-Coulombille muodossa [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+tai Hoek-Brownille muodossa &#123;Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+- dTip tason suuntaisen leikkausjännityksen ylijännitys Dtip = tip - [ Cohesion + sip tan(j) ]
+
+- NTip todennäköisyys normaalijakaumalla N(Dtip /std)
+
+- SFip Lujuus/jännitys voidaan määrittää muodossa [ Cohesion + sip tan(j) ] / tip
+
+- dSip tason suuntaisen seinämäjännityksen ylijännitys Dsip = [ 3 s1i - s3i ] - UCS
+
+- RCFip Rock Condition Factor tason suuntaiselle seinämäjännitykselle RCFip = [ 3 s1i - s3i ]/UCS
+
+- dTub ubiikkitason leikkausjännityksen ylijännitys Dtub
+
+- NTub todennäköisyys normaalijakaumalla N(Dtub /std)
+
+- SFub Lujuus/jännitys voidaan määrittää muodossa [ Cohesion + sub tan(j) ] / tub
+
+- dSub ub-tason seinämäjännityksen ylijännitys Dsub = [ 3 s1ub - s3ub ] - UCS
+
+- RCFub Rock Condition Factor ub-tason seinämäjännitykselle RCFip = [ 3 s1ub - s3ub ]/UCS
+
+- UB# Piirtää sen UB-joukon numeron (1, 2 tai 3), jolla Dtub:n arvo on suurin
+
+- _UCS phi q_ Mohr-Coulombin lujuusparametrit, jotka määritetään komennolla Plot > Strength Factors > Rockmass Strength Parameters. Huomaa, että nämä parametrit on määritetty vain, jos olet valinnut Mohr-Coulomb- tai Druker-Prager-lujuuskriteerin
+
+- _RMa_ Kalliomassan lujuus Mohr-Coulombille muodossa ( _UCS_ + _q_ s3 )
+
+tai Hoek-Brownille muodossa [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+- _RMb_ Kalliomassan lujuus Mohr-Coulombille muodossa ( _UCS_ + _q_ s3 - s3 )
+
+- tai Hoek-Brownille muodossa [ Ö( _m_ scs3 + _s_ sc²) ]
+
+- _RMc_ Kalliomassan lujuus Mohr-Coulombille muodossa [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1) tai Hoek-Brownille muodossa &#123;Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/2
+
+- _IP_ Tason suuntainen lujuus Mohr-Coulombilla muodossa [ Cohesion + sip tan(j) ]
+
+- _UB_ Ubiikkilujuus Mohr-Coulombilla muodossa [ Cohesion + sub tan(j) ]
+
+- _sc_ Hoek-Brownin lujuusparametri, joka määritetään komennolla Plot > Strength Factors > Rockmass Strength Parameters. Huomaa, että tämä parametri on määritetty vain, jos olet valinnut Hoek-Brown-lujuuskriteerin
+
+#### Sijainti:
+
+- x y z   ruudukkopisteen koordinaatit.
+
+#### Muut:
+
+- Dgrid etäisyys lähimpään pintaan kustakin ruudukkopisteestä.
+
+- Dol etäisyys lähimpään ruudukkoon _Dgrid_ jaettuna ruudukkovälillä _Lgrid_ .
+
+- f1 f2... käyttäjän määrittämät materiaaliparametrit. Ne voi määrittää komennolla Plot > Properties > Material Properties > User defined Parameters.
+
+#### Operaattorit:
+
+- + - * / ^   yhteen-, vähennys-, kerto- ja jakolaskun sekä potenssiin korotuksen operaattorit. Huomaa, että potenssit lasketaan ensin, sen jälkeen kerto- ja jakolaskut ja lopuksi yhteen- ja vähennyslaskut.
+
+- () [] &#123;&#125;   sulkutyypit. Sulkuparien on vastattava toisiaan.
+
+- >   suurin arvo. Jos esimerkiksi piirtoyhtälö on s1 > 10, piirretään s1 tai 10 sen mukaan, kumpi on suurempi.
+
+- &lt;   pienin arvo. Jos esimerkiksi piirtoyhtälö on s1 &lt; 10, piirretään s1 tai 10 sen mukaan, kumpi on pienempi.
+
+- " "   kommentti.
+
+#### Muuta:
+
+- phi:   atan(Ti/Si) piirtää kitkakulman, joka tarvitaan vastustamaan liukumista siirroksessa, rakosuunnassa tai kerrostasossa, jonka suuntaus on sama kuin ruudukkotasolla.
+
+- Mohr-Coulomb:   60 + S3*tan(45+30/2)^2   piirtää Mohr-Coulomb-kriteerin lujuuden, kun UCS on 60 ja kitkakulma 30°. Tässä voi käyttää myös yhtälöä _UCS_ + S3* _q_ tai vaihtoehtoisesti _UCS_ +S3*tan(45+ _phi_ /2)^2, jos lujuusparametrit on määritetty aiemmin
+
+- komennolla Plot > Strength Factors > Rockmass Strength Parameters.
+
+- Hoek:     S3 + sqrt( 0.1*60*S3 + 0.005*60^2 )   piirtää Hoek-Brown-kriteerin lujuuden, kun sc on 60, m on 0.1 ja s on 0.005.
+
+- Range - asettaa tasa-arvokäyrien alueen.
+
+- Plot - muodostaa tasa-arvokäyräkuvan uudelleen.
+
+Pudotusvalikosta voi tallentaa jopa 20 eri yhtälöä. Ne tallennetaan Map3D-istuntojen välillä map3d.ini-tiedostoon.

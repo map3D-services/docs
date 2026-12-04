@@ -1,0 +1,109 @@
+---
+title: "Analyysi > Options > LERD/LSS"
+---
+
+Laskee energian vapautumisnopeuden ja kuormitusjärjestelmän jäykkyyden Map3D:n BEM-analyysin aikana.
+
+Tämän rutiinin avulla käyttäjä voi laskea energian vapautumisnopeuden ( _ERR_ ) mistä tahansa haluamastaan kohdasta, ja se tarjoaa laajat mahdollisuudet laskennan ohjaamiseen. Käytettävissä on myös vaihtoehtoinen
+
+menetelmä, jossa _ERR_ lasketaan vain louhintarintaman edestä Plot > Surface Components > ERR
+
+Kun valitset LERD/LSS:n, ohjelma pyytää tiedostonimeä, johon LERD/LSS-laskennan tulokset kirjoitetaan. Tiedoston oletuspääte on ".ERR".
+
+Tulokset kirjoitetaan tähän tiedostoon seuraavassa muodossa:
+
+Jos testilohko on rakennettu 3D-lohkona (FF-elementeillä)
+
+**Block# Volume Area   Wk  Wf  Ev  LSS   x y z** s **1  t1  p1** s **2  t2  p2** s **3  t3  p3**
+
+missä s **i  ti  pi** esittävät pääjännityskomponenttia, sen suuntaa ja vajoamaa.
+
+Jos testilohko on rakennettu tasomaisena kohteena (DD-elementeillä)
+
+**Block# Volume Area   Wk  Wf  Ev  LSS   x y z** t **s  ts  ps** s **n  tn  pn**
+
+missä t **s  ts  ps** esittävät tasossa vaikuttavaa suurinta leikkausjännitystä, sen suuntaa ja vajoamaa, ja s **n  tn  pn** esittävät normaalijännitystä, sen suuntaa ja vajoamaa.
+
+Molemmissa tapauksissa **x y z** ovat testilohkon keskipisteen koordinaatit, joissa jännitykset lasketaan.
+
+**Wk  Wf** ja **LSS** määritellään jäljempänä.
+
+**Ev** on tilavuuden muutos, joka tapahtuu LERD/ERR-laskennan aikana.
+
+Lisäksi lasketaan kokonaisenergian vapautuma, joka liittyy kuluvan louhintavaiheen uusiin louhintoihin. Huomaa, että tämän laskennan suorittamiseksi ei tarvitse määrittää testilohkoja. Tulokset ilmoitetaan seuraavasti:
+
+#### Stp# Volume Area Wk Wf Ev LSS
+
+Hyödyllisiä indikaattoreita myötäämisen aikana odotettavan käyttäytymisen luonteesta ovat kuormitusjärjestelmän jäykkyys ( _LSS_ ) ja paikallinen energian vapautumistiheys ( _LERD_ ). Mallin eri kohdissa näiden indikaattoreiden voi
+
+odottaa muuttuvan geometristen vaikutusten vuoksi. Kohdissa, joissa _LSS_ on jäykempi kuin myötäävän kallion huippulujuuden jälkeinen vaste, voidaan odottaa hallittua murtumista, joka etenee louhinnan etenemisen mukana. Kohdissa, joissa _LSS_ on pehmeämpi kuin myötäävän kallion huippulujuuden jälkeinen vaste, voidaan odottaa hallitsematonta murtumista. Käytettävissä olevan ylimääräisen energian määrän voi odottaa korreloivan tapahtuman magnitudin kanssa.
+
+Jotta _LSS_ tai _LERD_ voidaan määrittää numeerisessa mallissa, mallia on taivutettava ja kuormitusjärjestelmän vastetta tarkkailtava. Tämä tehdään määrittämällä LERD/LSS-laskennan materiaalikoodi komennolla
+
+#### CAD > Edit > Entity Properties > Matl Code LERD/LSS
+
+Tätä erityistä materiaalikoodia käytetään muuttamaan tilapäisesti testialueen materiaaliominaisuuksia tai reunaehtoja niin, että malli muotoutuu jollakin tavalla.
+
+Koska _LSS_:n odotetaan vaihtelevan paikasta toiseen, tämä on tehtävä kaikissa kiinnostavissa kohdissa. Tarkkailemalla huolellisesti kuormitusjärjestelmän vastetta tämän muodonmuutoksen aikana voidaan laskea _LSS_ ja siirtyneen energian eri osuudet.
+
+Tarkastellaan yksinkertaista esimerkkiä: siirrostaso kulkee louhinta-alueen läpi, ja kysytään: "Miten tämä siirros käyttäytyisi, jos se myötäisi?" Voitaisiin yksinkertaisesti korvata kitkakulma pienemmällä arvolla ja tarkkailla, miten kalliomassa deformoituu. Kutsutaan "vaiheeksi I" mallia, jossa siirroksella on normaali kitkakulma, ja "vaiheeksi II" samaa mallia, jossa siirroksella on jokin pienennetty kitkakulma. Siirrostason tietyssä kohdassa voidaan odottaa seuraavanlaista vastetta.
+
+![Figure from page 495](/images/page-495-img-8.png)
+
+_LSS_ on yksinkertaisesti kuorma-deformaatiovastekäyrän kulmakerroin. Suurin energia, joka voi vapautua liike-energiana, on yläkolmion pinta-ala, jota merkitään Wk:lla (sen pitäisi korreloida havaitun tapahtuman magnitudin kanssa). Pienin energia, joka voi kulua siirroksen kitkadeformaatiossa, on alemman suorakulmion pinta-ala, jota merkitään Wf:llä (sen pitäisi korreloida tapahtuman lähteellä havaitun vaurion määrän kanssa). Laskenta on tehtävä kaikissa siirrostason kohdissa, jotta saadaan kitkakulman pienenemisen seurauksena siirtyvä kokonaisenergia. Huomaa, että materiaaliominaisuuksien asetuksista riippuen voi esiintyä myös normaalideformaatiota (leikkausvasteen mukana tapahtuvaa dilataatiota), joka on otettava huomioon energialaskelmissa.
+
+Samat laskelmat voidaan tehdä kahden tunnelin välisen pilarin osalta. Tässä tapauksessa "vaihe I" on malli, jossa pilari on ehjä. Mallin taivuttamiseksi pilariin voidaan sijoittaa toinen materiaali, ja tätä kutsutaan "vaiheeksi II". Kaikki edellä esitetyt Wk:n ja Wf:n laskelmat ja tulkinnat voidaan sitten toistaa. Huomaa, että kuten edellä, energialaskelmiin sisältyy sekä normaali- että leikkauskomponenttien osuudet.
+
+Koska Map3D laskee reunaelementteihin vaikuttavat jännitykset, siirtyvä kokonaisenergia voidaan laskea integroimalla jännitykset niiden aiheuttamien deformaatioiden yli kaikilla elementeillä. Jos edellä olevassa pilariesimerkissä pilari todella louhitaan vaiheen II saamiseksi ja Wk jaetaan pilarin tilavuudella, saadaan paikallinen energian vapautumistiheys ( _LERD_ ). Sen on havaittu korreloivan erittäin hyvin äkillisten murtumistapahtumien kanssa. (Huomaa, että levymäisessä louhinnassa Wk:n jakaminen pinta-alalla (louhintatasossa) antaa klassisen energian vapautumisnopeuden, _ERR_ ).
+
+Havainnollistetaan tätä käsitettä todellisella esimerkillä. Tarkastellaan useita pilari-iskuja, jotka tapahtuivat usean vuoden louhinnan aikana. Jokaiselle murtumalle ajettiin numeerinen malli, jolla määritettiin jännitystila murtuman ajankohtana ja paikassa. Kun kaikki nämä jännitysennusteet piirretään s **1** - ja s **3** -akseleiden koordinaatistoon, saadaan seuraava kuva:
+
+![Figure from page 496](/images/page-496-img-3.png)
+
+Kuva osoittaa, että jokaisen iskun hetkellä vallinneen jännitystilan ja lineaarisen lujuuskriteerin välillä on vahva korrelaatio. Tämän aineiston korrelaatiokerroin on 0.90. Toisin sanoen s **1** :n ennusteen keskivirhe on noin 17 MPa. Tämä antaa vaihtelukertoimeksi vain 9 %.
+
+![Figure from page 496](/images/page-496-img-5.png)
+
+Myös _LERD_ iskun hetkellä kussakin kohdassa osoittaa vahvaa korrelaatiota jokaisen iskun hetkellä vallinneen jännitystilan ja lineaarisen kriteerin välillä. Tämän aineiston korrelaatiokerroin on 0.88.
+
+Toisin sanoen _LERD_:n ennusteen keskivirhe on noin 0.045 MPa/mª. Tämä antaa vaihtelukertoimeksi vain 14 %.
+
+Vaikka Wk- ja Wf-komponentit voidaan laskea tällä tavoin helposti, _LSS_:n määritelmä ei ole yhtä suoraviivainen. Edustava _LSS_ voidaan kuitenkin määrittää seuraavasti:
+
+Tunnista edustava alue, jolle _LSS_ määritetään. Tämä tehdään rakentamalla testilohko, jonka tulisi kattaa odotettu myötävyöhyke.
+
+Rakenna testilohko kuten mikä tahansa muu kohde, mutta tunnista se "testilohkoksi" määrittämällä LERD/LSS-laskennan haluttu materiaalikoodi komennolla
+
+#### CAD > Edit > Entity Properties > Matl Code LERD/LSS
+
+Louhintavaiheiden materiaalikoodi tulee asettaa sen mukaan, miten haluat vyöhykettä käsiteltävän louhintajärjestyksen aikana. Näitä lohkoja voidaan käyttää vaihtoehtoisina materiaalivyöhykkeinä ja ne voidaan halutessa louhia.
+
+Oletetaan, että tämä testilohko on täytetty fiktiivisellä materiaalilla, jonka huippulujuuden jälkeinen jäykkyys vastaa täsmälleen kuormitusjärjestelmän vastetta, ja että testilohkon käyttäytyminen voidaan kuvata yhtälöillä
+
+s **1 =** **_LSS_** e **1** s **2 =** **_LSS_** e **2** s **3 =** **_LSS_** e **3**
+
+Energiatiheys voidaan laskea kaavalla
+
+**½ (** s **1** e **1 +** s **2** e **2 +** s **3** e **3 )**
+
+Keskimääräinen energiatiheys voidaan arvioida kaavalla
+
+**( Wk + Wf ) /** **_Volume_**
+
+Näin ollen kuormitusjärjestelmän jäykkyys voidaan määrittää kaavasta
+
+**_LSS_ = ½ (** s **1² +** s **2² +** s **3² )** **_Volume_ / ( Wk + Wf )**
+
+Kun tämä laskenta tehdään edellä esitetylle aineistolle, saadaan seuraava kuvaaja.
+
+![Figure from page 497](/images/page-497-img-17.png)
+
+_LSS_ iskun hetkellä kussakin kohdassa osoittaa vahvasti jännityksestä riippumatonta arvoa. _LSS_:n ennusteen keskivirhe on noin 4730 MPa. Tämä antaa vaihtelukertoimeksi vain 7 %.
+
+Tämä _LSS_-laskenta on edustava vain, jos jännitykset ovat jakautuneet tasaisesti koko testilohkossa. Jos näin ei ole, korrelaatio _LSS_:n kanssa on heikko.
+
+#### Huomautuksia
+
+Tämä asetus on valittava ennen diskretisointianalyysin suorittamista
+
+Analysis > Discretization

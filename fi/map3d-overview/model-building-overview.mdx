@@ -1,0 +1,31 @@
+---
+title: "Mallin rakentamisen yleiskatsaus"
+---
+
+Map3D perustuu reunaelementtimenetelmään. Tässä menetelmässä lähtökohtana on ääretön homogeeninen kimmoinen väliaine (kalliomassa). Mallin rakentaminen koostuu louhosten tekemisestä sekä epähomogeenisten vyöhykkeiden (juonet, malmivyöhykkeet tai myötäävät vyöhykkeet) ja sellaisten siirrosten tai rakojen lisäämisestä, joilla voi tapahtua liukumaa. Koska lähtökohtana on ääretön väliaine, kaukokentän rajat huomioidaan automaattisesti.
+
+Tämä poikkeaa alueelliseen diskretisointiin perustuvista menetelmistä, kuten elementtimenetelmästä ja differenssimenetelmästä, joissa lähtökohtana on tyhjä tila. Näissä jälkimmäisissä menetelmissä mallin rakentaminen tarkoittaa koko kalliomassan ja kaikkien sen osien kokoamista. Elementit on koottava jollekin kaukokentän rajalle asti, usean halkaisijan päähän louhoksista.
+
+Nämä perustavanlaatuiset erot tekevät reunaelementtimenetelmästä paljon sopivamman ja (analyysiajan kannalta) taloudellisemman kalliomassaongelmiin.
+
+Map3D:ssä on saatavilla useita reunaelementtityyppejä:
+
+Fiktiivisen voiman (FF) elementeillä määritetään louhospintojen sijainti sekä eri materiaaliominaisuuksia omaavien alueiden väliset rajat.
+
+Siirtymäepäjatkuvuuselementeillä (DD) määritetään rakojen, siirrosten, murtumien, avolouhoksen seinämien ja maanpinnan sijainti. Nämä elementit voivat leikata louhoksia missä tahansa kohdassa, koska Map3D muodostaa reunaleikkaukset sisäisesti.
+
+Epäaktiivisilla elementeillä muodostetaan louhospintoja, jotka voidaan näyttää mutta joita ei käytetä jännitysanalyysissä.
+
+Lämpö- ja epälineaarisen analyysin versioihin on sisällytetty erityisiä, suojattuja reunaelementtejä.
+
+#### Reunaelementtimuotoilu
+
+Mallin rakentamisen tavoitteena on luoda sarja pintalaattoja, jotka yhdessä muodostavat saumattoman, päällekkäisyydettömän ja yhtenäisen pinnan, joka kuvaa louhosten sijainnin, eri moduuleja omaavien alueiden rajat, siirrokset jne. Nämä pinnat on jaettava edelleen pienempiin reunaelementteihin, joissa varsinaiset vaikutusfunktiot lasketaan ja ratkaistaan. Tätä lähestymistapaa kutsutaan pintamallinnukseksi.
+
+Käyttäjä voi vapaasti rakentaa pintamalleja ja antaa tämän perustiedon Map3D:lle. Vaikka tämä tapa sopii erinomaisesti malmin ääriviivojen tai toteutuman mukaisten mallien kuvaamiseen, sen on havaittu olevan työläs ja virhealtis kaivoksen layoutia rakennettaessa. Mallin rakentamisen yksinkertaistamiseksi ohjelmaan on rakennettu tehokas esikäsittelijä, joka osaa vastaanottaa ja käsitellä korkeamman asteen kolmiulotteisia kohteita. Tätä lähestymistapaa kutsutaan kappalemallinnukseksi.
+
+Kappalemallinnuksessa käyttäjät voivat rakentaa malleja kolmiulotteisten rakennuspalikoiden avulla. Näitä palikoita, jotka voivat olla minkä muotoisia ja kokoisia tahansa, käytetään louhosten ja tunnelien rakentamiseen sekä epähomogeenisten vyöhykkeiden (malmivyöhykkeet, juonet ja myötäävät vyöhykkeet) määrittämiseen.
+
+Ohjelma muodostaa automaattisesti leikkaukset louhosten, siirrosten ja useiden materiaalivyöhykkeiden välille. Yhdistämällä tämä ominaisuus sisäänrakennettuihin Boolen operaatioihin voidaan rakentaa helposti monimutkaisia monivaiheisia louhintajärjestyksiä. Map3D luo tarvittavan pintakuvauksen ja diskretisoi nämä pinnat automaattisesti elementeiksi reunaelementtijännitysanalyysia varten.
+
+#### Kalliomassan vasteen ennustaminen numeerisen mallinnuksen avulla

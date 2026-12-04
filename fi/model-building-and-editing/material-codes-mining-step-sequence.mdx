@@ -1,0 +1,45 @@
+---
+title: "Materiaalikoodit - louhintavaiheiden järjestys"
+---
+
+Louhintavaiheiden järjestys määritetään yksinkertaisesti antamalla tarvittavat materiaalikoodit halutuissa louhintavaiheissa. Materiaalikoodi on lohkon sisällä olevan materiaalin numero. Oletuksena isäntämateriaali on materiaali numero 1. Jokaiselle alueelle, jonka ominaisuudet (alkujännitys, kimmoinen vaste tai lujuus) poikkeavat isäntämateriaalista, tulee yksinkertaisesti antaa positiivinen materiaalikoodi, joka osoittaa kullekin lohkoryhmälle kuuluvat ominaisuudet.
+
+Materiaalikoodi 0 tarkoittaa, että elementin pintajännitykset ovat nolla. Tämä on oletusarvo, ja sitä käytetään yleensä louhintapinnoille, maanpinnalle ja avolouhoksen seinämille.
+
+Materiaalikoodi -M (esim. -2) tarkoittaa, että elementin pintajännitykset ovat yhtä suuret kuin materiaalille M määritetty jännitystila. Tämä on hyödyllistä mallinnettaessa paineistettuja aukkoja tai syvyyden mukaan vaihtelevia jännityksiä (esim. louhostäyte).
+
+Materiaalikoodi +M (esim. 2) tarkoittaa, että suljettu alue käyttäytyy materiaalille M määritettyjen ominaisuuksien mukaisesti. Tätä koodia käytetään sellaisten alueiden määrittämiseen, joiden ominaisuudet poikkeavat isäntämateriaalista (esim. malmi, juoni, louhostäyte jne.).
+
+Materiaalikoodit annetaan mallin rakentamisen aikana toiminnoilla
+
+CAD > Build > Block
+
+CAD > Build > DD Loop
+
+CAD > Build > FF Loop
+
+Materiaalikoodit voi antaa milloin tahansa toiminnolla
+
+CAD > Edit > Entity Properties
+
+Ohjelma kysyy seuraavasti
+
+![Figure from page 50](/images/page-50-img-1.png)
+
+Tässä esimerkissä valittua lohkoa ei käytetä vaiheessa 1. Louhintavaiheessa 2 sille annetaan materiaalin numero 2 ominaisuudet. Louhintavaiheessa 3 lohko louhitaan. Lopuksi louhintavaiheessa 4 lohko täytetään materiaalilla numero 4.
+
+Tätä menettelyä voi käyttää fiktiivisen voiman elementtien kanssa kolmiulotteisten vyöhykkeiden määrittämiseen, joilla on erilaiset jännitykset ja materiaaliominaisuudet (esim. jäykät juonet, pehmeät malmivyöhykkeet tai myötäävät vyöhykkeet). Sitä voi käyttää myös siirtymäepäjatkuvuuselementtien kanssa tasomaisten vyöhykkeiden määrittämiseen, joilla on erilaiset jännitykset ja materiaaliominaisuudet (esim. siirrosmurskeella täyttyneet siirrokset, levymäisen louhinnan myötäävät pilarit).
+
+Materiaalikoodille voi antaa eri arvon kussakin louhintavaiheessa. Jos materiaalikoodia ei anneta (eli materiaalikoodi jätetään tyhjäksi), lohko pysyy epäaktiivisena.
+
+On tärkeää muistaa käytäntö, jonka mukaan suuremmat materiaalinumerot (materiaalikoodit) ovat etusijalla pienempiin nähden. Käytäntö on otettu käyttöön epäselvyyden välttämiseksi tarkasteltaessa useiden eri kohteiden leikkauskohtia, kuten siirroksen ja juonen tai louhoksen osaan sijoitetun louhostäytteen. Ongelmien välttämiseksi on suositeltavaa käyttää louhostäytteelle suurimpia materiaalinumeroita.
+
+Simuloitaessa jäykkiä tukijärjestelmiä, kuten kaaria, teräskehiä, tukipylväitä, paksuja vuorauksia, tukikiiloja, vahvaa louhostäytettä jne., on mallinnettava kallion liike tuen asennushetkeen asti ja lisättävä sitten tukielementit joko jännityksettömässä ja venymättömässä tilassa tai ennalta määritetyllä esijännityksellä. Tätä varten on ensin louhittava haluttu tukielementti (joko 3D FF -lohko tai DD-taso) haluttuun esijännitettyyn tilaan (käytä nollajännityksille materiaalikoodia nolla tai ennalta määritetylle jännitystilalle negatiivista materiaalinumeroa) ja lisättävä seuraavassa louhintavaiheessa tukimateriaali (käytä tähän positiivista materiaalinumeroa). Kun Analysis > Options > Zero Strain Support Placement on valittuna, Map3D tekee tarvittavat laskennat tukielementtien sijoittamiseksi jännityksettömään ja venymättömään tilaan tai ennalta määritetyllä esijännityksellä nykyisessä louhintavaiheessa. Louhinta nolla- tai ennalta määritettyyn jännitystilaan ja sitä seuraava vaihtoehtoisen materiaalin lisäys ilmoittavat Map3D:lle, että tarvittavat laskennat tehdään.
+
+Tämä menettely on erityisen hyödyllinen rakenteellisten tukielementtien simulointiin, ja se mahdollistaa sijoittamisen, ominaisuuksien muuttamisen ja halutessa myöhemmän poistamisen. Tämä toiminto on otettu käyttöön 3D FF -lohkoille ja/tai DD-tasoille.
+
+Ilman tätä toimintoa kaikki materiaalit sijoitetaan louhintaa edeltävään deformaatiotilaan. Tämä voi aiheuttaa virheellisen suuria jännityksiä erityisesti jäykissä tukielementeissä.
+
+Saavutettua louhintajärjestystä voi tarkastella Map3D-grafiikkatilassa yksinkertaisesti selaamalla louhintavaiheita toiminnolla
+
+File > Mining Step

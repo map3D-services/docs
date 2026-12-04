@@ -1,0 +1,41 @@
+---
+title: "Map3Di Integrated Seismicity"
+---
+
+**Map3Di Integrated Seismicity** – ulkoisten kenttäkuormitusvaikutusten yhdistäminen jännitysanalyysiin.
+
+Sisältää kaikki Map3D Fault-Slip -ohjelman ominaisuudet ja lisää kenttäkuormitusvaikutukset. Kenttäkuormitusvaikutukset voidaan tuoda mistä tahansa lämmityksen, nestepaineen, epälineaarisen käyttäytymisen ja seismisyyden osoittamien deformaatioiden tietokannasta. Näillä vaikutuksilla voidaan karakterisoida 2D- ja 3D-geologisia piirteitä, huomioida muuttuva litologia ja sisällyttää seismisen kuormituksen vaikutukset jännitysanalyysiin.
+
+Numeerisen mallinnuksen avulla voidaan ennustaa kalliomassan vaste louhinnan edetessä. Vaikka geologisten piirteiden, kuten siirrosten tai muuttuvan litologian, vaikutus voidaan helposti sisällyttää malliin, tällaisten piirteiden sijainti, suuntaus ja käyttäytymisominaisuudet ovat usein epävarmoja. Tämä voi johtaa mallinnustuloksiin, joiden luotettavuus on alhainen ja joista on siksi vain vähän hyötyä kaivoksen käyttäjille. Map3Di:n avulla malliin voidaan yhdistää ulkoisia kenttäkuormitusvaikutuksia. Kenttäkuormitus voi johtua lämmityksestä, nestepaineesta, epälineaarisesta käyttäytymisestä jne. Lisäksi ne voidaan määrittää monenlaisista maastossa tehtävistä seurantamittauksista, kuten nestepaineista (esim. kaivon pinnanalennus, padot, hydraulinen murtaminen), lämmityksestä (esim. luonnollinen lämpeneminen, ydinjätteen varastointi) ja deformaatioista (esim. ekstensometreillä mitattuna).
+
+Toinen tärkeä kenttäkuormitustiedon lähde on seisminen aktiivisuus. Määritelmän mukaan seismisyys osoittaa, että kalliomassa myötää kuormituksen alaisena ja siten deformoituu jollakin tavalla. Seismisyys voi viitata leikkautumiseen siirrostasolla tai 3D-materiaalin epälineaariseen käyttäytymiseen, joka voi johtua heikosta litologisesta piirteestä. Map3Di:n avulla voit yhdistää seismisyyden osoittamat deformaatiot Map3D-kaivosmalliisi. Jos seismisyys esimerkiksi osoittaa, että jossakin kohdassa tapahtuu leikkautumista, tämä voidaan pakottaa malliin, jolloin jännitykset jakautuvat uudelleen tämän vaikutuksen huomioimiseksi.
+
+Map3Di:n periaatteena on yhdistää jokin tunnettu kenttäkuormitus tavanomaisiin mallinnuspiirteisiin (louhintaa edeltävä jännitys, mallin geometria, juonet, siirrokset jne.), jotta saadaan kokonaisennuste jännityksistä, venymistä ja siirtymistä koko kalliomassassa. Numeerisen mallinnuksen ja seismisen seurannan yhdistäminen Map3Di:n reunaelementtimenetelmällä mahdollistaa seismisyyden osoittamien deformaatioiden yhdistämisen numeeriseen malliisi. Näin geologiset piirteet karakterisoidaan ja niiden vaikutus kalliomassan vasteeseen otetaan huomioon.
+
+Kenttäkuormitustieto tiivistyy seuraaviin määrityksiin: liukuma ja dilataatio siirrostason segmentillä ja/tai 3D-vyöhykkeen deformaatio. Mutta mistä tällainen tieto saadaan:
+
+- Oletetaan, että mittaat lämpötilajakauman koko kaivoksessa ja haluat soveltaa tätä kenttäkuormitusta Map3Di-malliin. Tämä tehdään jakamalla koko kalliomassa pieniksi 3D-vyöhykkeiksi ja määrittämällä lämpötila kussakin vyöhykkeessä. Sen jälkeen sinun on laskettava kullekin vyöhykkeelle "vapaa lämpölaajeneminen". Tämän jälkeen ilmoitat Map3Di:lle, että tätä kenttäkuormitusta käytetään. Map3Di suorittaa tarvittavat laskelmat integroidun kenttäkuormituksen jännitysosuuden määrittämiseksi.
+
+- Oletetaan, että injektoit rakoon raskasta injektiolaastia ja poraat sen kovetuttua reikiä määrittääksesi, kuinka paljon raon dilataatio kasvoi, ja haluat soveltaa tätä kenttäkuormitusta Map3Di-malliin. Tämä tehdään jakamalla rako pieniin tasomaisiin vyöhykkeisiin ja määrittämällä dilataatio kussakin vyöhykkeessä. Sen jälkeen ilmoitat Map3Di:lle, että tätä kenttäkuormitusta käytetään. Map3Di suorittaa tarvittavat laskelmat integroidun kenttäkuormituksen jännitysosuuden määrittämiseksi.
+
+- Oletetaan, että seismisyyden perusteella päättelet kalliomassan osien deformoituvan ja muiden osien pysyvän ennallaan. Tämä tehdään jakamalla koko kalliomassa pieniksi 3D-vyöhykkeiksi ja laskemalla deformaatio kussakin vyöhykkeessä. Sen jälkeen ilmoitat Map3Di:lle, että tätä kenttäkuormitusta käytetään. Map3Di suorittaa tarvittavat laskelmat integroidun kenttäkuormituksen jännitysosuuden määrittämiseksi.
+
+Huomaa, että Map3Di-malli voi sisältää kaikki tavanomaiset piirteet, kuten louhinnat, jäykät juonet, siirrokset jne. Kenttäkuormituksen ja kaikkien näiden muiden piirteiden vaikutukset yhdistetään, jotta saadaan lopullinen kokonaisennuste jännityksistä, venymistä ja siirtymistä koko kalliomassassa.
+
+Miten Map3Di auttaa voittamaan Terzaghin havainnointiin perustuvan suunnittelumenetelmän soveltamisen puutteet? Tämän lähestymistavan käyttöönotolla on monia mahdollisia hyötyjä:
+
+- Ensinnäkin on syytä huomata, että tarkoituksena on soveltaa tunnettuja, kenttädatasta mitattuja kenttäkuormitusolosuhteita (seismisyys, lämpötila, nestepaineet tai deformaatiot). Tätä voidaan sinänsä pitää kalibrointina tai hienosäätönä ennustamisen sijaan. Lisäämme malliin kirjaimellisesti tietoa.
+
+- Seismisen seurannan tuottama tietomäärä on valtava. Seisminen seuranta tuottaa kalliomassan vasteesta määrällisesti ja alueellisesti sellaista tietoa, jota ei voi saada muulla tavoin kohtuullisin kustannuksin. Map3Di tarjoaa keinon käyttää tätä tietoa suoraan mallin kalibrointiin. Seismisyyden reaaliaikaisuuden ansiosta kaivauksen, seurannan ja uudelleensuunnittelun kierto on mahdollista käydä läpi jokaisen louhintavaiheen jälkeen. Sen sijaan että kuluttaisi vuosia visuaalisiin havaintoihin kalliomassan vastehistorian muodostamiseksi, mallin voi mahdollisesti kalibroida paljon nopeammin.
+
+- Ehkä tärkeintä on, että se mahdollistaa muuttuviin kalliomassan olosuhteisiin mukautumisen reaaliajassa. Näin voidaan tunnistaa nopeasti muuttuvat paikalliset olosuhteet, kuten litologia tai rakoilu, ja mukautua niihin. Voit päivittää mallin kalibroinnin olosuhteiden muuttuessa. Tämä voi parantaa ennusteiden luotettavuutta merkittävästi.
+
+- Lopuksi, sisällyttämällä malliin esimerkiksi seismisyyden osoittama siirroksen liukuma, olet itse asiassa karakterisoinut kyseisen siirroksen liukuman vaikutuksen ja sisällyttänyt sen malliisi. Jos seismisyys esimerkiksi osoittaa, että jossakin kohdassa tapahtuu leikkautumista, tämä voidaan pakottaa malliin, jolloin jännitykset jakautuvat uudelleen juuri tämän vaikutuksen huomioimiseksi.
+
+![Figure from page 599](/images/page-599-img-1.png)
+
+![Figure from page 599](/images/page-599-img-2.png)
+
+![Figure from page 599](/images/page-599-img-3.png)
+
+Map3D Thermal-Fluid Flow

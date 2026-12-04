@@ -1,0 +1,25 @@
+---
+title: "Analyysi > Options > Initialization"
+---
+
+Alusta malli siten, että analyysi jatkuu kohdasta, johon edellinen analyysi päättyi.
+
+Tämän asetuksen avulla voit aloittaa uuden analyysin kohdasta, johon edellinen malli päättyi. Kaikki epälineaariset komponentit, nollavenymä- ja seismiset kuormituskomponentit (seisminen kuormitus vain Map3Di:ssä) siirretään edellisestä analyysistä uuteen malliin.
+
+Jotta toiminto toimisi oikein, uuden mallin on sisällettävä kaikki alustusmallin mallitiedot (geometria) sekä mahdolliset uudet tiedot, louhintavaiheet tai ruudukot. Samaa diskretisointia tai samoja ruudukkotasoja ei tarvitse käyttää.
+
+Alustusta varten seuraavien tiedostojen on oltava ehjiä:
+
+file.00n, jossa n on sen louhintavaiheen numero, johon edellinen analyysi päättyi. file.dms, jota käytetään vain nollavenymäasetuksen kanssa (Analysis > Options > Zero Strain Support Placement).
+
+file.hms, jota käyttää vain Map3Di ja johon kerätään kenttäkuormitus analyysin edetessä.
+
+Huomautuksia:
+
+Tämä toiminto on valittava ennen Map3D BEM -analyysin suorittamista
+
+#### Analysis > BEM Analysis
+
+Tämä asetus vaatii lisälaskentaa ja pidentää siten analyysin kestoa.
+
+Katso Analysis > Options > Restart, jos haluat käynnistää uudelleen analyysin, joka keskeytyi tai katkesi sähkökatkoon tai käyttöjärjestelmän kaatumiseen.

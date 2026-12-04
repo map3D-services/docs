@@ -1,0 +1,119 @@
+---
+title: "Analyysi > Options > MSCALC"
+---
+
+Laskee tulokset käyttäjän määrittämissä pisteissä Map3D BEM -analyysin aikana.
+
+Analyysin tulokset voidaan laskea käyttäjän määrittämissä koordinaattipisteissä.
+
+Kun valitset MSCALC-toiminnon, ohjelma pyytää tietotiedoston nimeä ja haluttua tulostusmuotoa seuraavasti.
+
+#### Tietotiedoston muoto:
+
+Tietotiedosto on tekstitiedosto (*.txt), joka sisältää luettelon koordinaattipisteistä, joissa tulokset lasketaan.
+
+Tiedoston muoto edellyttää yhtä koordinaattijoukkoa riviä kohti
+
+x1 y1 z1 x2 y2 z2 x3 y3 z3 x4 y4 z4 ...
+
+missä x y z ovat kunkin pisteen koordinaatit.
+
+Halutessasi voit antaa arvot x y z dipub ddrub. Lisäksi voit antaa arvot x y z dipub ddrub so phi
+
+Tässä dipub ddrub ovat halutun UB-tason kaltevuuskulma ja kaltevuussuunta
+
+- näitä käytetään vain, jos lasket joitakin UB-komponentteja, kuten su tu
+
+so ja phi ovat koheesio ja kitkakulma
+
+- näitä käytetään vain, jos lasket joitakin UB-lujuusparametreja, kuten sfu rcfu dsu ntu
+
+#### Tulostiedoston muoto:
+
+Tulokset kirjoitetaan takaisin samaan tietotiedostoon x-, y- ja z-koordinaattien perään käyttäjän valitsemien parametrien mukaisesti.
+
+![Figure from page 490](/images/page-490-img-10.png)
+
+#### Jännitykset:
+
+s1 ts1 ps1 suurin pääjännitys s1 sekä sen suunta ja vajoama. s2 ts2 ps2 keskimmäinen pääjännitys s2 sekä sen suunta ja vajoama. s3 ts3 ps3 pienin pääjännitys s3 sekä sen suunta ja vajoama. user Käyttäjän määrittämä arvo. sxx syy szz sxy syz sxz karteesiset jännityskomponentit. tmax suurin leikkausjännitys tmax=½ ( s1 - s3 ) toct oktaedrinen leikkausjännitys toct=¹/3 [( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²]1/2 smean keskijännitys smean=¹/3 ( s1 + s2 + s3 ) ti tti pti suurin leikkausjännitys ruudukkotasossa sekä sen suunta ja vajoama. si tsi psi normaalijännitys ruudukkotasossa sekä sen suunta ja vajoama. s1i ts1i ps1i suurin ruudukkotason suuntainen jännitys sekä sen suunta ja vajoama. s3i ts3i ps3i pienin ruudukkotason suuntainen jännitys sekä sen suunta ja vajoama. tu ttu ptu suurin leikkausjännitys ubiikkitasossa sekä sen suunta ja vajoama. su tsu psu ubiikkitasoa vastaan kohtisuora jännitys sekä sen suunta ja vajoama. s1u ts1u ps1u suurin ubiikkitason suuntainen jännitys sekä sen suunta ja vajoama. s3u ts3u ps3u pienin ubiikkitason suuntainen jännitys sekä sen suunta ja vajoama. Ubiikkitason suunta määritetään kohdassa
+
+Plot > Strength Factors > Ubiquitous Parameters Effective/Total tehokas jännitys tai kokonaisjännityskomponentit. Näitä vaihtoehtoja käytetään vain Map3D Thermal-Fluid Flow -ohjelmassa, koska se mahdollistaa tasapainotilan huokospaineen jakautumien laskennan. Induced/Absolute Indusoitu jännitys on jännitys ilman louhintaa edeltävää jännitysosuutta. Se kuvaa jännityksen muutosta louhintaa edeltävästä tilasta. Absoluuttinen jännitys on jännitys, joka sisältää louhintaa edeltävän jännitysosuuden.
+
+#### Venymät:
+
+e1 te1 pe1 suurin päävenymä e1 sekä sen suunta ja vajoama. e2 te2 pe2 keskimmäinen päävenymä e2 sekä sen suunta ja vajoama. e3 te3 pe3 pienin päävenymä e3 sekä sen suunta ja vajoama. exx eyy ezz exy eyz exz karteesiset venymäkomponentit. emax suurin leikkausvenymä emax=½ ( e1 - e3 ) eoct oktaedrinen leikkausvenymä eoct=¹/3 [( e1 - e2 )² + ( e2 - e3 )² +( e3 - e1 )²]1/2 evol tilavuusvenymä evol=( e1 + e2 + e3 ) esi tesi pesi suurin leikkausvenymä ruudukkotasossa sekä sen suunta ja vajoama. eni teni peni normaalivenymä ruudukkotasossa sekä sen suunta ja vajoama. e1i te1i pe1i suurin ruudukkotason suuntainen venymä sekä sen suunta ja vajoama. e3i te3i pe3i pienin ruudukkotason suuntainen venymä sekä sen suunta ja vajoama. esu tesu pesu suurin leikkausvenymä ubiikkitasossa sekä sen suunta ja vajoama. enu tenu penu ubiikkitasoa vastaan kohtisuora venymä sekä sen suunta ja vajoama. e1u te1u pe1u suurin ubiikkitason suuntainen venymä sekä sen suunta ja vajoama. e3u te3u pe3u pienin ubiikkitason suuntainen venymä sekä sen suunta ja vajoama. Elastic/Plastic/Total kimmoiset, plastiset tai kokonaisvenymäkomponentit. Näitä vaihtoehtoja käytetään vain Map3D Non-Linear -ohjelmassa, koska se mahdollistaa epälineaaristen venymien laskennan. Induced/Absolute Indusoitu venymä on venymä ilman louhintaa edeltävää osuutta. Se kuvaa venymän muutosta louhintaa edeltävästä tilasta. Absoluuttinen venymä on venymä, joka sisältää louhintaa edeltävän venymäosuuden.
+
+#### Siirtymät:
+
+ut tut put kokonaissiirtymä sekä sen suunta ja vajoama. ux uy uz karteesiset siirtymäkomponentit. uni tuni puni ruudukkotasoa vastaan kohtisuora siirtymä sekä sen suunta ja vajoama. umi tumi pumi suurin ruudukkotason suuntainen siirtymä sekä sen suunta ja vajoama. unu tunu punu ubiikkitasoa vastaan kohtisuora siirtymä sekä sen suunta ja vajoama. umu tumu pumu suurin ubiikkitason suuntainen siirtymä sekä sen suunta ja vajoama.
+
+#### Virtaus:
+
+t lämpötila/painekorkeus.
+
+qt tqt pqt kokonaisvirtaus sekä sen suunta ja vajoama. qx qy qz karteesiset virtauskomponentit.
+
+qni tqni pqni ruudukkotasoa vastaan kohtisuora siirtymä sekä sen suunta ja vajoama.
+
+qmi tqmi pqmi suurin ruudukkotason suuntainen siirtymä sekä sen suunta ja vajoama. qnu tqnu pqnu ubiikkitasoa vastaan kohtisuora siirtymä sekä sen suunta ja vajoama. qmu tqmu pqmu suurin ubiikkitason suuntainen siirtymä sekä sen suunta ja vajoama.
+
+#### Lujuus:
+
+- ds1 suurimman pääjännityksen ylitys Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+- dtmax suurimman leikkausjännityksen ylitys Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1) = [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+- dtoct oktaedrisen leikkausjännityksen ylitys Dtoct = toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+- NS1 todennäköisyys normaalijakaumalla N(Ds1 /std)
+
+- SF-A Lujuus/jännitys voidaan määrittää kaavalla ( _UCS_ + _q_ s3 )/ s1
+
+- SF-B Lujuus/jännitys voidaan määrittää kaavalla ( _UCS_ + _q_ s3 - s3 )/(s1 - s3)
+
+- SF-C Lujuus/jännitys voidaan määrittää kaavalla [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+- dTip tasonsuuntaisen leikkausjännityksen ylitys Dtip = tip - [ Cohesion + sip tan(j) ]
+
+- NTip todennäköisyys normaalijakaumalla N(Dtip /std)
+
+- SFip Lujuus/jännitys voidaan määrittää kaavalla [ Cohesion + sip tan(j) ] / tip
+
+- dSip tasonsuuntaisen seinämäjännityksen ylitys Dsip = [ 3 s1i - s3i ] - UCS
+
+- RCFip kallion kuntokerroin (Rock Condition Factor) tasonsuuntaiselle seinämäjännitykselle RCFip = [ 3 s1i - s3i ]/UCS
+
+- dTub ubiikkitason leikkausjännityksen ylitys Dtub
+
+- NTub todennäköisyys normaalijakaumalla N(Dtub /std)
+
+- SFub Lujuus/jännitys voidaan määrittää kaavalla [ Cohesion + sub tan(j) ] / tub
+
+- dSub ub-tason seinämäjännityksen ylitys Dsub = [ 3 s1ub - s3ub ] - UCS
+
+- RCFub kallion kuntokerroin (Rock Condition Factor) ub-tason seinämäjännitykselle RCFip = [ 3 s1ub - s3ub ]/UCS
+
+- UB# Piirtää sen UB-joukon numeron (1, 2 tai 3), jolla Dtub:n arvo on suurin
+
+#### Muut:
+
+matl# sen materiaalin numero, jonka sisällä piste sijaitsee. Isäntämateriaali on materiaali numero 1. Tehtävissä, joissa käytetään useita materiaaleja, tulokset voidaan laskea vaihtoehtoisella materiaalivyöhykkeellä.
+
+step# louhintavaiheen numero.
+
+ubd, ubt, ubn ovat ubiikkitason kaltevuuskulma, kaltevuussuunta ja normaali.
+
+#### Muuta:
+
+Cartesian   määrittää karteesisten jännityskomponenttien tulostuksen. Principal   määrittää pääjännityskomponenttien tulostuksen.
+
+#### Huomautuksia:
+
+Tämä toiminto on valittava ennen diskretisointianalyysin suorittamista
+
+Analysis > Discretization.
+
+Pisteitä voidaan määrittää haluttu määrä.
+
+Malli diskretisoidaan määritettyjen pisteiden sijaintien mukaan.

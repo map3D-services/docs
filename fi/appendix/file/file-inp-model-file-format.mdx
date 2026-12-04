@@ -1,0 +1,361 @@
+---
+title: "Tiedosto > INP Model File Format"
+---
+
+INP-muoto on muokattava ASCII-datatiedosto, jonka tiedostopääte on ".INP".
+
+Tämä on suositeltu Map3D-mallimuoto. Kaikki Map3D:n toiminnot ovat tuettuja tässä muodossa.
+
+Tiedosto koostuu seitsemästä osasta:
+
+1. Työn otsikko
+
+2. Ohjausparametrit
+
+3. Lohkojen määrittely
+
+4. Koordinaattien määrittely
+
+5. Materiaaliominaisuuksien määrittely
+
+6. Ruudukon määrittely
+
+7. Louhintavaiheiden määrittely
+
+Kommenttirivin on alettava tähdellä ("*") sarakkeessa 1.
+
+Tyhjät rivit ohitetaan.
+
+Rivin enimmäispituus on 256 merkkiä.
+
+Datakentät voi erottaa toisistaan pilkuilla tai välilyönneillä.
+
+#### 1. Työn otsikko
+
+Tässä osiossa käyttäjä voi määrittää projektille kuvaavan otsikon. Määritä yksi datarivi. Lainausmerkkejä ei tarvita. Vain ensimmäiset 70 merkkiä otetaan käyttöön.
+
+#### 2. Ohjausparametrit
+
+Tässä osiossa käyttäjä voi määrittää ajon ohjausparametrit.
+
+#### _NLD,NIT,NPS RPAR,STOL AL,AG DOL,DON DOC,DOE,DOG,DOR_
+
+Määritä yksi datarivi. Kaikkien parametrien on oltava samalla rivillä.
+
+Vain ensimmäiset 7 parametria ( **_NLD,NIT,NPS  RPAR,STOL  AL,AG_** ) on pakko määrittää. Muille parametreille annetaan oletusarvot, jotka eivät välttämättä sovi käyttötarkoitukseesi.
+
+Parametrien yksityiskohtainen kuvaus on kohdassa CAD > Properties > Control Parameters
+
+**_NPS_** Tämä kohta määrittää analyysissä käytettävien symmetriatasojen lukumäärän. Yleensä symmetriatasoja ei käytetä. Jos symmetriaa käytetään, kaukokentän jännitysten (Stress State) on oltava symmetria-akselin suuntaiset.
+
+**_NPS_** =0   ei symmetriaa **_NPS_** =1 _x_ &lt;=> _-x_ , geometria peilataan _y-z_-tason suhteen **_NPS_** =2 _x_ &lt;=> _-x_ ja _y_ &lt;=> _-y_ , geometria peilataan _y-z_- ja _x-z_-tasojen suhteen **_NPS_** =3 _x_ &lt;=> _-x, y_ &lt;=> _-y_ ja _z_ &lt;=> _-z_ , geometria peilataan _y-z_-, _x-z_- ja _x-y_-tasojen suhteen
+
+**_RPAR_** Matriisin ratkaisun aikana ohjelma muuttaa relaksaatioparametria jatkuvasti pyrkien konvergenssiin mahdollisimman vähillä iteraatioilla. Tämä parametri rajoittaa suurinta käytettävää arvoa. Suositeltu arvo on 1.2 hyvin ehdollistetuille ongelmille. Erittäin huonosti ehdollistetuille ongelmille tulee käyttää arvoa 0.8.
+
+#### 3. Lohkojen määrittely
+
+Tässä osiossa käyttäjä voi määrittää mallin geometrian. Tässä muodostetaan 3D FF -lohkot ja DD-tasot.
+
+**_N  'Block_Name' I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** **_Type  Thickness,Width_**
+
+Määritä yksi datarivi jokaista lohkoa kohti.
+
+Kaikkien parametrien on oltava samalla rivillä. Vain ensimmäiset 5 parametria ( **_N I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** ) on pakko määrittää. Lopeta lohkoluettelo arvolla **_N_** =0. Parametrien yksityiskohtainen kuvaus on kohdissa
+
+CAD > Build > Block
+
+CAD > Build > FF Loop
+
+#### CAD > Build > DD Loop
+
+- **_N_** määrittää lohkon värinumeron. Sitä käytetään lohkon tunnistamiseen materiaalikoodeja asetettaessa sekä lohkon värin asettamiseen graafisessa näytössä. Eri värinumeroita tulee käyttää esittämään lohkojen loogisia ryhmiä (esim. eri tasoja, osioita tai loogisia louhintayksiköitä, kuten avaus- ja louhoslouhintaa). Mahdollisimman monella lohkolla tulee olla sama lohkon tunnistenumero.
+
+Näyttöön on käytettävissä yhteensä 10 väriä. Ne on numeroitu seuraavasti:
+
+1 - 10, 11 - 20, 21 - 30 jne.
+
+siten, että sama väri näytetään numeroille
+
+1, 11, 21...,
+
+- 2, 22, 32...,
+
+3, 23, 33... jne.
+
+- **_'Block_Name'_** määrittää lohkolle kuvaavan nimen (esim. 4540 stope). Ohjelma käyttää tätä nimeä antaessaan tietoja lohkon tilavuudesta sekä virheistä ja varoituksista. Lohkon nimi on valinnainen, mutta jos sitä käytetään, se on kirjoitettava yksinkertaisten lainausmerkkien sisään. Lohkon nimestä käytetään vain ensimmäiset 20 merkkiä.
+
+- **_I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** ovat lohkon kulmat muodostavien koordinaattipisteiden numerot. Ne kuvataan tarkemmin jäljempänä.
+
+- **_Type_** määrittää käytettävän reunaelementin tyypin. Passiivisilla elementeillä (98 passiivisille FF-elementeille ja 99 passiivisille DD-elementeille) voidaan esittää kohteita, jotka otetaan mukaan vain visualisointia varten ja joita ei käytetä varsinaisessa jännitysanalyysissä.
+
+- Kolmiulotteisille kohteille, kuten louhoksille, vaihtoehtoisille materiaalivyöhykkeille ja louhostäytetyille louhoksille, tulee käyttää **_Type_** =1 (fiktiivinen voima) -tyyppisiä elementtejä.
+
+![Figure from page 533](/images/page-533-img-7.png)
+
+- Neljä ensimmäistä kulmaa ( **_I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** ) ovat koordinaattinumeroita, jotka määrittävät kuusisivuisen lohkon yhden sivun (esim. pohjan). Seuraavat neljä kulmaa ( **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** ) määrittävät lohkon vastakkaisen sivun (esim. yläpinnan). Kulmat voi syöttää joko myötä- tai vastapäivään. Mitä tahansa kulmaa voi toistaa kolmisivuisten muotojen ja kiilojen määrittämiseksi. Lohkoja voi liittää yhteen suuremmiksi ja monimutkaisemmiksi louhosmuodoiksi käyttämällä yhteisiä koordinaattinumeroita vierekkäisten lohkojen määrittämiseen.
+
+![Figure from page 533](/images/page-533-img-9.png)
+
+- Halutessasi voit muodostaa pintoja kolmi- tai nelisivuisista pinnoista käyttämällä vain neljää ensimmäistä kulmaa ( **_I1,I2,I3,I4_** ). Seuraavat neljä kulmaa ( **_I5,I6,I7,I8_** ) tulee määrittää nolliksi. Kulmat voi syöttää joko myötä- tai vastapäivään. Mitä tahansa kulmaa voi toistaa kolmisivuisten muotojen ja kiilojen määrittämiseksi.
+
+- Nämä pinnat voi liittää yhteen suuremmiksi ja monimutkaisemmiksi louhosmuodoiksi käyttämällä yhteisiä koordinaattinumeroita vierekkäisten levyjen määrittämiseen. Käyttäjän on huolehdittava siitä, että muodostetaan täysin sulkeutuvat pinnat, joihin ei jää aukkoja eikä puuttuvia levyjä.
+
+- **_Type_** =2 (siirtymäepäjatkuvuus) -tyyppisiä elementtejä tulee käyttää levymäisten louhosten, murtumien ja siirrostasojen mallintamiseen.
+
+![Figure from page 534](/images/page-534-img-1.png)
+
+- Pinnat muodostetaan kolmi- tai nelisivuisista pinnoista käyttämällä vain neljää ensimmäistä kulmaa ( **_I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** ). Seuraavat neljä kulmaa ( **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** ) tulee määrittää nolliksi. Kulmat voi syöttää joko myötä- tai vastapäivään. Mitä tahansa kulmaa voi toistaa kolmisivuisten muotojen ja kiilojen määrittämiseksi.
+
+- Nämä pinnat voi liittää yhteen suuremmiksi ja monimutkaisemmiksi muodoiksi käyttämällä yhteisiä koordinaattinumeroita vierekkäisten pintojen määrittämiseen.
+
+- **_Thickness_** Tätä parametria käytetään vain tyypin 2 (siirtymäepäjatkuvuus) elementeille, joilla se määrittää täyteaineen näennäisen paksuuden (eli siirrosmurskeen paksuuden, saumaleveyden, louhintaleveyden tai pilarin korkeuden). Tämän kohteen normaalisiirtymä (sulkeuma) rajoittuu täytettynä tähän paksuuteen. Lisäksi normaalisiirtymä (sulkeuma) ja leikkaussiirtymä (liukuma) jaetaan arvolla _Thickness_ täyteaineessa syntyvän venymän määrittämiseksi. Parametri tulee antaa samoissa yksiköissä kuin koordinaattipaikat (eli metreinä tai jalkoina).
+
+- **_Width_** määrittää suurimman sallitun leveyden.
+
+- Tämän parametrin avulla voi pakottaa tasaisen diskretisoinnin valituille kohteille. Arvoa määritettäessä on noudatettava äärimmäistä varovaisuutta, koska pieni arvo voi helposti johtaa valtavaan ongelman kokoon.
+
+- Yleensä tämä parametri tulee jättää tyhjäksi (eli käyttämättä), ja diskretisointi tulee jättää parametrien **_AL_** ja **_AG_** varaan. Nämä jälkimmäiset parametrit keskittävät elementit vain alueille, joilta analyysitulokset pyydetään, mikä optimoi elementtien käytön ja minimoi ongelman koon.
+
+- Esimerkki tämän parametrin käytöstä on kohdassa Tabular Mining Example.
+
+#### Yksinkertainen esimerkki
+
+![Figure from page 535](/images/page-535-img-1.png)
+
+Havainnollistetaan mallin rakentamista kolmiulotteisilla rakennuspalikoilla yksinkertaisen vetopisteasetelman rakentamisen avulla. Tämä malli on koottu seitsemästä lohkosta. Lohkot 1, 2 ja 3 muodostavat vetotunnelin, lohko 4 muodostaa poikkiajon, lohkot 5 ja 6 esittävät vetopistettä ja lohko 7 esittää louhosta. Map3D tunnistaa ja poistaa pinnat, jotka ovat vierekkäisten lohkojen yhteisiä.
+
+Monella lohkolla voi olla sama lohkonumero (väri), jolloin lohkoryhmällä voi muodostaa monimutkaisia louhosmuotoja. Tärkeää on käyttää mahdollisimman vähän lohkonumeroita, koska kaikki eri lohkonumeroita omaavien lohkojen väliset pinnat säilytetään tietokannassa.
+
+![Figure from page 535](/images/page-535-img-4.png)
+
+Saman vetopisteasetelman koordinaattinumerot tarvitaan, jos mallin haluaa rakentaa Map3D:n syöttötiedoston määrittelyllä. Lohkot numeroitaisiin seuraavasti:
+
+- Block Specification
+
+- N 'Block Name' I1,I2,I3,I4 I5,I6,I7,I8 Type,Thic,Width
+
+- 1 'Block 1' 1 2 7 8 9 10 15 16 1 0 0
+
+- 1 'Block 2' 2 3 6 7 10 11 14 15 1 0 0
+
+- 1 'Block 3' 3 4 5 6 11 12 13 14 1 0 0
+
+- 1 'Block 4' 7 6 26 25 15 14 30 29 1 0 0
+
+- 2 'Block 5' 25 26 27 28 29 30 31 32 1 0 0
+
+- 2 'Block 6' 21 22 23 24 25 26 27 28 1 0 0
+
+- 2 'Block 7' 17 18 19 20 21 22 23 24 1 0 0
+
+0
+
+#### 4. Koordinaattien määrittely
+
+Tässä osiossa käyttäjä voi määrittää koordinaattipaikat, joita käytetään lohkojen, DD-tasojen ja ruudukkotasojen kulmien määrittämiseen.
+
+#### _M X,Y,Z_
+
+Määritä yksi datarivi jokaista koordinaattipistettä kohti. Kaikkien parametrien on oltava samalla rivillä. Kaikki neljä parametria ( **_M X,Y,Z_** ) on pakko määrittää. Lopeta koordinaattiluettelo arvolla N=0.
+
+**_M_** Tämä parametri on koordinaattinumero. Koordinaatit voi syöttää missä tahansa haluamassasi järjestyksessä.
+
+- **_X,Y,Z_** Nämä parametrit ovat koordinaattipaikka. Suositeltavaa on käyttää **_X_**-koordinaattia itään, **_Y_**-koordinaattia pohjoiseen ja **_Z_**-koordinaattia korkeuteen (positiivinen ylöspäin). Arvot tulee antaa pituusyksiköissä (metreinä tai jalkoina).
+
+#### 5. Materiaaliominaisuuksien määrittely
+
+Tässä osiossa käyttäjä voi määrittää mallissa käytettävien materiaalien ominaisuudet. Kunkin materiaalin ominaisuudet määritetään kolmen rivin ryhmissä, jotka määrittävät vastaavasti jännitystilan, konstitutiiviset parametrit ja lujuusparametrit.
+
+**_M_ sa, sb, sc   Dsa, Dsb, Dsc** **_Ta,Pa,Tc   Datum   t/h_ ,D** **_t/h Mt   E_ p** **_,E_ r** **_v_ p** **_,v_ r** **_G_ n** **_,G_ s** **_A,C   'Material Name'_**
+
+#### _Mf T_ o p , _T_ o r _UCS_ p , _UCS_ r _Cohesion_ p , _Cohesion_ r fp , fr fi
+
+Parametrien yksityiskohtainen kuvaus on kohdassa CAD > Properties > Material Properties
+
+- Määritä kolme datariviä jokaista materiaalia kohti ja lopeta luettelo arvolla _N=0_.
+
+#### Materiaaliominaisuuksien määrittely - rivi 1 - jännitystila
+
+Tämä datarivi määrittää materiaalin **_N_** alkujännitystilan. Materiaalinumero 1 on varattu isäntäkalliomassalle.
+
+**_M_ sa, sb, sc   Dsa, Dsb, Dsc** **_Ta,Pa,Tc   Datum   t/h_ ,D** **_t/h_**
+
+Määritä yksi numeerinen datarivi jokaista materiaalia kohti. Kaikkien parametrien on oltava samalla rivillä. Vain ensimmäiset 4 parametria ( **_M_ sa, sb, sc** ) on pakko määrittää. Parametrien yksityiskohtainen kuvaus on kohdassa Stress State
+
+#### Materiaaliominaisuuksien määrittely - rivi 2 - konstitutiiviset ominaisuudet
+
+Konstitutiiviset ominaisuudet voi määrittää viidellä eri tavalla,
+
+**_Mt_ =1** **_E_ p** **_,E_ r** **_v_ p** **_,v_ r** **_G_ n** **_,G_ s** **_0,0   A,C   'Material Name'_**
+
+- missä **_E_ p** **_,E_ r** **_v_ p** **_,v_ r** ovat vastaavasti kimmomoduulin (kalliomassan mittakaavassa - deformaatiomoduuli) ja Poissonin luvun huippu- ja jäännösarvot
+
+#### _E_ = 9 _BS_ /(3 _B_ + _S_ )
+
+#### _v_ = (3 _B_ -2 _S_ )/(6 _B_ +2 _S_ )
+
+**_G_ n** **_,G_ s** ovat vastaavasti normaali- ja leikkausviskositeettimoduulit,
+
+- **_A,C_** ovat vastaavasti laajenemiskerroin ja johtavuus (käytetään vain Map3D Thermal-Fluid Flow -ohjelmassa).
+
+Lisätietoja on kohdissa
+
+**Mohr-Coulomb in 3D FF Blocks**
+
+**Mohr-Coulomb in DD Planes**
+
+- **_Mt_ =2** **_B_ p** **_,B_ r** **_S_ p** **_,S_ r** **_G_ n** **_,G_ s** **_0,0   A,C   'Material Name'_**
+
+   - missä **_B_ p** **_,B_ r** **_S_ p** **_,S_ r** ovat vastaavasti tilavuus- ja leikkausmoduulin huippu- ja jäännösarvot,
+
+**_B_ =** **_E_ (1-2** **_v_ )/3**
+
+**_S_ =** **_E_ / [ 2(1+** **_v_ ) ]**
+
+**_G_ n** **_,G_ s** ovat vastaavasti normaali- ja leikkausviskositeettimoduulit,
+
+   - **_A,C_** ovat vastaavasti laajenemiskerroin ja johtavuus (käytetään vain Map3D Thermal-Fluid Flow -ohjelmassa).
+
+- **_Mt_ =3** **_Kn_ p** **_,Kn_ r** **_Ks_ p** **_,Ks_ r** **_G_ n** **_,G_ s** **_0,0   A,C   'Material Name'_**
+
+   - missä **_Kn_ p** **_,Kn_ r** **_Ks_ p** **_,Ks_ r** ovat vastaavasti normaali- ja leikkausjäykkyyden huippu- ja jäännösarvot,
+
+#### _K_ n = _N/Thickness K_ s = _S/Thickness_
+
+**_G_ n** **_,G_ s** ovat vastaavasti normaali- ja leikkausviskositeettimoduulit,
+
+- **_A,C_** ovat vastaavasti laajenemiskerroin ja johtavuus (käytetään vain Map3D Thermal-Fluid Flow -ohjelmassa).
+
+Tätä materiaalityyppiä voi käyttää vain DD-tasoissa.
+
+**_Mt_ =4** **_N_ p** **_,N_ r** **_S_ p** **_,S_ r** **_G_ n** **_,G_ s** **_B,Et   A,C   'Material Name'_**
+
+- missä **_N_ p** **_,N_ r** **_S_ p** **_,S_ r** ovat vastaavasti normaali- ja leikkausmoduulin huippu- ja jäännösarvot,
+
+- **_G_ n** **_,G_ s** ovat vastaavasti normaali- ja leikkausviskositeettimoduulit,
+
+- **_A,C_** ovat vastaavasti laajenemiskerroin ja johtavuus (käytetään vain Map3D Thermal-Fluid Flow -ohjelmassa).
+
+Tätä materiaalityyppiä voi käyttää vain DD-tasoissa.
+
+Lisätietoja on kohdassa **Fault-Gouge in DD planes**
+
+**_Mt_ =5** **_N_ p** **_,N_ r** **_S_ p** **_,S_ r** **_G_ n** **_,G_ s** **_B,Et   A,C   'Material Name'_**
+
+- missä **_N_ p** **_,N_ r** **_S_ p** **_,S_ r** ovat vastaavasti normaali- ja leikkausmoduulin huippu- ja jäännösarvot,
+
+- **_G_ n** **_,G_ s** ovat vastaavasti normaali- ja leikkausviskositeettimoduulit,
+
+- **_B,Et_** ovat vastaavasti puristusraja ja siirtymävenymä,
+
+- **_A,C_** ovat vastaavasti laajenemiskerroin ja johtavuus (käytetään vain Map3D Thermal-Fluid Flow -ohjelmassa).
+
+Tätä materiaalityyppiä voi käyttää vain DD-tasoissa. Lisätietoja on kohdassa **Backfill-Hyperbolic in DD planes**
+
+Isäntäkalliomassalle ja FF-elementtien ympäröimille epähomogeenisille vyöhykkeille arvon **_Mt_** on oltava 1 tai 2. DD-elementteihin sijoitettavalle täyteaineelle voi käyttää mitä tahansa **_Mt_**-arvoa.
+
+Kimmoisessa analyysissä käytetään vain huippuarvoa. Epälineaarisessa analyysissä (siirroksen liukuminen tai materiaalin myötääminen Map3D Non-Linear -ohjelmassa) jäännösarvoa käytetään vasta materiaalin myötäämisen jälkeen.
+
+![Figure from page 538](/images/page-538-img-3.png)
+
+#### Materiaaliominaisuuksien määrittely - rivi 3 - lujuusparametrit
+
+Määritä yksi numeerinen datarivi jokaista materiaalia kohti.
+
+Kaikkien parametrien on oltava samalla rivillä.
+
+Kaikki parametrit on määritettävä, jos **_Mf_** ei ole nolla. Lujuusparametrit voi määrittää neljällä eri tavalla:
+
+#### _Mf_ =0
+
+Murtokriteeriä ei käytetä.
+
+**_Mf_ =1** **_To_ p** **_,To_ r** **_UCS_ p** **_,UCS_ r** **_Cohesion_ p** **_,Cohesion_ r wp** **_,_ wr wi**
+
+Nämä parametrit on määritelty yksityiskohtaisesti kohdissa
+
+**Mohr-Coulomb in 3D FF Blocks**
+
+**Mohr-Coulomb in DD Planes**
+
+**_Mf_ =2** **_To_ p** **_,To_ r sc p** **_,_ sc r** **_m_ p** **_,m_ r** **_s_ p** **_,s_ r** Nämä parametrit on määritelty yksityiskohtaisesti kohdassa
+
+**Hoek-Brown in 3D FF Blocks**
+
+#### _Mf_ =3 _To_ p _,To_ r _UCS_ p _,UCS_ r _Cohesion_ p _,Cohesion_ r wp _,_ wr
+
+Nämä parametrit on määritelty yksityiskohtaisesti kohdassa
+
+**Drucker-Prager in 3D FF Blocks**
+
+#### 6. Ruudukon määrittely
+
+Tässä osiossa käyttäjä voi määrittää ruudukkotasojen sijainnin, joilla analyysitulokset lasketaan.
+
+**_N  'Gird_Name' I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** 0,0,0,0
+
+**_N  'Grid_Name' I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** **_Type  Thickness,Width_**
+
+Määritä yksi datarivi jokaista lohkoa kohti.
+
+Kaikkien parametrien on oltava samalla rivillä.
+
+Lopeta ruudukkoluettelo arvolla **_N_** =0.
+
+- **_N_** Tämä parametri on ruudukon numero. Ruudukot tulee numeroida peräkkäin alkaen luvusta 1, mutta ne voi syöttää missä tahansa haluamassasi järjestyksessä.
+
+**_I3 I2_**
+
+**_I4 I1_**
+
+- **_'Grid_Name'_** Tämän parametrin avulla käyttäjä voi antaa ruudukolle kuvaavan nimen (esim. HW grid through 4540 stope). Ohjelma käyttää tätä nimeä antaessaan ruudukkoa koskevia tietoja. Ruudukon nimi on valinnainen, mutta jos sitä käytetään, se on kirjoitettava yksinkertaisten lainausmerkkien sisään. Ruudukon nimestä käytetään vain ensimmäiset 20 merkkiä.
+
+- **_I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** Nämä parametrit ovat ruudukon kulmat muodostavien koordinaattipisteiden numerot.
+
+Ruudukot muodostetaan nelisivuisista tasoista. Kulmat voi syöttää joko myötä- tai vastapäivään.
+
+**_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** Näitä parametreja ei käytetä, ja ne tulee määrittää nolliksi. **_Thickness_** Tätä parametria ei käytetä, ja se tulee määrittää nollaksi. **_Spacing_** määrittää suurimman sallitun välin.
+
+- Tämän parametrin avulla voi pakottaa tasaisen diskretisoinnin ruudukolle. Arvoa määritettäessä on noudatettava äärimmäistä varovaisuutta, koska pieni arvo voi helposti johtaa valtavaan ongelman kokoon.
+
+- Yleensä tämä parametri tulee asettaa nollaksi (eli jättää käyttämättä), ja diskretisointi tulee jättää parametrien **_AL_** ja **_AG_** varaan. Nämä jälkimmäiset parametrit keskittävät elementit vain alueille, joilta analyysitulokset pyydetään, mikä optimoi elementtien käytön ja minimoi ongelman koon.
+
+#### 7. Louhintavaiheiden määrittely
+
+Tässä kohdassa käyttäjä voi määrittää materiaalikoodin, joka annetaan valituille kohteille kussakin louhintavaiheessa.
+
+#### _'Mining_Step_Title'_
+
+#### _N, Mc_
+
+Määritä yksi numeerinen datarivi jokaista lohkomäärittelyä kohti.
+
+Kaikkien parametrien on oltava samalla rivillä.
+
+Kaksi parametria ( **_N,Mc_** ) on pakko määrittää.
+
+Louhintajärjestys määritetään määrittämällä toistuvasti luettelo materiaalikoodeista. Jokainen luettelo päätetään arvolla **_N_** =0. Kussakin louhintavaiheessa tarvitsee määrittää vain ne materiaalikoodit, jotka muuttuvat. Lohkot pysyvät passiivisina, kunnes niille annetaan materiaalikoodi.
+
+Lohkoille, joille ei koskaan anneta materiaalikoodia, annetaan lohkotyyppi 98 tai 99 (eli passiivinen). Nämä lohkot sisällytetään tietokantaan vain visualisointia varten, eikä niitä käytetä analyysissä, eikä näille pinnoille muodosteta leikkauksia.
+
+- **_'Mining_Step_Title'_** Tämän parametrin avulla käyttäjä voi antaa kullekin louhintavaiheelle kuvaavan nimen. Ohjelma käyttää tätä nimeä antaessaan louhintavaihetta koskevia tietoja. Parametri on valinnainen, mutta jos sitä käytetään, se on kirjoitettava yksinkertaisten lainausmerkkien sisään.
+
+- **_N_** Tämä parametri on lohkon tunnistenumero, jolla tunnistetaan, mille lohkoille annettu materiaalikoodi määrätään. Ne voi syöttää missä tahansa haluamassasi järjestyksessä. Arvo 0 päättää kunkin louhintavaiheen luettelon.
+
+**_Mc_** Tämä parametri asettaa lohkon materiaalikoodin. **_Mc_** _=0_ tarkoittaa, että pintajännitykset ovat nolla. Tätä käytetään yleensä osoittamaan jännityksettömiä louhospintoja.
+
+**_Mc=-M_** Negatiivinen materiaalinumero lisää (kohdistaa) materiaalin alkujännitystilan reunaehdoksi. Näin voit määrittää haluamasi pintakuormitustilat. Tämä vastaa käytännössä sellaisen materiaalin lisäämistä, jonka jäykkyys on nolla ja joka ei siten voi kerryttää eikä vapauttaa jännitystä. Tätä käytetään yleensä osoittamaan louhoksia, joissa on jokin sisäinen jännitystila kallion tuennan, louhostäytteen tai aktiivisen paineistuksen vuoksi.
+
+Useimmissa analyyseissä isäntäkallio on niin jäykkä louhostäytteeseen verrattuna, että jännityksen kertyminen tai vapautuminen on merkityksetöntä. Poikkeuksena ovat epälineaarinen materiaalin muodonmuutos tai suuret sulkeumaalueet.
+
+**_Mc=+M_** Positiivinen materiaalinumero **_M_** määrittää materiaalin **_M_** lisäämisen kyseiselle materiaalille määritettyyn alkujännitystilaan. Materiaali sijoitetaan siten, että sen alkujännitystila on sama kuin materiaalin alkujännitystila, minkä jälkeen se saa kerryttää tai vapauttaa jännitystä muodonmuutoksen mukana. Jännityksen muutoksen suuruus riippuu lisätyn materiaalin jäykkyydestä. Tällä vaihtoehdolla annetaan vaihtoehtoiset materiaaliominaisuudet tyypin 1 lohkojen määrittämille vyöhykkeille tai sijoitetaan siirrosmurske- tai louhostäytemateriaalia tyypin 2 elementteihin (siirtymäepäjatkuvuudet) siirrosten tai louhostäytettyjen levymäisten louhosvyöhykkeiden simuloimiseksi.
+
+- Tätä ominaisuutta havainnollistaa seuraava yksinkertainen esimerkki:
+
+* Mining Step Specification * Mining Step #1 * N,Mc
+
+'Block #1 is assigned properties of Ore Material #2' 1   2 0
+
+'Block #1 is excavated'
+
+1   0 0 'Block #1 is backfilled with Material #3' 1   3 0

@@ -1,0 +1,27 @@
+---
+title: "Disk Performance Test"
+---
+
+Testaa kiintolevyjärjestelmän suorituskykyä.
+
+Testi simuloi Map3D:n toimintaa BEM-analyysin ratkaisuvaiheessa.
+
+Buffer Size - Levylle luettaessa ja kirjoitettaessa käytettävän puskurin koko. Map3D käyttää tiedostojen luku- ja kirjoitusoperaatioissa 256 kt:n puskuria.
+
+Write Through - Ohjaa järjestelmän kirjoittamaan välimuistien läpi suoraan levylle. Map3D käyttää tiedostojen kirjoituksessa asetusta "Write Through".
+
+No Buffering - Ohjaa järjestelmän kirjoittamaan tiedostoon ilman välipuskurointia tai välimuistia. Map3D käyttää tiedostojen kirjoituksessa asetusta "No Buffering".
+
+Asynchronous I/O - Ohjaa järjestelmän suorittamaan useamman kuin yhden luku- ja/tai kirjoitusoperaation samanaikaisesti. Tämä valinta on tuettu vain Windows NT/2000 -käyttöjärjestelmissä. Map3D voidaan ohjata käyttämään tätä ominaisuutta valinnalla
+
+#### Analysis > Options > Async I/O
+
+Size MB - Testissä käytettävän tiedoston koko. Testi suositellaan tehtäväksi suurella tiedostokoolla (huomattavasti RAM-muistin määrää suuremmalla). Drive - Testissä käytettävä levyasema.
+
+Tärkeät tulokset ovat:
+
+Write rate - levylle sekunnissa kirjoitettujen megatavujen määrä. Arvon tulisi olla yli 5-10 MB/s.
+
+Read rate - levyltä sekunnissa luettujen megatavujen määrä. Arvon tulisi olla yli 5-10 MB/s.
+
+Multiply/sec - sekunnissa suoritettujen liukulukukertolaskujen määrä. Arvon tulisi olla yli 50 MFLOPS.
