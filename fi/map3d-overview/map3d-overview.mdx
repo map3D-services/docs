@@ -1,0 +1,27 @@
+---
+title: "Map3D-yleiskatsaus"
+---
+
+Map3D pystyy simuloimaan kaikkea yksinkertaisista levymäisistä muodoista yksityiskohtaisiin kolmiulotteisiin louhintamuotoihin ja koko kaivoksen kattaviin suurimittakaavaisiin ongelmiin. Käyttäjien mallin rakentamisessa ja tulkinnassa kohtaamat vaikeudet riippuvat siitä, kuinka monimutkaista simulointia kulloinkin tarvitaan. Vaikka yksinkertaiset levymäiset mallit tai yksittäiset tunnelit ovat nopeita ja helppoja rakentaa Map3D:ssä, monimutkaisten kolmiulotteisten ongelmien käsittely ja tulkinta on luonnostaan vaikeaa.
+
+Map3D:ssä on täysin itsenäinen CAD-toiminto. Yksi helppokäyttöisyyden avaintekijöistä on mallin rakentaminen joko perinteisillä pintaelementeillä tai sisäänrakennetulla kiinteiden kappaleiden mallinnustekniikalla. Näin käyttäjät voivat rakentaa malleja kolmiulotteisista rakennuspalikoista. Näitä palikoita, jotka voivat olla minkä tahansa muotoisia ja kokoisia, käytetään louhintojen ja kulkuyhteyksien rakentamiseen sekä suurten tai epäsäännöllisen muotoisten epähomogeenisten vyöhykkeiden (malmivyöhykkeet, juonet ja myötövyöhykkeet) määrittämiseen. Kaiken mallin rajan ulkopuolella olevan materiaalin oletetaan olevan umpinaista isäntämateriaalia. Suora liittymä Deswikiin mahdollistaa Map3D-geometrioiden luomisen, mukaan lukien Map3D-lohkojen nimien, värien ja louhintajärjestyksen määrittäminen.
+
+Ohjelma muodostaa automaattisesti leikkaukset louhintojen, siirrosten ja useiden materiaalivyöhykkeiden välille. Yhdistämällä tämän ominaisuuden sisäänrakennettuihin Boolen operaatioihin voidaan rakentaa helposti monimutkaisia monivaiheisia louhintajärjestyksiä.
+
+Levymäisten louhintamuotojen nopeaa rakentamista varten on toteutettu erityisominaisuuksia. Käyttäjän tarvitsee vain määrittää kunkin louhintavaiheen ääriviiva, ja Map3D rakentaa tarvittavat elementit automaattisesti. Ääriviivan ei tarvitse olla tasomainen. Itse asiassa kelpaa mikä tahansa kolmiulotteisten pisteiden rajaama monitahokas. Monimutkainen, useita malmikerroksia käsittävä ja ei-levymäinen (aaltoileva tai siirtyvä) louhinta voidaan simuloida helposti. Leikkaavia siirroksia tai kolmiulotteisia juonia voidaan simuloida.
+
+Levymäinen louhinta voidaan tarvittaessa pursottaa kolmiulotteisiksi lohkoiksi ja muuntaa takaisin levymäiseksi louhinnaksi. Näin yksityiskohtaisten avauskäytävien rakentaminen onnistuu hyvin nopeasti. Lisäksi mallin eri osia voidaan simuloida levymäisellä approksimaatiolla, kun taas kiinnostavilla alueilla voidaan saada yksityiskohtaisia tuloksia käyttämällä todellisia kolmiulotteisia muotoja.
+
+Rautalankamuotoiset kaivossuunnitelmien ääriviivat ja louhintageometriat voidaan digitoida Map3D:n sisällä tai tuoda useista lähteistä, kuten AutoCAD-DXF-tiedostoista ja yleisestä ASCII-muotoisesta PNT-formaatista. Käyttäjä voi rakentaa interaktiivisesti 3D-lohkoista ja tasoista koostuvan mallin Map3D:n sisäänrakennetuilla CAD-ominaisuuksilla. Geometristen ääriviivojen tai vapaan käden piirroksen perusteella käyttäjä valitsee lohkojen ja tasojen kulmat mallin rakentamisen viimeistelemiseksi. Kaikki tämä tehdään graafisesti CAD-käyttöliittymän kattavilla työkaluilla.
+
+Malli koostuu yhdestä tai useammasta toisiinsa yhdistetystä tai yhdistämättömästä lohkosta ja/tai tasosta, jotka voidaan louhia ja täyttää määritetyssä järjestyksessä. Ohjelma diskretisoi lohkojen ja tasojen pinnat sen jälkeen useiksi reunaelementeiksi. Laaja virheentarkistus auttaa käyttäjää tunnistamaan, onko geometria topologisesti kelvollinen.
+
+Samoja syöttötietoja voidaan käyttää kimmoiseen, lämpö- ja nestevirtausanalyysiin tai epälineaariseen analyysiin
+
+Map3D-versiot
+
+Analyysitulokset voidaan esittää tasa-arvokäyrinä elementtien pinnoilla tai useilla käyttäjän määrittämillä kenttäpisteruudukkotasoilla. Nämä jälkimmäiset tasot voidaan sijoittaa mihin tahansa haluttuun kohtaan, ja niillä voidaan esittää jännitysten, venymien, siirtymien, lujuuskertoimien tai näiden komponenttien mielivaltaisten yhdistelmien tasa-arvokäyriä. Viivamaisia ja/tai värillä täytettyjä tasa-arvokäyriä voidaan luoda, ja käytettävissä on valintoja merkinnöille, trajektoreille, läpinäkyvyydelle, ruudukkoviivoille ja muulle.
+
+Tulokset voidaan viedä monessa muodossa, kuten rasterimuotoisina ruudunkaappauksina, vektorimuotoisina ruudunkaappauksina tai valittuina ruudukko- tai pintapisteinä käyttäjän määrittämässä muodossa.
+
+#### Sovellukset

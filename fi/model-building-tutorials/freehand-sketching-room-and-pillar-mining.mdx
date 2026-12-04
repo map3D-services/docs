@@ -1,0 +1,619 @@
+---
+title: "Vapaakätinen luonnostelu - kammio-pilarilouhinta"
+---
+
+![Figure from page 76](/images/page-76-img-2.png)
+
+Vapaakätisen luonnostelutekniikan havainnollistamiseksi aloitetaan rakentamalla yksinkertainen hiilen kammio-pilarilouhinnan geometria. Tunnelit ovat 2 m leveitä ja 2 m korkeita, ja hiilipilarit ovat 6 m itään ja 4 m länteen.
+
+Haluamme aloittaa puhtaalta pöydältä, joten valitsemme
+
+File > New Model
+
+Ennen aloittamista huomaa, että käyttäjä voi viedä hiiren osoittimen minkä tahansa painikkeen päälle nähdäkseen työkaluvihjeen, joka kertoo painikkeen toiminnon. Lisäksi käyttäjä voi napsauttaa mitä tahansa kohdetta hiiren kakkospainikkeella saadakseen yksityiskohtaiset ohjeet kyseisestä toiminnosta.
+
+#### Risteyksen rakentaminen
+
+![Figure from page 77](/images/page-77-img-3.png)
+
+Rakennetaan ensin risteys. Se rakennetaan lohkoilla, joissa on 8 kulmaa. Rakenna ensimmäinen lohko komennolla CAD > Build > FFLoop. Tämän toiminnon voi valita CAD-työkalupalkista seuraavasti (ota CAD-työkalupalkki käyttöön, jos se ei ole näkyvissä, komennolla Tools > CAD Toolbar):
+
+#### Valitse CAD-työkalupalkista CAD > Build
+
+Näkyviin tulee rakennustoimintojen alavalikko
+
+Valitse nyt
+
+#### CAD > Build > FFLoop
+
+Koska piirrämme vapaakätisesti, meidän on otettava tartuntaruudukko käyttöön. Tämä tehdään komennolla CAD > Snap > Rectangular Grid Snap. Tämän toiminnon voi valita Build Entity -työkalupalkista
+
+![Figure from page 77](/images/page-77-img-13.png)
+
+Ota tartuntaruudukko käyttöön valitsemalla
+
+#### CAD > Snap > Rectangular Grid Snap
+
+(tämä on tehtävä vain, jos ruudukkotartuntapainike ei ole jo korostettuna).
+
+Kursorin nykyisen sijainnin koordinaatit näkyvät tilarivillä. Huomaat, että x- ja y-arvot muuttuvat kursoria liikuttaessa, mutta z-arvo ei muutu. Aseta nykyinen z-arvo napsauttamalla CAD > Snap > Cursor/Grid Setup, jolloin näkyviin tulee seuraava ikkuna:
+
+![Figure from page 78](/images/page-78-img-1.png)
+
+Aseta origo ja tartuntaväli seuraavasti:
+
+X-Origin > 0 Y-Origin > 0 Z-Origin > 0 Snap spacing > 1
+
+Jos kursorin hiusristikko ei liiku x-y-tasossa, valitse
+
+painike.
+
+Tämä asettaa tartuntatilaksi ruudukon. Tässä tilassa hiusristikon risteyskohdassa ei näytetä valintaruutua, ja kursorin liike rajoittuu määritettyyn ruudukkoväliin. Kun liikutat kursoria näytöllä, kursori hyppää paikasta toiseen ruudukkovälin verran (tässä tapauksessa 1 metri).
+
+Näet, että FFLoop-rakennusrutiini kehottaa tilarivillä antamaan lohkon ensimmäisen kulman
+
+Input: Select Point 1
+
+Liikuta kursoria, kunnes löydät ensimmäisen pisteen
+
+x,y,z >  0  0  0
+
+Valitse tämä piste napsauttamalla hiiren vasenta painiketta kerran.
+
+Sinua pyydetään nyt antamaan lohkon seuraava kulma
+
+Input: Select Point 2
+
+Kursoria liikuttaessa näet, että näytön vasemmassa alakulmassa ei näy vain kursorin nykyinen sijainti, vaan myös nykyisen pisteen siirtymä viimeksi valittuun pisteeseen nähden (eli siirtymävektori pisteestä 1 pisteeseen 2). Valitse piste 2 kohdasta
+
+x,y,z >  2  0  0
+
+Toista tämä valinta pisteelle 3
+
+x,y,z >  2  2  0
+
+ja pisteelle 4
+
+x,y,z >  0  2  0
+
+Jos valitset pisteelle väärän sijainnin, peru valinta kumoamispainikkeella
+
+#### CAD > Build > Undo Point ja yritä sitten uudelleen.
+
+Valitse lopuksi ensimmäinen piste uudelleen
+
+x,y,z >  0  0  0
+
+Kun ensimmäinen piste on valittu uudelleen, lohkon pohja on muodostettu kokonaan. Näkyviin tulee viesti
+
+Loop complete: Start next loop.
+
+Lohkon rakentaminen viimeistellään joko muuttamalla korkeutta ja valitsemalla jäljellä olevat 4 pistettä (eli pisteet 5, 6, 7 ja 8) tai luomalla ne ensimmäisistä 4 kulmasta lisäämällä niihin siirtymä. Jos haluat käyttää jälkimmäistä menettelyä, valitse siirtotoiminto Build Entity -työkalupalkista
+
+#### CAD > Build > Extrude/Offset Remaining
+
+Siirtymävektori kysytään seuraavasti
+
+![Figure from page 79](/images/page-79-img-12.png)
+
+Anna siirtymä seuraavasti:
+
+X-offset > 0 Y-offset > 0 Z-offset > 2
+
+Pisteet 5, 6, 7 ja 8 luodaan pisteistä 1, 2, 3 ja 4 lisäämällä siirtymäarvot niiden koordinaatteihin.
+
+![Figure from page 79](/images/page-79-img-16.png)
+
+Kun lohko on rakennettu, sinua pyydetään automaattisesti antamaan lohkon ominaisuudet ( CAD > Build > FFLoop)
+
+![Figure from page 80](/images/page-80-img-3.png)
+
+Anna seuraavat:
+
+Block Name: Intersection Element Type: Fictitious Force Block Colour: 1
+
+Tämä risteyslohko tulee louhia louhintavaiheessa 1. Tämä ilmaistaan määrittämällä
+
+Mining Step 1: 0
+
+Olemme nyt valmiit ja voimme rakentaa tämän lohkon painamalla
+
+painike.
+
+![Figure from page 81](/images/page-81-img-1.png)
+
+#### Näkymän siirtäminen
+
+Lohkoa rakennettaessa tai milloin tahansa muulloin käyttäjä voi vapaasti siirtää geometriaa (siirtää, kiertää tai zoomata) visualisoinnin helpottamiseksi. Tämä onnistuu helposti usealla tavalla (katso Mallin kiertäminen ja Mallin siirtäminen).
+
+#### Tunnelin 1 rakentaminen
+
+Lisälohkoja voi nyt rakentaa valitsemalla FFLoop-rakennustoiminnon uudelleen
+
+#### CAD > Build > FFLoop
+
+Rakennetaan seuraava lohko ensimmäisen viereen. Valitse piste 1 kohdasta
+
+x,y,z >  2  0  0
+
+Haluamme valita pisteen 2 kohdasta
+
+x,y,z >  8  0  0
+
+![Figure from page 82](/images/page-82-img-1.png)
+
+mutta tämä sijainti on näytön rajojen ulkopuolella. Ongelman voi ratkaista zoomaamalla yksinkertaisesti loitommas (Mallin siirtäminen).
+
+Piste 2 voidaan nyt valita helposti.
+
+Valitse piste 3 kohdasta
+
+x,y,z >  8  2  0
+
+Valitse piste 4 kohdasta
+
+x,y,z >  2  2  0
+
+Valitse lopuksi ensimmäinen piste uudelleen
+
+x,y,z >  2  0  0
+
+Kun ensimmäinen piste on valittu uudelleen, lohkon pohja on muodostettu kokonaan. Näkyviin tulee kuten aiemmin viesti
+
+Loop complete: Start next loop.
+
+Siirrä nyt tämän lohkon jäljellä olevat pisteet siirtotoiminnolla
+
+#### CAD > Build > Extrude/Offset Remaining
+
+Siirtymävektori kysytään seuraavasti
+
+![Figure from page 83](/images/page-83-img-1.png)
+
+Anna siirtymä seuraavasti:
+
+X-offset > 0 Y-offset > 0 Z-offset > 2
+
+Kun lohko on rakennettu, sinua pyydetään automaattisesti antamaan kohteen ominaisuudet ( CAD > Build > FFLoop)
+
+![Figure from page 80](/images/page-80-img-3.png)
+
+Anna seuraavat:
+
+Block Name: Roadway
+
+Element Type: Fictitious Force Block Colour: 1
+
+Tämä tunnelilohko tulee louhia louhintavaiheessa 1. Tämä ilmaistaan määrittämällä Mining Step 1: 0
+
+Olemme nyt valmiit ja voimme rakentaa tämän lohkon painamalla painiketta.
+
+#### Tunnelin 2 rakentaminen
+
+Rakennetaan kolmas lohko
+
+![Figure from page 84](/images/page-84-img-6.png)
+
+valitsemalla piste 1 kohdasta
+
+x,y,z >  2  2  0
+
+Valitse piste 2 kohdasta
+
+x,y,z >  2  6  0
+
+Valitse piste 3 kohdasta
+
+x,y,z >  0  6  0
+
+Valitse piste 4 kohdasta
+
+x,y,z >  0  2  0
+
+Valitse ensimmäinen piste uudelleen pohjan rakentamisen viimeistelemiseksi
+
+x,y,z >  2  0  0
+
+siirrä sitten jäljellä olevat pisteet kuten aiemmin
+
+CAD > Build > Extrude/Offset Remaining
+
+Tämä viimeistelee tunnelin rakentamisen.
+
+#### Hiilipilarin rakentaminen
+
+![Figure from page 85](/images/page-85-img-4.png)
+
+Sinun pitäisi nyt olla rakentanut risteys ja kaksi tunnelia. Rakennetaan seuraavaksi hiilipilari.
+
+#### CAD > Build > FFLoop
+
+valitsemalla piste 1 kohdasta
+
+x,y,z >  2  2  0
+
+Valitse piste 2 kohdasta
+
+x,y,z >  8  2  0
+
+Valitse piste 3 kohdasta
+
+x,y,z >  8  6  0
+
+Valitse piste 4 kohdasta
+
+x,y,z >  2  6  0
+
+Valitse ensimmäinen piste uudelleen pohjan rakentamisen viimeistelemiseksi
+
+x,y,z >  2  2  0
+
+siirrä sitten jäljellä olevat pisteet kuten aiemmin
+
+CAD > Build > Extrude/Offset Remaining
+
+Tämä viimeistelee hiilipilarin rakentamisen.
+
+Kun lohko on rakennettu, sinua pyydetään automaattisesti antamaan lohkon ominaisuudet ( CAD > Build > FFLoop). Meidän on määritettävä, että tämä lohko on hiilipilari eikä louhinta (oletus). Näkyviin tulee seuraava ikkuna:
+
+![Figure from page 86](/images/page-86-img-3.png)
+
+Anna seuraavat:
+
+Block Name: Coal Pillar Element Type: Fictitious Force Block Colour: 3
+
+Meidän on määritettävä, että tällä lohkolla on hiilen materiaaliominaisuudet. Tämä tehdään määrittämällä hiilelle materiaalinumero 2 louhintavaiheessa 1. Tämä ilmaistaan määrittämällä
+
+Mining Step 1: 2
+
+Sama pilari voitaisiin louhia vaiheessa 2 määrittämällä materiaalikoodiksi
+
+Mining Step 2: 0
+
+Olemme nyt valmiit ja voimme rakentaa (Build) tämän lohkon.
+
+#### Geometrian tallentaminen
+
+Tässä vaiheessa olemme rakentaneet yhden pienen kulman halutusta louhintageometriasta. Ennen jatkamista on hyvä tallentaa tähän mennessä rakennettu malli. Tätä varten valitsemme
+
+#### File > Save Model As
+
+Tallennetaan nimellä "COAL.INP"
+
+#### Geometrian laajentaminen
+
+Rakennettu malli on vain pieni osa lopullisesta mallista. Kuvion voi helposti toistaa kopioimalla sitä useita kertoja. Tätä varten meidän on valittava kopiointitoiminto
+
+CAD > Edit > Copy Entities
+
+Tämän toiminnon voi valita myös CAD-työkalupalkista seuraavasti:
+
+Valitse CAD-työkalupalkista CAD > Edit
+
+Näkyviin tulee muokkaustoimintojen alavalikko
+
+![Figure from page 87](/images/page-87-img-7.png)
+
+Ota kopiointitoiminto käyttöön valitsemalla
+
+#### CAD > Edit > Copy Entities
+
+Tässä vaiheessa sinua pyydetään muodostamaan luettelo kopioitavista kohteista
+
+![Figure from page 87](/images/page-87-img-12.png)
+
+Pidä Shift-näppäintä painettuna ja vedä valintaikkuna auki (vaihtoehtoisesti voit valita leikkaavan ikkunan toiminnon).
+
+**Ikkunan toinen kulma**
+
+Kaikkien valintaikkunan sisällä olevien kohteiden (eli risteyksen, tunneleiden ja hiilipilarin) pitäisi korostua.
+
+Voit nyt kopioida valitut kohteet napsauttamalla kopiointipainiketta
+
+Sinua pyydetään antamaan kopiointisiirtymävektori seuraavasti:
+
+![Figure from page 88](/images/page-88-img-8.png)
+
+Kopiointisiirtymävektorin voi valita monella tavalla. Voit kirjoittaa halutun siirtymän muodossa (8  0 0).
+
+Tämä onnistuu helposti myös graafisesti valitsemalla kaksi pistettä vektorin määrittämiseksi. Aseta ensin tartuntatilaksi
+
+#### CAD > Snap > Rectangular Grid Snap
+
+(tämä on tehtävä vain, jos ruudukkotartuntapainike ei ole jo korostettuna).
+
+![Figure from page 89](/images/page-89-img-5.png)
+
+Sinua pyydetään (näytön yläreunassa) valitsemaan siirtymävektorin ensimmäinen pää
+
+INPUT: Select first offset point
+
+Valitse tämä piste kohdasta
+
+x,y,z >  0  0  0
+
+Sinua pyydetään sitten valitsemaan siirtymävektorin toinen pää
+
+INPUT: Select second offset point
+
+Valitse tämä piste kohdasta
+
+x,y,z >  8  0  0
+
+Siirtymä (8  0  0) näkyy nyt valintaikkunassa.
+
+Paina nyt OK, jolloin valitut kohteet kopioidaan lisäämällä siirtymävektori kaikkiin koordinaatteihin.
+
+![Figure from page 90](/images/page-90-img-1.png)
+
+Toista kopiointi joko muodostamalla valintajoukko uudelleen tai palauttamalla edellinen valintajoukko ja kopioi sitten valitut kohteet valitsemalla kopiointitoiminto uudelleen
+
+#### CAD > Edit > Copy Entities
+
+Halutessasi tämän kopiointimenettelyn voi toistaa niin monta kertaa kuin haluat louhintakuvion monistamiseksi x- ja y-suunnissa.
+
+Tässä vaiheessa geometrian voi katsoa olevan valmis. Nyt meidän on määritettävä ruudukkotasojen sijainti, joilla tulokset lasketaan, sekä materiaaliominaisuudet.
+
+#### Ruudukkotasojen rakentaminen
+
+**3 2 4 1**
+
+Meidän on nyt päätettävä, missä tulokset halutaan laskea. Tässä esimerkissä olemme kiinnostuneita hiilipilareiden jännityksestä. Määritämme siksi poikkileikkauksen ruudukkotason, joka kulkee yhden pilarin keskipisteen kautta. Se rakennetaan tasona, jossa on 4 kulmaa. Rakenna tämä taso valitsemalla ruudukon rakennusvalikon toiminto
+
+#### CAD > Build > Grid Plane
+
+Tämän toiminnon voi valita myös CAD-työkalupalkista seuraavasti:
+
+Valitse CAD-työkalupalkista CAD > Build
+
+Näkyviin tulee rakennustoimintojen alavalikko
+
+Valitse nyt
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+#### CAD > Build > Grid Plane
+
+Koska piirrämme vapaakätisesti, meidän on otettava tartuntaruudukko käyttöön. Tämä tehdään komennolla CAD > Snap > Rectangular Grid Snap. Tämän toiminnon voi valita Build Entity -työkalupalkista
+
+![Figure from page 91](/images/page-91-img-14.png)
+
+Ota tartuntaruudukko käyttöön valitsemalla
+
+#### CAD > Snap > Rectangular Grid Snap
+
+(tämä on tehtävä vain, jos ruudukkotartuntapainike ei ole jo korostettuna).
+
+Kursorin nykyisen sijainnin koordinaatit näkyvät tilarivillä. Aseta nykyinen z-arvo napsauttamalla CAD > Snap > Cursor/Grid Setup, jolloin näkyviin tulee seuraava ikkuna:
+
+![Figure from page 78](/images/page-78-img-1.png)
+
+Aseta origo ja tartuntaväli seuraavasti:
+
+X-Origin > 0 Y-Origin > 0 Z-Origin > -2 Snap spacing > 1
+
+Jos kursorin hiusristikko ei liiku x-y-tasossa, valitse
+
+painike.
+
+Näet, että ruudukkotason rakennusrutiini kehottaa antamaan tason ensimmäisen kulman
+
+INPUT: Select point 1
+
+Liikuta kursoria, kunnes löydät halutun pisteen
+
+x,y,z >  9  4  -2
+
+Valitse tämä piste napsauttamalla hiiren vasenta painiketta kerran.
+
+Sinua pyydetään nyt antamaan lohkon seuraava kulma
+
+INPUT: Select point 2
+
+Valitse piste 2 kohdasta
+
+x,y,z >  17  4  -2
+
+Jos valitset pisteelle väärän sijainnin, peru valinta
+
+CAD > Build > Undo Point
+
+ja yritä sitten uudelleen.
+
+Kun piste 2 on valittu, tason yksi reuna on muodostettu kokonaan. Tason rakentaminen viimeistellään joko muuttamalla korkeutta ja valitsemalla jäljellä olevat 2 pistettä (eli pisteet 3 ja 4) tai luomalla ne kahdesta ensimmäisestä kulmasta lisäämällä niihin siirtymä. Jos haluat käyttää jälkimmäistä menettelyä, valitse siirtotoiminto Build Entity -työkalupalkista
+
+CAD > Build > Offset Remaining
+
+![Figure from page 93](/images/page-93-img-1.png)
+
+Siirtymävektori kysytään seuraavasti
+
+![Figure from page 83](/images/page-83-img-1.png)
+
+Anna siirtymä seuraavasti:
+
+X-offset > 0 Y-offset > 0 Z-offset > 6
+
+Pisteet 3 ja 4 luodaan pisteistä 2 ja 1 lisäämällä siirtymäarvot niiden koordinaatteihin.
+
+![Figure from page 94](/images/page-94-img-1.png)
+
+Tämä viimeistelee ruudukkotason rakentamisen (
+
+![Figure from page 95](/images/page-95-img-1.png)
+
+Anna ruudukkotasolle kuvaava nimi ja jätä Fixed Grid Spacing -valintaruutu valitsematta.
+
+#### Hiekkakiveä olevan isäntäkiven materiaaliominaisuuksien määrittäminen
+
+Meidän on nyt määritettävä isäntämateriaalin ominaisuudet. Ne annetaan materiaaliominaisuuksien toiminnolla
+
+#### CAD > Properties > Material Properties.
+
+Tämän kohdan valitseminen avaa materiaaliominaisuuksien muokkaukseen liittyvien kohtien alavalikon. Huomaa, että materiaalinumero 1 on määritelmän mukaan isäntämateriaali. Muita materiaalinumeroita käytetään vaihtoehtoisten materiaalivyöhykkeiden, kuten hiilen, siirrosmurskeen ja louhostäytteen, määrittämiseen. Käyttäjää pyydetään ensin antamaan muokattavan materiaalin numero. Määritetään ensin isäntämateriaalin ominaisuudet
+
+![Figure from page 95](/images/page-95-img-7.png)
+
+Anna seuraavat:
+
+Material Name: Sandstone Host Material # : 1 Young's (deformation) Modulus: 11000 MPa Poisson's Ratio: 0.16
+
+Viscous Moduli -arvot voi asettaa nollaksi, koska niitä käytetään vain virumisvasteen simulointiin epälineaarisessa analyysissä.
+
+Haluamme käyttää tässä Mohr-Coulomb-kriteeriä. Aseta sitä varten
+
+Material Type: Mohr-Coulomb UCS: 60 MPa
+
+Koheesioparametria ei käytetä tässä tapauksessa, joten se voidaan asettaa nollaksi.
+
+Friction Angle: 30°
+
+Dilataatiokulmaa ei käytetä tässä tapauksessa, joten se voidaan asettaa nollaksi.
+
+Louhintaa edeltävä jännitystila voidaan nyt määrittää
+
+CAD > Properties > Material Properties > Stress State
+
+![Figure from page 96](/images/page-96-img-11.png)
+
+Tälle mallille sopiva kaukokentän jännitystila on
+
+sHmax constant:  5 MPa sHmin constant:  5 MPa sVert constant: 10 MPa
+
+Asetamme jännityksen vaihtelun syvyyden mukaan nollaksi
+
+DsHmax variation:  0 MPa/m DsHmin variation:  0 MPa/m DsVert variation:  0 MPa/m
+
+Myös jännitysten suunnat (suunta ja vajoama) tulee asettaa nollaksi, jolloin sa ja sb määritetään vaakasuuntaisiksi ja sc pystysuuntaiseksi.
+
+Myös vertailutason (Datum) voi asettaa nollaksi, koska sitä käytetään vain vaihtelun määrittämiseen syvyyden mukaan.
+
+#### Hiilisauman materiaaliominaisuuksien määrittäminen
+
+Meidän on nyt määritettävä hiilisauman ominaisuudet. Ne annetaan materiaaliominaisuuksien toiminnolla
+
+#### CAD > Properties > Material Properties
+
+Tämän kohdan valitseminen avaa materiaaliominaisuuksien muokkaukseen liittyvien kohtien alavalikon. Muista, että hiilipilaria rakentaessamme määritimme kyseiselle lohkolle materiaalinumeron 2.
+
+Asetetaan Material # arvoon 2.
+
+![Figure from page 97](/images/page-97-img-9.png)
+
+Anna seuraavat:
+
+Material Name: Coal Seam Young's  (deformation) Modulus: 3500 MPa Poisson's Ratio: 0.25
+
+Viscous Moduli -arvot voi asettaa nollaksi, koska niitä käytetään vain virumisvasteen simulointiin epälineaarisessa analyysissä.
+
+Haluamme käyttää tässä Mohr-Coulomb-kriteeriä. Aseta sitä varten
+
+Material Type: Mohr-Coulomb UCS: 7.2 MPa
+
+Koheesioparametria ei käytetä tässä tapauksessa, joten se voidaan asettaa nollaksi.
+
+Friction Angle: 27°
+
+Dilataatiokulmaa ei käytetä tässä tapauksessa, joten se voidaan asettaa nollaksi.
+
+Louhintaa edeltävä jännitystila voidaan nyt määrittää
+
+#### CAD > Properties > Material Properties > Stress State
+
+![Figure from page 98](/images/page-98-img-9.png)
+
+Haluamme, että hiilen alkujännitys on sama kuin hiekkakivisessä isäntäkivessä, joten valitaan Copy from material 1.
+
+#### Ohjausparametrien määrittäminen
+
+Meidän on nyt määritettävä parametrit, jotka ohjaavat mallin diskretisointia ja ratkaisua. Ne annetaan ohjausparametrien toiminnolla
+
+#### CAD > Properties > Control Parameters
+
+Tämän kohdan valitseminen avaa ohjausparametreihin liittyvien kohtien valintaikkunan
+
+![Figure from page 99](/images/page-99-img-1.png)
+
+Anna seuraavat:
+
+Job Title: Coal Pillar Model
+
+Kaikki parametrit voi jättää oletusarvoihinsa paitsi jännitystoleranssin, elementin pituuden ja ruudukkovälin.
+
+Stress Tolerance: 0.01 MPa
+
+tulee asettaa noin 0.1 %:iin kaukokentän jännitystilasta. Tämä varmistaa, että ratkaisun aikana pintajännitykset lasketaan 0.01 MPa:n numeerisella tarkkuudella.
+
+Element Length: 4
+
+tulee asettaa yhtä suureksi kuin hiilisauman paksuus kaksinkertaisena. Tämä parametri ohjaa pienintä reunaelementin kokoa, jota käytetään kohdissa, joissa on kapeita saumoja tai pilareita. Tämä varmistaa, että muodostuu hyvin ehdollistettu, helposti ratkaistava ongelma.
+
+Grid Spacing: 0.5
+
+tulee asettaa noin neljäsosaan sauman paksuudesta. Tämä parametri ohjaa pienintä reunaelementin kokoa ja ruudukkotason pienintä väliä kohdissa, joissa taso kulkee lähellä mallia tai leikkaa sen. Tarkkoja tuloksia saadaan jo puolen tämän välin etäisyydellä mallin pinnoista. Tämä parametri varmistaa myös, että pilarin sisällä lasketaan riittävästi jännityspisteitä tasaisten tasa-arvokäyrien tuottamiseksi.
+
+Käyttäjä voi vapaasti valita ruudukkovälille suuremman arvon. Tämä pienentää ongelman kokoa ja lyhentää siten ajoaikoja. Suuremmilla reunaelementeillä tulokset ovat kuitenkin epätarkempia erityisesti mallin pintojen lähellä, ja leveämmällä ruudukkovälillä ei myöskään voida tuottaa tasaisia tasa-arvokäyriä.
+
+Diskretisointi- ja ryhmittelyparametrien ehdotetut arvot ovat seuraavat:
+
+_DON_ =0.5, _DOL_ = _DOC_ =1, _DOE_ = _DOG_ =2 for 10-20% error _DON_ =0.5, _DOL_ = _DOC_ =2, _DOE_ = _DOG_ =4 for 5-10% error _DON_ =1.0, _DOL_ =DOC=4, _DOE_ = _DOG_ =8 for &lt; 5% error
+
+Karkeita analyysituloksia suositellaan kaikkiin ongelmiin paitsi niihin, joissa tarvitaan suurempaa tarkkuutta. Tällä asetuksella jännitysennusteissa voi odottaa 10-20 %:n numeerisia virheitä. Yksityiskohtaisen analyysin asetukset antavat 5-10 %:n numeerisen virheen. Korkean tarkkuuden asetukset antavat alle 5 %:n numeerisen virheen. Käyttäjä voi vapaasti määrittää näille parametreille suuremman tarkkuuden asetuksia, mutta tämä kasvattaa ongelman kokoa ja pidentää siten ajoaikoja.
+
+#### Map3D-analyysin ajaminen
+
+Tässä vaiheessa mallin rakentaminen on valmis ja voimme aloittaa analyysin. Jos käytät Map3D Fault-Slip -ohjelmaa, saat tähän ongelmaan kimmoisen ratkaisun. Jos käytät Map3D NonLinear -ohjelmaa, suoritetaan täydellinen epälineaarinen analyysi.
+
+Analyysi suoritetaan päävalikosta.
+
+![Figure from page 100](/images/page-100-img-6.png)
+
+Voit ajaa koko analyysin valitsemalla
+
+#### BEM Analysis
+
+Tässä teemme sen vaiheittain. Valitse siis ensin
+
+#### Discretization
+
+Jos olet muuttanut mallia millään tavalla viimeisimmän tallennuksen jälkeen, sinua pyydetään tallentamaan muutokset.
+
+Kun Intersections- ja Discretization-analyysit ovat valmiit, valitse
+
+#### Analysis > Graphics
+
+Graafisessa tilassa valitse diskretisoitu näkymä -asetus
+
+#### View > Render > Discretize
+
+Näin näet, miten lohkojen pinnat on diskretisoitu reunaelementeiksi. Reunaviivojen on oltava päällä, jotta yksittäiset elementit näkyvät
+
+#### View > Render > Block Outlines
+
+Nähdäksesi, miten ruudukko on diskretisoitu (ota tasa-arvokäyrien työkalupalkki käyttöön, jos se ei ole näkyvissä, komennolla Tools > CAD Toolbar), valitse
+
+#### Plot > Grid Selection > Grid #1
+
+tasa-arvokäyrien työkalupalkista
+
+Diskretisointianalyysin voi toistaa niin monta kertaa kuin haluat antamalla ruudukkovälille sekä diskretisointi- ja ryhmittelyparametreille eri arvoja, kunnes reunaelementtien ja ruudukkopisteiden haluttu tiheys saavutetaan.
+
+Kun olet tyytyväinen, voit siirtyä BEM-analyysiin (matriisin kokoaminen ja ratkaisu) valitsemalla
+
+#### Analysis
+
+päävalikosta ja valitsemalla sitten
+
+#### BEM Analysis
+
+Kun analyysi on valmis, valitse
+
+#### Analysis > Graphics
+
+Graafisessa tilassa voit piirtää minkä tahansa halutun parametrin tasa-arvokäyrät. Esimerkiksi suurimman pääjännityksen tasa-arvokäyrien näyttämiseksi valitse
+
+Plot > Stress > S1 Major Principal Stress
+
+Tämä tuottaa tasa-arvokäyräpiirroksen ruudukkotasolle.
+
+Tulosten tulkintaa ei käsitellä tässä.

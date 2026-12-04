@@ -1,0 +1,39 @@
+---
+title: "Analyysi > Disable"
+---
+
+Poistaa käytöstä reunaelementit, joiden pintajännitysvirhe ( _Serr_ ) on suurempi kuin kymmenkertainen neliöllinen keskiarvo ( _Rms_ ) kaikkien elementtien osalta.
+
+Matriisiratkaisun aikana Map3D yrittää ratkaista vähitellen kerroinmatriisiin tallennetut simultaaniyhtälöt sekä kaikki muut yhtälöt, jotka kuvaavat vaihtoehtoisia materiaalivyöhykkeitä, siirroksen liukumaa, virumista jne. Ratkaisun oletetaan konvergoituneen, kun suurin pintajännitysvirhe ja suurin murtokriteerin virhe ovat pienentyneet käyttäjän määrittämää jännitystoleranssia _STOL_ pienemmiksi.
+
+Analysis > CParams > STOL
+
+Joissakin tehtävissä tietyt elementit eivät konvergoidu ratkaisuun liian huonon numeerisen ehdollisuuden vuoksi. Jos käyttäjä hyväksyy nykyisen tarkkuustason, ratkaisu voidaan pakottaa valitsemalla tämä asetus.
+
+Tämä toiminto ohjaa Map3D:n poistamaan käytöstä kaikki elementit, joiden arvo on _Serr_ > 10 _Rms_. Muutaman iteraation kuluttua toiminnon suorittamisesta voi ilmaantua uusia elementtejä, joilla on sama ongelma, jolloin toiminto on suoritettava uudelleen. Muutaman toistokerran jälkeen kaikki ongelmalliset elementit on poistettu käytöstä ja ratkaisu voi edetä konvergenssiin.
+
+Tätä toimintoa on käytettävä erittäin varovasti, koska tulokset sisältävät numeerisia virheitä, jotka voivat olla merkittäviä.
+
+Huomautuksia:
+
+Pintajännitysvirheen jakauman voi näyttää valitsemalla
+
+Plot > Surface Components > Serr Stress Error
+
+Solve-työkalupalkista.
+
+Murtokriteerin virheen jakauman voi näyttää valitsemalla
+
+Plot > Surface Components > Ferr Failure Error
+
+Solve-työkalupalkista.
+
+Analyysin aikana Solve-työkalupalkki tulee näkyviin, kun analyysi pysäytetään komennolla
+
+Analysis > Suspend
+
+vain jos asetus
+
+#### Tools > Solve Toolbar
+
+on valittu.

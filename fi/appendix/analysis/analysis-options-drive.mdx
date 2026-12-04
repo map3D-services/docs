@@ -1,0 +1,69 @@
+---
+title: "Analyysi > Options > Drive #"
+---
+
+Määritä kerroinmatriisin väliaikaiset levyasemat – Map3D BEM -analyysin aikana.
+
+Jos tietokoneeseen on asennettu useita levyasemia, tämän asetuksen avulla voidaan ohjata, minne Map3D tallentaa kerroinmatriisin. Kun ensimmäinen asema täyttyy, Map3D kirjoittaa matriisin loppuosan seuraavalle väliaikaiselle levyasemalle.
+
+Kun ratkaisumatriisi on liian suuri mahtuakseen RAM-muistiin (katso Analysis > Options > VRAM ja Analysis > Options > PRAM), matriisin ratkaisusta tulee I/O-intensiivinen toimenpide, joka riippuu vain tietokoneen I/O-nopeudesta. Tällöin suuri osa analyysiajasta voi kulua ratkaisuvaiheessa levyn hitaan suorituskyvyn vuoksi.
+
+Tämän ongelman voittamiseksi käyttäjän on välttämätöntä asentaa useita nopeita levyjä.
+
+Map3D tukee täysin rinnakkaislaskentaa ja rinnakkaista levyn I/O-toimintaa multi-processor/multi-drive-lisäominaisuuden avulla.
+
+Jos sinulla on lisenssi multi-processor/multi-drive-lisäominaisuuden käyttöön, Map3D määrittää nämä levyt RAID-ryhmäksi niin, että I/O suoritetaan päällekkäisesti kaikille levyille rinnakkain laskennan kanssa.
+
+Näin määritettynä I/O-suorituskyky kasvaa suhteessa ryhmän levyjen määrään.
+
+Seuraavassa vertailutestissä sama malli ajetaan 1, 2 ja 4 levyllä.
+
+||1 levy|2 levyä|4 levyä|8 GB PRAM|
+|---|---|---|---|---|
+|Mitattu levyn läpäisykyky (MB/s)|55|112|206|3000 vastaava|
+|Matriisin ratkaisu (tuntia)|0.546|0.282|0.163|0.033|
+|Ratkaisunopeuden kasvu|1x|1.9x|3.3x|16x|
+|Analyysin kokonaisaika (4 ydintä)|0.640|0.376|0.257|0.107|
+|Kokonaisnopeuden kasvu|1x|1.7x|2.5x|6x|
+
+Vertailutestissä käytetyt levyt ovat vanhempia 50–60 MB/s:n levyjä (Seagate Barracuda 7200.7). Uudemmat mekaaniset levyt toimivat nopeudella 100 MB/s (Seagate Momentus 7200.4). SATA2-SSD-levyt voivat tarjota yli 250 MB/s levyä kohti. SATA3-SSD-levyt voivat tarjota yli 500 MB/s levyä kohti. Useiden SSD- ja/tai NVMe-levyjen voidaan odottaa toimivan lähes yhtä nopeasti kuin PRAM. Huomaa, että joidenkin emolevyjen kokonaisläpäisykyvylle on rajoituksia, ja ne voivat vaatia erillisiä ohjainkortteja.
+
+Voit tarkistaa, onko sinulla lisenssi multi-processor/multi-drive-lisäominaisuuteen, kohdasta Analysis > Options > #Threads.
+
+Jos sinulla on lisenssi multi-processor/multi-drive-lisäominaisuuden käyttöön, levyn nopeudet saadaan suuremmiksi, kun asetat SE_MANAGE_VOLUME_NAME-oikeuden.
+
+Tämä ominaisuus on käytettävissä seuraavissa Windows-versioissa:
+
+- Windows NT 4.0, Windows 2000 Professional ja Server (enintään 4 GB).
+
+- Windows 2000 Advanced Server (enintään 8 GB).
+
+- Windows 2000 Datacenter Server (enintään 32 GB).
+
+- Windows XP Professional ja Windows Server 2003 (enintään 4 GB).
+
+- Windows Server 2003 Enterprise Edition (enintään 32 GB).
+
+- Windows Server 2003 Datacenter Edition (enintään 64 GB).
+
+- Windows 10 ja 11 Pro (kotiversio ei tue tätä).
+
+Aseta "SE_MANAGE_VOLUME_NAME"-oikeus seuraavasti:
+
+Control Panel > Administrative Tools > Local Security Policies
+
+Aseta sitten
+
+Local Policies > User Rights Assignment > Perform Volume Maintenance Tasks > Add User or Group > Everyone
+
+Asetus tulee voimaan vasta uudelleenkäynnistyksen jälkeen.
+
+Huomautuksia:
+
+Tämä asetus on valittava ennen Map3D BEM -analyysin suorittamista
+
+#### Analysis > BEM Analysis
+
+Määritä järjestelmän nopein levy. Voit testata levyn suorituskykyä komennolla
+
+Tools > Disk Performance Test

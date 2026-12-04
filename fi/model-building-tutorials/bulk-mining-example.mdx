@@ -1,0 +1,469 @@
+---
+title: "Suurimittaisen louhinnan esimerkki"
+---
+
+Havainnollistetaan mallin rakentamista digitoitujen kaivoskarttojen avulla rakentamalla yksinkertainen VRM-suurlouhintageometria.
+
+Apuviivoilla määritetään maanalaisten kohteiden, kuten louhintojen ja kontaktien rakenteiden, tarkat sijainnit. Map3D-malli rakennetaan yleensä näiden apuviivatietojen pohjalle.
+
+Kaivoskartat on digitoitu aiemmin Map3D:llä
+
+#### CAD > Digitizer Setup
+
+tai jollakin muulla CAD-ohjelmalla. Nämä kartat voidaan tallentaa joko:
+
+Point-tiedostomuoto on yleinen ASCII-tiedosto, jonka tiedostopääte on ".PNT". Tämä muoto soveltuu raakojen apuviivatietojen vaihtoon muiden CAD-ohjelmistojen kanssa.
+
+AutoCAD-DXF-muoto on suosittu piirustusten vaihtotiedostomuoto, jonka tiedostopääte on ".DXF". Tämä muoto soveltuu apuviivatietojen vaihtoon muiden CAD-ohjelmistojen kanssa.
+
+Haluamme aloittaa puhtaalta pöydältä, joten valitsemme
+
+#### File > New (Model)
+
+Ennen aloittamista huomaa, että kunkin painikkeen päällä voi pitää hiiren osoitinta, jolloin näkyy työkaluvihje, joka kertoo painikkeen toiminnon. Voit myös napsauttaa mitä tahansa kohdetta hiiren kakkospainikkeella saadaksesi yksityiskohtaiset ohjeet kyseisestä toiminnosta.
+
+#### Digitoitujen kaivoskarttojen tuominen
+
+Ensin on avattava tiedosto, joka sisältää digitoidut kaivoskartat. Tämä tehdään valinnalla
+
+#### File > Open (Construction Lines)
+
+Tässä tapauksessa apuviivat on tallennettu DXF-muodossa, joten vaihda "Files of Type" -asetukseksi *.dxf
+
+Tiedosto "BULK.dxf" sisältyy Map3D-asennukseen, ja sen pitäisi olla tuotavissa.
+
+![Figure from page 102](/images/page-102-img-12.png)
+
+Kulkutunnelien mitat ovat noin 5 m leveä ja 5 m korkea, ja tasojen välinen etäisyys on 25 m.
+
+#### Näkymän uudelleensijoittaminen
+
+Lohkojen rakentamisen aikana tai milloin tahansa muulloin käyttäjä voi vapaasti siirtää, kiertää tai zoomata geometriaa visualisoinnin helpottamiseksi. Tämä onnistuu helposti usealla tavalla (katso Mallin kiertäminen ja Mallin siirtäminen). Helpoin tapa kiertää on pitää hiiren vasenta painiketta painettuna ja vetää kohdistinta näytön poikki. Siirto tehdään pitämällä hiiren oikeaa painiketta painettuna. Mallia voi lähentää tai loitontaa pitämällä molempia hiiren painikkeita painettuna.
+
+Aseta näkymä siten, että apuviivat näkyvät hyvin.
+
+#### Makuuseinämän kulkutunnelien ja poikkiajojen rakentaminen
+
+Näiden kohteiden rakentamiseen on useita menetelmiä. Tässä opetusohjelmassa esitellään muutama eri tekniikka.
+
+#### Lohkojen rakentaminen yksi kerrallaan
+
+Yksinkertaisin (mutta eniten aikaa vievä) tapa on rakentaa sarja 8-kulmaisia lohkoja yksi kerrallaan.
+
+![Figure from page 103](/images/page-103-img-10.png)
+
+Ensimmäisen lohkon rakentamiseen käytetään toimintoa CAD > Build > FFLoop. Tämän toiminnon voi valita CAD-työkalupalkista seuraavasti (ota CAD-työkalupalkki käyttöön, jos se ei ole näkyvissä, valinnalla Tools > CAD Toolbar):
+
+Valitse CAD > Build CAD-työkalupalkista
+
+Näkyviin tulee rakennustoimintojen alavalikko
+
+Valitse nyt
+
+#### CAD > Build > FFLoop
+
+Koska haluamme tarttua apuviivoihin, tartuntatila on asetettava. Tämä tehdään valinnalla CAD > Snap > Nearest Edge. Tämän toiminnon voi valita Build Entity -työkalupalkista
+
+![Figure from page 104](/images/page-104-img-2.png)
+
+Ota lähimpään reunaan tarttuminen käyttöön valitsemalla
+
+#### CAD > Snap > Nearest Edge
+
+(tämä tarvitsee tehdä vain, jos lähimmän reunan tartuntapainike ei ole jo korostettuna).
+
+Tässä tilassa valintaruutu näytetään tähtäinristikon leikkauspisteessä.
+
+**Reunan lähin piste valitaan**
+
+Vaikka kohdistimen nykyiset koordinaatit näkyvät tilarivillä, jos valintaruutu on apuviivan kulman kohdalla, kyseinen kulma valitaan. Muussa tapauksessa valitaan valintaruudun alla olevan apuviivan reunan lähin piste. Kummassakin tapauksessa kaikki 3 koordinaattiarvoa (x, y ja z) määräytyvät yksiselitteisesti.
+
+Näet, että FFLoop-rakennustoiminto kehottaa tilarivillä syöttämään lohkon ensimmäisen kulman
+
+Input: Select Point 1
+
+![Figure from page 105](/images/page-105-img-1.png)
+
+Liikuta kohdistinta, kunnes löydät pisteen #1. Valitse tämä piste napsauttamalla hiiren vasenta painiketta kerran.
+
+Sinua pyydetään nyt valitsemaan lohkon seuraava kulma
+
+#### Input: Select Point 2
+
+Kun liikutat kohdistinta, näet, että näytön vasemmassa alakulmassa näkyy sekä kohdistimen nykyinen sijainti että nykyisen pisteen siirtymä edellisestä valitusta pisteestä (eli siirtymävektori pisteestä 1 pisteeseen 2). Valitse piste #2. Toista tämä valinta pisteille #3 ja #4.
+
+Jos valitset pisteelle väärän sijainnin, kumoa valinta kumoamispainikkeella
+
+CAD > Build > Undo Point ja yritä uudelleen.
+
+Valitse lopuksi ensimmäinen piste uudelleen (eli piste #1).
+
+Kun ensimmäinen piste on valittu uudelleen, lohkon pohja on muodostettu kokonaan. Näkyviin tulee ilmoitus
+
+Loop complete: Start next loop.
+
+Lohkon rakentamisen viimeistelemiseksi muodostamme jäljellä olevat 4 pistettä ensimmäisistä 4 kulmasta lisäämällä niihin siirtymän. Valitse tätä jälkimmäistä menettelyä varten siirtotoiminto Build Entity -työkalupalkista
+
+#### CAD > Build > Extrude/Offset Remaining
+
+Sinua pyydetään antamaan siirtovektori seuraavasti
+
+![Figure from page 106](/images/page-106-img-1.png)
+
+Anna siirtymä seuraavasti:
+
+X-offset > 0 Y-offset > 0 Z-offset > 5
+
+Pisteet 5, 6, 7 ja 8 muodostetaan pisteistä 1, 2, 3 ja 4 lisäämällä siirtymäarvot niiden koordinaatteihin.
+
+![Figure from page 106](/images/page-106-img-5.png)
+
+Lohkon rakentamisen päätyttyä sinua pyydetään automaattisesti antamaan lohkon ominaisuudet ( CAD > Build > FFLoop)
+
+![Figure from page 80](/images/page-80-img-3.png)
+
+Anna seuraavat tiedot:
+
+Block Name: Intersection Element Type: Fictitious Force Block Colour: 1
+
+Tämä leikkauslohko tulee louhia louhintavaiheessa 1. Tämä ilmaistaan määrittämällä Mining Step 1: 0
+
+Olemme nyt valmiit ja voimme rakentaa tämän lohkon painamalla
+
+painiketta.
+
+![Figure from page 108](/images/page-108-img-1.png)
+
+Toistamalla yllä kuvatun FFLoop-rakennusmenettelyn koko taso voidaan rakentaa lohkosarjana.
+
+#### Monimutkaisten lohkojen rakentaminen
+
+Rakennetaan nyt monimutkaisemman muotoisia lohkoja.
+
+![Figure from page 108](/images/page-108-img-5.png)
+
+Tämä voidaan tehdä samalla FFLoop-rakennustekniikalla kuin edellä, paitsi että pohjapiirrokseksi valitaan kaikki 14 pistettä. Kun piste #14 on valittu, on valittava piste #1 uudelleen lohkon pohjan viimeistelemiseksi. Näkyviin tulee ilmoitus
+
+#### Loop complete: Start next loop.
+
+Lohkon rakentamisen viimeistelemiseksi valitse siirtotoiminto Build Entity -työkalupalkista kuten aiemmin.
+
+#### CAD > Build > Extrude/Offset Remaining
+
+Tämä rakennusmenettely luo yhden suuren yhtenäisen lohkon, joka kattaa koko pohjapiirroksen. Halutessaan käyttäjä voisi rakentaa yhden lohkon pistejärjestyksellä 1-2-3-4-5-6-9-10-13-14-1 kattoseinämän ajotunnelia varten ja sen jälkeen lohkot 13-10-11-12 ja 9-6-7-8 poikkiajoja varten erillisinä lohkoina. Jälkimmäinen menettely olisi suositeltava, jos poikkiajot louhittaisiin eri louhintavaiheessa kuin kattoseinämän ajotunneli.
+
+Rakenna nyt alemman tason kulkutunnelit samalla menettelyllä.
+
+#### VRM-lohkojen rakentaminen
+
+VRM-lohkot voidaan nyt rakentaa. Ne rakennetaan 8-kulmaisina FFLoop-lohkoina.
+
+![Figure from page 109](/images/page-109-img-9.png)
+
+Aloita rakentaminen valitsemalla
+
+#### CAD > Build > FFLoop
+
+Koska haluamme tarttua aiemmin rakennettujen lohkojen kulmiin, tartuntatilaksi on asetettava CAD > Snap > Nearest Corner. Tämän toiminnon voi valita Build Entity -työkalupalkista
+
+![Figure from page 109](/images/page-109-img-14.png)
+
+Ota lähimpään kulmaan tarttuminen käyttöön valitsemalla
+
+#### CAD > Snap > Nearest Corner
+
+(tämä tarvitsee tehdä vain, jos lähimmän reunan tartuntapainike ei ole jo korostettuna).
+
+![Figure from page 109](/images/page-109-img-19.png)
+
+Kulmatartuntatilassa valintaruutu näytetään tähtäinristikon leikkauspisteessä. Valintaruudun alla oleva kohteen tai apuviivan lähin kulma valitaan (siihen tartutaan), joten kaikki 3 koordinaattiarvoa (x, y ja z) määräytyvät yksiselitteisesti.
+
+Voisimme tässä käyttää myös reunatartuntatilaa
+
+#### CAD > Snap > Nearest Edge
+
+koska lohkojen kulmat valittaisiin joka tapauksessa (kunhan kulma on valintaruudun sisällä). Kulmatartunta sallii kuitenkin epätarkemman valinnan, koska vain kulmat tulevat valituiksi.
+
+Valitse ensimmäiset 4 pistettä alla olevan kuvan mukaisesti. Muista valita piste #1 uudelleen pohjapiirroksen silmukan viimeistelemiseksi.
+
+![Figure from page 110](/images/page-110-img-7.png)
+
+Pisteiden 5-8 valitsemiseksi mallia on kierrettävä niin, että katsotaan alhaalta ylöspäin. Tämä onnistuu helposti pitämällä hiiren vasenta painiketta painettuna ja vetämällä kohdistinta näytöllä ylöspäin.
+
+Valitse pisteet 5-8 alla olevan kuvan mukaisesti. Muista valita piste #5 uudelleen ylemmän tasosilmukan viimeistelemiseksi.
+
+![Figure from page 111](/images/page-111-img-2.png)
+
+Kuten aiemmin, näkyviin tulee ilmoitus
+
+Loop complete: Start next loop.
+
+Lohkon rakentamisen viimeistelemiseksi valitse rakennuspainike Build Entity -työkalupalkista
+
+![Figure from page 109](/images/page-109-img-14.png)
+
+Lohkon rakentamisen päätyttyä sinua pyydetään automaattisesti antamaan lohkon ominaisuudet ( CAD > Build > FFLoop)
+
+![Figure from page 112](/images/page-112-img-1.png)
+
+Anna seuraavat tiedot:
+
+Block Name: VRM Panel Element Type: Fictitious Force Block Colour: 4
+
+Jätämme tämän lohkon louhimatta vaiheessa 1 ja louhimme sen vaiheessa 2. Tämä ilmaistaan jättämällä
+
+Mining Step 1: (leave this field blank) Mining Step 2: 0
+
+Olemme nyt valmiit ja voimme rakentaa tämän lohkon. Viereinen lohko voidaan rakentaa samalla menettelyllä, jolloin saadaan lopullinen geometria.
+
+![Figure from page 113](/images/page-113-img-1.png)
+
+#### Geometrian tallentaminen
+
+Tässä vaiheessa olemme rakentaneet makuuseinämän kulkutunnelit ja kaksi VRM-lohkoa. Ennen jatkamista on hyvä tallentaa tähän mennessä rakennettu malli. Valitse tätä varten
+
+File > Save Model As
+
+Tallennetaan nimellä "VRM.INP"
+
+#### Ruudukkotasojen rakentaminen
+
+On nyt päätettävä, missä tulokset halutaan laskea. Tässä esimerkissä olemme kiinnostuneita kahden VRM-lohkon väliin jäävän pilarin jännityksestä. Määritämme siksi vaakasuuntaisen ruudukkotason, joka kulkee pilarin korkeuden puolivälissä.
+
+Käytämme ruudukkotartuntatoimintoa. Sen voi asettaa nyt tai sen jälkeen, kun ruudukkotason rakennustoiminto on käynnistetty. Asettaaksesi sen nyt, napsauta painiketta CAD-työkalupalkista
+
+Koska aiomme piirtää vapaalla kädellä, ruudukkotartunta on asetettava. Tämä tehdään valinnalla CAD > Snap > Rectangular Grid Snap. Tämän toiminnon voi valita Snap-työkalupalkista
+
+Ota ruudukkotartunta käyttöön valitsemalla
+
+#### CAD > Snap > Rectangular Grid Snap
+
+(tämä tarvitsee tehdä vain, jos ruudukkotartuntapainike ei ole jo korostettuna).
+
+Kohdistimen nykyiset koordinaatit näkyvät tilarivillä. Huomaat, että x- ja y-arvot muuttuvat kohdistinta liikuteltaessa, mutta z-arvo ei. Asettaaksesi nykyisen z-arvon napsauta kohtaa CAD > Snap > Cursor/Grid Setup, jolloin sinulta kysytään seuraavaa:
+
+![Figure from page 78](/images/page-78-img-1.png)
+
+Valitaan tämä sijainti graafisesti Pick-toiminnolla.
+
+Koska haluamme tartuntapohjan VRM-lohkojen korkeuden puoliväliin, vaihda tartuntatilaksi viivan keskipiste
+
+#### CAD > Snap > Midpoint of Line
+
+Ennen jatkamista on varmistettava, että oikea tartuntatila on asetettu joko tarkistamalla, että valikkokohta CAD > Snap > Midpoint of Line on valittuna, tai että keskipistetartuntapainike on korostettuna
+
+Valitse Cursor/Snap Base Origin VRM-lohkon pystysuoralta reunalta.
+
+![Figure from page 115](/images/page-115-img-1.png)
+
+Tämän reunan korkeuden puolivälin piste valitaan. Z-arvon pitäisi olla
+
+Z Origin: 1012.5
+
+Aseta myös
+
+Snap Spacing: 10
+
+pisteiden valinnan helpottamiseksi.
+
+Jos kohdistimen tähtäinristikko ei liiku x-y-tasossa, valitse
+
+painike.
+
+Ennen ruudukkotason rakentamisen aloittamista geometria tulee suunnata uudelleen tasokuvanäkymään. Tämä onnistuu valinnalla
+
+#### View > View XY Plane
+
+Rakennetaan nyt ruudukkotaso.
+
+![Figure from page 116](/images/page-116-img-1.png)
+
+Tämä rakennetaan 4-kulmaisella tasolla. Rakentaaksesi tämän tason valitse ruudukon rakennustoiminto
+
+#### CAD > Build > Grid Plane
+
+Tämän toiminnon voi valita myös CAD-työkalupalkista seuraavasti:
+
+Valitse CAD > Build CAD-työkalupalkista
+
+Näkyviin tulee rakennustoimintojen alavalikko
+
+Valitse nyt
+
+![Figure from page 116](/images/page-116-img-10.png)
+
+#### CAD > Build > Grid Plane
+
+Koska aiomme piirtää vapaalla kädellä, on varmistettava, että CAD > Snap > Rectangular Grid Snap on käytössä. Tämän toiminnon voi valita Build Entity -työkalupalkista
+
+![Figure from page 91](/images/page-91-img-14.png)
+
+Ota ruudukkotartunta käyttöön valitsemalla
+
+#### CAD > Snap > Rectangular Grid Snap
+
+(tämä tarvitsee tehdä vain, jos ruudukkotartuntapainike ei ole jo korostettuna).
+
+Näet, että ruudukkotason rakennustoiminto kehottaa syöttämään tason ensimmäisen kulman
+
+Input: Select Point 1
+
+Valitse tason neljä kulmaa.
+
+**3**
+
+![Figure from page 117](/images/page-117-img-2.png)
+
+Kun neljäs piste on valittu, sinua pyydetään automaattisesti määrittämään ruudukkotason ominaisuudet (
+
+![Figure from page 116](/images/page-116-img-10.png)
+
+#### CAD > Build > Grid Plane).
+
+![Figure from page 117](/images/page-117-img-6.png)
+
+Anna ruudukkotasolle kuvaava Name, varmista, että Grid Type on Active, ja jätä Fixed Grid Spacing -ruutu valitsematta.
+
+#### Isäntäkalliomassan materiaaliominaisuuksien määrittäminen
+
+Isäntämateriaalin ominaisuudet on nyt määritettävä. Ne syötetään materiaaliominaisuuksien toiminnolla
+
+#### CAD > Properties > Material Properties
+
+Tämän kohdan valinta avaa materiaaliominaisuuksien muokkaamiseen liittyvän alavalikon. Huomaa, että materiaalinumero 1 on määritelmän mukaan isäntämateriaali. Muita materiaalinumeroita käytetään vaihtoehtoisten materiaalivyöhykkeiden, kuten malmin, siirrosmurskeen ja louhostäytön, määrittämiseen. Sinua pyydetään ensin antamaan muokattavan materiaalin numero. Määritetään ensin isäntämateriaalin ominaisuudet
+
+![Figure from page 118](/images/page-118-img-3.png)
+
+Anna seuraavat tiedot:
+
+Material Name: Sandstone Host Material # : 1 Young's (deformation) Modulus: 60000 MPa Poisson's Ratio: 0.25
+
+Viskoosit moduulit voidaan asettaa nollaksi, koska niitä käytetään vain virumisen simulointiin epälineaarisessa analyysissä.
+
+Haluamme käyttää tässä Mohr-Coulombin kriteeriä. Aseta tätä varten
+
+Material Type: Mohr-Coulomb UCS: 60 MPa
+
+Koheesioparametria ei tässä tapauksessa käytetä, joten se voidaan asettaa nollaksi.
+
+Friction Angle: 30°
+
+Dilataatiokulmaa ei tässä tapauksessa käytetä, joten se voidaan asettaa nollaksi.
+
+Louhintaa edeltävä jännitystila voidaan nyt määrittää
+
+CAD > Properties > Material Properties > Stress State
+
+![Figure from page 119](/images/page-119-img-1.png)
+
+Tämän mallin sopiva kaukokentän jännitystila on
+
+sa constant:  30 MPa sb constant:  20 MPa sc constant:  20 MPa
+
+Jännityksen vaihtelu syvyyden mukaan asetetaan nollaksi
+
+Dsa variation:  -0.027 MPa/m Dsb variation:  -0.013 MPa/m Dsc variation:  -0.013 MPa/m
+
+Myös jännityssuunnat (suunta ja vajoama) tulee asettaa nollaksi, jolloin sa ja sb määritetään vaakasuuntaisiksi ja sc pystysuuntaiseksi.
+
+Vertailutaso (Datum) voidaan asettaa 1000 metriksi, jolloin jännityksen vaihtelu syvyyden mukaan määritetään seuraavasti
+
+s + Ds ( _z_ - _Datum_ )
+
+Näin määritettynä jännitys sa on 30 MPa syvyydellä z, joka on 1000 m, ja se kasvaa 0,027 MPa/m syvyyttä kohti.
+
+#### Ohjausparametrien määrittäminen
+
+Mallin diskretisointia ja ratkaisua ohjaavat parametrit on nyt määritettävä. Ne syötetään ohjausparametrien toiminnolla
+
+#### CAD > Properties > Control Parameters
+
+Tämän kohdan valinta avaa ohjausparametreihin liittyvän valintaikkunan
+
+![Figure from page 120](/images/page-120-img-5.png)
+
+Anna seuraavat tiedot:
+
+Job Title: VRM Mining
+
+Kaikki parametrit voidaan jättää oletusarvoihinsa lukuun ottamatta jännitystoleranssia, elementin pituutta ja ruudukon väliä.
+
+Stress Tolerance: 0.03 MPa
+
+tulee asettaa noin 0,1 %:iin kaukokentän jännitystilasta. Näin varmistetaan, että ratkaisun aikana pintajännitykset lasketaan 0,03 MPa:n numeerisella tarkkuudella.
+
+#### Element Length: 10
+
+tulee asettaa kaksinkertaiseksi tunnelin korkeuteen tai kaksinkertaiseksi pilarin leveyteen nähden. Tätä parametria käytetään ohjaamaan pienintä käytettävää reunaelementin kokoa kohdissa, joissa on kapeita malmikerroksia tai pilareita. Näin varmistetaan, että muodostuu hyvin ehdollistettu, helposti ratkaistava ongelma.
+
+#### Grid Spacing: 2
+
+tulee asettaa noin puoleen pilarin leveydestä. Tätä parametria käytetään ohjaamaan pienintä reunaelementin kokoa ja ruudukkotason pienintä väliä kohdissa, joissa se kulkee lähellä mallia tai leikkaa sen. Tarkkoja tuloksia saadaan jopa puolen tämän välin päässä mallin pinnoista. Parametri varmistaa myös, että pilarin sisällä lasketaan riittävästi jännityspisteitä tasaisten tasa-arvokäyrien muodostamiseksi.
+
+Käyttäjä voi valita ruudukon välille suuremman arvon. Tällöin ongelman koko pienenee ja laskenta-ajat lyhenevät. Suuremmilla reunaelementeillä tulokset ovat kuitenkin epätarkempia erityisesti mallin pintojen lähellä, eikä leveämmällä ruudukon välillä voida muodostaa tasaisia tasa-arvokäyriä.
+
+Diskretisointi- ja ryhmittelyparametrien ehdotetut arvot ovat seuraavat:
+
+_DON_ =0.5, _DOL_ = _DOC_ =1, _DOE_ = _DOG_ =2 for 10-20% error
+
+_DON_ =0.5, _DOL_ = _DOC_ =2, _DOE_ = _DOG_ =4 for 5-10% error _DON_ =1.0, _DOL_ =DOC=4, _DOE_ = _DOG_ =8 for &lt; 5% error
+
+Karkeita analyysituloksia suositellaan kaikissa ongelmissa, joissa ei vaadita suurempaa tarkkuutta. Tällä asetuksella jännitysennusteiden numeerinen virhe voi olla 10-20 %. Yksityiskohtaisten analyysitulosten asetukset antavat 5-10 %:n numeerisen virheen. Korkean tarkkuuden tulosten asetukset antavat alle 5 %:n numeerisen virheen. Käyttäjä voi määrittää näille parametreille suurempia tarkkuusasetuksia, mutta se kasvattaa ongelman kokoa ja pidentää siten laskenta-aikoja.
+
+#### Map3D-analyysin suorittaminen
+
+Tässä vaiheessa mallin rakentaminen on valmis ja voimme aloittaa analyysin. Jos käytät Map3D Fault-Slip -ohjelmaa, saat tähän ongelmaan kimmoisen ratkaisun. Jos käytät Map3D NonLinear -ohjelmaa, suoritetaan täydellinen epälineaarinen analyysi.
+
+Analyysi suoritetaan päävalikosta.
+
+![Figure from page 100](/images/page-100-img-6.png)
+
+Koko analyysin voi suorittaa valitsemalla
+
+#### BEM Analysis
+
+Tässä teemme sen vaiheittain. Valitse siis ensin
+
+#### Discretization
+
+Jos olet muokannut mallia viimeisimmän tallennuksen jälkeen, sinua pyydetään tallentamaan muutokset.
+
+Kun Intersections- ja Discretization-analyysit on suoritettu, valitse
+
+#### Analysis > Graphics
+
+Graafisessa tilassa tulee valita diskretisoitu näkymä
+
+#### View > Render > Discretize
+
+Näin näet, miten lohkojen pinnat on diskretisoitu reunaelementeiksi. Ääriviivojen on oltava käytössä, jotta yksittäiset elementit näkyvät
+
+#### View > Render > Block Outlines
+
+Nähdäksesi, miten ruudukko on diskretisoitu (ota Contour-työkalupalkki käyttöön, jos se ei ole näkyvissä, valinnalla Tools > CAD Toolbar), valitse
+
+#### Plot > Grid Selection > Grid #1
+
+Contour-työkalupalkista
+
+Diskretisointianalyysin voi toistaa niin monta kertaa kuin halutaan määrittämällä ruudukon välille sekä diskretisointi- ja ryhmittelyparametreille eri arvoja, kunnes reunaelementtien ja ruudukkopisteiden haluttu tiheys saavutetaan.
+
+Kun tulos on tyydyttävä, voit siirtyä BEM-analyysiin (matriisin kokoaminen ja ratkaisu) valitsemalla
+
+#### Analysis
+
+päävalikosta ja valitsemalla sen jälkeen
+
+#### BEM Analysis
+
+Kun analyysi on valmis, valitse
+
+#### Analysis > Graphics
+
+Graafisessa tilassa voit piirtää tasa-arvokäyrinä minkä tahansa halutun parametrin. Voit esimerkiksi näyttää suurimman pääjännityksen tasa-arvokäyrät valitsemalla
+
+#### Plot > Stress > S1 Major Principal Stress
+
+Tämä luo ruudukkotasolle tasa-arvokäyräkuvan.
+
+Tulosten tulkintaa ei käsitellä tässä.

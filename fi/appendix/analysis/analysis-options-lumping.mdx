@@ -1,0 +1,19 @@
+---
+title: "Analyysi > Options > Lumping"
+---
+
+Laske kerroinmatriisin koko etukäteen diskretisointianalyysin aikana.
+
+Jotta kerroinmatriisin tallentamiseen Map3D BEM -analyysin aikana tarvittava väliaikainen levytila voidaan määrittää tarkasti, on suoritettava ryhmittelymenettely (lumping). Tämä valinta suorittaa ryhmittelymenettelyn diskretisointianalyysin aikana (eli ennen Map3D BEM -analyysiä).
+
+Reunaelementtimenetelmä tuottaa täysin täytetyn kerroinmatriisin, jonka koko on 4•n² tavua, missä n on vapausasteiden lukumäärä. Jo pienissäkin ongelmissa levytilan tarve ja analyysiaika voivat kasvaa suuriksi (esimerkiksi 20 000 vapausastetta vaatii 2 Gt levytilaa ilman ryhmittelyä). Suuret ongelmat muuttuvat nopeasti käytännössä ratkaisemattomiksi (esimerkiksi 200 000 vapausastetta vaatii 160 Gt levytilaa ilman ryhmittelyä). Tämän ongelman ratkaisemiseksi Map3D:ssä suoritetaan matriisin ryhmittelyksi kutsuttu menettely. Sillä kerroinmatriisin koko pienenee tyypillisesti 10-kertaisesti pienissä ongelmissa ja yli 100-kertaisesti suuremmissa ongelmissa.
+
+Huomautuksia
+
+Tämä toiminto on valittava ennen diskretisointianalyysin suorittamista
+
+#### Analysis > Discretization.
+
+Matriisin ryhmittelymenettely suoritetaan Map3D BEM -analyysin aikana riippumatta siitä, onko tämä valinta tehty.
+
+Tämä on aikaa vievä menettely, joka kannattaa suorittaa vain, jos levytilan tarve on määritettävä tarkasti ennen Map3D BEM -analyysiä.

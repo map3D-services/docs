@@ -1,0 +1,69 @@
+---
+title: "CAD > Properties > Material Properties > Stress State"
+---
+
+![Figure from page 519](/images/page-519-img-3.png)
+
+Datum - Louhintaa edeltävä jännitystila määritetään syvyyden mukaan lineaarisesti muuttuvana joko pääjännitys- tai karteesisina komponentteina.
+
+Copy from... - mahdollistaa jännitystilan kopioimisen toisesta materiaalista.
+
+- Vain jännitystila kopioidaan.
+
+- Muut materiaaliominaisuudet säilyvät ennallaan.
+
+Cartesian - Louhintaa edeltävä jännitystila määritetään syvyyden mukaan lineaarisesti muuttuvana joko pääjännitys- tai karteesisina komponentteina.
+
+![Figure from page 519](/images/page-519-img-10.png)
+
+Kolmea pääjännityskomponenttia kutsutaan komponenteiksi _Hmax_, _Hmin_ ja _Vert_.
+
+- sHmax on suurin (lähes) vaakasuuntainen jännitys.
+
+- sHmin on pienin (lähes) vaakasuuntainen jännitys.
+
+- sVert on (lähes) pystysuuntainen jännitys.
+
+Nämä jännityskomponentit ovat kohtisuorassa toisiinsa nähden.
+
+Vaaka- ja pystykomponenttien ei tarvitse olla täsmälleen vaaka- tai pystysuuntaisia. sHmax:n suuntaa (trend) ja vajoamaa (plunge) voidaan säätää arvoilla _THmax_ ja _PHmax_. sVert:n suuntaa voidaan säätää arvolla _TVert_.
+
+Kunkin komponentin vaihtelu kuvataan syvyyden mukaan lineaarisena vaihteluna (esimerkiksi sHmax-komponentille)
+
+sHmax + DsHmax ( _z_ - _Datum_ )
+
+Sopivien arvojen määrittämiseksi jokaiselle komponentille käyttäjän on ensin valittava syvyys _z_, jossa jännitysten arvot tunnetaan.
+
+_Datum_ tulee asettaa tähän _z_-arvoon.
+
+Jännityksen suuruus tällä syvyydellä määritetään seuraavilla vakioarvoilla
+
+sHmax sHmin sVert
+
+Kunkin komponentin vaihtelu syvyyden mukaan voidaan sitten määrittää seuraavilla vaihteluarvoilla
+
+DsHmax DsHmin DsVert
+
+Jos olet määrittänyt koordinaatistosi siten, että _z_ on positiivinen ylöspäin, vaihteluarvot tulee antaa negatiivisina, jotta jännitykset kasvavat syvyyden mukana.
+
+Jos esimerkiksi tiedät, että _Hmax_-komponentin arvo on
+
+30 MPa kohdassa _z_ = 1000m
+
+ja se vaihtelee (_z_ on positiivinen ylöspäin) arvolla
+
+0.027 MPa/m
+
+antaisit arvot
+
+Datum = 1000 sa = 30 Dsa = -0.027
+
+Lopuksi _Hmax_-komponentin suunta ja vajoama sekä _Vert_-komponentin suunta määrittävät yksiselitteisesti jännitystilan orientaation.
+
+Parametrit
+
+_t/h_ vakio
+
+D _t/h_ vaihtelu
+
+viittaavat ympäristön lämpötila-/painekorkeusjakaumaan, ja ne määritetään samalla tavalla kuin jännitykset.

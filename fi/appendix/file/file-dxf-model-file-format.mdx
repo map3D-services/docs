@@ -1,0 +1,107 @@
+---
+title: "Tiedosto > DXF Model File Format"
+---
+
+DXF-muoto on AutoCAD-piirustusten vaihtotiedosto, jonka tiedostopääte on ".DXF".
+
+Tämä muoto on hyödyllinen mallitietojen vaihtamiseen muiden CAD-ohjelmistojen kanssa.
+
+#### Kolmiulotteiset lohkotyyppiset AutoCAD-kohteet
+
+Luotettavin tapa tuottaa Map3D-yhteensopivaa dataa on käyttää kolmiulotteisia AutoCAD-kohteita. Tämän tyyppinen kohde tuottaa lohkoja, jotka on rakennettu samalla tavalla kuin Map3D:n 3D FF -lohkot ja jotka voidaan siten siirtää suoraan Map3D:hen. Kaikkien pintojen sulkeuma on taattu tätä komentoa käytettäessä, koska jokainen kolmiulotteinen kohde määrittää suljetun lohkon. Tällaisia kohteita voi luoda AutoCADissa monella tavalla, kuten jäljempänä kuvataan.
+
+#### 3DMESH
+
+![Figure from page 527](/images/page-527-img-13.png)
+
+Suositeltu tapa määrittää kolmiulotteisia AutoCAD-kohteita on käyttää 3DMESH-komentoa niin, että AutoCADin THICKNESS ja WIDTH on asetettu nollaksi. Nämä 3DMESH-kohteet voidaan määrittää millä tahansa halutuilla M- ja N-arvoilla. Jos N on 3 tai 4, nämä kohteet tulevat Map3D:hen lohkoina. Tämä lähestymistapa on yleisin, mutta myös monimutkaisin määrittää, koska sekä tunnelin lattian että katon asettelu on määritettävä sen pituudelta.
+
+#### PLINE, POLYLINE tai ELLIPSE, kun WIDTH ja THICKNESS on määritetty
+
+![Figure from page 528](/images/page-528-img-1.png)
+
+Yksinkertaisin tekniikka tunnelin tai louhoksen luomiseen, kun poikkileikkaus on säännöllinen suorakulmio ja korkeus on tasainen, on käyttää AutoCADin PLINE-komentoa. Tunnelille määritetään ensin AutoCADin UCS (käyttäjän koordinaatisto), minkä jälkeen tunnelin lattiatason keskiviiva määritetään AutoCADin PLINE-komennolla. Tunnelin leveys määritetään sitten AutoCADin PEDIT-komennolla. Voidaan määrittää joko vakioleveys tai kussakin kärkipisteessä muuttuva leveys. Tunnelin AutoCAD COLOUR (Map3D-lohkon numero) ja AutoCAD THICKNESS (tunnelin korkeus) määritetään AutoCADin CHANGE PROPERTIES -komennolla. AutoCADin POLYLINE- ja ELLIPSE-komentoja voidaan myös käyttää tunnelien luomiseen määritetyillä AutoCAD WIDTH- ja THICKNESS-arvoilla.
+
+#### PLINE, POLYLINE tai SOLID, kun vain THICKNESS on määritetty
+
+![Figure from page 528](/images/page-528-img-4.png)
+
+Toinen yksinkertainen tapa määrittää suorakulmaisen poikkileikkauksen tunneleita tai louhoksia on käyttää joko AutoCADin PLINE-, POLYLINE- tai SOLID-komentoa niin, että AutoCAD THICKNESS (tunnelin korkeus) on määritetty ja AutoCAD WIDTH on asetettu nollaksi (katso kuva 32). Vaikka tämä lähestymistapa on yleisempi kuin PLINE, se on myös monimutkaisempi määrittää, koska tunnelin pohjapiirros on määritettävä sen pituudelta. Jos käytetään joko AutoCADin PLINE- tai POLYLINE-komentoa, on muodostettava suljettu silmukka, jossa on joko 3 tai 4 viivasegmenttiä.
+
+#### Muut kolmiulotteiset AutoCAD-kohteet
+
+AutoCAD tarjoaa rutiineja useiden kolmiulotteisten kappaleiden luomiseen, kuten pallojen, toruksien, laatikoiden ja kartioiden. Kaikkia näitä voi käyttää halutessaan. Käyttäjän vastuulla on sulkea sellaisten muotojen avoimet päät kuin puolipallot ja kartiot.
+
+#### Kaksiulotteiset levytyyppiset AutoCAD-kohteet
+
+Map3D-yhteensopivaa dataa voidaan määrittää myös kaksiulotteisilla AutoCAD-kohteilla. Tämä tekniikka ei ole yhtä luotettava kuin edellä kuvatut menetelmät, koska kaikkien pintojen sulkeutumista ei enää voida taata. Käyttäjän on määritettävä louhinnat sarjana pintalevyjä (joille kaikille on annettu sama AutoCAD-värinumero), joiden on liityttävä toisiinsa reunoiltaan ja ympäröitävä louhinta täysin yhtenäisellä pintakuorella. Nämä pinnat on rakennettu samalla tavalla kuin Map3D:n pintalevyt. Pintojen sulkeutumista ei voida taata tätä menetelmää käytettäessä, koska käyttäjä voi jättää pintalaikun pois ja muodostaa siten reiän louhintapintaan. Käyttäjän on huolehdittava siitä, että kaikki levyt sijoitetaan niin, että kaikki pinnat sulkeutuvat täydellisesti.
+
+#### LINE, PLINE, 3DPOLY, POLYLINE ja ELLIPSE - vain THICKNESS
+
+![Figure from page 529](/images/page-529-img-3.png)
+
+Näillä kohteilla voidaan määrittää kaksiulotteisia levyjä. Levylle määritetään ensin AutoCADin UCS (käyttäjän koordinaatisto), minkä jälkeen levyn reuna määritetään jollakin AutoCADin komennoista LINE, PLINE, 3DPOLY, POLYLINE tai ELLIPSE. AutoCAD COLOUR (Map3D-lohkon numero) ja AutoCAD THICKNESS (levyn leveys) määritetään AutoCADin CHANGE PROPERTIES -komennolla. AutoCAD WIDTH on asetettava nollaksi.
+
+#### LINE, PLINE, 3DPOLY, POLYLINE ja ELLIPSE - vain WIDTH
+
+![Figure from page 529](/images/page-529-img-6.png)
+
+Näillä kohteilla levyn keskiviiva määritetään jollakin AutoCADin komennoista LINE, PLINE, 3DPOLY, POLYLINE tai ELLIPSE. Leveys määritetään sitten AutoCADin PEDIT-komennolla. Voidaan määrittää joko vakioleveys tai kussakin kärkipisteessä muuttuva leveys. AutoCAD THICKNESS on asetettava nollaksi.
+
+#### 3DFACE, POLYLINE tai LWPOLYLINE
+
+![Figure from page 529](/images/page-529-img-9.png)
+
+Kaksiulotteisia pintoja voidaan luoda myös AutoCADin 3DFACE-komennolla. Tämä menetelmä on yleisempi, mutta koska kaikki AutoCAD 3DFACE -kohteen kulmat on määritettävä, se on myös monimutkaisempi.
+
+#### 3DMESH
+
+![Figure from page 530](/images/page-530-img-4.png)
+
+Monimutkaisia kaksiulotteisia pintoja voidaan luoda sellaisilla 3DMESH-tyypeillä, joissa N on suurempi kuin 4 (esim. Rulesurf, Tabsurf, Revsurf jne.). Näille muodoille DXF-muunnosrutiini luo sarjan 3DFACE-kohteita kuvaamaan louhintapintaa. Nämä pinnat on rakennettu samalla tavalla kuin Map3D:n pintalevyt. Pintojen sulkeuma on näissä tapauksissa melko helppo varmistaa rakenteen säännöllisyyden ansiosta.
+
+#### Tukemattomat AutoCAD-kohteet
+
+Joitakin AutoCAD-kohteita ei tueta, eli Map3D:tä ei ole suunniteltu rekonstruoimaan niitä sellaisina kuin ne näkyvät AutoCADissa. Näitä kohteita ovat CIRCLE, ARC ja DOUGHNUT. Näiden kohteiden tuki voi tulla mukaan tuleviin Map3D-päivityksiin. Huomaa, että useimmat muodot voidaan luoda vaihtoehtoisilla tavoilla AutoCADin ELLIPSE-komennolla tai 3DMESH-komennolla.
+
+#### AutoCAD DXF EXTENDED ENTITY DATA
+
+DXF EXTENDED ENTITY DATA (EED) on osa DXF-määrittelyä. EED:n avulla jokaiseen DXF ENTITY -kohteeseen voidaan liittää mukautettuja tietoattribuutteja. Alla on luettelo Map3D:n tukemista EED-tiedoista.
+
+Useimmat CAD-järjestelmät mahdollistavat näiden EED-tietojen lisäämisen DXF-tiedostoon. Esimerkiksi Deswik kutsuu niitä nimellä "attributes", joten Deswikissä voi nyt luoda Map3D-geometrioita, mukaan lukien Map3D-lohkojen nimien, värien ja louhintajärjestyksen määrittäminen:
+
+- Vie jokainen lohko käyttäen DXF-POLYLINE/POLYFACEMESH-kohdetta - tämä on Deswikin oletus.
+
+- DXF-3DFACE-kohteen käyttöä ei suositella.
+
+- Deswikissä attribuutit viedään DXF-tiedostoon AutoCAD Extended Entity Data -tietoina.
+
+- Attribuuttien nimet (attribuuttien nimissä ei ole merkkikokoriippuvuutta) määritetään seuraavasti: `o` MAP3D_BLOCKNAME - lohkon nimi (oletus on tyhjä).
+
+   - MAP3D_BLOCKCOLOR tai MAP3D_BLOCKCOLOUR - Map3D-värinumero (oletus on Deswikissä määritetty värinumero).
+
+   - MAP3D_BLOCKTYPE - 1 FF-lohkolle, 2 DD-tasolle, 98 epäaktiiviselle FF-lohkolle, 99 epäaktiiviselle DD-tasolle, 0 ruudukkotasolle (oletus on 1 eli FF).
+
+   - MAP3D_MSTEP# - # on louhintavaiheen numero (oletuksena louhitaan vaiheessa 1).
+
+   - Ø Esimerkiksi louhiaksesi vaiheessa 2 luo attribuutti nimeltä MAP3D_MSTEP2 ja anna attribuutin arvoksi 0 (louhinta).
+
+   - Ø Esimerkiksi täyttääksesi louhostäytteellä vaiheessa 3 luo attribuutti nimeltä MAP3D_MSTEP3 ja anna attribuutin arvoksi 4 (jossa 4 on louhostäytettä edustavan materiaalin numero).
+
+   - MAP3D_BLOCKNUMBER - lohkon yksilöivä tunnusnumero (oletuksena jokaiselle DXF-POLYLINE/POLYFACEMESH-kohteelle tai jokaiselle DXF-3DFACE-kohteelle annetaan eri yksilöllinen numero).
+
+- Attribuuttien nimissä ei ole merkkikokoriippuvuutta.
+
+- Kaikki attribuutit voidaan määrittää merkkijonoina (ryhmäkoodi 1000), kokonaislukuina (ryhmäkoodi 1070 tai 1071) tai reaalilukuina (ryhmäkoodi 1040).
+
+- Kaikki attribuutit ovat valinnaisia - oletusarvot annetaan edellä esitetyllä tavalla.
+
+- Huomaa, että jos Map3D-attribuutteja ei ole määritetty, DXF luetaan onnistuneesti, kunhan käytät DXF-POLYLINE/POLYFACEMESH-kohteita.
+
+- Map3D olettaa yksinkertaisesti, että jokainen DXF-POLYLINE/POLYFACEMESH on erillinen lohko.
+
+- Jos käytät useita DXF-3DFACE-kohteita, Map3D:llä voi olla vaikeuksia ryhmitellä niitä lohkoiksi.
+
+- Ongelmia esiintyy vain, kun viereisillä lohkoilla on yhteiset kulmat ja sama nimi.
+
+- MAP3D_BLOCKNUMBERin avulla voidaan tunnistaa, mitkä DXF-3DFACE-kohteet kuuluvat erillisiin lohkoihin.

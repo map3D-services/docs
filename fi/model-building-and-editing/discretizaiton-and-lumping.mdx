@@ -1,0 +1,227 @@
+---
+title: "Diskretisointi ja ryhmittely"
+---
+
+Map3D käyttää useita erilaisia mutta toisiaan täydentäviä strategioita erittäin suurten ongelmien analysointiin. Diskretisointia ohjataan siten, että reunaelementtejä käytetään vain niissä kohdissa, joissa niitä tarvitaan. Analyysiaikaa ja levytilan tarvetta vähennetään sitten useilla ryhmittelytavoilla. Yhdessä nämä ominaisuudet mahdollistavat erittäin suurten ongelmien (yli 2,000,000 elementtiä) käsittelyn PC-alustoilla.
+
+Ilman ryhmittelyä 64000 elementin ongelma vaatisi 147 GB levytilaa. Ryhmittelyn avulla tämä voidaan pienentää alle 1 GB:hen. Analyysiin tarvittava aika lyhenee suunnilleen samassa suhteessa. Näin käyttäjät voivat määrittää nykyisen louhintageometrian yksityiskohtaisesti ja lisätä uutta louhintaa tarpeen mukaan. Tämä vähentää merkittävästi analyysien asettamiseen ja ajamiseen tarvittavaa työtä ja mahdollistaa koko kaivoksen huomioimisen tarvittaessa.
+
+Kaikki diskretisointi- ja ryhmittelyparametrit ilmaistaan etäisyyden ja pituuden suhteena. Etäisyys mitataan aina kahden kiinnostavan pisteen välillä (esim. elementistä toiseen tai elementistä lähimpään ruudukkopisteeseen). Tässä suhteessa pituus on elementin koko tai ruudukkoväli yhdessä kiinnostavista pisteistä.
+
+Diskretisointi- ja ryhmittelyparametreille suositellaan seuraavia arvoja:
+
+- _AL_ asetetaan yhtä suureksi kuin kaksinkertainen pienin pilarin tai louhoksen leveys. Käytä samoja yksiköitä kuin koordinaattien määrittämisessä (esim. metrit tai jalat).
+
+- _AG_ asetetaan yhtä suureksi kuin pienin kiinnostava mitta. Käytä samoja yksiköitä kuin koordinaattien määrittämisessä (esim. metrit tai jalat).
+
+- _DON_ =0.5, _DOL_ = _DOC_ =1, _DOE_ = _DOG_ =2, kun virhe on 10-20 %
+
+- _DON_ =0.5, _DOL_ = _DOC_ =2, _DOE_ = _DOG_ =4, kun virhe on 5-10 %
+
+- _DON_ =1.0, _DOL_ = _DOC_ =4, _DOE_ = _DOG_ =8, kun virhe on &lt; 5 %
+
+Nämä parametrit asetetaan CAD > Properties > Control Parameters -valintaikkunassa.
+
+Näiden parametrien käyttö diskretisoinnin ja ryhmittelyn ohjaukseen kuvataan yksityiskohtaisesti alla.
+
+**_DON_ ja** **_AL_ - matriisin ehdollisuus**
+
+Diskretisoinnin aikana kaikki mallin pinnat (FF-lohkojen pinnat ja DD-tasot) jaetaan reunaelementeiksi, joiden sivun pituus on
+
+_Lelem_ = _Delem_ / _DON_
+
+missä _Delem_ on Map3D:n määrittämä pienin etäisyys vierekkäisten mallipintojen välillä. Koska etäisyys _Delem_ voi joissakin kohdissa olla nolla, on määritettävä elementin sivun vähimmäispituus _AL_.
+
+_AL_ asetetaan yhtä suureksi kuin kaksinkertainen pienin pilarin tai louhoksen leveys. Käytä samoja yksiköitä kuin koordinaattien määrittämisessä (esim. metrit tai jalat).
+
+_DON_:n arvo 0.5 on yleensä riittävä kaikissa ongelmissa lukuun ottamatta niitä, joissa on hyvin kapeita louhintoja tai pilareita. Jälkimmäisessä tapauksessa suositellaan _DON_:n arvoa 1.0.
+
+Vaikka suuremmat _DON_-arvot tuottavat enemmän reunaelementtejä ja siten pidempiä ajoaikoja, tämä on välttämätöntä, jotta hyvin kapeiden louhintojen tai pilareiden ongelmasta saadaan hyvin ehdollistettu ja ratkaistavissa oleva.
+
+_DON_ ohjaa tapaa, jolla lohkojen pinnat diskretisoidaan reunaelementeiksi. Tätä parametria ja _AL_:ää käytetään varmistamaan, että reunaelementtianalyysi tuottaa hyvin ehdollistetun, ratkaistavissa olevan kerroinmatriisin.
+
+Matriisin ehdollisuus liittyy suoraan _DON_:n suuruuteen. Hyvin ehdollistettu, helposti ratkaistava matriisi voidaan taata käyttämällä _DON_:n suurempia arvoja (lähellä yhtä).
+
+![Figure from page 63](/images/page-63-img-1.png)
+
+_DON_ = 0.5
+
+![Figure from page 63](/images/page-63-img-1.png)
+
+#### _DON_ = 1.0
+
+Nämä parametrit ohjaavat, kuinka tiheä diskretisointi on lähellä toisiaan kulkevilla pinnoilla. Kun esimerkiksi verrataan _DON_:n arvoilla 0.5 ja 1.0 tehtyjä esimerkkejä, nähdään, että suuremmat _DON_-arvot tuottavat pienempiä reunaelementtejä louhoksen kohdalla.
+
+![Figure from page 63](/images/page-63-img-6.png)
+
+Analyysin kannalta ongelmia on kolmea perustyyppiä. Helpoimmin ratkaistavia ovat ongelmat, joissa käytetään tilavia kolmiulotteisia muotoja siten, että pinnat ovat kaukana toisistaan.
+
+Tällaisessa ongelmassa syntyy aina hyvin ehdollistettu kerroinmatriisi, eikä _DON_:n ja _AL_:n vaikutus ole merkittävä.
+
+![Figure from page 64](/images/page-64-img-2.png)
+
+Seuraavaksi vaikein ratkaistava ongelmatyyppi on se, jossa määritetään kapeita louhoksia. Tässä tapauksessa etäisyys _Delem_ (pienin etäisyys elementistä toiseen) on yksinkertaisesti louhoksen leveys. Koska elementin sivun pituus _Lelem_ voidaan laskea _DON_-suhteesta seuraavasti
+
+#### _Lelem_ = _Delem_ / _DON_
+
+siten, että _Lelem_ ei ole pienempi kuin _AL_, _DON_:n pienet arvot tuottavat pieniä elementtejä vain kapeiden louhosten läheisyyteen. Näiden alueiden ulkopuolella elementtikoko kasvaa hyvin nopeasti. Fiktiivisten voimien elementtien käyttö tällaisen levymäisen louhoksen luomiseen voi johtaa huonosti ehdollistettuun matriisiin, ellei käytetä _DON_:n arvoa, joka on noin puoli. Tähän on tietysti liitettävä riittävän pieni _AL_:n arvo, jotta pieniä elementtejä voidaan muodostaa.
+
+_AL_ asetetaan normaalisti yhtä suureksi kuin kapeimman pilarin tai louhoksen leveys tai pienin riippuseinän ja makuuseinän välinen etäisyys. Tämä sallii diskretisointirutiinin käyttää niin pieniä elementtejä kuin matriisin asianmukaisen ehdollisuuden varmistamiseksi tarvitaan.
+
+![Figure from page 64](/images/page-64-img-7.png)
+
+Vaikein ratkaistava ongelmatyyppi on se, jossa määritetään kapeita pilareita tai käytetään tiheästi sijoitettuja rakoja. Kuten edellä, _Delem_ on louhoksen tai pilarin leveys. Elementin sivun pituus voidaan myös laskea _DON_-suhteesta. Tällaisessa ongelmassa, jossa louhinnat ovat hyvin lähellä toisiaan ja muodostavat kapeita pilareita, syntyy kuitenkin huonosti ehdollistettu, ratkaisematon matriisi, ellei käytetä _DON_:n arvoa, joka on noin yksi. Tähän on tietysti liitettävä riittävän pieni _AL_:n arvo, jotta pieniä elementtejä voidaan muodostaa.
+
+_DON_:n suositeltu arvo on 0.5 kapeiden louhosten ongelmissa ja 1 kapeiden pilarien ongelmissa.
+
+_AL_ asetetaan normaalisti yhtä suureksi kuin kapeimman pilarin leveys tai pienin riippuseinän ja makuuseinän välinen etäisyys. Tämä sallii diskretisointirutiinin käyttää niin pieniä elementtejä kuin matriisin asianmukaisen ehdollisuuden varmistamiseksi tarvitaan.
+
+Yhteenvetona: _AL_ asetetaan yhtä suureksi kuin kapeimman pilarin leveys tai pienin riippuseinän ja makuuseinän välinen etäisyys. Suuremmat arvot voivat olla tarpeen, jos elementtejä muodostuu liikaa. _DON_ asetetaan arvoon 0.5 tavallisissa ongelmissa ja arvoon 1.0 ongelmissa, joissa on kapeita pilareita.
+
+Diskretisoinnin aikana Map3D pyrkii täyttämään määritetyn _DON_-suhteen kaikille elementeille. Diskretisoitaessa suurin reunaelementtien määrä, joihin mikä tahansa lohkon tai levyn reuna voidaan jakaa, on 256. Jos tämä jakojen määrä saavutetaan eikä määritettyä _DON_-suhdetta ole vielä saavutettu, Map3D antaa varoitusviestin, joka kehottaa käyttäjää jakamaan lohkon tai levyn pienempiin osiin.
+
+Kun diskretisointi on valmis, etäisyys _Delem_ voidaan piirtää komennolla
+
+Plot > Miscellaneous > Delem Distance to nearest element on surfaces
+
+Suhde _Delem/Lelem_ voidaan piirtää komennolla
+
+Plot > Miscellaneous > Delem/Lelem _DON_ ratio on surfaces
+
+Kohdat, joissa _DON_ on pieni (alle 0.5), voivat johtaa ratkaisuprosessiin, joka ei konvergoidu.
+
+Huomaa, että tämä toiminta voidaan halutessa ohittaa elementtikohtaisesti määrittämällä kullekin elementille suurin leveys
+
+#### CAD > Edit > Entity Properties > Maximum Width
+
+#### _DOL_ ja _AG_ - ratkaisun tarkkuus
+
+Diskretisoinnin aikana lohkot ja DD-tasot jaetaan reunaelementeiksi, joiden sivun pituus on _Lgrid_. Elementin koko määräytyy pienimmästä etäisyydestä _Dgrid_ lähimpään kenttäpisteruudukon tasoon suhteen mukaisesti
+
+_Lgrid_ = _Dgrid_ / _DOL_
+
+Koska etäisyys _Dgrid_ voi joissakin kohdissa olla nolla, on määritettävä myös elementin sivun vähimmäispituus _AG_.
+
+Samaa suhdetta käytetään myös ruudukkotasojen jakamiseen pisteiksi, joissa kenttäjännitykset, venymät ja siirtymät lasketaan. Pienin ruudukkoväli on puolet _AG_:stä.
+
+_AG_-parametri asetetaan yhtä suureksi kuin pienin kiinnostava mitta. Kohtuullisen tarkkojen tulosten saamiseksi _AG_ tulee asettaa noin neljäsosaan louhoksen tai pilarin leveydestä. Jos käyttäjä haluaa esimerkiksi nähdä jännitysjakauman 2 m leveän pilarin poikki, _AG_:n arvo 0.5 antaisi riittävän määrän kenttäpisteitä tarkkaa tasa-arvokäyrien piirtoa varten.
+
+Käytä samoja yksiköitä kuin koordinaattisijaintien määrittämisessä (esim. metrit tai jalat).
+
+_DOL_:n arvoa 1.0 suositellaan kaikkiin ongelmiin paitsi niihin, joissa tarvitaan suurempaa tarkkuutta. Arvolla 1.0 voidaan odottaa 10-20 %:n virhettä. Arvon 2.0 pitäisi antaa 5-10 %:n virhe. Arvon 4.0 pitäisi antaa alle 2 %:n virhe.
+
+Vaikka suuremmat _DOL_-arvot tuottavat enemmän elementtejä, tämä on välttämätöntä suuremman tarkkuuden saavuttamiseksi.
+
+_DOL_ ohjaa tapaa, jolla ruudukot ja lohkojen pinnat jaetaan. Tätä parametria ja _AG_:tä käytetään ohjaamaan tuloksilta vaadittavaa yksityiskohtaista tarkkuutta.
+
+_AG_ valitaan vastaamaan kiinnostavaa mittakaavaa. Jos esimerkiksi jännitysjakauman yksityiskohtia tarvitaan vain yhden metrin etäisyydellä louhinnan pinnoista, _AG_ asetetaan yhtä suureksi kuin yksi metri.
+
+![Figure from page 66](/images/page-66-img-1.png)
+
+Kenttäpisteiden väli ja elementin sivun pituus _Lgrid_ määräytyvät määritetystä _DOL_-suhteesta. _Dgrid_ määritetään pienimpänä etäisyytenä tietystä elementistä lähimpään ruudukkoon. Koska _Lgrid_ voidaan laskea _DOL_-suhteesta seuraavasti
+
+_Lgrid_ = _Dgrid_ / _DOL_
+
+siten, että _Lgrid_ ei ole pienempi kuin _AG_, _DOL_:n pienet arvot tuottavat pieniä elementtejä ja ruudukkovälejä vain niiden kohtien läheisyyteen, joissa ruudukot kulkevat lähellä louhoksia. Näiden alueiden ulkopuolella elementtikoko kasvaa hyvin nopeasti.
+
+![Figure from page 67](/images/page-67-img-1.png)
+
+_DOL_ = 1
+
+![Figure from page 67](/images/page-67-img-1.png)
+
+_DOL_ = 2
+
+![Figure from page 67](/images/page-67-img-5.png)
+
+_DOL_ = 1
+
+![Figure from page 68](/images/page-68-img-1.png)
+
+#### _DOL_ = 2
+
+_DOL_:n pienet arvot (yksi tai alle) tuottavat pieniä kenttäpisteiden välejä ja pieniä elementtejä vain niiden kohtien läheisyyteen, joissa ruudukko leikkaa lohkon tai kulkee hyvin lähellä sitä. Kauempana näistä alueista kenttäpisteiden väli ja elementin sivun pituus kasvavat hyvin nopeasti. _DOL_:n suuremmat arvot (kaksi tai enemmän) kasvattavat etäisyyttä, jolla kenttäpisteiden väli ja elementin sivun pituus pysyvät pieninä.
+
+#### Virhe
+
+![Figure from page 68](/images/page-68-img-5.png)
+
+Tulosten tarkkuus liittyy suoraan _DOL_:n suuruuteen. Virheet rajoittuvat noin 10-20 %:iin, kun _DOL_ on lähellä yhtä, ja 5-10 %:iin, kun _DOL_ on lähellä kahta. Nämä arvot ovat vain likimääräisiä, joten ongelmissa, joissa tarvitaan suurta tarkkuutta, suositellaan _DOL_:n arvoja lähellä neljää. Ongelmissa, joissa riittää matala tarkkuus, _DOL_ lähellä yhtä on riittävä. _DOL_:n asettamista alle yhden ei suositella.
+
+Huomaa, että suuret _DOL_-arvot ja pienet _AG_-arvot lisäävät elementtien määrää ja ajoaikoja, mutta parantavat tarkkuutta.
+
+Yhteenvetona: _AG_ asetetaan kiinnostavaan resoluutioon (murto-osa louhoksen leveydestä). _DOL_ asetetaan arvoon 1 karkeille analyysituloksille, 2 yksityiskohtaisille analyysituloksille ja 4, kun tarvitaan erittäin suurta tarkkuutta.
+
+Diskretisoinnin aikana Map3D pyrkii täyttämään määritetyn _DOL_-suhteen kaikille elementeille ja ruudukoille. Diskretisoitaessa suurin reunaelementtien määrä, joihin mikä tahansa lohkon tai levyn reuna voidaan jakaa, on 256. Myös suurin kenttäpisteiden määrä, joihin mikä tahansa ruudukon reuna voidaan jakaa, on 256. Jos tämä jakojen määrä saavutetaan eikä määritettyä _DOL_-suhdetta ole vielä saavutettu, Map3D antaa varoitusviestin, joka kehottaa käyttäjää jakamaan lohkon, levyn tai ruudukon pienempiin osiin.
+
+Kun diskretisointi on valmis, etäisyys _Dgrid_ voidaan piirtää mallin pinnoille komennolla
+
+Plot > Miscellaneous > Dgird Distance to nearest grid on surfaces
+
+tai ruudukoille komennolla
+
+Plot > Miscellaneous > Dgrid Distance to nearest element on grids
+
+Suhde _Dgrid_ / _Lgrid_ voidaan piirtää mallin pinnoille komennolla
+
+Plot > Miscellaneous > Dgrid/Lgrid _DOL_ ratio on surfaces
+
+tai ruudukoille komennolla
+
+Plot > Miscellaneous > Dgrid/Lgrid _DOL_ ratio on grids
+
+Huomaa, että tämä toiminta voidaan halutessa ohittaa ruudukkokohtaisesti määrittämällä kullekin ruudukolle suurin leveys
+
+CAD > Edit > Entity Properties > Maximum Width
+
+#### _DOR_ - elementin sivusuhde
+
+_DOR_ ohjaa elementin suurinta sivusuhdetta. Jos elementin sivun pituuksien suhteen todetaan ylittävän arvon _DOR_, elementti jaetaan. _DOR_:n suositeltu arvo on 5. Jos havaitaan epäsäännöllisiä tuloksia, _DOR_ tulee pienentää arvoon 2. Huomaa, että _DOR_:n pienemmät arvot tuottavat enemmän elementtejä ja pidempiä ajoaikoja, mutta parempaa tarkkuutta.
+
+Diskretisoinnin aikana Map3D pyrkii täyttämään määritetyn _DOR_-suhteen kaikille elementeille. Diskretisoitaessa suurin reunaelementtien määrä, joihin mikä tahansa lohkon tai levyn reuna voidaan jakaa, on 256. Jos tämä jakojen määrä saavutetaan eikä määritettyä _DOR_-suhdetta ole vielä saavutettu, Map3D antaa varoitusviestin, joka kehottaa käyttäjää jakamaan lohkon tai levyn pienempiin osiin.
+
+#### _DOC_ - matriisin ryhmittely
+
+Matriisin kokoamisen aikana lohko- ja DD-tasoryhmien välistä etäisyyttä _Delem_ tarkastellaan sen selvittämiseksi, voidaanko ne ryhmitellä yhteen laskentaa ja tallennusta varten. Ryhmittelyn määrä riippuu siitä, kuinka monta elementtiä mahtuu vyöhykkeeseen, jonka sivun pituus on _Lelem_ ja joka määräytyy suhteesta
+
+#### _Lelem_ = _Delem_ / _DOC_
+
+_DOC_:n arvoa 1.0 suositellaan kaikkiin ongelmiin paitsi niihin, joissa tarvitaan suurempaa tarkkuutta. Arvolla 1.0 voidaan odottaa 10-20 %:n virhettä. Arvon 2.0 pitäisi antaa 5-10 %:n virhe. Arvon 4.0 pitäisi antaa alle 5 %:n virhe.
+
+Vaikka suuremmat _DOC_-arvot kasvattavat ongelman kokoa, tämä on välttämätöntä suuremman tarkkuuden saavuttamiseksi.
+
+![Figure from page 70](/images/page-70-img-3.png)
+
+_DOC_ ohjaa tapaa, jolla elementit ryhmitellään matriisin kokoamisen aikana. Elementit, joiden yhteenlaskettu sivun pituus on _Lelem_, ryhmitellään, jos etäisyys _Delem_ vaikutuksen kohteena olevaan elementtiin ylittää vaaditun _DOC_-suhteen. Jos louhosten väliset etäisyydet ovat suuria, monia elementtejä voidaan ryhmitellä.
+
+_DOC_:n pienet arvot (yksi tai alle) tuottavat suurimman ryhmittelyn, mutta jännitysten tarkkuus louhinnan pintojen lähellä heikkenee ja matriisin ehdollisuus huononee. _DOC_:n suuremmat arvot (kaksi tai enemmän) tuottavat vähemmän ryhmittelyä, mutta tarkkuus ja hyvä matriisin ehdollisuus säilyvät.
+
+_DOC_ asetetaan arvoon 1 karkeille analyysituloksille, 2 yksityiskohtaisille analyysituloksille ja 4, kun tarvitaan erittäin suurta tarkkuutta. Huomaa, että suuret _DOC_-arvot kasvattavat matriisin kokoa ja pidentävät ajoaikoja, mutta parantavat tarkkuutta.
+
+#### _DOE_ - elementtien ryhmittely
+
+Kenttäpisteiden laskennan (eli ruudukon kokoamisen) aikana näiden pisteiden ja lohko- ja DD-tasoryhmien välistä etäisyyttä _Dgrid_ tarkastellaan sen selvittämiseksi, voidaanko nämä ryhmät ryhmitellä yhteen laskentaa varten. Ryhmittelyn määrä riippuu siitä, kuinka monta elementtiä mahtuu vyöhykkeeseen, jonka sivun pituus on _Lgrid_ ja joka määräytyy suhteesta
+
+#### _Lgrid_ = _Dgrid_ / _DOE_
+
+_DOE_:n arvoa 2.0 suositellaan kaikkiin ongelmiin paitsi niihin, joissa tarvitaan suurempaa tarkkuutta. Arvolla 2.0 voidaan odottaa 10-20 %:n virhettä. Arvon 4.0 pitäisi antaa 5-10 %:n virhe. Arvon 8.0 pitäisi antaa alle 5 %:n virhe.
+
+Vaikka suuremmat _DOE_-arvot pidentävät analyysiaikaa, tämä on välttämätöntä suuremman tarkkuuden saavuttamiseksi.
+
+_DOE_ ohjaa tapaa, jolla elementit ryhmitellään kenttäpisteiden laskennan aikana. Elementit, joiden yhteenlaskettu sivun pituus on _Lgrid_, ryhmitellään, jos etäisyys _Dgrid_ kenttäpisteeseen ylittää vaaditun _DOE_-suhteen. _DOE_:n pienet arvot (kaksi tai alle) tuottavat suurimman ryhmittelyn, mutta jännitysjakaumien tarkkuus louhinnan pintojen lähellä heikkenee ja jakaumat muuttuvat epäsäännöllisiksi. _DOE_:n suuremmat arvot (neljä tai enemmän) tuottavat vähemmän ryhmittelyä, mutta tarkkuus ja tasaiset jännitysjakaumat varmistetaan.
+
+_DOE_ asetetaan arvoon 2 karkeille analyysituloksille, 4 yksityiskohtaisille analyysituloksille ja 8, kun tarvitaan erittäin suurta tarkkuutta. Huomaa, että suuret _DOE_-arvot kasvattavat matriisin kokoa ja pidentävät ajoaikoja, mutta parantavat tarkkuutta.
+
+#### _DOG_ - ruudukon ryhmittely
+
+Kenttäpisteiden laskennan (eli ruudukon kokoamisen) aikana näiden pisteiden ja lohko- ja DD-tasoryhmien välistä etäisyyttä _Dgrid_ tarkastellaan sen selvittämiseksi, voidaanko nämä kenttäpisteet ryhmitellä yhteen laskentaa varten. Ryhmittelyn määrä riippuu siitä, kuinka monta kenttäpistettä mahtuu vyöhykkeeseen, jonka sivun pituus on _Lgrid_ ja joka määräytyy suhteesta
+
+_Lgrid_ = _Dgrid_ / _DOG_
+
+_DOG_:n arvoa 2.0 suositellaan kaikkiin ongelmiin paitsi niihin, joissa tarvitaan suurempaa tarkkuutta. Arvolla 2.0 voidaan odottaa 10-20 %:n virhettä. Arvon 4.0 pitäisi antaa 5-10 %:n virhe. Arvon 8.0 pitäisi antaa alle 5 %:n virhe.
+
+Vaikka suuremmat _DOG_-arvot pidentävät analyysiaikaa, tämä on välttämätöntä suuremman tarkkuuden saavuttamiseksi.
+
+_DOG_ ohjaa tapaa, jolla kenttäpisteet ryhmitellään kenttäpisteiden laskennan aikana. Kenttäpisteet, joiden yhteenlaskettu välin pituus on _Lgrid_, ryhmitellään, jos etäisyys _DOG_ vaikuttavaan elementtiin ylittää vaaditun _DOG_-suhteen. _DOG_:n pienet arvot (kaksi tai alle) tuottavat suurimman ryhmittelyn, mutta jännitysjakaumien tarkkuus louhinnan pintojen lähellä heikkenee ja jakaumat muuttuvat epäsäännöllisiksi. _DOG_:n suuremmat arvot (neljä tai enemmän) tuottavat vähemmän ryhmittelyä, mutta tarkkuus ja tasaiset jännitysjakaumat varmistetaan.
+
+_DOG_ asetetaan arvoon 2 karkeille analyysituloksille, 4 yksityiskohtaisille analyysituloksille ja 8, kun tarvitaan erittäin suurta tarkkuutta. Huomaa, että suuret _DOG_-arvot kasvattavat matriisin kokoa ja pidentävät ajoaikoja, mutta parantavat tarkkuutta.

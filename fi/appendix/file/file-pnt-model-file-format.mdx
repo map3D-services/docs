@@ -1,0 +1,53 @@
+---
+title: "Tiedosto > PNT Model File Format"
+---
+
+PNT-muoto on yleinen ASCII-tietotiedosto, jonka tunniste on ".PNT".
+
+Muoto soveltuu mallin raakatietojen vaihtoon muiden CAD-ohjelmien kanssa.
+
+Kommenttirivien on alettava tähdellä "*" sarakkeessa 1.
+
+Map3D:n FF-lohkot ja DD-tasot tallennetaan polyviivojen sarjana seuraavasti:
+
+**x1 y1 z1 3 colour mtype x2 y1 z1 2 x3 y3 z3 2 x4 y4 z4 2 x5 y5 z5 1 x6 y6 z6 1 x7 y7 z7 1 x8 y8 z8 1**
+
+missä **xi yi zi** ovat kunkin pisteen koordinaatit,
+
+- **3** ilmaisee, että piste on uuden murtoviivan alkupiste,
+
+**2** ilmaisee, että piste kuuluu lohkon pohjaan,
+
+- **1** ilmaisee, että piste kuuluu lohkon yläosaan. Tätä arvoa käytetään vain kolmiulotteisten lohkomuotojen määrittelyyn.
+
+**colour** määrittää lohkon näyttämiseen käytettävän värinumeron.
+
+Näyttöön on käytettävissä yhteensä 10 väriä.
+
+- Ne on numeroitu 1–10, 11–20, 21–30 jne. siten, että sama väri näytetään numeroille 1, 11, 21, 31..., 2, 22, 32... jne.
+
+**mtype** määrittää lohkolle käytettävän reunaelementin tyypin.
+
+- Kolmiulotteisille kohteille, kuten louhinnoille, vaihtoehtoisille materiaalivyöhykkeille ja täytetyille louhoksille, tulee käyttää tyypin 1 fiktiivisen voiman elementtejä
+
+Lisätietoja on kohdissa CAD > Build > Block ja CAD > Build > Block.
+
+- Tyypin 2 siirtymäepäjatkuvuuselementtejä tulee käyttää levymäisen louhinnan louhinnoille, rakosille ja siirrostasoille
+
+Lisätietoja on kohdassa CAD > Build > DDLoop.
+
+Epäaktiivisia elementtejä (98 epäaktiivisille 3D-lohkoille ja 99 epäaktiivisille DD-tasoille) voi käyttää sellaisten kohteiden näyttämiseen, jotka sisällytetään vain visualisointia varten eikä varsinaiseen jännitysanalyysiin.
+
+Lisämurtoviivat määritetään toistamalla sarja (eli aloittamalla uusi rivi numerolla **3** ).
+
+#### Huomautuksia
+
+Eri värinumeroita tulee käyttää lohkojen loogisten ryhmien erottamiseen (esim. eri tasoille, leikkauksille tai loogisille louhintayksiköille, kuten esivalmistelulle ja louhostyölle). Nämä värit ovat käyttäjän määritettävissä toiminnolla
+
+#### Tools > Custom Colours
+
+Map3D yhdistää automaattisesti kaikki samalla värinumerolla olevat lohkot yhdeksi monimutkaiseksi muodoksi.
+
+Koska tiettyjen lohkojen värinumeroiden näyttö on helppo kytkeä päälle ja pois, tämä on tehokas tapa käsitellä monimutkaisia mallitietoja
+
+#### View > Hide Block Colours

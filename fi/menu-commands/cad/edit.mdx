@@ -1,0 +1,1275 @@
+---
+title: "Edit"
+---
+
+## 5.5.4.1 Entity Properties
+
+Muokkaa lohkon tyyppiä, väriä, louhintajärjestystä jne.
+
+Tämän toiminnon voi käynnistää joko napsauttamalla painiketta tai yksinkertaisesti napsauttamalla hiiren kakkospainikkeella mitä tahansa kohdetta. Kun käynnistät toiminnon, sinua pyydetään ensin muodostamaan luettelo kohteista, joita haluat muokata
+
+![Figure from page 406](/images/page-406-img-14.png)
+
+- Jos Tools > Shift-key Selection on valittuna, useiden kohteiden valitseminen edellyttää Shift-näppäimen pitämistä painettuna.
+
+- Oletuksena valitut kohteet lisätään luetteloon, mutta jos Ctrl-näppäintä pidetään painettuna, valitut kohteet poistetaan luettelosta.
+
+- Pitämällä Shift- tai Ctrl-näppäintä painettuna voit vetää auki leikkaavan valintaikkunan (crossing window).
+
+- Tämän työkalupalkin käyttö on kuvattu yksityiskohtaisesti kohdassa Build A List of Entities for Editing
+
+- Välilyönnin painaminen aktivoi automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+- Alt-näppäimen pitäminen painettuna napsautettaessa hiiren kakkospainikkeella toistaa automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+Kun olet valinnut haluamasi kohteet, voit valita jonkin muokkauspainikkeista:
+
+CAD > Edit > Entity Properties Muokkaa lohkon tyyppiä, väriä, louhintajärjestystä, CAD > Edit > Erase Entities Poista valitut kohteet, CAD > Edit > Move Entities Siirrä valitut kohteet, CAD > Edit > Copy Entities Kopioi valitut kohteet, CAD > Edit > Scale Entities Skaalaa valitut kohteet, CAD > Edit > Rotate Azimuth Kierrä valittujen kohteiden atsimuuttia, CAD > Edit > Rotate Dip Kierrä valittujen kohteiden kaadetta,
+
+CAD > Edit > Dump to File Tallenna valitut kohteet tiedostoon,
+
+CAD > Edit > Group Ryhmitä valitut kohteet yhdeksi lohkoksi,
+
+- kaksoisnapsauta mitä tahansa kärkipistettä suorittaaksesi korostetun toiminnon,
+
+- napsauta hiiren kakkospainikkeella nähdäksesi vaihtoehtoluettelon.
+
+Jos jokin valintaikkunan kenttä näyttää arvon "Variable", se johtuu siitä, että joillakin valitsemistasi lohkoista on kyseisessä kentässä eri ominaisuudet. Jos haluat jättää nämä ominaisuudet ennalleen (eli erilaisiksi kullekin lohkolle), jätä kentän arvoksi "Variable". Jos haluat muuttaa kentän arvon kaikille valituille lohkoille, anna haluamasi arvo.
+
+![Figure from page 407](/images/page-407-img-6.png)
+
+Block Volume - Jos olet valinnut vain FF-lohkoja, näytetään lohkojen yhteenlaskettu kokonaistilavuus. Jos olet valinnut vain FF-lohkoja, näytetään lohkojen yhteenlaskettu kokonaistilavuus.
+
+DDPlane Area - Jos olet valinnut vain DD-lohkoja, näytetään DDLoopiin kuuluvien kaikkien DDPlane-tasojen yhteenlaskettu pinta-ala.
+
+Block Name - määrittää lohkon kuvaavan nimen.
+
+Element Type - määrittää lohkossa käytettävän reunaelementin tyypin.
+
+- Displacement Discontinuity - DD-tyyppisiä elementtejä tulee käyttää levymäisiin louhintoihin, rakoihin ja siirrostasoihin.
+
+- Fictitious Force - FF-tyyppisiä elementtejä tulee käyttää kolmiulotteisiin piirteisiin, kuten louhintoihin, vaihtoehtoisiin materiaalivyöhykkeisiin, louhostäytettyihin louhoksiin jne.
+
+- Inactive-elementtejä voidaan käyttää esittämään piirteitä, jotka sisällytetään vain visualisointia varten ja joita ei käytetä varsinaisessa jännitysanalyysissä.
+
+- Huomaa, että DD-tyyppiset elementit voidaan muuttaa GPlane-tasoiksi.
+
+Block Colour - määrittää lohkon näyttämiseen käytettävän värinumeron.
+
+- Määrittää kullekin painikkeelle annettavan värinumeron. Näyttöön on käytettävissä yhteensä 10 väriä. Ne on numeroitu seuraavasti
+
+- 1–10,
+
+11–20,
+
+21–30 jne.,
+
+- siten, että sama väri näytetään numeroille 1, 11, 21...,
+
+- 2, 22, 32...,
+
+- 3, 23, 33... jne.
+
+Fixed Element Width - määrittää käyttäjän määrittämän elementin leveyden.
+
+- Tällä parametrilla voidaan pakottaa tasainen diskretisointi valituille kohteille. Tämän arvon määrittämisessä on noudatettava äärimmäistä varovaisuutta, koska pieni arvo voi helposti johtaa valtavaan ongelman kokoon.
+
+- Yleensä tätä asetusta ei tule käyttää (valinta poistettuna), vaan diskretisointi tulee jättää parametrien _AL_ ja _AG_ varaan. Jälkimmäiset parametrit keskittävät elementit vain sinne, missä analyysituloksia pyydetään, mikä optimoi elementtien käytön ja minimoi ongelman koon. Lisätietoja on kohdassa
+
+CAD > Properties Control Parameters
+
+- Tätä parametria voidaan käyttää myös estämään tätä suurempien sivujen sisältävien pintojen muodostuminen leikkausanalyysin aikana. Pintoja, joiden sivun pituus ylittää tämän mitan, ei supisteta (collapse)
+
+#### Analysis > Options > Collapse
+
+- Diskretisoinnin aikana jokainen pinta, jonka sivun pituus ylittää tämän mitan, jaetaan pienempiin osiin, jotta tätä suurempia sivuja sisältäviä pintoja ei muodostu.
+
+- Esimerkki tämän parametrin käytöstä on kohdassa Tabular Mining Example
+
+Matl_Code LERD/MStep - määrittää materiaalikoodin, joka korvataan lohkoon LERD/LSS-laskentaa varten.
+
+Ensimmäinen kenttä on materiaalikoodia varten.
+
+Toisessa kentässä määritetään louhintavaiheen numero, jossa laskenta tehdään. Jos tämä kenttä jätetään tyhjäksi, LERD-laskenta tehdään kaikille vaiheille.
+
+#### Analysis > Options > LERD/LSS.
+
+DDPlane Thickness - määrittää DD-elementtiin lisättävän materiaalin paksuuden (eli siirrosmurskeen paksuus, saumanleveys, louhinnan leveys tai pilarin korkeus).
+
+- Piirteen normaalisiirtymä (sulkeuma) täytettynä rajoitetaan tähän paksuuteen. Lisäksi normaalisiirtymä (sulkeuma) ja leikkaussiirtymä (liukuma) jaetaan paksuudella täyttömateriaalissa esiintyvän venymän määrittämiseksi
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes Backfill-Hyperbolic in DD planes
+
+- Tämä parametri tulee antaa samoissa yksiköissä kuin koordinaattisijaintien määrittämisessä (esim. metrit tai jalat).
+
+Mining Step n - määrittää materiaalikoodin, jota tässä lohkossa käytetään louhintavaiheessa n.
+
+- Yllä olevassa esimerkissä lohkoa ei ole vaiheessa 1, siihen lisätään materiaali #2 (Ore) vaiheessa 2, se louhitaan vaiheessa 3 (materiaalikoodi 0 tarkoittaa louhintaa) ja lopuksi vaiheessa 4 siihen lisätään materiaali #5 (louhostäyte).
+
+- Kun käytät positiivista materiaalinumeroa, materiaali sijoitetaan lohkoon määritettyyn alkujännitystilaan, ja sen annetaan sitten deformoitua kyseiselle materiaalinumerolle asettamiesi kimmo-/plastisten ominaisuuksien mukaisesti.
+
+- Kun käytät negatiivista materiaalinumeroa, materiaali sijoitetaan lohkoon määritettyyn alkujännitystilaan, mutta jännitystila pidetään näissä arvoissa deformaatioista riippumatta, mikä muodostaa jännitysreunaehdon.
+
+Extrude DD into FF blocks - mahdollistaa DD-tason pursottamisen FF-lohkoksi. Sinua pyydetään antamaan pursotusvektori
+
+More Steps - mahdollistaa lisälouhintavaiheiden määrittämisen.
+
+Clear All Steps - tyhjentää kaikki louhintavaiheet (1-100).
+
+Copy From… - mahdollistaa toisen lohkon valitsemisen, josta kohteen ominaisuudet kopioidaan.
+
+OK - päättää lohkojen muokkauksen ja muuttaa kaikki muutetut ominaisuudet.
+
+Cancel - keskeyttää lohkon muokkauksen.
+
+Kun olet suorittanut minkä tahansa muokkaustoiminnon, sinulla on yksi mahdollisuus kumota muutokset valitsemalla
+
+#### Undo
+
+Voit myös palauttaa saman valintajoukon ja muokata samoja kohteita uudelleen valitsemalla
+
+#### Redo
+
+DD-lohkot voi pursottaa 3D-FF-lohkoiksi yksinkertaisesti vaihtamalla elementtityypin arvosta Displacement Discontinuity arvoon Fictitious Force.
+
+![Figure from page 409](/images/page-409-img-18.png)
+
+Tässä tapauksessa kulmat 1-4 määrittävät lohkon pohjan. Yläpinta ja sivut muodostetaan automaattisesti pursotuksen aikana. FF-lohkot voi supistaa DD-tasoiksi vaihtamalla elementtityypin arvosta Fictitious Force arvoon Displacement Discontinuity. Tässä tapauksessa lohkon pohjasta (kulmien 1, 2, 3 ja 4 määrittämä sivu) tulee DD-taso ja loput lohkon sivut hylätään.
+
+Huomaa, että nollatilavuuksisia lohkoja on mahdollista luoda esimerkiksi määrittämällä nollapituinen siirtovektori. Näin käyttäjät voivat halutessaan rakentaa yksittäisiä FF-pintoja. Vaikka tämä on sallittua, sitä ei suositella, koska se voi johtaa sulkeumattomiin tilavuuksiin.
+
+Huomautuksia
+
+Eri värinumeroita tulisi käyttää lohkojen loogisten ryhmien esittämiseen (esim. eri tasoille, leikkauksille tai loogisille louhintayksiköille, kuten valmistelu- ja louhostyölle). Käyttäjä voi määrittää nämä värit
+
+#### Tools > Custom Colours
+
+Kaikki samaa värinumeroa käyttävät lohkot yhdistetään Map3D:ssä automaattisesti yksittäisiksi monimutkaisiksi muodoiksi.
+
+Koska tiettyjen lohkojen värinumeroiden näytön kytkeminen päälle ja pois on helppoa
+
+#### View > Hide Block Colours
+
+tämä tarjoaa tehokkaan tavan käsitellä monimutkaista mallidataa.
+
+Voit säätää kaksoisnapsautuksen aikaa komennolla
+
+#### Tools > Double Click Time
+
+Mallin rakentamista käsittelevän keskustelun löydät kohdasta:
+
+#### Mallin rakentaminen ja muokkaus
+
+Mallin rakentamisen opetusohjelmat löydät kohdasta:
+
+Mallin rakentamisen opetusohjelmat
+
+## 5.5.4.2 Erase Entities
+
+Poista valitut kohteet.
+
+Tämän toiminnon voi käynnistää joko napsauttamalla painiketta tai yksinkertaisesti napsauttamalla hiiren kakkospainikkeella mitä tahansa kohdetta. Kun käynnistät toiminnon, sinua pyydetään ensin muodostamaan luettelo kohteista, joita haluat muokata
+
+![Figure from page 410](/images/page-410-img-17.png)
+
+- Jos Tools > Shift-key Selection on valittuna, useiden kohteiden valitseminen edellyttää Shift-näppäimen pitämistä painettuna.
+
+- Oletuksena valitut kohteet lisätään luetteloon, mutta jos Ctrl-näppäintä pidetään painettuna, valitut kohteet poistetaan luettelosta.
+
+- Pitämällä Shift- tai Ctrl-näppäintä painettuna voit vetää auki leikkaavan valintaikkunan (crossing window).
+
+- Tämän työkalupalkin käyttö on kuvattu yksityiskohtaisesti kohdassa Build A List of Entities for Editing
+
+- Välilyönnin painaminen aktivoi automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+- Alt-näppäimen pitäminen painettuna napsautettaessa hiiren kakkospainikkeella toistaa automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+Kun olet valinnut haluamasi kohteet, voit valita jonkin muokkauspainikkeista:
+
+CAD > Edit > Entity Properties Muokkaa lohkon tyyppiä, väriä, louhintajärjestystä, CAD > Edit > Erase Entities Poista valitut kohteet, CAD > Edit > Move Entities Siirrä valitut kohteet, CAD > Edit > Copy Entities Kopioi valitut kohteet,
+
+CAD > Edit > Scale Entities Skaalaa valitut kohteet,
+
+CAD > Edit > Rotate Azimuth Kierrä valittujen kohteiden atsimuuttia, CAD > Edit > Rotate Dip Kierrä valittujen kohteiden kaadetta, CAD > Edit > Dump to File Tallenna valitut kohteet tiedostoon,
+
+CAD > Edit > Group Ryhmitä valitut kohteet yhdeksi lohkoksi,
+
+- kaksoisnapsauta mitä tahansa kärkipistettä suorittaaksesi korostetun toiminnon,
+
+- napsauta hiiren kakkospainikkeella nähdäksesi vaihtoehtoluettelon.
+
+Kun olet suorittanut minkä tahansa muokkaustoiminnon, sinulla on yksi mahdollisuus kumota muutokset valitsemalla
+
+#### Undo
+
+Voit myös palauttaa saman valintajoukon ja muokata samoja kohteita uudelleen valitsemalla
+
+#### Redo
+
+Voit säätää kaksoisnapsautuksen aikaa komennolla
+
+Tools > Double Click Time
+
+## 5.5.4.3 Move Entities
+
+Siirrä valitut kohteet.
+
+Tämän toiminnon voi käynnistää joko napsauttamalla painiketta tai yksinkertaisesti napsauttamalla hiiren kakkospainikkeella mitä tahansa kohdetta. Kun käynnistät toiminnon, sinua pyydetään ensin muodostamaan luettelo kohteista, joita haluat muokata
+
+![Figure from page 411](/images/page-411-img-22.png)
+
+- Jos Tools > Shift-key Selection on valittuna, useiden kohteiden valitseminen edellyttää Shift-näppäimen pitämistä painettuna.
+
+- Oletuksena valitut kohteet lisätään luetteloon, mutta jos Ctrl-näppäintä pidetään painettuna, valitut kohteet poistetaan luettelosta.
+
+- Pitämällä Shift- tai Ctrl-näppäintä painettuna voit vetää auki leikkaavan valintaikkunan (crossing window).
+
+- Tämän työkalupalkin käyttö on kuvattu yksityiskohtaisesti kohdassa Build A List of Entities for Editing
+
+- Välilyönnin painaminen aktivoi automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+- Alt-näppäimen pitäminen painettuna napsautettaessa hiiren kakkospainikkeella toistaa automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+Kun olet valinnut haluamasi kohteet, voit valita jonkin muokkauspainikkeista:
+
+CAD > Edit > Entity Properties Muokkaa lohkon tyyppiä, väriä, louhintajärjestystä, CAD > Edit > Erase Entities Poista valitut kohteet, CAD > Edit > Move Entities Siirrä valitut kohteet, CAD > Edit > Copy Entities Kopioi valitut kohteet,
+
+CAD > Edit > Scale Entities Skaalaa valitut kohteet, CAD > Edit > Rotate Azimuth Kierrä valittujen kohteiden atsimuuttia, CAD > Edit > Rotate Dip Kierrä valittujen kohteiden kaadetta, CAD > Edit > Dump to File Tallenna valitut kohteet tiedostoon, CAD > Edit > Group Ryhmitä valitut kohteet yhdeksi lohkoksi,
+
+- kaksoisnapsauta mitä tahansa kärkipistettä suorittaaksesi korostetun toiminnon,
+
+- napsauta hiiren kakkospainikkeella nähdäksesi vaihtoehtoluettelon.
+
+![Figure from page 412](/images/page-412-img-9.png)
+
+X, Y and Z – offset määrittävät siirtovektorin komponentit. Kaikkia valittuja kohteita siirretään tämän määrän verran.
+
+Pick - aktivoi kursorin ristikon, jolla siirtovektori voidaan valita interaktiivisesti mallista. Vektorin määrittämiseksi on valittava kaksi pistettä.
+
+Length, Plunge and Direction - määrittävät siirtovektorin komponentit. Kaikkia valittuja kohteita siirretään tämän määrän verran.
+
+Norm - aktivoi kursorin, jolla voidaan valita interaktiivisesti pinta, jota vasten siirtovektori tehdään kohtisuoraksi.
+
+Pisteiden valitsemiseksi visuaalisesti mallista kaikki tartuntatoiminnot (snap) ovat käytettävissä.
+
+#### CAD > Snap
+
+Valinnan jälkeen siirtovektorin komponentit näytetään valintaikkunassa.
+
+Edit - päättää muokkauksen ja käynnistää valittujen lohkojen kohdeominaisuuksien muokkauksen.
+
+OK - päättää siirtovektorin muokkauksen ja siirtää valitut lohkot.
+
+Cancel - keskeyttää kohteiden siirron.
+
+Kun olet suorittanut minkä tahansa muokkaustoiminnon, sinulla on yksi mahdollisuus kumota muutokset valitsemalla
+
+#### Undo
+
+Voit myös palauttaa saman valintajoukon ja muokata samoja kohteita uudelleen valitsemalla
+
+#### Redo
+
+Voit säätää kaksoisnapsautuksen aikaa komennolla
+
+Tools > Double Click Time
+
+## 5.5.4.4 Copy Entities
+
+Kopioi valitut kohteet.
+
+Tämän toiminnon voi käynnistää joko napsauttamalla painiketta tai yksinkertaisesti napsauttamalla hiiren kakkospainikkeella mitä tahansa kohdetta. Kun käynnistät toiminnon, sinua pyydetään ensin muodostamaan luettelo kohteista, joita haluat muokata
+
+![Figure from page 87](/images/page-87-img-12.png)
+
+- Jos Tools > Shift-key Selection on valittuna, useiden kohteiden valitseminen edellyttää Shift-näppäimen pitämistä painettuna.
+
+- Oletuksena valitut kohteet lisätään luetteloon, mutta jos Ctrl-näppäintä pidetään painettuna, valitut kohteet poistetaan luettelosta.
+
+- Pitämällä Shift- tai Ctrl-näppäintä painettuna voit vetää auki leikkaavan valintaikkunan (crossing window).
+
+- Tämän työkalupalkin käyttö on kuvattu yksityiskohtaisesti kohdassa Build A List of Entities for Editing
+
+- Välilyönnin painaminen aktivoi automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+- Alt-näppäimen pitäminen painettuna napsautettaessa hiiren kakkospainikkeella toistaa automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+Kun olet valinnut haluamasi kohteet, voit valita jonkin muokkauspainikkeista:
+
+CAD > Edit > Entity Properties Muokkaa lohkon tyyppiä, väriä, louhintajärjestystä, CAD > Edit > Erase Entities Poista valitut kohteet, CAD > Edit > Move Entities Siirrä valitut kohteet, CAD > Edit > Copy Entities Kopioi valitut kohteet, CAD > Edit > Scale Entities Skaalaa valitut kohteet, CAD > Edit > Rotate Azimuth Kierrä valittujen kohteiden atsimuuttia, CAD > Edit > Rotate Dip Kierrä valittujen kohteiden kaadetta, CAD > Edit > Dump to File Tallenna valitut kohteet tiedostoon, CAD > Edit > Group Ryhmitä valitut kohteet yhdeksi lohkoksi,
+
+- kaksoisnapsauta mitä tahansa kärkipistettä suorittaaksesi korostetun toiminnon,
+
+- napsauta hiiren kakkospainikkeella nähdäksesi vaihtoehtoluettelon.
+
+![Figure from page 414](/images/page-414-img-1.png)
+
+X, Y and Z – offset määrittävät siirtovektorin komponentit. Kaikki valitut kohteet kopioidaan tämän siirtymän määrittämään sijaintiin.
+
+Pick - aktivoi kursorin ristikon, jolla siirtovektori voidaan valita interaktiivisesti mallista. Vektorin määrittämiseksi on valittava kaksi pistettä.
+
+Length, Plunge and Direction - määrittävät siirtovektorin komponentit. Kaikki valitut kohteet kopioidaan tämän siirtymän määrittämään sijaintiin.
+
+Norm - aktivoi kursorin, jolla voidaan valita interaktiivisesti pinta, jota vasten siirtovektori tehdään kohtisuoraksi.
+
+Pisteiden valitsemiseksi visuaalisesti mallista kaikki tartuntatoiminnot (snap) ovat käytettävissä.
+
+#### CAD > Snap
+
+Valinnan jälkeen siirtovektorin komponentit näytetään valintaikkunassa.
+
+Edit - päättää muokkauksen ja käynnistää valittujen lohkojen kohdeominaisuuksien muokkauksen.
+
+OK - päättää siirtovektorin muokkauksen ja siirtää valitut lohkot.
+
+Cancel - keskeyttää kohteiden siirron.
+
+Kun olet suorittanut minkä tahansa muokkaustoiminnon, sinulla on yksi mahdollisuus kumota muutokset valitsemalla
+
+#### Undo
+
+Voit myös palauttaa saman valintajoukon ja muokata samoja kohteita uudelleen valitsemalla
+
+#### Redo
+
+Voit säätää kaksoisnapsautuksen aikaa komennolla
+
+Tools > Double Click Time
+
+## 5.5.4.5 Scale Entities
+
+Skaalaa valitut kohteet.
+
+Tämän toiminnon voi käynnistää joko napsauttamalla painiketta tai yksinkertaisesti napsauttamalla hiiren kakkospainikkeella mitä tahansa kohdetta. Kun käynnistät toiminnon, sinua pyydetään ensin muodostamaan luettelo kohteista, joita haluat muokata
+
+![Figure from page 415](/images/page-415-img-2.png)
+
+- Jos Tools > Shift-key Selection on valittuna, useiden kohteiden valitseminen edellyttää Shift-näppäimen pitämistä painettuna.
+
+- Oletuksena valitut kohteet lisätään luetteloon, mutta jos Ctrl-näppäintä pidetään painettuna, valitut kohteet poistetaan luettelosta.
+
+- Pitämällä Shift- tai Ctrl-näppäintä painettuna voit vetää auki leikkaavan valintaikkunan (crossing window).
+
+- Tämän työkalupalkin käyttö on kuvattu yksityiskohtaisesti kohdassa Build A List of Entities for Editing
+
+- Välilyönnin painaminen aktivoi automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+- Alt-näppäimen pitäminen painettuna napsautettaessa hiiren kakkospainikkeella toistaa automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+Kun olet valinnut haluamasi kohteet, voit valita jonkin muokkauspainikkeista:
+
+CAD > Edit > Entity Properties Muokkaa lohkon tyyppiä, väriä, louhintajärjestystä, CAD > Edit > Erase Entities Poista valitut kohteet, CAD > Edit > Move Entities Siirrä valitut kohteet, CAD > Edit > Copy Entities Kopioi valitut kohteet, CAD > Edit > Scale Entities Skaalaa valitut kohteet,
+
+CAD > Edit > Rotate Azimuth Kierrä valittujen kohteiden atsimuuttia, CAD > Edit > Rotate Dip Kierrä valittujen kohteiden kaadetta, CAD > Edit > Dump to File Tallenna valitut kohteet tiedostoon, CAD > Edit > Group Ryhmitä valitut kohteet yhdeksi lohkoksi,
+
+- kaksoisnapsauta mitä tahansa kärkipistettä suorittaaksesi korostetun toiminnon,
+
+- napsauta hiiren kakkospainikkeella nähdäksesi vaihtoehtoluettelon.
+
+![Figure from page 415](/images/page-415-img-23.png)
+
+X, Y and Z – coordinates määrittävät skaalauksen keskipisteen koordinaatit. Skaalauksen aikana tämä piste pysyy paikallaan. Kaikkia muita pisteitä siirretään halutun skaalauksen aikaansaamiseksi.
+
+Pick - aktivoi kursorin ristikon, jolla keskipiste voidaan valita interaktiivisesti mallista.
+
+Pisteiden valitsemiseksi visuaalisesti mallista kaikki tartuntatoiminnot (snap) ovat käytettävissä.
+
+CAD > Snap
+
+Valinnan jälkeen skaalauksen keskipisteen komponentit näytetään valintaikkunassa.
+
+Centroid - laskee kaikkien valittujen kohteiden painopisteen.
+
+OK - päättää koordinaattien muokkauksen ja pyytää antamaan skaalauskertoimet.
+
+![Figure from page 416](/images/page-416-img-4.png)
+
+X, Y and Z - scale määrittävät, kuinka paljon kohteita skaalataan. Alla lohkoa on skaalattu 1.5-kertaiseksi y-suunnassa.
+
+![Figure from page 416](/images/page-416-img-6.png)
+
+Edit - päättää muokkauksen ja käynnistää valittujen lohkojen kohdeominaisuuksien muokkauksen.
+
+OK - päättää skaalauskertoimien muokkauksen ja skaalaa valitut kohteet.
+
+Cancel - keskeyttää kohteiden skaalauksen.
+
+Kun olet suorittanut minkä tahansa muokkaustoiminnon, sinulla on yksi mahdollisuus kumota muutokset valitsemalla
+
+#### Undo
+
+Voit myös palauttaa saman valintajoukon ja muokata samoja kohteita uudelleen valitsemalla
+
+Redo
+
+Voit säätää kaksoisnapsautuksen aikaa komennolla
+
+Tools > Double Click Time
+
+## 5.5.4.6 Rotate Azimuth
+
+Kierrä valittujen kohteiden atsimuuttia.
+
+Tämän toiminnon voi käynnistää joko napsauttamalla painiketta tai yksinkertaisesti napsauttamalla hiiren kakkospainikkeella mitä tahansa kohdetta. Kun käynnistät toiminnon, sinua pyydetään ensin muodostamaan luettelo kohteista, joita haluat muokata
+
+![Figure from page 417](/images/page-417-img-2.png)
+
+- Jos Tools > Shift-key Selection on valittuna, useiden kohteiden valitseminen edellyttää Shift-näppäimen pitämistä painettuna.
+
+- Oletuksena valitut kohteet lisätään luetteloon, mutta jos Ctrl-näppäintä pidetään painettuna, valitut kohteet poistetaan luettelosta.
+
+- Pitämällä Shift- tai Ctrl-näppäintä painettuna voit vetää auki leikkaavan valintaikkunan (crossing window).
+
+- Tämän työkalupalkin käyttö on kuvattu yksityiskohtaisesti kohdassa Build A List of Entities for Editing
+
+- Välilyönnin painaminen aktivoi automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+- Alt-näppäimen pitäminen painettuna napsautettaessa hiiren kakkospainikkeella toistaa automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+Kun olet valinnut haluamasi kohteet, voit valita jonkin muokkauspainikkeista:
+
+CAD > Edit > Entity Properties Muokkaa lohkon tyyppiä, väriä, louhintajärjestystä, CAD > Edit > Erase Entities Poista valitut kohteet, CAD > Edit > Move Entities Siirrä valitut kohteet, CAD > Edit > Copy Entities Kopioi valitut kohteet, CAD > Edit > Scale Entities Skaalaa valitut kohteet, CAD > Edit > Rotate Azimuth Kierrä valittujen kohteiden atsimuuttia, CAD > Edit > Rotate Dip Kierrä valittujen kohteiden kaadetta, CAD > Edit > Dump to File Tallenna valitut kohteet tiedostoon, CAD > Edit > Group Ryhmitä valitut kohteet yhdeksi lohkoksi,
+
+- kaksoisnapsauta mitä tahansa kärkipistettä suorittaaksesi korostetun toiminnon,
+
+- napsauta hiiren kakkospainikkeella nähdäksesi vaihtoehtoluettelon.
+
+![Figure from page 417](/images/page-417-img-22.png)
+
+X, Y and Z – coordinates määrittävät kiertokeskipisteen koordinaatit.
+
+Pick - aktivoi kursorin ristikon, jolla keskipiste voidaan valita interaktiivisesti mallista.
+
+Pisteiden valitsemiseksi visuaalisesti mallista kaikki tartuntatoiminnot (snap) ovat käytettävissä.
+
+#### CAD > Snap
+
+Valinnan jälkeen skaalauksen keskipisteen komponentit näytetään valintaikkunassa.
+
+Centroid - laskee kaikkien valittujen kohteiden painopisteen.
+
+OK - päättää koordinaattien muokkauksen ja pyytää antamaan skaalauskertoimet.
+
+![Figure from page 418](/images/page-418-img-3.png)
+
+- Azimuth - määrittää kulman (asteina), jonka verran valittuja kohteita halutaan kiertää. · Kierto tapahtuu X-Y-tasossa, joten kaikki pystysuorat viivat pysyvät pystysuorina.
+
+![Figure from page 418](/images/page-418-img-5.png)
+
+Edit - päättää muokkauksen ja käynnistää valittujen lohkojen kohdeominaisuuksien muokkauksen.
+
+OK - päättää atsimuutin muokkauksen ja kiertää valitut kohteet.
+
+Cancel - keskeyttää kohteiden kierron.
+
+Kun olet suorittanut minkä tahansa muokkaustoiminnon, sinulla on yksi mahdollisuus kumota muutokset valitsemalla
+
+Undo
+
+Voit myös palauttaa saman valintajoukon ja muokata samoja kohteita uudelleen valitsemalla
+
+Redo
+
+Voit säätää kaksoisnapsautuksen aikaa komennolla
+
+Tools > Double Click Time
+
+## 5.5.4.7 Rotate Dip
+
+Kierrä valittujen kohteiden kaadetta.
+
+Tämän toiminnon voi käynnistää joko napsauttamalla painiketta tai yksinkertaisesti napsauttamalla hiiren kakkospainikkeella mitä tahansa kohdetta. Kun käynnistät toiminnon, sinua pyydetään ensin muodostamaan luettelo kohteista, joita haluat muokata
+
+![Figure from page 419](/images/page-419-img-2.png)
+
+- Jos Tools > Shift-key Selection on valittuna, useiden kohteiden valitseminen edellyttää Shift-näppäimen pitämistä painettuna.
+
+- Oletuksena valitut kohteet lisätään luetteloon, mutta jos Ctrl-näppäintä pidetään painettuna, valitut kohteet poistetaan luettelosta.
+
+- Pitämällä Shift- tai Ctrl-näppäintä painettuna voit vetää auki leikkaavan valintaikkunan (crossing window).
+
+- Tämän työkalupalkin käyttö on kuvattu yksityiskohtaisesti kohdassa Build A List of Entities for Editing
+
+- Välilyönnin painaminen aktivoi automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+- Alt-näppäimen pitäminen painettuna napsautettaessa hiiren kakkospainikkeella toistaa automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+Kun olet valinnut haluamasi kohteet, voit valita jonkin muokkauspainikkeista:
+
+CAD > Edit > Entity Properties Muokkaa lohkon tyyppiä, väriä, louhintajärjestystä, CAD > Edit > Erase Entities Poista valitut kohteet, CAD > Edit > Move Entities Siirrä valitut kohteet, CAD > Edit > Copy Entities Kopioi valitut kohteet, CAD > Edit > Scale Entities Skaalaa valitut kohteet, CAD > Edit > Rotate Azimuth Kierrä valittujen kohteiden atsimuuttia, CAD > Edit > Rotate Dip Kierrä valittujen kohteiden kaadetta,
+
+CAD > Edit > Slice Entities Viipaloi valitut kohteet,
+
+CAD > Edit > Dump to File Tallenna valitut kohteet tiedostoon, CAD > Edit > Group Ryhmitä valitut kohteet yhdeksi lohkoksi,
+
+- kaksoisnapsauta mitä tahansa kärkipistettä suorittaaksesi korostetun toiminnon,
+
+- napsauta hiiren kakkospainikkeella nähdäksesi vaihtoehtoluettelon.
+
+![Figure from page 419](/images/page-419-img-25.png)
+
+X, Y and Z – coordinates määrittävät kiertokeskipisteen koordinaatit.
+
+Pick - aktivoi kursorin ristikon, jolla keskipiste voidaan valita interaktiivisesti mallista.
+
+Pisteiden valitsemiseksi visuaalisesti mallista kaikki tartuntatoiminnot (snap) ovat käytettävissä.
+
+#### CAD > Snap
+
+Valinnan jälkeen skaalauksen keskipisteen komponentit näytetään valintaikkunassa.
+
+Centroid - laskee kaikkien valittujen kohteiden painopisteen.
+
+OK - päättää koordinaattien muokkauksen ja pyytää antamaan skaalauskertoimet.
+
+![Figure from page 420](/images/page-420-img-4.png)
+
+Dip - määrittää kulman (asteina), jonka verran valittuja kohteita halutaan kiertää.
+
+Dip Direction - määrittää atsimuutin (asteina), jossa kaade tapahtuu. Kaateen suunta on 90° kaatotason suuntaviivasta.
+
+![Figure from page 420](/images/page-420-img-7.png)
+
+Edit - päättää muokkauksen ja käynnistää valittujen lohkojen kohdeominaisuuksien muokkauksen.
+
+OK - päättää kaateen ja kaateen suunnan muokkauksen ja kiertää valitut kohteet.
+
+Cancel - keskeyttää kohteiden kierron.
+
+Kun olet suorittanut minkä tahansa muokkaustoiminnon, sinulla on yksi mahdollisuus kumota muutokset valitsemalla
+
+#### Undo
+
+Voit myös palauttaa saman valintajoukon ja muokata samoja kohteita uudelleen valitsemalla
+
+#### Redo
+
+Voit säätää kaksoisnapsautuksen aikaa komennolla
+
+#### Tools > Double Click Time
+
+## 5.5.4.8 Slice Entities
+
+Viipaloi kohteet.
+
+Kaikki kohteet voi viipaloida, mukaan lukien FF-lohkot, DD-tasot, ruudukkotasot, ruudukkoviivat ja apuviivat.
+
+Video Demo of Model_Simplification_Using_Slicing
+
+Tämän toiminnon voi käynnistää joko napsauttamalla painiketta tai yksinkertaisesti napsauttamalla hiiren kakkospainikkeella mitä tahansa kohdetta. Kun käynnistät toiminnon, sinua pyydetään ensin muodostamaan luettelo kohteista, joita haluat muokata
+
+![Figure from page 419](/images/page-419-img-2.png)
+
+- Jos Tools > Shift-key Selection on valittuna, useiden kohteiden valitseminen edellyttää Shift-näppäimen pitämistä painettuna.
+
+- Oletuksena valitut kohteet lisätään luetteloon, mutta jos Ctrl-näppäintä pidetään painettuna, valitut kohteet poistetaan luettelosta.
+
+- Pitämällä Shift- tai Ctrl-näppäintä painettuna voit vetää auki leikkaavan valintaikkunan (crossing window).
+
+- Tämän työkalupalkin käyttö on kuvattu yksityiskohtaisesti kohdassa Build A List of Entities for Editing
+
+- Välilyönnin painaminen aktivoi automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+- Alt-näppäimen pitäminen painettuna napsautettaessa hiiren kakkospainikkeella toistaa automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+![Figure from page 421](/images/page-421-img-13.png)
+
+X, Y and Z – coordinate määrittävät pisteen viipalointi-/leikkaustasolla.
+
+Pick - aktivoi kursorin ristikon, jolla piste voidaan valita interaktiivisesti.
+
+Dip of Plane, Dip Direction and Normal - määrittävät viipalointi-/leikkaustason suunnan.
+
+Norm - aktivoi kursorin, jolla voidaan valita interaktiivisesti pinta, jonka suuntaiseksi viipalointitaso tehdään. Tason kaade ja kaateen suunta asetetaan kohtisuoraan valittua pintaa vasten.
+
+Apply Slice Colour - kun tämä on valittuna, se määrittää viipaloinnissa syntyville CLine-apuviivoille annettavan värinumeron, muuten käytetään viipaloitavan kohteen väriä.
+
+Multiple Slices - määrittää, että useita viipaleita luodaan määritetyllä viipalevälillä.
+
+Require Loops - viipaleet voivat olla yksittäisiä viivoja tai valinnaisesti suljettuja silmukoita.
+
+Slice Spacing - määrittää valinnaisen usean viipaleen välin.
+
+Show Slices (hide other CLines) - piilottaa automaattisesti kaikki aiemmin olemassa olevat CLine-apuviivat ja näyttää juuri luodut CLine-viipaleet.
+
+Slice Spacing (hide all Geometry) - piilottaa automaattisesti kaiken aiemmin olemassa olevan geometrian ja näyttää juuri luodut CLine-viipaleet.
+
+Slice Spacing (translucent Geometry) - asettaa automaattisesti kaiken aiemmin olemassa olevan geometrian läpikuultavaksi ja näyttää juuri luodut CLine-viipaleet.
+
+- Käytettävissä on useita "View > Hide" -vaihtoehtoja, joilla ohjataan eri kohteiden näyttöä, kuten:
+
+![Figure from page 422](/images/page-422-img-13.png)
+
+Pisteiden valitsemiseksi visuaalisesti mallista kaikki tartuntatoiminnot (snap) ovat käytettävissä.
+
+#### CAD > Snap
+
+Valinnan jälkeen siirtovektorin komponentit näytetään valintaikkunassa.
+
+Slice - suorittaa valittujen lohkojen viipalointi-/leikkaustoiminnon.
+
+Cancel - keskeyttää kohteiden viipaloinnin.
+
+Kun olet suorittanut minkä tahansa muokkaustoiminnon, sinulla on yksi mahdollisuus kumota muutokset valitsemalla
+
+Undo
+
+Voit myös palauttaa saman valintajoukon ja muokata samoja kohteita uudelleen valitsemalla
+
+Redo
+
+Voit säätää kaksoisnapsautuksen aikaa komennolla
+
+Tools > Double Click Time
+
+## 5.5.4.9 Dump to File
+
+Tallentaa valitut kohteet tiedostoon.
+
+Tämän toiminnon voi käynnistää joko napsauttamalla painiketta tai yksinkertaisesti napsauttamalla hiiren kakkospainikkeella mitä tahansa kohdetta. Kun käynnistät toiminnon, sinua pyydetään ensin muodostamaan luettelo kohteista, jotka haluat tallentaa
+
+![Figure from page 423](/images/page-423-img-14.png)
+
+- Jos Tools > Shift-key Selection on valittuna, useiden kohteiden valitseminen edellyttää Shift-näppäimen pitämistä painettuna.
+
+- Oletuksena valitut kohteet lisätään luetteloon, mutta jos Ctrl-näppäintä pidetään painettuna, valitut kohteet poistetaan luettelosta.
+
+- Pitämällä Shift- tai Ctrl-näppäintä painettuna voit vetää auki leikkaavan valintaikkunan (crossing window).
+
+- Tämän työkalupalkin käyttö on kuvattu yksityiskohtaisesti kohdassa Build A List of Entities for Editing
+
+- Välilyönnin painaminen aktivoi automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+- Alt-näppäimen pitäminen painettuna napsautettaessa hiiren kakkospainikkeella toistaa automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+Kun olet valinnut haluamasi kohteet, voit valita jonkin muokkauspainikkeista:
+
+CAD > Edit > Entity Properties Muokkaa lohkon tyyppiä, väriä, louhintajärjestystä, CAD > Edit > Erase Entities Poista valitut kohteet, CAD > Edit > Move Entities Siirrä valitut kohteet, CAD > Edit > Copy Entities Kopioi valitut kohteet, CAD > Edit > Scale Entities Skaalaa valitut kohteet, CAD > Edit > Rotate Azimuth Kierrä valittujen kohteiden atsimuuttia, CAD > Edit > Rotate Dip Kierrä valittujen kohteiden kaadetta, CAD > Edit > Dump to File Tallenna valitut kohteet tiedostoon,
+
+CAD > Edit > Group Ryhmitä valitut kohteet yhdeksi lohkoksi,
+
+- kaksoisnapsauta mitä tahansa kärkipistettä suorittaaksesi korostetun toiminnon,
+
+- napsauta hiiren kakkospainikkeella nähdäksesi vaihtoehtoluettelon.
+
+Voit säätää kaksoisnapsautuksen aikaa komennolla
+
+Tools > Double Click Time
+
+## 5.5.4.10 Group Entities
+
+Ryhmitä valitut kohteet yhdeksi lohkoksi. Tämä on edistynyt toiminto, jota vain kokeneiden käyttäjien tulisi käyttää.
+
+Joskus voi olla tarpeen poistaa tai rakentaa yksittäisiä pintoja ja ryhmitellä ne sitten yhdeksi lohkoksi. Tämä toiminto ryhmittelee kohteet yhteen muodostaen yksittäisistä pinnoista saumattoman suljetun lohkon. Huomaa, että tätä toimintoa käytettäessä käyttäjän on varmistettava, että ryhmiteltävät pinnat muodostavat saumattoman, suljetun pintakuoren, jossa ei ole sisäisiä pintoja. Sisäisten pintojen läsnäolo voi aiheuttaa virheitä.
+
+Ryhmittelytoiminto toteutettiin sallimaan kokeneiden käyttäjien poistaa joitakin pintaelementtejä ja rakentaa ne uudelleen. Se on hyödyllinen myös CAD-ohjelmista tuotujen pintojen yhdistämisessä. Huomaa, että käyttäjän on varmistettava, ettei sisäisiä pintoja ole ja että yhteen ryhmiteltävät pinnat muodostavat saumattoman, suljetun pintakuoren.
+
+Tämän toiminnon voi käynnistää joko napsauttamalla painiketta tai yksinkertaisesti napsauttamalla hiiren kakkospainikkeella mitä tahansa kohdetta. Kun käynnistät toiminnon, sinua pyydetään ensin muodostamaan luettelo kohteista, jotka haluat ryhmitellä
+
+![Figure from page 424](/images/page-424-img-11.png)
+
+- Jos Tools > Shift-key Selection on valittuna, useiden kohteiden valitseminen edellyttää Shift-näppäimen pitämistä painettuna.
+
+- Oletuksena valitut kohteet lisätään luetteloon, mutta jos Ctrl-näppäintä pidetään painettuna, valitut kohteet poistetaan luettelosta.
+
+- Pitämällä Shift- tai Ctrl-näppäintä painettuna voit vetää auki leikkaavan valintaikkunan (crossing window).
+
+- Tämän työkalupalkin käyttö on kuvattu yksityiskohtaisesti kohdassa Build A List of Entities for Editing
+
+- Välilyönnin painaminen aktivoi automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+- Alt-näppäimen pitäminen painettuna napsautettaessa hiiren kakkospainikkeella toistaa automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+Kun olet valinnut haluamasi kohteet, voit valita jonkin muokkauspainikkeista:
+
+CAD > Edit > Entity Properties Muokkaa lohkon tyyppiä, väriä, louhintajärjestystä, CAD > Edit > Erase Entities Poista valitut kohteet, CAD > Edit > Move Entities Siirrä valitut kohteet, CAD > Edit > Copy Entities Kopioi valitut kohteet, CAD > Edit > Scale Entities Skaalaa valitut kohteet, CAD > Edit > Rotate Azimuth Kierrä valittujen kohteiden atsimuuttia, CAD > Edit > Rotate Dip Kierrä valittujen kohteiden kaadetta,
+
+CAD > Edit > Dump to File Tallenna valitut kohteet tiedostoon,
+
+CAD > Edit > Group Ryhmitä valitut kohteet yhdeksi lohkoksi,
+
+- kaksoisnapsauta mitä tahansa kärkipistettä suorittaaksesi korostetun toiminnon,
+
+- napsauta hiiren kakkospainikkeella nähdäksesi vaihtoehtoluettelon.
+
+Jos jokin valintaikkunan kenttä näyttää arvon "Variable", se johtuu siitä, että joillakin valitsemistasi pinnoista on kyseisessä kentässä eri ominaisuudet. Jotta valitut kohteet voidaan ryhmitellä yhdeksi lohkoksi, kaikkien pintojen kaikkien kenttien asetusten on oltava samat. Käytä tähän komentoa CAD > Edit > Entity Properties.
+
+![Figure from page 147](/images/page-147-img-5.png)
+
+Kun olet suorittanut minkä tahansa muokkaustoiminnon, sinulla on yksi mahdollisuus kumota muutokset valitsemalla
+
+#### Undo
+
+Voit myös palauttaa saman valintajoukon ja muokata samoja kohteita uudelleen valitsemalla
+
+#### Redo
+
+Voit säätää kaksoisnapsautuksen aikaa komennolla
+
+#### Tools > Double Click Time
+
+## 5.5.4.11 Stretch Verticies
+
+Lisää siirtymän valittuihin kärkipisteisiin.
+
+Tämän toiminnon voi käynnistää joko napsauttamalla painiketta tai yksinkertaisesti napsauttamalla hiiren kakkospainikkeella mitä tahansa kärkipistettä. Kun käynnistät toiminnon, sinua pyydetään ensin muodostamaan luettelo kärkipisteistä, joita haluat venyttää
+
+![Figure from page 426](/images/page-426-img-5.png)
+
+- Jos Tools > Shift-key Selection on valittuna, useiden kohteiden valitseminen edellyttää Shift-näppäimen pitämistä painettuna.
+
+- Oletuksena valitut kohteet lisätään luetteloon, mutta jos Ctrl-näppäintä pidetään painettuna, valitut kohteet poistetaan luettelosta.
+
+- Pitämällä Shift- tai Ctrl-näppäintä painettuna voit vetää auki leikkaavan valintaikkunan (crossing window).
+
+- Tämän työkalupalkin käyttö on kuvattu yksityiskohtaisesti kohdassa Build A List of Vertices for Editing
+
+- Välilyönnin painaminen aktivoi automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+- Alt-näppäimen pitäminen painettuna napsautettaessa hiiren kakkospainikkeella toistaa automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+Kun olet valinnut haluamasi kohteet, voit valita jonkin muokkauspainikkeista:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- kaksoisnapsauta mitä tahansa kärkipistettä suorittaaksesi korostetun toiminnon,
+
+- napsauta hiiren kakkospainikkeella nähdäksesi vaihtoehtoluettelon.
+
+![Figure from page 427](/images/page-427-img-2.png)
+
+X, Y and Z – offset määrittävät venytysvektorin komponentit.
+
+- Kaikki valitut kärkipisteet siirretään tämän siirtymän määrittämään sijaintiin.
+
+- Vektorin määrittämiseksi on valittava kaksi pistettä.
+
+- Valinnan jälkeen siirtovektorin komponentit näytetään valintaikkunassa.
+
+Pick aktivoi kursorin ristikon, jolla siirtovektori voidaan valita interaktiivisesti mallista. Vektorin määrittämiseksi on valittava kaksi pistettä.
+
+Length, Plunge and Direction - määrittävät siirtovektorin komponentit. Kaikkia valittuja kärkipisteitä siirretään tämän määrän verran.
+
+Norm - aktivoi kursorin, jolla voidaan valita interaktiivisesti pinta, jota vasten siirtovektori tehdään kohtisuoraksi.
+
+Pisteiden valitsemiseksi visuaalisesti mallista kaikki tartuntatoiminnot (snap) ovat käytettävissä.
+
+#### CAD > Snap
+
+Valinnan jälkeen siirtovektorin komponentit näytetään valintaikkunassa.
+
+OK - päättää siirtovektorin muokkauksen ja venyttää valitut kärkipisteet.
+
+Cancel - keskeyttää kärkipisteiden venytyksen.
+
+Kun olet suorittanut minkä tahansa muokkaustoiminnon, sinulla on yksi mahdollisuus kumota muutokset valitsemalla
+
+#### Undo
+
+Voit myös palauttaa saman valintajoukon ja muokata samoja kohteita uudelleen valitsemalla
+
+#### Redo
+
+Voit säätää kaksoisnapsautuksen aikaa komennolla
+
+#### Tools > Double Click Time
+
+## 5.5.4.12 Move Verticies to point
+
+Siirtää valitut kärkipisteet pisteeseen.
+
+Tämän toiminnon voi käynnistää joko napsauttamalla painiketta tai yksinkertaisesti napsauttamalla hiiren kakkospainikkeella mitä tahansa kärkipistettä. Kun käynnistät toiminnon, sinua pyydetään ensin muodostamaan luettelo kärkipisteistä, jotka haluat siirtää.
+
+![Figure from page 428](/images/page-428-img-5.png)
+
+- Jos Tools > Shift-key Selection on valittuna, useiden kohteiden valitseminen edellyttää Shift-näppäimen pitämistä painettuna.
+
+- Oletuksena valitut kohteet lisätään luetteloon, mutta jos Ctrl-näppäintä pidetään painettuna, valitut kohteet poistetaan luettelosta.
+
+- Pitämällä Shift- tai Ctrl-näppäintä painettuna voit vetää auki leikkaavan valintaikkunan (crossing window).
+
+- Tämän työkalupalkin käyttö on kuvattu yksityiskohtaisesti kohdassa Build A List of Vertices for Editing
+
+- Välilyönnin painaminen aktivoi automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+- Alt-näppäimen pitäminen painettuna napsautettaessa hiiren kakkospainikkeella toistaa automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+Kun olet valinnut haluamasi kohteet, voit valita jonkin muokkauspainikkeista:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- kaksoisnapsauta mitä tahansa kärkipistettä suorittaaksesi korostetun toiminnon,
+
+- napsauta hiiren kakkospainikkeella nähdäksesi vaihtoehtoluettelon.
+
+![Figure from page 428](/images/page-428-img-25.png)
+
+X, Y and Z – coordinate määrittävät pisteen koordinaatit. Kaikki valitut kärkipisteet siirretään tähän pisteeseen.
+
+Pick - aktivoi kursorin ristikon, jolla piste voidaan valita interaktiivisesti mallista.
+
+Pisteiden valitsemiseksi visuaalisesti mallista kaikki tartuntatoiminnot (snap) ovat käytettävissä.
+
+#### CAD > Snap
+
+Valinnan jälkeen siirtovektorin komponentit näytetään valintaikkunassa.
+
+OK - päättää siirtovektorin muokkauksen ja venyttää valitut kärkipisteet.
+
+Cancel - keskeyttää kärkipisteiden venytyksen.
+
+Kun olet suorittanut minkä tahansa muokkaustoiminnon, sinulla on yksi mahdollisuus kumota muutokset valitsemalla
+
+#### Undo
+
+Voit myös palauttaa saman valintajoukon ja muokata samoja kohteita uudelleen valitsemalla
+
+Redo
+
+Voit säätää kaksoisnapsautuksen aikaa komennolla
+
+#### Tools > Double Click Time
+
+## 5.5.4.13 Move Verticies to X
+
+Siirtää valittujen kärkipisteiden X-koordinaattia.
+
+Tämän toiminnon voi käynnistää joko napsauttamalla painiketta tai yksinkertaisesti napsauttamalla hiiren kakkospainikkeella mitä tahansa kärkipistettä. Kun käynnistät toiminnon, sinua pyydetään ensin muodostamaan luettelo kärkipisteistä, jotka haluat siirtää.
+
+![Figure from page 429](/images/page-429-img-20.png)
+
+- Jos Tools > Shift-key Selection on valittuna, useiden kohteiden valitseminen edellyttää Shift-näppäimen pitämistä painettuna.
+
+- Oletuksena valitut kohteet lisätään luetteloon, mutta jos Ctrl-näppäintä pidetään painettuna, valitut kohteet poistetaan luettelosta.
+
+- Pitämällä Shift- tai Ctrl-näppäintä painettuna voit vetää auki leikkaavan valintaikkunan (crossing window).
+
+- Tämän työkalupalkin käyttö on kuvattu yksityiskohtaisesti kohdassa Build A List of Vertices for Editing
+
+- Välilyönnin painaminen aktivoi automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+- Alt-näppäimen pitäminen painettuna napsautettaessa hiiren kakkospainikkeella toistaa automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+Kun olet valinnut haluamasi kohteet, voit valita jonkin muokkauspainikkeista:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z
+
+CAD > Edit > Move Vertices to Plane
+
+CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines
+
+CAD > Edit > Remove Construction Vertex
+
+- kaksoisnapsauta mitä tahansa kärkipistettä suorittaaksesi korostetun toiminnon,
+
+- napsauta hiiren kakkospainikkeella nähdäksesi vaihtoehtoluettelon.
+
+![Figure from page 430](/images/page-430-img-11.png)
+
+X – coordinate määrittää pisteen X-koordinaatin. Kaikkien valittujen kärkipisteiden (eli luettelossa olevien kärkipisteiden) X-koordinaatti siirretään tähän arvoon.
+
+Search width kaikki koordinaatit, jotka ovat määritetyn x-koordinaatin arvon hakuleveyden etäisyydellä, siirretään, vaikka ne eivät olisi luettelossa.
+
+Pick aktivoi kursorin ristikon, jolla piste voidaan valita interaktiivisesti mallista. Pisteiden valitsemiseksi visuaalisesti mallista kaikki tartuntatoiminnot (snap) ovat käytettävissä
+
+Pisteiden valitsemiseksi visuaalisesti mallista kaikki tartuntatoiminnot (snap) ovat käytettävissä.
+
+#### CAD > Snap
+
+Valinnan jälkeen siirtovektorin komponentit näytetään valintaikkunassa.
+
+OK - päättää siirtovektorin muokkauksen ja venyttää valitut kärkipisteet.
+
+Cancel - keskeyttää kärkipisteiden venytyksen.
+
+Kun olet suorittanut minkä tahansa muokkaustoiminnon, sinulla on yksi mahdollisuus kumota muutokset valitsemalla
+
+#### Undo
+
+Voit myös palauttaa saman valintajoukon ja muokata samoja kohteita uudelleen valitsemalla
+
+#### Redo
+
+Voit säätää kaksoisnapsautuksen aikaa komennolla
+
+#### Tools > Double Click Time
+
+## 5.5.4.14 Move Verticies to Y
+
+Siirtää valittujen kärkipisteiden Y-koordinaattia.
+
+Tämän toiminnon voi käynnistää joko napsauttamalla painiketta tai yksinkertaisesti napsauttamalla hiiren kakkospainikkeella mitä tahansa kärkipistettä. Kun käynnistät toiminnon, sinua pyydetään ensin muodostamaan luettelo kärkipisteistä, jotka haluat siirtää.
+
+![Figure from page 431](/images/page-431-img-4.png)
+
+- Jos Tools > Shift-key Selection on valittuna, useiden kohteiden valitseminen edellyttää Shift-näppäimen pitämistä painettuna.
+
+- Oletuksena valitut kohteet lisätään luetteloon, mutta jos Ctrl-näppäintä pidetään painettuna, valitut kohteet poistetaan luettelosta.
+
+- Pitämällä Shift- tai Ctrl-näppäintä painettuna voit vetää auki leikkaavan valintaikkunan (crossing window).
+
+- Tämän työkalupalkin käyttö on kuvattu yksityiskohtaisesti kohdassa Build A List of Vertices for Editing
+
+- Välilyönnin painaminen aktivoi automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+- Alt-näppäimen pitäminen painettuna napsautettaessa hiiren kakkospainikkeella toistaa automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+Kun olet valinnut haluamasi kohteet, voit valita jonkin muokkauspainikkeista:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- kaksoisnapsauta mitä tahansa kärkipistettä suorittaaksesi korostetun toiminnon,
+
+- napsauta hiiren kakkospainikkeella nähdäksesi vaihtoehtoluettelon.
+
+![Figure from page 431](/images/page-431-img-24.png)
+
+Y – coordinate määrittää pisteen Y-koordinaatin. Kaikkien valittujen kärkipisteiden (eli luettelossa olevien kärkipisteiden) Y-koordinaatti siirretään tähän arvoon.
+
+Search width kaikki koordinaatit, jotka ovat määritetyn y-koordinaatin arvon hakuleveyden etäisyydellä, siirretään, vaikka ne eivät olisi luettelossa.
+
+Pick aktivoi kursorin ristikon, jolla piste voidaan valita interaktiivisesti mallista. Pisteiden valitsemiseksi visuaalisesti mallista kaikki tartuntatoiminnot (snap) ovat käytettävissä
+
+Pisteiden valitsemiseksi visuaalisesti mallista kaikki tartuntatoiminnot (snap) ovat käytettävissä.
+
+#### CAD > Snap
+
+Valinnan jälkeen siirtovektorin komponentit näytetään valintaikkunassa.
+
+OK - päättää siirtovektorin muokkauksen ja venyttää valitut kärkipisteet.
+
+Cancel - keskeyttää kärkipisteiden venytyksen.
+
+Kun olet suorittanut minkä tahansa muokkaustoiminnon, sinulla on yksi mahdollisuus kumota muutokset valitsemalla
+
+#### Undo
+
+Voit myös palauttaa saman valintajoukon ja muokata samoja kohteita uudelleen valitsemalla
+
+Redo
+
+Voit säätää kaksoisnapsautuksen aikaa komennolla
+
+Tools > Double Click Time
+
+## 5.5.4.15 Move Verticies to Z
+
+Siirtää valittujen kärkipisteiden Z-koordinaattia.
+
+Tämän toiminnon voi käynnistää joko napsauttamalla painiketta tai yksinkertaisesti napsauttamalla hiiren kakkospainikkeella mitä tahansa kärkipistettä. Kun käynnistät toiminnon, sinua pyydetään ensin muodostamaan luettelo kärkipisteistä, jotka haluat siirtää.
+
+![Figure from page 432](/images/page-432-img-19.png)
+
+- Jos Tools > Shift-key Selection on valittuna, useiden kohteiden valitseminen edellyttää Shift-näppäimen pitämistä painettuna.
+
+- Oletuksena valitut kohteet lisätään luetteloon, mutta jos Ctrl-näppäintä pidetään painettuna, valitut kohteet poistetaan luettelosta.
+
+- Pitämällä Shift- tai Ctrl-näppäintä painettuna voit vetää auki leikkaavan valintaikkunan (crossing window).
+
+- Tämän työkalupalkin käyttö on kuvattu yksityiskohtaisesti kohdassa Build A List of Vertices for Editing
+
+- Välilyönnin painaminen aktivoi automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+- Alt-näppäimen pitäminen painettuna napsautettaessa hiiren kakkospainikkeella toistaa automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+Kun olet valinnut haluamasi kohteet, voit valita jonkin muokkauspainikkeista:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y
+
+CAD > Edit > Move Vertices to Z
+
+CAD > Edit > Move Vertices to Plane
+
+CAD > Edit > Subdivide Construction Lines
+
+CAD > Edit > Smooth Construction Lines
+
+CAD > Edit > Remove Construction Vertex
+
+- kaksoisnapsauta mitä tahansa kärkipistettä suorittaaksesi korostetun toiminnon,
+
+- napsauta hiiren kakkospainikkeella nähdäksesi vaihtoehtoluettelon.
+
+![Figure from page 433](/images/page-433-img-14.png)
+
+Z – coordinate määrittää pisteen Z-koordinaatin. Kaikkien valittujen kärkipisteiden (eli luettelossa olevien kärkipisteiden) Z-koordinaatti siirretään tähän arvoon.
+
+Search width kaikki koordinaatit, jotka ovat määritetyn z-koordinaatin arvon hakuleveyden etäisyydellä, siirretään, vaikka ne eivät olisi luettelossa.
+
+Pick aktivoi kursorin ristikon, jolla piste voidaan valita interaktiivisesti mallista. Pisteiden valitsemiseksi visuaalisesti mallista kaikki tartuntatoiminnot (snap) ovat käytettävissä
+
+Pisteiden valitsemiseksi visuaalisesti mallista kaikki tartuntatoiminnot (snap) ovat käytettävissä.
+
+#### CAD > Snap
+
+Valinnan jälkeen siirtovektorin komponentit näytetään valintaikkunassa.
+
+OK - päättää siirtovektorin muokkauksen ja venyttää valitut kärkipisteet.
+
+Cancel - keskeyttää kärkipisteiden venytyksen.
+
+Kun olet suorittanut minkä tahansa muokkaustoiminnon, sinulla on yksi mahdollisuus kumota muutokset valitsemalla
+
+#### Undo
+
+Voit myös palauttaa saman valintajoukon ja muokata samoja kohteita uudelleen valitsemalla
+
+#### Redo
+
+Voit säätää kaksoisnapsautuksen aikaa komennolla
+
+#### Tools > Double Click Time
+
+## 5.5.4.16 Move Verticies to Plane
+
+Siirtää valitut kärkipisteet tasolle. Kärkipisteitä siirretään tasoa vasten kohtisuorassa suunnassa (tai käyttäjän määrittämässä suunnassa).
+
+Tämän toiminnon voi käynnistää joko napsauttamalla painiketta tai yksinkertaisesti napsauttamalla hiiren kakkospainikkeella mitä tahansa kärkipistettä. Kun käynnistät toiminnon, sinua pyydetään ensin muodostamaan luettelo kärkipisteistä, jotka haluat siirtää.
+
+![Figure from page 434](/images/page-434-img-4.png)
+
+- Jos Tools > Shift-key Selection on valittuna, useiden kohteiden valitseminen edellyttää Shift-näppäimen pitämistä painettuna.
+
+- Oletuksena valitut kohteet lisätään luetteloon, mutta jos Ctrl-näppäintä pidetään painettuna, valitut kohteet poistetaan luettelosta.
+
+- Pitämällä Shift- tai Ctrl-näppäintä painettuna voit vetää auki leikkaavan valintaikkunan (crossing window).
+
+- Tämän työkalupalkin käyttö on kuvattu yksityiskohtaisesti kohdassa Build A List of Vertices for Editing
+
+- Välilyönnin painaminen aktivoi automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+- Alt-näppäimen pitäminen painettuna napsautettaessa hiiren kakkospainikkeella toistaa automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+Kun olet valinnut haluamasi kohteet, voit valita jonkin muokkauspainikkeista:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- kaksoisnapsauta mitä tahansa kärkipistettä suorittaaksesi korostetun toiminnon,
+
+- napsauta hiiren kakkospainikkeella nähdäksesi vaihtoehtoluettelon.
+
+![Figure from page 435](/images/page-435-img-1.png)
+
+X Y Z – coordinate määrittävät tason minkä tahansa pisteen koordinaatit.
+
+Pick aktivoi kursorin ristikon, jolla tason pisteen x y z -koordinaatit voidaan valita interaktiivisesti mallista. Pisteiden valitsemiseksi visuaalisesti mallista kaikki tartuntatoiminnot (snap) ovat käytettävissä
+
+Dip of Plane määrittää tason kaateen (positiivinen alaspäin, asteina).
+
+Dip Direction määrittää kaadevektorin atsimuutin (asteina).
+
+Norm - aktivoi kursorin, jolla voidaan valita interaktiivisesti pinta, jonka suuntaiseksi taso tehdään. Tason kaade ja kaateen suunta asetetaan kohtisuoraan valittua pintaa vasten.
+
+Search width kaikki koordinaatit, jotka ovat määritetyn tason hakuleveyden etäisyydellä, siirretään, vaikka ne eivät olisi luettelossa.
+
+Alternate projection direction - jos tätä ei ole valittu, kaikki pisteet projisoidaan valitulle tasolle tasoa vasten kohtisuorassa suunnassa. Jos tämä on valittu, käyttäjä voi määrittää oman haluamansa projektiosuunnan.
+
+Plunge - käyttäjän määrittämä projektiosuunta.
+
+Direction - käyttäjän määrittämä projektiosuunta.
+
+Pisteiden valitsemiseksi visuaalisesti mallista kaikki tartuntatoiminnot (snap) ovat käytettävissä.
+
+#### CAD > Snap
+
+Valinnan jälkeen siirtovektorin komponentit näytetään valintaikkunassa.
+
+OK - päättää siirtovektorin muokkauksen ja venyttää valitut kärkipisteet.
+
+Cancel - keskeyttää kärkipisteiden venytyksen.
+
+Kun olet suorittanut minkä tahansa muokkaustoiminnon, sinulla on yksi mahdollisuus kumota muutokset valitsemalla
+
+#### Undo
+
+Voit myös palauttaa saman valintajoukon ja muokata samoja kohteita uudelleen valitsemalla
+
+Redo
+
+Voit säätää kaksoisnapsautuksen aikaa komennolla
+
+Tools > Double Click Time
+
+## 5.5.4.17 Subdivide Edges
+
+#### CAD > Edit > Remove
+
+Lisää kärkipisteitä lohkon reunoille tai apuviivojen reunoille (katso myös Construction Vertex).
+
+Tämän toiminnon voi käynnistää joko napsauttamalla painiketta tai yksinkertaisesti napsauttamalla hiiren kakkospainikkeella mitä tahansa reunaa. Kun käynnistät toiminnon, sinua pyydetään ensin muodostamaan luettelo kohdista, joihin haluat lisätä kärkipisteitä.
+
+![Figure from page 436](/images/page-436-img-20.png)
+
+- Jos Tools > Shift-key Selection on valittuna, useiden kohteiden valitseminen edellyttää Shift-näppäimen pitämistä painettuna.
+
+- Oletuksena valitut kohteet lisätään luetteloon, mutta jos Ctrl-näppäintä pidetään painettuna, valitut kohteet poistetaan luettelosta.
+
+- Pitämällä Shift- tai Ctrl-näppäintä painettuna voit vetää auki leikkaavan valintaikkunan (crossing window).
+
+- Tämän työkalupalkin käyttö on kuvattu yksityiskohtaisesti kohdassa Build A List of Vertices for Editing
+
+- Välilyönnin painaminen aktivoi automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+- Alt-näppäimen pitäminen painettuna napsautettaessa hiiren kakkospainikkeella toistaa automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+Kun olet valinnut haluamasi kohteet, voit valita jonkin muokkauspainikkeista:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y
+
+#### CAD > Edit > Move Vertices to Z
+
+CAD > Edit > Move Vertices to Plane
+
+CAD > Edit > Subdivide Construction Lines
+
+CAD > Edit > Smooth Construction Lines
+
+CAD > Edit > Remove Construction Vertex
+
+- kaksoisnapsauta mitä tahansa kärkipistettä suorittaaksesi korostetun toiminnon,
+
+- napsauta hiiren kakkospainikkeella nähdäksesi vaihtoehtoluettelon.
+
+Kun olet suorittanut minkä tahansa muokkaustoiminnon, sinulla on yksi mahdollisuus kumota muutokset valitsemalla
+
+#### Undo
+
+Voit myös palauttaa saman valintajoukon ja muokata samoja kohteita uudelleen valitsemalla
+
+#### Redo
+
+Voit säätää kaksoisnapsautuksen aikaa komennolla
+
+#### Tools > Double Click Time
+
+Huomautuksia:
+
+- Kaikkien apuviivojen pisteiden sijainnit voi tuoda näkyviin asettamalla parametrin View > Render > Cline dot radius.
+
+- Ennen tämän jäljen tasoitustoiminnon käyttöä apuviivat tulee siistiä toiminnolla CAD > Pack and Renumber Clines.
+
+- Voit säätää kaksoisnapsautuksen aikaa komennolla Tools > Double Click Time.
+
+## 5.5.4.18 Smooth Construction Lines
+
+Tasoittaa apuviivat poistamalla kulmapisteitä (katso myös Construction Vertex).
+
+#### CAD > Edit > Remove
+
+Tämän toiminnon voi käynnistää joko napsauttamalla painiketta tai yksinkertaisesti napsauttamalla hiiren kakkospainikkeella mitä tahansa kärkipistettä. Kun käynnistät toiminnon, sinua pyydetään ensin muodostamaan luettelo kärkipisteistä, jotka haluat tasoittaa.
+
+![Figure from page 437](/images/page-437-img-31.png)
+
+- Jos Tools > Shift-key Selection on valittuna, useiden kohteiden valitseminen edellyttää Shift-näppäimen pitämistä painettuna.
+
+- Oletuksena valitut kohteet lisätään luetteloon, mutta jos Ctrl-näppäintä pidetään painettuna, valitut kohteet poistetaan luettelosta.
+
+- Pitämällä Shift- tai Ctrl-näppäintä painettuna voit vetää auki leikkaavan valintaikkunan (crossing window).
+
+- Tämän työkalupalkin käyttö on kuvattu yksityiskohtaisesti kohdassa Build A List of Vertices for Editing
+
+- Välilyönnin painaminen aktivoi automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+- Alt-näppäimen pitäminen painettuna napsautettaessa hiiren kakkospainikkeella toistaa automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+Kun olet valinnut haluamasi kohteet, voit valita jonkin muokkauspainikkeista:
+
+CAD > Edit > Stretch Vertices
+
+CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- kaksoisnapsauta mitä tahansa kärkipistettä suorittaaksesi korostetun toiminnon,
+
+- napsauta hiiren kakkospainikkeella nähdäksesi vaihtoehtoluettelon.
+
+![Figure from page 438](/images/page-438-img-17.png)
+
+Spacing-arvo rajoittaa pisteiden vähimmäisväliä. Jos esimerkiksi Spacing on määritetty arvoon 2 m ja pisteiden 4 ja 5 välisen jäljen pituus seuraavassa kuvassa on 1.5 m, piste 4 poistetaan ja korvataan pisteiden 3 ja 5 välisellä suoralla viivalla.
+
+![Figure from page 438](/images/page-438-img-19.png)
+
+Tämän parametrin nolla-arvo tarkoittaa, että sitä ei käytetä.
+
+Angle-arvo rajoittaa peräkkäisten viivasegmenttien välistä vähimmäiskulmaa. Jos esimerkiksi Angle on määritetty arvoon 10° ja viivasegmentin 3-4 suunta poikkeaa viivan
+
+segmentin 4-5 suunnasta seuraavassa kuvassa 7°, piste 4 poistetaan ja korvataan pisteiden 3 ja 5 välisellä suoralla viivalla.
+
+![Figure from page 439](/images/page-439-img-3.png)
+
+Tämän parametrin nolla-arvo tarkoittaa, että sitä ei käytetä.
+
+OK - päättää siirtovektorin muokkauksen ja venyttää valitut kärkipisteet.
+
+Cancel - keskeyttää kärkipisteiden venytyksen.
+
+Kun olet suorittanut minkä tahansa muokkaustoiminnon, sinulla on yksi mahdollisuus kumota muutokset valitsemalla
+
+#### Undo
+
+Voit myös palauttaa saman valintajoukon ja muokata samoja kohteita uudelleen valitsemalla
+
+#### Redo
+
+Voit säätää kaksoisnapsautuksen aikaa komennolla
+
+#### Tools > Double Click Time
+
+Huomautuksia:
+
+- Kaikkien apuviivojen pisteiden sijainnit voi tuoda näkyviin asettamalla parametrin View > Render > Cline dot radius.
+
+- Ennen tämän jäljen tasoitustoiminnon käyttöä apuviivat tulee siistiä toiminnolla CAD > Pack and Renumber Clines.
+
+- Voit säätää kaksoisnapsautuksen aikaa komennolla Tools > Double Click Time.
+
+## 5.5.4.19 Remove Construction Line Vertex
+
+Tasoittaa apuviivat poistamalla yksittäisiä kulmapisteitä (katso myös Construction Lines).
+
+#### CAD > Edit > Smooth
+
+Tämän toiminnon voi käynnistää joko napsauttamalla painiketta tai yksinkertaisesti napsauttamalla hiiren kakkospainikkeella mitä tahansa kärkipistettä. Kun käynnistät toiminnon, sinua pyydetään ensin muodostamaan luettelo kärkipisteistä, jotka haluat poistaa.
+
+![Figure from page 440](/images/page-440-img-1.png)
+
+- Jos Tools > Shift-key Selection on valittuna, useiden kohteiden valitseminen edellyttää Shift-näppäimen pitämistä painettuna.
+
+- Oletuksena valitut kohteet lisätään luetteloon, mutta jos Ctrl-näppäintä pidetään painettuna, valitut kohteet poistetaan luettelosta.
+
+- Pitämällä Shift- tai Ctrl-näppäintä painettuna voit vetää auki leikkaavan valintaikkunan (crossing window).
+
+- Tämän työkalupalkin käyttö on kuvattu yksityiskohtaisesti kohdassa Build A List of Vertices for Editing
+
+- Välilyönnin painaminen aktivoi automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+- Alt-näppäimen pitäminen painettuna napsautettaessa hiiren kakkospainikkeella toistaa automaattisesti viimeksi käytetyn muokkaustoiminnon.
+
+Kun olet valinnut haluamasi kohteet, voit valita jonkin muokkauspainikkeista:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- kaksoisnapsauta mitä tahansa kärkipistettä suorittaaksesi korostetun toiminnon,
+
+- napsauta hiiren kakkospainikkeella nähdäksesi vaihtoehtoluettelon.
+
+Kun olet suorittanut minkä tahansa muokkaustoiminnon, sinulla on yksi mahdollisuus kumota muutokset valitsemalla
+
+#### Undo
+
+Voit myös palauttaa saman valintajoukon ja muokata samoja kohteita uudelleen valitsemalla
+
+#### Redo
+
+Voit säätää kaksoisnapsautuksen aikaa komennolla
+
+#### Tools > Double Click Time
+
+Huomautuksia:
+
+- Kaikkien apuviivojen pisteiden sijainnit voi tuoda näkyviin asettamalla parametrin View > Render > Cline dot radius.
+
+- Ennen tämän jäljen tasoitustoiminnon käyttöä apuviivat tulee siistiä toiminnolla CAD > Pack and Renumber Clines.
+
+- Voit säätää kaksoisnapsautuksen aikaa komennolla Tools > Double Click Time.

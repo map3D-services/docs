@@ -1,0 +1,45 @@
+---
+title: "Analyysi > Options > Creep"
+---
+
+Suorita kimmo-viskoplastinen virumisanalyysi.
+
+![Figure from page 485](/images/page-485-img-3.png)
+
+Tätä ominaisuutta käytetään vain epälineaarisissa analyyseissä (3D FF -lohkot Map3D Non-Linear -ohjelmassa ja DD-tasot Map3D Fault-Slip -ohjelmassa). Virumismallia voidaan käyttää pelkästään epälineaaristen muodonmuutosten vaimennustekniikkana tai, jos virumisvaihtoehto on aktivoitu, ajasta riippuvan virumisen reaaliaikaiseen simulointiin.
+
+Jokaisessa virumisvaiheessa kaikkien myötäävien elementtien (elementit, joissa jännitys ylittää lujuuden) jännitystila lasketaan lujuuden ja viskoosin vastuksen summana. Tämä rajoittaa plastisen virumislisäyksen Deplastic suuruutta jokaisessa myötäävässä elementissä
+
+s = _Strength_ + _C_ Deplastic /D _t_
+
+_C_ = _G_ D _t_
+
+missä virumisvastus määräytyy virumiskertoimen _C_ ja plastisen venymänopeuden Deplastic /D _t_ tulona. Huomaa, että käyttäjän on valittava sekä virumiskerroin _C_ että aika-askeleen koko D _t_ ja määritettävä näiden osamäärä viskoosiksi moduuliksi _G_. Virumislisäyksen jännitykseen s aiheuttama osuus on ylijännitys, joka saadaan lausekkeesta
+
+Ds  = _C_ Deplastic /D _t_
+
+Kaikkien myötäävien elementtien suurin ylijännitys näytetään valinnalla Plot > Surface Components > Ferr
+
+Jos tämä virumisvaihtoehto on aktivoitu, Map3D suorittaa vain yhden virumislisäyksen jokaista louhintavaihetta kohden. Kulunut aika saadaan tällöin nykyisen aika-askeleen numeron _is_ (Analysis-valintaikkuna) ja käyttäjän määrittämän aika-askeleen koon D _t_ tulona.
+
+Kokonaiskulunut aika = _is_ D _t_
+
+Käyttäjä voi haluta toistaa useita louhintavaiheita lisäämättä uutta louhintaa, jotta malli saa virua hallitun määrän askelia.
+
+Jos tämä virumisvaihtoehto ei ole aktivoitu, Map3D suorittaa niin monta virumislisäystä kuin tarvitaan, jotta _fer_ pienenee jännitystoleranssia _STOL_ pienemmäksi, ennen siirtymistä seuraavaan louhintavaiheeseen.
+
+Kummassakin tapauksessa kertynyt plastinen venymä eplastic määritetään kaikkien virumisvaiheiden plastisten virumislisäysten Deplastic summana.
+
+Aiheeseen liittyvää:
+
+Plot > Surface Components > DTs Excess Shear Stress
+
+Plot > Surface Components > DEs Incremental Shear Strain
+
+Plot > Surface Components > Ts Shear Stress
+
+Plot > Surface Components > Es Shear Strain
+
+Tämä toiminto on valittava ennen Map3D:n BEM-analyysin suorittamista
+
+Analysis > BEM Analysis

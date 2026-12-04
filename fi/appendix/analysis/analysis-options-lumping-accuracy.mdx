@@ -1,0 +1,17 @@
+---
+title: "Analyysi > Options > Lumping Accuracy"
+---
+
+Kun tämä asetus on valittu, ryhmittely sallitaan vain sellaisten vierekkäisten elementtien välillä, joilla on sama paikallinen koordinaatisto (eli yhdensuuntaiset normaalit ja yhdensuuntaiset sivut). Tämä takaa ryhmiteltyjen vyöhykkeiden suhteellisen hyvän tarkkuuden.
+
+Kun tätä asetusta ei ole valittu, ryhmittely sallitaan kaikkien vierekkäisten elementtien välillä suuntauksesta riippumatta. Tällöin ryhmittelyä tapahtuu enemmän ja kerroinmatriisin koko pienenee, mutta tulosten tarkkuus heikkenee.
+
+Reunaelementtimenetelmä tuottaa täysin täytetyn kerroinmatriisin, jonka koko on 4•n² tavua, missä n on vapausasteiden lukumäärä. Jo pienissä ongelmissa levytilan tarve ja analyysiaika voivat kasvaa hyvin suureksi (esim. 20,000 vapausastetta vaatii 2 Gt levytilaa ilman ryhmittelyä). Suurten ongelmien ratkaiseminen muuttuu nopeasti epäkäytännölliseksi (esim. 200,000 vapausastetta vaatii 160 Gt levytilaa ilman ryhmittelyä). Tämän ongelman ratkaisemiseksi Map3D:ssä käytetään matriisin ryhmittelyksi kutsuttua menettelyä. Sen avulla kerroinmatriisin koko pienenee tyypillisesti 10-kertaisesti pienissä ongelmissa ja yli 100-kertaisesti suuremmissa ongelmissa.
+
+Huomautuksia
+
+Tämä toiminto on valittava ennen diskretisointianalyysin suorittamista.
+
+#### Analysis > Discretization
+
+Lisätietoja ryhmittelystä on kohdassa Analysis > Options > Lumping.

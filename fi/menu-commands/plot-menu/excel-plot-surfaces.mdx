@@ -1,0 +1,141 @@
+---
+title: "Excel Plot (Surfaces)"
+---
+
+Piirtää määritetyt pintakomponentit Excelissä.
+
+Pintatulokset on piirrettävä tasa-arvokäyrinä, jotta ne voi valita Excel-piirtoa varten (esim. Plot > Surface Components > Ts Shear Stress).
+
+Ensimmäistä parametria käytetään x-akselina (eli abskissana). Lisäparametrit määrittävät y-akselit (eli sarjat tai ordinaatat). Y-akselin parametreja voi määrittää useita.
+
+Excel-piirroksia voi luoda kahdenlaisia:
+
+- valitut tasa-arvokäyrän pisteet.
+
+- sarja pisteitä murtoviivan pituudelta.
+
+Excel-piirto Map3D:n kautta toteutetaan Map3D.xla-lisäosarutiinilla
+
+- Tämä rutiini ladataan automaattisesti, kun Map3D käynnistää Excelin.
+
+- Makron suorittaminen on sallittava, jotta Map3D:n piirtorutiinit toimivat.
+
+![Figure from page 340](/images/page-340-img-11.png)
+
+Fully populated   Määrittää, että kaikki puuttuvat tasa-arvokäyrän pisteet luodaan interpoloimalla.
+
+- Tämä asetus koskee vain valittujen tasa-arvokäyrän pisteiden piirtämistä (Points, Window ja suljettu Polyline).
+
+- Tämä asetus ei koske piirtämistä avoimelle murtoviivalle.
+
+- Map3D laskee tulokset harvalle ruudukolle analyysiajan säästämiseksi.
+
+- Näet todellisten tasa-arvokäyrän pisteiden sijainnin ottamalla käyttöön liikeratojen näytön (Plot > Options > Trajectories).
+
+- Kun tämä asetus ei ole valittu, piirrokseen otetaan mukaan vain todelliset tasa-arvokäyrän pisteet.
+
+- Kun tämä asetus on valittu, piirrokseen otetaan mukaan kaikki puuttuvat tasa-arvokäyrän pisteet.
+
+Line interpolation width   Määrittää halutun välin, jolla tasa-arvokäyrän pisteet luodaan interpoloimalla.
+
+- Tämä asetus koskee vain piirtämistä avoimelle murtoviivalle.
+
+- Tämä asetus ei koske valittujen tasa-arvokäyrän pisteiden piirtämistä.
+
+- Jos Line interpolation width on nolla, piirretään vain avoimen murtoviivan päätepisteet.
+
+- Muussa tapauksessa murtoviivalle luodaan pisteet interpoloimalla määritetyllä Line interpolation width -välillä.
+
+Step # only   Määrittää, että vain vaiheen # tulokset viedään (# on parhaillaan näytettävä ladattu louhintavaihe).
+
+Steps 1-5   Määrittää, että kaikkien vaiheiden tulokset viedään.
+
+- Huomaa, että tämä voi kestää suurilla aineistoilla huomattavan kauan, joten odota kärsivällisesti, kunnes Map3D on käynyt kaikki vaiheet läpi.
+
+Use Commas   Määrittää, että Exceliin vietävissä tuloksissa käytetään lukumuodossa desimaalipisteen sijaan desimaalipilkkua.
+
+Restart Excel   Jos Map3D menettää yhteyden Exceliin, Excel on käynnistettävä uudelleen yhteyden palauttamiseksi.
+
+Points   aktivoi yksittäisten pisteiden graafisen valinnan.
+
+- Valintapistettä lähin piste piirretään.
+
+- Näet todellisten tasa-arvokäyrän pisteiden sijainnin ottamalla käyttöön liikeratojen näytön (Plot > Options > Trajectories). Tasa-arvokäyrän pisteet sijaitsevat liikeratojen piirtokohdissa.
+
+Window   aktivoi suorakulmaisen valintaikkunan.
+
+- Sinua pyydetään valitsemaan ikkunan kaksi kulmaa napsauttamalla kumpaakin kerran.
+
+- Piirrokseen otetaan mukaan vain ikkunan sisällä olevat ruudukon pisteet.
+
+- Näet todellisten tasa-arvokäyrän pisteiden sijainnin ottamalla käyttöön liikeratojen näytön (Plot > Options > Trajectories). Tasa-arvokäyrän pisteet sijaitsevat liikeratojen piirtokohdissa.
+
+Polyline (closed)   aktivoi graafisen valintamonikulmion.
+
+- Pidä Vaihto-näppäin (Shift) painettuna, jotta voit valita useita viivasegmenttejä.
+
+- Suljettu monikulmio määritetään sulkemalla murtoviiva valitsemalla aloituspiste.
+
+- Jos määrität suljetun monikulmion, piirretään monikulmion sisällä olevat tasa-arvokäyrän pisteet.
+
+- Jos määrität avoimen murtoviivan, piirretään sarja pisteitä murtoviivan pituudelta.
+
+- Näet todellisten tasa-arvokäyrän pisteiden sijainnin ottamalla käyttöön liikeratojen näytön (Plot > Options > Trajectories). Tasa-arvokäyrän pisteet sijaitsevat liikeratojen piirtokohdissa.
+
+Polyline (open)   aktivoi graafisen valintamonikulmion.
+
+- Voit valita kaksi pistettä yhden viivasegmentin määrittämiseksi.
+
+- Pitämällä Vaihto-näppäintä (Shift) painettuna voit valita useita viivasegmenttejä.
+
+- Voit määrittää halutun välin, jolla tasa-arvokäyrän pisteet luodaan interpoloimalla, Line interpolation width -parametrilla.
+
+- Käyttäjä voi havaita hyödylliseksi asettaa tasa-arvokäyrien päälle säännöllisen ruudukon (View > Render > Grid Lines) murtoviivan sijainnin valinnan helpottamiseksi.
+
+- Jos Line interpolation width on nolla, piirretään vain avoimen murtoviivan päätepisteet.
+
+- Jos määrität avoimen murtoviivan, piirretään sarja pisteitä murtoviivan pituudelta.
+
+- Jos määrität suljetun monikulmion, piirretään monikulmion sisällä olevat tasa-arvokäyrän pisteet.
+
+#### Excel Chart Control:
+
+New chart - luo uuden Excel-kaavion.
+
+Extend existing chart - lisää tietoja olemassa olevaan Excel-kaavioon. Kaikkien piirtoparametrien on oltava samat kuin aiemmin käytetyt.
+
+Change series - muuttaa olemassa olevan Excel-kaavion sarjaa tai lisää siihen uusia sarjoja. Vain ensimmäisen piirtoparametrin on oltava sama. Muita piirtoparametreja voi määrittää tarpeen mukaan.
+
+#### Stresses:
+
+sn tsn psn pintaa vastaan kohtisuora jännitys, sen suunta ja vajoama.
+
+ts tts pts pinnan tasossa vaikuttava suurin leikkausjännitys, sen suunta ja vajoama. ts1 ts2   pinnan tasossa vaikuttavat leikkausjännityskomponentit. ts1 on yhdensuuntainen ensimmäisen sivun kanssa (eli sivun, joka määritetään pisteillä x1 y1 z1 – x2 y2 z2). ts2 on kohtisuorassa ts1:tä vastaan toisen sivun suunnassa (eli sivun, joka määritetään pisteillä x2 y2 z2 – x3 y3 z3).
+
+ser pintajännityksen virhe. Iteratiiviset ratkaisimet toimivat määrittämällä kunkin simultaaniyhtälön nykyisen ratkaisun virheen ja pienentämällä virheitä peräkkäisten approksimaatioiden avulla. Tämä parametri ilmaisee virheen jokaiselle yhtälölle.
+
+fer murtokriteerin virhe. Tätä parametria käytetään vain epälineaarisissa virumisanalyyseissä (mukaan lukien siirrosliukuma ja 3D-materiaalin epälineaarisuus). Tämän parametrin tulisi aina olla lähellä nollaa, ellei viskositeettia ole määritetty ja ongelma muutu epälineaariseksi. Tässä jälkimmäisessä tapauksessa viskoosi viruminen voi sallia murtokriteerin ylittäviä jännitystiloja, mikä osoittaa staattisen tasapainon puuttumista. Tämä parametri ilmaisee viskoosin jännityksen jokaiselle yhtälölle.
+
+smax tsmax psmax suurin tangentiaalijännitys, sen suunta ja vajoama. smin tsmin psmin pienin tangentiaalijännitys, sen suunta ja vajoama. Effective/Total – tehollinen jännitys tai kokonaisjännityskomponentit. Näitä asetuksia käytetään vain Map3D Thermal-Fluid Flow -ohjelmassa, koska tämä koodi sallii tasaisen tilan huokospaineen jakauman laskennan. Induced/Absolute indusoitunut jännitys tai absoluuttiset jännityskomponentit (eli jännitys ilman louhintaa edeltävän jännityksen osuutta).
+
+#### Strains:
+
+en ten pen pintaa vastaan kohtisuoran suunnan venymä, sen suunta ja vajoama. Tätä parametria käytetään vain DD-tasoille, ja se lasketaan normaalisiirtymänä (sulkeuma) jaettuna paksuudella. es tes pes pinnan tasossa vaikuttava suurin leikkausvenymä, sen suunta ja vajoama. Tätä parametria käytetään vain DD-tasoille, ja se lasketaan leikkaussiirtymänä (liukuma) jaettuna paksuudella.
+
+es1 es2   pinnan tasossa vaikuttavat leikkausvenymäkomponentit. es1 on yhdensuuntainen ensimmäisen sivun kanssa (eli sivun, joka määritetään pisteillä x1 y1 z1 – x2 y2 z2). es2 on kohtisuorassa es1:tä vastaan toisen sivun suunnassa (eli sivun, joka määritetään pisteillä x2 y2 z2 – x3 y3 z3).
+
+Elastic/Plastic/Total kimmoiset, plastiset tai kokonaisvenymäkomponentit. Näitä asetuksia käytetään DD-tasoille Map3D Fault-Slip -ohjelmassa ja myös Map3D Non-Linear -ohjelmassa, koska tämä koodi sallii epälineaaristen venymien laskennan.
+
+Induced/Absolute indusoitunut venymä tai absoluuttiset venymäkomponentit (eli venymä ilman louhintaa edeltävän jännityksen osuutta).
+
+#### Displacements:
+
+dn tdn pdn pintaa vastaan kohtisuora normaalisiirtymä (sulkeuma), sen suunta ja vajoama. Tätä parametria käytetään vain DD-tasoille. Huomaa, että voidaan määrittää kimmoinen, plastinen tai kokonaisarvo.
+
+ds tds pds pinnan tasossa vaikuttava suurin leikkaussiirtymä (liukuma), sen suunta ja vajoama. Tätä parametria käytetään vain DD-tasoille. Huomaa, että voidaan määrittää kimmoinen, plastinen tai kokonaisarvo.
+
+ds1 ds2   pinnan tasossa vaikuttavat leikkaussiirtymäkomponentit (liukuma). ds1 on yhdensuuntainen ensimmäisen sivun kanssa (eli sivun, joka määritetään pisteillä x1 y1 z1 – x2 y2 z2). ds2 on kohtisuorassa ds1:tä vastaan toisen sivun suunnassa (eli sivun, joka määritetään pisteillä x2 y2 z2 – x3 y3 z3).
+
+#### Miscellaneous:
+
+L  Pituus viivaa pitkin. Valitse haluttu viiva Polyline-komennolla. X  x-koordinaatin arvo. Y  y-koordinaatin arvo. Z  z-koordinaatin arvo. area   pinnan pinta-ala. matl# pintaan määritetyn materiaalin numero. step# louhintavaiheen numero. blk#   lohkon numero. name lohkon nimi. dof#   vapausasteen numero. ERR   energian vapautumisnopeuden piirros.

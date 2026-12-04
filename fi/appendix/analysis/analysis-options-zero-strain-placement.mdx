@@ -1,0 +1,21 @@
+---
+title: "Analyysi > Options > Zero Strain Placement"
+---
+
+Käytä nollavenymäistä tuen asennusta Map3D:n BEM-analyysin aikana.
+
+Tämä vaihtoehto mahdollistaa kallion tuenta-elementtien simuloinnin. Kun simuloidaan jäykkiä tukijärjestelmiä, kuten kaaria, teräskehiä, tukia, paksuja pinnoitteita, tukipukkeja (chocks), vahvaa louhostäytettä jne., on tarpeen mallintaa
+
+kallion liike tuen asennushetkeen asti ja lisätä sitten tukielementit joko jännityksettömässä ja venymättömässä tilassa tai ennalta määrätyllä esijännityksellä. Tämä ominaisuus on erityisen hyödyllinen rakenteellisten tukielementtien simulointiin, ja se sallii asennuksen, ominaisuuksien muuttamisen ja halutessa myöhemmän poistamisen. Vaihtoehto on käytettävissä 3D FF -lohkojen ja/tai DD-tasojen kanssa.
+
+Ota tämä ominaisuus käyttöön louhimalla ensin haluttu tukielementti (joko 3D FF -lohko tai DD-taso) haluttuun esijännitettyyn tilaan (käytä nollajännityksille materiaalikoodia nolla tai ennalta määrätylle jännitystilalle negatiivista materiaalinumeroa) ja lisää sitten myöhemmässä louhintavaiheessa tukimateriaali (käytä tähän positiivista materiaalinumeroa). Kun Analysis > Options > Zero Strain Support Placement -valinta on valittuna, Map3D tekee tarvittavat laskelmat tukielementtien asettamiseksi jännityksettömään ja venymättömään tilaan tai ennalta määrätylle esijännitykselle nykyisessä louhintavaiheessa. Louhinta nolla- tai ennalta määrättyyn jännitystilaan ja sitä seuraava toisen materiaalin lisääminen ohjaa Map3D:n tekemään tarvittavat laskelmat.
+
+Ilman tätä vaihtoehtoa kaikki materiaalit asetetaan louhintaa edeltävään muodonmuutostilaan. Tämä voi aiheuttaa virheellisen suuria jännityksiä erityisesti jäykissä tukielementeissä.
+
+Huomautuksia:
+
+Tämä toiminto on valittava ennen Map3D:n BEM-analyysin suorittamista
+
+Analysis > BEM Analysis
+
+Tämä vaihtoehto vaatii lisälaskelmia ja pidentää siten analyysin kestoa.

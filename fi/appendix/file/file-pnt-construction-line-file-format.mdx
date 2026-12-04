@@ -1,0 +1,33 @@
+---
+title: "Tiedosto > PNT Construction Line File Format"
+---
+
+PNT-muoto on yleinen ASCII-tiedostomuoto, jonka tiedostopääte on ".PNT".
+
+Tämä muoto soveltuu raakamallidatan vaihtoon muiden CAD-ohjelmistojen kanssa.
+
+Kommenttirivien on alettava tähdellä "*" sarakkeessa 1.
+
+Apuviivat tallennetaan murtoviivojen sarjana seuraavasti:
+
+**x1 y1 z1 3 colour x2 y1 z1 2 x3 y3 z3 2 x4 y4 z4 2**
+
+xi yi zi ovat kunkin pisteen koordinaatit. Arvo 3 osoittaa, että piste on uuden viivan alku. Arvo 2 osoittaa, että piste jatkaa samaa viivaa. colour määrittää apuviivan näyttämiseen käytettävän värinumeron.
+
+Näyttöön on käytettävissä yhteensä 10 väriä.
+
+Ne on numeroitu 1–10, 11–20, 21–30 jne. siten, että sama väri näytetään numeroille 1, 11, 21, 31..., 2, 22, 32... jne.
+
+Kullekin murtoviivalle voidaan määrittää mielivaltainen määrä pisteitä.
+
+Lisämurtoviivat määritetään toistamalla sarja (eli aloittamalla uusi viiva numerolla 3).
+
+Huomautuksia
+
+Eri värinumeroita tulisi käyttää apuviivojen loogisten ryhmien esittämiseen (esim. eri tasoille, leikkauksille tai loogisille louhintayksiköille, kuten valmistelu- ja louhostyölle). Käyttäjä voi määrittää nämä värit kohdassa
+
+#### Tools > Custom Colours.
+
+Koska tiettyjen apuviivojen värinumeroiden näyttö on helppo kytkeä päälle ja pois, tämä tarjoaa tehokkaan tavan käsitellä monimutkaista apuviivadataa
+
+#### View > Hide Cline Colours.

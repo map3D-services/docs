@@ -1,0 +1,1143 @@
+---
+title: "Strength Factors"
+---
+
+## 5.3.6.1 Kalliomassan parametrit
+
+### 5.3.6.1.1 Rockmass Strength Parameters
+
+Määrittää lujuusparametrit, joita käytetään lujuuskerrointen tasa-arvokäyräkuvien muodostamiseen pääjännityskomponenttien avulla.
+
+Näihin komponentteihin pääsee Strength Factor Components -työkalupalkin kautta seuraavasti:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Työkalupalkin voi muuttaa pystysuuntaiseksi vetämällä sen pääikkunan oikeaa tai vasenta reunaa vasten.
+
+Sen voi palauttaa vaakasuuntaiseksi vetämällä sen pääikkunan ylä- tai alareunaa vasten.
+
+Contours-työkalupalkin painikkeen valinta ottaa käyttöön Strength Factor Components -työkalupalkin.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Kimmoisessa analyysissä suurinta ja pienintä pääjännitystä voidaan käyttää yhdessä Mohr-Coulombin, Hoek-Brownin tai Drucker-Pragerin lujuuskriteerin kanssa arvioitaessa ylikuormituksesta aiheutuvan vaurion määrää. Koska mikään parametreista ei riipu suunnasta, kriteeri kuvaa homogeenisen kalliomassan vakautta.
+
+Epälineaarisessa analyysissä jännitykset eivät sitä vastoin voi koskaan ylittää lujuutta, ellei käytetä virumista. Tässä jälkimmäisessä tapauksessa viskoosi viruminen voi sallia murtokriteerin ylittäviä jännitystiloja, mikä osoittaa staattisen tasapainon puuttumista. Siksi epälineaarisessa analyysissä tarkastellaan yleensä suoraan mallin ennustamaa epälineaarisen venymän määrää tai venymänopeutta.
+
+Mohr-Coulomb 3D FF -lohkoissa.
+
+#### Mohr-Coulomb
+
+![Figure from page 249](/images/page-249-img-1.png)
+
+Material # määrittää materiaalin numeron. Materiaali #1 edustaa isäntämateriaalia. Muita materiaalinumeroita käytetään vaihtoehtoisten materiaalivyöhykkeiden, kuten malmin, siirrosmurskeen ja louhostäytteen, määrittämiseen.
+
+Standard Deviation määrittää murtokriteeriin liittyvän epävarmuuden s1-suunnassa mitattuna.
+
+Material Type määrittää materiaalityypin: Mohr-Coulomb, Hoek-Brown, Drucker-Prager tai None.
+
+Tension Cutoff, UCS, Friction Angle: Mohr-Coulombin kriteeri määrittää lujuuden pääjännitysten avulla seuraavasti:
+
+#### Mohr-Coulomb
+
+![Figure from page 249](/images/page-249-img-7.png)
+
+Vetokatkaisu ja UCS annetaan jännityksen yksiköissä (MPa tai psi). Kitkakulma annetaan asteina.
+
+Apply – piirtää tasa-arvokäyräkuvan uudelleen.
+
+Acc Dam – piirtää kertyneen vaurion. Katso Kertynyt vaurio
+
+#### Hoek-Brown
+
+![Figure from page 250](/images/page-250-img-6.png)
+
+Material # määrittää materiaalin numeron. Materiaali #1 edustaa isäntämateriaalia. Muita materiaalinumeroita käytetään vaihtoehtoisten materiaalivyöhykkeiden, kuten malmin, siirrosmurskeen ja louhostäytteen, määrittämiseen.
+
+Material Type määrittää materiaalityypin: Mohr-Coulomb, Hoek-Brown, Drucker-Prager tai None.
+
+Standard Deviation määrittää murtokriteeriin liittyvän epävarmuuden s1-suunnassa mitattuna (annetaan jännityksen yksiköissä, MPa tai psi).
+
+Tension Cutoff, Sigma:C, m ja s: Hoek-Brownin kriteeri määrittää lujuuden pääjännitysten avulla seuraavasti:
+
+#### Hoek-Brown
+
+![Figure from page 251](/images/page-251-img-2.png)
+
+Vetokatkaisu ja Sigma:C annetaan jännityksen yksiköissä (MPa tai psi).
+
+Apply – piirtää tasa-arvokäyräkuvan uudelleen.
+
+Acc Dam – piirtää kertyneen vaurion. Katso Kertynyt vaurio
+
+#### Drucker-Prager
+
+![Figure from page 251](/images/page-251-img-7.png)
+
+Material # määrittää materiaalin numeron. Materiaali #1 edustaa isäntämateriaalia. Muita materiaalinumeroita käytetään vaihtoehtoisten materiaalivyöhykkeiden, kuten malmin, siirrosmurskeen ja louhostäytteen, määrittämiseen. Material Type määrittää materiaalityypin: Mohr-Coulomb, Hoek-Brown, Drucker-Prager tai None.
+
+Standard Deviation määrittää murtokriteeriin liittyvän epävarmuuden toct-suunnassa mitattuna.
+
+Tension Cutoff, UCS, Friction Angle: Drucker-Pragerin kriteeri määrittää lujuuden pääjännitysten avulla seuraavasti:
+
+#### Drucker-Prager
+
+![Figure from page 252](/images/page-252-img-4.png)
+
+missä
+
+toct = ¹/3 [(s1 - s2)² + (s2 - s3)² +(s3 - s1)²]<sup>½</sup>
+
+smean = ¹/3 (s1 + s2 + s3)
+
+Vetokatkaisu ja UCS annetaan jännityksen yksiköissä (MPa tai psi). Kitkakulma annetaan asteina.
+
+Huomaa, että lujuusparametrit on valittu siten, että kriteeri yksinkertaistuu Mohr-Coulombin kriteeriksi, kun s2 on yhtä suuri kuin s3.
+
+Apply – piirtää tasa-arvokäyräkuvan uudelleen.
+
+Acc Dam – piirtää kertyneen vaurion. Katso Kertynyt vaurio
+
+#### Aiheeseen liittyvää:
+
+Plot > Strength Factor > Probability N-distribution
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > dTmax - Excess Stress
+
+Plot > Strength Factors > dToct - Excess Stress
+
+Plot > Strength Factors > In-plane Parameters
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.2 Kertynyt vaurio
+
+Piirtää kertyneen vaurion.
+
+Tähän komponenttiin pääsee Strength Factor Components -työkalupalkin kautta seuraavasti:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Työkalupalkin voi muuttaa pystysuuntaiseksi vetämällä sen pääikkunan oikeaa tai vasenta reunaa vasten.
+
+Sen voi palauttaa vaakasuuntaiseksi vetämällä sen pääikkunan ylä- tai alareunaa vasten.
+
+Contours-työkalupalkin painikkeen valinta ottaa käyttöön Strength Factor Components -työkalupalkin.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Kun Acc ei ole aktiivinen, ylijännitys, murtumistodennäköisyys, lujuuskerroin ja RCF piirretään nykyisille jännitysarvoille.
+
+Kun Acc on aktiivinen, vauriota seurataan vaiheesta 1 nykyiseen vaiheeseen koko mallin kuormitushistorian ajan, joten piirretään ylijännityksen, murtumistodennäköisyyden, lujuuskertoimen tai RCF:n epäedullisin arvo.
+
+Tämä mahdollistaa kimmoisen jännitysanalyysin tulosten käytön samaan tapaan kuin kertynyt venymä plastisuusmallissa.
+
+Vaurion seuranta tehdään erikseen seuraaville 5 tapaukselle:
+
+1. Kalliomassan murtuma (S1-ylijännitys, todennäköisyys, lujuuskerroin) 2. Tason suuntainen leikkausmurtuma (leikkausylijännitys, todennäköisyys, lujuuskerroin) 3. Ubiikkitason leikkausmurtuma (leikkausylijännitys, todennäköisyys, lujuuskerroin)
+
+4. Tason suuntainen seinämän ylijännitys (ylijännitys, RCF)
+
+5. Ubiikkitason seinämän ylijännitys (ylijännitys, RCF)
+
+Huomaa, että sekä ensimmäisen myötäämisen vaihetta (MStep 1st Yield) että suurimman ylijännityksen vaihetta (MStep Max Yield) seurataan, ja ne voidaan näyttää liikeratojen merkintöinä.
+
+### 5.3.6.1.3 S1 Excess Stress
+
+Piirtää suurimman pääjännityksen ylijännityksen ja lujuuskertoimen tasa-arvokäyrinä menetelmällä "A". Näihin komponentteihin pääsee Strength Factor Components -työkalupalkin kautta seuraavasti:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Työkalupalkin voi muuttaa pystysuuntaiseksi vetämällä sen pääikkunan oikeaa tai vasenta reunaa vasten.
+
+Sen voi palauttaa vaakasuuntaiseksi vetämällä sen pääikkunan ylä- tai alareunaa vasten.
+
+Painikkeen
+
+valinta Contours-työkalupalkissa ottaa käyttöön Strength Factor Components -työkalupalkin.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Kimmoisessa analyysissä suurinta ja pienintä pääjännitystä voidaan käyttää yhdessä Mohr-Coulombin tai Hoek-Brownin lujuuskriteerin kanssa
+
+#### Plot > Strength Factors > Strength Parameters
+
+arvioitaessa ylikuormituksesta aiheutuvan vaurion määrää. Koska mikään parametreista ei riipu suunnasta, kriteeri kuvaa homogeenisen kalliomassan vakautta.
+
+Epälineaarisessa analyysissä jännitykset eivät sitä vastoin voi koskaan ylittää lujuutta, ellei käytetä virumista. Tässä jälkimmäisessä tapauksessa viskoosi viruminen voi sallia murtokriteerin ylittäviä jännitystiloja, mikä osoittaa staattisen tasapainon puuttumista. Siksi epälineaarisessa analyysissä tarkastellaan yleensä suoraan mallin ennustamaa epälineaarisen venymän määrää tai venymänopeutta.
+
+Mohr-Coulomb 3D FF -lohkoissa.
+
+Menetelmä "A" olettaa, että jännityspolku murtumaan etenee s1:n kasvaessa ilman sivutuennan menetystä. Tämä kuvaa pilarin murtumaa, jossa s1:n katsotaan olevan ajava voima.
+
+#### Mohr-Coulomb
+
+![Figure from page 255](/images/page-255-img-2.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress voidaan määrittää lausekkeella ( _UCS_ + _q_ s3 )/ s1 Plot > Strength Factors > SF/A   Stress/Strength voidaan määrittää lausekkeella s1 / ( _UCS_ + _q_ s3 ) Plot > Strength Factors > Ds1   excess stress voidaan määrittää lausekkeella Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   Probability käyttäen normaalijakaumaa.
+
+sama kuin menetelmässä "B".
+
+#### Hoek-Brown
+
+![Figure from page 255](/images/page-255-img-11.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress voidaan määrittää lausekkeella [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+Plot > Strength Factors > SF/A   Stress/Strength voidaan määrittää lausekkeella s1 / [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > Ds1   excess stress voidaan määrittää lausekkeella Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   Probability käyttäen normaalijakaumaa.
+
+sama kuin menetelmässä "B".
+
+Drucker-Prager on määritelty vain menetelmällä "C".
+
+Lujuusparametrit määritetään komennolla
+
+Plot > Strength Factors > Strength Parameters
+
+Aiheeseen liittyvää:
+
+Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.4 Tmax Excess Stress
+
+Piirtää leikkausylijännityksen tai lujuuskertoimen tasa-arvokäyrinä menetelmällä "C". Näihin komponentteihin pääsee Strength Factor Components -työkalupalkin kautta seuraavasti:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Työkalupalkin voi muuttaa pystysuuntaiseksi vetämällä sen pääikkunan oikeaa tai vasenta reunaa vasten.
+
+Sen voi palauttaa vaakasuuntaiseksi vetämällä sen pääikkunan ylä- tai alareunaa vasten.
+
+Contours-työkalupalkin painikkeen valinta ottaa käyttöön Strength Factor Components -työkalupalkin.
+
+![Figure from page 256](/images/page-256-img-24.png)
+
+Kimmoisessa analyysissä suurinta ja pienintä pääjännitystä voidaan käyttää yhdessä Mohr-Coulombin tai Hoek-Brownin lujuuskriteerin kanssa
+
+Plot > Strength Factors > Strength Parameters
+
+arvioitaessa ylikuormituksesta aiheutuvan vaurion määrää. Koska mikään parametreista ei riipu suunnasta, kriteeri kuvaa homogeenisen kalliomassan vakautta.
+
+Epälineaarisessa analyysissä jännitykset eivät sitä vastoin voi koskaan ylittää lujuutta, ellei käytetä virumista. Tässä jälkimmäisessä tapauksessa viskoosi viruminen voi sallia murtokriteerin ylittäviä jännitystiloja, mikä osoittaa staattisen tasapainon puuttumista. Siksi epälineaarisessa analyysissä tarkastellaan yleensä suoraan mallin ennustamaa epälineaarisen venymän määrää tai venymänopeutta.
+
+Mohr-Coulomb 3D FF -lohkoissa.
+
+Menetelmä "C" olettaa, että jännityspolku murtumaan etenee s1:n kasvaessa sivutuennan heikentyessä. Tämä kuvaa tukipilarin tai reunaosan murtumaa, jossa erotuksen s1 - s3 katsotaan olevan ajava voima.
+
+![Figure from page 257](/images/page-257-img-6.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress voidaan määrittää lausekkeella [ _UCS_ + ½(s1+s3) ( _q_ - 1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+Plot > Strength Factors > SF/C   Stress/Strength voidaan määrittää lausekkeella [ ½(s1 - s3)( _q_ +1) ]/ [ _UCS_ + ½(s1+s3) ( _q_ -1) ]
+
+Plot > Strength Factors > Dtmax   excess stress voidaan määrittää seuraavasti:
+
+Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1)
+
+= [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+#### Hoek-Brown
+
+![Figure from page 258](/images/page-258-img-2.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress voidaan määrittää lausekkeella &#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+Plot > Strength Factors > SF/C   Stress/Strength voidaan määrittää lausekkeella (s1 - s3)/&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+Plot > Strength Factors > Dtmax   excess stress voidaan määrittää seuraavasti:
+
+Dtmax = ½(s1 - s3) - ½&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+#### Drucker-Prager
+
+![Figure from page 258](/images/page-258-img-9.png)
+
+SF-C Strength/Stress   voidaan määrittää lausekkeella [ _UCS_ + ( _q_ –1) smean ] Ö(2) /[ toct ( _q_ +2) ]
+
+SF-C Stress/Strength   voidaan määrittää lausekkeella toct /[ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2) Dtoct Excess   voidaan määrittää lausekkeella toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+missä
+
+_q_ = tan²(45+j/2) toct = ¹/3 Ö[( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²] smean = ¹/3 ( s1 + s2 + s3 )
+
+Huomaa, että lujuusparametrit on valittu siten, että kriteeri yksinkertaistuu Mohr-Coulombin kriteeriksi, kun s2 on yhtä suuri kuin s3.
+
+Lujuusparametrit määritetään komennolla
+
+Plot > Strength Factors > Strength Parameters
+
+Aiheeseen liittyvää:
+
+Plot > Strength Factor > SF-A - Stress/Strength Plot > Strength Factors > SF-B - Stress/Strength Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+5.3.6.1.6  NS1 Normal Probability
+
+Piirtää suurimman pääjännityksen ylijännityksen ja lujuuskertoimen tasa-arvokäyrinä menetelmällä "A". Näihin komponentteihin pääsee Strength Factor Components -työkalupalkin kautta seuraavasti:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Työkalupalkin voi muuttaa pystysuuntaiseksi vetämällä sen pääikkunan oikeaa tai vasenta reunaa vasten.
+
+Sen voi palauttaa vaakasuuntaiseksi vetämällä sen pääikkunan ylä- tai alareunaa vasten.
+
+Contours-työkalupalkin painikkeen valinta ottaa käyttöön Strength Factor Components -työkalupalkin.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Kimmoisessa analyysissä suurinta ja pienintä pääjännitystä voidaan käyttää yhdessä Mohr-Coulombin tai Hoek-Brownin lujuuskriteerin kanssa
+
+Plot > Strength Factors > Strength Parameters
+
+arvioitaessa ylikuormituksesta aiheutuvan vaurion määrää. Koska mikään parametreista ei riipu suunnasta, kriteeri kuvaa homogeenisen kalliomassan vakautta.
+
+Epälineaarisessa analyysissä jännitykset eivät sitä vastoin voi koskaan ylittää lujuutta, ellei käytetä virumista. Tässä jälkimmäisessä tapauksessa viskoosi viruminen voi sallia murtokriteerin ylittäviä jännitystiloja, mikä osoittaa staattisen tasapainon puuttumista. Siksi epälineaarisessa analyysissä tarkastellaan yleensä suoraan mallin ennustamaa epälineaarisen venymän määrää tai venymänopeutta.
+
+Mohr-Coulomb 3D FF -lohkoissa.
+
+Menetelmä "A" olettaa, että jännityspolku murtumaan etenee s1:n kasvaessa ilman sivutuennan menetystä. Tämä kuvaa pilarin murtumaa, jossa s1:n katsotaan olevan ajava voima.
+
+![Figure from page 260](/images/page-260-img-5.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress voidaan määrittää lausekkeella ( _UCS_ + _q_ s3 )/ s1 Plot > Strength Factors > SF/A   Stress/Strength voidaan määrittää lausekkeella s1 / ( _UCS_ + _q_ s3 ) Plot > Strength Factors > Ds1   excess stress voidaan määrittää lausekkeella Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   Probability käyttäen normaalijakaumaa.
+
+sama kuin menetelmässä "B".
+
+#### Hoek-Brown
+
+![Figure from page 261](/images/page-261-img-2.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress voidaan määrittää lausekkeella [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+Plot > Strength Factors > SF/A   Stress/Strength voidaan määrittää lausekkeella s1 / [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > Ds1   excess stress voidaan määrittää lausekkeella Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   Probability käyttäen normaalijakaumaa.
+
+sama kuin menetelmässä "B".
+
+Drucker-Prager on määritelty vain menetelmällä "C".
+
+Lujuusparametrit määritetään komennolla
+
+Plot > Strength Factors > Strength Parameters
+
+Aiheeseen liittyvää:
+
+Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.8 SF-B Strength/Stress
+
+Piirtää suurimman pääjännityksen ylijännityksen ja lujuuskertoimen tasa-arvokäyrinä menetelmällä "B". Näihin komponentteihin pääsee Strength Factor Components -työkalupalkin kautta seuraavasti:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Työkalupalkin voi muuttaa pystysuuntaiseksi vetämällä sen pääikkunan oikeaa tai vasenta reunaa vasten.
+
+Sen voi palauttaa vaakasuuntaiseksi vetämällä sen pääikkunan ylä- tai alareunaa vasten.
+
+Painikkeen
+
+valinta Contours-työkalupalkissa ottaa käyttöön Strength Factor Components -työkalupalkin.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Kimmoisessa analyysissä suurinta ja pienintä pääjännitystä voidaan käyttää yhdessä Mohr-Coulombin tai Hoek-Brownin lujuuskriteerin kanssa
+
+#### Plot > Strength Factors > Strength Parameters
+
+arvioitaessa ylikuormituksesta aiheutuvan vaurion määrää. Koska mikään parametreista ei riipu suunnasta, kriteeri kuvaa homogeenisen kalliomassan vakautta.
+
+Epälineaarisessa analyysissä jännitykset eivät sitä vastoin voi koskaan ylittää lujuutta, ellei käytetä virumista. Tässä jälkimmäisessä tapauksessa viskoosi viruminen voi sallia murtokriteerin ylittäviä jännitystiloja, mikä osoittaa staattisen tasapainon puuttumista. Siksi epälineaarisessa analyysissä tarkastellaan yleensä suoraan mallin ennustamaa epälineaarisen venymän määrää tai venymänopeutta.
+
+Mohr-Coulomb 3D FF -lohkoissa.
+
+Menetelmä "B" olettaa, että jännityspolku murtumaan etenee s1:n kasvaessa ilman sivutuennan menetystä. Tämä kuvaa pilarin murtumaa, jossa erotuksen s1 - s3 katsotaan olevan ajava voima.
+
+#### Mohr-Coulomb
+
+![Figure from page 263](/images/page-263-img-2.png)
+
+Plot > Strength Factors > SF-B   Strength/Stress voidaan määrittää lausekkeella ( _UCS_ + _q_ s3 - s3 )/(s1 - s3)
+
+Plot > Strength Factors > SF/B   Stress/Strength voidaan määrittää lausekkeella (s1 - s3)/( _UCS_ + _q_ s3 - s3 )
+
+Plot > Strength Factors > Ds1   excess stress voidaan määrittää lausekkeella Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   Probability käyttäen normaalijakaumaa.
+
+sama kuin menetelmässä "A".
+
+#### Hoek-Brown
+
+![Figure from page 263](/images/page-263-img-11.png)
+
+Plot > Strength Factors > SF-B   Strength/Stress voidaan määrittää lausekkeella Ö( _m_ scs3 + _s_ sc²)/(s1 - s3) Plot > Strength Factors > SF/B   Stress/Strength voidaan määrittää lausekkeella (s1 - s3)/Ö( _m_ scs3 + _s_ sc²) Plot > Strength Factors > Ds1   excess stress voidaan määrittää lausekkeella Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   Probability käyttäen normaalijakaumaa.
+
+sama kuin menetelmässä "A".
+
+Drucker-Prager on määritelty vain menetelmällä "C".
+
+Lujuusparametrit määritetään komennolla
+
+Plot > Strength Factors > Strength Parameters
+
+Aiheeseen liittyvää:
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.9 SF-C Strength/Stress
+
+Piirtää leikkausylijännityksen tai lujuuskertoimen tasa-arvokäyrinä menetelmällä "C". Näihin komponentteihin pääsee Strength Factor Components -työkalupalkin kautta seuraavasti:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Työkalupalkin voi muuttaa pystysuuntaiseksi vetämällä sen pääikkunan oikeaa tai vasenta reunaa vasten.
+
+Sen voi palauttaa vaakasuuntaiseksi vetämällä sen pääikkunan ylä- tai alareunaa vasten.
+
+Contours-työkalupalkin painikkeen valinta ottaa käyttöön Strength Factor Components -työkalupalkin.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Kimmoisessa analyysissä suurinta ja pienintä pääjännitystä voidaan käyttää yhdessä Mohr-Coulombin tai Hoek-Brownin lujuuskriteerin kanssa
+
+#### Plot > Strength Factors > Strength Parameters
+
+arvioitaessa ylikuormituksesta aiheutuvan vaurion määrää. Koska mikään parametreista ei riipu suunnasta, kriteeri kuvaa homogeenisen kalliomassan vakautta.
+
+Epälineaarisessa analyysissä jännitykset eivät sitä vastoin voi koskaan ylittää lujuutta, ellei käytetä virumista. Tässä jälkimmäisessä tapauksessa viskoosi viruminen voi sallia murtokriteerin ylittäviä jännitystiloja, mikä osoittaa staattisen tasapainon puuttumista. Siksi epälineaarisessa analyysissä tarkastellaan yleensä suoraan mallin ennustamaa epälineaarisen venymän määrää tai venymänopeutta.
+
+Mohr-Coulomb 3D FF -lohkoissa.
+
+Menetelmä "C" olettaa, että jännityspolku murtumaan etenee s1:n kasvaessa sivutuennan heikentyessä. Tämä kuvaa tukipilarin tai reunaosan murtumaa, jossa erotuksen s1 - s3 katsotaan olevan ajava voima.
+
+![Figure from page 265](/images/page-265-img-7.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress voidaan määrittää lausekkeella [ _UCS_ + ½(s1+s3) ( _q_ - 1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+Plot > Strength Factors > SF/C   Stress/Strength voidaan määrittää lausekkeella [ ½(s1 - s3)( _q_ +1) ]/ [ _UCS_ + ½(s1+s3) ( _q_ -1) ]
+
+Plot > Strength Factors > Dtmax   excess stress voidaan määrittää seuraavasti:
+
+Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1)
+
+= [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+#### Hoek-Brown
+
+![Figure from page 258](/images/page-258-img-2.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress voidaan määrittää lausekkeella &#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+Plot > Strength Factors > SF/C   Stress/Strength voidaan määrittää lausekkeella (s1 - s3)/&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+Plot > Strength Factors > Dtmax   excess stress voidaan määrittää seuraavasti:
+
+Dtmax = ½(s1 - s3) - ½&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+#### Drucker-Prager
+
+![Figure from page 258](/images/page-258-img-9.png)
+
+SF-C Strength/Stress   voidaan määrittää lausekkeella [ _UCS_ + ( _q_ –1) smean ] Ö(2) /[ toct ( _q_ +2) ]
+
+SF-C Stress/Strength   voidaan määrittää lausekkeella toct /[ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2) Dtoct Excess   voidaan määrittää lausekkeella toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+missä
+
+_q_ = tan²(45+j/2) toct = ¹/3 Ö[( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²] smean = ¹/3 ( s1 + s2 + s3 )
+
+Huomaa, että lujuusparametrit on valittu siten, että kriteeri yksinkertaistuu Mohr-Coulombin kriteeriksi, kun s2 on yhtä suuri kuin s3.
+
+Lujuusparametrit määritetään komennolla
+
+Plot > Strength Factors > Strength Parameters
+
+Aiheeseen liittyvää:
+
+Plot > Strength Factor > SF-A - Stress/Strength Plot > Strength Factors > SF-B - Stress/Strength Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.10 SF/A Stress/Strength
+
+Piirtää suurimman pääjännityksen ylijännityksen ja lujuuskertoimen tasa-arvokäyrinä menetelmällä "A". Näihin komponentteihin pääsee Strength Factor Components -työkalupalkin kautta seuraavasti:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Työkalupalkin voi muuttaa pystysuuntaiseksi vetämällä sen pääikkunan oikeaa tai vasenta reunaa vasten.
+
+Sen voi palauttaa vaakasuuntaiseksi vetämällä sen pääikkunan ylä- tai alareunaa vasten.
+
+Contours-työkalupalkin painikkeen valinta ottaa käyttöön Strength Factor Components -työkalupalkin.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Kimmoisessa analyysissä suurinta ja pienintä pääjännitystä voidaan käyttää yhdessä Mohr-Coulombin tai Hoek-Brownin lujuuskriteerin kanssa
+
+Plot > Strength Factors > Strength Parameters
+
+arvioitaessa ylikuormituksesta aiheutuvan vaurion määrää. Koska mikään parametreista ei riipu suunnasta, kriteeri kuvaa homogeenisen kalliomassan vakautta.
+
+Epälineaarisessa analyysissä jännitykset eivät sitä vastoin voi koskaan ylittää lujuutta, ellei käytetä virumista. Tässä jälkimmäisessä tapauksessa viskoosi viruminen voi sallia murtokriteerin ylittäviä jännitystiloja, mikä osoittaa staattisen tasapainon puuttumista. Siksi epälineaarisessa analyysissä tarkastellaan yleensä suoraan mallin ennustamaa epälineaarisen venymän määrää tai venymänopeutta.
+
+Mohr-Coulomb 3D FF -lohkoissa.
+
+Menetelmä "A" olettaa, että jännityspolku murtumaan etenee s1:n kasvaessa ilman sivutuennan menetystä. Tämä kuvaa pilarin murtumaa, jossa s1:n katsotaan olevan ajava voima.
+
+![Figure from page 260](/images/page-260-img-5.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress voidaan määrittää lausekkeella ( _UCS_ + _q_ s3 )/ s1 Plot > Strength Factors > SF/A   Stress/Strength voidaan määrittää lausekkeella s1 / ( _UCS_ + _q_ s3 ) Plot > Strength Factors > Ds1   excess stress voidaan määrittää lausekkeella Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   Probability käyttäen normaalijakaumaa.
+
+sama kuin menetelmässä "B".
+
+#### Hoek-Brown
+
+![Figure from page 261](/images/page-261-img-2.png)
+
+Plot > Strength Factors > SF-A   Strength/Stress voidaan määrittää lausekkeella [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+Plot > Strength Factors > SF/A   Stress/Strength voidaan määrittää lausekkeella s1 / [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > Ds1   excess stress voidaan määrittää lausekkeella Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   Probability käyttäen normaalijakaumaa.
+
+sama kuin menetelmässä "B".
+
+Drucker-Prager on määritelty vain menetelmällä "C".
+
+Lujuusparametrit määritetään komennolla
+
+Plot > Strength Factors > Strength Parameters
+
+Aiheeseen liittyvää:
+
+Plot > Strength Factor > SF-B - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.11 SF/B Stress/Strength
+
+Piirtää suurimman pääjännityksen ylijännityksen ja lujuuskertoimen tasa-arvokäyrinä menetelmällä "B". Näihin komponentteihin pääsee Strength Factor Components -työkalupalkin kautta seuraavasti:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Työkalupalkin voi muuttaa pystysuuntaiseksi vetämällä sen pääikkunan oikeaa tai vasenta reunaa vasten.
+
+Sen voi palauttaa vaakasuuntaiseksi vetämällä sen pääikkunan ylä- tai alareunaa vasten.
+
+Painikkeen
+
+valinta Contours-työkalupalkissa ottaa käyttöön Strength Factor Components -työkalupalkin.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Kimmoisessa analyysissä suurinta ja pienintä pääjännitystä voidaan käyttää yhdessä Mohr-Coulombin tai Hoek-Brownin lujuuskriteerin kanssa
+
+#### Plot > Strength Factors > Strength Parameters
+
+arvioitaessa ylikuormituksesta aiheutuvan vaurion määrää. Koska mikään parametreista ei riipu suunnasta, kriteeri kuvaa homogeenisen kalliomassan vakautta.
+
+Epälineaarisessa analyysissä jännitykset eivät sitä vastoin voi koskaan ylittää lujuutta, ellei käytetä virumista. Tässä jälkimmäisessä tapauksessa viskoosi viruminen voi sallia murtokriteerin ylittäviä jännitystiloja, mikä osoittaa staattisen tasapainon puuttumista. Siksi epälineaarisessa analyysissä tarkastellaan yleensä suoraan mallin ennustamaa epälineaarisen venymän määrää tai venymänopeutta.
+
+Mohr-Coulomb 3D FF -lohkoissa.
+
+Menetelmä "B" olettaa, että jännityspolku murtumaan etenee s1:n kasvaessa ilman sivutuennan menetystä. Tämä kuvaa pilarin murtumaa, jossa erotuksen s1 - s3 katsotaan olevan ajava voima.
+
+#### Mohr-Coulomb
+
+![Figure from page 263](/images/page-263-img-2.png)
+
+Plot > Strength Factors > SF-B   Strength/Stress voidaan määrittää lausekkeella ( _UCS_ + _q_ s3 - s3 )/(s1 - s3)
+
+Plot > Strength Factors > SF/B   Stress/Strength voidaan määrittää lausekkeella (s1 - s3)/( _UCS_ + _q_ s3 - s3 )
+
+Plot > Strength Factors > Ds1   excess stress voidaan määrittää lausekkeella Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+Plot > Strength Factors > N(Ds1 /std)   Probability käyttäen normaalijakaumaa.
+
+sama kuin menetelmässä "A".
+
+#### Hoek-Brown
+
+![Figure from page 263](/images/page-263-img-11.png)
+
+Plot > Strength Factors > SF-B   Strength/Stress voidaan määrittää lausekkeella Ö( _m_ scs3 + _s_ sc²)/(s1 - s3) Plot > Strength Factors > SF/B   Stress/Strength voidaan määrittää lausekkeella (s1 - s3)/Ö( _m_ scs3 + _s_ sc²) Plot > Strength Factors > Ds1   excess stress voidaan määrittää lausekkeella Ds1 = s1 - [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+Plot > Strength Factors > N(Ds1 /std)   Probability käyttäen normaalijakaumaa.
+
+sama kuin menetelmässä "A".
+
+Drucker-Prager on määritelty vain menetelmällä "C".
+
+Lujuusparametrit määritetään komennolla
+
+Plot > Strength Factors > Strength Parameters
+
+Aiheeseen liittyvää:
+
+Plot > Strength Factor > SF-A - Strength/Stress Plot > Strength Factors > SF-C - Strength/Stress Plot > Strength Factors > dTmax - Excess Stress Plot > Strength Factors > dToct - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.1.12 SF/C Stress/Strength
+
+Piirtää leikkausylijännityksen tai lujuuskertoimen tasa-arvokäyrinä menetelmällä "C". Näihin komponentteihin pääsee Strength Factor Components -työkalupalkin kautta seuraavasti:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Työkalupalkin voi muuttaa pystysuuntaiseksi vetämällä sen pääikkunan oikeaa tai vasenta reunaa vasten.
+
+Sen voi palauttaa vaakasuuntaiseksi vetämällä sen pääikkunan ylä- tai alareunaa vasten.
+
+Contours-työkalupalkin painikkeen valinta ottaa käyttöön Strength Factor Components -työkalupalkin.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Kimmoisessa analyysissä suurinta ja pienintä pääjännitystä voidaan käyttää yhdessä Mohr-Coulombin tai Hoek-Brownin lujuuskriteerin kanssa
+
+#### Plot > Strength Factors > Strength Parameters
+
+arvioitaessa ylikuormituksesta aiheutuvan vaurion määrää. Koska mikään parametreista ei riipu suunnasta, kriteeri kuvaa homogeenisen kalliomassan vakautta.
+
+Epälineaarisessa analyysissä jännitykset eivät sitä vastoin voi koskaan ylittää lujuutta, ellei käytetä virumista. Tässä jälkimmäisessä tapauksessa viskoosi viruminen voi sallia murtokriteerin ylittäviä jännitystiloja, mikä osoittaa staattisen tasapainon puuttumista. Siksi epälineaarisessa analyysissä tarkastellaan yleensä suoraan mallin ennustamaa epälineaarisen venymän määrää tai venymänopeutta.
+
+Mohr-Coulomb 3D FF -lohkoissa.
+
+Menetelmä "C" olettaa, että jännityspolku murtumaan etenee s1:n kasvaessa sivutuennan heikentyessä. Tämä kuvaa tukipilarin tai reunaosan murtumaa, jossa erotuksen s1 - s3 katsotaan olevan ajava voima.
+
+![Figure from page 265](/images/page-265-img-7.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress voidaan määrittää lausekkeella [ _UCS_ + ½(s1+s3) ( _q_ - 1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+Plot > Strength Factors > SF/C   Stress/Strength voidaan määrittää lausekkeella [ ½(s1 - s3)( _q_ +1) ]/ [ _UCS_ + ½(s1+s3) ( _q_ -1) ]
+
+Plot > Strength Factors > Dtmax   excess stress voidaan määrittää seuraavasti:
+
+Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1)
+
+= [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+#### Hoek-Brown
+
+![Figure from page 258](/images/page-258-img-2.png)
+
+Plot > Strength Factors > SF-C   Strength/Stress voidaan määrittää lausekkeella &#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+Plot > Strength Factors > SF/C   Stress/Strength voidaan määrittää lausekkeella (s1 - s3)/&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+Plot > Strength Factors > Dtmax   excess stress voidaan määrittää seuraavasti:
+
+Dtmax = ½(s1 - s3) - ½&#123; Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc &#125;
+
+#### Drucker-Prager
+
+![Figure from page 258](/images/page-258-img-9.png)
+
+SF-C Strength/Stress   voidaan määrittää lausekkeella [ _UCS_ + ( _q_ –1) smean ] Ö(2) /[ toct ( _q_ +2) ]
+
+SF-C Stress/Strength   voidaan määrittää lausekkeella toct /[ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2) Dtoct Excess   voidaan määrittää lausekkeella toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+missä
+
+_q_ = tan²(45+j/2) toct = ¹/3 Ö[( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²] smean = ¹/3 ( s1 + s2 + s3 )
+
+Huomaa, että lujuusparametrit on valittu siten, että kriteeri yksinkertaistuu Mohr-Coulombin kriteeriksi, kun s2 on yhtä suuri kuin s3.
+
+Lujuusparametrit määritetään komennolla
+
+Plot > Strength Factors > Strength Parameters
+
+Aiheeseen liittyvää:
+
+Plot > Strength Factor > SF-A - Stress/Strength Plot > Strength Factors > SF-B - Stress/Strength Plot > Strength Factors > dS1 - Excess Stress Plot > Strength Factors > In-plane Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+## 5.3.6.2 In-Plane Parameters
+
+5.3.6.2.1  In-plane parameters
+
+Määrittää lujuusparametrit, joita käytetään lujuuskerrointen tasa-arvokäyräkuvien muodostamiseen tason suuntaisten jännityskomponenttien avulla.
+
+Näihin komponentteihin pääsee Strength Factor Components -työkalupalkin kautta seuraavasti:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Työkalupalkin voi muuttaa pystysuuntaiseksi vetämällä sen pääikkunan oikeaa tai vasenta reunaa vasten.
+
+Sen voi palauttaa vaakasuuntaiseksi vetämällä sen pääikkunan ylä- tai alareunaa vasten.
+
+Contours-työkalupalkin painikkeen valinta ottaa käyttöön Strength Factor Components -työkalupalkin.
+
+![Figure from page 275](/images/page-275-img-26.png)
+
+Tason suuntaisten leikkaus- ja normaalijännitysten laskemiseksi ruudukkotason jokaisen pisteen jännitystila kierretään uuteen suuntaan, jotta saadaan ruudukkotason suuntainen suurin leikkausjännitys ja ruudukkotasoa vastaan kohtisuora jännitys.
+
+![Figure from page 276](/images/page-276-img-2.png)
+
+Kimmoisessa analyysissä suurinta tason suuntaista leikkausjännitystä ja normaalijännitystä voidaan käyttää yhdessä Mohr-Coulombin lujuuskriteerin kanssa arvioitaessa ylikuormituksesta aiheutuvan liukuman määrää siirroksella, rakosarjalla tai kerrostasolla, jonka suunta on sama kuin ruudukkotasolla. Koska nämä parametrit riippuvat suunnasta, kriteeri kuvaa anisotrooppisen kalliomassan vakautta.
+
+Epälineaarisessa analyysissä jännitykset eivät sitä vastoin voi koskaan ylittää lujuutta, ellei käytetä virumista. Tässä jälkimmäisessä tapauksessa viskoosi viruminen voi sallia murtokriteerin ylittäviä jännitystiloja, mikä osoittaa staattisen tasapainon puuttumista. Siksi epälineaarisessa analyysissä tarkastellaan yleensä suoraan mallin ennustamaa epälineaarisen venymän määrää tai venymänopeutta.
+
+Mohr-Coulomb in DD planes Fault-Gouge in DD planes Backfill-Hyperbolic in DD planes
+
+![Figure from page 277](/images/page-277-img-1.png)
+
+Mohr-Coulombin kriteeri määrittää leikkauslujuuden leikkausjännityksen ja normaalijännityksen avulla seuraavasti:
+
+#### Mohr-Coulomb
+
+![Figure from page 277](/images/page-277-img-4.png)
+
+Vetokatkaisu, UCS ja koheesio annetaan jännityksen yksiköissä (MPa tai psi).
+
+Kitkakulma annetaan asteina.
+
+Standard Deviation määrittää murtokriteeriin liittyvän epävarmuuden tip-suunnassa mitattuna (annetaan jännityksen yksiköissä, MPa tai psi).
+
+Acc Dam – piirtää kertyneen vaurion. Katso Kertynyt vaurio
+
+Apply – piirtää tasa-arvokäyräkuvan uudelleen.
+
+Aiheeseen liittyvää:
+
+Plot > Strength Factor > Probability N-distribution Plot > Strength Factor > SF-ip - Stress/Strength Plot > Strength Factors > SF-ub - Stress/Strength Plot > Strength Factors > dTip - Excess Stress Plot > Strength Factors > dTub - Excess Stress Plot > Strength Factors > Rockmass Strength Parameters Plot > Strength Factors > Ubiquitous Parameters
+
+### 5.3.6.2.2 Kertynyt vaurio
+
+Piirtää kertyneen vaurion.
+
+Tähän komponenttiin pääsee Strength Factor Components -työkalupalkin kautta seuraavasti:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Työkalupalkin voi muuttaa pystysuuntaiseksi vetämällä sen pääikkunan oikeaa tai vasenta reunaa vasten.
+
+Sen voi palauttaa vaakasuuntaiseksi vetämällä sen pääikkunan ylä- tai alareunaa vasten.
+
+Contours-työkalupalkin painikkeen valinta ottaa käyttöön Strength Factor Components -työkalupalkin.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Kun Acc ei ole aktiivinen, ylijännitys, murtumistodennäköisyys, lujuuskerroin ja RCF piirretään nykyisille jännitysarvoille.
+
+Kun Acc on aktiivinen, vauriota seurataan vaiheesta 1 nykyiseen vaiheeseen koko mallin kuormitushistorian ajan, joten piirretään ylijännityksen, murtumistodennäköisyyden, lujuuskertoimen tai RCF:n epäedullisin arvo.
+
+Tämä mahdollistaa kimmoisen jännitysanalyysin tulosten käytön samaan tapaan kuin kertynyt venymä plastisuusmallissa.
+
+Vaurion seuranta tehdään erikseen seuraaville 5 tapaukselle:
+
+1. Kalliomassan murtuma (S1-ylijännitys, todennäköisyys, lujuuskerroin) 2. Tason suuntainen leikkausmurtuma (leikkausylijännitys, todennäköisyys, lujuuskerroin) 3. Ubiikkitason leikkausmurtuma (leikkausylijännitys, todennäköisyys, lujuuskerroin)
+
+4. Tason suuntainen seinämän ylijännitys (ylijännitys, RCF)
+
+5. Ubiikkitason seinämän ylijännitys (ylijännitys, RCF)
+
+Huomaa, että sekä ensimmäisen myötäämisen vaihetta (MStep 1st Yield) että suurimman ylijännityksen vaihetta (MStep Max Yield) seurataan, ja ne voidaan näyttää liikeratojen merkintöinä.
+
+### 5.3.6.2.3 In-plane Excess Shear Stress
+
+Piirtää tason suuntaisen leikkauksen lujuuden tasa-arvokäyrinä.
+
+Näihin komponentteihin pääsee Strength Factor Components -työkalupalkin kautta seuraavasti:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Työkalupalkin voi muuttaa pystysuuntaiseksi vetämällä sen pääikkunan oikeaa tai vasenta reunaa vasten.
+
+Sen voi palauttaa vaakasuuntaiseksi vetämällä sen pääikkunan ylä- tai alareunaa vasten.
+
+Painikkeen
+
+valinta Contours-työkalupalkissa ottaa käyttöön Strength Factor Components -työkalupalkin.
+
+![Figure from page 279](/images/page-279-img-10.png)
+
+Tason suuntaisten leikkaus- ja normaalijännitysten laskemiseksi ruudukkotason jokaisen pisteen jännitystila kierretään uuteen suuntaan, jotta saadaan ruudukkotason suuntainen suurin leikkausjännitys ja ruudukkotasoa vastaan kohtisuora jännitys.
+
+![Figure from page 229](/images/page-229-img-14.png)
+
+Kimmoisessa analyysissä suurinta tason suuntaista leikkausjännitystä ja normaalijännitystä voidaan käyttää yhdessä Mohr-Coulombin lujuuskriteerin kanssa
+
+#### Plot > Strength Factors > In-plane Parameters
+
+arvioitaessa ylikuormituksesta aiheutuvan liukuman määrää siirroksella, rakosarjalla tai kerrostasolla, jonka suunta on sama kuin ruudukkotasolla. Koska nämä parametrit riippuvat suunnasta, kriteeri kuvaa anisotrooppisen kalliomassan vakautta.
+
+Epälineaarisessa analyysissä jännitykset eivät sitä vastoin voi koskaan ylittää lujuutta, ellei käytetä virumista. Tässä jälkimmäisessä tapauksessa viskoosi viruminen voi sallia murtokriteerin ylittäviä jännitystiloja, mikä osoittaa staattisen tasapainon puuttumista. Siksi epälineaarisessa analyysissä tarkastellaan yleensä suoraan mallin ennustamaa epälineaarisen venymän määrää tai venymänopeutta.
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes
+
+Tässä oletetaan, että jännityspolku murtumaan etenee tip:n kasvaessa ilman sivutuennan menetystä.
+
+#### Mohr-Coulomb
+
+![Figure from page 280](/images/page-280-img-6.png)
+
+SF-ip Strength/Stress   voidaan määrittää lausekkeella [ Cohesion + sip tan(j) ] / tip SF-ip Stress/Strength   voidaan määrittää lausekkeella tip / [ Cohesion + sip tan(j) ] dTip Excess   voidaan määrittää lausekkeella Dtip = tip - [ Cohesion + sip tan(j) ]
+
+NTip Probability   voidaan määrittää lausekkeella N(Dtip /std)
+
+Lujuusparametrit määritetään komennolla
+
+Plot > Strength Factors > In-plane Parameters
+
+Aiheeseen liittyvää:
+
+Plot > Stress > Tip - In-plane Shear Plot > Stress > Sip - In-plane Normal Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTub Excess
+
+Plot > Strength Factors > NSub Probability
+
+### 5.3.6.2.4 In-plane Excess Wall Stress
+
+Piirtää tason suuntaisen seinämäjännityksen lujuuden tasa-arvokäyrinä. Näihin komponentteihin pääsee Strength Factor Components -työkalupalkin kautta seuraavasti:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Työkalupalkin voi muuttaa pystysuuntaiseksi vetämällä sen pääikkunan oikeaa tai vasenta reunaa vasten.
+
+Sen voi palauttaa vaakasuuntaiseksi vetämällä sen pääikkunan ylä- tai alareunaa vasten.
+
+Painikkeen
+
+valinta Contours-työkalupalkissa ottaa käyttöön Strength Factor Components -työkalupalkin.
+
+![Figure from page 279](/images/page-279-img-10.png)
+
+Tason suuntaisen seinämäjännityksen laskemiseksi ruudukkotason jokaisen pisteen jännitystila kierretään uuteen suuntaan, jotta saadaan ruudukkotason suuntainen suurin ja pienin tangentiaalijännitys.
+
+Ruudukkotasoa vastaan kohtisuoran kuvitteellisen pyöreän louhintakohteen suurin seinämäjännitys voidaan sen jälkeen määrittää lausekkeella [ 3 s1i - s3i ].
+
+Huomaa, että sip on suunnattu ruudukkotasoa vastaan kohtisuoraan ja viivaruudukon suuntaisesti. Huomaa myös, että sip, s1i ja s3i ovat kohtisuorassa toisiinsa nähden.
+
+![Figure from page 219](/images/page-219-img-2.png)
+
+- kaltevuussuunta mitataan positiiviseksi y-akselista myötäpäivään.
+
+- tason kaltevuus mitataan positiiviseksi vaakatasosta alaspäin (eli kaltevuussuunnassa).
+
+- normaalin vajoama mitataan positiiviseksi vaakatasosta alaspäin (eli negatiiviseksi ylöspäin).
+
+dSip Excess   voidaan määrittää lausekkeella Dsip = [ 3 s1i - s3i ] - UCS
+
+RCFip   voidaan määrittää lausekkeella RCFip = [ 3 s1i - s3i ]/UCS
+
+Lujuusparametrit määritetään komennolla
+
+Plot > Strength Factors > In-plane Parameters
+
+Aiheeseen liittyvää:
+
+Plot > Stress > Tip - In-plane Shear Plot > Stress > Sip - In-plane Normal Plot > Stress > S1i - In-plane Maximum Plot > Stress > S3i - In-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTub Excess Plot > Strength Factors > dSub Excess Plot > Strength Factors > NSub Probability
+
+### 5.3.6.2.6 NTip Normal Probability
+
+Piirtää tason suuntaisen leikkauksen lujuuden tasa-arvokäyrinä. Näihin komponentteihin pääsee Strength Factor Components -työkalupalkin kautta seuraavasti:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Työkalupalkin voi muuttaa pystysuuntaiseksi vetämällä sen pääikkunan oikeaa tai vasenta reunaa vasten.
+
+Sen voi palauttaa vaakasuuntaiseksi vetämällä sen pääikkunan ylä- tai alareunaa vasten.
+
+Contours-työkalupalkin painikkeen valinta ottaa käyttöön Strength Factor Components -työkalupalkin.
+
+![Figure from page 279](/images/page-279-img-10.png)
+
+Tason suuntaisten leikkaus- ja normaalijännitysten laskemiseksi ruudukkotason jokaisen pisteen jännitystila kierretään uuteen suuntaan, jotta saadaan ruudukkotason suuntainen suurin leikkausjännitys ja ruudukkotasoa vastaan kohtisuora jännitys.
+
+![Figure from page 283](/images/page-283-img-2.png)
+
+Kimmoisessa analyysissä suurinta tason suuntaista leikkausjännitystä ja normaalijännitystä voidaan käyttää yhdessä Mohr-Coulombin lujuuskriteerin kanssa
+
+#### Plot > Strength Factors > In-plane Parameters
+
+arvioitaessa ylikuormituksesta aiheutuvan liukuman määrää siirroksella, rakosarjalla tai kerrostasolla, jonka suunta on sama kuin ruudukkotasolla. Koska nämä parametrit riippuvat suunnasta, kriteeri kuvaa anisotrooppisen kalliomassan vakautta.
+
+Epälineaarisessa analyysissä jännitykset eivät sitä vastoin voi koskaan ylittää lujuutta, ellei käytetä virumista. Tässä jälkimmäisessä tapauksessa viskoosi viruminen voi sallia murtokriteerin ylittäviä jännitystiloja, mikä osoittaa staattisen tasapainon puuttumista. Siksi epälineaarisessa analyysissä tarkastellaan yleensä suoraan mallin ennustamaa epälineaarisen venymän määrää tai venymänopeutta.
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes
+
+Tässä oletetaan, että jännityspolku murtumaan etenee tip:n kasvaessa ilman sivutuennan menetystä.
+
+#### Mohr-Coulomb
+
+![Figure from page 280](/images/page-280-img-6.png)
+
+SF-ip Strength/Stress   voidaan määrittää lausekkeella [ Cohesion + sip tan(j) ] / tip SF-ip Stress/Strength   voidaan määrittää lausekkeella tip / [ Cohesion + sip tan(j) ] dTip Excess   voidaan määrittää lausekkeella Dtip = tip - [ Cohesion + sip tan(j) ]
+
+NTip Probability   voidaan määrittää lausekkeella N(Dtip /std)
+
+Lujuusparametrit määritetään komennolla
+
+Plot > Strength Factors > In-plane Parameters
+
+Aiheeseen liittyvää:
+
+Plot > Stress > Tip - In-plane Shear Plot > Stress > Sip - In-plane Normal Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTub Excess
+
+Plot > Strength Factors > NSub Probability
+
+## 5.3.6.3 UB-Plane Parameters
+
+5.3.6.3.1  Ubiquitous parameters
+
+Määrittää lujuusparametrit, joita käytetään lujuuskerrointen tasa-arvokäyräkuvien muodostamiseen ubiikkitason jännityskomponenttien avulla.
+
+Näihin komponentteihin pääsee Strength Factor Components -työkalupalkin kautta seuraavasti:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Työkalupalkin voi muuttaa pystysuuntaiseksi vetämällä sen pääikkunan oikeaa tai vasenta reunaa vasten.
+
+Sen voi palauttaa vaakasuuntaiseksi vetämällä sen pääikkunan ylä- tai alareunaa vasten.
+
+Painikkeen
+
+valinta Contours-työkalupalkissa ottaa käyttöön Strength Factor Components -työkalupalkin.
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+Ubiikkitason leikkaus- ja normaalijännitysten laskemiseksi ruudukkotason jokaisen pisteen jännitystila kierretään uuteen suuntaan, jotta saadaan ubiikkileikkaustason suuntainen suurin leikkausjännitys ja ubiikkileikkaustasoa vastaan kohtisuora jännitys.
+
+![Figure from page 285](/images/page-285-img-10.png)
+
+Kimmoisessa analyysissä suurinta ubiikkitason leikkausjännitystä ja normaalijännitystä voidaan käyttää yhdessä Mohr-Coulombin lujuuskriteerin kanssa arvioitaessa ylikuormituksesta aiheutuvan liukuman määrää siirroksella, rakosarjalla tai kerrostasolla määritetyssä suunnassa. Koska nämä parametrit riippuvat suunnasta, kriteeri kuvaa anisotrooppisen kalliomassan vakautta.
+
+Epälineaarisessa analyysissä jännitykset eivät sitä vastoin voi koskaan ylittää lujuutta, ellei käytetä virumista. Tässä jälkimmäisessä tapauksessa viskoosi viruminen voi sallia murtokriteerin ylittäviä jännitystiloja, mikä osoittaa staattisen tasapainon puuttumista. Siksi epälineaarisessa analyysissä tarkastellaan yleensä suoraan mallin ennustamaa epälineaarisen venymän määrää tai venymänopeutta.
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes
+
+![Figure from page 286](/images/page-286-img-1.png)
+
+Cohesion ja Friction Angle: Mohr-Coulombin kriteeri määrittää lujuuden jännitysten avulla seuraavasti:
+
+#### Mohr-Coulomb
+
+![Figure from page 286](/images/page-286-img-4.png)
+
+Vetokatkaisu, UCS ja koheesio annetaan jännityksen yksiköissä (MPa tai psi). Kitkakulma annetaan asteina.
+
+Standard Deviation määrittää murtokriteeriin liittyvän epävarmuuden tip-suunnassa mitattuna (annetaan jännityksen yksiköissä, MPa tai psi).
+
+Dip of plane – määrittää ubiikkitason kaltevuuden (asteina). Normaalin kaltevuus mukautuu automaattisesti tämän arvon muutoksiin.
+
+Dip Direction – määrittää ubiikkitason kaltevuussuunnan (asteina).
+
+Dip of Normal – määrittää ubiikkitason normaalin kaltevuuden (asteina). Tason kaltevuus mukautuu automaattisesti tämän arvon muutoksiin.
+
+Grid Normal – asettaa ubiikkitason yhdensuuntaiseksi parhaillaan valitun ruudukkotason kanssa. Tällöin kaikki tason suuntaiset tulokset ovat identtisiä ubiikkitason tulosten kanssa.
+
+Acc Dam – piirtää kertyneen vaurion. Katso Kertynyt vaurio
+
+Plot UB DIsks – vaihtaa tasomaisen tasa-arvokäyräkuvan ja UB-tason suuntaa esittävien levyjen näytön välillä.
+
+Scaled Size – skaalaa UB-levyn koon suuruuden mukaan.
+
+UB DIsk Radius – määrittää UB-levyjen säteen.
+
+Apply – piirtää tasa-arvokäyräkuvan uudelleen.
+
+UB#2 & UB#3 – ottaa käyttöön lujuusparametrit ubiikkitasolle #2 ja/tai #3. Kun valinta on tehty,
+
+kaikille lujuusparametreille esitetään kaikkien aktiivisten ubiikkitasojen minimi ( Plot > Strength Factor > Probability N-distribution, Plot > Strength Factors > SF-ub - Stress/Strength ja Plot > Strength Factors > dTub - Excess Stress). Sen selvittämiseksi, millä ubiikkitasolla lujuus on pienin, voit piirtää Plot > Strength Factors > UB# with minimum strength tai napsauttaa hiiren vasemmalla painikkeella lujuusparametrikuvaa.
+
+Aiheeseen liittyvää:
+
+Plot > Strength Factor > Probability N-distribution Plot > Strength Factors > SF-ub - Stress/Strength Plot > Strength Factor > SF-ip - Stress/Strength Plot > Strength Factors > dTub - Excess Stress Plot > Strength Factors > dTip - Excess Stress Plot > Strength Factors > UB# with minimum strength Plot > Strength Factors > Rockmass Strength Parameters
+
+Plot > Strength Factors > In-plane Parameters
+
+### 5.3.6.3.2 Kertynyt vaurio
+
+Piirtää kertyneen vaurion. Tähän komponenttiin pääsee Strength Factor Components -työkalupalkin kautta seuraavasti:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Työkalupalkin voi muuttaa pystysuuntaiseksi vetämällä sen pääikkunan oikeaa tai vasenta reunaa vasten.
+
+Sen voi palauttaa vaakasuuntaiseksi vetämällä sen pääikkunan ylä- tai alareunaa vasten.
+
+Contours-työkalupalkin painikkeen valinta ottaa käyttöön Strength Factor Components -työkalupalkin.
+
+![Figure from page 248](/images/page-248-img-20.png)
+
+Kun Acc ei ole aktiivinen, ylijännitys, murtumistodennäköisyys, lujuuskerroin ja RCF piirretään nykyisille jännitysarvoille.
+
+Kun Acc on aktiivinen, vauriota seurataan vaiheesta 1 nykyiseen vaiheeseen koko mallin kuormitushistorian ajan, joten piirretään ylijännityksen, murtumistodennäköisyyden, lujuuskertoimen tai RCF:n epäedullisin arvo.
+
+Tämä mahdollistaa kimmoisen jännitysanalyysin tulosten käytön samaan tapaan kuin kertynyt venymä plastisuusmallissa.
+
+Vaurion seuranta tehdään erikseen seuraaville 5 tapaukselle:
+
+1. Kalliomassan murtuma (S1-ylijännitys, todennäköisyys, lujuuskerroin) 2. Tason suuntainen leikkausmurtuma (leikkausylijännitys, todennäköisyys, lujuuskerroin) 3. Ubiikkitason leikkausmurtuma (leikkausylijännitys, todennäköisyys, lujuuskerroin)
+
+4. Tason suuntainen seinämän ylijännitys (ylijännitys, RCF)
+
+5. Ubiikkitason seinämän ylijännitys (ylijännitys, RCF)
+
+Huomaa, että sekä ensimmäisen myötäämisen vaihetta (MStep 1st Yield) että suurimman ylijännityksen vaihetta (MStep Max Yield) seurataan, ja ne voidaan näyttää liikeratojen merkintöinä.
+
+- 5.3.6.3.3  Ubiquitous Excess Shear Stress
+
+Piirtää ubiikkitason leikkauksen lujuuden tasa-arvokäyrinä. Näihin komponentteihin pääsee Strength Factor Components -työkalupalkin kautta seuraavasti:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Työkalupalkin voi muuttaa pystysuuntaiseksi vetämällä sen pääikkunan oikeaa tai vasenta reunaa vasten.
+
+Sen voi palauttaa vaakasuuntaiseksi vetämällä sen pääikkunan ylä- tai alareunaa vasten.
+
+Contours-työkalupalkin painikkeen valinta ottaa käyttöön Strength Factor Components -työkalupalkin.
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+Ubiikkitason leikkaus- ja normaalijännitysten laskemiseksi ruudukkotason jokaisen pisteen jännitystila kierretään uuteen suuntaan, jotta saadaan ubiikkileikkaustason suuntainen suurin leikkausjännitys ja ubiikkileikkaustasoa vastaan kohtisuora jännitys.
+
+![Figure from page 289](/images/page-289-img-2.png)
+
+Ubiikkileikkaustason suunta asetetaan komennolla
+
+#### Plot > Strength Factors > Ubiquitous Parameters
+
+Kimmoisessa analyysissä suurinta ubiikkitason leikkausjännitystä ja normaalijännitystä voidaan käyttää yhdessä Mohr-Coulombin lujuuskriteerin kanssa arvioitaessa ylikuormituksesta aiheutuvan liukuman määrää siirroksella, rakosarjalla tai kerrostasolla määritetyssä suunnassa. Koska nämä parametrit riippuvat suunnasta, kriteeri kuvaa anisotrooppisen kalliomassan vakautta.
+
+Epälineaarisessa analyysissä jännitykset eivät sitä vastoin voi koskaan ylittää lujuutta, ellei käytetä virumista. Tässä jälkimmäisessä tapauksessa viskoosi viruminen voi sallia murtokriteerin ylittäviä jännitystiloja, mikä osoittaa staattisen tasapainon puuttumista. Siksi epälineaarisessa analyysissä tarkastellaan yleensä suoraan mallin ennustamaa epälineaarisen venymän määrää tai venymänopeutta.
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes
+
+Tässä oletetaan, että jännityspolku murtumaan etenee tub:n kasvaessa ilman sivutuennan menetystä.
+
+#### Mohr-Coulomb
+
+![Figure from page 286](/images/page-286-img-4.png)
+
+SF-ub Strength/Stress   voidaan määrittää lausekkeella [ Cohesion + sub tan(j) ] / tub SF-ub Stress/Strength   voidaan määrittää lausekkeella tub / [ Cohesion + sub tan(j) ] dTub Excess   voidaan määrittää lausekkeella Dtub = tub - [ Cohesion + sub tan(j) ] NTub Probability   voidaan määrittää lausekkeella N(Dtub /std)
+
+Lujuusparametrit määritetään komennolla
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+Aiheeseen liittyvää:
+
+Plot > Stress > Tub - Ubiquitous-plane Shear Plot > Stress > Sub - Ubiquitous-plane Normal Plot > Stress > S1u - Ubiquitous-plane Maximum Plot > Stress > S3u - Ubiquitous-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTip Excess Plot > Strength Factors > dSip Excess Plot > Strength Factors > NTip Probability
+
+UB#2 & UB#3 – ottaa käyttöön lujuusparametrit ubiikkitasolle #2 ja/tai #3. Kun valinta on tehty, kaikille lujuusparametreille esitetään kaikkien aktiivisten ubiikkitasojen minimi ( Plot > Strength Factor > Probability N-distribution, Plot > Strength Factors > SF-ub - Stress/Strength ja
+
+Plot > Strength Factors > dTub - Excess Stress). Sen selvittämiseksi, millä ubiikkitasolla lujuus on pienin, voit piirtää Plot > Strength Factors > UB# with minimum strength tai napsauttaa hiiren vasemmalla painikkeella lujuusparametrikuvaa.
+
+### 5.3.6.3.4 Ubiquitous Plane Excess Wall Stress
+
+Piirtää ubiikkitason seinämäjännityksen lujuuden tasa-arvokäyrinä.
+
+Näihin komponentteihin pääsee Strength Factor Components -työkalupalkin kautta seuraavasti:
+
+![Figure from page 248](/images/page-248-img-16.png)
+
+Työkalupalkin voi muuttaa pystysuuntaiseksi vetämällä sen pääikkunan oikeaa tai vasenta reunaa vasten.
+
+Sen voi palauttaa vaakasuuntaiseksi vetämällä sen pääikkunan ylä- tai alareunaa vasten.
+
+Contours-työkalupalkin painikkeen valinta ottaa käyttöön Strength Factor Components -työkalupalkin.
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+Ubiikkitason seinämäjännityksen laskemiseksi ruudukkotason jokaisen pisteen jännitystila kierretään uuteen suuntaan, jotta saadaan ubiikkitason suuntainen suurin ja pienin tangentiaalijännitys.
+
+Ubiikkitasoa vastaan kohtisuoran kuvitteellisen pyöreän louhintakohteen suurin seinämäjännitys voidaan sen jälkeen määrittää lausekkeella [ 3 s1u - s3u ].
+
+Huomaa, että sub on suunnattu ubiikkitasoa vastaan kohtisuoraan. Huomaa myös, että sub, s1 ja s3u ovat kohtisuorassa toisiinsa nähden.
+
+![Figure from page 291](/images/page-291-img-13.png)
+
+- kaltevuussuunta mitataan positiiviseksi y-akselista myötäpäivään.
+
+- tason kaltevuus mitataan positiiviseksi vaakatasosta alaspäin (eli kaltevuussuunnassa).
+
+- normaalin vajoama mitataan positiiviseksi vaakatasosta alaspäin (eli negatiiviseksi ylöspäin).
+
+dSub Excess   voidaan määrittää lausekkeella Dsub = [ 3 s1u - s3u ] - UCS
+
+RCFub   voidaan määrittää lausekkeella RCFub = [ 3 s1u - s3u ]/UCS
+
+Ubiikkileikkaustason suunta asetetaan komennolla
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+Aiheeseen liittyvää:
+
+Plot > Stress > Tub - Ubiquitous-plane Shear Plot > Stress > Sub - Ubiquitous-plane Normal Plot > Stress > S1u - Ubiquitous-plane Maximum Plot > Stress > S3u - Ubiquitous-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTip Excess Plot > Strength Factors > dSip Excess Plot > Strength Factors > NTip Probability
+
+### 5.3.6.3.6 NTub Normal Probability
+
+Piirtää ubiikkitason leikkauksen lujuuden tasa-arvokäyrinä. Näihin komponentteihin pääsee Strength Factor Components -työkalupalkin kautta seuraavasti:
+
+![Figure from page 254](/images/page-254-img-3.png)
+
+Työkalupalkin voi muuttaa pystysuuntaiseksi vetämällä sen pääikkunan oikeaa tai vasenta reunaa vasten.
+
+Sen voi palauttaa vaakasuuntaiseksi vetämällä sen pääikkunan ylä- tai alareunaa vasten.
+
+Contours-työkalupalkin painikkeen valinta ottaa käyttöön Strength Factor Components -työkalupalkin.
+
+![Figure from page 285](/images/page-285-img-8.png)
+
+Ubiikkitason leikkaus- ja normaalijännitysten laskemiseksi ruudukkotason jokaisen pisteen jännitystila kierretään uuteen suuntaan, jotta saadaan ubiikkileikkaustason suuntainen suurin leikkausjännitys ja ubiikkileikkaustasoa vastaan kohtisuora jännitys.
+
+![Figure from page 289](/images/page-289-img-2.png)
+
+Ubiikkileikkaustason suunta asetetaan komennolla
+
+#### Plot > Strength Factors > Ubiquitous Parameters
+
+Kimmoisessa analyysissä suurinta ubiikkitason leikkausjännitystä ja normaalijännitystä voidaan käyttää yhdessä Mohr-Coulombin lujuuskriteerin kanssa arvioitaessa ylikuormituksesta aiheutuvan liukuman määrää siirroksella, rakosarjalla tai kerrostasolla määritetyssä suunnassa. Koska nämä parametrit riippuvat suunnasta, kriteeri kuvaa anisotrooppisen kalliomassan vakautta.
+
+Epälineaarisessa analyysissä jännitykset eivät sitä vastoin voi koskaan ylittää lujuutta, ellei käytetä virumista. Tässä jälkimmäisessä tapauksessa viskoosi viruminen voi sallia murtokriteerin ylittäviä jännitystiloja, mikä osoittaa staattisen tasapainon puuttumista. Siksi epälineaarisessa analyysissä tarkastellaan yleensä suoraan mallin ennustamaa epälineaarisen venymän määrää tai venymänopeutta.
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes
+
+Tässä oletetaan, että jännityspolku murtumaan etenee tub:n kasvaessa ilman sivutuennan menetystä.
+
+#### Mohr-Coulomb
+
+![Figure from page 286](/images/page-286-img-4.png)
+
+SF-ub Strength/Stress   voidaan määrittää lausekkeella [ Cohesion + sub tan(j) ] / tub SF-ub Stress/Strength   voidaan määrittää lausekkeella tub / [ Cohesion + sub tan(j) ] dTub Excess   voidaan määrittää lausekkeella Dtub = tub - [ Cohesion + sub tan(j) ] NTub Probability   voidaan määrittää lausekkeella N(Dtub /std)
+
+Lujuusparametrit määritetään komennolla
+
+Plot > Strength Factors > Ubiquitous Parameters
+
+Aiheeseen liittyvää:
+
+Plot > Stress > Tub - Ubiquitous-plane Shear Plot > Stress > Sub - Ubiquitous-plane Normal Plot > Stress > S1u - Ubiquitous-plane Maximum Plot > Stress > S3u - Ubiquitous-plane Minimum Plot > Strength Factors > SF-ub Strength/Stress Plot > Strength Factors > dTip Excess Plot > Strength Factors > dSip Excess Plot > Strength Factors > NTip Probability
+
+UB#2 & UB#3 – ottaa käyttöön lujuusparametrit ubiikkitasolle #2 ja/tai #3. Kun valinta on tehty, kaikille lujuusparametreille esitetään kaikkien aktiivisten ubiikkitasojen minimi ( Plot > Strength Factor > Probability N-distribution, Plot > Strength Factors > SF-ub - Stress/Strength ja
+
+Plot > Strength Factors > dTub - Excess Stress). Sen selvittämiseksi, millä ubiikkitasolla lujuus on pienin, voit piirtää Plot > Strength Factors > UB# with minimum strength tai napsauttaa hiiren vasemmalla painikkeella lujuusparametrikuvaa.
