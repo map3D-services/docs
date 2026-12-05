@@ -1,0 +1,49 @@
+---
+title: "Analise > Options > Linear & Quad"
+---
+
+Gebruik randelemente van hoër orde – tydens die Map3D BEM-analise.
+
+Die randelementmetode (BEM) gebruik 'n numeriese benadering van hoe die intensiteit van die oppervlakkomponente van spanning of verplasingsdiskontinuïteit oor die grense versprei is. Die eenvoudigste aanname is dat hierdie oppervlakkomponente eenvormig oor elke randelement versprei is. Ervaring met Map3D het getoon dat akkurate resultate met hierdie benadering verkry word vir alle probleme behalwe 'n beperkte klas probleme waar aansienlike buigingseffekte ter sprake is. Selfs vir laasgenoemde tipe probleem word akkurate resultate steeds op alle plekke verkry, behalwe naby die grensoppervlakke.
+
+Om akkurate resultate naby die grense te verkry van probleme waar aansienlike buigingseffekte ter sprake is, is dit nodig om randelemente van hoër orde te implementeer. Buigingseffekte word gewoonlik belangrik vir probleme met groot spanwydtes wat onreëlmatig gevorm is. Dit is veral belangrik naby knikke in die grens wat kan ontstaan weens snypunte tussen verskillende kenmerke.
+
+Wanneer nóg **linear** nóg **quad** gemerk is nie, word die intensiteit van die oppervlakkomponente van spanning of verplasingsdiskontinuïteit as **konstante** waardes versprei.
+
+Wanneer die **linear**-opsie gemerk is, word die intensiteit van die oppervlakkomponente van spanning of verplasingsdiskontinuïteit oor die randelemente versprei met behulp van 'n lineêre polinoomverspreiding. Vir driehoeke word die volgende verspreiding gebruik
+
+_a + b x + c y_
+
+Vir vierhoeke word die volgende verspreiding gebruik
+
+_a + b x + c y + d xy_
+
+Wanneer die **quad**-opsie gemerk is, word die intensiteit van die oppervlakkomponente van spanning of verplasingsdiskontinuïteit oor die randelemente versprei met behulp van 'n kwadratiese polinoomverspreiding. Vir driehoeke word die volgende verspreiding gebruik
+
+_a + b x + c y + d x_ ² _+ e xy + f y_ ²
+
+Vir vierhoeke word die volgende verspreiding gebruik
+
+_a + b x + c y + d x_ ² _+ e xy + f y_ ² _+ g x_ ²y _+ h x_ ² _y_ ² _+ i y_ ²x
+
+Aantekeninge:
+
+Hierdie funksie moet gemerk wees voordat die Map3D BEM-analise uitgevoer word
+
+#### Analysis > BEM Analysis
+
+Hierdie opsie sal die probleemgrootte en dus die analisetyd verhoog, aangesien elemente van hoër orde meer interpolasienodes op die begrensende oppervlakke vereis.
+
+As die gebruiker onseker is oor die sensitiwiteit van sy model vir hierdie benadering, word voorgestel dat 'n deelversameling van die werklike model met en sonder lineêre elemente uitgevoer word vir vergelyking.
+
+In die onderstaande voorbeeld word 'n uitgrawing met 'n keep geïllustreer. Die vertikale spanning word gekontoer vir die drie gevalle van nóg **linear** nóg **quad**, dan **linear**, dan **quad**. Let op die abnormale spanningskonsentrasie by die punt van die keep met die konstante verspreiding. Hierdie effek word uitgeskakel deur óf die **linear**-verspreiding te gebruik, en verder verminder deur die **quad**-verspreiding te gebruik.
+
+![Figure from page 499](/images/page-499-img-7.png)
+
+#### linear-verspreiding
+
+![Figure from page 499](/images/page-499-img-7.png)
+
+**quad**-verspreiding
+
+![Figure from page 499](/images/page-499-img-7.png)

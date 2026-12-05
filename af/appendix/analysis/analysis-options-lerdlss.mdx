@@ -1,0 +1,109 @@
+---
+title: "Analise > Options > LERD/LSS"
+---
+
+Bereken energievrystellingstempo en laaistelselstyfheid – tydens Map3D BEM-analise.
+
+Hierdie roetine stel die gebruiker in staat om energievrystellingstempo ( _ERR_ ) by enige verlangde ligging te bereken en bied 'n wye reeks buigsaamheid om te beheer hoe die berekening uitgevoer word. 'n Alternatiewe
+
+metode is beskikbaar waar _ERR_ slegs voor 'n uitgrawingsvlak bereken word Plot > Surface Components > ERR
+
+Wanneer u LERD/LSS kies, sal u gevra word vir 'n lêernaam waarheen die resultate van die LERD/LSS-berekeninge geskryf moet word. Die verstekuitbreiding vir hierdie lêer is ".ERR".
+
+Resultate sal in die volgende formaat na hierdie lêer geskryf word:
+
+Indien die toetsblok as 'n 3D-blok gebou is (met FF-elemente)
+
+**Block# Volume Area   Wk  Wf  Ev  LSS   x y z** s **1  t1  p1** s **2  t2  p2** s **3  t3  p3**
+
+waar s **i  ti  pi** 'n hoofspanningskomponent, sy rigting en duik voorstel.
+
+Indien die toetsblok as 'n vlakkenmerk gebou is (met DD-elemente)
+
+**Block# Volume Area   Wk  Wf  Ev  LSS   x y z** t **s  ts  ps** s **n  tn  pn**
+
+waar t **s  ts  ps** die maksimum skuifspanning in die vlak, sy rigting en duik voorstel, en s **n  tn  pn** die normaalspanning, sy rigting en duik voorstel.
+
+In albei gevalle is **x y z** die koördinate van die middelpunt van die toetsblok waar die spannings bereken word.
+
+**Wk  Wf** en **LSS** word hieronder gedefinieer.
+
+**Ev** is die volumeverandering wat tydens die LERD/ERR-berekening plaasvind.
+
+Daarbenewens sal die totale energievrystelling wat met nuwe uitgrawings tydens die huidige mynboustap geassosieer word, ook bereken word. Let daarop dat geen toetsblokke gespesifiseer hoef te word vir hierdie berekening om plaas te vind nie. Resultate sal soos volg gerapporteer word:
+
+#### Stp# Volume Area Wk Wf Ev LSS
+
+'n Nuttige aanwyser van die aard van die verwagte reaksie tydens swigting is die laaistelselstyfheid ( _LSS_ ) en plaaslike energievrystellingsdigtheid ( _LERD_ ). By verskillende liggings in 'n model kan 'n mens
+
+verwag dat hierdie aanwysers weens geometriese effekte sal verander. By liggings waar die _LSS_ styfer is as die na-piek-reaksie van die swigtende gesteente, kan 'n mens beheerde swigting verwag wat in volgorde met die voortskrydende mynbou vorder. By liggings waar die _LSS_ egter sagter is as die na-piek-reaksie van die swigtende gesteente, kan 'n mens onbeheerde swigtings verwag. Daar kan verwag word dat die hoeveelheid oortollige energie wat beskikbaar is, met die grootte van die gebeurtenis sal korreleer.
+
+Om die _LSS_ of _LERD_ in 'n numeriese model te bepaal, is dit nodig om die model te buig en die laaistelselreaksie waar te neem. Dit word gedoen deur die materiaalkode vir die LERD/LSS-berekening te spesifiseer met
+
+#### CAD > Edit > Entity Properties > Matl Code LERD/LSS
+
+Hierdie spesiale materiaalkode word gebruik om die materiaaleienskappe of randvoorwaardes in die toetsarea tydelik te verander sodat die model op een of ander manier vervorm.
+
+Aangesien daar verwag word dat die _LSS_ van een ligging na 'n ander sal verander, is dit nodig om dit by alle liggings van belang te doen. Deur die laaistelselreaksie tydens hierdie vervorming noukeurig te monitor, kan die _LSS_ en die verskillende hoeveelhede energie wat oorgedra word, bereken word.
+
+Beskou die eenvoudige voorbeeld van 'n verskuiwingsvlak wat deur 'n mynsone gaan, en vra die vraag: "Hoe sou hierdie verskuiwing reageer as dit sou swig?". 'n Mens kan eenvoudig 'n laer wrywingshoek instel en waarneem hoe die rotsmassa vervorm. Kom ons noem "Stage I" die model met die verskuiwing by sy normale wrywingshoek, en "Stage II" dieselfde model maar met die verskuiwing by 'n verminderde wrywingshoek. By 'n sekere ligging op die verskuiwingsvlak kan ons die volgende tipe reaksie verwag.
+
+![Figure from page 495](/images/page-495-img-8.png)
+
+Die _LSS_ is eenvoudig die helling van die las-vervormingsreaksiekurwe. Die maksimum hoeveelheid energie wat as kinetiese energie vrygestel kan word, is die oppervlakte van die boonste driehoek wat as Wk benoem is (daar kan verwag word dat dit met die waargenome gebeurtenisgrootte sal korreleer). Die minimum hoeveelheid energie wat in die wrywingsvervorming van die verskuiwing gedissipeer kan word, is die oppervlakte van die onderste reghoek wat as Wf benoem is (daar kan verwag word dat dit met die hoeveelheid skade wat by die gebeurtenisbron waargeneem is, sal korreleer). Hierdie berekening moet by alle liggings op die verskuiwingsvlak uitgevoer word om die totale energie te kry wat as gevolg van die vermindering in wrywingshoek oorgedra word. Let daarop dat, afhangend van hoe die materiaaleienskappe opgestel is, daar normale vervormings (dilatasie wat saam met die skuifreaksie voorkom) kan wees wat in die energieberekeninge ingesluit moet word.
+
+Dieselfde berekeninge kan vir 'n pilaar tussen twee strekkings gedoen word. Kom ons noem in hierdie geval "Stage I" die model met die pilaar ongeskonde. Om die model te buig, kan ons 'n ander materiaal in die pilaar vervang en dit "Stage II" noem. Al die bogenoemde berekeninge en interpretasies vir Wk en Wf kan dan weer gemaak word. Let daarop dat, soos hierbo, daar bydraes van beide normaal- en skuifkomponente in die energieberekeninge ingesluit sal wees.
+
+Aangesien Map3D die spannings bereken wat op randelemente inwerk, kan die totale energie-oordrag bereken word as die integraal van die spannings deur hul vervormings oor alle elemente. In die geval van die bogenoemde pilaarvoorbeeld, as ons die pilaar werklik uitgrawe om "Stage II" te verkry en dan Wk deur die volume van die pilaar deel, verkry ons die plaaslike energievrystellingsdigtheid ( _LERD_ ). Daar is gevind dat dit baie goed met gewelddadige swigtingsepisodes korreleer. (Let daarop dat, in die geval van tabulêre mynbou, as u Wk deur die oppervlakte (in die vlak van mynbou) deel, u die klassieke energievrystellingstempo, _ERR_ , verkry).
+
+Om hierdie konsep te versterk, kom ons beskou 'n werklike voorbeeld. Beskou veelvuldige pilaarbarstings wat oor etlike jare van mynbou plaasgevind het. Vir elke swigting is 'n numeriese model gedraai om die spanningstoestand ten tyde van en by die plek van die swigting te bepaal. As ons al hierdie spanningsvoorspellings op 'n stel s **1** teenoor s **3** asse plot, verkry ons die volgende:
+
+![Figure from page 496](/images/page-496-img-3.png)
+
+Hierdie figuur toon dat daar 'n sterk korrelasie is tussen die spanningstoestand ten tyde van elke barsting en 'n lineêre sterktekriterium. Die korrelasiekoëffisiënt van hierdie data is 0.90. Anders gestel, die gemiddelde fout in die voorspelling van s **1** is ongeveer 17 MPa. Dit gee 'n variasiekoëffisiënt van slegs 9%.
+
+![Figure from page 496](/images/page-496-img-5.png)
+
+Die _LERD_ ten tyde van die barsting by elke ligging toon ook 'n sterk korrelasie tussen die spanningstoestand ten tyde van elke barsting en 'n lineêre kriterium. Die korrelasiekoëffisiënt van hierdie data is 0.88.
+
+Anders gestel, die gemiddelde fout in die voorspelling van _LERD_ is ongeveer 0.045 MPa/mª. Dit gee 'n variasiekoëffisiënt van slegs 14%.
+
+Terwyl die Wk- en Wf-komponente op hierdie manier maklik bereken word, is die definisie van _LSS_ nie so eenvoudig nie. 'n Verteenwoordigende _LSS_ kan egter soos volg bepaal word:
+
+Identifiseer 'n verteenwoordigende area waarvoor die _LSS_ bepaal moet word. Dit word gedoen deur 'n toetsblok te bou wat die verwagte swigtingsone behoort te omvat.
+
+U bou die toetsblok soos enige ander kenmerk, maar identifiseer hierdie blok as 'n "toetsblok" deur die verlangde materiaalkode vir die LERD/LSS-berekening te spesifiseer met
+
+#### CAD > Edit > Entity Properties > Matl Code LERD/LSS
+
+Die materiaalkode vir die mynboustappe moet gestel word volgens hoe u wil hê hierdie sone tydens die mynboureeks hanteer moet word. Hierdie blokke kan as alternatiewe materiaalsones gebruik word en indien verlang uitgegrawe word.
+
+Aanvaar dat hierdie toetsblok gevul is met 'n denkbeeldige materiaal waarvan die na-piek-styfheid presies met die laaistelselreaksie ooreenstem, en dat die gedrag van die toetsblok beskryf kan word deur
+
+s **1 =** **_LSS_** e **1** s **2 =** **_LSS_** e **2** s **3 =** **_LSS_** e **3**
+
+Die energiedigtheid kan bereken word as
+
+**½ (** s **1** e **1 +** s **2** e **2 +** s **3** e **3 )**
+
+Die gemiddelde energiedigtheid kan geskat word as
+
+**( Wk + Wf ) /** **_Volume_**
+
+Gevolglik kan die laaistelselstyfheid bepaal word uit
+
+**_LSS_ = ½ (** s **1² +** s **2² +** s **3² )** **_Volume_ / ( Wk + Wf )**
+
+As ons hierdie berekening vir die data wat hierbo aangebied is, doen, verkry ons die volgende grafiek.
+
+![Figure from page 497](/images/page-497-img-17.png)
+
+Die _LSS_ ten tyde van die barsting by elke ligging toon 'n sterk spanningsonafhanklike waarde. Die gemiddelde fout in die voorspelling van _LSS_ is ongeveer 4730 MPa. Dit gee 'n variasiekoëffisiënt van slegs 7%.
+
+Hierdie _LSS_-berekening is slegs verteenwoordigend mits die spannings eweredig deur die toetsblok versprei is. In gevalle waar dit nie die geval is nie, word swak korrelasie met _LSS_ gevind.
+
+#### Opmerkings
+
+Hierdie funksie moet gemerk wees voordat die diskretiseringsanalise uitgevoer word
+
+Analysis > Discretization

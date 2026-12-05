@@ -1,0 +1,207 @@
+---
+title: "User defined plot"
+---
+
+Kontoer 'n gebruikergedefinieerde spanningskomponent.
+
+![Figure from page 242](/images/page-242-img-18.png)
+
+#### Spannings:
+
+- S1 S2 S3 hoofspanningskomponente s1 s2 s3
+
+- Sxx Syy Szz Sxy Syz Sxz Cartesiese spanningskomponente sxx syy szz txy tyz tzx
+
+- Tmax maksimum skuifspanning ½(s1 - s3)
+
+- Toct oktaëdriese skuifspanning toct = ¹/3 [(s1 - s2)² + (s2 - s3)² +(s3 - s1)²]<sup>½</sup>
+
+- Smean gemiddelde spanning smean = ¹/3 (s1 + s2 + s3)
+
+- Ti Si maksimum skuif- en normaalspanning in die roostervlak tip sip
+
+- S1i S3i maksimum en minimum spanning tangensiaal tot die roostervlak s1i s3i
+
+- Tu Su maksimum skuif- en normaalspanning in die alomteenwoordige vlak tub sub. Die oriëntasie van die alomteenwoordige skuifvlak word gestel met
+
+- S1u S3u maksimum en minimum spanning tangensiaal tot die alomteenwoordige vlak s1u s3u \]
+
+- Effective/Total effektiewe spanning of totale spanningskomponente. Hierdie opsies word slegs in Map3D Thermal-Fluid Flow gebruik, aangesien hierdie kode die berekening van bestendige-toestand-poriedrukverspreidings moontlik maak.
+
+- Induced/Absolute geïnduseerde spanning of absolute spanningskomponente (d.w.s. die spanning sonder die voor-mynbou-spanningsbydrae).
+
+#### Rekke:
+
+- e1 e2 e3 groot hoofrek e1 e2 e3
+
+- exx eyy ezz exy eyz exz Cartesiese rekkomponente exx eyy ezz exy eyz ezx
+
+- emax maksimum skuifrek ½(e1 - e3)
+
+- eoct oktaëdriese skuifrek eoct = ¹/3 [(e1 - e2)² + (e2 - e3)² +(e3 - e1)²]<sup>½</sup>
+
+- evol volumetriese rek evol = (e1 + e2 + e3)
+
+- esi eni maksimum skuif- en normaalrek in die roostervlak esi eni
+
+- e1i e3i maksimum en minimum rek tangensiaal tot die roostervlak e1i e3i
+
+- esu enu maksimum skuif- en normaalrek in die alomteenwoordige vlak esu enu
+
+- e1u e3u maksimum en minimum rek tangensiaal tot die alomteenwoordige vlak e1u e3u
+
+- Elastic/Plastic/Total elastiese, plastiese of totale rekkomponente. Hierdie opsies word slegs in Map3D Non-Linear gebruik, aangesien hierdie kode die berekening van nie-lineêre rekke moontlik maak.
+
+- Induced/Absolute geïnduseerde rek of absolute rekkomponente (d.w.s. die spanning sonder die voor-mynbou-spanningsbydrae).
+
+#### Verplasings:
+
+- ut totale verplasing, sy rigting en duik dt
+
+- · ux uy uz Cartesiese verplasingskomponente dx dy dz
+
+- uni verplasing normaal tot die roostervlak dni
+
+- umi maksimum verplasing tangensiaal tot die roostervlak dmi
+
+- unu verplasing normaal tot die alomteenwoordige vlak dnu
+
+- umu maksimum verplasing tangensiaal tot die alomteenwoordige vlak dmu
+
+#### Termiese/vloeistofvloei:
+
+- t temperatuur/drukhoogte
+
+- qt totale vloei, sy rigting en duik.
+
+- qx qy qz Cartesiese vloeikomponente.
+
+- qni verplasing normaal tot die roostervlak.
+
+- qmi maksimum verplasing tangensiaal tot die roostervlak.
+
+- qnu verplasing normaal tot die alomteenwoordige vlak.
+
+- qmu maksimum verplasing tangensiaal tot die alomteenwoordige vlak.
+
+#### Funksies:
+
+- sin() cos() tan()   sinus-, kosinus- en tangens-trigonometriese funksies.
+
+- asin() acos() atan()   Inverse trigonometriese funksies.
+
+- sqrt()   vierkantswortelfunksie.
+
+- log()   natuurlike logaritmiese funksie.
+
+- log10()   basis-10-logaritmiese funksie.
+
+- exp()   eksponensiële funksie (antilogaritme).
+
+- abs()   absolute waarde.
+
+- n() an()   normale en omgekeerde normale waarskynlikheidsverdeling. Die argument wat met die normaalverdeling gebruik word, is (Ds1/ _s_ ), wat die oortollige groot hoofspanning gedeel deur die standaardafwyking voorstel (sien ).
+
+- t(,) at(,)   t- en omgekeerde t-waarskynlikheidsverdeling. Die argument wat met die t-verdeling gebruik word, is (Ds1/ ( _sg),n_ -2) waar Ds1 die oortollige groot hoofspanning voorstel, _s_ die standaardafwyking voorstel, _n_ die aantal datapunte voorstel, en _g_ die faktor  [1 + 1/ _n_ + (s3 - sm) ²/s3²/( _n_ -1)]<sup>½</sup> voorstel, waar sm die gemiddelde waarde van s3 voorstel, en s3 die standaardafwyking van s3 voorstel.
+
+- sgn()   tekenfunksie wat +1 gee vir positiewe waardes, -1 vir negatiewe waardes en 0 vir waardes met 'n grootte van minder as 10<sup>-12</sup> .
+
+#### Sterkte:
+
+- ds1 oortollige groot hoofspanning Ds1 = s1 - ( _UCS_ + _q_ s3 )
+
+- dtmax oortollige maksimum skuifspanning Dtmax = ½(s1 - s3) - [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1) = [s1 - ( _UCS_ + _q_ s3) ]/( _q_ +1)
+
+- dtoct oortollige oktaëdriese skuifspanning Dtoct = toct - [ _UCS_ + ( _q_ –1) smean ] Ö(2) /( _q_ +2)
+
+- NS1 waarskynlikheid met die normaalverdeling N(Ds1 /std)
+
+- SFA Sterkte/spanning kan vir Mohr-Coulomb bepaal word as ( _UCS_ + _q_ s3 )/ s1
+
+- of vir Hoek-Brown as [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / s1
+
+- SFB Sterkte/spanning kan vir Mohr-Coulomb bepaal word as ( _UCS_ + _q_ s3 - s3 )/(s1 - s3) of vir Hoek-Brown as [ s3 + Ö( _m_ scs3 + _s_ sc²) ] / (s1 - s3)
+
+- SFC Sterkte/spanning kan vir Mohr-Coulomb bepaal word as [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/[ ½(s1 - s3)( _q_ +1) ]
+
+of vir Hoek-Brown as &#123;Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/(s1 - s3)
+
+- dTip oortollige in-vlak-skuifspanning Dtip = tip - [ Cohesion + sip tan(j) ]
+
+- NTip waarskynlikheid met die normaalverdeling N(Dtip /std)
+
+- SFip Sterkte/spanning kan bepaal word as [ Cohesion + sip tan(j) ] / tip
+
+- dSip oortollige in-vlak-wandspanning Dsip = [ 3 s1i - s3i ] - UCS
+
+- RCFip rotstoestandfaktor vir die in-vlak-wandspanning RCFip = [ 3 s1i - s3i ]/UCS
+
+- dTub oortollige alomteenwoordige-vlak-skuifspanning Dtub
+
+- NTub waarskynlikheid met die normaalverdeling N(Dtub /std)
+
+- SFub Sterkte/spanning kan bepaal word as [ Cohesion + sub tan(j) ] / tub
+
+- dSub oortollige ub-vlak-wandspanning Dsub = [ 3 s1ub - s3ub ] - UCS
+
+- RCFub rotstoestandfaktor vir die ub-vlak-wandspanning RCFip = [ 3 s1ub - s3ub ]/UCS
+
+- UB# Teken die UB-stelnommer (1, 2 of 3) wat die grootste waarde van Dtub het
+
+- _UCS phi q_ Mohr-Coulomb-sterkteparameters wat met Plot > Strength Factors > Rockmass Strength Parameters gedefinieer word. Let daarop dat hierdie parameters slegs gedefinieer is indien die Mohr-Coulomb- of Druker-Prager-sterktekriterium gespesifiseer is
+
+- _RMa_ Rotsmassasterkte gedefinieer vir Mohr-Coulomb as ( _UCS_ + _q_ s3 )
+
+of vir Hoek-Brown as [ s3 + Ö( _m_ scs3 + _s_ sc²) ]
+
+- _RMb_ Rotsmassasterkte gedefinieer vir Mohr-Coulomb as ( _UCS_ + _q_ s3 - s3 )
+
+- of vir Hoek-Brown as [ Ö( _m_ scs3 + _s_ sc²) ]
+
+- _RMc_ Rotsmassasterkte gedefinieer  vir Mohr-Coulomb as  [ _UCS_ + ½(s1+s3) ( _q_ -1) ]/( _q_ +1) of vir Hoek-Brown as &#123;Ö[<sup>1</sup> /16 _m_ ²sc² + ½(s1 + s3) _m_ sc + _s_ sc²] - ¼ _m_ sc&#125;/2
+
+- _IP_ In-vlak-sterkte gedefinieer met Mohr-Coulomb as [ Cohesion + sip tan(j) ]
+
+- _UB_ Alomteenwoordige sterkte gedefinieer met Mohr-Coulomb as [ Cohesion + sub tan(j) ]
+
+- _sc_ Hoek-Brown-sterkteparameter gedefinieer met Plot > Strength Factors > Rockmass Strength Parameters. Let daarop dat hierdie parameter slegs gedefinieer is indien die Hoek-Brown-sterktekriterium gespesifiseer is
+
+#### Ligging:
+
+- x y z   koördinaat van roosterpunt.
+
+#### Diverse:
+
+- Dgrid afstand tot die naaste oppervlak vanaf elke roosterpunt.
+
+- Dol afstand tot die naaste rooster _Dgrid_ gedeel deur die roosterspasiëring _Lgrid_ .
+
+- f1 f2... gebruikergedefinieerde materiaalparameters. Hierdie kan gedefinieer word met Plot > Properties > Material Properties > User defined Parameters.
+
+#### Operatore:
+
+- + - * / ^   optel-, aftrek-, vermenigvuldiging-, delings- en magsverheffingsoperatore. Let daarop dat eksponensiële eerste bereken word, gevolg deur vermenigvuldiging en deling en laastens optelling en aftrekking.
+
+- () [] &#123;&#125;   hakiestipes. Pare hakies moet ooreenstem.
+
+- >   maksimum waarde. Byvoorbeeld, as die grafiekvergelyking as s1 > 10 gespesifiseer word, sal die groter van s1 of 10 geteken word.
+
+- &lt;   minimum waarde. Byvoorbeeld, as die grafiekvergelyking as s1 &lt; 10 gespesifiseer word, sal die kleiner van s1 of 10 geteken word.
+
+- " "   kommentaar.
+
+#### Ander:
+
+- phi:   atan(Ti/Si) teken die wrywingshoek wat nodig is om glip te weerstaan op 'n verskuiwing, 'n naatstel of 'n laagvlak wat dieselfde as die roostervlak georiënteer is.
+
+- Mohr-Coulomb:   60 + S3*tan(45+30/2)^2   teken die sterkte vir 'n Mohr-Coulomb-kriterium met 'n UCS van 60 en wrywingshoek van 30°. Die vergelyking _UCS_ + S3* _q_ of alternatiewelik _UCS_ +S3*tan(45+ _phi_ /2)^2 kan ook hier gebruik word indien die sterkteparameters voorheen
+
+- gedefinieer is met Plot > Strength Factors > Rockmass Strength Parameters.
+
+- Hoek:     S3 + sqrt( 0.1*60*S3 + 0.005*60^2 )   teken die sterkte vir 'n Hoek-Brown-kriterium met 'n sc van 60 en m van 0.1 en s van 0.005.
+
+- Range – stel die kontoerreeks.
+
+- Plot – genereer die kontoerplot weer.
+
+Die aftreklys laat toe dat tot 20 verskillende vergelykings gestoor word. Hulle word tussen Map3D-sessies in die map3d.ini-lêer gestoor.

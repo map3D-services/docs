@@ -1,0 +1,107 @@
+---
+title: "Lêer > DXF Model File Format"
+---
+
+Die DXF-formaat is 'n AutoCAD-tekeninguitruillêer met die lêeruitbreiding ".DXF".
+
+Hierdie formaat is nuttig om modeldata met ander CAD-sagteware uit te ruil.
+
+#### Driedimensionele blokstipe AutoCAD-entiteite
+
+Die mees betroubare metode om Map3D-versoenbare data te genereer, is om driedimensionele AutoCAD-entiteite te gebruik. Hierdie tipe entiteit genereer blokke wat identies gestruktureer is as Map3D 3D FF-blokke en dus direk na Map3D deurgegee kan word. Sluiting van alle oppervlakke word gewaarborg wanneer hierdie opdrag gebruik word, aangesien elke driedimensionele entiteit 'n geslote blok definieer. Daar is baie maniere om sulke voorwerpe binne AutoCAD te genereer, soos hieronder beskryf.
+
+#### 3DMESH
+
+![Figure from page 527](/images/page-527-img-13.png)
+
+Die aanbevole metode om driedimensionele AutoCAD-entiteite te definieer, is om die 3DMESH-opdrag te gebruik, met AutoCAD THICKNESS en WIDTH gelyk aan nul. Hierdie 3DMESH's kan met enige verlangde waardes van M en N gespesifiseer word. As N gelyk aan 3 of 4 gestel word, sal hierdie entiteite as blokke in Map3D inkom. Hierdie benadering is die algemeenste, maar ook die mees komplekse om te spesifiseer, aangesien die uitleg van beide die vloer en die dak van die strekking oor sy lengte gedefinieer moet word.
+
+#### PLINE, POLYLINE or ELLIPSE with WIDTH and THICKNESS
+
+![Figure from page 528](/images/page-528-img-1.png)
+
+Die eenvoudigste tegniek om 'n strekking of afbouplek met 'n reëlmatige reghoekige dwarssnit en eenvormige hoogte te genereer, is om die AutoCAD PLINE-opdrag te gebruik. Daar word eenvoudig 'n AutoCAD UCS (gebruikerskoördinaatstelsel) vir die strekking gedefinieer, waarna die vloerhoogte-middellyn van die strekking met die AutoCAD PLINE-opdrag gedefinieer word. Die breedte van die strekking word dan met die AutoCAD PEDIT-opdrag gespesifiseer. Óf 'n konstante breedte óf 'n veranderende breedte by elke hoekpunt kan gespesifiseer word. Die AutoCAD COLOUR (Map3D-bloknommer) en AutoCAD THICKNESS (strekkinghoogte) van die strekking word met die AutoCAD CHANGE PROPERTIES-opdrag gespesifiseer. Die AutoCAD POLYLINE- en ELLIPSE-opdragte kan ook gebruik word om strekkings met gespesifiseerde AutoCAD WIDTH en THICKNESS te skep.
+
+#### PLINE, POLYLINE or SOLID with THICKNESS Only
+
+![Figure from page 528](/images/page-528-img-4.png)
+
+'n Ander eenvoudige metode om strekkings of afbouplekke met 'n reghoekige dwarssnit te definieer, is om óf die AutoCAD PLINE-, POLYLINE- óf SOLID-opdrag te gebruik met 'n gespesifiseerde AutoCAD THICKNESS (strekkinghoogte) en AutoCAD WIDTH gelyk aan nul (sien Figuur 32). Hoewel hierdie benadering algemener as PLINE is, is dit ook meer kompleks om te spesifiseer, aangesien die grondplan van die strekking oor sy lengte gedefinieer moet word. As óf die AutoCAD PLINE- óf POLYLINE-opdrag gebruik word, moet 'n geslote lus met óf 3 óf 4 lynsegmente gevorm word.
+
+#### Other Three-dimensional AutoCAD Entities
+
+AutoCAD bied roetines om verskeie driedimensionele voorwerpe te genereer, insluitend sfere, torusse, bokse, keëls, ens. Dit kan almal gebruik word indien verlang. Die gebruiker is verantwoordelik vir die sluiting van die oop punte van vorms soos halfsfere en keëls.
+
+#### Two-Dimensional Plate Type AutoCAD Entities
+
+Map3D-versoenbare data kan ook in terme van tweedimensionele AutoCAD-entiteite gespesifiseer word. Hierdie tegniek is nie so betroubaar soos die metodes hierbo beskryf nie, omdat sluiting van alle oppervlakke nie meer gewaarborg is nie. Die gebruiker moet uitgrawings definieer met 'n reeks oppervlakplate (almal aan dieselfde AutoCAD-kleurnommer toegewys), wat langs hul rande moet aansluit en die uitgrawing heeltemal met 'n deurlopende oppervlakvel moet omsluit. Hierdie oppervlakke is identies gestruktureer as Map3D-oppervlakplate. Sluiting van alle oppervlakke word nie met hierdie metode gewaarborg nie, aangesien die gebruiker 'n oppervlaklap kan weglaat en sodoende 'n gat in die uitgrawingsoppervlak vorm. Die gebruiker moet sorg dra om alle plate só te plaas dat alle oppervlakke perfek sluit.
+
+#### LINE, PLINE, 3DPOLY, POLYLINE and ELLIPSE - THICKNESS Only
+
+![Figure from page 529](/images/page-529-img-3.png)
+
+Hierdie entiteite kan gebruik word om tweedimensionele plate te definieer. Daar word eenvoudig 'n AutoCAD UCS (gebruikerskoördinaatstelsel) vir die plaat gedefinieer, waarna die rand van die plaat met enige van die AutoCAD LINE-, PLINE-, 3DPOLY-, POLYLINE- of ELLIPSE-opdragte gedefinieer word. Die AutoCAD COLOUR (Map3D-bloknommer) en AutoCAD THICKNESS (plaatbreedte) word met die AutoCAD CHANGE PROPERTIES-opdrag gespesifiseer. Die AutoCAD WIDTH moet gelyk aan nul gestel word.
+
+#### LINE, PLINE, 3DPOLY, POLYLINE and ELLIPSE with WIDTH Only
+
+![Figure from page 529](/images/page-529-img-6.png)
+
+Met hierdie entiteite word die middellyn van die plaat met enige van die AutoCAD LINE-, PLINE-, 3DPOLY-, POLYLINE- of ELLIPSE-opdragte gedefinieer. Die breedte word dan met die AutoCAD PEDIT-opdrag gespesifiseer. Óf 'n konstante breedte óf 'n veranderende breedte by elke hoekpunt kan gespesifiseer word. Die AutoCAD THICKNESS moet gelyk aan nul gestel word.
+
+#### 3DFACE, POLYLINE or LWPOLYLINE
+
+![Figure from page 529](/images/page-529-img-9.png)
+
+Tweedimensionele oppervlakke kan ook met die AutoCAD 3DFACE-opdrag gegenereer word. Hierdie metode is algemener, maar aangesien alle hoeke van die AutoCAD 3DFACE gespesifiseer moet word, is dit ook meer kompleks.
+
+#### 3DMESH
+
+![Figure from page 530](/images/page-530-img-4.png)
+
+Komplekse tweedimensionele oppervlakke kan gegenereer word deur tipes 3DMESH's te gebruik met N groter as 4 (bv. Rulesurf, Tabsurf, Revsurf, ens.). Vir hierdie vorms skep die DXF-omskakelingsroetine 'n reeks 3DFACE's om die uitgrawingsoppervlak te beskryf. Hierdie oppervlakke is identies gestruktureer as Map3D-oppervlakplate. Oppervlaksluiting is in hierdie gevalle redelik maklik om te verseker weens die reëlmatige aard van die konstruksie.
+
+#### Unsupported AutoCAD Entities
+
+Daar is 'n aantal ongesteunde AutoCAD-entiteite, dit wil sê Map3D is nie ontwerp om hierdie entiteite te herskep soos hulle binne AutoCAD voorkom nie. Hierdie entiteite sluit die CIRCLE-, ARC- en DOUGHNUT-entiteite in. Hierdie entiteite kan in toekomstige Map3D-opdaterings gesteun word. Let daarop dat die meeste vorms op alternatiewe wyse met die AutoCAD ELLIPSE-opdrag of die 3DMESH-opdrag gegenereer kan word.
+
+#### AutoCAD DXF EXTENDED ENTITY DATA
+
+DXF EXTENDED ENTITY DATA (EED) is deel van die DXF-spesifikasie. EED laat u toe om elke DXF ENTITY met pasgemaakte dataeienskappe te merk. Hieronder is 'n lys van die EED's wat deur Map3D gesteun word.
+
+Die meeste CAD-stelsels sal u toelaat om hierdie EED's by u DXF te voeg. Deswik noem dit byvoorbeeld "attributes", gevolglik kan u nou binne Deswik Map3D-geometrieë skep, insluitend spesifikasie van Map3D-blokname, -kleure en mynboureeks:
+
+- Voer elke blok uit met DXF-POLYLINE/POLYFACEMESH - dit is die Deswik-verstek.
+
+- Dit word aanbeveel dat u nie DXF-3DFACE gebruik nie.
+
+- In Deswik word eienskappe na DXF uitgevoer as AutoCAD Extended Entity Data.
+
+- Die eienskapname (eienskapname is nie hoofletter-sensitief nie) word soos volg gedefinieer: `o` MAP3D_BLOCKNAME - naam van die blok (verstek is leeg).
+
+   - MAP3D_BLOCKCOLOR of MAP3D_BLOCKCOLOUR - Map3D-kleurnommer (verstek is die Deswik-gedefinieerde kleurnommer).
+
+   - MAP3D_BLOCKTYPE - 1 vir FF, 2 vir DD, 98 vir onaktiewe FF, 99 vir onaktiewe DD, 0 vir roostervlak (verstek is 1 vir FF).
+
+   - MAP3D_MSTEP# - # is die mynboustap-nommer (verstek is dat daar by stap 1 gemyn word).
+
+   - Ø Om byvoorbeeld by mynboustap 2 uit te grawe, skep 'n eienskap genaamd MAP3D_MSTEP2 en spesifiseer dan 0 (uitgrawing) as die eienskapwaarde.
+
+   - Ø Om byvoorbeeld by mynboustap 3 terug te vul, skep 'n eienskap genaamd MAP3D_MSTEP3 en spesifiseer dan 4 (waar die materiaalnommer is wat die terugvulling voorstel) as die eienskapwaarde.
+
+   - MAP3D_BLOCKNUMBER - unieke blokidentifiseringsnommer (verstek is 'n ander unieke nommer vir elke DXF-POLYLINE/POLYFACEMESH of elke DXF-3DFACE).
+
+- Eienskapname is nie hoofletter-sensitief nie.
+
+- Alle eienskappe kan gedefinieer word as tekenrye (groepkode 1000), heelgetalle (groepkode 1070 of 1071) of reële getalle (groepkode 1040).
+
+- Alle eienskappe is opsioneel - verstekwaardes word verskaf soos hierbo gespesifiseer.
+
+- Let daarop dat as geen Map3D-gedefinieerde eienskappe gespesifiseer word nie, die DXF suksesvol ingelees sal word, mits u DXF-POLYLINE/POLYFACEMESH gebruik.
+
+- Map3D sal eenvoudig aanvaar dat elke DXF-POLYLINE/POLYFACEMESH 'n aparte blok is.
+
+- As u veelvuldige DXF-3DFACE's gebruik, kan Map3D probleme ondervind om hierdie in blokke te groepeer.
+
+- Probleme hiermee kom slegs voor waar aangrensende blokke hul hoeke deel en dieselfde naam het.
+
+- MAP3D_BLOCKNUMBER kan gebruik word om die DXF-3DFACE's te identifiseer wat aan afsonderlike blokke behoort.

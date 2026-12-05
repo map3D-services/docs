@@ -1,0 +1,157 @@
+---
+title: "Voorspelling van rotsmassa-reaksie met numeriese modellering"
+---
+
+Die eenvoudige doel van numeriese modellering is om (met akkuraatheid en betroubaarheid) te voorspel hoe die rotsmassa op mynbou sal reageer. Ons spesifiseer die belastingtoestande, spesifiseer die geometrie (dit kan dyke, verskuiwings, laagvlakke ens. insluit), vereis ewewig en kontinuïteit, neem aan dat elastisiteit en/of nie-lineariteit van toepassing is, en los dan hierdie vergelykings op vir die spannings, rekke, verplasings ens. dwarsdeur die rotsmassa.
+
+Deur die resultate van die spanningsanalise te ondersoek, kan ons liggings identifiseer wat byvoorbeeld oorgespan is of swig. Ons kan bepaal watter liggings steun nodig het en watter tipe steun gepas is, ens.
+
+Om te weet watter probleme verwag kan word, en die tyd en ligging van hierdie probleme, is die uiteindelike doel. Dit laat u toe om alternatiewe mynuitlegte en -reekse te vergelyk en om strategieë te ontwikkel om probleme te hanteer wanneer dit voorkom. Dit voorkom onverwagte produksiestoringe. Dit laat u toe om vaste ontwerpgetalle vir steunvereistes, spesifieke pilaarwydtes, aanvaarbare afbouplekhoogtes ens. neer te lê. Kortom, dit verskaf 'n hulpmiddel wat help om u myn te ontwerp. Hoewel numeriese modellering redelik reguit is, is die interpretasie van die resultate baie meer van 'n uitdaging. Numeriese modellering vir rotsmassavoorspellings is nie 'n presiese wetenskap nie. Daar sal altyd rotsmassakenmerke wees wat nie voorsien of verstaan word nie.
+
+Die volgende aanhaling van Starfield en Cundall (1988) dui verskeie redes aan waarom dit so is.
+
+_Rotsmeganikamodelle val in die klas van "dataperkte probleme": 'n mens weet selde genoeg van die kenmerke en gedrag van die rotsmassa om dit ondubbelsinnig te modelleer. Dit volg dat modelle in rotsmeganika nie op 'n konvensionele wyse gebruik kan word nie (byvoorbeeld soos in elektriese of lugvaartingenieurswese), en dat daar 'n behoefte is om 'n kenmerkende en toepaslike metodologie vir rotsmeganikamodellering aan te neem._
+
+![Figure from page 32](/images/page-32-img-4.png)
+
+Probleme is dikwels swak gestel, wat lei tot moeilikhede met die interpretasie van die resultate en die knaende vraag of die korrekte probleem gemodelleer is of nie. Die ontwerp van die model moet gedryf word deur die vrae wat die model veronderstel is om te beantwoord, eerder as deur die besonderhede van die stelsel wat gemodelleer word. Dit help om die model te vereenvoudig en te beheer.
+
+'n Model is 'n vereenvoudiging van die werklikheid, eerder as 'n nabootsing van die werklikheid. Dit is 'n intellektuele hulpmiddel wat vir 'n spesifieke taak ontwerp of gekies moet word. Die fundamentele probleem is die kwessie van resolusie. 'n Mens is huiwerig om die probleem te oorvereenvoudig.
+
+Dit is nutteloos om ooit te verwag om genoeg data te hê om rotsmassas op die konvensionele wyse (byvoorbeeld soos in elektriese of lugvaartingenieurswese) te modelleer. Namate al hoe meer detail ingesluit word, verloor 'n mens intellektuele beheer oor die model en word dit minder in plaas van meer effektief.
+
+#### Wat is die konvensionele benadering om numeriese modellering op mynontwerp toe te pas?
+
+In die meeste ander ingenieursdissiplines (elektriese of lugvaartingenieurswese) is numeriese modellering gewoonlik gebaseer op die voorspelling van reaksie op grond van laboratoriumgemete eienskappe van materiale. Dit werk oor die algemeen goed as die materiale, geometrie en belastingtoestande goed bekend is.
+
+In teenstelling hiermee is die konvensionele metode om numeriese modellering op mynontwerp toe te pas gebaseer op "Terzaghi se waarnemingsbenadering tot ontwerp".
+
+Aanvanklik (d.w.s. voor mynbou) kan parametriese studies uitgevoer word. Alternatiewe ontwerpe kan vergelyk word en belangrike faktore wat stabiliteit beïnvloed, kan geïdentifiseer word. Daar kan bevind word dat sekere oriëntasies gunstiger as ander is, of dat sekere reekse beter keuses is. 'n Breë skatting kan gemaak word van die koste-voordeel van verhoogde produksie teenoor verhoogde instandhoudings- en steunvereistes.
+
+Om te weet watter tipe probleme verwag kan word en watter liggings besonder vatbaar is, is sekerlik nuttige inligting, aangesien dit u toelaat om strategieë te ontwikkel om probleme te hanteer indien en wanneer dit voorkom. Maar as u modellering wil gebruik om vaste ontwerpgetalle vir steunvereistes, spesifieke pilaarwydtes, aanvaarbare afbouplekhoogtes en werklike koste neer te lê, moet u vertroue in die akkuraatheid van u voorspellings hê.
+
+Daar sou byvoorbeeld geen sin daarin wees om te spesifiseer dat 'n pilaar 1.2m breed gemaak moet word op grond van 'n modelvoorspelling as u geen idee gehad het hoe betroubaar hierdie voorspelling is nie. Jy sou nooit personeel toelaat om onder 'n oorhang te loop op grond van modelleringsresultate wat aangedui het dat die oorhang veilig is nie, tensy u ook vertroue gehad het dat die voorspellings betroubaar is.
+
+Dit is fundamenteel nodig om kennis van die betroubaarheid van 'n voorspelling te hê om risiko te assesseer en koste-voordeelbesluite daarop te baseer.
+
+Dit is die moeite werd om 'n oomblik stil te staan by hierdie stelling. Ek kan aan geen voorbeelde dink waar voorspellings van onbekende betroubaarheid enige waarde het nie. Jy kan toegee dat die betroubaarheid van u voorspelling laag is en dat u voorspellings ±100% fout kan wees, of andersins kan u bewyse hê om aan te toon dat die betroubaarheid van u voorspelling baie hoog is en dat u voorspelling minder as ±10% fout het. Enigiemand in 'n besluitnemende posisie moet dit weet sodat hulle dit in hul koste-voordeel-oorwegings kan inreken.
+
+Oorweeg hierdie twee vrae:
+
+As u aantoonbare bewys gehad het dat modelvoorspellings 99% betroubaar is (±1% fout), hoekom sou u dit nie gebruik nie?
+
+As u aantoonbare bewys gehad het dat modelvoorspellings 1% betroubaar is (±99% fout), hoekom sou u dit gebruik?
+
+Die kern van die saak hier is werklik betroubaarheid! Ons moet weet hoe betroubaar ons voorspellings is, anders het ons niks nie (Wiles 2006 en Wiles 2007).
+
+Hoe verkry 'n mens dan betroubare ontwerpe? Die oplossing vir hierdie probleem is dieselfde beproefde benadering tot ontwerp wat alle ingenieurs gebruik. Die prosedure wat gebruik word om die betroubaarheid vas te stel, word "Terzaghi se waarnemingsbenadering tot ontwerp" genoem (Terzaghi en Peck, 1967):
+
+- Besluit op een of ander aanvanklike mynuitleg - parametriese studies.
+
+- Begin met mynbou.
+
+- Moniteer die rotsmassa-reaksie – gewoonlik visueel.
+
+- Herontwerp op grond van die waargenome gedrag - modelkalibrasie.
+
+Hierdie proses is modelkalibrasie. Of ons nou modellering gebruik of nie, dit is basies die benadering wat ons almal gebruik om ons myne te ontwerp.
+
+![Figure from page 33](/images/page-33-img-15.png)
+
+_Ontwerp op grond van die mees ongunstige aannames is onvermydelik onekonomies, maar geen ander prosedure gee die ontwerper voor konstruksie die versekering dat die struktuur wat deur grond gedra word, nie onvoorsiene defekte sal ontwikkel nie. As die projek egter wysigings aan die ontwerp tydens konstruksie toelaat, kan belangrike besparings gemaak word deur op grond van die mees waarskynlike eerder as die mees ongunstige moontlikhede te ontwerp. Die gapings in die beskikbare inligting word deur ontwerp tydens konstruksie gevul, en die ontwerp word volgens die bevindinge gewysig. Hierdie ontwerpbasis kan die waarnemingsprosedure genoem word._
+
+![Figure from page 34](/images/page-34-img-3.png)
+
+_Om die waarnemingsprosedure in grondwerkingenieurswese te gebruik, moet twee vereistes nagekom word. Eerstens moet die teenwoordigheid en algemene kenmerke van die swak sones deur die resultate van die ondergrondondersoek voor konstruksie aan die lig gebring word. Tweedens moet spesiale voorsiening gemaak word om kwantitatiewe inligting oor die ongewenste kenmerke van hierdie sones tydens konstruksie te bekom voordat dit te laat is om die ontwerp volgens die bevindinge te wysig. Hierdie vereistes kon nie nagekom word voordat die meganika van interaksie tussen grond en water duidelik verstaan is en voldoende middele vir waarneming ontwikkel is nie. Afhangend van die aard van die projek, word die data wat nodig is om die waarnemingsprosedure toe te pas, verkry deur porie-druk en piëzometriese vlakke; belastings en spannings; horisontale, vertikale en hoekverplasings; en hoeveelheid syfering te meet._
+
+Hoewel hierdie teks verouderd is, is die idees gesond. Die toepassing van hierdie idees om rotsmassa-reaksievoorspellings met numeriese modellering te bepaal, lei tot die volgende aanbevelings:
+
+1) Maak seker voordat u begin dat u heeltemal duidelik is oor hoekom u 'n model bou en watter vrae u probeer beantwoord. Stel hipoteses oor moontlike modelleringsresultate en besluite wat as gevolg daarvan geneem sal word. As u nie hierdie besluite voor modellering kan neem nie, sal u dit waarskynlik ook nie ná modellering kan neem nie. Enkele voorbeelde van hoe dit benader kan word, is soos volg:
+
+   - Pilaarwydte sal gekies word op grond van 'n maksimum van 50% swigting oor die dwarsdeursnit van die pilaar.
+
+   - Terugvulling moet voltooi wees voordat 10% verdunning voorspel word.
+
+   - Rotsherkondisionering sal vereis word wanneer nie-lineêre vervormings 1% rek oorskry.
+
+   - Langtermyn-rotsonstabiliteit sal voorkom wanneer elastiese oorspanning 1.6 keer die sterkte oorskry.
+
+2) Gebruik die model in die vroegste moontlike stadium van 'n projek om beide data en begrip te genereer. Modelle kan dikwels gebruik word om u te help verstaan wat aan die gang is.
+
+![Figure from page 35](/images/page-35-img-9.png)
+
+3) Soek na die beheermeganika van die probleem. Probeer belangrike meganismes, vervormingswyses en waarskynlike swigtingswyses identifiseer. Gebruik die model om "numeriese eksperimente" uit te voer om botsende idees oor wat in die veld aan die gang is, te verduidelik. Enkele voorbeelde van beheermeganika is soos volg:
+
+- Drukswigting van die hangwandpilaar wat tussen afbouplekke en die hangwandverskuiwing gevorm is, is die oorsaak van die verdunning.
+
+- Gebrek aan inperking van die hangwand is die oorsaak van die verdunning.
+
+- Oormatige spanwydte is die oorsaak van die verdunning.
+
+4) Gebruik die eenvoudigste moontlike model wat toelaat dat die belangrike meganismes voorkom (2D, 3D, elasties, plasties, verskuiwings, water, hitte, dinamika ens.). Implementeer hierdie model en verifieer dat dit óf by u verwagtinge aansluit, óf, indien nie, identifiseer die swakheid (in die model of in u verwagtinge) en pas aan.
+
+- Hoewel tweedimensionele analise vroeg in die mynbou by baie lae ontginningsverhoudings, en laat in die mynbou by baie hoë ontginningsverhoudings van toepassing kan wees, is driedimensionele analise gewoonlik nodig.
+
+- Gly op 'n swak verskuiwing kan die spanningsherverdeling oorheers, wat die gebruik van verskuiwingsglipsimulasies vereis.
+
+- Pilaarswigting kan verantwoordelik wees vir beduidende spanningsherverdeling, wat die gebruik van nie-lineêre analise vereis.
+
+5) Sodra u alles geleer het wat u uit eenvoudige modelle kan leer, wil u dalk meer komplekse en gedetailleerde modelle loop om akkuraatheid te verfyn en daardie afgeskeepte aspekte van die geologie en rotsmassa-reaksie in die eenvoudige modelle te ondersoek.
+
+6) Ontwikkel eenvoudige tendense uit die resultate wat vir ontwerpdoeleindes gebruik kan word. Assesseer die sensitiwiteit van hierdie tendense vir verskeie parameters wat in die model aangeneem is. Statistiek kan hier nuttig wees om die betroubaarheid van die voorspellings te definieer. Enkele nuttige tendense wat aangebied kan word, is:
+
+- Verdunningsvolume teenoor spanwydte.
+
+![Figure from page 36](/images/page-36-img-13.png)
+
+- % van pilaar intak teenoor pilaarwydte.
+
+![Figure from page 36](/images/page-36-img-15.png)
+
+- Rotsstabiliteit teenoor voorspelde spanningstoestand.
+
+![Figure from page 37](/images/page-37-img-2.png)
+
+7) Moniteer die rotsmassa-reaksie namate die uitgrawing vorder. Verifieer dat die waargenome reaksie voldoende goed met die voorspelde resultate ooreenstem. Modelleer weer soos nodig namate nuwe inligting en begrip van die meganika vorder. Hoe goed werk hierdie benadering?
+
+Die waarde van hierdie benadering is dat u, namate mynbou vorder, leer hoe betroubaar (of onbetroubaar) u model is. Let daarop dat waarnemings van die rotsmassa-reaksie tradisioneel visueel gemaak word en dikwels aangevul word met yl geplaasde instrumente. Deur die rotsmassa-reaksie oor tyd waar te neem, kry u letterlik te sien wanneer die model werk en wanneer nie. Jy leer watter kenmerke in die model ingesluit moet word (bv. verskuiwingsvlakke, litologie, belastingtoestande ens.). Jy leer nie net hoe om die model te gebruik om rotsmassa-reaksie te voorspel nie, maar kry ook vertroue in die voorspellings en herken situasies waar die modelvoorspellings verdag is.
+
+Kortom, u leer hoe betroubaar (of onbetroubaar) u voorspellings is.
+
+Sodra u die betroubaarheid vasgestel het, is u in 'n posisie om u ontwerp te verfyn. 'n Goed gekalibreerde model gee u 'n blik in die toekoms: om te voorspel hoe die rotsmassa sal reageer.
+
+Wanneer dit behoorlik toegepas word, is hierdie prosedure uiters waardevol. Jy kan pilare afsny en die ontwerp met vertroue wysig, en erts net laat staan waar u dit nodig het. Jy vermy onverwagte onderbrekings in produksie. Jy kan met vertroue myn.
+
+Om hierdie konsep te versterk, kom ons beskou 'n werklike voorbeeld. Beskou veelvuldige gewelddadige pilaarswigtings wat oor etlike jare van mynbou voorgekom het. Vir elke swigting is 'n numeriese model uitgevoer om die spanningstoestand op die tyd en plek van die swigting te bepaal. As ons al hierdie spanningsvoorspellings op 'n stel s1-teenoor-s3-asse plot, kry ons die volgende:
+
+![Figure from page 37](/images/page-37-img-9.png)
+
+Hierdie figuur illustreer dat daar 'n sterk korrelasie is tussen die spanningstoestand ten tyde van elke swigting en 'n lineêre sterktekriterium. Die korrelasiekoëffisiënt van hierdie data is 0.90. Kom ons stel dit op 'n ander manier. As u die verskil tussen die spanningstoestand vir elke pilaar en die beste passingslyn bereken en dan die gemiddelde van hierdie foute neem, vind u dat die gemiddelde fout in die voorspelling van s1 ongeveer 17 MPa is. Dit gee 'n variasiekoëffisiënt van slegs ±9%.
+
+Dit is duidelik dat hierdie benadering vir hierdie besondere voorbeeld baie goed kan werk: die spanningstoestand wat uit numeriese modellering voorspel word, is 'n baie betroubare voorspeller van die tyd en plek van pilaarswigtings. Jy sou sekerlik nie verwag dat pilare met spanningstoestande ver onder die beste passingslyn (meer as 17 MPa) sou swig nie. Jy sou ook verwag dat pilare ver bo (meer as 17 MPa) die beste passingslyn by 'n vorige mynboustap reeds geswig het.
+
+Dit is die moeite werd om te vra of dit werklik 'n toepassing van Terzaghi se waarnemingsbenadering tot ontwerp is? Ja, inderdaad. Die mynoperateurs het oor die jare van hierdie studie baie verskillende wysigings aan die uitleg probeer. Die veranderinge wat hulle probeer het, is gelei deur die tipe reaksie wat hulle ondergronds waargeneem het. Aanvanklik het hulle gevind dat hoewel hulle nie pilaarswigtings kon vermy nie, hulle beduidende beheer kon uitoefen oor wanneer in die mynbouvolgorde dit gebeur het. Uiteindelik het hulle gevind dat hulle deur rotskondisionering toe te pas die pilaarswigtings kon veroorsaak op tye wat hulle die beste gepas het.
+
+Implementering van modellering in die mynontwerpproses
+
+#### Wat is die tekortkominge van hierdie benadering?
+
+Daar is 'n paar beduidende tekortkominge aan hierdie benadering. Eerstens verg dit baie deurlope deur die myn/moniteer/herontwerp-lus om te leer hoe betroubaar die modelvoorspellings is. Dit verg tyd, mannekrag en voortgesette toewyding (baie ondergrondse besoeke). Om die rotsmassa-reaksie te moniteer is geen geringe taak nie. Dit kan etlike jare neem voordat u die betroubaarheid met enige vertroue vasstel. Slegs u kan besluit of die inspanning geregverdig kan word, d.w.s. of dit die moeite werd is om deur te voer.
+
+Daar is ander minder voor die hand liggende beperkings. Daar kan geologiese kenmerke wees wat nie voldoende vir modellering gekarakteriseer kan word nie. Byvoorbeeld, die besonderhede van die ligging, vorm, omvang en toestand van verskeie verskuiwings is dikwels nie goed genoeg bekend om met enige akkuraatheid in 'n numeriese model ingesluit te word nie. Uitsluiting van sulke kenmerke kan die modelresultate ongeldig maak. Deur Terzaghi se waarnemingsbenadering tot ontwerp behoorlik toe te pas, kan u vasstel dat daar geen betroubaarheid in die modelvoorspellings is nie, en bly sit met 'n onvoorspelbare situasie (ten minste onvoorspelbaar sover dit u bestaande model betref). "Geologie in: geologie uit"
+
+Laastens, as plaaslike toestande soos voor-mynbouspannings, litologie of naatvorming vinnig van plek tot plek wissel, kan dit onprakties wees om met voldoende resolusie te moniteer om die uitwerking van sulke veranderende kenmerke te identifiseer. Daar is modelleringsvoorbeelde waar hierdie veranderende toestande in ag geneem is. Die gevolglike spanningsanalises het voorspellings opgelewer met merkwaardige ooreenstemming met die waargenome vervormings. In hierdie gevalle ten minste demonstreer dit dat die variasie in resultate te wyte is aan veranderende plaaslike toestande, nie aan modelfout nie.
+
+Hierdie tipe variasie word normaalweg nie in ag geneem nie en verskyn as groot spreiding in u voorspellings, wat u betroubaarheid verminder.
+
+Hoewel Terzaghi se waarnemingsbenadering gesond is, kan dit slegs dien om die gebrek aan betroubaarheid wat u werklik het, aan te toon.
+
+Dit is duidelik dat ons 'n manier rondom hierdie probleme wil vind:
+
+- Ons wil die kalibrasielus verkort.
+
+- Ons wil ook geologiese kenmerke goed genoeg kan karakteriseer vir insluiting in numeriese modellering.
+
+- Laastens wil ons spreiding verminder en 'n model met hoë betroubaarheid ontwikkel.
+
+Hoe gaan ons hierdie tekortkominge verbeter? Een belowende navorsingsrigting is die integrasie van numeriese modellering met seismiese monitering Map3Di.

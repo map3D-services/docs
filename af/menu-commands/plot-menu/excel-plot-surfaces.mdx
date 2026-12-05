@@ -1,0 +1,141 @@
+---
+title: "Excel Plot (Surfaces)"
+---
+
+Teken gespesifiseerde oppervlakkomponente in Excel.
+
+Oppervlakresultate moet gekontoer wees voordat dit vir Excel-grafieke gekies kan word (bv. Plot > Surface Components > Ts Shear Stress).
+
+Die eerste parameter sal as die x-grafiekas (d.w.s. die absis) gebruik word. Bykomende parameters sal die y-grafiekasse (d.w.s. reekse of ordinate) definieer. Veelvuldige y-grafiekas-parameters kan gespesifiseer word.
+
+Twee tipes Excel-grafieke kan geskep word:
+
+- gekose kontoerpunte.
+
+- 'n reeks punte langs die lengte van 'n poli-lyn.
+
+Excel-grafieke deur Map3D word moontlik gemaak deur die byvoegroetine Map3D.xla
+
+- Hierdie roetine word outomaties gelaai wanneer Map3D Excel begin.
+
+- Hierdie makro moet toegelaat word om te loop sodat die Map3D-grafiekroetines kan werk.
+
+![Figure from page 340](/images/page-340-img-11.png)
+
+Fully populated   Spesifiseer dat alle ontbrekende kontoerpunte deur interpolasie gegenereer sal word.
+
+- Hierdie opsie is slegs van toepassing op die teken van gekose kontoerpunte (Points, Window en geslote Polyline).
+
+- Hierdie opsie is nie van toepassing op die teken op 'n oop poli-lyn nie.
+
+- Map3D bereken resultate op 'n yl bevolkte rooster om analisetyd te bespaar.
+
+- Om die ligging van die werklike kontoerpunte te sien, aktiveer die vertoning van trajekte (Plot > Options > Trajectories).
+
+- Met hierdie opsie ongemerk word slegs die werklike kontoerpunte by die grafiek ingesluit.
+
+- Met hierdie opsie gemerk word alle ontbrekende kontoerpunte by die grafiek ingesluit.
+
+Line interpolation width   Spesifiseer die verlangde spasiëring waarteen kontoerpunte deur interpolasie gegenereer sal word.
+
+- Hierdie opsie is slegs van toepassing op die teken op 'n oop poli-lyn.
+
+- Hierdie opsie is nie van toepassing op die teken van gekose kontoerpunte nie.
+
+- As die Line interpolation width op nul gestel is, sal slegs die punte van die oop poli-lyn geteken word.
+
+- Andersins sal punte langs die poli-lyn deur interpolasie by die gespesifiseerde Line interpolation width gegenereer word.
+
+Step # only   Spesifiseer dat die resultate vir slegs stap # uitgevoer sal word (# is die tans vertoonde gelaaide mynboustap).
+
+Steps 1-5   Spesifiseer dat die resultate vir alle stappe uitgevoer sal word.
+
+- Let daarop dat dit vir groot datastelle aansienlik lank kan neem, so wees geduldig en wag totdat Map3D deur al die stappe gewerk het.
+
+Use Commas   Spesifiseer dat die resultate wat na Excel uitgevoer word, kommas in plaas van desimale punte in die getalformaat sal hê.
+
+Restart Excel   As Map3D kommunikasie met Excel verloor, moet Restart Excel gebruik word om kommunikasie te herstel.
+
+Points   aktiveer grafiese kies van individuele punte.
+
+- Die punt naaste aan die gekose punt sal geteken word.
+
+- Om die ligging van die werklike kontoerpunte te sien, aktiveer die vertoning van trajekte (Plot > Options > Trajectories). Die kontoerpunte is geleë waar die trajekte geteken word.
+
+Window   aktiveer 'n reghoekige kiesvenster.
+
+- Daar sal gevra word om die twee hoeke van die venster te kies deur elk met 'n enkele muisklik te kies.
+
+- Slegs roosterpunte wat binne die venster ingesluit is, sal by die grafiek ingesluit word.
+
+- Om die ligging van die werklike kontoerpunte te sien, aktiveer die vertoning van trajekte (Plot > Options > Trajectories). Die kontoerpunte is geleë waar die trajekte geteken word.
+
+Polyline (closed)   aktiveer 'n grafiese kiesveelhoek.
+
+- Die Shift-sleutel moet ingedruk gehou word sodat veelvuldige lynsegmente gekies kan word.
+
+- 'n Geslote veelhoekige vorm word gedefinieer deur die poli-lyn te sluit deur die beginpunt te kies.
+
+- As 'n geslote veelhoekige vorm gedefinieer word, sal daardie kontoerpunte wat in die veelhoek ingesluit is, geteken word.
+
+- As 'n oop poli-lynvorm gedefinieer word, sal 'n reeks punte langs die lengte van die poli-lyn geteken word.
+
+- Om die ligging van die werklike kontoerpunte te sien, aktiveer die vertoning van trajekte (Plot > Options > Trajectories). Die kontoerpunte is geleë waar die trajekte geteken word.
+
+Polyline (open)   aktiveer 'n grafiese kiesveelhoek.
+
+- Twee punte kan gekies word om 'n enkele lynsegment te definieer.
+
+- As die Shift-sleutel ingedruk gehou word, kan veelvuldige lynsegmente gekies word.
+
+- Die verlangde spasiëring waarteen kontoerpunte deur interpolasie gegenereer sal word, kan met die Line interpolation width-parameter gespesifiseer word.
+
+- Dit kan nuttig wees om 'n gereelde rooster bo-op die kontoere te plaas (View > Render > Grid Lines) om met die keuse van die poli-lynligging te help.
+
+- As die Line interpolation width op nul gestel is, sal slegs die punte van die oop poli-lyn geteken word.
+
+- As 'n oop poli-lynvorm gedefinieer word, sal 'n reeks punte langs die lengte van die poli-lyn geteken word.
+
+- As 'n geslote veelhoekige vorm gedefinieer word, sal daardie kontoerpunte wat in die veelhoek ingesluit is, geteken word.
+
+#### Excel Chart Control:
+
+New chart - skep 'n nuwe Excel-grafiek.
+
+Extend existing chart - voeg data by die bestaande Excel-grafiek. Alle grafiekparameters moet dieselfde wees as dié wat voorheen gebruik is.
+
+Change series - verander of voeg nuwe reekse by 'n bestaande Excel-grafiek. Slegs die eerste grafiekparameter moet dieselfde wees. Bykomende grafiekparameters kan na wens gespesifiseer word.
+
+#### Spannings:
+
+sn tsn psn spanning normaal tot die oppervlak, sy rigting en duik.
+
+ts tts pts maksimum skuifspanning in die vlak van die oppervlak, sy rigting en duik. ts1 ts2   skuifspanningskomponente in die vlak van die oppervlak. ts1 is parallel aan die eerste sy (d.w.s. die sy gedefinieer deur x1 y1 z1 – x2 y2 z2). ts2 is loodreg op ts1 in die rigting van die tweede sy (d.w.s. die sy gedefinieer deur x2 y2 z2 – x3 y3 z3).
+
+ser oppervlakspanningsfout. Iteratiewe oplossers werk deur die fout in die huidige oplossing van elke gelyktydige vergelyking te bepaal en dan hierdie foute deur 'n proses van opeenvolgende benaderings te verminder. Hierdie parameter dui die fout vir elk van die vergelykings aan.
+
+fer swigtingskriteriumfout. Hierdie parameter word slegs gebruik vir nie-lineêre kruipanalises (insluitend verskuiwingsglip en 3D-materiaal-nie-lineariteit). Hierdie parameter behoort altyd naby nul te wees tensy 'n mate van viskositeit gespesifiseer is en die probleem nie-lineêr word. In laasgenoemde geval kan viskeuse kruip spanningstoestande bo die swigtingskriterium toelaat, wat dus 'n gebrek aan statiese ewewig aandui. Hierdie parameter dui die viskeuse spanning vir elk van die vergelykings aan.
+
+smax tsmax psmax maksimum tangensiële spanning, sy rigting en duik. smin tsmin psmin minimum tangensiële spanning, sy rigting en duik. Effective/Total – effektiewe spanning- of totale spanningskomponente. Hierdie opsies word slegs in Map3D Thermal-Fluid Flow gebruik, aangesien hierdie kode die berekening van bestendige-toestand-poriedrukverspreidings moontlik maak. Induced/Absolute geïnduseerde spanning of absolute spanningskomponente (d.w.s. die spanning sonder die voor-mynbou-spanningsbydrae).
+
+#### Rekke:
+
+en ten pen rek in die rigting normaal tot die oppervlak, sy rigting en duik. Hierdie parameter word slegs vir DD-vlakke gebruik en word bereken as die normale verplasing (sluiting) gedeel deur die dikte. es tes pes maksimum skuifrek in die vlak van die oppervlak, sy rigting en duik. Hierdie parameter word slegs vir DD-vlakke gebruik en word bereken as die skuifverplasing (rit) gedeel deur die dikte.
+
+es1 es2   skuifrekkomponente in die vlak van die oppervlak. es1 is parallel aan die eerste sy (d.w.s. die sy gedefinieer deur x1 y1 z1 – x2 y2 z2). es2 is loodreg op es1 in die rigting van die tweede sy (d.w.s. die sy gedefinieer deur x2 y2 z2 – x3 y3 z3).
+
+Elastic/Plastic/Total elastiese, plastiese of totale rekkomponente. Hierdie opsies word gebruik vir DD-vlakke in Map3D Fault-Slip, en word ook in Map3D Non-Linear gebruik, aangesien hierdie kode die berekening van nie-lineêre rekke moontlik maak.
+
+Induced/Absolute geïnduseerde rek of absolute rekkomponente (d.w.s. die rek sonder die voor-mynbou-spanningsbydrae).
+
+#### Verplasings:
+
+dn tdn pdn normale verplasing (sluiting) in die rigting normaal tot die oppervlak, sy rigting en duik. Hierdie parameter word slegs vir DD-vlakke gebruik. Let daarop dat die elastiese, plastiese of totale waarde gespesifiseer kan word.
+
+ds tds pds maksimum skuifverplasing (rit) in die vlak van die oppervlak, sy rigting en duik. Hierdie parameter word slegs vir DD-vlakke gebruik. Let daarop dat die elastiese, plastiese of totale waarde gespesifiseer kan word.
+
+ds1 ds2   skuifverplasingskomponente (rit) in die vlak van die oppervlak. ds1 is parallel aan die eerste sy (d.w.s. die sy gedefinieer deur x1 y1 z1 – x2 y2 z2). ds2 is loodreg op ds1 in die rigting van die tweede sy (d.w.s. die sy gedefinieer deur x2 y2 z2 – x3 y3 z3).
+
+#### Diverse:
+
+L  Lengte langs 'n lyn. Gebruik die Polyline-opdrag om die verlangde lyn te kies. X  koördinaatwaarde. Y  koördinaatwaarde. Z  koördinaatwaarde. area   die oppervlakte van die oppervlak. matl# die nommer van die materiaal wat aan die oppervlak toegewys is. step# die mynboustapnommer. blk#   die bloknommer. name die bloknaam. dof#   die vryheidsgraadnommer. ERR   grafiek van energievrystellingstempo.

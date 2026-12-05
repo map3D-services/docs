@@ -1,0 +1,103 @@
+---
+title: "Materiale > Drucker-Prager in 3D FF Blocks"
+---
+
+Hoek-Brown-materiaal kan slegs as swigtingskriterium vir elastiese analises in Map3D Fault-Slip gebruik word.
+
+![Figure from page 549](/images/page-549-img-15.png)
+
+Material Name - spesifiseer 'n beskrywende naam vir die materiaal.
+
+Material # - spesifiseer die materiaalnommer.
+
+- Materiaal #1 is gereserveer vir die gasheermateriaal.
+
+- Ander materiaalnommers word gebruik om alternatiewe materiaalsones te definieer, soos erts, verskuiwingsbreukklei, terugvulling, ens.
+
+Material Type - spesifiseer die materiaaltipe (Mohr-Coulomb, Hoek-Brown, Drucker-Prager, Fault-Gouge, Hyperbolic-Backfill, Quadratic-Backfill, Equilibrated-Gouge, Yielding-Pillar of none).
+
+- Drucker-Prager - definieer die swigtingsomhulsel as 'n reguit lyn.
+
+- Vir 3D FF-blokke definieer die Drucker-Prager-kriterium sterkte in terme van hoofspannings soos volg:
+
+**Drucker-Prager in 3D FF-blokke**
+
+![Figure from page 550](/images/page-550-img-6.png)
+
+waar
+
+toct  = ¹/3 [( s1 - s2 )² + ( s2 - s3 )² +( s3 - s1 )²]½
+
+sm = ¹/3 ( s1 + s2 + s3 )
+
+_q_ = tan²(45+½ j)
+
+- Let daarop dat die sterkteparameters so gekies is dat die kriterium vereenvoudig tot die Mohr-Coulomb-kriterium wanneer s2 gelyk is aan s3.
+
+- Tension cutoff en _UCS_ - word in spanningseenhede (MPa of psi) gespesifiseer.
+
+- Friction angle en dilation angle word in grade gespesifiseer.
+
+- Cohesion word nie vir 3D FF-blokke gebruik nie.
+
+- Slegs die piekwaardes word gebruik.
+
+Young's Modulus en Poisson's Ratio - spesifiseer die Young-modulus (rotsmassaskaal - vervorming) in spanningseenhede (MPa of psi).
+
+- Slegs die piekwaardes word gebruik.
+
+Standard Deviation - spesifiseer die standaardafwyking in spanningseenhede (MPa of psi).
+
+- Hierdie parameter beskryf die onsekerheid in die sterkteparameters.
+
+- Hierdie parameter word slegs gebruik vir die stipping van die waarskynlikheid van skuifswigting Plot > Strength Factors > Rockmass Probability N-distribution.
+
+Viscous Modulus ( _Gn_ en _Gs_ ) - Hierdie parameters word nie vir die Drucker-Prager-materiaal gebruik nie.
+
+Expansion Coefficient en Conductivity word slegs in Map3D Thermal-Fluid Flow gebruik. Map3D Thermal-Fluid Flow kan gebruik word om bestendige hitte-/vloeistofvloei wat aan die spanningsanalise gekoppel is, gelyktydig op te los.
+
+Elastic only - wanneer gemerk, sal hierdie materiaal slegs elasties reageer, d.w.s. die sterkteparameters sal nie gebruik word nie.
+
+- Dit kan gebruik word om sones met verskillende elastiese eienskappe en/of aanvanklike spanningstoestande te definieer. Dit kan byvoorbeeld stywe dyke, sagte ertssones, terugvulling of steunelemente insluit.
+
+Elasto-Plastic - wanneer gemerk, sal hierdie materiaal elasto-visko-plasties reageer, d.w.s. die sterkteparameters sal as vloeireël gebruik word.
+
+- Dit kan gebruik word om sones te definieer met beide verskillende elastiese eienskappe en sterkteparameters.
+
+- Let daarop dat slegs DD-elemente (d.w.s. verskuiwingsbreukklei) in Map3D Fault-Slip toegelaat word om nie-lineêr te reageer.
+
+- In Map3D Non-Linear kan die 3D-rotsmassa ook plasties swig.
+
+- Swigting van Drucker-Prager-materiale word tans nie ondersteun nie.
+
+Inactive - wanneer gemerk, sal hierdie materiaal nie in die spanningsanalise gebruik word nie en sal dit dus nie die voorspelde spannings, rekke of verplasings beïnvloed nie.
+
+- Dit kan gebruik word om sones met verskillende sterkteparameters te definieer wat gebruik word wanneer kontoere van sterktefaktore gegenereer word.
+
+User Defined - maak dit moontlik om gebruikergedefinieerde parameters te spesifiseer wat vir kontoerstipping gebruik word.
+
+- Verskillende parameters word vir elke materiaalnommer gedefinieer.
+
+      - Plot > Stress > User
+
+   - Hierdie parameters word gebruik met
+
+- Dit kan gebruik word om sones met verskillende sterkteparameters te definieer wat gebruik word wanneer kontoere van sterktefaktore gegenereer word.
+
+Dump to File - maak dit moontlik om alle materiaaleienskapdata na 'n lêer te stort vir besigtiging in Notepad of Excel.
+
+Copy from material - maak dit moontlik om die materiaaleienskappe van een materiaalnommer na 'n ander te kopieer.
+
+- Alle eienskappe, insluitend die spanningstoestand, word gekopieer.
+
+Stress State - spesifiseer die aanvanklike (verreveld-) spanningstoestand vir die materiaal.
+
+- Die meeste materiale word in blokke met dieselfde (verreveld-) spanningstoestand ingevoeg.
+
+- Materiale soos stutte of terugvulling word by byna nul aanvanklike spannings geplaas.
+
+Verwante onderwerpe:
+
+Mohr_Coulomb in 3D FF blocks
+
+Hoek-Brown in 3D FF blocks

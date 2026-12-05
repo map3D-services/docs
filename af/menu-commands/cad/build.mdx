@@ -1,0 +1,1229 @@
+---
+title: "Build"
+---
+
+## 5.5.1.1 Block
+
+Bou 'n volledig driedimensionele blok van die FF-tipe (Fictitious Force). Dit word gebruik vir 3D-uitgrawings, alternatiewe materiaalsones (ertssones of dyke) en terugvulde sones. Die blokoppervlakke sal in 'n latere stadium in die program verder in randelemente onderverdeel word. In Map3D Non-Linear kan hierdie sones swig en nie-lineêr optree.
+
+Veelvuldige blokke kan gekombineer word om komplekse 3D-vorms te skep. Die FFLoop-roetine ( CAD > Build > FF Loop) kan gebruik word om 'n reeks 3D FF-blokke vanaf 'n vloervlak of seksie te ekstrudeer, en kan gebruik word om tussen veelvuldige vloervlakke of seksies te interpoleer.
+
+![Figure from page 347](/images/page-347-img-18.png)
+
+Wanneer die roetine begin word, word die gebruiker gevra om die eerste 4 hoeke te kies wat een sy (bv. die onderkant) van 'n 6-sydige blok definieer. Nadat hierdie ingevoer is, word die gebruiker gevra vir 4 bykomende hoeke (hoeke 5, 6, 7 en 8) wat die teenoorgestelde sy van die blok (bv. die bokant) definieer.
+
+Hoeke kan in óf kloksgewyse óf antikloksgewyse rigting georden word, mits die bo- en onderkant in dieselfde volgorde ingevoer word, met die bokantse hoeke 5, 6, 7 en 8 direk bo die onderkantse hoeke 1, 2, 3 en 4.
+
+![Figure from page 348](/images/page-348-img-3.png)
+
+Enige van die hoeke kan herhaal word om driesydige vorms en wigte te definieer.
+
+![Figure from page 348](/images/page-348-img-5.png)
+
+Nadat die basis gedefinieer is (hoeke 1, 2, 3 en 4), kan die oorblywende hoeke (5, 6, 7 en 8) gegenereer word deur te verskuif of te ekstrudeer
+
+#### CAD > Build > Offset Remaining
+
+Die koördinate van die hoeke kan vanaf die sleutelbord ingetik word
+
+#### CAD > Build > Enter Point
+
+met vryhandtekening gekies, vanaf ander entiteite (ander blokke of konstruksielyne) gekies, of gedigitaliseer
+
+#### CAD > Digitizer Setup > Activate
+
+'n Groot verskeidenheid tekenhulpmiddels is beskikbaar om te help om punte visueel uit die model te kies
+
+#### CAD > Snap
+
+Hoeke kan ontkies word met
+
+#### CAD > Build > Undo Point
+
+Hoeke kan weer gekies word met
+
+#### CAD > Build > Redo Point
+
+Die blok word as voltooi beskou wanneer óf die 8ste hoek ingevoer word óf die gebruiker die volgende kies
+
+Wanneer blokbou voltooi is, word die gebruiker gevra om die blokeienskappe in te voer. Dit laat toe dat verskeie parameters, insluitend die blokkleur en mynboureeks, gespesifiseer word.
+
+![Figure from page 349](/images/page-349-img-1.png)
+
+Block Volume - vertoon die volume van die blok.
+
+Block Name - spesifiseer 'n beskrywende naam vir die blok.
+
+Element Type - spesifiseer die tipe randelement wat vir die blok gebruik sal word.
+
+- Fictitious Force - FF-elemente moet gebruik word vir driedimensionele kenmerke soos uitgrawings, alternatiewe materiaalsones, terugvulde afbouplekke, ens.
+
+- Displacement Discontinuity - DD-elemente moet gebruik word vir tabulêre mynbou-uitgrawings, breuke en verskuiwingsvlakke.
+
+- Inactive-elemente kan gebruik word om kenmerke te vertoon wat slegs vir visualiseringsdoeleindes ingesluit is en nie vir die werklike spanningsanalise gebruik moet word nie.
+
+Block Colour - spesifiseer die kleurnommer wat gebruik sal word om die blok te vertoon.
+
+Spesifiseer die kleurnommer wat aan elke knoppie toegewys sal word. In totaal is 10 kleure beskikbaar vir vertoning. Hulle is onderskeidelik genommer
+
+1 tot 10, 11 tot 20, 21 tot 30, ens.,
+
+sodat dieselfde kleur vertoon word vir nommers
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33..., ens.
+
+Fixed Element Width - spesifiseer die gebruikergedefinieerde elementwydte.
+
+Hierdie parameter kan gebruik word om eenvormige diskretisering op gekose entiteite af te dwing. Uiterste omsigtigheid moet toegepas word by die spesifisering van hierdie waarde, aangesien 'n klein waarde maklik tot 'n enorme probleemgrootte kan lei.
+
+In die algemeen behoort hierdie opsie nie gebruik te word nie (ongemerk) en moet diskretisering aan die _AL_- en _AG_-parameters oorgelaat word. Laasgenoemde parameters sal elemente slegs konsentreer waar analiseresultate verlang word, en sodoende die gebruik van elemente optimaliseer en die probleemgrootte tot die minimum beperk. Vir verdere bespreking, verwys na
+
+#### CAD > Properties Control Parameters
+
+Hierdie parameter kan ook gebruik word om te verhoed dat oppervlakke met groter sye as hierdie waarde tydens die kruispuntanalise gemaak word. Enige oppervlakke waarvan die sylengte hierdie afmeting oorskry, sal nie ineengestort word nie
+
+#### Analysis > Options > Collapse
+
+Tydens die diskretiseringsproses sal enige oppervlak waarvan die sylengte hierdie afmeting oorskry, onderverdeel word om te verhoed dat oppervlakke sye groter as hierdie waarde het.
+
+Vir 'n voorbeeld van die gebruik van hierdie parameter, verwys na Voorbeeld van tabulêre mynbou
+
+Matl_Code LERD/MStep - spesifiseer die materiaalkode wat vir die LERD/LSS-berekening in die blok vervang sal word.
+
+Die eerste blokkie is vir die materiaalkode.
+
+Die tweede blokkie is om die mynboustapnommer te spesifiseer wanneer die berekening gedoen moet word. As hierdie blokkie leeg gelaat word, sal die LERD-berekening vir alle stappe gedoen word.
+
+#### Analysis > Options > LERD/LSS.
+
+- Mining Step n - spesifiseer die materiaalkode wat vir hierdie blok in mynboustap n gebruik sal word. In bogenoemde voorbeeld bestaan die blok nie by stap 1 nie, word materiaal #2 (Ore) by stap 2 daarin geplaas, word dit by stap 3 uitgegrawe (materiaalkode 0 beteken om uit te grawe), en word materiaal #5 (terugvulling) uiteindelik by stap 4 geplaas. Wanneer 'n positiewe materiaalnommer gebruik word, word die materiaal teen die gespesifiseerde aanvanklike spanningstoestand in die blok geplaas en kan dit dan vervorm volgens die elastiese/plastiese eienskappe wat vir daardie materiaalnommer gestel is. Wanneer 'n negatiewe materiaalnommer gebruik word, word die materiaal teen die gespesifiseerde aanvanklike spanningstoestand in die blok geplaas, maar die spanningstoestand word ongeag die vervormings by hierdie waardes gehou, wat 'n spanningsgrenstoestand verskaf.
+
+More Steps - laat spesifikasie van bykomende mynboustappe toe.
+
+Clear All Steps - vee alle mynboustappe uit (1-100).
+
+Undo - ontkies die laaste punt wat ingevoer is en keer terug na die blokkonstruksieroetine
+
+#### CAD > Build > Undo Point
+
+Copy From… - laat toe om 'n ander blok te kies waarvandaan die entiteiteienskappe gekopieer word.
+
+Mesh - bou die blok met oppervlakke wat in kleiner dele onderverdeel is by die gespesifiseerde blokroosterspasiëring.
+
+Build - voltooi blokkonstruksie en voer die blok in die modeldatabasis in.
+
+Nadat hierdie bewerking voltooi is, is daar een laaste kans om dit ongedaan te maak en hierdie blok uit die modeldatabasis te verwyder deur die volgende te kies
+
+#### CAD > Build > Undo Build
+
+Cancel staak blokkonstruksie.
+
+Let daarop dat dit moontlik is om nulvolume-blokke te skep, byvoorbeeld deur 'n offsetvektor met nul lengte te spesifiseer. Dit laat gebruikers toe om individuele FF-oppervlakke te konstrueer indien verlang. Hoewel dit toelaatbaar is, word dit nie aanbeveel nie, aangesien dit tot ongeslote volumes kan lei.
+
+FF-blokke kan te eniger tyd in DD-vlakke ineengestort word deur bloot die elementtipe te verander
+
+#### CAD > Edit > Entity Properties
+
+In hierdie geval word die basis van die blok (die sy wat deur hoeke 1, 2, 3 en 4 gedefinieer word) die DD-vlak en word die res van die blok se sye weggegooi.
+
+Aantekeninge:
+
+Verskillende kleurnommers moet gebruik word om logiese groeperings van blokke voor te stel (bv. vir verskillende vlakke, seksies of logiese mynbou-eenhede soos ontwikkeling, afbou, ens.). Hierdie kleure is deur die gebruiker definieerbaar
+
+#### Tools > Custom Colours
+
+Map3D sal enige blokke met dieselfde kleurnommer outomaties tot enkele komplekse vorms kombineer.
+
+Aangesien dit maklik is om die vertoning van spesifieke blokkleurnommers aan en af te skakel
+
+#### View > Hide Block Colours
+
+Dit bied 'n doeltreffende metode om met komplekse modeldata te werk.
+
+Vir bespreking van modelbou-aspekte, verwys na:
+
+#### Modelbou en -wysiging
+
+Vir handleidings oor modelbou, verwys na:
+
+#### Modelbou-handleidings
+
+As die spasiebalk gedruk word, word die laaste bou-funksie wat gebruik is, outomaties geaktiveer.
+
+## 5.5.1.2 FF Loop
+
+Bou volledig driedimensionele blokke van die FF-tipe (Fictitious Force). Dit word gebruik vir 3D-uitgrawings, alternatiewe materiaalsones (ertssones of dyke) en terugvulde sones. Die blokoppervlakke sal in 'n latere stadium in die program verder in randelemente onderverdeel word. In Map3D Non-Linear kan hierdie sones swig en nie-lineêr optree.
+
+'n Paar voorbeelde wat hierdie roetine demonstreer, is onder Modelbou-handleidings te vind. Verwys spesifiek na
+
+- Video-demonstrasie van FFLoop-modelbou met veelvuldige lusse
+
+- Video-demonstrasie van FFLoop-modelvereenvoudiging deur middel van snyding
+
+- FFLoop-strekkingvoorbeeld
+
+- FFLoop-afbouplekvoorbeeld
+
+- Grootmaatmynbouvoorbeeld
+
+#### FFLoops
+
+Wanneer die roetine begin word, word die gebruiker gevra om die hoeke te kies wat die omtrek van 'n reeks vloerplanne of seksies definieer. Die rigting waarin elke lus deurloop word, maak nie saak nie. Soveel lusse as verlang kan gelyktydig gedefinieer word. Die aantal punte hoef nie op elke
+
+lus dieselfde te wees nie. Die begin- en eindpunte op elke lus (bv. punte 1 en 11 op die eerste lus, en punte 12 en 22 op die tweede) moet by dieselfde ligging wees om 'n reeks geslote lusse te definieer.
+
+![Figure from page 352](/images/page-352-img-2.png)
+
+#### Snap > Trace
+
+Individuele punte kan een op 'n slag gekies word, of alle punte langs 'n konstruksielynsegment kan gekies word met die CAD > Snap > Trace CLoop-vangfunksie.
+
+#### Snap > Win
+
+Individuele punte kan een op 'n slag gekies word, of alle punte langs veelvuldige konstruksielyne kan gekies word met die CAD > Snap > Window-vangfunksie.
+
+#### Close
+
+Die FFLoop-roetine word as voltooi beskou wanneer een van die volgende twee voorwaardes nagekom word:
+
+- die gebruiker kies die finale luspunt (d.w.s. punt #22) 'n derde keer
+
+- CAD > Build > FFLoop
+
+![Figure from page 352](/images/page-352-img-11.png)
+
+Die lusse sal dan in 'n reeks 3- of 4-sydige FF-elemente onderverdeel word. Hierdie oppervlakke sal in 'n latere stadium in die program verder in randelemente onderverdeel word. Die roetine wat hierdie onderverdeling doen, soek na hoeke wat naby mekaar is, dus moet die gebruiker sorg dat die lus só gedefinieer word dat die verbindings eenvoudig is. In bogenoemde voorbeeld word aanbeveel dat punte 4 en 5 gekies of gegenereer word.
+
+#### Leidlyne
+
+![Figure from page 353](/images/page-353-img-2.png)
+
+Vir meer komplekse vorms kan leidlyne (in geel getoon) gedefinieer word, wat die sye dwing om langs hierdie lyne onderverdeel te word. Dit word eenvoudig as konstruksielyne gedefinieer. Vir 'n voorbeeld, verwys na [https://www.map3d.com/ffloop.htm](https://www.map3d.com/ffloop.htm). Leidlyne mag nie met mekaar sny of kruis nie.
+
+#### Ekstrusie met offset
+
+Nadat die eerste geslote lus ingevoer is, kan die oorblywende punte gegenereer word deur die oorblywende punte te verskuif met CAD > Build > Offset Remaining
+
+![Figure from page 353](/images/page-353-img-6.png)
+
+#### Diverse
+
+Die koördinate van die hoeke kan vanaf die sleutelbord ingetik word
+
+#### CAD > Build > Enter Point
+
+met vryhandtekening gekies, vanaf ander entiteite (ander blokke of konstruksielyne) gekies, of gedigitaliseer
+
+#### CAD > Digitizer Setup > Activate
+
+'n Groot verskeidenheid tekenhulpmiddels is beskikbaar om te help om punte visueel uit die model te kies
+
+#### CAD > Snap
+
+Hoeke kan ontkies word met
+
+#### CAD > Build > Undo Point
+
+Hoeke kan weer gekies word met
+
+#### CAD > Build > Redo Point
+
+Wanneer blokbou voltooi is, word die gebruiker gevra om die blokeienskappe in te voer. Dit laat toe dat verskeie parameters, insluitend die blokkleur en mynboureeks, gespesifiseer word.
+
+![Figure from page 354](/images/page-354-img-8.png)
+
+Block Volume - vertoon die volume van die blok.
+
+Block Name - spesifiseer 'n beskrywende naam vir die blok.
+
+Element Type - spesifiseer die tipe randelement wat vir die blok gebruik sal word.
+
+- Fictitious Force - FF-elemente moet gebruik word vir driedimensionele kenmerke soos uitgrawings, alternatiewe materiaalsones, terugvulde afbouplekke, ens.
+
+- Displacement Discontinuity - DD-elemente moet gebruik word vir tabulêre mynbou-uitgrawings, breuke en verskuiwingsvlakke.
+
+- Inactive-elemente kan gebruik word om kenmerke te vertoon wat slegs vir visualiseringsdoeleindes ingesluit is en nie vir die werklike spanningsanalise gebruik moet word nie.
+
+Block Colour - spesifiseer die kleurnommer wat gebruik sal word om die blok te vertoon.
+
+Spesifiseer die kleurnommer wat aan elke knoppie toegewys sal word. In totaal is 10 kleure beskikbaar vir vertoning. Hulle is onderskeidelik genommer
+
+1 tot 10, 11 tot 20, 21 tot 30, ens.,
+
+sodat dieselfde kleur vertoon word vir nommers
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33..., ens.
+
+Fixed Element Width - spesifiseer die gebruikergedefinieerde elementwydte.
+
+Hierdie parameter kan gebruik word om eenvormige diskretisering op gekose entiteite af te dwing. Uiterste omsigtigheid moet toegepas word by die spesifisering van hierdie waarde, aangesien 'n klein waarde maklik tot 'n enorme probleemgrootte kan lei.
+
+In die algemeen behoort hierdie opsie nie gebruik te word nie (ongemerk) en moet diskretisering aan die _AL_- en _AG_-parameters oorgelaat word. Laasgenoemde parameters sal elemente slegs konsentreer waar analiseresultate verlang word, en sodoende die gebruik van elemente optimaliseer en die probleemgrootte tot die minimum beperk. Vir verdere bespreking, verwys na
+
+#### CAD > Properties Control Parameters
+
+Hierdie parameter kan ook gebruik word om te verhoed dat oppervlakke met groter sye as hierdie waarde tydens die kruispuntanalise gemaak word. Enige oppervlakke waarvan die sylengte hierdie afmeting oorskry, sal nie ineengestort word nie
+
+#### Analysis > Options > Collapse
+
+Tydens die diskretiseringsproses sal enige oppervlak waarvan die sylengte hierdie afmeting oorskry, onderverdeel word om te verhoed dat oppervlakke sye groter as hierdie waarde het.
+
+Vir 'n voorbeeld van die gebruik van hierdie parameter, verwys na Voorbeeld van tabulêre mynbou
+
+Matl_Code LERD/MStep - spesifiseer die materiaalkode wat vir die LERD/LSS-berekening in die blok vervang sal word.
+
+Die eerste blokkie is vir die materiaalkode.
+
+Die tweede blokkie is om die mynboustapnommer te spesifiseer wanneer die berekening gedoen moet word. As hierdie blokkie leeg gelaat word, sal die LERD-berekening vir alle stappe gedoen word.
+
+#### Analysis > Options > LERD/LSS.
+
+- Mining Step n - spesifiseer die materiaalkode wat vir hierdie blok in mynboustap n gebruik sal word. In bogenoemde voorbeeld bestaan die blok nie by stap 1 nie, word materiaal #2 (Ore) by stap 2 daarin geplaas, word dit by stap 3 uitgegrawe (materiaalkode 0 beteken om uit te grawe), en word materiaal #5 (terugvulling) uiteindelik by stap 4 geplaas. Wanneer 'n positiewe materiaalnommer gebruik word, word die materiaal teen die gespesifiseerde aanvanklike spanningstoestand in die blok geplaas en kan dit dan vervorm volgens die elastiese/plastiese eienskappe wat vir daardie materiaalnommer gestel is. Wanneer 'n negatiewe materiaalnommer gebruik word, word die materiaal teen die gespesifiseerde aanvanklike spanningstoestand in die blok geplaas, maar die spanningstoestand word ongeag die vervormings by hierdie waardes gehou, wat 'n spanningsgrenstoestand verskaf.
+
+Create Zone Blocks - as blokke met veelvuldige lusse gebou word, kan gespesifiseer word of koppelvlakke tussen elke blok geskep sal word sodat elke blok as 'n afsonderlike mynbou-eenheid hanteer kan word. Aan elk van hierdie onderafdelings sal 'n ander kleurnommer toegewys word om maklike versteek/ontsteek te vergemaklik wanneer Hide Block Colours gebruik word. As hierdie opsie nie gespesifiseer word nie, sal 'n enkele groot blok geskep word.
+
+![Figure from page 356](/images/page-356-img-1.png)
+
+Extrude into 3D - laat toe om 'n vlak lus te verskuif om die blok in 'n 3D-vorm te ekstrudeer. Hierdie bewerking kan ook met Extrude/Offset Remaining gedoen word.
+
+More Steps - laat spesifikasie van bykomende mynboustappe toe.
+
+Clear All Steps - vee alle mynboustappe uit (1-1000).
+
+Undo - ontkies die laaste punt wat ingevoer is en keer terug na die blokkonstruksieroetine
+
+#### CAD > Build > Undo Point
+
+Copy From… - laat toe om 'n ander blok te kies waarvandaan die entiteiteienskappe gekopieer word.
+
+Mesh - bou die blok met oppervlakke wat in kleiner dele onderverdeel is by die gespesifiseerde blokroosterspasiëring.
+
+Build - voltooi blokkonstruksie en voer die blok in die modeldatabasis in.
+
+Nadat hierdie bewerking voltooi is, is daar een laaste kans om dit ongedaan te maak en hierdie blok uit die modeldatabasis te verwyder deur die volgende te kies
+
+#### CAD > Build > Undo Build
+
+Cancel staak blokkonstruksie.
+
+Let daarop dat dit moontlik is om nulvolume-blokke te skep, byvoorbeeld deur 'n offsetvektor met nul lengte te spesifiseer. Dit laat gebruikers toe om individuele FF-oppervlakke te konstrueer indien verlang. Hoewel dit toelaatbaar is, word dit nie aanbeveel nie, aangesien dit tot ongeslote volumes kan lei.
+
+FF-blokke kan te eniger tyd in DD-vlakke ineengestort word deur bloot die elementtipe te verander
+
+#### CAD > Edit > Entity Properties
+
+In hierdie geval word die basis van die blok (die sy wat deur hoeke 1, 2, 3 en 4 gedefinieer word) die DD-vlak en word die res van die blok se sye weggegooi.
+
+Aantekeninge:
+
+Verskillende kleurnommers moet gebruik word om logiese groeperings van blokke voor te stel (bv. vir verskillende vlakke, seksies of logiese mynbou-eenhede soos ontwikkeling, afbou, ens.). Hierdie kleure is deur die gebruiker definieerbaar
+
+#### Tools > Custom Colours
+
+Map3D sal enige blokke met dieselfde kleurnommer outomaties tot enkele komplekse vorms kombineer.
+
+Aangesien dit maklik is om die vertoning van spesifieke blokkleurnommers aan en af te skakel
+
+#### View > Hide Block Colours
+
+Dit bied 'n doeltreffende metode om met komplekse modeldata te werk.
+
+Vir bespreking van modelbou-aspekte, verwys na:
+
+#### Modelbou en -wysiging
+
+Vir handleidings oor modelbou, verwys na:
+
+#### Modelbou-handleidings
+
+As die spasiebalk gedruk word, word die laaste bou-funksie wat gebruik is, outomaties geaktiveer.
+
+## 5.5.1.3 DD Loop
+
+Bou 'n blok van die DD-tipe (Displacement Discontinuity). Dit word gebruik vir tabulêre mynbou, dun lae of verskuiwingsvlakke. In alle weergawes van Map3D kan hierdie sones swig en nie-lineêr optree. Veelvuldige DD's kan gekombineer word om komplekse offset- en golwende vorms te skep.
+
+'n Paar voorbeelde wat hierdie roetine demonstreer, is onder Modelbou-handleidings te vind. Verwys spesifiek na
+
+- Video-demonstrasie van DDLoop-modelbou met subparallelle lyne
+
+- Video-demonstrasie van DDLoop-modelbou met binnelusse
+
+- DDLoop-pilaarvoorbeeld
+
+- Voorbeeld van tabulêre mynbou
+
+#### DDLoop
+
+Wanneer die roetine begin word, word die gebruiker gevra om 'n reeks lusse te kies wat die omtrek van die verlangde sones definieer. Die rigting waarin elke lus deurloop word, maak nie saak nie. Die begin- en eindpunt van elke lus (bv. punte 1 en 11, of 12 en 22) moet by dieselfde ligging wees om geslote lusse te definieer.
+
+![Figure from page 357](/images/page-357-img-20.png)
+
+#### Snap > Trace
+
+Individuele punte kan een op 'n slag gekies word, of alle punte langs 'n konstruksielynsegment kan gekies word met die CAD > Snap > Trace CLoop-vangfunksie.
+
+#### Snap > Win
+
+Individuele punte kan een op 'n slag gekies word, of alle punte langs veelvuldige konstruksielyne kan gekies word met die CAD > Snap > Window-vangfunksie.
+
+#### Close
+
+Die DDLoop-roetine word as voltooi beskou wanneer een van die volgende twee voorwaardes nagekom word:
+
+- die gebruiker kies die finale luspunt (d.w.s. punt #12,22) 'n derde keer
+
+- CAD > Build > DDLoop
+
+![Figure from page 358](/images/page-358-img-7.png)
+
+Die lusse sal dan in 'n reeks 3- of 4-sydige DD-elemente onderverdeel word. Hierdie oppervlakke sal in 'n latere stadium in die program verder in randelemente onderverdeel word. Die roetine wat hierdie onderverdeling doen, soek na hoeke wat naby mekaar is, dus moet die gebruiker sorg dat die lus só gedefinieer word dat die verbindings eenvoudig is. In bogenoemde voorbeeld word aanbeveel dat punte 4 en 5 gekies of gegenereer word.
+
+Die Mesh-bou-funksie (sien hieronder) kan gebruik word om die blok te bou met oppervlakke wat in kleiner dele onderverdeel is by die gespesifiseerde blokroosterspasiëring. Hierdie roetine genereer binnepunte soos benodig om goed gevormde elemente te handhaaf.
+
+#### Leidlyne
+
+Veelvuldige binnesones kan gelyktydig getrek word deur leidlyne (in geel getoon) te definieer.
+
+![Figure from page 358](/images/page-358-img-12.png)
+
+Dit word eenvoudig as konstruksielyne gedefinieer. Vir 'n voorbeeld, verwys na [https://www.map3d.com/t.htm](https://www.map3d.com/t.htm). Leidlyne moet die omtreklus van rand tot rand deurkruis. Veelvuldige leidlyne wat met mekaar sny, kan gedefinieer word om sodoende veelvuldige sones te definieer.
+
+![Figure from page 359](/images/page-359-img-1.png)
+
+#### Binnesones
+
+Veelvuldige binnesones (bv. pilare) kan gedefinieer word deur om hul periferie te trek soos hieronder getoon. Die rigting waarin die binnesone deurloop word, maak nie saak nie. Soveel binnesones as verlang kan op hierdie wyse gedefinieer word.
+
+![Figure from page 359](/images/page-359-img-4.png)
+
+Alternatiewelik kan hierdie binnesones gerieflik gekonstrueer word deur om die buitenste omtrek te trek ( CAD > Snap > Trace CLoop) en leidlyne te gebruik om die verlangde binnevorms te definieer.
+
+![Figure from page 359](/images/page-359-img-6.png)
+
+Create Zone Blocks - as DD-vlakke met veelvuldige lusse gebou word, kan gespesifiseer word of koppelvlakke tussen elke onderafdeling geskep sal word sodat elke onderafdeling as 'n afsonderlike groep DDPlanes hanteer kan word. Aan elk van hierdie onderafdelings sal 'n ander kleurnommer toegewys word om maklike versteek/ontsteek te vergemaklik wanneer Hide Block Colours gebruik word. As hierdie opsie nie gespesifiseer word nie, sal 'n enkele groot groep DDPlanes geskep word.
+
+#### Ekstrusie met offset
+
+Nadat minstens twee punte ingevoer is, kan die oorblywende punte gegenereer word deur die oorblywende punte te verskuif met CAD > Build > Offset Remaining
+
+![Figure from page 360](/images/page-360-img-3.png)
+
+Let ook daarop dat DD-elemente in FF-sones geekstrudeer kan word deur bloot die elementtipe van DD na FF te verander.
+
+#### Diverse
+
+Die koördinate van die hoeke kan vanaf die sleutelbord ingetik word
+
+#### CAD > Build > Enter Point
+
+met vryhandtekening gekies, vanaf ander entiteite (ander blokke of konstruksielyne) gekies, of gedigitaliseer
+
+#### CAD > Digitizer Setup > Activate
+
+'n Groot verskeidenheid tekenhulpmiddels is beskikbaar om te help om punte visueel uit die model te kies
+
+#### CAD > Snap
+
+Hoeke kan ontkies word met
+
+#### CAD > Build > Undo Point
+
+Hoeke kan weer gekies word met
+
+#### CAD > Build > Redo Point
+
+Wanneer blokbou voltooi is, word die gebruiker gevra om die blokeienskappe in te voer. Dit laat toe dat verskeie parameters, insluitend die blokkleur en mynboureeks, gespesifiseer word.
+
+![Figure from page 361](/images/page-361-img-1.png)
+
+DDPlane Area - vertoon die gesamentlike oppervlakte van al die DDPlanes wat in die DDLoop ingesluit is.
+
+Block Name - spesifiseer 'n beskrywende naam vir die blok.
+
+Element Type - spesifiseer die tipe randelement wat vir die blok gebruik sal word.
+
+- Displacement Discontinuity - DD-tipe elemente moet gebruik word vir tabulêre mynbou-uitgrawings, breuke en verskuiwingsvlakke.
+
+- Fictitious Force - FF-tipe elemente moet gebruik word vir driedimensionele kenmerke soos uitgrawings, alternatiewe materiaalsones, terugvulde afbouplekke, ens.
+
+- Inactive-elemente kan gebruik word om kenmerke te vertoon wat slegs vir visualiseringsdoeleindes ingesluit is en nie vir die werklike spanningsanalise gebruik moet word nie.
+
+Block Colour - spesifiseer die kleurnommer wat gebruik sal word om die blok te vertoon.
+
+Spesifiseer die kleurnommer wat aan elke knoppie toegewys sal word. In totaal is 10 kleure beskikbaar vir vertoning. Hulle is onderskeidelik genommer
+
+1 tot 10, 11 tot 20, 21 tot 30, ens.,
+
+sodat dieselfde kleur vertoon word vir nommers
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33..., ens.
+
+Fixed Element Width - spesifiseer die gebruikergedefinieerde elementwydte.
+
+Hierdie parameter kan gebruik word om eenvormige diskretisering op gekose entiteite af te dwing. Uiterste omsigtigheid moet toegepas word by die spesifisering van hierdie waarde, aangesien 'n klein waarde maklik tot 'n enorme probleemgrootte kan lei.
+
+In die algemeen behoort hierdie opsie nie gebruik te word nie (ongemerk) en moet diskretisering aan die _AL_- en _AG_-parameters oorgelaat word. Laasgenoemde parameters sal elemente slegs konsentreer waar analiseresultate verlang word, en sodoende die gebruik van elemente optimaliseer en die probleemgrootte tot die minimum beperk. Vir verdere bespreking, verwys na
+
+#### CAD > Properties Control Parameters
+
+Hierdie parameter kan ook gebruik word om te verhoed dat oppervlakke met groter sye as hierdie waarde tydens die kruispuntanalise gemaak word. Enige oppervlakke waarvan die sylengte hierdie afmeting oorskry, sal nie ineengestort word nie
+
+#### Analysis > Options > Collapse
+
+Tydens die diskretiseringsproses sal enige oppervlak waarvan die sylengte hierdie afmeting oorskry, onderverdeel word om te verhoed dat oppervlakke sye groter as hierdie waarde het.
+
+Vir 'n voorbeeld van die gebruik van hierdie parameter, verwys na Voorbeeld van tabulêre mynbou
+
+Matl_Code LERD/MStep - spesifiseer die materiaalkode wat vir die LERD/LSS-berekening in die blok vervang sal word.
+
+Die eerste blokkie is vir die materiaalkode.
+
+Die tweede blokkie is om die mynboustapnommer te spesifiseer wanneer die berekening gedoen moet word. As hierdie blokkie leeg gelaat word, sal die LERD-berekening vir alle stappe gedoen word.
+
+#### Analysis > Options > LERD/LSS.
+
+#### Analysis > Options > LERD/LSS
+
+DDPlane Thickness - spesifiseer die dikte van die materiaal wat in die DD-element ingevoeg is (d.w.s. breukklei, laagwydte, mynbouwydte of pilaarhoogte).
+
+Normale verplasing (sluiting) van die kenmerk wanneer dit opgevul is, sal tot hierdie dikte beperk word. Verder word die normale verplasing (sluiting) en skuifverplasing (rit) deur die dikte gedeel om die rek te bepaal wat in die opvullingsmateriaal voorkom
+
+Fault-Gouge in DD planes
+
+Backfill-Hyperbolic in DD planes Equilibrated-Gouge in DD planes
+
+Mohr-Coulomb in DD planes
+
+Hierdie parameter moet gespesifiseer word in dieselfde eenhede as wat gebruik word om die koördinaatposisies te spesifiseer (bv. meter of voet).
+
+- Mining Step n - spesifiseer die materiaalkode wat vir hierdie blok in mynboustap n gebruik sal word. In bogenoemde voorbeeld bestaan die blok nie by stap 1 nie, word materiaal #2 (Ore) by stap 2 daarin geplaas, word dit by stap 3 uitgegrawe (materiaalkode 0 beteken om uit te grawe), en word materiaal #5 (terugvulling) uiteindelik by stap 4 geplaas. Wanneer 'n positiewe materiaalnommer gebruik word, word die materiaal teen die gespesifiseerde aanvanklike spanningstoestand in die blok geplaas en kan dit dan vervorm volgens die elastiese/plastiese eienskappe wat vir daardie materiaalnommer gestel is. Wanneer 'n negatiewe materiaalnommer gebruik word, word die materiaal teen die gespesifiseerde aanvanklike spanningstoestand in die blok geplaas, maar die spanningstoestand word ongeag die vervormings by hierdie waardes gehou, wat 'n spanningsgrenstoestand verskaf.
+
+Extrude into FFs - laat toe om 'n DD-vlak in 'n FF-blok te ekstrudeer. Daar sal gevra word vir die ekstrusievektor
+
+More Steps - laat spesifikasie van bykomende mynboustappe toe.
+
+Clear All Steps - vee alle mynboustappe uit (1-1000).
+
+Undo - ontkies die laaste punt wat ingevoer is en keer terug na die blokkonstruksieroetine
+
+#### CAD > Build > Undo Point
+
+Copy From… - laat toe om 'n ander blok te kies waarvandaan die entiteiteienskappe gekopieer word.
+
+Mesh - bou die blok met oppervlakke wat in kleiner dele onderverdeel is by die gespesifiseerde blokroosterspasiëring. Hierdie roetine genereer binnepunte soos benodig om goed gevormde elemente te handhaaf.
+
+Build - voltooi blokkonstruksie en voer die blok in die modeldatabasis in.
+
+Nadat hierdie bewerking voltooi is, is daar een laaste kans om dit ongedaan te maak en hierdie blok uit die modeldatabasis te verwyder deur die volgende te kies
+
+#### CAD > Build > Undo Build
+
+Cancel staak blokkonstruksie.
+
+Let daarop dat dit moontlik is om nulvolume-blokke te skep, byvoorbeeld deur 'n offsetvektor met nul lengte te spesifiseer. Dit laat gebruikers toe om individuele FF-oppervlakke te konstrueer indien verlang. Hoewel dit toelaatbaar is, word dit nie aanbeveel nie, aangesien dit tot ongeslote volumes kan lei.
+
+DD-blokke kan te eniger tyd in 3D FF-blokke geekstrudeer word deur bloot die elementtipe te verander
+
+#### CAD > Edit > Entity Properties
+
+![Figure from page 363](/images/page-363-img-19.png)
+
+In hierdie geval definieer hoeke 1 tot 8 die basis van die blok. Die bokant en sye word outomaties tydens die ekstrusieproses gegenereer.
+
+Let daarop dat dit moontlik is om nulvolume-blokke te skep, byvoorbeeld deur 'n offsetvektor met nul lengte te spesifiseer. Dit laat gebruikers toe om individuele FF-oppervlakke te konstrueer indien verlang. Hoewel dit toelaatbaar is, word dit nie aanbeveel nie, aangesien dit tot ongeslote volumes kan lei.
+
+Aantekeninge:
+
+Verskillende kleurnommers moet gebruik word om logiese groeperings van blokke voor te stel (bv. vir verskillende vlakke, seksies of logiese mynbou-eenhede soos ontwikkeling, afbou, ens.). Hierdie kleure is deur die gebruiker definieerbaar
+
+#### Tools > Custom Colours
+
+Map3D sal enige blokke met dieselfde kleurnommer outomaties tot enkele komplekse vorms kombineer.
+
+Aangesien dit maklik is om die vertoning van spesifieke blokkleurnommers aan en af te skakel
+
+#### View > Hide Block Colours
+
+Dit bied 'n doeltreffende metode om met komplekse modeldata te werk.
+
+Vir bespreking van modelbou-aspekte, verwys na:
+
+#### Modelbou en -wysiging
+
+Vir handleidings oor modelbou, verwys na:
+
+#### Modelbou-handleidings
+
+As die spasiebalk gedruk word, word die laaste bou-funksie wat gebruik is, outomaties geaktiveer.
+
+## 5.5.1.4 Tunnel
+
+Bou 'n Tunnel (FF - blok van die Fictitious Force-tipe). Dit word gebruik om 'n 3D-tonnel te konstrueer deur 'n dwarssnit langs die tonnelpad te ekstrudeer. Die tonneloppervlakke sal in 'n latere stadium in die program verder in randelemente onderverdeel word.
+
+#### Tunnel
+
+Tonnelbou verloop in drie fases:
+
+- 1) Kies die tonnelprofiel;
+
+- 2) Kies die tonnelverwysingspunt;
+
+- 3) Kies die tonnelpad/-uitleg.
+
+**Fase 1 - Tonnelprofiel**
+
+![Figure from page 364](/images/page-364-img-19.png)
+
+Wanneer die roetine begin word, word die gebruiker gevra om 'n tonnelprofiel te kies:
+
+- dit moet 'n geslote lus vorm
+
+- dit kan in enige verlangde oriëntasie gekonstrueer word (x-y, y-z, x-z of enige gebruikergedefinieerde oriëntasie) `o` let daarop dat indien die profiel in die x-y-vlak gekonstrueer word, die y-rigting as opwaarts gebruik sal word `o` andersins, indien die profiel in die y-z- of x-z-vlak gekonstrueer word, die z-rigting as opwaarts gebruik sal word
+
+- hou by die keuse hiervan in gedagte dat hierdie tonnelprofiel weg van die kykpunt af geekstrudeer sal word (soos deur die rooi pyle hieronder getoon)
+
+- dit kan as 'n reeks punte gekies word op 'n wyse soortgelyk aan hoe konstruksielyne gekies word CAD > Build > Construction Lines
+
+- alternatiewelik kan 'n vorm wat vooraf met konstruksielyne gedefinieer is, gekies word met byvoorbeeld CAD > Snap > Trace CLoop
+
+- alle vang- en boufunksies kan tydens profielkeuse gebruik word, insluitend CAD > Build > Offset Remaining
+
+Hier word 'n tonnelprofiel in groen getoon. Die rooi pyle toon die rigting waarin die tonnel tydens fase 3 - tonnelpad/-uitleg geekstrudeer sal word.
+
+![Figure from page 365](/images/page-365-img-5.png)
+
+Map3D sal 'n voltooide tonnelprofiel bespeur wanneer die lus gesluit is. Daar sal dan na fase 2 - tonnelverwysingspunt gegaan word.
+
+**Fase 2 - Tonnelverwysingspunt**
+
+![Figure from page 365](/images/page-365-img-8.png)
+
+Die tonnelverwysingspunt verteenwoordig die ligging op die tonnelprofiel wat gebruik sal word om die profiel op die tonnelpad/-uitleg te posisioneer.
+
+Hieronder is die onderste regterhoek as die verwysingspunt gekies.
+
+![Figure from page 366](/images/page-366-img-1.png)
+
+Sodra die verwysingspunt gekies is, sal daar na fase 3 - tonnelpad/-uitleg gegaan word.
+
+Let daarop dat indien die verkeerde verwysingspunt gekies word, die keuse eenvoudig ongedaan gemaak kan word met óf CAD > Build > Undo Build óf deur die Escape-sleutel te druk.
+
+**Fase 3 - Tonnelpad/-uitleg**
+
+![Figure from page 366](/images/page-366-img-5.png)
+
+Die tonnelpad/-uitleg kan nou gekies word:
+
+- die profiel wat hierbo gekies is, sal langs die pad/uitleg geekstrudeer word
+
+- die pad/uitleg kan gekies word op 'n wyse soortgelyk aan hoe konstruksielyne gekies word CAD > Build > Construction Lines
+
+- alternatiewelik kan die pad/uitleg langs 'n stel vooraf gedefinieerde konstruksielyne gekies word
+
+- geslote tonnellusse is aanvaarbaar
+
+- hellende tonnelpaaie is aanvaarbaar
+
+- alle vang- en boufunksies kan tydens profielkeuse gebruik word, insluitend CAD > Build > Offset Remaining
+
+![Figure from page 367](/images/page-367-img-1.png)
+
+![Figure from page 368](/images/page-368-img-1.png)
+
+Bo aan die linkerkant is die eerste twee punte op die pad in die horisontale vlak gekies (minder as 45° opwaarts of afwaarts hellend), dus word die tonnel as 'n horisontale strekking geekstrudeer met die snit vertikaal georiënteer soos getoon. Aan die regterkant is die eerste twee punte op die pad in die vertikale vlak gekies (meer as 45° opwaarts of afwaarts hellend), dus word die tonnel as 'n vertikale skag geekstrudeer met die snit byna horisontaal georiënteer soos getoon.
+
+Die tonnelpad/-uitleg word as voltooi beskou wanneer een van die volgende twee voorwaardes nagekom word:
+
+- die gebruiker kies die finale punt 'n tweede keer
+
+- CAD > Build > Tunnel
+
+Wanneer dit voltooi is, sal die tonnel soos hieronder getoon gekonstrueer word.
+
+![Figure from page 369](/images/page-369-img-1.png)
+
+![Figure from page 370](/images/page-370-img-2.png)
+
+#### Diverse
+
+Die koördinate van die hoeke kan vanaf die sleutelbord ingetik word
+
+#### CAD > Build > Enter Point
+
+met vryhandtekening gekies, vanaf ander entiteite (ander blokke of konstruksielyne) gekies, of gedigitaliseer
+
+CAD > Digitizer Setup > Activate
+
+'n Groot verskeidenheid tekenhulpmiddels is beskikbaar om te help om punte visueel uit die model te kies
+
+CAD > Snap
+
+Hoeke kan ontkies word met
+
+#### CAD > Build > Undo Point
+
+Hoeke kan weer gekies word met
+
+CAD > Build > Redo Point
+
+Wanneer blokbou voltooi is, word die gebruiker gevra om die blokeienskappe in te voer. Dit laat toe dat verskeie parameters, insluitend die blokkleur en mynboureeks, gespesifiseer word.
+
+![Figure from page 371](/images/page-371-img-2.png)
+
+Block Volume - vertoon die volume van die blok.
+
+Block Name - spesifiseer 'n beskrywende naam vir die blok.
+
+Element Type - spesifiseer die tipe randelement wat vir die blok gebruik sal word.
+
+- Fictitious Force - FF-elemente moet gebruik word vir driedimensionele kenmerke soos uitgrawings, alternatiewe materiaalsones, terugvulde afbouplekke, ens.
+
+- Inactive-elemente kan gebruik word om kenmerke te vertoon wat slegs vir visualiseringsdoeleindes ingesluit is en nie vir die werklike spanningsanalise gebruik moet word nie.
+
+Block Colour - spesifiseer die kleurnommer wat gebruik sal word om die blok te vertoon.
+
+Spesifiseer die kleurnommer wat aan elke knoppie toegewys sal word. In totaal is 10 kleure beskikbaar vir vertoning. Hulle is onderskeidelik genommer
+
+1 tot 10, 11 tot 20, 21 tot 30, ens.,
+
+sodat dieselfde kleur vertoon word vir nommers
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33..., ens.
+
+Fixed Element Width - spesifiseer die gebruikergedefinieerde elementwydte.
+
+Hierdie parameter kan gebruik word om eenvormige diskretisering op gekose entiteite af te dwing. Uiterste omsigtigheid moet toegepas word by die spesifisering van hierdie waarde, aangesien 'n klein waarde maklik tot 'n enorme probleemgrootte kan lei.
+
+In die algemeen behoort hierdie opsie nie gebruik te word nie (ongemerk) en moet diskretisering aan die _AL_- en _AG_-parameters oorgelaat word. Laasgenoemde parameters sal elemente slegs konsentreer waar analiseresultate verlang word, en sodoende die gebruik van elemente optimaliseer en die probleemgrootte tot die minimum beperk. Vir verdere bespreking, verwys na
+
+#### CAD > Properties Control Parameters
+
+Hierdie parameter kan ook gebruik word om te verhoed dat oppervlakke met groter sye as hierdie waarde tydens die kruispuntanalise gemaak word. Enige oppervlakke waarvan die sylengte hierdie afmeting oorskry, sal nie ineengestort word nie
+
+#### Analysis > Options > Collapse
+
+Tydens die diskretiseringsproses sal enige oppervlak waarvan die sylengte hierdie afmeting oorskry, onderverdeel word om te verhoed dat oppervlakke sye groter as hierdie waarde het.
+
+Vir 'n voorbeeld van die gebruik van hierdie parameter, verwys na Voorbeeld van tabulêre mynbou
+
+Matl_Code LERD/MStep - spesifiseer die materiaalkode wat vir die LERD/LSS-berekening in die blok vervang sal word.
+
+Die eerste blokkie is vir die materiaalkode.
+
+Die tweede blokkie is om die mynboustapnommer te spesifiseer wanneer die berekening gedoen moet word. As hierdie blokkie leeg gelaat word, sal die LERD-berekening vir alle stappe gedoen word.
+
+#### Analysis > Options > LERD/LSS.
+
+- Mining Step n - spesifiseer die materiaalkode wat vir hierdie blok in mynboustap n gebruik sal word. In bogenoemde voorbeeld bestaan die blok nie by stap 1 nie, word materiaal #2 (Ore) by stap 2 daarin geplaas, word dit by stap 3 uitgegrawe (materiaalkode 0 beteken om uit te grawe), en word materiaal #5 (terugvulling) uiteindelik by stap 4 geplaas. Wanneer 'n positiewe materiaalnommer gebruik word, word die materiaal teen die gespesifiseerde aanvanklike spanningstoestand in die blok geplaas en kan dit dan vervorm volgens die elastiese/plastiese eienskappe wat vir daardie materiaalnommer gestel is. Wanneer 'n negatiewe materiaalnommer gebruik word, word die materiaal teen die gespesifiseerde aanvanklike spanningstoestand in die blok geplaas, maar die spanningstoestand word ongeag die vervormings by hierdie waardes gehou, wat 'n spanningsgrenstoestand verskaf.
+
+Generate Separate Loop Blocks - Daar kan gespesifiseer word of koppelvlakke tussen elke blok geskep sal word sodat elke blok as 'n afsonderlike mynbou-eenheid hanteer kan word (soos hieronder getoon). As hierdie opsie nie gespesifiseer word nie, sal 'n enkele groot blok geskep word.
+
+![Figure from page 373](/images/page-373-img-1.png)
+
+More Steps - laat spesifikasie van bykomende mynboustappe toe.
+
+Clear All Steps - vee alle mynboustappe uit (1-100).
+
+Undo - ontkies die laaste punt wat ingevoer is en keer terug na die tonnelkonstruksieroetine
+
+#### CAD > Build > Undo Point
+
+Copy From… - laat toe om 'n ander blok te kies waarvandaan die entiteiteienskappe gekopieer word.
+
+Mesh - bou die blok met oppervlakke wat in kleiner dele onderverdeel is by die gespesifiseerde blokroosterspasiëring.
+
+Build - voltooi blokkonstruksie en voer die blok in die modeldatabasis in.
+
+Nadat hierdie bewerking voltooi is, is daar een laaste kans om dit ongedaan te maak en hierdie blok uit die modeldatabasis te verwyder deur die volgende te kies
+
+#### CAD > Build > Undo Build
+
+Cancel staak blokkonstruksie.
+
+Aantekeninge:
+
+Verskillende kleurnommers moet gebruik word om logiese groeperings van blokke voor te stel (bv. vir verskillende vlakke, seksies of logiese mynbou-eenhede soos ontwikkeling, afbou, ens.). Hierdie kleure is deur die gebruiker definieerbaar
+
+#### Tools > Custom Colours
+
+Map3D sal enige blokke met dieselfde kleurnommer outomaties tot enkele komplekse vorms kombineer.
+
+Aangesien dit maklik is om die vertoning van spesifieke blokkleurnommers aan en af te skakel
+
+#### View > Hide Block Colours
+
+Dit bied 'n doeltreffende metode om met komplekse modeldata te werk.
+
+Vir bespreking van modelbou-aspekte, verwys na:
+
+#### Modelbou en -wysiging
+
+Vir handleidings oor modelbou, verwys na:
+
+Modelbou-handleidings
+
+As die spasiebalk gedruk word, word die laaste bou-funksie wat gebruik is, outomaties geaktiveer.
+
+## 5.5.1.5 Grid Plane
+
+Bou 'n roostervlak. Analiseresultate (spannings, rekke en verplasings) word op hierdie roostervlakke bereken. Elke roostervlak sal in 'n latere stadium in die program verder onderverdeel word.
+
+Hierdie funksie gebruik dieselfde konstruksiefunksionaliteit as CAD > Build > DDLoop
+
+CAD > Build > Grid Line.
+
+Let daarop dat lynroosters geskep kan word met
+
+![Figure from page 374](/images/page-374-img-18.png)
+
+Wanneer die roetine begin word, word die gebruiker gevra om 'n geslote lus van hoeke te kies wat die omtrek van die roostervlak definieer. Die roostervlak word as voltooi beskou wanneer óf die finale hoek dieselfde as die eerste hoek gekies word, óf die gebruiker die bou-GPlane-nutsbalkknoppie kies
+
+CAD > Build > Grid Plane
+
+**Snap > Trace**
+
+Individuele punte kan een op 'n slag gekies word, of alle punte langs 'n konstruksielynsegment kan gekies word met die CAD > Snap > Trace CLoop-vangfunksie.
+
+#### Snap > Win
+
+Individuele punte kan een op 'n slag gekies word, of alle punte langs veelvuldige konstruksielyne kan gekies word
+
+met die CAD > Snap > Window-vangfunksie.
+
+![Figure from page 375](/images/page-375-img-3.png)
+
+Nadat minstens twee punte ingevoer is, kan die oorblywende punte gegenereer word deur die oorblywende punte te verskuif
+
+#### CAD > Build > Offset Remaining
+
+Die koördinate van die hoeke kan vanaf die sleutelbord ingetik word
+
+#### CAD > Build > Enter Point
+
+met vryhandtekening gekies, vanaf ander entiteite (ander blokke of konstruksielyne) gekies, of gedigitaliseer
+
+#### CAD > Digitizer Setup > Activate
+
+'n Groot verskeidenheid tekenhulpmiddels is beskikbaar om te help om punte visueel uit die model te kies
+
+#### CAD > Snap
+
+Hoeke kan ontkies word met
+
+#### CAD > Build > Undo Point
+
+Hoeke kan weer gekies word met
+
+#### CAD > Build > Redo Point
+
+Wanneer roostervlakkonstruksie voltooi is, word die gebruiker gevra om die eienskappe in te voer. Dit laat toe dat 'n naam vir die roostervlak gespesifiseer word.
+
+![Figure from page 375](/images/page-375-img-23.png)
+
+Name - spesifiseer 'n beskrywende naam vir die rooster.
+
+Grid Type - spesifiseer of die rooster aktief (in die spanningsanalise gebruik) of onaktief (nie in die spanningsanalise gebruik nie) moet wees.
+
+Fixed Grid Spacing - spesifiseer die gebruikergedefinieerde roosterspasiëring.
+
+Hierdie parameter kan gebruik word om eenvormige diskretisering op gekose roosters af te dwing. Uiterste omsigtigheid moet toegepas word by die spesifisering van hierdie waarde, aangesien 'n klein waarde maklik tot 'n enorme probleemgrootte kan lei.
+
+In die algemeen behoort hierdie opsie nie gebruik te word nie (ongemerk) en moet diskretisering aan die _AG_-parameter oorgelaat word. Laasgenoemde parameter sal elemente slegs konsentreer waar analiseresultate verlang word, en sodoende die gebruik van elemente optimaliseer en die probleemgrootte tot die minimum beperk.
+
+#### CAD > Properties Control Parameters
+
+Create Zone Blocks - as roostervlakke met veelvuldige lusse gebou word, kan gespesifiseer word of koppelvlakke tussen elke onderafdeling geskep sal word sodat elke onderafdeling as 'n afsonderlike groep GPlanes hanteer kan word. Aan elk van hierdie onderafdelings sal 'n ander kleurnommer toegewys word om maklike versteek/ontsteek te vergemaklik wanneer Hide Grid Colours gebruik word. As hierdie opsie nie gespesifiseer word nie, sal 'n enkele groot groep GPlanes geskep word.
+
+Undo - ontkies die laaste punt wat ingevoer is en keer terug na die roosterkonstruksieroetine
+
+#### CAD > Build > Undo Point
+
+Build - voltooi roosterkonstruksie en voer die blok in die modeldatabasis in.
+
+Nadat hierdie bewerking voltooi is, is daar een laaste kans om dit ongedaan te maak en hierdie rooster uit die modeldatabasis te verwyder deur die volgende te kies
+
+#### CAD > Build > Undo Build
+
+Cancel - staak roosterkonstruksie.
+
+Vir voorbeelde van die gebruik van veldpunt-roostervlakke, verwys na:
+
+#### Modelbou-handleidings
+
+As die spasiebalk gedruk word, word die laaste bou-funksie wat gebruik is, outomaties geaktiveer.
+
+## 5.5.1.6 Grid Line
+
+Bou 'n roosterlyn. Analiseresultate (spannings, rekke en verplasings) word op hierdie roosterlyne bereken. Elke roosterlyn sal in 'n latere stadium in die program verder onderverdeel word.
+
+#### CAD > Build > Construction Lines
+
+Hierdie funksie gebruik dieselfde konstruksiefunksionaliteit as
+
+#### CAD > Build > Grid Plane.
+
+Let daarop dat roostervlakke geskep kan word met
+
+**2**
+
+**1**
+
+Wanneer die roetine begin word, word die gebruiker gevra om veelvuldige hoeke te kies wat punte langs die roosterlyn definieer.
+
+Die roosterlyn word as voltooi beskou wanneer óf die finale hoek twee keer gekies word óf die gebruiker die volgende kies
+
+CAD > Build > Grid Line
+
+![Figure from page 377](/images/page-377-img-2.png)
+
+Nadat die eerste punt ingevoer is, kan die oorblywende punt gegenereer word deur te verskuif
+
+#### CAD > Build > Offset Remaining
+
+Die koördinate van die hoeke kan vanaf die sleutelbord ingetik word
+
+#### CAD > Build > Enter Point
+
+met vryhandtekening gekies, vanaf ander entiteite (ander blokke of konstruksielyne) gekies, of gedigitaliseer
+
+#### CAD > Digitizer Setup > Activate
+
+'n Groot verskeidenheid tekenhulpmiddels is beskikbaar om te help om punte visueel uit die model te kies
+
+#### CAD > Snap
+
+Hoeke kan ontkies word met
+
+#### CAD > Build > Undo Point
+
+Hoeke kan weer gekies word met
+
+#### CAD > Build > Redo Point
+
+Wanneer roostervlakkonstruksie voltooi is, word die gebruiker gevra om die eienskappe in te voer. Dit laat toe dat 'n naam vir die roosterlyn gespesifiseer word.
+
+![Figure from page 377](/images/page-377-img-22.png)
+
+Name - spesifiseer 'n beskrywende naam vir die rooster.
+
+Grid Type - spesifiseer of die rooster aktief (in die spanningsanalise gebruik) of onaktief (nie in die spanningsanalise gebruik nie) moet wees.
+
+Fixed Grid Spacing - spesifiseer die gebruikergedefinieerde roosterspasiëring.
+
+Hierdie parameter kan gebruik word om eenvormige diskretisering op gekose roosters af te dwing. Uiterste omsigtigheid moet toegepas word by die spesifisering van hierdie waarde, aangesien 'n klein waarde maklik tot 'n enorme probleemgrootte kan lei.
+
+In die algemeen behoort hierdie opsie nie gebruik te word nie (ongemerk) en moet diskretisering aan die _AG_-parameter oorgelaat word. Laasgenoemde parameter sal elemente slegs konsentreer waar analiseresultate verlang word, en sodoende die gebruik van elemente optimaliseer en die probleemgrootte tot die minimum beperk.
+
+#### CAD > Properties Control Parameters
+
+Undo - ontkies die laaste punt wat ingevoer is en keer terug na die roosterkonstruksieroetine
+
+#### CAD > Build > Undo Point
+
+Build - voltooi roosterkonstruksie en voer die blok in die modeldatabasis in.
+
+Nadat hierdie bewerking voltooi is, is daar een laaste kans om dit ongedaan te maak en hierdie rooster uit die modeldatabasis te verwyder deur die volgende te kies
+
+#### CAD > Build > Undo Build
+
+Cancel - staak roosterkonstruksie.
+
+Vir voorbeelde van die gebruik van veldpunt-roostervlakke, verwys na:
+
+#### Modelbou-handleidings
+
+As die spasiebalk gedruk word, word die laaste bou-funksie wat gebruik is, outomaties geaktiveer.
+
+## 5.5.1.7 Construction Lines
+
+Bou konstruksielyne. Hierdie is bedoel om die mynbou-omtrekke voor te stel en word as hulpmiddels vir die bou van die model gebruik. Konstruksielyne word gewoonlik van tekeninge gedigitaliseer of vanaf ander CAD-pakkette ingevoer.
+
+![Figure from page 378](/images/page-378-img-15.png)
+
+Wanneer die roetine begin word, word die gebruiker gevra om 'n reeks hoeke te kies wat die omtrek van die verlangde sone definieer. Die konstruksielyn word as voltooi beskou wanneer óf die 1ste hoek herhaal word óf die gebruiker die volgende kies
+
+CAD > Build > Construction Lines
+
+![Figure from page 378](/images/page-378-img-19.png)
+
+Nadat minstens twee punte ingevoer is, kan die oorblywende punte gegenereer word deur die oorblywende punte te verskuif
+
+#### CAD > Build > Offset Remaining
+
+Die koördinate van die hoeke kan vanaf die sleutelbord ingetik word
+
+#### CAD > Build > Enter Point
+
+met vryhandtekening gekies, vanaf ander entiteite (ander blokke of konstruksielyne) gekies, of gedigitaliseer
+
+#### CAD > Digitizer Setup > Activate
+
+'n Groot verskeidenheid tekenhulpmiddels is beskikbaar om te help om punte visueel uit die model te kies
+
+#### CAD > Snap
+
+Hoeke kan ontkies word met
+
+#### CAD > Build > Undo Point
+
+Hoeke kan weer gekies word met
+
+#### CAD > Build > Redo Point
+
+Wanneer blokbou voltooi is, word die gebruiker gevra om die eienskappe in te voer. Dit laat toe dat die kleur van die konstruksielyn gespesifiseer word.
+
+![Figure from page 379](/images/page-379-img-17.png)
+
+Colour - spesifiseer die kleurnommer wat gebruik sal word om die konstruksielyn te vertoon. In totaal is 10 kleure beskikbaar vir vertoning. Hulle is onderskeidelik genommer
+
+1 tot 10, 11 tot 20, 21 tot 30, ens.,
+
+sodat dieselfde kleur vertoon word vir nommers
+
+1, 11, 21..., 2, 22, 32..., 3, 23, 33..., ens.
+
+Undo - ontkies die laaste punt wat ingevoer is en keer terug na die konstruksielynroosterboubroetine.
+
+#### CAD > Build > Undo Point
+
+Build - voltooi roosterkonstruksie en voer die blok in die modeldatabasis in.
+
+Nadat hierdie bewerking voltooi is, is daar een laaste kans om dit ongedaan te maak en hierdie rooster uit die modeldatabasis te verwyder deur die volgende te kies
+
+#### CAD > Build > Undo Build
+
+Cancel - staak lynkonstruksie.
+
+Aantekeninge
+
+Verskillende kleurnommers moet gebruik word om logiese groeperings van konstruksielyne voor te stel (bv. vir verskillende vlakke, seksies of logiese mynbou-eenhede soos ontwikkeling, afbou, ens.). Hierdie kleure is deur die gebruiker definieerbaar
+
+#### Tools > Custom Colours
+
+Aangesien dit maklik is om die vertoning van spesifieke konstruksielynkleurnommers aan en af te skakel
+
+#### View > Hide Block Colours
+
+Dit bied 'n doeltreffende metode om met komplekse konstruksielyndata te werk.
+
+Vir voorbeelde van die gebruik van konstruksielyne in modelbou, verwys na:
+
+#### Modelbou-handleidings
+
+As die spasiebalk gedruk word, word die laaste bou-funksie wat gebruik is, outomaties geaktiveer.
+
+## 5.5.1.8 Enter Point
+
+Die koördinate van die hoeke kan tydens konstruksie van die volgende entiteite vanaf die sleutelbord ingetik word:
+
+#### CAD > Build > Block
+
+CAD > Build > FF Loop
+
+CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+#### CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+![Figure from page 380](/images/page-380-img-26.png)
+
+X, Y and Z – coordinate spesifiseer die koördinate van die punt.
+
+Pick - aktiveer die wyserkruishare wat interaktiewe keuse van die punt uit die model toelaat.
+
+Om te help om punte visueel uit die model te kies, is alle vangfunksies beskikbaar.
+
+#### CAD > Snap
+
+Sodra dit gekies is, word die koördinate van die punt in die dialoogkassie vertoon.
+
+## 5.5.1.9 Extrude/Offset Remaining
+
+Ekstrudeer 'n gedeeltelik gekonstrueerde entiteit om te help met die generering van die oorblywende punte tydens konstruksie van die volgende entiteite:
+
+#### CAD > Build > Block
+
+CAD > Build > FF Loop
+
+CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+![Figure from page 83](/images/page-83-img-1.png)
+
+X, Y and Z – offset spesifiseer die komponente van die offsetvektor. Alle gekose entiteite sal met hierdie hoeveelheid verskuif word.
+
+Pick - aktiveer die wyserkruishare wat interaktiewe keuse van die offsetvektor uit die model toelaat. Dit vereis dat twee punte gekies word om hierdie vektor te definieer.
+
+Length, Plunge and Direction - spesifiseer die komponente van die offsetvektor. Alle gekose entiteite sal met hierdie hoeveelheid verskuif word.
+
+Norm - aktiveer die wyser wat interaktiewe keuse van 'n oppervlak toelaat waarteen die offsetvektor normaal gemaak moet word. Dit vereis dat twee punte gekies word om hierdie vektor te definieer. Sodra dit gekies is, word die komponente van die offsetvektor in die dialoogkassie vertoon.
+
+Om te help om punte visueel uit die model te kies, is alle vangfunksies beskikbaar.
+
+#### CAD > Snap
+
+Sodra dit gekies is, word die komponente van die offsetvektor in die dialoogkassie vertoon.
+
+![Figure from page 382](/images/page-382-img-8.png)
+
+Byvoorbeeld, as die basis van 'n 3D-blok (punte 1, 2, 3 en 4) gekonstrueer is en die oorblywende punte (5, 6, 7 en 8) op een meter hoogte bo die basis gegenereer moet word, sou die offsetvektor eenvoudig as (0,0,1) ingevoer word.
+
+![Figure from page 382](/images/page-382-img-10.png)
+
+Let daarop dat dit moontlik is om nulvolume-blokke te skep, byvoorbeeld deur 'n offsetvektor met nul lengte te spesifiseer. Dit laat gebruikers toe om individuele FF-oppervlakke te konstrueer indien verlang. Hoewel dit toelaatbaar is, word dit nie aanbeveel nie, aangesien dit tot ongeslote volumes kan lei.
+
+## 5.5.1.10 Undo Point
+
+Tydens blokkonstruksie word punte in volgorde gekies. Dit laat toe dat punte ontkies word tydens konstruksie van die volgende entiteite:
+
+CAD > Build > Block
+
+CAD > Build > FF Loop
+
+CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 116](/images/page-116-img-10.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+Enige ontkiesde punte kan weer gekies word met
+
+#### CAD > Build > Redo Point
+
+Nadat blokkonstruksie voltooi is, kan dit ongedaan gemaak word en die blok uit die modeldatabasis verwyder word deur die volgende te kies (10 vlakke van ongedaan maak/herdoen word ondersteun)
+
+#### CAD > Build > Undo Build
+
+Die blokkonstruksie kan dan weer gedoen word. Dit laat toe om enige proefmaasbewerking te herhaal.
+
+CAD > Build > Undo Redo
+
+## 5.5.1.11 Redo Point
+
+Tydens blokkonstruksie word punte in volgorde gekies. Dit laat toe dat enige punte wat ontkies is, weer gekies word tydens konstruksie van die volgende entiteite:
+
+#### CAD > Build > Block
+
+#### CAD > Build > FF Loop
+
+#### CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 116](/images/page-116-img-10.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+CAD > Build > Construction Lines
+
+Punte kan ontkies word met
+
+#### CAD > Build > Undo Point
+
+Nadat blokkonstruksie voltooi is, kan dit ongedaan gemaak word en die blok uit die modeldatabasis verwyder word deur die volgende te kies (10 vlakke van ongedaan maak/herdoen word ondersteun)
+
+#### CAD > Build > Undo Build
+
+Die blokkonstruksie kan dan weer gedoen word. Dit laat toe om enige proefmaasbewerking te herhaal.
+
+CAD > Build > Undo Redo
+
+## 5.5.1.12 Undo Build
+
+Tydens blokkonstruksie word punte in volgorde gekies. Dit laat toe dat punte ontkies word tydens konstruksie van die volgende entiteite:
+
+CAD > Build > Block
+
+CAD > Build > FF Loop
+
+#### CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+Enige ontkiesde punte kan weer gekies word met
+
+#### CAD > Build > Redo Point
+
+Nadat blokkonstruksie voltooi is, kan dit ongedaan gemaak word en die blok uit die modeldatabasis verwyder word deur die volgende te kies (10 vlakke van ongedaan maak/herdoen word ondersteun)
+
+#### CAD > Build > Undo Build
+
+Die blokkonstruksie kan dan weer gedoen word. Dit laat toe om enige proefmaasbewerking te herhaal.
+
+#### CAD > Build > Undo Redo
+
+## 5.5.1.13 Redo Build
+
+Tydens blokkonstruksie word punte in volgorde gekies. Dit laat toe dat enige punte wat ontkies is, weer gekies word tydens konstruksie van die volgende entiteite:
+
+#### CAD > Build > Block
+
+CAD > Build > FF Loop
+
+CAD > Build > DD Loop
+
+CAD > Build > Tunnel
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+CAD > Build > Grid Plane
+
+![Figure from page 320](/images/page-320-img-13.png)
+
+CAD > Build > Grid Line
+
+#### CAD > Build > Construction Lines
+
+Punte kan ontkies word met
+
+CAD > Build > Undo Point
+
+Nadat blokkonstruksie voltooi is, kan dit ongedaan gemaak word en die blok uit die modeldatabasis verwyder word deur die volgende te kies (10 vlakke van ongedaan maak/herdoen word ondersteun)
+
+#### CAD > Build > Undo Build
+
+Die blokkonstruksie kan dan weer gedoen word. Dit laat toe om enige proefmaasbewerking te herhaal.
+
+CAD > Build > Undo Redo

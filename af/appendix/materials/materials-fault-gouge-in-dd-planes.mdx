@@ -1,0 +1,205 @@
+---
+title: "Materiale > Fault-Gouge in DD Planes"
+---
+
+Die Fault-Gouge-materiaal kan gebruik word om nie-lineêre respons in DD-vlakke in alle weergawes van Map3D te beskryf. Hierdie materiaalmodel ondersteun plastiese vloei en effektiewespanningsanalise as gevolg van gespesifiseerde waterdruk ten volle.
+
+![Figure from page 552](/images/page-552-img-1.png)
+
+- Material Name - spesifiseer 'n beskrywende naam vir die materiaal.
+
+- Material # - spesifiseer die materiaalnommer.
+
+   - Materiaal #1 is gereserveer vir die gasheermateriaal.
+
+   - Ander materiaalnommers word gebruik om alternatiewe materiaalsones te definieer, soos erts, breukklei, terugvulling, ens.
+
+Material Type - spesifiseer die materiaaltipe (Mohr-Coulomb, Hoek-Brown, Drucker-Prager, Fault-Gouge, Hyperbolic-Backfill, Quadratic-Backfill, Equilibrated-Gouge, Yielding-Pillar of geen).
+
+- Fault-Gouge - definieer die swigtingsomhullende as 'n reguit lyn, dieselfde as Mohr-Coulomb in DD-vlakke, maar sonder _UCS_ .
+
+- Sterkte word soos volg gedefinieer in terme van skuifspanning in die vlak, normaalspanning en waterdruk:
+
+![Figure from page 553](/images/page-553-img-2.png)
+
+- Tension Cutoff en Cohesion word gespesifiseer in spanningseenhede (MPa of psi).
+
+- Wrywingshoek en dilatasiehoek word in grade gespesifiseer.
+
+- Kohesie en wrywingshoek bepaal die skuifrespons.
+
+- Die trekafsnypunt bepaal die respons in die rigting loodreg op die skuifvlak.
+
+- Piekwaardes van hierdie parameters word tot by swigting gebruik.
+
+- Ná vloei word die residuele waardes gebruik om 'n rekversagtingsrespons te verskaf.
+
+- Residuele waardes word in elastiese analises geïgnoreer.
+
+- Indien vloeistofdruk as deel van die Stress State gespesifiseer word, word die effektiewe normaalspanning (sn-p) gebruik (hier is p die vloeistofdruk).
+
+Normal and Shear Modulus - spesifiseer moduli in spanningseenhede (MPa of psi).
+
+- In DD-vlakke word die skuif- en normaalspannings wat op die oppervlakke van die element inwerk, deur die skuif- en normaalmoduli met die elastiese deel van die skuifverplasing (rit) en normaalverplasing (sluiting) verbind.
+
+- Piekwaardes van hierdie parameters word tot by swigting gebruik.
+
+- Ná vloei word die residuele waardes gebruik.
+
+Standard Deviation - spesifiseer standaardafwyking in spanningseenhede (MPa of psi).
+
+- Hierdie parameter beskryf die onsekerheid in die sterkteparameters.
+
+- Hierdie parameter word slegs gebruik om die waarskynlikheid van skuifswigting te grafiseer Plot > Strength Factors > InPlane Probability N-distribution.
+
+Viscous Modulus ( _Gn_ en _Gs_ ) - Hierdie parameters word slegs in nie-lineêre analises gebruik (3D FF-blokke
+
+in Map3D Non-Linear en DD-vlakke in Map3D Fault-Slip).
+
+- Die viskeuse modulus beskryf die kruiprespons. Die kruipweerstand word bepaal as die kruipkoëffisiënt _C_ maal die plastiese rekkoers.
+
+- Let daarop dat die gebruiker beide die kruipkoëffisiënt _C_ en die tydstapgrootte D _t_ moet kies, en dan die kwosiënt daarvan as die viskeuse modulus _G_ moet spesifiseer.
+
+- Spesifiseer die viskeuse modulus in spanningseenhede (MPa of psi).
+
+Expansion Coefficient en Conductivity word slegs in Map3D Thermal-Fluid Flow gebruik.
+
+- Map3D Thermal-Fluid Flow kan gebruik word om bestendigetoestand-hitte-/vloeistofvloei wat aan die spanningsanalise gekoppel is, gelyktydig op te los.
+
+Elastic only - indien gemerk, sal hierdie materiaal slegs elasties reageer, d.w.s. sterkteparameters sal nie gebruik word nie.
+
+- Dit kan gebruik word om sones met verskillende elastiese eienskappe en/of aanvanklike spanningstoestande te definieer. Dit kan byvoorbeeld stywe dyke, sagte ertssones, terugvulling of steunelemente insluit.
+
+Elasto-Plastic - indien gemerk, sal hierdie materiaal elasto-visko-plasties reageer, d.w.s. die sterkteparameters sal as 'n vloeireël gebruik word.
+
+- Dit kan gebruik word om sones met sowel verskillende elastiese eienskappe as sterkteparameters te definieer.
+
+- Let daarop dat in Map3D Fault-Slip slegs DD-elemente (d.w.s. breukklei) toegelaat word om nie-lineêr te reageer.
+
+- In Map3D Non-Linear kan die 3D-rotsmassa ook plasties vloei.
+
+Inactive - indien gemerk, sal hierdie materiaal nie in die spanningsanalise gebruik word nie en sal dit dus nie die voorspelde spannings, rekke of verplasings beïnvloed nie.
+
+- Dit kan gebruik word om sones met verskillende sterkteparameters te definieer wat gebruik word wanneer kontoere van sterktefaktore gegenereer word.
+
+User Defined - laat die spesifikasie toe van gebruikergedefinieerde parameters wat vir kontoering gebruik word.
+
+- Verskillende parameters word vir elke materiaalnommer gedefinieer.
+
+      - Plot > Stress > User
+
+   - Hierdie parameters word gebruik met
+
+- Dit kan gebruik word om sones met verskillende sterkteparameters te definieer wat gebruik word wanneer kontoere van sterktefaktore gegenereer word.
+
+Dump to File - laat toe dat alle materiaaleienskapdata na 'n lêer gestort word vir besigtiging in Notepad of Excel.
+
+Copy from material laat toe dat die materiaaleienskappe van een materiaalnommer na 'n ander gekopieer word. Alle eienskappe, insluitend die spanningstoestand, word gekopieer.
+
+Stress State - spesifiseer die aanvanklike (verre-veld-)spanningstoestand vir die materiaal.
+
+- Die meeste materiale word in blokke met dieselfde (verre-veld-)spanningstoestand ingevoeg.
+
+- Materiale soos stutte of terugvulling word by byna nul aanvanklike spannings geplaas.
+
+- Deel van die spanningstoestandspesifikasie is waterdruk, wat vir effektiewespannings-/sterkteberekenings gebruik kan word.
+
+In elastiese analise word die skuif- en normaalspannings in die swakheidsvlak (op 'n verskuiwing, naatstel of laagvlak) gewoonlik saam met die Mohr-Coulomb-sterktekriterium gebruik om die hoeveelheid skade as gevolg van oorspanning te skat. Daar kan verwag word dat meer oortollige spanning in 'n elastiese analise oor die algemeen met toenemende hoeveelhede plastiese rek (glip) in 'n nie-lineêre analise sal korreleer. Aangesien hierdie parameters oriëntasie-afhanklik is, is hierdie kriterium verteenwoordigend vir anisotropiese rotsmassastabiliteit.
+
+**Fault-Gouge in DD planes**
+
+![Figure from page 554](/images/page-554-img-22.png)
+
+Oorspanning kan op verskeie maniere voorgestel word, insluitend:
+
+Plot > Strength Factors > dTip In-Plane excess shear stress
+
+Plot > Strength Factors > dTub Ubiquitous-plane excess shear stress
+
+Plot > Strength Factors > SF-ip Strength/Stress
+
+Plot > Strength Factors > SF-ub Strength/Stress
+
+In teenstelling hiermee kan die spannings in nie-lineêre analise nooit die sterkte oorskry nie, tensy daar van kruip gebruik gemaak word (in laasgenoemde geval kan viskeuse kruip spanningstoestande bo die swigtingskriterium toelaat, wat dus 'n gebrek aan statiese ewewig aandui). Daarom oorweeg 'n mens vir nie-lineêre analise gewoonlik direk die plastiese rek of die plastiese rekkoers wat deur die model voorspel word as 'n aanwyser van skade.
+
+In DD-vlakke word die elastiese rekke uit die spannings bepaal deur
+
+ts = tf + _Shear Modulus_ eselastic
+
+sn = sf + _Normal Modulus_ enelastic
+
+waar _Shear Modulus_ en _Normal Modulus_ onderskeidelik die elastiese moduli van die breukkleimateriaal in die skuif- en normaalrigtings voorstel, en tf en sf die aanvanklike spanningstoestand in die skuif- en normaalrigtings voorstel, en
+
+eselastic =  dselastic / _Thickness_
+
+enelastic =  dnelastic / _Thickness_
+
+waar dselastic en dnelastic onderskeidelik die elastiese komponent van die skuifverplasing (rit) en normaalverplasing (sluiting) voorstel en _Thickness_ die DD-vlakdikte voorstel (d.w.s. breukklei, naatwydte, mynwydte of pilaarhoogte). Die DD-vlakdikte word gestel met
+
+CAD > Build > DDLoop
+
+en kan gewysig word met
+
+#### CAD > Edit > Entity Properties
+
+In DD-elemente, indien die skuifspanning bo die sterkte uitkom, kan die plastiese rek bepaal word deur die spanning te beperk
+
+ts - ts° - _C_ Desplastic /D _t_ = _Cohesion_ + tan(j) ( sn - sn° - _C_ Denplastic /D _t_ )
+
+waar
+
+ts° = _Shear Modulus_ esplastic
+
+sn° = _Normal Modulus_ enplastic
+
+Die opgehoopte plastiese rek eplastic word bepaal as die som van die plastiese kruiptoenames Deplastic vir alle kruipstappe.
+
+Indien die normaalspanning onder die trekafsnypunt daal, kan die plastiese rek bepaal word deur die spanning te beperk
+
+sn - sn° - _C_ Denplastic /D _t_ = _To_
+
+In die geval van skuifswigting kan die plastiese normaalrek ook 'n dilatasiekomponent hê
+
+enplastic = tan( _dilation angle_ ) esplastic
+
+Die totale rek is gelyk aan die som van die elastiese en plastiese dele.
+
+Die kruiprespons word gesimuleer deur 'n lineêre (Bingham) kruipmodel te gebruik.
+
+![Figure from page 556](/images/page-556-img-3.png)
+
+By elke kruipstap word die spanningstoestand op alle vloeiende elemente (elemente waar die spanning die sterkte oorskry) bereken as die sterkte plus die kruipweerstand
+
+_Strength_ + _C_ Denplastic /D _t_
+
+_C_ = _G_ D _t_
+
+waar die kruipweerstand bepaal word as die kruipkoëffisiënt _C_ maal die plastiese rekkoers. Let daarop dat die gebruiker beide die kruipkoëffisiënt _C_ en die tydstapgrootte D _t_ moet kies, en dan die kwosiënt daarvan as die viskeuse modulus _G_ moet spesifiseer. Die kruipweerstand kan bloot as 'n tegniek gebruik word om die nie-lineêre vervormings te demp of vir intydse tydsafhanklike kruipsimulasie
+
+#### Analysis > Options > Creep
+
+Die rekke, skuifverplasing (rit) en normaalverplasing (sluiting) kan op verskeie maniere voorgestel word, insluitend:
+
+Plot > Surface > Value > Elastic Plot > Surface > Value > Plastic Plot > Surface > Value > Total Plot > Strain > E1 - Major principal strain
+
+Plot > Surface > Es Shear Strain
+
+Plot > Surface > En Normal Strain
+
+Plot > Surface > ds Shear Displacement (Ride)
+
+Plot > Surface > dn Normal Displacement (Closure)
+
+Ook van belang is die plastiese kruiptoename Deplastic, die bydrae tot die skuifweerstand van die viskeuse element
+
+Dts   = _C_ Desplastic /D _t_
+
+Plot > Surface > dEs Incremental Shear Strain
+
+Plot > Surface > dTs Excess Shear Stress
+
+Verwante onderwerpe:
+
+Mohr-Coulomb in DD planes
+
+Backfill-Hyperbolic in DD planes

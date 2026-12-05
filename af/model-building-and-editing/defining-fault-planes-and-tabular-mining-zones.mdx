@@ -1,0 +1,59 @@
+---
+title: "Definiëring van verskuiwingsvlakke en tabulêre mynbousones"
+---
+
+![Figure from page 52](/images/page-52-img-7.png)
+
+Modelle kan uit individuele oppervlaklappe gebou word. Dit word gedefinieer deur veelhoeke met 3 of 4 sye wat nie vlak hoef te wees nie. Die hoekpunte kan in óf kloksgewyse óf antikloksgewyse oriëntasie ingevoer word. Enige van die hoekpunte kan herhaal word om driesydige vorms en wigte te definieer.
+
+#### CAD > Build > DD Loop
+
+Hierdie vorms kan met die CAD-funksies wat in Map3D ingebou is, gekonstrueer word of uit ander CAD-pakkette ingevoer word in óf:
+
+- AutoCAD-DXF-formaat. Dit is 'n gewilde tekeninguitruillêer met die uitbreiding ".DXF".
+
+- Puntlêerformaat is 'n universele ASCII-datalêer met die uitbreiding ".PNT".
+
+![Figure from page 53](/images/page-53-img-1.png)
+
+Anders as ander analiseprogramme (isoparametriese randelementmetodes en die eindige-element- of eindige-verskilmetodes), is dit nie nodig dat hierdie plate gemeenskaplike hoekpunte deel nie. Gebruikers is vry om elemente met onderverdelings halfpad langs hul rande te definieer, mits daar geen gapings is nie.
+
+Verskuiwingsvlakke en tabulêre mynbou word volgens dieselfde beginsels as normale uitgrawingstipe-modelle gebou. Hierdie kenmerke word bloot saam met ander uitgrawings en veelvuldige materiaalsones gespesifiseer en kan gelyktydig met alle ander Map3D-kenmerke gebruik word.
+
+![Figure from page 53](/images/page-53-img-4.png)
+
+Verskuiwingsvlakke en tabulêre mynbousones word met verplasingsdiskontinuïteitselemente gedefinieer. Dit kan slegs in terme van plaatdefinisies gespesifiseer word. Die vier hoekpunte van die plaat definieer die ente van die verplasingsdiskontinuïteit. Verplasingsdiskontinuïteite kan uitgrawings by enige posisie sny, aangesien Map3D randsnypunte intern bou.
+
+Soos in die vorige afdeling is die enigste oorweging wat streng nagekom moet word wanneer verskuiwingsvlakke gedefinieer word, die konvensie dat hoër materiaalnommers voorrang bo laer materiaalnommers geniet. Wanneer die snypunt van twee verskillende kenmerke, soos 'n verskuiwing met 'n dyk, oorweeg word, is dit die kenmerk wat die hoër materiaalnommer toegeken is wat deur die ander sal voortbestaan.
+
+'n Bekommernis wat aangespreek moet word wanneer nie-lineêre modellering gebruik word (hetsy verskuiwingsglyding of veralgemeende swigting in Map3D Non-Linear), is dat die verreveldspanning nie die sterkte mag oorskry nie. As die verreveldspannings die rotsmassasterkte oorskry, sal die rotsmassa self onstabiel wees. Hoewel dit in sommige kruipprobleme toelaatbaar kan wees, is dit oor die algemeen nie aanvaarbaar nie, en bestendige-toestand-oplossings (d.w.s. nie-kruipende oplossings) is nie moontlik nie.
+
+![Figure from page 54](/images/page-54-img-4.png)
+
+Hierdie beperking is strenger wanneer verskuiwings gesimuleer word. Enige verskuiwing kan by of baie naby statiese ewewig wees (d.w.s. spannings gelyk aan die sterkte) met die verreveldspanningstoestand. Vir swak verskuiwings by hoë spanningsverhoudings moet die hoofspannings byna loodreg op of parallel aan die verskuiwingsvlak georiënteer wees, anders sal die verskuiwing onstabiel wees en gly selfs sonder enige mynbou. Hierdie toestand is oor die algemeen nie aanvaarbaar nie, aangesien bestendige-toestand-oplossings (d.w.s. nie-kruipende oplossings) nie moontlik is nie.
+
+Vir die geval waar s1 teen die hoek J vanaf die verskuiwingsvlak georiënteer is, word die skuifspanning en normaalspanning wat op die verskuiwing inwerk, gegee deur
+
+ts = ( s1 - s2 ) sin(J) cos(J)
+
+sn = s1 sin² (J) +  s2 cos² (J)
+
+Deur hierdie in die skuifsterkteverwantskap
+
+|ts| = Cohesion + sn tan(j)
+
+te vervang, word gevind dat die spanningstoestand aan die volgende moet voldoen
+
+|( s1 - s2 ) sin(J) cos(J)| = Cohesion + [ s1 sin² (J) +  s2 cos² (J) ] tan(j)
+
+Byvoorbeeld, met
+
+s1 = 32 MPa s2 = 16 MPa Cohesion = 0 j = 10°
+
+moet J minder as 11° wees of tussen 69° en 90°.
+
+Met
+
+s1 = 60 MPa s2 = 16 MPa Cohesion = 0 j = 30°
+
+moet J minder as 15° wees of tussen 45° en 90°.

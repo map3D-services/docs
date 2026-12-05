@@ -1,0 +1,71 @@
+---
+title: "Analise-dialoog"
+---
+
+Vertoon 'n rolbare dialoog van analise-aktiwiteit wat die volgende insluit:
+
+INFO: boodskappe wat huidige bewerkings beskryf. WARNING: boodskappe wat moontlike teenstrydighede beskryf wat probleme kan veroorsaak.
+
+ERROR: boodskappe wat foute beskryf wat tot gevolg sal hê dat programuitvoering beëindig word.
+
+Tydens matriksoplossing probeer Map3D om die gelyktydige vergelykings wat in die koëffisiëntmatriks gestoor is, geleidelik op te los, saam met enige ander vergelykings wat die alternatiewe materiaalsones, verskuiwingsglip, kruip, ens. beskryf. 'n Gekonvergeerde oplossing word aanvaar wanneer die maksimum oppervlakspanningsfout
+
+Plot > Surface Components > Serr Stress Error
+
+en die maksimum swigtingskriteriumfout
+
+Plot > Surface Components > Ferr Failure Error
+
+onder die gebruikergespesifiseerde spanningstoleransie _STOL_ verminder is
+
+Analysis > CParams > STOL
+
+Soos die oplossing vorder, word opsommingsinligting oor die oplossing vertoon:
+
+is=1   it=3   ser=-1.29E+01   fer= 0.00E+00   rms=5.85E+00   ratio=0.414   converging
+
+is - huidige tydstapnommer.
+
+- Hierdie teller word slegs vir nie-lineêre kruipanalises gebruik (insluitend verskuiwingsglip en 3D-materiaalnie-lineariteit).
+
+- Map3D gebruik 'n implisiete oplossingsmetode om die visko-plastiese deel van kruipprobleme op te los.
+
+- Elke keer as Map3D 'n ewewigskruipoplossing bereik, word die kruiprekinkremente by die totale plastiese rekke getel en 'n nuwe tydstap begin (d.w.s. die is-teller word verhoog).
+
+it - huidige iterasietelling.
+
+- Map3D gebruik 'n iteratiewe oplossingsmetode om die gelyktydige vergelykings wat in die koëffisiëntmatriks gestoor is, op te los.
+
+- Hierdie teller verwys na die kumulatiewe aantal iterasies wat uitgevoer is.
+
+ser - maksimum oppervlakspanningsfout.
+
+- Iteratiewe oplossers werk deur die fout in die huidige oplossing van elke gelyktydige vergelyking te bepaal en dan hierdie foute deur 'n proses van opeenvolgende benaderings te verminder.
+
+- Hierdie parameter dui die maksimum fout vir al die vergelykings aan.
+
+fer - maksimum swigtingskriteriumfout.
+
+- Hierdie parameter word slegs vir nie-lineêre kruipanalises gebruik (insluitend verskuiwingsglip en 3D-materiaalnie-lineariteit).
+
+- Hierdie parameter behoort altyd naby nul te wees, tensy 'n mate van viskositeit gespesifiseer is en die probleem nie-lineêr word.
+
+- In laasgenoemde geval kan viskose kruip spanningstoestande bo die swigtingskriterium toelaat, wat dus op 'n gebrek aan statiese ewewig dui.
+
+- Hierdie parameter dui die maksimum viskose spanning vir al die vergelykings aan.
+
+rms - wortelgemiddelde-kwadraat van al die oppervlakspanningsfoute.
+
+ratio - verhouding van die huidige waarde van rms gedeel deur die waarde van rms by die vorige iterasie.
+
+- Dit gee 'n aanduiding van hoe vinnig die oplossing vorder.
+
+converging - aanduiding dat die probleem konvergeer.
+
+- Hierdie aanduiding kan ook diverging wys indien die verhouding groter as een is.
+
+Opmerkings:
+
+Aangesien gladde rol die tempo waarteen inligting na die inligtingsgebied geskryf kan word, beperk, kan dit die Map3D-analise aansienlik vertraag. Dit word aanbeveel dat gladde rol nie gebruik word nie
+
+Tools > Smooth Scroll

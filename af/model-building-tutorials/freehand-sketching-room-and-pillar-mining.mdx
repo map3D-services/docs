@@ -1,0 +1,623 @@
+---
+title: "Vryhandskets - kamer-en-pilaar-ontginning"
+---
+
+![Figure from page 76](/images/page-76-img-2.png)
+
+Om die vryhandskets-tegniek te demonstreer, begin ons deur 'n eenvoudige kamer-en-pilaar-steenkoolmeetkunde te bou. Die paaie is 2 m breed by 2 m hoog, en die steenkoolpilare meet 6 m na die Ooste en 4 m na die Weste.
+
+Ons wil met 'n skoon lei begin, daarom kies ons
+
+File > New Model
+
+Let voordat u begin daarop dat die gebruiker bo-oor enige knoppie kan beweeg om 'n nutwenk te kry wat die knoppie se funksie identifiseer. Die gebruiker kan ook met die regterknoppie op enige item klik om gedetailleerde hulp oor daardie funksie te kry.
+
+#### Bou van die kruising
+
+![Figure from page 77](/images/page-77-img-3.png)
+
+Kom ons konstrueer eers 'n kruising. Dit sal met blokke met 8 hoeke gekonstrueer word. Om die eerste blok te konstrueer, gebruik CAD > Build > FFLoop. Hierdie funksie kan soos volg vanaf die CAD-nutsbalk gekies word (aktiveer die CAD-nutsbalk as dit nie sigbaar is nie met Tools > CAD Toolbar):
+
+#### Kies CAD > Build vanaf die CAD-nutsbalk
+
+Die sub-kieslys van boufunksies word aan u voorgehou
+
+Kies nou
+
+#### CAD > Build > FFLoop
+
+Aangesien ons vryhand gaan teken, moet ons die vangrooster opstel. Dit word gedoen met CAD > Snap > Rectangular Grid Snap. Hierdie funksie kan vanaf die Build Entity-nutsbalk gekies word
+
+![Figure from page 77](/images/page-77-img-13.png)
+
+Om die vangrooster te aktiveer, kies
+
+#### CAD > Snap > Rectangular Grid Snap
+
+(dit hoef slegs gedoen te word as die roostervang-knoppie nog nie gemerk is nie).
+
+Die koördinate van die huidige wyserligging word op die statusbalk aangedui. Jy sal opmerk dat die x- en y-waardes verander soos u die wyser rondbeweeg, maar nie die z-waarde nie. Om die huidige z-waarde te stel, klik op CAD > Snap > Cursor/Grid Setup, waarna u soos volg gevra word:
+
+![Figure from page 78](/images/page-78-img-1.png)
+
+Stel die oorsprong en vangspasiëring soos volg:
+
+X-Origin > 0 Y-Origin > 0 Z-Origin > 0 Snap spacing > 1
+
+As die wyser se kruishare nie in die x-y-vlak beweeg nie, kies die
+
+knoppie.
+
+Dit stel die vangmodus op rooster. In hierdie modus word geen kieskassie by die kruising van die kruishare vertoon nie en die beweging van die wyser word tot die gespesifiseerde roosterspasiëring beperk. Soos u die wyser oor die vertoon beweeg, sal die wyser van ligging na ligging spring met die roosterspasiëring as stapgrootte (1 meter in hierdie geval).
+
+Jy sal sien dat die FFLoop-bourotine u op die statusbalk vra om die eerste hoek van die blok in te voer
+
+Input: Select Point 1
+
+Beweeg die wyser rond totdat u die eerste punt gevind het
+
+x,y,z >  0  0  0
+
+Kies hierdie punt deur een keer op die linker muisknoppie te klik.
+
+Jy sal nou vir die volgende blokhoek gevra word
+
+Input: Select Point 2
+
+Soos u die wyser rondbeweeg, sal u sien dat nie net die huidige wyserligging onderaan links op die vertoon aangedui word nie, maar ook die afwyking van die huidige punt vanaf die laaste gekose punt (d.w.s. die afwykingsvektor van punt 1 na punt 2). Kies punt 2 by
+
+x,y,z >  2  0  0
+
+Herhaal hierdie keuseproses vir punt 3
+
+x,y,z >  2  2  0
+
+en punt 4
+
+x,y,z >  0  2  0
+
+As u die verkeerde ligging vir 'n punt kies, maak daardie keuse eenvoudig ongedaan met die ongedaan-maak-knoppie
+
+#### CAD > Build > Undo Point en probeer dan weer.
+
+Kies laastens die eerste punt weer
+
+x,y,z >  0  0  0
+
+Wanneer die eerste punt weer gekies is, is die basis van die blok volledig gevorm. Die volgende boodskap word dan vertoon
+
+Loop complete: Start next loop.
+
+Om die bou van die blok te voltooi, kan u óf die hoogte verander en die oorblywende 4 punte (d.w.s. punte 5, 6, 7 en 8) kies, óf hulle vanaf die eerste 4 hoeke genereer deur 'n afwyking by hulle te voeg. Om laasgenoemde prosedure te gebruik, kies die afwykingsfunksie vanaf die Build Entity-nutsbalk
+
+#### CAD > Build > Extrude/Offset Remaining
+
+Jy word soos volg vir hierdie afwykingsvektor gevra
+
+![Figure from page 79](/images/page-79-img-12.png)
+
+Voer die afwyking in as:
+
+X-offset > 0 Y-offset > 0 Z-offset > 2
+
+Punte 5, 6, 7 en 8 word onderskeidelik vanaf punte 1, 2, 3 en 4 gegenereer deur die afwykingswaardes by hul koördinate te voeg.
+
+![Figure from page 79](/images/page-79-img-16.png)
+
+Sodra die blok klaar gebou is, word u outomaties gevra om die blokeienskappe in te voer ( CAD > Build > FFLoop)
+
+![Figure from page 80](/images/page-80-img-3.png)
+
+Voer die volgende in:
+
+Block Name: Intersection Element Type: Fictitious Force Block Colour: 1
+
+Hierdie kruisingsblok moet by mynboustap 1 uitgegrawe word. Dit word aangedui deur te spesifiseer
+
+Mining Step 1: 0
+
+Ons is nou klaar en kan hierdie blok bou deur die
+
+knoppie te druk.
+
+![Figure from page 81](/images/page-81-img-1.png)
+
+#### Herposisionering van die aansig
+
+Tydens blokbou of enige ander tyd is die gebruiker vry om die meetkunde te herposisioneer (te verskuif, te roteer of te vergroot) om visualisering te vergemaklik. Dit word maklik op verskeie maniere gedoen (sien Rotating the Model en Translating the Model).
+
+#### Bou van pad 1
+
+Bykomende blokke kan nou gebou word deur die FFLoop-boufunksie weer te kies
+
+#### CAD > Build > FFLoop
+
+Kom ons bou die volgende blok langs die eerste een. Kies punt 1 by
+
+x,y,z >  2  0  0
+
+Ons wil punt 2 kies by
+
+x,y,z >  8  0  0
+
+![Figure from page 82](/images/page-82-img-1.png)
+
+maar hierdie ligging is buite die grense van die vertoon. Om hierdie probleem te oorkom, verklein bloot die aansig (Translating the Model).
+
+Punt 2 kan nou maklik gekies word.
+
+Kies punt 3 by
+
+x,y,z >  8  2  0
+
+Kies punt 4 by
+
+x,y,z >  2  2  0
+
+Kies laastens die eerste punt weer
+
+x,y,z >  2  0  0
+
+Wanneer die eerste punt weer gekies is, is die basis van die blok volledig gevorm. Jy word soos tevore met die boodskap gevra
+
+Loop complete: Start next loop.
+
+Verskuif nou die oorblywende punte vir hierdie blok met die afwykingsfunksie
+
+#### CAD > Build > Extrude/Offset Remaining
+
+Jy word soos volg vir hierdie afwykingsvektor gevra
+
+![Figure from page 83](/images/page-83-img-1.png)
+
+Voer die afwyking in as:
+
+X-offset > 0 Y-offset > 0 Z-offset > 2
+
+Sodra die blok klaar gebou is, word u outomaties gevra om die entiteiteienskappe in te voer ( CAD > Build > FFLoop)
+
+![Figure from page 80](/images/page-80-img-3.png)
+
+Voer die volgende in:
+
+Block Name: Roadway
+
+Element Type: Fictitious Force Block Colour: 1
+
+Hierdie padblok moet by mynboustap 1 uitgegrawe word. Dit word aangedui deur te spesifiseer Mining Step 1: 0
+
+Ons is nou klaar en kan hierdie blok bou deur die knoppie te druk.
+
+#### Bou van pad 2
+
+Kom ons konstrueer 'n derde blok
+
+![Figure from page 84](/images/page-84-img-6.png)
+
+deur punt 1 te kies by
+
+x,y,z >  2  2  0
+
+Kies punt 2 by
+
+x,y,z >  2  6  0
+
+Kies punt 3 by
+
+x,y,z >  0  6  0
+
+Kies punt 4 by
+
+x,y,z >  0  2  0
+
+Kies die eerste punt weer om die konstruksie van die basis te voltooi
+
+x,y,z >  2  0  0
+
+verskuif dan die oorblywende punte soos tevore
+
+CAD > Build > Extrude/Offset Remaining
+
+Dit voltooi die konstruksie van die pad.
+
+#### Bou van die steenkoolpilaar
+
+![Figure from page 85](/images/page-85-img-4.png)
+
+Jy behoort nou die konstruksie van 'n kruising en twee paaie voltooi te hê. Kom ons konstrueer nou 'n steenkoolpilaar.
+
+#### CAD > Build > FFLoop
+
+deur punt 1 te kies by
+
+x,y,z >  2  2  0
+
+Kies punt 2 by
+
+x,y,z >  8  2  0
+
+Kies punt 3 by
+
+x,y,z >  8  6  0
+
+Kies punt 4 by
+
+x,y,z >  2  6  0
+
+Kies die eerste punt weer om die konstruksie van die basis te voltooi
+
+x,y,z >  2  2  0
+
+verskuif dan die oorblywende punte soos tevore
+
+CAD > Build > Extrude/Offset Remaining
+
+Dit voltooi die konstruksie van die steenkoolpilaar.
+
+Sodra die blok klaar gebou is, word u outomaties gevra om die blokeienskappe in te voer ( CAD > Build > FFLoop). Ons moet spesifiseer dat hierdie blok 'n steenkoolpilaar sal wees en nie 'n uitgrawing (die verstek) nie. Jy sal soos volg gevra word:
+
+![Figure from page 86](/images/page-86-img-3.png)
+
+Voer die volgende in:
+
+Block Name: Coal Pillar Element Type: Fictitious Force Block Colour: 3
+
+Ons moet spesifiseer dat hierdie blok die materiaaleienskappe van steenkool het. Dit word gedoen deur materiaalnommer 2 vir steenkool by mynboustap 1 te definieer. Dit word aangedui deur te spesifiseer
+
+Mining Step 1: 2
+
+Hierdie selfde pilaar kan by stap 2 uitgegrawe word deur 'n materiaalkode van
+
+Mining Step 2: 0
+
+te spesifiseer.
+
+Ons is nou klaar en kan hierdie blok bou.
+
+#### Stoor van die meetkunde
+
+Op hierdie punt het ons een klein hoek van die verlangde ontginningsmeetkunde gekonstrueer. Voordat ons verder gaan, is dit 'n goeie idee om die model soos tot dusver gebou te stoor. Kies hiervoor
+
+#### File > Save Model As
+
+Kom ons stoor onder die naam "COAL.INP"
+
+#### Uitbreiding van die meetkunde
+
+Die model soos gekonstrueer verteenwoordig slegs 'n klein deel van die finale model. Dit is maklik om hierdie patroon te herhaal deur dit veelvuldige kere te kopieer. Hiervoor moet ons die kopieerfunksie kies
+
+CAD > Edit > Copy Entities
+
+Hierdie funksie kan ook soos volg vanaf die CAD-nutsbalk gekies word:
+
+Kies CAD > Edit vanaf die CAD-nutsbalk
+
+Die sub-kieslys van wysigingsfunksies word aan u voorgehou
+
+![Figure from page 87](/images/page-87-img-7.png)
+
+Om die kopieerfunksie te aktiveer, kies
+
+#### CAD > Edit > Copy Entities
+
+Op hierdie punt word u gevra om 'n lys entiteite saam te stel om te kopieer
+
+![Figure from page 87](/images/page-87-img-12.png)
+
+Hou die Shift-sleutel in en sleep 'n keusevenster uit (u kan ook die kruisvenster-funksie kies ).
+
+**Second corner of window**
+
+Alle entiteite binne die keuseventer (d.w.s. die kruising, paaie en steenkoolpilaar) behoort uitgelig te wees.
+
+Jy kan nou die gekose entiteite kopieer deur die kopieerknoppie te kies
+
+Jy word soos volg gevra om die kopieer-afwykingsvektor in te voer:
+
+![Figure from page 88](/images/page-88-img-8.png)
+
+Daar is talle maniere om die kopieer-afwykingsvektor te kies. Jy kan die verlangde afwyking intik as (8  0 0).
+
+Dit kan ook maklik grafies gedoen word deur twee punte te kies om die vektor te definieer. Stel eers die vangmodus op
+
+#### CAD > Snap > Rectangular Grid Snap
+
+(dit hoef slegs gedoen te word as die roostervang-knoppie nog nie gemerk is nie).
+
+![Figure from page 89](/images/page-89-img-5.png)
+
+Jy word (boaan die skerm) gevra om die eerste punt van die afwykingsvektor te kies
+
+INPUT: Select first offset point
+
+Kies hierdie punt by
+
+x,y,z >  0  0  0
+
+Jy word dan gevra om die ander punt van die afwykingsvektor te kies
+
+INPUT: Select second offset point
+
+Kies hierdie punt by
+
+x,y,z >  8  0  0
+
+Die afwyking (8  0  0) word nou in die dialoogkassie vertoon.
+
+Druk nou OK, en die gekose entiteite word gekopieer deur die afwykingsvektor by alle koördinate te voeg.
+
+![Figure from page 90](/images/page-90-img-1.png)
+
+Om hierdie kopieerbewerking te herhaal, bou óf die keusestel weer op, óf kies om die vorige keusestel te herstel, en kopieer dan die gekose entiteite deur die kopieerfunksie weer te kies
+
+#### CAD > Edit > Copy Entities
+
+Desverlangd kan hierdie kopieerprosedure soveel keer as verlang herhaal word om die ontginningspatroon in die x- en y-rigtings te dupliseer.
+
+Op hierdie punt kan die meetkunde as voltooi beskou word. Ons moet nou die ligging van roostervlakke definieer waar resultate bereken sal word en die materiaaleienskappe spesifiseer.
+
+#### Bou van roostervlakke
+
+**3 2 4 1**
+
+Ons moet nou besluit waar ons wil hê resultate bereken moet word. In hierdie voorbeeld stel ons belang in die spanning in die steenkoolpilare. Ons sal dus 'n deursnee-roostervlak definieer wat deur die middel van een van die pilare gaan. Dit sal met 'n vlak met 4 hoeke gekonstrueer word. Om hierdie vlak te konstrueer, kies die roosterbou-kieslysfunksie
+
+#### CAD > Build > Grid Plane
+
+Hierdie funksie kan ook soos volg vanaf die CAD-nutsbalk gekies word:
+
+Kies CAD > Build vanaf die CAD-nutsbalk
+
+Die sub-kieslys van boufunksies word aan u voorgehou
+
+Kies nou
+
+![Figure from page 91](/images/page-91-img-11.png)
+
+#### CAD > Build > Grid Plane
+
+Aangesien ons vryhand gaan teken, moet ons die vangrooster opstel. Dit word gedoen met CAD > Snap > Rectangular Grid Snap. Hierdie funksie kan vanaf die Build Entity-nutsbalk gekies word
+
+![Figure from page 91](/images/page-91-img-14.png)
+
+Om die vangrooster te aktiveer, kies
+
+#### CAD > Snap > Rectangular Grid Snap
+
+(dit hoef slegs gedoen te word as die roostervang-knoppie nog nie gemerk is nie).
+
+Die koördinate van die huidige wyserligging word op die statusbalk aangedui. Om die huidige z-waarde te stel, klik op CAD > Snap > Cursor/Grid Setup, waarna u soos volg gevra word:
+
+![Figure from page 78](/images/page-78-img-1.png)
+
+Stel die oorsprong en vangspasiëring soos volg:
+
+X-Origin > 0 Y-Origin > 0 Z-Origin > -2 Snap spacing > 1
+
+As die wyser se kruishare nie in die x-y-vlak beweeg nie, kies die
+
+knoppie.
+
+Jy sal sien dat die roostervlak-bourotine u vra om die eerste hoek van die vlak in te voer
+
+INPUT: Select point 1
+
+Beweeg die wyser rond totdat u die verlangde punt gevind het
+
+x,y,z >  9  4  -2
+
+Kies hierdie punt deur een keer op die linker muisknoppie te klik.
+
+Jy sal nou vir die volgende blokhoek gevra word
+
+INPUT: Select point 2
+
+Kies punt 2 by
+
+x,y,z >  17  4  -2
+
+As u die verkeerde ligging vir 'n punt kies, maak daardie keuse eenvoudig ongedaan
+
+CAD > Build > Undo Point
+
+en probeer dan weer.
+
+Wanneer punt 2 gekies is, is een rand van die vlak volledig gevorm. Om die bou van die vlak te voltooi, kan u óf die hoogte verander en die oorblywende 2 punte (d.w.s. punte 3 en 4) kies, óf hulle vanaf die eerste 2 hoeke genereer deur 'n afwyking by hulle te voeg. Om laasgenoemde prosedure te gebruik, kies die afwykingsfunksie vanaf die Build Entity-nutsbalk
+
+CAD > Build > Offset Remaining
+
+![Figure from page 93](/images/page-93-img-1.png)
+
+Jy word soos volg vir hierdie afwykingsvektor gevra
+
+![Figure from page 83](/images/page-83-img-1.png)
+
+Voer die afwyking in as:
+
+X-offset > 0 Y-offset > 0 Z-offset > 6
+
+Punte 3 en 4 word onderskeidelik vanaf punte 2 en 1 gegenereer deur die afwykingswaardes by hul koördinate te voeg.
+
+![Figure from page 94](/images/page-94-img-1.png)
+
+Dit voltooi die konstruksie van die roostervlak (
+
+![Figure from page 95](/images/page-95-img-1.png)
+
+Voer 'n beskrywende naam vir die roostervlak in en laat die Fixed Grid Spacing-merkblokkie ongemerk.
+
+#### Spesifisering van materiaaleienskappe vir die sandsteen-gasheer
+
+Ons moet nou eienskappe vir die gasheermateriaal spesifiseer. Dit word met die materiaaleienskappe-funksie ingevoer
+
+#### CAD > Properties > Material Properties.
+
+Hierdie item maak 'n sub-kieslys van items oop wat met die wysiging van die materiaaleienskappe verband hou. Let daarop dat materiaalnommer 1 per definisie die gasheermateriaal is. Ander materiaalnommers word gebruik om alternatiewe materiaalsones soos die steenkool, verskuiwingsbreukklei, terugvulling ens. te definieer. Die gebruiker word eers gevra om die materiaalnommer in te voer wat gewysig moet word. Kom ons definieer eers eienskappe vir die gasheermateriaal
+
+![Figure from page 95](/images/page-95-img-7.png)
+
+Voer die volgende in:
+
+Material Name: Sandstone Host Material # : 1 Young's (deformation) Modulus: 11000 MPa Poisson's Ratio: 0.16
+
+Die Viscous Moduli kan op nul gestel word aangesien hulle slegs gebruik word om kruipreaksie in nie-lineêre analise te simuleer.
+
+Ons wil hier die Mohr-Coulomb-kriterium gebruik. Stel hiervoor
+
+Material Type: Mohr-Coulomb UCS: 60 MPa
+
+Die kohesieparameter word in hierdie geval nie gebruik nie en kan dus op nul gestel word.
+
+Friction Angle: 30°
+
+Die dilatasiehoek word in hierdie geval nie gebruik nie en kan dus op nul gestel word.
+
+Die spanningstoestand voor ontginning kan nou gespesifiseer word
+
+CAD > Properties > Material Properties > Stress State
+
+![Figure from page 96](/images/page-96-img-11.png)
+
+Die toepaslike verreveld-spanningstoestand vir hierdie model is
+
+sHmax constant:  5 MPa sHmin constant:  5 MPa sVert constant: 10 MPa
+
+Ons sal die variasie van spanning met diepte op nul stel
+
+DsHmax variation:  0 MPa/m DsHmin variation:  0 MPa/m DsVert variation:  0 MPa/m
+
+Die spanningsoriëntasies (rigting en duik) moet ook op nul gestel word, sodat sa en sb as horisontaal en sc as vertikaal gedefinieer word.
+
+Die Datum kan ook op nul gestel word aangesien dit slegs gebruik word om die variasie met diepte te definieer.
+
+#### Spesifisering van materiaaleienskappe vir die steenkoollaag
+
+Ons moet nou eienskappe vir die steenkoollaag spesifiseer. Dit word met die materiaaleienskappe-funksie ingevoer
+
+#### CAD > Properties > Material Properties
+
+Hierdie item maak 'n sub-kieslys van items oop wat met die wysiging van die materiaaleienskappe verband hou. Onthou dat ons by die bou van die steenkoolpilaar gespesifiseer het dat materiaalnommer 2 vir daardie blok gebruik moet word.
+
+Kom ons stel Material # op 2.
+
+![Figure from page 97](/images/page-97-img-9.png)
+
+Voer die volgende in:
+
+Material Name: Coal Seam Young's  (deformation) Modulus: 3500 MPa Poisson's Ratio: 0.25
+
+Die Viscous Moduli kan op nul gestel word aangesien hulle slegs gebruik word om kruipreaksie in nie-lineêre analise te simuleer.
+
+Ons wil hier die Mohr-Coulomb-kriterium gebruik. Stel hiervoor
+
+Material Type: Mohr-Coulomb UCS: 7.2 MPa
+
+Die kohesieparameter word in hierdie geval nie gebruik nie en kan dus op nul gestel word.
+
+Friction Angle: 27°
+
+Die dilatasiehoek word in hierdie geval nie gebruik nie en kan dus op nul gestel word.
+
+Die spanningstoestand voor ontginning kan nou gespesifiseer word
+
+#### CAD > Properties > Material Properties > Stress State
+
+![Figure from page 98](/images/page-98-img-9.png)
+
+Ons wil hê die aanvanklike spanning in die steenkool moet dieselfde wees as in die sandsteen-gasheer, kies dus Copy from material 1.
+
+#### Spesifisering van beheerparameters
+
+Ons moet nou parameters spesifiseer om modeldiskretisering en -oplossing te beheer. Dit word met die beheerparameters-funksie ingevoer
+
+#### CAD > Properties > Control Parameters
+
+Hierdie item maak 'n dialoogkassie oop met items wat met die beheerparameters verband hou
+
+![Figure from page 99](/images/page-99-img-1.png)
+
+Voer die volgende in:
+
+Job Title: Coal Pillar Model
+
+Alle parameters kan by hul verstekwaardes gelaat word, behalwe die spanningstoleransie, elementlengte en roosterspasiëring.
+
+Stress Tolerance: 0.01 MPa
+
+moet op ongeveer 0.1% van die verreveld-spanningstoestand gestel word. Dit verseker dat die oppervlakspannings tydens oplossing met 0.01 MPa numeriese akkuraatheid bereken sal word.
+
+Element Length: 4
+
+moet gelyk gestel word aan twee keer die dikte van die steenkoollaag. Hierdie parameter word gebruik om die minimum randelementgrootte te beheer wat gebruik sal word by plekke waar smal lae of pilare voorkom. Dit verseker dat 'n goedgekondisioneerde, maklik oplosbare probleem geformuleer sal word.
+
+Grid Spacing: 0.5
+
+moet op ongeveer een kwart van die laagdikte gestel word. Hierdie parameter word gebruik om die minimum randelementgrootte en die minimum spasiëring op die roostervlak te beheer wat gebruik sal word by plekke waar dit naby die model verbygaan of dit sny. Akkurate resultate kan verkry word tot so na as die helfte van hierdie spasiëring vanaf die modeloppervlakke. Hierdie parameter verseker ook dat 'n voldoende aantal spanningspunte binne die pilaar bereken sal word om gladde kontoere te genereer.
+
+Die gebruiker is vry om 'n groter waarde vir die roosterspasiëring te kies. Dit sal 'n kleiner probleemgrootte en dus korter looptye tot gevolg hê. Met groter randelemente sal resultate egter minder akkuraat wees, veral naby die modeloppervlakke, en met wyer roosterspasiëring kan gladde kontoere ook nie gegenereer word nie.
+
+Voorgestelde waardes vir die diskretiserings- en groeperingsparameters is soos volg:
+
+_DON_ =0.5, _DOL_ = _DOC_ =1, _DOE_ = _DOG_ =2 vir 10-20% fout _DON_ =0.5, _DOL_ = _DOC_ =2, _DOE_ = _DOG_ =4 vir 5-10% fout _DON_ =1.0, _DOL_ =DOC=4, _DOE_ = _DOG_ =8 vir &lt; 5% fout
+
+Growwe analiseresultate word aanbeveel vir alle probleme behalwe dié waar verhoogde akkuraatheid vereis word. Met hierdie instelling kan numeriese foute van 10-20% in spanningsvoorspellings verwag word. Die instellings vir gedetailleerde analiseresultate lewer 5-10% numeriese fout. Die instellings vir hoë-akkuraatheidsresultate lewer minder as 5% numeriese fout. Die gebruiker is vry om hoër akkuraatheidsinstellings vir hierdie parameters te spesifiseer, maar dit sal 'n groter probleemgrootte en dus langer looptye tot gevolg hê.
+
+#### Uitvoering van 'n Map3D-analise
+
+Op hierdie punt het ons die konstruksie van die model voltooi en is ons gereed om met 'n analise te begin. As u Map3D Fault-Slip gebruik, sal u 'n elastiese oplossing vir hierdie probleem kry. As u Map3D NonLinear gebruik, sal 'n volledige nie-lineêre analise uitgevoer word.
+
+Analise word vanaf die hoofkieslys uitgevoer.
+
+![Figure from page 100](/images/page-100-img-6.png)
+
+Jy kan die volledige analise deurloop deur te kies
+
+#### BEM Analysis
+
+Hier sal ons dit in stadiums doen. Kies dus eers
+
+#### Discretization
+
+As u die model sedert die laaste keer dat u gestoor het op enige wyse gewysig het, word u gevra om hierdie wysigings te stoor.
+
+Wanneer die Intersections- en Discretization-analises voltooi is, kies
+
+#### Analysis > Graphics
+
+Wanneer u in grafiese modus is, moet u die gediskretiseerde aansigopsie kies
+
+#### View > Render > Discretize
+
+Dit stel u in staat om te sien hoe die blokoppervlakke in randelemente gediskretiseer is. Jy moet omtrekke aangeskakel het om die individuele elemente te kan sien
+
+#### View > Render > Block Outlines
+
+Om te sien hoe die rooster gediskretiseer is (aktiveer die Contour-nutsbalk as dit nie sigbaar is nie met Tools > CAD Toolbar), moet u
+
+#### Plot > Grid Selection > Grid #1
+
+vanaf die kontoer-nutsbalk kies
+
+Die diskretiseringsanalise kan soveel keer as verlang herhaal word met verskillende waardes vir die roosterspasiëring-, diskretiserings- en groeperingsparameters totdat die verlangde digtheid van randelemente en roosterpunte bereik is.
+
+Sodra u tevrede is, kan u voortgaan na die BEM Analysis (matriksaanstelling en -oplossing) deur
+
+#### Analysis
+
+vanaf die hoofkieslys te kies, en dan
+
+#### BEM Analysis
+
+te kies
+
+Wanneer die analise voltooi is, kies
+
+#### Analysis > Graphics
+
+Wanneer u in grafiese modus is, kan u enige verlangde parameter kontoer. Om byvoorbeeld die hoofspanningskontoere te vertoon, kies
+
+Plot > Stress > S1 Major Principal Stress
+
+Dit sal 'n kontoerplot op die roostervlak genereer.
+
+Interpretasie van die resultate word nie hier bespreek nie.

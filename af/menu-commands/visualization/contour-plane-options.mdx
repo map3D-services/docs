@@ -1,0 +1,125 @@
+---
+title: "Contour Plane Options"
+---
+
+Maak die opstel moontlik van die vlak wat gebruik word vir kontoering van visualiseringspuntdata (sien Visualization).
+
+![Figure from page 469](/images/page-469-img-3.png)
+
+**X-centre** – die x-koördinaatwaarde van die middelpunt van die kontoervlak.
+
+**Y-centre** – die y-koördinaatwaarde van die middelpunt van die kontoervlak. **Z-centre** – die z-koördinaatwaarde van die middelpunt van die kontoervlak. **Dip of plane** – die helling van die kontoervlak.
+
+**Dip direction** – die hellingsrigting van die kontoervlak.
+
+**Dip of normal** – die helling van die normaal op die kontoervlak (hierdie waarde is 90° van die helling van die vlak).
+
+**Pick Normal** - aktiveer die wyser sodat 'n oppervlak interaktief gekies kan word. Die middelpunt, helling en hellingsrigting van die kontoervlak sal parallel aan die gekose oppervlak gestel word.
+
+**Copy from Grid#** – kopieer die ligging- en oriëntasieparameters vanaf 'n modelroostervlak. **Linear regression** – vind 'n beste passingsvlak deur die seismiese data deur die normaal te minimeer
+
+afstand vanaf alle punte na die vlak.
+
+**Make Grid** – skep 'n modelroostervlak vanaf die kontoervlak.
+
+**Make Map3Di file** – genereer 'n lêer vanaf die gekontoerde data wat vir seismiese lading in 'n **Map3Di**-analise gebruik word (meer hieroor hieronder).
+
+#### Contour Plane Options:
+
+**Num in voxel** – die telling van die aantal punte binne elke voksel word gekontoer. **Sum in voxel** – die som van die grafiekvergelykingwaardes vir alle punte wat in die voksel geleë is, word gekontoer.
+
+**Sum/Num in voxel** – die kwosiënt van die twee waardes word gekontoer.
+
+![Figure from page 470](/images/page-470-img-3.png)
+
+![Figure from page 470](/images/page-470-img-4.png)
+
+- **Grid spacing** – die roosterspasiëring wat gebruik word om die seismiese data te kontoer. Aangesien die voksel by elke roosterhoek gesentreer is, beheer hierdie parameter die digtheid van die vokselle. Let daarop dat aangrensende vokselle sal oorvleuel as die roosterspasiëring kleiner as die vokselwydte is.
+
+**Voxel width** – die vokselwydte word parallel aan die rande van die roostervlak gemeet.
+
+**Voxel height** – die vokselhoogte word loodreg op die roostervlak gemeet. Dit laat die gebruiker toe om
+
+die afstand vanaf die roostervlak te beperk waarbinne data by die kontoering ingesluit sal word.
+
+**Outlines** – teken die werklike vokselomtrekke.
+
+- **Persist** – wanneer dit gemerk is, word die punte elke keer herteken wanneer die model heroriënteer, verskuif of ingezoem word. Aangesien dit vir groot modelle tydrowend kan wees, is hierdie opsie nie altyd verlang nie.
+
+**Translucent** - teken die punte as deurskynende sfere.
+
+**Zero Contour** - wanneer dit nie gemerk is nie, word kontoere onder die minimum kontoerbereik nie geteken nie. Dit
+
+is nuttig om kontoere te vertoon waar slegs die boonste deel van die kontoerbereik belangrik is. **Range** – spesifiseer die minimum, maksimum en interval vir radiusskalering en kontoering.
+
+- Plot hergenereer die grafiek. Hierdie knoppie kan óf op die View Toolbar (Tools >
+
+- View Toolbar Configure) óf op die Contour Toolbar (Tools > Contour Toolbar Configure) geplaas word.
+
+#### Linear Regression:
+
+Die lineêre regressie word uitgevoer deur die vlak te vind wat die minimum **_rms_**-waarde het (die vierkantswortel van die gemiddelde kwadraat, of gemiddelde afstand van alle punte na die gepaste vlak).
+
+Standaardteorie oor die korrelasiekoëffisiënt is nie as maatstaf van passingsgehalte in hierdie geval geskik nie. Dit is omdat ons nie in die "maatstaf van die mate van assosiasie tussen veranderlikes" belangstel nie, maar eerder 'n maatstaf wil hê van hoe goed die gepaste vlak ons data verteenwoordig. Let daarop dat as alle data in 'n enkele horisontale vlak lê, ons 'n perfekte vlakpassing het. Per definisie is daar egter geen korrelasie nie
+
+(en dus is die korrelasiekoëffisiënt gelyk aan nul) omdat die z-waarde nie van die x- of y-waardes afhang nie. Dit is nie wat ons wil hê nie.
+
+Hier word 'n parameter soortgelyk aan 'n variasiekoëffisiënt ('n maatstaf van die veranderlikheid gedeel deur die grootte) gedefinieer. **_Cv_** word eenvoudig gedefinieer as die **_rms_**-waarde (die gemiddelde afstand van alle punte na die gepaste vlak) gedeel deur die gemiddelde afstand van alle punte na die sentroïde. Dit meet hoe goed die vlak die data verteenwoordig. Hierdie verhouding word gewoonlik as 'n persentasie uitgedruk. So gedefinieer, gee ewekansige data 'n **Cv** =100% (100% veranderlikheid). 'n Perfekte passing gee 'n **_Cv_** =0 (0% veranderlikheid). Let daarop dat dit moontlik is dat **_Cv_** 100% oorskry. Jy kan hierdie parameter beskou as die verhouding van die veranderlikheid rondom die vlak gedeel deur die fisiese breedte van die datastel.
+
+Dit is baie soortgelyk aan die formele definisie van variasiekoëffisiënt, naamlik standaardafwyking gedeel deur die gemiddelde. Die meeste geologiese materiale het eienskappe met 'n **_Cv_** in die orde van 20 tot 30%. **_Cv_** kan in 'n ekwivalente korrelasiekoëffisiënt omgesit word met
+
+**_r_ = (1-** **_Cv_ ²)**<sup>**½**</sup>
+
+maar dit is nie werklik die regte parameter om te gebruik nie en daar is definisieprobleme vir gevalle waar **_Cv_** 1 oorskry.
+
+Beide die **rms** en **_Cv_** word vir die huidige vlak vertoon wanneer data geplot word.
+
+#### Make Map3Di file:
+
+Om 'n Map3Di-ladingslêer te maak, moet 'n mens die skuifverplasingsverdeling (ride) bepaal wat deur die seismisiteit aangedui word. Dit vereis verskeie aannames (sien A. McGarr, "Some Applications of Seismic Source Mechanism Studies to Assessing Underground Hazard", Proc. 1st International Symposium on Rockbursts and Seismicity in Mines, SAIMM, Johannesburg, 1984, pp. 199-208, en Hoffman, G, R. Sewjee en G. van Aswegan, "First steps in the integration of numerical modelling and seismic monitoring", 5th International Symposium on Rockburst and Seismicity in Mines, SAIMM, Johannesburg, 2000, pp. 397-404.) wat hier uiteengesit word:
+
+1) Aanvaar 'n glipmodel. Hier kan ons óf 'n elliptiese krakmodel (Brune) óf 'n ruwheidsmodel (asperity) met sagte rande as gevolg van kruip oorweeg (Walsh, J.J. en J. Waterson, "Distribution of cumulative displacements and seismic slip on a single normal fault surface", J. Struct. Geol., V. 9, 1987, pp. 1039-1046). Oor die algemeen sal 'n sirkelvorm (muntstukvorm) gebruik word tensy die gebruiker 'n manier het om 'n alternatiewe vorm te definieer.
+
+2) Die gemiddelde waarde van glip kan uit die seismiese moment **_Mo_ =** m **_AD_** bepaal word waar m die styfheidsmodulus is, **_A_** die brongebied is (bepaal uit die bronradius), en **_D_** die gemiddelde glip oor die verskuiwing is. Dit kan ook uit die "Seismic Strain Drop" bepaal word.
+
+3) Die glipoppervlakradius kan vanaf die Brune-radius geskat word, waar die skuifgolfsnelheid en **_fo_** die hoekfrekwensie is. Vir 'n ruwheidsmodel is die radius **_a_ = 2.34** b **/(2** p **_fo_ )** , waar b bepaal word uit die radius van die "Apparent Volume", waarskynlik meer toepaslik.
+
+4) Die oriëntasie van glip kan uit die seismiese momenttensor bepaal word indien beskikbaar, of uit die spanningstoestand vanuit modellering.
+
+Uit hierdie 4 items kan u die glipprofiel bepaal wat deur die seismiese gebeurtenis aangedui word.
+
+Vir 'n elliptiese profiel word die skuifverplasingsverdeling (ride) gegee deur
+
+**1.50** **_D_ (1-** **_r_ ²/** **_a_ ²)**<sup>**½**</sup>
+
+Vir 'n ruwheidsprofiel word die skuifverplasingsverdeling (ride) gegee deur
+
+#### 2.89 _D_ (1- _r_ / _a_ )(1+2 _r_ / _a_ -3 _r_ ²/ _a_ ²)<sup>½</sup>
+
+'n Seismiese ladingslêer kan soos volg vir Map3Di gegenereer word:
+
+- 1) Stel 'n seismiese datalêer saam as 'n reeks punte:
+
+**x1 y1 z1 f1 f2 … x2 y2 z2 f1 f2 … x3 y3 z3 f1 f2 … ...**
+
+waar **xi yi zi** die koördinate van elke punt voorstel,
+
+**f1** die gemiddelde glip **_D_** aandui, en **f2** die bronradius **_a_** aandui.
+
+- 2) Spesifiseer met die Visualization-roetine vir 'n elliptiese profiel die grafiekvergelyking as
+
+   - **1.50*f1*sqrt(1-rip^2/f2^2)**
+
+Vir 'n ruwheidsprofiel gebruik
+
+#### 2.89*f1*(1-rip/f2)*sqrt(1+2*rip/f2-3*rip^2/f2^2)
+
+3) Kies u verlangde vlak en roosterspasiëring en stel die verlangde vokselhoogte en -wydte. Die vokselhoogte kan gebruik word om gebeurtenisse buite die vlak weg te sny. Dit is belangrik om die vokselwydte gelyk aan die grootste verlangde gebeurtenisradius te kies om die skuifverplasing (ride) oor alle geaffekteerde vokselle te versprei.
+
+- 4) Stel Plotting Options op "Sum in Voxel" en Plot.
+
+- 5) Make Map3Di file.
+
+- 6) Besigtig die Map3Di-lêer met CAD > Properties > Map3Di Setup en kyk na die f2-parameter.
+
+Sien **CAD > Properties > Map3Di** vir besonderhede oor die dataformaat.

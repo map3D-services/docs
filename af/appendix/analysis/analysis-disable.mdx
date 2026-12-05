@@ -1,0 +1,39 @@
+---
+title: "Analise > Disable"
+---
+
+Deaktiveer randelemente met 'n oppervlakspanningsfout ( _Serr_ ) wat groter is as tien keer die wortel-gemiddelde-kwadraatwaarde ( _Rms_ ) vir alle elemente.
+
+Tydens die matriksoplossing probeer Map3D om die gelyktydige vergelykings wat in die koëffisiëntmatriks gestoor is, geleidelik op te los, saam met enige ander vergelykings wat die alternatiewe materiaalsones, verskuiwingsglip, kruip, ens. beskryf. 'n Konvergerende oplossing word as verkry beskou wanneer die maksimum oppervlakspanningsfout en die maksimum swigtingskriteriumfout tot onder die deur die gebruiker gespesifiseerde spanningstoleransie _STOL_ verminder is.
+
+Analysis > CParams > STOL
+
+In sommige probleme sal sekere elemente weens uiters swak numeriese kondisionering nie na 'n oplossing konvergeer nie. As die gebruiker tevrede is met die huidige vlak van akkuraatheid, kan 'n oplossing afgedwing word deur hierdie opsie te merk.
+
+Hierdie funksie gee Map3D opdrag om enige elemente met waardes van _Serr_ > 10 _Rm_ s te deaktiveer. 'n Paar iterasies nadat hierdie funksie uitgevoer is, kan bykomende elemente met dieselfde probleem verskyn, wat vereis dat die funksie weer uitgevoer word. Ná 'n paar keer sal alle elemente gedeaktiveer wees en kan die oplossing tot konvergensie voortgaan.
+
+Uiterste omsigtigheid moet toegepas word wanneer hierdie funksie gebruik word, aangesien die resultate numeriese foute sal bevat wat aansienlik kan wees.
+
+Aantekeninge:
+
+Die verspreiding van die oppervlakspanningsfout kan vertoon word deur die volgende te kies
+
+Plot > Surface Components > Serr Stress Error
+
+vanaf die oplossernutsbalk.
+
+Die verspreiding van die swigtingskriteriumfout kan vertoon word deur die volgende te kies
+
+Plot > Surface Components > Ferr Failure Error
+
+vanaf die oplossernutsbalk.
+
+Tydens die analise sal die oplossernutsbalk vertoon word wanneer die analise onderbreek word
+
+Analysis > Suspend
+
+slegs indien
+
+#### Tools > Solve Toolbar
+
+gemerk is.

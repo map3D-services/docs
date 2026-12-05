@@ -1,0 +1,69 @@
+---
+title: "Analise > Options > Drive #"
+---
+
+Spesifiseer tydelike (scratch-) skyfaandrywers vir die koëffisiëntmatriks – tydens Map3D BEM-analise.
+
+As u verskeie skyfaandrywers geïnstalleer het, kan hierdie opsie gebruik word om Map3D te laat weet waar die koëffisiëntmatriks gestoor moet word. Wanneer die eerste aandrywer vol raak, skryf Map3D die res van die matriks na die volgende tydelike skyfaandrywer.
+
+Wanneer die oplossingsmatriks te groot is om in RAM te pas (sien Analysis > Options > VRAM en Analysis > Options > PRAM), word matriksoplossing 'n I/O-intensiewe bewerking wat slegs van die I/O-tempo van u rekenaar afhang. In hierdie geval kan 'n groot deel van die analisetyd in die oplossingstadium bestee word as gevolg van stadige skyfprestasie.
+
+Om hierdie probleem te oorkom, is dit noodsaaklik dat die gebruiker verskeie vinnige skywe installeer.
+
+Map3D ondersteun parallelle verwerking en parallelle skyf-I/O ten volle met die multiprosessor-/multiaandrywer-opsie.
+
+Indien u gelisensieer is om die multiprosessor-/multiaandrywer-opsie te gebruik, stel Map3D hierdie aandrywers in 'n RAID-skikking op sodat I/O op oorvleuelende wyse na al die aandrywers gedoen word, parallel met die berekeninge.
+
+Wanneer dit so opgestel is, kan die I/O-prestasie proporsioneel met die aantal aandrywers in die skikking verhoog word.
+
+In die volgende maatstaftoets word dieselfde model met 1, 2 en 4 skywe uitgevoer.
+
+||1 skyf|2 skywe|4 skywe|8GB PRAM|
+|---|---|---|---|---|
+|Gemete skyfdeurvoer (MB/sek)|55|112|206|3000 ekwivalent|
+|Matriksoplossing (ure)|0.546|0.282|0.163|0.033|
+|Toename in oplossingsspoed|1x|1.9x|3.3x|16x|
+|Totale analisetyd (4 kerne)|0.640|0.376|0.257|0.107|
+|Totale spoedtoename|1x|1.7x|2.5x|6x|
+
+Die skywe wat in hierdie maatstaftoets gebruik is, is ouer 50-60 MB/sek-aandrywers (Seagate Barracuda 7200.7). Meer onlangse meganiese aandrywers presteer teen 100 MB/sek (Seagate Momentus 7200.4). SATA2 SSD's kan meer as 250 MB/sek per aandrywer lewer. SATA3 SSD's kan meer as 500 MB/sek per aandrywer lewer. Daar kan verwag word dat verskeie SSD's en/of NVMe-aandrywers amper so vinnig as PRAM sal presteer. Let daarop dat sommige moederborde beperkings op die totale gekombineerde deurvoer het en moontlik byvoeg-beheerderkaarte kan vereis.
+
+Om vas te stel of u gelisensieer is om die multiprosessor-/multiaandrywer-opsie te gebruik, kyk by Analysis > Options > #Threads.
+
+Indien u gelisensieer is om die multiprosessor-/multiaandrywer-opsie te gebruik, kan vinniger skyftempo's bereik word as u die SE_MANAGE_VOLUME_NAME-voorreg stel.
+
+Hierdie vermoë is in die volgende weergawes van Windows beskikbaar:
+
+- Windows NT 4.0, Windows 2000 Professional en Server (maksimum 4 GB).
+
+- Windows 2000 Advanced Server (maksimum 8 GB).
+
+- Windows 2000 Datacenter Server (maksimum 32 GB).
+
+- Windows XP Professional en Windows Server 2003 (maksimum 4 GB).
+
+- Windows Server 2003 Enterprise Edition (maksimum 32 GB).
+
+- Windows Server 2003 Datacenter Edition (maksimum 64 GB).
+
+- Windows 10 & 11 Pro (die tuisweergawe ondersteun dit nie).
+
+Volg hierdie stappe om die "SE_MANAGE_VOLUME_NAME"-voorreg te stel:
+
+Control Panel > Administrative Tools > Local Security Policies
+
+Stel dan
+
+Local Policies > User Rights Assignment > Perform Volume Maintenance Tasks > Add User or Group > Everyone
+
+Jy moet herlaai sodat hierdie instelling in werking tree.
+
+Aantekeninge:
+
+Hierdie funksie moet gemerk wees voordat die Map3D BEM-analise uitgevoer word
+
+#### Analysis > BEM Analysis
+
+Jy moet die vinnigste aandrywer in u stelsel spesifiseer. Jy kan u aandrywer se prestasie toets met
+
+Tools > Disk Performance Test

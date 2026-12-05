@@ -1,0 +1,71 @@
+---
+title: "Materiale > Softened Material"
+---
+
+Versagte materiale kan gebruik word om grondswigting en die gevolglike spanningsherverdelingseffekte te simuleer. Hoewel plastisiteitsmodellering ongetwyfeld die beste metode hiervoor is, kan materiaalversagting ook gebruik word om grondswigting, spanningsherverdeling en dus die moontlike impak op omliggende gebiede te simuleer. Die voordeel van hierdie benadering is dat dit die ingenieur in staat stel om nie-lineêre gedrag vinnig en maklik te ondersoek.
+
+Die teorie agter versagting word in besonderhede verduidelik in **Elastic softening to simulate plastic yielding.pdf** . Hier volg 'n kort opsomming.
+
+In numeriese modellering word spanningsverligting van 'n elastiese rotsmassa bereik deur plastiese rekke toe te laat. Hierdie rekke dien om die oortollige spanning wat deur die elastiese respons aangedui word, te versprei. 'n Alternatiewe metode om plastiese vervormings te veroorsaak, word in die figuur hieronder getoon. Hier word die spanning-rekmodulus geleidelik in grootte verminder. Daar kan waargeneem word dat, hoewel dit tegnies die styfheid van die elastiese spanning-rekrespons verminder, dit vertolk kan word as ekwivalent aan inkremente (De<sup>p</sup> ) van plastiese rek.
+
+![Figure from page 569](/images/page-569-img-1.png)
+
+Rotsswigting word oor die algemeen verstaan as die gevolg van skuifswigting en kan met skuifmodulusvermindering gesimuleer word, terwyl volumeveranderinge met dilatasie of kompaksie verband hou, afhangend van die spanningstoestande en die aard van die rots self. Skuifmodulusvermindering kan gebruik word om die spanningsverskil (s1-s3) te verminder, en bulkmodulusvermindering kan gebruik word om die volumetriese rek te beheer
+
+(evolume=e1+e2+e3). Dit maak onafhanklike beheer oor die skuifswigtingsproses en dilatasierespons moontlik. Of versagting outomaties of handmatig gedoen word, moet daar uiteraard sorg gedra word om die spanning met 'n realistiese hoeveelheid te verlig sodat die finale spanningstoestand in die geaffekteerde pilare aan 'n goed gekalibreerde sterktekriterium voldoen.
+
+Die onversagte bulkmodulus **_B_** en die skuifmodulus **_G_** kan soos volg uit die Young-modulus **_E_** en Poisson-verhouding bepaal word:
+
+**_B = E/3/(1-2_** n **_) G = E/2/(1+_** n **_)_**
+
+Die versagte bulkmodulus **_Bs_** en versagte skuifmodulus **_Gs_** word bepaal deur die Volume Softening-parameter **_b_** en Shear Softening-parameter **_g_**  in die tabel hieronder te gebruik, sodat
+
+**_Bs = B×b Gs = G×g_**
+
+![Figure from page 570](/images/page-570-img-1.png)
+
+Byvoorbeeld, skuifversagting met **_g=1_** verteenwoordig geen versagting nie, terwyl skuifversagting met **_g=0.5_** 'n vermindering van die skuifmodulus van 50% verteenwoordig...
+
+Om die eenvoud van die versagtingsprosedure te demonstreer, word 'n voorbeeld van 'n oorbelaste tonnel met sywandswigting gegee. Let daarop dat die doel van hierdie voorbeeld nie is om resultate van plastiese modellering te dupliseer nie, en 'n mens moet ook nie verwag om dit te kan doen nie. Dit sal egter sywandversagting, spanningsverligting, spanningsoordrag en swigting demonstreer. Hier word beoog om te demonstreer dat met versagting:
+
+- spannings na omliggende steunsones versprei kan word,
+
+- groter rekke en verplasings wat met plastisiteit verband hou, opgewek kan word.
+
+#### Plastiese modelresultate
+
+Beskou 'n sirkelvormige tonnel met 'n radius van 1 m en homogene voor-mynbouspannings van 30 MPa. 'n MohrCoulomb-swigtingskriterium is deurgaans gebruik met 'n UCS van 11.9 MPa, wrywingshoek van 30°, Young-modulus van 6780 MPa en Poisson-verhouding van 0.21 Hierdie model is met Map3D Visco-Plastic ontleed. Elasties/perfek plastiese gedrag is gebruik met die dilatasietempo op nul gestel. Hieronder word die groot hoofspanning links getoon, en verplasing regs.
+
+![Figure from page 571](/images/page-571-img-1.png)
+
+![Figure from page 571](/images/page-571-img-2.png)
+
+Hierdie Map3D Visco-Plastic-modelresultate stem nou ooreen met die geslote-vorm analitiese oplossing vir die plastiese spannings en verplasing. Ter verwysing word die elastiese analitiese oplossing ook getoon.
+
+![Figure from page 571](/images/page-571-img-4.png)
+
+![Figure from page 571](/images/page-571-img-5.png)
+
+#### Versagte modelresultate
+
+Om bogenoemde met versagting te modelleer, is 'n sone rondom die sywande van die tonnel versag soos hieronder getoon, waar die strekking in blou en die versagte sone in pers getoon word. Hierdie versagte sone is gekies om dieselfde grootte as die plastiese sone wat hierbo bepaal is (1.74 m radius) te wees.
+
+![Figure from page 571](/images/page-571-img-8.png)
+
+In hierdie geval word beoog om te demonstreer dat plastiese sluiting met 'n eenvoudige versagte model nagebootst kan word.
+
+Hierin is die elastiese skuifmodulus met 'n faktor van **_g=0.2_** versag, terwyl die bulkmodulus konstant gehou is. Hieronder word die groot hoofspanning links getoon, en verplasing regs.
+
+![Figure from page 572](/images/page-572-img-1.png)
+
+![Figure from page 572](/images/page-572-img-2.png)
+
+Die versagte resultate toon 'n uitstekende ooreenstemming vir beide die plastiese klein hoofspanning en verplasing. Let daarop dat, hoewel die werklike versagte groot hoofspanningswaardes nie in besonderhede met die plastiese resultate in die swigtingsone ooreenstem nie, dit gemiddeld van ongeveer die korrekte grootte is. Die spanning is ook baie akkuraat na die elastiese "steunsone" herversprei, wat byna presies die verwagte hoeveelheid spanningskonsentrasie toon.
+
+![Figure from page 572](/images/page-572-img-4.png)
+
+![Figure from page 572](/images/page-572-img-5.png)
+
+Hoewel die resultate vir versagting nie perfek met die plastiese analiseresultate ooreenstem nie, het dit duidelik swigting van die sywandmateriaal gesimuleer en die elastiese resultate baie nader aan dié van die plastiese model gebring. Dit blyk dat materiaalversagting gebruik kan word om grondswigting, spanningsherverdeling en dus die moontlike impak op omliggende gebiede te simuleer. Die voordeel van hierdie benadering is dat dit die ingenieur in staat stel om nie-lineêre gedrag vinnig en maklik te ondersoek in vergelyking met plastiese modellering. Versagte modelle vereis baie min bykomende analisetyd in vergelyking met eenvoudige elastiese modelle.
+
+'n Meer breedvoerige beskrywing en voorbeelde word verskaf in **Elastic softening to simulate plastic yielding.pdf** .

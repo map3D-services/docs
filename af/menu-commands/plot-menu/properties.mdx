@@ -1,0 +1,339 @@
+---
+title: "Properties"
+---
+
+## 5.3.12.1 Control Parameters
+
+Spesifikasie van analise-beheerparameters.
+
+![Figure from page 324](/images/page-324-img-7.png)
+
+**Job Title** - spesifiseer 'n beskrywende projektitel.
+
+**Maximum # of Time Steps (** **_NLD_ )** - spesifiseer die maksimum aantal stappe wat tydens analise gebruik sal word. Hierdie parameter is slegs van belang as u 'n nie-lineêre kruipanalise uitvoer
+
+#### Analysis > Options > Creep
+
+waar dit die werklike aantal tydstappe beperk.
+
+As hierdie parameter oorskry word, stop die program en word die gebruiker gevra vir instruksies oor hoe om voort te gaan. Hierdie parameter kan tydens oplossing gewysig word.
+
+Tensy die gebruiker 'n spesiale rede het om die aantal tydstappe te beperk, moet hierdie parameter op 'n arbitrêr groot getal gestel word.
+
+**Maximum # of Iterations (** **_NIT_ )** - spesifiseer die maksimum aantal iterasies wat tydens matriksoplossing gebruik sal word.
+
+As hierdie parameter oorskry word, stop die program en word die gebruiker gevra vir instruksies oor hoe om voort te gaan. Hierdie parameter kan tydens oplossing gewysig word.
+
+Tensy die gebruiker 'n spesiale rede het om die aantal tydstappe te beperk, moet hierdie parameter op 'n arbitrêr groot getal gestel word.
+
+**Stress Tolerance (** **_STOL_ )** - spesifiseer die vereiste akkuraatheid van die matriksoplossing.
+
+Tydens matriksoplossing word die akkuraatheid met elke iterasie progressief verbeter. Wanneer die maksimum spanningsfout onder hierdie waarde daal, kan die matriks as opgelos beskou word.
+
+Die voorgestelde waarde vir die parameter is 0.1% van die verreveld-spanningstoestand by die diepte van belang. _STOL_ moet in dieselfde eenhede as die verreveld-spanningstoestand gespesifiseer word (bv. MPa of psi).
+
+**Relaxation Parameter (** **_RPAR_ )** - spesifiseer die maksimum relaksasiewaarde wat tydens matriksoplossing gebruik sal word.
+
+Tydens matriksoplossing wysig die program die relaksasieparameter deurlopend in 'n poging om konvergensie met so min as moontlik iterasies te verkry. Hierdie parameter beperk die maksimum waarde wat gebruik sal word.
+
+Die waarde van 1.2 word aanbeveel vir goedgekondisioneerde probleme. Vir swak gekondisioneerde probleme moet 'n waarde van 0.8 gebruik word.
+
+**Element Length (** **_AL_ )** - spesifiseer die minimum elementlengte.
+
+Tydens die diskretiseringsproses word alle modeloppervlakke (oppervlakke van FF-blokke en DD-vlakke) in randelemente met sylengte
+
+_Lelem = Delem/DON_
+
+onderverdeel, waar _Delem_ deur Map3D bepaal word as die kleinste afstand tussen aangrensende modeloppervlakke. Aangesien die afstand _Delem_ op sommige plekke nul kan wees, moet die minimum elementsylengte _AL_ gespesifiseer word.
+
+_AL_ moet gelyk gestel word aan twee keer die kleinste pilaar- of afbouplekwydte. Dieselfde eenhede wat vir die spesifikasie van die koördinate gebruik is, moet gebruik word (bv. meter of voet).
+
+Sodra diskretisering voltooi is, kan die afstand _Delem_ geplot word met
+
+Plot > Miscellaneous > Delem distance to nearest element on surfaces.
+
+Let daarop dat hierdie gedrag desverlangd per element oorheers kan word deur die maksimum wydte vir elke element te spesifiseer
+
+#### CAD > Edit > Entity Properties > Maximum Width
+
+Dit laat gebruikers toe om fyn eenvormige diskretisering af te dwing op oppervlakke in gebiede waar daar geen roostervlakke is nie.
+
+**Grid Spacing (** **_AG_ )** - spesifiseer die minimum roosterspasiëring.
+
+Tydens die diskretiseringsproses word alle veldpuntroosters en modeloppervlakke in elemente met sylengte
+
+_Lgrid = Dgrid/DOL_
+
+onderverdeel, waar _Dgrid_ deur Map3D bepaal word as die kleinste afstand tussen modeloppervlakke en roostervlakke. Aangesien die afstand _Dgrid_ op sommige plekke nul kan wees, moet die minimum roosterspasiëring _AG_ gespesifiseer word. Dieselfde proses word gebruik om modeloppervlakke (oppervlakke van FF-blokke en DD-vlakke) wat naby veldpuntroosters is, te diskretiseer.
+
+_AG_ moet gelyk gestel word aan die kleinste afmeting van belang. As die gebruiker byvoorbeeld die spanningsverdeling oor 'n 2 m breë pilaar wil sien, sal 'n waarde van 0.5 vir _AG_ genoeg veldpunte vir akkurate kontoering gee. Dieselfde eenhede wat vir die spesifikasie van die koördinate gebruik is, moet gebruik word (bv. meter of voet).
+
+Sodra diskretisering voltooi is, kan die afstand _Dgrid_ op modeloppervlakke geplot word met
+
+Plot > Surface Components > Dgird distance to nearest grid
+
+of op roosters met
+
+Plot > Miscellaneous > Delem distance to nearest element on grids.
+
+Let daarop dat hierdie gedrag desverlangd per rooster oorheers kan word deur die maksimum spasiëring vir elke rooster te spesifiseer
+
+#### CAD > Edit > Entity Properties > Maximum Width
+
+Dit laat gebruikers toe om fyn eenvormige diskretisering op roosters af te dwing.
+
+**Grid Discretize (** **_DOL_ ) -** spesifiseer die verlangde verhouding van afstand tot elementlengte wat gebruik word om die roosterspasiëring te bepaal uit
+
+_Lgrid = Dgrid/DOL_
+
+waar _Dgrid_ deur Map3D bepaal word as die kleinste afstand tussen modeloppervlakke en roostervlakke.
+
+'n Waarde van 1.0 vir _DOL_ is oor die algemeen voldoende en daar kan verwag word dat dit oplossings met 10-20% fout sal gee. As hoër akkuraatheid vereis word, behoort 'n waarde van 2.0 vir _DOL_ 5-10% fout te gee. Gebruik 'n waarde van 4.0 vir minder as 5% fout. Hoewel hoër waardes van _DOL_ lei tot die generering van meer randelemente en dus langer looptye, is dit nodig om verhoogde akkuraatheid te verkry.
+
+Sodra diskretisering voltooi is, kan die verhouding _Dgrid/Lelem_ op modeloppervlakke geplot word met
+
+Plot > Miscellaneous > Dgrid/Lelem _DOL_ ratio on surfaces
+
+of die verhouding _Dgrid/Lgrid_ op roosters met
+
+Plot > Miscellaneous > Dgrid/Lgrid _DOL_ ratio on grids.
+
+**Element Discretize (** **_DON_ ) -** spesifiseer die verlangde verhouding van afstand tot elementlengte wat gebruik word om die elementsylengte te bepaal
+
+_Lelem = Delem/DON_
+
+waar _Delem_ die afstand na die naaste modeloppervlak voorstel.
+
+'n Waarde van 0.5 vir _DON_ is oor die algemeen voldoende vir alle probleme behalwe dié met baie smal uitgrawings of pilare. In laasgenoemde geval word 'n waarde van 1.0 vir _DON_ aanbeveel. Hoewel hoër waardes van _DON_ lei tot die generering van meer randelemente en dus langer looptye, is dit nodig om 'n goedgekondisioneerde oplosbare probleem vir baie smal uitgrawings of pilare te verkry.
+
+Sodra diskretisering voltooi is, kan die verhouding _Delem/Lelem_ geplot word met
+
+Plot > Miscellaneous > Delem/Lelem _DON_ ratio on surfaces.
+
+**Matrix Lumping (** **_DOC_ ) -** spesifiseer die verlangde verhouding van afstand tot elementlengte. Tydens matriksaanstelling word alle elemente wat binne die dimensie
+
+#### _Delem/DOC_
+
+pas, saamgegroepeer. _Delem_ stel die afstand na die naaste modeloppervlak voor.
+
+Net soos vir _DOL_ is 'n waarde van 1.0 vir _DOC_ oor die algemeen voldoende en daar kan verwag word dat dit oplossings met 10-20% fout sal gee. As hoër akkuraatheid vereis word, behoort 'n waarde van 2.0 vir _DOC_ 5-10% fout te gee. Gebruik 'n waarde van 4.0 vir minder as 5% fout. Hoewel hoër waardes van _DOC_ lei tot groter koëffisiëntmatrikse en dus langer looptye, is dit nodig om verhoogde akkuraatheid te verkry.
+
+Sodra diskretisering voltooi is, kan die afstand _Delem_ geplot word met
+
+Plot > Miscellaneous > Delem distance to nearest element on surfaces.
+
+**Element Lumping (** **_DOE_ ) -** spesifiseer die verlangde verhouding van afstand tot elementlengte. Tydens roosteraanstelling word alle elemente wat binne die dimensie
+
+#### _Dgrid/DOE_
+
+pas, saamgegroepeer. _Dgrid_ stel die afstand na die naaste veldpuntroosteroppervlak voor.
+
+'n Waarde van 2.0 vir _DOE_ is oor die algemeen voldoende en daar kan verwag word dat dit oplossings met 10-20% fout sal gee. As hoër akkuraatheid vereis word, behoort 'n waarde van 4.0 vir _DOE_ 5-10% fout te gee. Gebruik 'n waarde van 8.0 vir minder as 5% fout. Hoewel hoër waardes van _DOE_ lei tot langer looptye, is dit nodig om verhoogde akkuraatheid te verkry.
+
+Sodra diskretisering voltooi is, kan die afstand _Dgrid_ op roosters geplot word met
+
+Plot > Miscellaneous > Delem distance to nearest element on grids.
+
+**Grid Lumping (** **_DOG_ ) -** spesifiseer die verlangde verhouding van afstand tot elementlengte. Tydens roosteraanstelling word alle roosterpunte wat binne die dimensie
+
+#### _Dgrid/DOG_
+
+pas, saamgegroepeer. _Dgrid_ stel die afstand na die naaste veldpuntroosteroppervlak voor.
+
+'n Waarde van 2.0 vir _DOG_ is oor die algemeen voldoende en daar kan verwag word dat dit oplossings met 10-20% fout sal gee. As hoër akkuraatheid vereis word, behoort 'n waarde van 4.0 vir _DOG_ 5-10% fout te gee. Gebruik 'n waarde van 8.0 vir minder as 5% fout. Hoewel hoër waardes van _DOG_ lei tot langer looptye, is dit nodig om verhoogde akkuraatheid te verkry.
+
+Sodra diskretisering voltooi is, kan die afstand _Dgrid_ op roosters geplot word met
+
+Plot > Miscellaneous > Delem distance to nearest element on grids.
+
+**Aspect Ratio (** **_DOR_ ) -** spesifiseer die verlangde elementaspekverhouding. 'n Waarde van 5.0 vir _DOR_ word aanbeveel vir alle probleme, behalwe waar die gebruiker wil hê dat smal elemente in meer eenvormige vorms onderverdeel word.
+
+Stel _DON_ =0.5, _DOL=DOC_ =1, _DOE=DOG_ =2 vir 10-20% fout. Stel _DON_ =0.5, _DOL=DOC_ =2, _DOE=DOG_ =4 vir 5-10% fout. Stel _DON_ =1, _DOL=DOC_ =4, _DOE=DOG_ =8 vir &lt; 5% fout.
+
+**Comments -** laat u toe om kommentaar te spesifiseer wat saam met die lopie gestoor word.
+
+#### Summary:
+
+- _STOL_ moet gelyk gestel word aan 0.1% van die verreveld-spanningstoestand by die diepte van belang. Gebruik dieselfde eenhede as die verreveld-spanningstoestand (bv. MPa of psi).
+
+- _AL_ moet gelyk gestel word aan twee keer die kleinste pilaar- of afbouplekwydte. Gebruik dieselfde eenhede wat vir die spesifikasie van die koördinate gebruik is (bv. meter of voet).
+
+- _AG_ moet gelyk gestel word aan die kleinste afmeting van belang. Gebruik dieselfde eenhede wat vir die spesifikasie van die koördinate gebruik is (bv. meter of voet).
+
+- Elemente word gediskretiseer tot 'n sylengte wat die kleinste van _Delem/DON_ en _Dgrid/DOL_ is, sodat dit nie minder as _AL_ en nie groter as die maksimum wydte kan wees nie.
+
+- Roosters word gediskretiseer tot 'n spasiëring wat uit _Dgrid/DOL_ bepaal word, sodat dit nie minder as _AG_ en nie groter as die maksimum spasiëring kan wees nie.
+
+- Tydens matriksaanstelling word alle elemente wat binne die dimensie _Delem/DOC_ pas, saamgegroepeer.
+
+- Tydens roosteraanstelling word alle elemente wat binne die dimensie _Dgrid/DOE_ pas, saamgegroepeer.
+
+- Tydens roosteraanstelling word alle roosterpunte wat binne die dimensie _Dgrid/DOG_ pas, saamgegroepeer.
+
+#### Notes:
+
+Vir 'n meer gedetailleerde bespreking van diskretisering en groepering, sien
+
+- Discretization and Lumping.
+
+## 5.3.12.2 Mining Step Titles
+
+Spesifikasie van 'n beskrywende titel vir elke mynboustap.
+
+![Figure from page 329](/images/page-329-img-3.png)
+
+## 5.3.12.3 Material Properties
+
+Spesifikasie van materiaaleienskappe.
+
+Verskeie dialoogkassies verskyn na gelang van die gekose materiaaltipe: Mohr-Coulomb, Hoek-Brown, Drucker-Prager, Backfill Hyperbolic en None.
+
+Mohr-Coulomb in 3D FF-blokke kan as vloeireël vir nie-lineêre materiaalgedrag in Map3D Non-Linear en Map3D Visco-Plastic gebruik word. Dit kan ook as swigtingskriterium in 3D FF-blokke of in die gasheermateriaal in Map3D Fault-Slip gebruik word.
+
+Hoek-Brown in 3D FF-blokke kan as swigtingskriterium in 3D FF-blokke of in die gasheermateriaal in Map3D Fault-Slip gebruik word.
+
+Drucker-Prager in 3D FF-blokke kan as swigtingskriterium in 3D FF-blokke of in die gasheermateriaal in Map3D Fault-Slip gebruik word.
+
+Fault-Gouge in DD-vlakke kan as vloeireël in DD-vlakke in Map3D Fault-Slip, Map3D NonLinear of Map3D Visco-Plastic gebruik word.
+
+Equilibrated-Gouge in DD-vlakke kan as vloeireël in DD-vlakke in Map3D Fault-Slip, Map3D Non-Linear of Map3D Visco-Plastic gebruik word.
+
+Yielding-Pillar in DD-vlakke kan as vloeireël in DD-vlakke in Map3D Fault-Slip, Map3D NonLinear of Map3D Visco-Plastic gebruik word.
+
+Hyperbolic-Backfill in DD-vlakke kan as vloeireël in DD-vlakke in Map3D Fault-Slip, Map3D Non-Linear of Map3D Visco-Plastic gebruik word.
+
+Quadratic-Backfill in DD-vlakke kan as vloeireël in DD-vlakke in Map3D Fault-Slip, Map3D Non-Linear of Map3D Visco-Plastic gebruik word.
+
+Softened Material in 3D FF-blokke of DD-vlakke kan gebruik word om 'n elastiese materiaal te versag om gronduitswiging en die gevolglike spanningsherverdelingseffekte te simuleer.
+
+Stress State spesifiseer die spanningstoestand voor ontginning.
+
+In elastiese analises word die swigtingskriterium slegs vir sterktefaktorberekenings en kontoerplotte gebruik en dit beïnvloed nie die analiseresultate nie.
+
+In nie-lineêre analises (3D FF-blokke in Map3D Non-Linear, 3D FF-blokke in Map3D Visco-Plastic en DD-vlakke in Map3D Fault-Slip) word die swigtingskriterium as vloeireël gebruik om swigting en nie-lineêre vervormings te beheer.
+
+## 5.3.12.4 Map3Di Setup
+
+Stel die Map3Di-analise op.
+
+Map3Di laat 'n mens toe om eksterne veldladingseffekte op die Map3D-model te superponeer. Vir besonderhede oor hierdie kenmerk, sien Map3Di.
+
+Wanneer u 'n Map3Di-ladingslêer vir gebruik merk, word u gevra om 'n lêernaam en ligging te soek. As die soektog suksesvol is, sal die lêer gekontroleer word.
+
+Die Map3Di-ladingslêer word in polilynlêerformaat gespesifiseer. Sien Contour Plane Options vir besonderhede oor die generering van 'n Map3Di-ladingslêer.
+
+Kommentaarreëls moet met 'n asterisk "*" in kolom 1 begin.
+
+2D-vlakke word soos volg as 'n reeks driehoek- of vierhoek-polilyne gestoor:
+
+x1 y1 z1 3 values1 x2 y2 z2 2 values2 x3 y3 z3 2 values3 x4 y4 z4 2 values4 ...
+
+3D-blokke word soos volg as 'n reeks tetraëdriese of heksaëdriese polilyne gestoor:
+
+x1 y1 z1 3 values1 x2 y2 z2 2 values2 x3 y3 z3 2 values3 x4 y4 z4 2 values4 x5 y5 z5 1 values5 x6 y6 z6 1 values6
+
+x7 y7 z7 1 values7
+
+x8 y8 z8 1 values8
+
+waar **xi yi zi** die koördinate van elke punt voorstel.
+
+- 3 dui aan dat hierdie punt die begin van 'n nuwe polilyn is.
+
+- 2 dui aan dat hierdie punt deel van die basis van die blok vorm.
+
+- 1 dui aan dat hierdie punt deel van die bokant van die blok vorm. Hierdie item word slegs gebruik vir die definisie van 3D-blokvorms.
+
+Bykomende polilyne word gespesifiseer deur die reeks te herhaal (d.w.s. deur 'n nuwe polilyn met die nommer **3** te begin).
+
+Enige van die punte kan herhaal of oorgeslaan word om driehoekige sye of tetraëders te spesifiseer.
+
+- valuesi spesifiseer die grootte van die veldlading by die middelpunt of by elke hoek. As slegs values1 gespesifiseer word (d.w.s. values2 … is leeg gelaat), word daardie waarde eenvormig oor die entiteit toegepas.
+
+- As valuesi vir alle hoeke gespesifiseer word, word die veldlading volgens 'n hoër-orde polinoomverdeling toegepas.
+
+Vir 2D-oppervlakdriehoeke word 'n lineêre verdeling gebruik
+
+_a_ + _b x_ + _c y_
+
+Vir 2D-vierhoeke word die volgende verdeling gebruik
+
+_a_ + _b x_ + _c y_ + _d x y_
+
+Vir 3D-blokvorms word soveel terme van die verdeling as moontlik gebruik
+
+_a_ + _b x_ + _c y_ + _d z_ + _e x y_ + _f y z_ + _g z x_ + _h x y z_
+
+Die werklike veldladingseffekte kan op verskeie maniere gespesifiseer word.
+
+#### 2D Planes
+
+2D-vlakke definieer 'n verplasingsdiskontinuïteit met gespesifiseerde normaalverplasing (sluiting) dn en skuifverplasing (ride) ds, sodat valuesi óf as
+
+dn ds of dn ds1 ds2
+
+gespesifiseer kan word.
+
+As slegs dn ds gespesifiseer word, word die skuifverplasing (ride) parallel aan die maksimum skuifspanning in die vlak vir die 2D-vlak toegepas.
+
+As al drie van dn ds1 ds2 gespesifiseer word, word die skuifverplasingskomponent (ride) ds1 parallel aan die eerste sy toegepas (d.w.s. die sy wat deur x1 y1 z1 – x2 y2 z2 gedefinieer word). ds2 word loodreg op ds1 in die rigting van die tweede sy toegepas (d.w.s. die sy wat deur x2 y2 z2 - x3 y3 z3 gedefinieer word).
+
+Skuifverplasing (ride) en normaalverplasing (sluiting) word in verplasingseenhede gespesifiseer (d.w.s. dieselfde eenhede as waarin die meetkunde gespesifiseer is (meter).
+
+Die skuifverplasing (ride) en normaalverplasing (sluiting) kan bepaal word uit in-situ- of laboratoriummetings van skuif, sluiting en/of krakopening, of uit 'n ander numeriese modelleringsprogram soos 'n reservoir- of hidrouliese breeksimulator. Dit kan ook uit seismiese moniteringsdata beraam word.
+
+#### 3D Blocks
+
+3D-blokke definieer 'n sone met gespesifiseerde rek e, óf as
+
+e1 e2 e3 of exx eyy ezz exy eyz ezx
+
+As slegs e1 e2 e3 gespesifiseer word, word hierdie hoofrekke parallel aan die hoofspannings toegepas. Die rekke word gebruik om die aanvanklike spanning s° te bepaal met
+
+s1° = [ ( _1-_ n) e1 + n ( e2 + e3 ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] s2° = [ ( _1-_ n) e2 + n ( e3 + e1 ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] s3° = [ ( _1-_ n) e3 + n ( e1 + e2 ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ]
+
+As alle van exx eyy ezz exy eyz ezx gespesifiseer word, word hierdie rekke as Cartesiese komponente toegepas. Die rekke word gebruik om die aanvanklike spanning s° te bepaal met
+
+sxx°  = [ ( _1-_ n) exx + n ( eyy + ezz ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] syy° = [ ( _1-_ n) eyy + n ( ezz + exx ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] szz°  = [ ( _1-_ n) ezz + n ( exx + eyy ) ] _E_ / [ ( _1+_ n) ( _1-2_ n) ] txy° = exy _E_ / ( _1+_ n) tyz° = eyz _E_ / ( _1+_ n) tzx° = ezx _E_ / ( _1+_ n)
+
+Rekke word in dimensielose rekeenhede gespesifiseer (d.w.s. 0.001 sou 1000 mikrorek spesifiseer).
+
+_E_ en n verteenwoordig onderskeidelik Young-modulus (rotsmassa-skaal – vervormingsmodulus) en Poisson-verhouding. Map3D bepaal outomaties binne watter materiaal die hoek van die 3D-blok geleë is en gebruik die ooreenstemmende materiaaleienskappe.
+
+Die rekke kan bepaal word uit in-situ- of laboratoriummetings van temperatuur of vloeistofdruk, of uit 'n ander numeriese modelleringsprogram soos 'n termiese analisekode. Dit kan ook uit seismiese moniteringsdata beraam word.
+
+Die rekke wat toegepas moet word, kan uit die temperatuur bepaal word deur 'n uitsettingskoëffisiënt _A_ , waar die temperatuurverandering of vloeistofdrukverandering (vanaf die agtergrondwaarde) die aanvanklike spannings veroorsaak
+
+s1° **=** s2° **=** s3° = _A_ D _T_
+
+Vir vloeistofvloeiprobleme moet die uitsettingskoëffisiënt _A_ vir versadigde media op een (positief een) gestel word. Vir termiese probleme moet die uitsettingskoëffisiënt as 'n negatiewe grootheid gespesifiseer word, gegee deur
+
+_A_ = a _E /(1-2_ n _)_
+
+waar a die koëffisiënt van termiese uitsetting voorstel (d.w.s. die lineêre uitsettingskoëffisiënt).
+
+#### Notes
+
+Hierdie funksie moet opgestel wees voordat die Map3D BEM-analise uitgevoer word
+
+Analysis > BEM Analysis.
+
+CAD > Properties > Map3Di Setup > View maak die besigtiging van die Map3Di-data moontlik.
+
+## 5.3.12.5 Model Information
+
+Vertoon die huidige tally vir die volgende modelparameters:
+
+- aantal oppervlakke wat gebruik word om die meetkunde te definieer,
+
+- aantal koördinate wat gebruik word om die oppervlakke te definieer,
+
+- aantal mynboustappe.
+
+Die volgende parameters word slegs vertoon nadat die diskretiseringsanalise (Analysis > Discretization) voltooi is:
+
+- aantal randelemente,
+
+- aantal randnodes (slegs gebruik vir hoër-orde elemente (Analysis > Options > Linear),
+
+- aantal veldpunte op gebruikergedefinieerde roosters.

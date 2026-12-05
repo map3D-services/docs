@@ -1,0 +1,671 @@
+---
+title: "Voorbeeld van tabulêre mynbou"
+---
+
+Hierdie voorbeeld demonstreer modelbou vir 'n tabulêre mynboumodel met veelvuldige stappe.
+
+Konstruksielyne word gebruik om gedetailleerde liggings van ondergrondse kenmerke soos uitgrawings, kontakte, strukture, ens. te definieer. 'n Map3D-model word gewoonlik bo-op hierdie konstruksielyndata gebou.
+
+Die mynplanne is vooraf met Map3D gedigitaliseer
+
+#### CAD > Digitizer Setup
+
+of met 'n ander CAD-program. Hierdie planne kan gestoor word in óf:
+
+Puntlêerformaat is 'n universele ASCII-datalêer met die uitbreiding ".PNT". Hierdie formaat is nuttig om rou konstruksielyndata met ander CAD-sagteware uit te ruil.
+
+AutoCAD-DXF-formaat is 'n gewilde tekeninguitruillêer met die uitbreiding ".DXF". Hierdie formaat is nuttig om konstruksielyndata met ander CAD-sagteware uit te ruil.
+
+Om met 'n skoon lei te begin, kies
+
+#### File > New Model
+
+Let voor die aanvang daarop dat die gebruiker die wyser oor enige knoppie kan hou om 'n nutsvinkie te kry wat die knoppie se funksie aandui. Die gebruiker kan ook op enige item regs klik om breedvoerige hulp oor daardie funksie te kry.
+
+#### Invoer van gedigitaliseerde mynplanne
+
+Maak eers 'n lêer oop wat die gedigitaliseerde mynplanne bevat. Dit word gedoen met
+
+#### File > Open Construction Lines
+
+In hierdie geval is die konstruksielyne in PNT-formaat gestoor. Die lêer "TAB.pnt" word saam met die Map3D-installasie ingesluit en behoort beskikbaar te wees vir invoer.
+
+![Figure from page 124](/images/page-124-img-1.png)
+
+#### Herposisionering van die aansig
+
+Tydens blokbou of enige ander tyd kan die gebruiker die geometrie vrylik herposisioneer (verskuif, roteer of soem) om visualisering te vergemaklik. Dit word maklik op verskeie maniere bewerkstellig (verwys na Rotating the Model en Translating the Model). Die maklikste manier om te roteer is om bloot die linkermuisknoppie ingedruk te hou terwyl die wyser oor die skerm gesleep word. Verskuiwing word bereik deur die regtermuisknoppie ingedruk te hou. Die model kan in- of uitgesoem word deur albei muisknoppies ingedruk te hou.
+
+Posisioneer die aansig sodat die konstruksielyne duidelik sigbaar is.
+
+#### Bou van mynboustap #1
+
+Bou nou tabulêre mynboustap #1. Dit word gebou met verplasingsdiskontinuïteitelemente, wat deur die omtrek van die mynbousone gedefinieer word.
+
+Gebruik CAD > Build > DDLoop om die eerste blok te bou. Hierdie funksie kan soos volg vanaf die CAD-nutsbalk gekies word (aktiveer die CAD-nutsbalk met Tools > CAD Toolbar indien dit nie sigbaar is nie):
+
+Kies CAD > Build vanaf die CAD-nutsbalk
+
+Die sub-kieslys van boufunksies word vertoon
+
+Kies nou
+
+#### CAD > Build > DDLoop
+
+Aangesien daar na konstruksielyne gevang moet word, moet die vangmodus gestel word. Dit word gedoen met CAD > Snap > Nearest Edge. Hierdie funksie kan vanaf die Build Entity-nutsbalk gekies word
+
+![Figure from page 125](/images/page-125-img-10.png)
+
+Kies om die naaste-randvang te aktiveer
+
+#### CAD > Snap > Nearest Edge
+
+(dit hoef slegs gedoen te word indien die naaste-randvang-knoppie nog nie gemerk is nie).
+
+In hierdie modus word 'n kieskassie by die snypunt van die kruishare vertoon. Hoewel die koördinate van die huidige wyserposisie op die statusbalk aangedui word, sal, indien die kieskassie oor die hoek van 'n konstruksielyn geleë is, daardie hoek gekies word; andersins word die naaste punt op die rand van die konstruksielyn onder die kieskassie gekies. In beide gevalle word al 3 koördinaatwaardes (x, y en z) uniek gespesifiseer.
+
+Op die statusbalk sal gesien word dat die DDLoop-bouroetine versoek dat die eerste hoek van die blok ingevoer word
+
+Input: Select Point 1
+
+![Figure from page 126](/images/page-126-img-1.png)
+
+Kies punte 1 tot 8 soos aangetoon.
+
+Let daarop dat hoekvangmodus hier eintlik gebruik kan word
+
+#### CAD > Snap > Nearest Corner
+
+vir alle punte behalwe nommer 2 en 4.
+
+Indien die verkeerde posisie vir 'n punt gekies word, maak daardie keuse bloot ongedaan
+
+#### CAD > Build > Undo Point
+
+en probeer weer.
+
+Punte 2 en 4 is opsioneel en is slegs gekies om 'n netter model te kry.
+
+Wanneer punt #8 gekies is, is die vloerplan voltooi. Kies punt #1 weer of kies die knoppie om die bou van die DDLoop te voltooi.
+
+Daar sal outomaties gevra word om die bloke-eienskappe in te voer ( CAD > Build > DDLoop)
+
+![Figure from page 127](/images/page-127-img-3.png)
+
+Voer die volgende in:
+
+Block Name: Mining Step #1 Element Type: Displacement Discontinuity Block Colour: 2 DDPlane Thickness: 1
+
+DDPlane Thickness moet gestel word op die mynboudikte.
+
+Hierdie tabulêre mynbou moet by mynboustap 1 uitgegrawe word. Dit word aangedui deur te spesifiseer
+
+Mining Step 1: 0
+
+Dit is nou voltooi en hierdie blok kan gebou word deur die knoppie te druk.
+
+#### Bou van mynboustap #2
+
+Bou nou tabulêre mynboustap #2. Dit word ook met verplasingsdiskontinuïteitelemente gebou, wat deur die omtrek van die mynbousone gedefinieer word. Kies om met bou te begin
+
+CAD > Build > DDLoop
+
+![Figure from page 128](/images/page-128-img-1.png)
+
+Kies die 4 punte soos aangetoon.
+
+Wanneer punt 4 gekies is, is die vloerplan voltooi.  Kies punt #1 weer of kies die knoppie om die bou van die DDLoop te voltooi.
+
+Daar sal outomaties gevra word om die bloke-eienskappe in te voer (
+
+![Figure from page 129](/images/page-129-img-1.png)
+
+Voer die volgende in:
+
+Block Name: Mining Step #2 Element Type: Displacement Discontinuity Block Colour: 3 DDPlane Thickness: 1
+
+DDPlane Thickness moet gestel word op die mynboudikte.
+
+Aan hierdie tabulêre mynbou moet by mynboustap 1 die eienskappe van erts (materiaal #2) toegeken word, en dit moet dan by mynboustap 2 uitgegrawe word. Dit word aangedui deur te spesifiseer
+
+Mining Step 1: 2 Mining Step 2: 0
+
+Dit is nou voltooi en hierdie blok kan gebou word deur die knoppie te druk.
+
+Bou nou die ander deel van stap 2 met dieselfde prosedure.
+
+![Figure from page 130](/images/page-130-img-1.png)
+
+#### Bou van mynboustap #3
+
+Hierdie mynbou kan op dieselfde wyse gebou word as die mynbou van stap 2, behalwe dat
+
+aan hierdie tabulêre mynbou die eienskappe van erts (materiaal #2) by beide mynboustap 1 en 2 toegeken moet word, en dit dan by mynboustap 3 uitgegrawe moet word.
+
+![Figure from page 131](/images/page-131-img-1.png)
+
+#### Verkryging van resultate
+
+Hoewel die mynbougeometrie gedefinieer is, moet steeds gespesifiseer word waar spanningsvoorspellings verlang word. Standaard word dié by alle onuitgegrawe DD-vlakke verkry. As spannings ook van die rif af, of voor die mynbousone uit, verlang word, moet óf DD-vlakke óf roostervlakke by daardie liggings geplaas word. Roostervlakke bied 'n baie ekonomieser alternatief (in terme van analisetyd).
+
+In hierdie geval word gekies om slegs resultate op DD-vlakke te verkry. Die diskretisering op hierdie vlakke moet met die Fixed Element Width-parameter na 'n geskikte elementgrootte gedwing word. Gebruik hiervoor CAD > Edit > Properties > Entity Properties. Hierdie funksie kan soos volg vanaf die CAD-nutsbalk gekies word (aktiveer die CAD-nutsbalk met Tools > CAD Toolbar indien dit nie sigbaar is nie):
+
+Kies CAD > Edit vanaf die CAD-nutsbalk
+
+Die sub-kieslys van wysigingsfunksies word vertoon
+
+![Figure from page 87](/images/page-87-img-7.png)
+
+Kies nou
+
+CAD > Edit > Entity Properties
+
+Dit maak die nutsbalk vir die wysiging van entiteite oop
+
+![Figure from page 132](/images/page-132-img-1.png)
+
+Wanneer hierdie roetine begin word, word eers gevra om 'n lys te bou van die entiteite wat gewysig moet word. Hou die Shift-sleutel ingedruk en kies al die DD-vlakke wat die mynboustappe voorstel.
+
+Nadat al die mynbou gekies is, kan
+
+#### CAD > Edit > Entity Properties
+
+weer gekies word, of dubbelklik op enige entiteit om die Entity Properties-dialoogkassie oop te maak.
+
+Indien enige van die velde in die dialoogkassie "Variable" lees, is dit omdat sommige van die gekose blokke verskillende eienskappe vir daardie veld het. Om hierdie eienskappe te laat soos hulle is (d.w.s. verskillend vir elke blok), laat die veld as "Variable". Om die waarde van daardie veld vir alle gekose blokke te verander, voer die verlangde waarde in.
+
+![Figure from page 132](/images/page-132-img-8.png)
+
+In hierdie geval is die enigste veld wat verander moet word die
+
+Fixed Element Width:  20
+
+Stel hierdie waarde op 20 en kies dan OK.
+
+Dit dwing Map3D om die mynbousone tydens die diskretiseringsproses in eenvormige elemente met 'n wydte van 20 meter te onderverdeel. Hierdie parameter kan later kleiner gestel word indien 'n fyner diskretisering verlang word.
+
+#### Stoor van die geometrie
+
+Vir hierdie voorbeeld word aanvaar dat die geometrie soos tot dusver gedefinieer bevredigend is. Aangesien beide die finale geometrie en mynboureeks nou voltooi is, moet die model gestoor word. Kies hiervoor
+
+#### File > Save Model As
+
+Stoor met die naam "TAB.INP"
+
+#### Bou van die dyk
+
+As bykomende kompleksiteit word nou die dyk gebou. Gebruik CAD > Build > FFLoop om die dyk te bou. Hierdie funksie kan soos volg vanaf die CAD-nutsbalk gekies word (aktiveer die CAD-nutsbalk met Tools > CAD Toolbar indien dit nie sigbaar is nie):
+
+Kies CAD > Build vanaf die CAD-nutsbalk
+
+Die sub-kieslys van boufunksies word vertoon
+
+Kies nou
+
+#### CAD > Build > FFLoop
+
+Aangesien daar na die hoeke van die konstruksielyne gevang moet word, moet die vangmodus gestel word. Dit word gedoen met CAD > Snap > Nearest Corner. Hierdie funksie kan vanaf die Build Entity-nutsbalk gekies word
+
+![Figure from page 133](/images/page-133-img-15.png)
+
+Kies om die naaste-randvang te aktiveer
+
+#### CAD > Snap > Nearest Corner
+
+(dit hoef slegs gedoen te word indien die Nearest Corner Snap-knoppie nog nie gemerk is nie).
+
+Randvangmodus kan hier eintlik gebruik word
+
+#### CAD > Snap > Nearest Edge
+
+aangesien die hoeke van die konstruksielyne in elk geval gekies sou word (solank die hoek binne die kieskassie geleë is). Met hoekvang kan die keuse egter minder presies wees, aangesien slegs hoeke gekies word.
+
+Kies al vier punte soos in die figuur aangetoon.
+
+![Figure from page 134](/images/page-134-img-1.png)
+
+Indien die verkeerde posisie vir 'n punt gekies word, maak daardie keuse bloot ongedaan met die ongedaan-maak-knoppie
+
+#### CAD > Build > Undo Point en probeer weer.
+
+Kies laastens die eerste punt weer (d.w.s. punt #1).
+
+Wanneer die eerste punt weer gekies is, is die basis van die blok volledig gevorm. Die volgende boodskap word vertoon
+
+#### Loop complete: Start next loop.
+
+Om die bou van die blok te voltooi, word die oorblywende 4 punte uit die eerste 4 hoeke gegenereer deur 'n afstand daarby te voeg. Kies, om hierdie laasgenoemde prosedure te gebruik, die afstandfunksie vanaf die Build Entity-nutsbalk
+
+#### CAD > Build > Extrude/Offset Remaining
+
+Daar word soos volg om hierdie afstandsvektor gevra
+
+![Figure from page 135](/images/page-135-img-1.png)
+
+Voer die afstand in as:
+
+X-offset > 0 Y-offset > 50 Z-offset > 200
+
+Punte 5, 6, 7 en 8 word onderskeidelik uit punte 1, 2, 3 en 4 gegenereer deur die afstandwaardes by hul koördinate te voeg.
+
+![Figure from page 79](/images/page-79-img-16.png)
+
+By voltooiing van die blokbou word daar outomaties gevra om die bloke-eienskappe in te voer ( CAD > Build > FFLoop)
+
+![Figure from page 136](/images/page-136-img-1.png)
+
+Voer die volgende in:
+
+Block Name: Dyke Element Type: Fictitious Force Block Colour: 9
+
+Fixed Element Width moet gedeselekteer word om hierdie funksie te deaktiveer
+
+Aan hierdie dyk moet materiaal #3 by mynboustap 1 toegeken word. Dit word aangedui deur te spesifiseer
+
+Mining Step 1: 3
+
+Dit is nou voltooi en hierdie blok kan gebou word deur die
+
+knoppie te druk.
+
+Die dyk moet ook onder die mynbou verleng word. Hiervoor kan hierdie blok onder die mynbou gekopieer word. Kies hiervoor
+
+CAD > Edit vanaf die CAD-nutsbalk
+
+Dit maak die wysigingsnutsbalk oop
+
+![Figure from page 87](/images/page-87-img-7.png)
+
+Kies om entiteite te kopieer
+
+CAD > Edit > Copy Entities
+
+Dit maak die nutsbalk vir die kopiëring van entiteite oop
+
+![Figure from page 137](/images/page-137-img-3.png)
+
+Wanneer hierdie roetine begin word, word eers gevra om 'n lys te bou van die entiteite wat gewysig moet word. Klik op die dyk. Dit maak die dialoogkassie vir die kopieer-afstandsvektor oop
+
+![Figure from page 137](/images/page-137-img-5.png)
+
+Kies hierdie posisie grafies met die Pick-funksie.
+
+![Figure from page 137](/images/page-137-img-7.png)
+
+Dit definieer die afstandsvektor
+
+X - offset: 0
+
+Y - offset: -50
+
+Z - offset: -200
+
+Kies nou OK. Dit kopieer die dyk onder die mynbou.
+
+![Figure from page 138](/images/page-138-img-5.png)
+
+Dit voltooi die modelbou.
+
+#### Spesifikasie van materiaaleienskappe vir die gasheerrotsmassa
+
+Spesifiseer nou eienskappe vir die gasheermateriaal. Dit word ingevoer met die materiaaleienskappe-funksie
+
+#### CAD > Properties > Material Properties
+
+Die keuse van hierdie item maak 'n sub-kieslys oop met items wat met die wysiging van die materiaaleienskappe verband hou. Let daarop dat materiaalnommer 1 per definisie die gasheermateriaal is. Ander materiaalnommers word gebruik om alternatiewe materiaalsones te definieer, soos erts, breukklei, terugvulling, ens. Die gebruiker word eers gevra om die materiaalnommer in te voer wat gewysig moet word. Definieer eers eienskappe vir die gasheermateriaal
+
+![Figure from page 139](/images/page-139-img-1.png)
+
+Voer die volgende in:
+
+Material Name: Granite Host Material #: 1 Young's (deformation) Modulus: 60000 MPa Poisson's Ratio: 0.25
+
+Die Viscous Moduli kan op nul gestel word aangesien dit slegs gebruik word om kruiprespons in nie-lineêre analise te simuleer.
+
+Die Mohr-Coulomb-kriterium moet hier gebruik word. Stel hiervoor
+
+Material Type: Mohr-Coulomb UCS: 60 MPa
+
+Die kohesieparameter word in hierdie geval nie gebruik nie en kan dus op nul gestel word.
+
+Friction angle: 30°
+
+Die dilatasiehoek word in hierdie geval nie gebruik nie en kan dus op nul gestel word.
+
+Kies Stress State om die spanningstoestand-dialoogkassie oop te maak
+
+![Figure from page 119](/images/page-119-img-1.png)
+
+Die gepaste verreveld-spanningstoestand vir hierdie model is
+
+sa constant:  30 MPa sb constant:  20 MPa sc constant:  20 MPa
+
+Stel die variasie van spanning met diepte op nul
+
+Dsa variation:  -0.027 MPa/m Dsb variation:  -0.013 MPa/m Dsc variation:  -0.013 MPa/m
+
+Stel ook die spanningsoriëntasies (rigting en duik) op nul, sodat sa en sb as horisontaal en sc as vertikaal gedefinieer word.
+
+Die Datum kan op 1000 meter gestel word om die variasie met diepte te definieer as
+
+s + Ds ( _z_ - _Datum_ )
+
+Só gedefinieer is die spanning sa gelyk aan 30 MPa by diepte z gelyk aan 1000m en neem dit toe teen 'n tempo van 0.027 MPa/m diepte.
+
+#### Spesifikasie van materiaaleienskappe vir die erts
+
+Spesifiseer nou eienskappe vir die erts. Dit word ingevoer met die materiaaleienskappe-funksie
+
+#### CAD > Properties > Material Properties
+
+Die keuse van hierdie item maak 'n sub-kieslys oop met items wat met die wysiging van die materiaaleienskappe verband hou. Let daarop dat materiaalnommer 1 per definisie die gasheermateriaal is. Ander materiaalnommers word gebruik om alternatiewe materiaalsones te definieer, soos erts, breukklei, terugvulling, ens. Die gebruiker word eers gevra om die materiaalnommer in te voer wat gewysig moet word. Definieer eers eienskappe vir die gasheermateriaal
+
+Stel Material # op 2.
+
+![Figure from page 141](/images/page-141-img-4.png)
+
+Alle parameters kan na wense gestel word. Die gebruiker moet in hierdie geval besondere sorg aan die dag lê aangesien hierdie materiaal in DD-vlakke ingevoeg word. Hierdie kenmerke kan nie-lineêr optree en onder druk en skuif vloei (verwys na die afdeling oor Mohr-Coulomb in DD Planes).
+
+Kies Stress State om die spanningstoestand-dialoogkassie oop te maak
+
+![Figure from page 119](/images/page-119-img-1.png)
+
+Die aanvanklike spanning in die erts moet dieselfde wees as in die gasheer, so gebruik Copy from material 1.
+
+#### Spesifikasie van materiaaleienskappe vir die dyk
+
+Spesifiseer nou eienskappe vir die dyk. Dit word ingevoer met die materiaaleienskappe-funksie
+
+#### CAD > Properties > Material Properties
+
+Die keuse van hierdie item maak 'n sub-kieslys oop met items wat met die wysiging van die materiaaleienskappe verband hou. Let daarop dat materiaalnommer 1 per definisie die gasheermateriaal is. Ander materiaalnommers word gebruik om alternatiewe materiaalsones te definieer, soos erts, breukklei, terugvulling, ens. Die gebruiker word eers gevra om die materiaalnommer in te voer wat gewysig moet word. Definieer eers eienskappe vir die gasheermateriaal
+
+Stel Material # op 3.
+
+Alle parameters kan na wense gestel word. Indien Map3D Non-Linear gebruik word, moet die gebruiker in hierdie geval besondere sorg aan die dag lê aangesien hierdie kenmerk nie-lineêr kan optree en onder druk en skuif kan vloei (verwys na die afdeling oor Mohr-Coulomb in 3D FF Blocks).
+
+Maak seker dat Stress State gekies word om die spanningstoestand-dialoogkassie oop te maak, en stel die spanningstoestand in die dyk dieselfde as in die gasheer (Copy from material 1).
+
+#### Spesifikasie van kontroleparameters
+
+Spesifiseer nou parameters om modeldiskretisering en -oplossing te beheer. Dit word ingevoer met die kontroleparameters-funksie
+
+#### CAD > Properties > Control Parameters
+
+Die keuse van hierdie item maak 'n dialoogkassie oop met items wat met die kontroleparameters verband hou
+
+![Figure from page 143](/images/page-143-img-5.png)
+
+Voer die volgende in:
+
+Job Title: Tabular Mining
+
+Alle parameters kan by hul verstekwaardes gelaat word, behalwe die spanningstoleransie, elementlengte en roosterspasiëring.
+
+Stress Tolerance: 0.03 MPa
+
+moet op ongeveer 0.1% van die verreveld-spanningstoestand gestel word. Dit verseker dat die oppervlakspannings tydens oplossing met 0.03 MPa numeriese akkuraatheid bereken word.
+
+Element Length: 20
+
+moet gelyk gestel word aan twee maal die dikte van die dyk (die dyk is 10 meter dik) aangesien dit die smalste kenmerk is wat in hierdie model gebruik word. Hierdie parameter word gebruik om die minimum randelementgrootte te beheer wat gebruik word by liggings waar smal nate of pilare voorkom. Dit verseker dat 'n goedgekondisioneerde, maklik oplosbare probleem geformuleer word.
+
+Die Grid Spacing word nie gebruik nie aangesien geen veldpuntroosters gedefinieer is nie.
+
+Voorgestelde waardes vir die diskretiserings- en groeperingsparameters is soos volg:
+
+_DON_ =0.5, _DOL_ = _DOC_ =1, _DOE_ = _DOG_ =2 for 10-20% error _DON_ =0.5, _DOL_ = _DOC_ =2, _DOE_ = _DOG_ =4 for 5-10% error _DON_ =1.0, _DOL_ =DOC=4, _DOE_ = _DOG_ =8 for &lt; 5% error
+
+Growwe analiseresultate word aanbeveel vir alle probleme behalwe dié waar verhoogde akkuraatheid vereis word. By hierdie instelling kan numeriese foute van 10-20% in spanningsvoorspellings verwag word. Die instellings vir gedetailleerde analiseresultate gee 5-10% numeriese fout. Die instellings vir hoë-akkuraatheidresultate gee minder as 5% numeriese fout. Die gebruiker is vry om hoër akkuraatheidinstellings vir hierdie parameters te spesifiseer, maar dit lei tot 'n groter probleemgrootte en dus langer looptye.
+
+#### Uitvoering van 'n Map3D-analise
+
+Op hierdie punt is die modelbou voltooi en kan 'n analise begin word. Indien Map3D Fault-Slip gebruik word, word 'n elastiese oplossing vir hierdie probleem verkry. Indien Map3D NonLinear gebruik word, word 'n volledige nie-lineêre analise uitgevoer.
+
+Analise word vanaf die hoofkieslys uitgevoer.
+
+![Figure from page 144](/images/page-144-img-5.png)
+
+Die volledige analise kan uitgevoer word deur te kies
+
+#### BEM Analysis
+
+hier word dit in fases gedoen. Kies dus eers
+
+#### Discretization
+
+Indien die model op enige wyse gewysig is sedert dit laas gestoor is, word gevra om hierdie wysigings te stoor.
+
+Wanneer die Intersections- en Discretization-analises voltooi is, kies
+
+#### Analysis > Graphics
+
+In grafiese modus, kies die gediskretiseerde aansigopsie
+
+#### View > Render > Discretize
+
+Dit maak dit moontlik om te sien hoe die blokoppervlakke in randelemente gediskretiseer is. Omtrekke moet aangeskakel wees om die individuele elemente te sien
+
+#### View > Render > Block Outlines
+
+Kies die volgende om te sien hoe die rooster gediskretiseer is
+
+#### Plot > Grid Selection > Grid #1
+
+Indien alles bevredigend is, kan nou met die BEM Analysis (matriksaanvulling en -oplossing) voortgegaan word deur te kies
+
+#### Analysis
+
+vanaf die hoofkieslys, en dan te kies
+
+#### BEM Analysis
+
+Wanneer die analise voltooi is, kies
+
+#### Analysis > Graphics
+
+In grafiese modus kan enige verlangde parameter gekontoer word. Kies byvoorbeeld om die normaalverplasing (sluiting) op die tabulêre mynbou te vertoon
+
+#### Plot > Surface Components > Dn Normal Displacement (Closure)
+
+Dit genereer 'n kontoergrafiek op die DD-vlakke.
+
+#### Bou van die hoof-toegangsopening
+
+Dit word gebou deur 'n vloerplan met DDLoop te teken en dit dan in 'n 3D-blok uit te trek.
+
+Keer hiervoor terug na die CAD-fase van die Map3D-analise deur te kies
+
+#### Analysis > Go to CAD
+
+vanaf die analise-dialoogkassie. Kies dan
+
+#### Analysis > Graphics
+
+Kies om te begin die DDLoop-boukieslysfunksie
+
+#### CAD > Build > DD Loop
+
+Stel die vangmodus op naaste rand (of naaste hoek)
+
+#### CAD > Snap > Nearest Edge
+
+dit hoef slegs gedoen te word indien die randvang-knoppie nog nie gemerk is nie
+
+).
+
+Op die statusbalk sal gesien word dat die DDLoop-bouroetine versoek dat die eerste hoek van die blok ingevoer word
+
+Input: Select Point 1
+
+Kies die eerste twee punte soos in die figuur aangetoon.
+
+![Figure from page 146](/images/page-146-img-1.png)
+
+Punte 3 en 4 word gegenereer deur dit te verskuif vanaf die lyn wat deur punte 1 en 2 gedefinieer word. Kies hiervoor
+
+#### CAD > Build > Offset Remaining
+
+vanaf die bounutsbalk.
+
+Daar word gevra om die afstandsvektor in te voer.
+
+![Figure from page 146](/images/page-146-img-7.png)
+
+Voer die afstand in as
+
+X - offset: 0
+
+Y - offset: 2
+
+#### Z - offset: 0
+
+Dit genereer punte 3 en 4 en voltooi die bou van die DDLoop.
+
+Daar sal outomaties gevra word om die bloke-eienskappe in te voer
+
+![Figure from page 147](/images/page-147-img-5.png)
+
+Voer die volgende in:
+
+#### Block Name: Main Access
+
+#### Element Type: Fictitious Force
+
+Daarna word gevra om die afstandsvektor in te voer wat gebruik sal word om die blok uit te trek.
+
+![Figure from page 147](/images/page-147-img-10.png)
+
+![Figure from page 148](/images/page-148-img-2.png)
+
+Voer die afstand in as:
+
+X - offset: 0 Y - offset: 0 Z - offset: -2
+
+Block Colour: 1 Fixed Element Width:   (laat dit ongemerk)
+
+Hierdie toegangsopening moet by mynboustap 1 uitgegrawe word. Dit word aangedui deur te spesifiseer
+
+Mining Step 1: 0
+
+Dit is nou voltooi en hierdie blok kan gebou word.
+
+#### Bou van die geut
+
+Bou nou die geut met dieselfde prosedure as hierbo beskryf.
+
+Kies die eerste twee punte soos in die figuur aangetoon.
+
+![Figure from page 149](/images/page-149-img-1.png)
+
+Punte 3 en 4 word gegenereer deur dit te verskuif vanaf die lyn wat deur punte 1 en 2 gedefinieer word. Kies hiervoor
+
+CAD > Build > Offset Remaining
+
+vanaf die bounutsbalk.
+
+Daar word gevra om die afstandsvektor in te voer.
+
+![Figure from page 149](/images/page-149-img-7.png)
+
+Voer die afstand in as:
+
+- X - offset: 1
+
+- Y - offset: 0
+
+- Z - offset: 0
+
+Dit genereer punte 3 en 4 en voltooi die bou van die DDLoop.
+
+Daar sal outomaties gevra word om die bloke-eienskappe in te voer
+
+![Figure from page 147](/images/page-147-img-5.png)
+
+#### Voer die volgende in:
+
+#### Block Name: Gully
+
+#### Element Type: Fictitious Force
+
+Daarna word gevra om die afstandsvektor in te voer wat gebruik sal word om die blok uit te trek.
+
+![Figure from page 150](/images/page-150-img-12.png)
+
+![Figure from page 148](/images/page-148-img-2.png)
+
+Voer die afstand in as:
+
+X - offset: 0 Y - offset: 0 Z - offset: -1
+
+Block Colour: 1
+
+Fixed Element Width:   (laat dit ongemerk)
+
+Hierdie toegangsopening moet by mynboustap 1 uitgegrawe word. Dit word aangedui deur te spesifiseer
+
+Mining Step 1: 0
+
+Dit is nou voltooi en hierdie blok kan gebou word.
+
+#### Bespreking
+
+Wysig, voordat met die analise voortgegaan word, die Element Length ( _AL_ ) kontroleparameter om hierdie nuwe toevoegings tot die model behoorlik te akkommodeer
+
+#### CAD > Properties > Control Parameters
+
+AL moet gelyk gestel word aan twee maal die dikte van die geut (die geut is 1 meter dik) aangesien dit die smalste kenmerk is wat in hierdie model gebruik word.
+
+Indien die model nou gediskretiseer word
+
+#### Analysis > Discretization
+
+toon 'n noukeurige ondersoek dat 'n groot aantal randelemente gebruik word om die areas langs die geut en hoof-toegangsopening te diskretiseer. Hierdie kenmerke gaan duidelik duur wees in terme van analisetyd. Indien hierdie kenmerke nie belangrike bydraende faktore is nie, kan aansienlike besparing in analise-inspanning verkry word deur hulle uit die analise te verwyder. Dit kan bereik word deur hierdie kenmerke onaktief te maak.
+
+Kies hiervoor
+
+#### Analysis > Go to CAD
+
+vanaf die analise-dialoogkassie. Kies dan
+
+Analysis > Graphics
+
+Kies nou
+
+vanaf die CAD-nutsbalk
+
+Dit maak die wysigingsnutsbalk oop
+
+![Figure from page 87](/images/page-87-img-7.png)
+
+Kies om entiteite te wysig
+
+CAD > Edit > Entity Properties
+
+Dit maak die nutsbalk vir die wysiging van entiteite oop
+
+![Figure from page 152](/images/page-152-img-12.png)
+
+Wanneer hierdie roetine begin word, word eers gevra om 'n lys te bou van die entiteite wat gewysig moet word. Hou die Shift-sleutel ingedruk en kies dan die Gully en Main Access. Moenie die tabulêre mynbou of dyk kies nie.
+
+Nadat hierdie kenmerke gekies is, kan
+
+CAD > Edit > Entity Properties
+
+weer gekies word, of dubbelklik op die Gully of Main Access om die Entity Properties-dialoogkassie oop te maak.
+
+Indien enige van die velde in die dialoogkassie "Variable" lees, is dit omdat sommige van die gekose blokke verskillende eienskappe vir daardie veld het. Om hierdie eienskappe te laat soos hulle is (d.w.s. verskillend vir elke blok), laat die veld as "Variable". Om die waarde van daardie veld vir alle gekose blokke te verander, voer die verlangde waarde in.
+
+![Figure from page 147](/images/page-147-img-5.png)
+
+In hierdie geval is die enigste veld wat verander moet word die Element Type-parameter. Stel dit op Inactive Fictitious Force
+
+Element Type: Inactive Fictitious Force
+
+en kies dan OK.
+
+Die BEM-analise kan nou weer begin word deur te kies
+
+BEM Analysis
+
+![Figure from page 144](/images/page-144-img-5.png)

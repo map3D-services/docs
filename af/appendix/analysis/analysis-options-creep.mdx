@@ -1,0 +1,45 @@
+---
+title: "Analise > Options > Creep"
+---
+
+Voer elasto-visko-plastiese kruipanalise uit.
+
+![Figure from page 485](/images/page-485-img-3.png)
+
+Hierdie funksie word slegs in nie-lineêre analises gebruik (3D FF-blokke in Map3D Non-Linear en DD-vlakke in Map3D Fault-Slip). Die kruipmodel kan eenvoudig gebruik word as 'n tegniek om die nie-lineêre vervormings te demp, of, indien hierdie kruipopsie geaktiveer is, vir intydse tydsafhanklike kruipsimulasie.
+
+By elke kruipstap word die spanningstoestand op alle vloeiende elemente (elemente waar die spanning die sterkte oorskry) bereken as die sterkte plus die kruipweerstand. Dit beperk die grootte van die plastiese kruiptoename Deplastic op elke vloeiende element.
+
+s = _Strength_ + _C_ Deplastic /D _t_
+
+_C_ = _G_ D _t_
+
+waar die kruipweerstand bepaal word as die kruipkoëffisiënt _C_ maal die plastiese rekkoers Deplastic /D _t_. Let daarop dat die gebruiker beide die kruipkoëffisiënt _C_ en die tydstapgrootte D _t_ moet kies, en dan die kwosiënt daarvan as die viskeuse modulus _G_ moet spesifiseer. Die bydrae tot die spanning s wat deur die kruiptoename gelewer word, is die oortollige spanning, gegee deur
+
+Ds  = _C_ Deplastic /D _t_
+
+Die maksimum oortollige spanning vir alle vloeiende elemente word aangedui deur Plot > Surface Components > Ferr
+
+Indien hierdie kruipopsie geaktiveer is, sal Map3D slegs een kruiptoename vir elke mynboustap uitvoer. Die verstreke tyd kan dus bepaal word as die produk van die huidige tydstapnommer _is_ (Analysis Dialogue) met die deur die gebruiker gedefinieerde tydstapgrootte D _t_.
+
+Totale verstreke tyd = _is_ D _t_
+
+Die gebruiker wil dalk verskeie mynboustappe herhaal sonder om enige nuwe mynbou by te voeg, bloot om die model toe te laat om vir 'n beheerde aantal stappe te kruip.
+
+Indien hierdie kruipopsie nie geaktiveer is nie, sal Map3D soveel kruiptoenames uitvoer as wat nodig is om _fer_ onder die spanningstoleransie _STOL_ te verminder, voordat dit na die volgende mynboustap beweeg.
+
+In albei gevalle word die opgehoopte plastiese rek eplastic bepaal as die som van die plastiese kruiptoenames Deplastic vir alle kruipstappe.
+
+Verwante onderwerpe:
+
+Plot > Surface Components > DTs Excess Shear Stress
+
+Plot > Surface Components > DEs Incremental Shear Strain
+
+Plot > Surface Components > Ts Shear Stress
+
+Plot > Surface Components > Es Shear Strain
+
+Hierdie funksie moet gemerk word voordat die Map3D BEM-analise uitgevoer word
+
+Analysis > BEM Analysis

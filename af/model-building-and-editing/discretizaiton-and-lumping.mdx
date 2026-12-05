@@ -1,0 +1,227 @@
+---
+title: "Diskretisering en groepering"
+---
+
+Map3D gebruik verskeie verskillende, maar komplementêre strategieë om die analise van baie groot probleemgroottes toe te laat. Diskretisering word só beheer dat randelemente slegs gebruik word waar hulle nodig is. Verskeie vorme van groepering word dan gebruik om analisetyd en skyfspasievereistes te verminder. Saam stel hierdie kenmerke Map3D in staat om baie groot probleemgroottes (meer as 2,000,000 elemente) op PC-platforms te akkommodeer.
+
+Sonder groepering sou 'n probleem met 64000 elemente 147 GB skyfspasie neem. Met groepering kan dit tot minder as 1 GB verminder word. Die tyd wat vir analise benodig word, verminder met ongeveer dieselfde verhouding. Dit laat gebruikers toe om bestaande mynboumeetkunde in detail te spesifiseer en na behoefte nuwe mynbou by te voeg. Dit verminder die moeite wat nodig is om analises op te stel en uit te voer aansienlik en laat toe dat die hele myn oorweeg word wanneer nodig.
+
+Alle diskretiserings- en groeperingsparameters word uitgedruk in terme van 'n afstand-oor-lengte-verhouding. In alle gevalle word die afstand tussen twee punte van belang gemeet (bv. van een element na 'n ander, of van 'n element na die naaste roosterpunt). In hierdie verhouding is die lengte die grootte van die element, of die roosterspasiëring by een van die punte van belang.
+
+Voorgestelde waardes vir die diskretiserings- en groeperingsparameters is soos volg:
+
+- _AL_ moet gelyk gestel word aan tweemaal die kleinste pilaar- of afbouplekwydte. Gebruik dieselfde eenhede as wat gebruik is om die koördinate te spesifiseer (bv. meter of voet).
+
+- _AG_ moet gelyk gestel word aan die kleinste dimensie van belang. Gebruik dieselfde eenhede as wat gebruik is om die koördinate te spesifiseer (bv. meter of voet).
+
+- _DON_ =0.5, _DOL_ = _DOC_ =1, _DOE_ = _DOG_ =2 vir 10-20% fout
+
+- _DON_ =0.5, _DOL_ = _DOC_ =2, _DOE_ = _DOG_ =4 vir 5-10% fout
+
+- _DON_ =1.0, _DOL_ = _DOC_ =4, _DOE_ = _DOG_ =8 vir &lt; 5% fout
+
+Hierdie parameters word gestel met die CAD > Properties > Control Parameters-dialoog.
+
+Die besonderhede van die gebruik van hierdie parameters vir die beheer van diskretisering en groepering word hieronder beskryf.
+
+**_DON_ en** **_AL_ - Matrix Conditioning**
+
+Tydens die diskretiseringsproses word alle modeloppervlakke (oppervlakke van FF-blokke en DD-vlakke) in randelemente met sylengte
+
+_Lelem_ = _Delem_ / _DON_
+
+onderverdeel, waar _Delem_ deur Map3D bepaal word as die kleinste afstand tussen aangrensende modeloppervlakke. Aangesien die afstand _Delem_ op sekere plekke nul kan wees, moet die minimum element-sylengte _AL_ gespesifiseer word.
+
+_AL_ moet gelyk gestel word aan tweemaal die kleinste pilaar- of afbouplekwydte. Dieselfde eenhede as wat gebruik is om die koördinate te spesifiseer, moet gebruik word (bv. meter of voet).
+
+'n Waarde vir _DON_ van 0.5 is oor die algemeen voldoende vir alle probleme behalwe dié met baie smal uitgrawings of pilare. In laasgenoemde geval word 'n waarde vir _DON_ van 1.0 aanbeveel.
+
+Hoewel hoër waardes van _DON_ lei tot die generering van meer randelemente en dus langer looptye, is dit nodig om 'n goedgekondisioneerde, oplosbare probleem vir baie smal uitgrawings of pilare te verkry.
+
+_DON_ beheer die wyse waarop blokoppervlakke in randelemente gediskretiseer word. Hierdie parameter, saam met _AL_ , word gebruik om te verseker dat 'n goedgekondisioneerde, oplosbare koëffisiëntmatriks deur die randelementanalise gegenereer sal word.
+
+Matrikskondisionering kan regstreeks met die grootte van _DON_ verband hou. 'n Goedgekondisioneerde, maklik oplosbare matriks kan gewaarborg word deur groter waardes (naby een) van _DON_ te gebruik.
+
+![Figure from page 63](/images/page-63-img-1.png)
+
+_DON_ = 0.5
+
+![Figure from page 63](/images/page-63-img-1.png)
+
+#### _DON_ = 1.0
+
+Hierdie parameters beheer hoe fyn die diskretisering sal wees vir oppervlakke wat naby mekaar verbygaan. As die voorbeelde met _DON_ van 0.5 en 1.0 byvoorbeeld vergelyk word, kan waargeneem word dat groter waardes van _DON_ kleiner randelemente lewer waar die afbouplek is.
+
+![Figure from page 63](/images/page-63-img-6.png)
+
+Uit 'n analise-oogpunt is daar drie basiese tipes probleme. Die maklikste om op te los is probleme wat massiewe, driedimensionele vorms gebruik, sodat oppervlakke ver van mekaar af is.
+
+Vir hierdie tipe probleem sal 'n goedgekondisioneerde koëffisiëntmatriks altyd gegenereer word, en die effek van _DON_ en _AL_ is nie belangrik nie.
+
+![Figure from page 64](/images/page-64-img-2.png)
+
+Die volgende moeilikste tipe probleem om op te los is een waar smal afbouplekke gedefinieer word. In hierdie geval is die afstand _Delem_ (wat die kleinste afstand van een element na 'n ander is) bloot die afbouplekwydte. Aangesien die element-sylengte _Lelem_ uit die _DON_-verhouding bereken kan word as
+
+#### _Lelem_ = _Delem_ / _DON_
+
+sodat _Lelem_ nie minder as _AL_ is nie, sal klein waardes van _DON_ slegs klein elemente genereer naby plekke waar afbouplekke smal is. Namate 'n mens van hierdie gebiede wegbeweeg, sal die elementgrootte baie vinnig toeneem. Die gebruik van denkbeeldige kragelemente om hierdie tipe tabulêre uitgrawing te skep, kan lei tot 'n swak gekondisioneerde matriks, tensy 'n waarde vir _DON_ van ongeveer 'n half gebruik word. Dit moet natuurlik vergesel word van 'n voldoende klein waarde vir _AL_ om toe te laat dat klein elemente gegenereer word.
+
+_AL_ moet normaalweg gelyk gestel word aan die wydte van die smalste pilaar of afbouplek, of die kleinste afstand van hangwand na voetwand. Dit sal die diskretiseringsroetine toelaat om elemente so klein as nodig te gebruik om behoorlike matrikskondisionering te verseker.
+
+![Figure from page 64](/images/page-64-img-7.png)
+
+Die moeilikste tipe probleem om op te los is een waar smal pilare gedefinieer word of waar nou gespasieerde naaie gebruik word. Soos hierbo is _Delem_ die afbouplek- of pilaarwydte. Die element-sylengte kan ook uit die _DON_-verhouding bereken word, maar vir hierdie tipe probleem, waar uitgrawings baie naby aan mekaar is en smal pilare skep, sal 'n swak gekondisioneerde onoplosbare matriks geskep word, tensy 'n waarde vir _DON_ van ongeveer een gebruik word. Dit moet natuurlik vergesel word van 'n voldoende klein waarde vir _AL_ om toe te laat dat klein elemente gegenereer word.
+
+Die aanbevole waarde van _DON_ is 0.5 vir probleme met smal afbouplekke en 1 vir probleme met smal pilare.
+
+_AL_ moet normaalweg gelyk gestel word aan die wydte van die smalste pilaar, of die kleinste afstand van hangwand na voetwand. Dit sal die diskretiseringsroetine toelaat om elemente so klein as nodig te gebruik om behoorlike matrikskondisionering te verseker.
+
+Opsommend moet _AL_ gelyk gestel word aan die wydte van die smalste pilaar of die kleinste afstand van hangwand na voetwand. Groter waardes kan nodig wees as te veel elemente gegenereer word. _DON_ moet op 0.5 gestel word vir normale probleme, en 1.0 vir probleme waar smal pilare gedefinieer word.
+
+Tydens diskretisering sal Map3D poog om die gespesifiseerde _DON_-verhouding vir alle elemente te bevredig. Wanneer gediskretiseer word, is die maksimum aantal randelemente waarin enige blok- of plaatrand verdeel kan word, 256. As hierdie aantal onderverdelings bereik word en die gespesifiseerde _DON_-verhouding steeds nie behaal is nie, sal Map3D 'n waarskuwingsboodskap uitreik wat die gebruiker opdrag gee om die blok of plaat in kleiner stukke te onderverdeel.
+
+Sodra diskretisering voltooi is, kan die afstand _Delem_ geplot word met
+
+Plot > Miscellaneous > Delem Distance to nearest element on surfaces
+
+Die verhouding _Delem/Lelem_ kan geplot word met
+
+Plot > Miscellaneous > Delem/Lelem _DON_ ratio on surfaces
+
+Plekke waar _DON_ klein is (minder as 0.5) kan lei tot 'n nie-konvergerende oplossingsproses.
+
+Let daarop dat, indien verlang, hierdie gedrag per element oorheers kan word deur die maksimum wydte vir elke element te spesifiseer
+
+#### CAD > Edit > Entity Properties > Maximum Width
+
+#### _DOL_ en _AG_ - Solution Accuracy
+
+Tydens die diskretiseringsproses word blokke en DD-vlakke in randelemente met sylengte _Lgrid_ onderverdeel. Die elementgrootte word bepaal uit die minimum afstand _Dgrid_ na die naaste veldpuntroostervlak volgens die verband
+
+_Lgrid_ = _Dgrid_ / _DOL_
+
+Aangesien die afstand _Dgrid_ op sekere plekke nul kan wees, moet 'n minimum element-sylengte _AG_ ook gespesifiseer word.
+
+Dieselfde verband word ook gebruik om roostervlakke in punte te onderverdeel waar veldspannings, -rekke en -verplasings bereken word. 'n Minimum roosterspasiëring van 'n half van _AG_ sal gebruik word.
+
+Die _AG_-parameter moet gelyk gestel word aan die kleinste dimensie van belang. Om redelik akkurate resultate te verkry, moet _AG_ op ongeveer 'n kwart van die afbouplek- of pilaarwydte gestel word. As die gebruiker byvoorbeeld die spanningsverspreiding oor 'n 2m wye pilaar wil sien, sal 'n waarde van 0.5 vir _AG_ 'n voldoende aantal veldpunte vir akkurate kontoering gee.
+
+Dieselfde eenhede as wat gebruik is om die koördinaatliggings te spesifiseer, moet gebruik word (bv. meter of voet).
+
+'n Waarde vir _DOL_ van 1.0 word aanbeveel vir alle probleme behalwe dié waar verhoogde akkuraatheid vereis word. Met 'n waarde van 1.0 kan 'n fout van 10-20% verwag word. 'n Waarde van 2.0 behoort 5-10% fout te gee. 'n Waarde van 4.0 behoort minder as 2% fout te gee.
+
+Hoewel hoër waardes vir _DOL_ lei tot die generering van meer elemente, is dit nodig om verhoogde akkuraatheid te verkry.
+
+_DOL_ beheer die wyse waarop roosters en blokoppervlakke onderverdeel word. Hierdie parameter, saam met _AG_ , word gebruik om die hoeveelheid gedetailleerde akkuraatheid wat in die resultate vereis word, te beheer.
+
+_AG_ moet gekies word om die grootte van belang te weerspieël. As besonderhede van die spanningsverspreiding byvoorbeeld slegs binne een meter van die oppervlakuitgrawings vereis word, moet _AG_ gelyk gestel word aan een meter.
+
+![Figure from page 66](/images/page-66-img-1.png)
+
+Die veldpuntspasiëring en element-sylengte _Lgrid_ word bepaal uit die gespesifiseerde _DOL_-verhouding. _Dgrid_ word bepaal as die minimum afstand van 'n gegewe element na die naaste rooster. Aangesien _Lgrid_ uit die _DOL_-verhouding bereken kan word as
+
+_Lgrid_ = _Dgrid_ / _DOL_
+
+sodat _Lgrid_ nie minder as _AG_ is nie, sal klein waardes van _DOL_ slegs klein elemente en roosterspasiëring genereer naby plekke waar roosters naby afbouplekke verbygaan. Namate 'n mens van hierdie gebiede wegbeweeg, sal die elementgrootte baie vinnig toeneem.
+
+![Figure from page 67](/images/page-67-img-1.png)
+
+_DOL_ = 1
+
+![Figure from page 67](/images/page-67-img-1.png)
+
+_DOL_ = 2
+
+![Figure from page 67](/images/page-67-img-5.png)
+
+_DOL_ = 1
+
+![Figure from page 68](/images/page-68-img-1.png)
+
+#### _DOL_ = 2
+
+Klein waardes van _DOL_ (een of minder) sal klein veldpuntspasiërings en klein elemente slegs genereer naby plekke waar die rooster die blok sny of baie naby daaraan verbygaan. Namate 'n mens verder van hierdie gebiede wegbeweeg, sal die veldpuntspasiëring en element-sylengte baie vinnig toeneem. Groter waardes van _DOL_ (twee of meer) sal die afstand waaroor die veldpuntspasiëring en element-sylengte klein gehou word, vergroot.
+
+#### ERROR
+
+![Figure from page 68](/images/page-68-img-5.png)
+
+Resultaatakkuraatheid kan regstreeks met die grootte van _DOL_ verband hou. Foute word beperk tot ongeveer 10-20% vir _DOL_ naby een, en 5-10% vir _DOL_ naby twee. Hierdie waardes is slegs benaderd, en daarom word aanbeveel dat waardes van _DOL_ naby vier gebruik word in probleme waar hoë akkuraatheid vereis word. In probleme waar lae akkuraatheid voldoende is, is _DOL_ naby een voldoende. Dit word nie aanbeveel om _DOL_ kleiner as een te stel nie.
+
+Let daarop dat groot waardes van _DOL_ en klein waardes vir _AG_ lei tot 'n groter aantal elemente en langer looptye, maar groter akkuraatheid.
+
+Opsommend moet _AG_ gestel word op die resolusie van belang ('n breukdeel van die afbouplekwydte). _DOL_ moet op 1 gestel word vir growwe analiseresultate, 2 vir gedetailleerde analiseresultate, en 4 wanneer baie hoë akkuraatheid vereis word.
+
+Tydens diskretisering sal Map3D poog om die gespesifiseerde _DOL_-verhouding vir alle elemente en roosters te bevredig. Wanneer gediskretiseer word, is die maksimum aantal randelemente waarin enige blok- of plaatrand verdeel kan word, 256. Die maksimum aantal veldpunte waarin enige roosterrand verdeel kan word, is ook 256. As hierdie aantal onderverdelings bereik word en die gespesifiseerde _DOL_-verhouding steeds nie behaal is nie, sal Map3D 'n waarskuwingsboodskap uitreik wat die gebruiker opdrag gee om die blok, plaat of rooster in kleiner stukke te onderverdeel.
+
+Sodra diskretisering voltooi is, kan die afstand _Dgrid_ op modeloppervlakke geplot word met
+
+Plot > Miscellaneous > Dgird Distance to nearest grid on surfaces
+
+of op roosters met
+
+Plot > Miscellaneous > Dgrid Distance to nearest element on grids
+
+Die verhouding _Dgrid_ / _Lgrid_ kan op modeloppervlakke geplot word met
+
+Plot > Miscellaneous > Dgrid/Lgrid _DOL_ ratio on surfaces
+
+of op roosters met
+
+Plot > Miscellaneous > Dgrid/Lgrid _DOL_ ratio on grids
+
+Let daarop dat, indien verlang, hierdie gedrag per rooster oorheers kan word deur die maksimum wydte vir elke rooster te spesifiseer
+
+CAD > Edit > Entity Properties > Maximum Width
+
+#### _DOR_ - Element Aspect Ratio
+
+_DOR_ beheer die maksimum element-aspekverhouding. As bepaal word dat die verhouding van die sylengte van 'n element _DOR_ oorskry, word daardie element onderverdeel. Die aanbevole waarde van _DOR_ is 5. As wisselvallige resultate bespeur word, moet _DOR_ tot 2 verminder word. Let daarop dat kleiner waardes van _DOR_ lei tot meer elemente en langer looptye, maar groter akkuraatheid.
+
+Tydens diskretisering sal Map3D poog om die gespesifiseerde _DOR_-verhouding vir alle elemente te bevredig. Wanneer gediskretiseer word, is die maksimum aantal randelemente waarin enige blok- of plaatrand verdeel kan word, 256. As hierdie aantal onderverdelings bereik word en die gespesifiseerde _DOR_-verhouding steeds nie behaal is nie, sal Map3D 'n waarskuwingsboodskap uitreik wat die gebruiker opdrag gee om die blok of plaat in kleiner stukke te onderverdeel.
+
+#### _DOC_ - Matrix Lumping
+
+Tydens matriksaanstelling word die afstand _Delem_ tussen groepe blokke en DD-vlakke ondersoek om te sien of dié vir berekenings- en bergingsdoeleindes saam gegroepeer kan word. Die hoeveelheid groepering hang af van hoeveel elemente in 'n sone met sylengte _Lelem_ pas, bepaal uit die verband
+
+#### _Lelem_ = _Delem_ / _DOC_
+
+'n Waarde vir _DOC_ van 1.0 word aanbeveel vir alle probleme behalwe dié waar verhoogde akkuraatheid vereis word. Met 'n waarde van 1.0 kan 'n fout van 10-20% verwag word. 'n Waarde van 2.0 behoort 5-10% fout te gee. 'n Waarde van 4.0 behoort minder as 5% fout te gee.
+
+Hoewel hoër waardes van _DOC_ lei tot groter probleemgroottes, is dit nodig om verhoogde akkuraatheid te verkry.
+
+![Figure from page 70](/images/page-70-img-3.png)
+
+_DOC_ beheer die wyse waarop elemente tydens matriksaanstelling gegroepeer word. Elemente met gekombineerde sylengte _Lelem_ word gegroepeer as die afstand _Delem_ na die geaffekteerde element die vereiste _DOC_-verhouding oorskry. As die afstande van afbouplek tot afbouplek groot is, kan baie elemente gegroepeer word.
+
+Klein waardes van _DOC_ (een of minder) sal maksimum groepering gee, maar spannings naby uitgrawingsoppervlakke sal in akkuraatheid agteruitgaan, en matrikskondisionering sal verminder word. Groter waardes van _DOC_ (twee of meer) sal minder groepering gee, maar akkuraatheid en goeie matrikskondisionering sal gehandhaaf word.
+
+_DOC_ moet op 1 gestel word vir growwe analiseresultate, 2 vir gedetailleerde analiseresultate, en 4 wanneer baie hoë akkuraatheid vereis word. Let daarop dat groot waardes van _DOC_ lei tot 'n groter matriksgrootte en langer looptye, maar groter akkuraatheid.
+
+#### _DOE_ - Element Lumping
+
+Tydens die berekening van veldpunte (d.w.s. roosteraanstelling) word die afstand _Dgrid_ tussen hierdie punte en groepe blokke en DD-vlakke ondersoek om te sien of hierdie groepe vir berekeningsdoeleindes saam gegroepeer kan word. Die hoeveelheid groepering hang af van hoeveel elemente in 'n sone met sylengte _Lgrid_ pas, bepaal uit die verband
+
+#### _Lgrid_ = _Dgrid_ / _DOE_
+
+'n Waarde vir _DOE_ van 2.0 word aanbeveel vir alle probleme behalwe dié waar verhoogde akkuraatheid vereis word. Met 'n waarde van 2.0 kan 'n fout van 10-20% verwag word. 'n Waarde van 4.0 behoort 5-10% fout te gee. 'n Waarde van 8.0 behoort minder as 5% fout te gee.
+
+Hoewel hoër waardes van _DOE_ lei tot langer analisetye, is dit nodig om verhoogde akkuraatheid te verkry.
+
+_DOE_ beheer die wyse waarop elemente tydens veldpuntberekeninge gegroepeer word. Elemente met gekombineerde sylengte _Lgrid_ word gegroepeer as die afstand _Dgrid_ na die veldpunt die vereiste _DOE_-verhouding oorskry. Klein waardes van _DOE_ (twee of minder) sal maksimum groepering gee, maar spanningsverspreidings naby uitgrawingsoppervlakke sal in akkuraatheid agteruitgaan en wisselvallig word. Groter waardes van _DOE_ (vier of meer) sal minder groepering gee, maar akkuraatheid en gladde spanningsverspreidings sal verseker word.
+
+_DOE_ moet op 2 gestel word vir growwe analiseresultate, 4 vir gedetailleerde analiseresultate, en 8 wanneer baie hoë akkuraatheid vereis word. Let daarop dat groot waardes van _DOE_ lei tot 'n groter matriksgrootte en langer looptye, maar groter akkuraatheid.
+
+#### _DOG_ - Grid Lumping
+
+Tydens die berekening van veldpunte (d.w.s. roosteraanstelling) word die afstand _Dgrid_ tussen hierdie punte en groepe blokke en DD-vlakke ondersoek om te sien of hierdie veldpunte vir berekeningsdoeleindes saam gegroepeer kan word. Die hoeveelheid groepering hang af van hoeveel veldpunte in 'n sone met sylengte _Lgrid_ pas, bepaal uit die verband
+
+_Lgrid_ = _Dgrid_ / _DOG_
+
+'n Waarde vir _DOG_ van 2.0 word aanbeveel vir alle probleme behalwe dié waar verhoogde akkuraatheid vereis word. Met 'n waarde van 2.0 kan 'n fout van 10-20% verwag word. 'n Waarde van 4.0 behoort 5-10% fout te gee. 'n Waarde van 8.0 behoort minder as 5% fout te gee.
+
+Hoewel hoër waardes van _DOG_ lei tot langer analisetye, is dit nodig om verhoogde akkuraatheid te verkry.
+
+_DOG_ beheer die wyse waarop veldpunte tydens veldpuntberekeninge gegroepeer word. Veldpunte met gekombineerde spasiëringslengte _Lgrid_ word gegroepeer as die afstand _DOG_ na die beïnvloedende element die vereiste _DOG_-verhouding oorskry. Klein waardes van _DOG_ (twee of minder) sal maksimum groepering gee, maar spanningsverspreidings naby uitgrawingsoppervlakke sal in akkuraatheid agteruitgaan en wisselvallig word. Groter waardes van _DOG_ (vier of meer) sal minder groepering gee, maar akkuraatheid en gladde spanningsverspreidings sal verseker word.
+
+_DOG_ moet op 2 gestel word vir growwe analiseresultate, 4 vir gedetailleerde analiseresultate, en 8 wanneer baie hoë akkuraatheid vereis word. Let daarop dat groot waardes van _DOG_ lei tot 'n groter matriksgrootte en langer looptye, maar groter akkuraatheid.

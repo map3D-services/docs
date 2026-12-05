@@ -1,0 +1,361 @@
+---
+title: "Lêer > INP Model File Format"
+---
+
+Die INP-formaat is 'n wysigbare ASCII-datalêer met die uitbreiding ".INP".
+
+Dit is die aanbevole Map3D-modelformaat. Alle Map3D-funksionaliteit word met hierdie formaat ondersteun.
+
+Die lêer is in 7 afdelings georganiseer:
+
+1. Werktitel
+
+2. Beheerparameters
+
+3. Blokspesifikasie
+
+4. Koördinaatspesifikasie
+
+5. Spesifikasie van materiaaleienskappe
+
+6. Rasterspesifikasie
+
+7. Spesifikasie van mynboustappe
+
+Kommentaarlyne moet met 'n asterisk "*" in kolom 1 begin.
+
+Leë lyne word oorgeslaan.
+
+Die maksimum lyngrootte is 256 karakters.
+
+Kommas of spasies kan gebruik word om datavelde te skei.
+
+#### 1. Werktitel
+
+Hierdie afdeling laat die gebruiker toe om 'n beskrywende projektitel te spesifiseer: 1 lyn data moet gespesifiseer word. Aanhalingstekens is nie nodig nie. Slegs die eerste 70 karakters word gebruik.
+
+#### 2. Beheerparameters
+
+Hierdie afdeling laat die gebruiker toe om die werkbeheerparameters te spesifiseer.
+
+#### _NLD,NIT,NPS RPAR,STOL AL,AG DOL,DON DOC,DOE,DOG,DOR_
+
+1 lyn data moet gespesifiseer word. Alle parameters moet op een lyn verskyn.
+
+Slegs die eerste 7 parameters ( **_NLD,NIT,NPS  RPAR,STOL  AL,AG_** ) moet gespesifiseer word. Die oorblywende parameters word standaardwaardes toegeken, wat dalk wel of nie vir u toepassing gepas is nie.
+
+Vir 'n breedvoerige beskrywing van die parameters, sien CAD > Properties > Control Parameters
+
+**_NPS_** Hierdie item spesifiseer die aantal simmetrievlakke wat in die analise gebruik moet word. Gewoonlik word geen simmetrievlakke gebruik nie. As simmetrie gebruik word, moet die verreveldspannings (Stress State) met die simmetrie-as belyn wees.
+
+**_NPS_** =0   geen simmetrie **_NPS_** =1 _x_ &lt;=> _-x_ , die geometrie word in die _y-z_-vlak geweerspieël **_NPS_** =2 _x_ &lt;=> _-x_ en _y_ &lt;=> _-y_ , die geometrie word in die _y-z_- en _x-z_-vlakke geweerspieël **_NPS_** =3 _x_ &lt;=> _-x, y_ &lt;=> _-y_ en _z_ &lt;=> _-z_ , die geometrie word in die _y-z_-, _x-z_- en _x-y_-vlakke geweerspieël
+
+**_RPAR_** Tydens die matriksoplossing word die ontspanningsparameter voortdurend deur die program aangepas in 'n poging om konvergensie met so min as moontlik iterasies te verkry. Hierdie parameter beperk die maksimum waarde wat gebruik sal word. Die voorgestelde waarde van 1.2 word vir goed gekondisioneerde probleme aanbeveel. Vir baie swak gekondisioneerde probleme moet 'n waarde van 0.8 gebruik word.
+
+#### 3. Blokspesifikasie
+
+Hierdie afdeling laat die gebruiker toe om die modelgeometrie te definieer. 3D FF-blokke en DD-vlakke word hier gebou.
+
+**_N  'Block_Name' I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** **_Type  Thickness,Width_**
+
+1 lyn data per blok moet gespesifiseer word.
+
+Alle parameters moet op een lyn verskyn. Slegs die eerste 5 parameters ( **_N I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** ) moet gespesifiseer word. Gebruik **_N_** =0 om die lys blokke te beëindig. Vir 'n breedvoerige beskrywing van die parameters, verwys na
+
+CAD > Build > Block
+
+CAD > Build > FF Loop
+
+#### CAD > Build > DD Loop
+
+- **_N_** spesifiseer die blokkleurnommer. Dit word gebruik om hierdie blok te identifiseer wanneer materiaalkodes gestel word, en ook om die blokkleur vir grafiese vertoon te stel. Verskillende kleurnommers moet gebruik word om logiese groeperings van blokke voor te stel (bv. vir verskillende vlakke, afdelings of logiese mynboueenhede soos ontwikkeling, afbouing, ens.). So veel as moontlik blokke moet dieselfde blokidentifikasienommer gebruik.
+
+'n Totaal van 10 kleure is beskikbaar vir vertoon. Dit word onderskeidelik genommer
+
+1 tot 10, 11 tot 20, 21 tot 30, ens.,
+
+sodat dieselfde kleur vir die nommers
+
+1, 11, 21...,
+
+- 2, 22, 32...,
+
+3, 23, 33..., ens. vertoon word.
+
+- **_'Block_Name'_** spesifiseer 'n beskrywende naam vir die blok (bv. 4540 afbouplek). Die program gebruik hierdie naam wanneer inligting oor die blokvolume, foute en waarskuwings verskaf word. Die bloknaam is opsioneel, maar indien dit gebruik word, moet dit in enkelaanhalingstekens verskyn. Slegs die eerste 20 karakters van enige bloknaam word gebruik.
+
+- **_I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** stel die nommers voor van die koördinaatpunte wat die blokhoeke vorm. Dit word hieronder breedvoerig beskryf.
+
+- **_Type_** spesifiseer watter tipe randelement gebruik moet word. Onaktiewe elemente (98 vir onaktiewe FF en 99 vir onaktiewe DD) kan gebruik word om kenmerke te vertoon wat slegs vir visualiseringsdoeleindes ingesluit word en nie vir die werklike spanningsanalise gebruik word nie.
+
+- Vir driedimensionele kenmerke soos uitgrawings, alternatiewe materiaalsones, terugvulde afbouplekke, ens., moet **_Type_** =1 (Fictitious Force) -elemente gebruik word.
+
+![Figure from page 533](/images/page-533-img-7.png)
+
+- Die eerste 4 hoeke ( **_I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** ) stel koördinaatnommers voor wat een kant (bv. die onderkant) van 'n 6-kantige blok definieer. Die volgende 4 hoeke ( **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** ) definieer die teenoorgestelde kant van die blok (bv. die bokant). Die hoeke kan in óf kloksgewyse óf antikloksgewyse oriëntasie ingevoer word. Enige van die hoeke kan herhaal word om 3-kantige vorms en wiggies te definieer. Blokke kan aanmekaar gekoppel word om groter, meer komplekse uitgrawingsvorme te vorm deur gemeenskaplike koördinaatnommers te gebruik om aangrensende blokke te spesifiseer.
+
+![Figure from page 533](/images/page-533-img-9.png)
+
+- Indien verlang, kan oppervlaktes met 3- of 4-kantige oppervlaktes gebou word deur slegs die eerste 4 hoeke ( **_I1,I2,I3,I4_** ) te gebruik. Die volgende 4 hoeke ( **_I5,I6,I7,I8_** ) moet as nulle gespesifiseer word. Die hoeke kan in óf kloksgewyse óf antikloksgewyse oriëntasie ingevoer word. Enige van die hoeke kan herhaal word om 3-kantige vorms en wiggies te definieer.
+
+- Hierdie oppervlaktes kan aanmekaar gekoppel word om groter, meer komplekse uitgrawingsvorme te vorm deur gemeenskaplike koördinaatnommers te gebruik om aangrensende plate te spesifiseer. Die gebruiker moet sorg dat volledige geslote oppervlaktes gebou word, sonder gate of ontbrekende plate.
+
+- **_Type_** =2 (Displacement Discontinuity) -elemente moet gebruik word vir tabulêre mynbou-uitgrawings, krake en verskuiwingsvlakke.
+
+![Figure from page 534](/images/page-534-img-1.png)
+
+- Oppervlaktes word gebou met 3- of 4-kantige oppervlaktes deur slegs die eerste 4 hoeke ( **_I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** ) te gebruik. Die volgende 4 hoeke ( **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** ) moet as nulle gespesifiseer word. Die hoeke kan in óf kloksgewyse óf antikloksgewyse oriëntasie ingevoer word. Enige van die hoeke kan herhaal word om 3-kantige vorms en wiggies te definieer.
+
+- Hierdie oppervlaktes kan aanmekaar gekoppel word om groter, meer komplekse vorms te vorm deur gemeenskaplike koördinaatnommers te gebruik om aangrensende oppervlaktes te spesifiseer.
+
+- **_Thickness_** Hierdie parameter word slegs vir tipe 2 (verplasingsdiskontinuïteit) -elemente gebruik, waar dit gebruik word om die oënskynlike dikte van die vulmateriaal te spesifiseer (d.w.s. breukklei, naatwydte, mynbouwydte of pilaarhoogte). Normale verplasing (sluiting) van hierdie kenmerk wanneer dit gevul is, sal tot hierdie dikte beperk word. Verder word die normale verplasing (sluiting) en skuifverplasing (rit) deur die _Thickness_ gedeel om die rek te bepaal wat in die vulmateriaal voorkom. Hierdie parameter moet gespesifiseer word in dieselfde eenhede wat gebruik word om die koördinaatposisies te spesifiseer (d.w.s. meter of voet).
+
+- **_Width_** spesifiseer die maksimum toegelate wydte.
+
+- Hierdie parameter kan gebruik word om eenvormige diskretisering op gekose entiteite af te dwing. Uiterste omsigtigheid moet by die spesifisering van hierdie waarde aan die dag gelê word, aangesien 'n klein waarde maklik tot 'n enorme probleemgrootte kan lei.
+
+- Oor die algemeen moet hierdie parameter leeg gelaat word (d.w.s. nie gebruik word nie), en diskretisering moet aan die **_AL_**- en **_AG_**-parameters oorgelaat word. Laasgenoemde parameters sal elemente slegs konsentreer waar analiseresultate gevra word, en sodoende die gebruik van elemente optimaliseer en die probleemgrootte tot die minimum beperk.
+
+- Vir 'n voorbeeld van die gebruik van hierdie parameter, verwys na Tabular Mining Example.
+
+#### 'n Eenvoudige voorbeeld
+
+![Figure from page 535](/images/page-535-img-1.png)
+
+Om die gebruik van modelbou met driedimensionele boublokke te illustreer, beskou die konstruksie van 'n eenvoudige trekpuntkonfigurasie. Hierdie model is uit 7 blokke saamgestel. Blokke 1, 2 en 3 vorm die onttrekkingsstrekking, blok 4 vorm die dwarsgang, blokke 5 en 6 stel die trekpunt voor, en blok 7 stel die afbouplek voor. Map3D herken en skrap die oppervlaktes wat aan aangrensende blokke gemeen is.
+
+Baie blokke kan dieselfde bloknommer (kleur) deel, wat toelaat dat 'n groep blokke gebruik word om komplekse uitgrawingsvorme te bou. 'n Belangrike oorweging hier is dat so min as moontlik bloknommers gebruik moet word, aangesien alle oppervlaktes tussen blokke met verskillende bloknommers in die databasis behou word.
+
+![Figure from page 535](/images/page-535-img-4.png)
+
+Die koördinaatnommers vir dieselfde trekpuntkonfigurasie word benodig as die model met behulp van die Map3D-invoerlêerspesifikasie gebou moet word. Die blokke sal soos volg genommer word:
+
+- Block Specification
+
+- N 'Block Name' I1,I2,I3,I4 I5,I6,I7,I8 Type,Thic,Width
+
+- 1 'Block 1' 1 2 7 8 9 10 15 16 1 0 0
+
+- 1 'Block 2' 2 3 6 7 10 11 14 15 1 0 0
+
+- 1 'Block 3' 3 4 5 6 11 12 13 14 1 0 0
+
+- 1 'Block 4' 7 6 26 25 15 14 30 29 1 0 0
+
+- 2 'Block 5' 25 26 27 28 29 30 31 32 1 0 0
+
+- 2 'Block 6' 21 22 23 24 25 26 27 28 1 0 0
+
+- 2 'Block 7' 17 18 19 20 21 22 23 24 1 0 0
+
+0
+
+#### 4. Koördinaatspesifikasie
+
+Hierdie afdeling laat die gebruiker toe om koördinaatliggings te spesifiseer wat gebruik word om die hoeke van blokke, DD-vlakke en rastervlakke te definieer.
+
+#### _M X,Y,Z_
+
+1 lyn data per koördinaatpunt moet gespesifiseer word. Alle parameters moet op een lyn verskyn. Al 4 parameters ( **_M X,Y,Z_** ) moet gespesifiseer word. Gebruik N=0 om die lys koördinate te beëindig.
+
+**_M_** Hierdie parameter is die koördinaatnommer. Koördinate kan in enige verlangde volgorde ingevoer word.
+
+- **_X,Y,Z_** Hierdie parameters stel die koördinaatligging voor. Daar word aanbeveel dat **_X_** vir Oos, **_Y_** vir Noord en **_Z_** vir hoogte (positief opwaarts) gebruik word. Die waardes moet in lengte-eenhede (meter of voet) gespesifiseer word.
+
+#### 5. Spesifikasie van materiaaleienskappe
+
+Hierdie afdeling laat die gebruiker toe om die eienskappe vir elke materiaal wat in die model gebruik word, te spesifiseer. Die eienskappe vir elke materiaal word in groepe van drie lyne gedefinieer wat onderskeidelik die spanningstoestand, konstitutiewe parameters en sterkteparameters spesifiseer.
+
+**_M_ sa, sb, sc   Dsa, Dsb, Dsc** **_Ta,Pa,Tc   Datum   t/h_ ,D** **_t/h Mt   E_ p** **_,E_ r** **_v_ p** **_,v_ r** **_G_ n** **_,G_ s** **_A,C   'Material Name'_**
+
+#### _Mf T_ o p , _T_ o r _UCS_ p , _UCS_ r _Cohesion_ p , _Cohesion_ r fp , fr fi
+
+Vir 'n breedvoerige beskrywing van die parameters, verwys na CAD > Properties > Material Properties
+
+- 3 lyne data per materiaal moet gespesifiseer word; gebruik _N=0_ om die lys te beëindig.
+
+#### Material Property Specification - Line 1 - Stress State
+
+Hierdie lyn data stel die beginspanningstoestand vir materiaalnommer **_N_** op. Materiaalnommer 1 is vir die gasheerrotsmassa gereserveer.
+
+**_M_ sa, sb, sc   Dsa, Dsb, Dsc** **_Ta,Pa,Tc   Datum   t/h_ ,D** **_t/h_**
+
+1 lyn numeriese data per materiaal moet gespesifiseer word. Alle parameters moet op een lyn verskyn. Slegs die eerste 4 parameters ( **_M_ sa, sb, sc** ) moet gespesifiseer word. Vir 'n breedvoerige beskrywing van die parameters, verwys na Stress State
+
+#### Material Property Specification - Line 2 - Constitutive Properties
+
+Konstitutiewe eienskappe word op vyf verskillende maniere gespesifiseer,
+
+**_Mt_ =1** **_E_ p** **_,E_ r** **_v_ p** **_,v_ r** **_G_ n** **_,G_ s** **_0,0   A,C   'Material Name'_**
+
+- waar **_E_ p** **_,E_ r** **_v_ p** **_,v_ r** onderskeidelik die piek- en residuele waardes van Young-modulus (rotsmassaskaal - vervorming) en Poisson-verhouding voorstel
+
+#### _E_ = 9 _BS_ /(3 _B_ + _S_ )
+
+#### _v_ = (3 _B_ -2 _S_ )/(6 _B_ +2 _S_ )
+
+**_G_ n** **_,G_ s** stel onderskeidelik die normale en skuifviskose moduli voor,
+
+- **_A,C_** stel onderskeidelik die uitsettingskoëffisiënt en geleidingsvermoë voor (slegs gebruik in Map3D Thermal-Fluid Flow).
+
+Vir meer besonderhede, verwys na
+
+**Mohr-Coulomb in 3D FF Blocks**
+
+**Mohr-Coulomb in DD Planes**
+
+- **_Mt_ =2** **_B_ p** **_,B_ r** **_S_ p** **_,S_ r** **_G_ n** **_,G_ s** **_0,0   A,C   'Material Name'_**
+
+   - waar **_B_ p** **_,B_ r** **_S_ p** **_,S_ r** onderskeidelik die piek- en residuele waardes van die bulk- en skuifmoduli voorstel,
+
+**_B_ =** **_E_ (1-2** **_v_ )/3**
+
+**_S_ =** **_E_ / [ 2(1+** **_v_ ) ]**
+
+**_G_ n** **_,G_ s** stel onderskeidelik die normale en skuifviskose moduli voor,
+
+   - **_A,C_** stel onderskeidelik die uitsettingskoëffisiënt en geleidingsvermoë voor (slegs gebruik in Map3D Thermal-Fluid Flow).
+
+- **_Mt_ =3** **_Kn_ p** **_,Kn_ r** **_Ks_ p** **_,Ks_ r** **_G_ n** **_,G_ s** **_0,0   A,C   'Material Name'_**
+
+   - waar **_Kn_ p** **_,Kn_ r** **_Ks_ p** **_,Ks_ r** onderskeidelik die piek- en residuele waardes van die normale en skuifstyfheid voorstel,
+
+#### _K_ n = _N/Thickness K_ s = _S/Thickness_
+
+**_G_ n** **_,G_ s** stel onderskeidelik die normale en skuifviskose moduli voor,
+
+- **_A,C_** stel onderskeidelik die uitsettingskoëffisiënt en geleidingsvermoë voor (slegs gebruik in Map3D Thermal-Fluid Flow).
+
+Hierdie materiaaltipe kan slegs in DD-vlakke gebruik word.
+
+**_Mt_ =4** **_N_ p** **_,N_ r** **_S_ p** **_,S_ r** **_G_ n** **_,G_ s** **_B,Et   A,C   'Material Name'_**
+
+- waar **_N_ p** **_,N_ r** **_S_ p** **_,S_ r** onderskeidelik die piek- en residuele waardes van die normale en skuifmoduli voorstel,
+
+- **_G_ n** **_,G_ s** stel onderskeidelik die normale en skuifviskose moduli voor,
+
+- **_A,C_** stel onderskeidelik die uitsettingskoëffisiënt en geleidingsvermoë voor (slegs gebruik in Map3D Thermal-Fluid Flow).
+
+Hierdie materiaaltipe kan slegs in DD-vlakke gebruik word.
+
+Vir meer besonderhede, verwys na **Fault-Gouge in DD planes**
+
+**_Mt_ =5** **_N_ p** **_,N_ r** **_S_ p** **_,S_ r** **_G_ n** **_,G_ s** **_B,Et   A,C   'Material Name'_**
+
+- waar **_N_ p** **_,N_ r** **_S_ p** **_,S_ r** onderskeidelik die piek- en residuele waardes van die normale en skuifmoduli voorstel,
+
+- **_G_ n** **_,G_ s** stel onderskeidelik die normale en skuifviskose moduli voor,
+
+- **_B,Et_** stel onderskeidelik die kompressiegrens en oorgangsrek voor,
+
+- **_A,C_** stel onderskeidelik die uitsettingskoëffisiënt en geleidingsvermoë voor (slegs gebruik in Map3D Thermal-Fluid Flow).
+
+Hierdie materiaaltipe kan slegs in DD-vlakke gebruik word. Vir meer besonderhede, verwys na **Backfill-Hyperbolic in DD planes**
+
+Vir die gasheerrotsmassa en nie-homogene sones wat deur FF-elemente omsluit word, moet die waarde vir **_Mt_** 1 of 2 wees. Vir vulmateriaal wat in DD-elemente geplaas word, kan enige waarde van **_Mt_** gebruik word.
+
+Vir elastiese analise word slegs die piekwaarde gebruik. In nie-lineêre analise (verskuiwingsglip of materiaalswigting in Map3D Non-Linear) word die residuele waarde eers gebruik nadat die materiaal swig.
+
+![Figure from page 538](/images/page-538-img-3.png)
+
+#### Material Property Specification - Line 3 - Strength Parameters
+
+1 lyn numeriese data per materiaal moet gespesifiseer word.
+
+Alle parameters moet op een lyn verskyn.
+
+Alle parameters moet gespesifiseer word as **_Mf_** nie nul is nie. Sterkteparameters kan op vier verskillende maniere gespesifiseer word:
+
+#### _Mf_ =0
+
+Geen swigtingskriterium word gebruik nie.
+
+**_Mf_ =1** **_To_ p** **_,To_ r** **_UCS_ p** **_,UCS_ r** **_Cohesion_ p** **_,Cohesion_ r wp** **_,_ wr wi**
+
+Hierdie parameters word breedvoerig gedefinieer in
+
+**Mohr-Coulomb in 3D FF Blocks**
+
+**Mohr-Coulomb in DD Planes**
+
+**_Mf_ =2** **_To_ p** **_,To_ r sc p** **_,_ sc r** **_m_ p** **_,m_ r** **_s_ p** **_,s_ r** Hierdie parameters word breedvoerig gedefinieer in
+
+**Hoek-Brown in 3D FF Blocks**
+
+#### _Mf_ =3 _To_ p _,To_ r _UCS_ p _,UCS_ r _Cohesion_ p _,Cohesion_ r wp _,_ wr
+
+Hierdie parameters word breedvoerig gedefinieer in
+
+**Drucker-Prager in 3D FF Blocks**
+
+#### 6. Rasterspesifikasie
+
+Hierdie afdeling laat die gebruiker toe om die ligging van rastervlakke te definieer waar analiseresultate bereken sal word.
+
+**_N  'Gird_Name' I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** 0,0,0,0
+
+**_N  'Grid_Name' I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** **_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** **_Type  Thickness,Width_**
+
+1 lyn data per blok moet gespesifiseer word.
+
+Alle parameters moet op een lyn verskyn.
+
+Gebruik **_N_** =0 om die lys rasters te beëindig.
+
+- **_N_** Hierdie parameter is die rasternommer. Rasters moet opeenvolgend vanaf 1 genommer word, maar kan in enige verlangde volgorde ingevoer word.
+
+**_I3 I2_**
+
+**_I4 I1_**
+
+- **_'Grid_Name'_** Hierdie parameter laat die gebruiker toe om 'n beskrywende naam vir die raster te spesifiseer (bv. HW-raster deur 4540 afbouplek). Die program gebruik hierdie naam wanneer inligting oor die raster verskaf word. Die rasternaam is opsioneel, maar indien dit gebruik word, moet dit in enkelaanhalingstekens verskyn. Slegs die eerste 20 karakters van enige rasternaam word gebruik.
+
+- **_I_ 1** **_,I_ 2** **_,I_ 3** **_,I_ 4** Hierdie parameters stel die nommers voor van die koördinaatpunte wat die rasterhoeke vorm.
+
+Rasters word met 4-kantige vlakke gebou. Die hoeke kan in óf kloksgewyse óf antikloksgewyse oriëntasie ingevoer word.
+
+**_I_ 5** **_,I_ 6** **_,I_ 7** **_,I_ 8** Hierdie parameters word nie gebruik nie en moet as nulle gespesifiseer word. **_Thickness_** Hierdie parameter word nie gebruik nie en moet as nul gespesifiseer word. **_Spacing_** spesifiseer die maksimum toegelate spasiëring.
+
+- Hierdie parameter kan gebruik word om eenvormige diskretisering op die raster af te dwing. Uiterste omsigtigheid moet by die spesifisering van hierdie waarde aan die dag gelê word, aangesien 'n klein waarde maklik tot 'n enorme probleemgrootte kan lei.
+
+- Oor die algemeen moet hierdie parameter op nul gestel word (d.w.s. nie gebruik word nie), en diskretisering moet aan die **_AL_**- en **_AG_**-parameters oorgelaat word. Laasgenoemde parameters sal elemente slegs konsentreer waar analiseresultate gevra word, en sodoende die gebruik van elemente optimaliseer en die probleemgrootte tot die minimum beperk.
+
+#### 7. Spesifikasie van mynboustappe
+
+Hierdie item laat die gebruiker toe om die materiaalkode te spesifiseer wat by elke mynboustap aan die gekose entiteite toegewys moet word.
+
+#### _'Mining_Step_Title'_
+
+#### _N, Mc_
+
+1 lyn numeriese data per blokspesifikasie moet gespesifiseer word.
+
+Alle parameters moet op een lyn verskyn.
+
+2 parameters ( **_N,Mc_** ) moet gespesifiseer word.
+
+Die mynboureeks word gedefinieer deur herhaaldelik 'n lys materiaalkodes te spesifiseer. Elke lys word beëindig deur **_N_** =0 te gebruik. By elke mynboustap hoef slegs die materiaalkodes wat verander, gespesifiseer te word. Blokke bly onaktief totdat 'n materiaalkode toegewys word.
+
+Blokke wat nooit 'n materiaalkode toegewys word nie, kry 'n bloktipe van 98 of 99 (d.w.s. onaktief); hierdie blokke word slegs vir visualiseringsdoeleindes in die databasis ingesluit, hulle sal nie in die analise gebruik word nie, en ook sal geen kruisings vir hierdie oppervlaktes geskep word nie.
+
+- **_'Mining_Step_Title'_** Hierdie parameter laat die gebruiker toe om 'n beskrywende naam vir elke mynboustap te spesifiseer. Die program gebruik hierdie naam wanneer inligting oor die mynboustap verskaf word. Dit is opsioneel, maar indien dit gebruik word, moet dit in enkelaanhalingstekens verskyn.
+
+- **_N_** Hierdie parameter is die blokidentifikasienommer wat gebruik word om aan te dui aan watter blokke die gespesifiseerde materiaalkode toegewys word. Hierdie nommers kan in enige verlangde volgorde ingevoer word. 0 dui die einde van elke mynboustaplys aan.
+
+**_Mc_** Hierdie parameter stel die materiaalkode vir die blok. **_Mc_** _=0_ oppervlakspanning gelyk aan nul. Dit word gewoonlik gebruik om spanningsvrye uitgrawingsoppervlaktes aan te dui.
+
+**_Mc=-M_** 'n Negatiewe materiaalnommer voeg die beginspanningstoestand vir die materiaal as 'n randvoorwaarde in (pas dit toe). Dit laat u toe om enige verlangde oppervlakbelastingstoestande te spesifiseer. Dit is eintlik gelykstaande aan die invoeging van 'n materiaal met nul styfheid, wat dus nie spanning kan akkumuleer of dissipeer nie. Dit word gewoonlik gebruik om uitgrawings met 'n interne spanningstoestand as gevolg van rotssteun, terugvulling of aktiewe drukbelasting aan te dui.
+
+Vir die meeste analises is die gasheer so styf in vergelyking met die terugvulling dat die hoeveelheid spanningsakkumulasie of -dissipasie onbeduidend is. Die uitsondering sou nie-lineêre materiaalvervorming of groot sluitingsgebiede wees.
+
+**_Mc=+M_** 'n Positiewe materiaalnommer **_M_** spesifiseer die invoeging van materiaalnommer **_M_** by die beginspanningstoestand wat vir daardie materiaal gespesifiseer is. Die materiaal word geplaas met die beginspanningstoestand gelyk aan die beginspanningstoestand vir die materiaal, en mag dan spanning akkumuleer of dissipeer met vervorming. Die hoeveelheid spanningsverandering sal afhang van die styfheid van die ingevoegde materiaal. Hierdie opsie word gebruik om alternatiewe materiaaleienskappe toe te ken aan sones wat deur tipe 1-blokke gedefinieer word, of om breukklei of terugvullingmateriaal in tipe 2-elemente (verplasingsdiskontinuïteite) te plaas om verskuiwings of terugvulde tabulêre mynboosones te simuleer.
+
+- 'n Eenvoudige voorbeeld wat hierdie kenmerk illustreer, word in die volgende tabel gegee:
+
+* Mining Step Specification * Mining Step #1 * N,Mc
+
+'Block #1 is assigned properties of Ore Material #2' 1   2 0
+
+'Block #1 is excavated'
+
+1   0 0 'Block #1 is backfilled with Material #3' 1   3 0

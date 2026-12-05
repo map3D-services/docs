@@ -1,0 +1,43 @@
+---
+title: "Konstruksie van alternatiewe materiaalsones"
+---
+
+Modelle wat veelvuldige materiale gebruik, word volgens soortgelyke beginsels as gewone uitgrawingtipe-modelle gebou. In plaas daarvan om die binnekant van 'n blok as uitgegrawe te definieer (d.w.s. materiaalkode nul), word bloot die nommer van die materiaal wat binne die blok bestaan, gespesifiseer.
+
+By verstek is die gasheermateriaal materiaalnommer 1. Enige gebied wat 'n ander stel eienskappe (aanvanklike spanning, elastiese respons of sterkte) het, moet gedefinieer word net soos 'n uitgrawing gedefinieer sou word, met behulp van randelemente van die Fictitious Force-tipe. In plaas daarvan om aan hierdie blokke 'n nul (om nul oppervlakspanning aan te dui) of negatiewe materiaalkodenommer (om 'n gespesifiseerde spanningstoestand aan te dui) toe te ken, word 'n positiewe materiaalkodenommer eenvoudig toegeken om die eienskappe aan te dui wat met elke besondere groep blokke geassosieer moet word.
+
+Onthou dat komplekse uitgrawingvorms gebou word deur verskeie blokke met dieselfde bloknommer saam te voeg om die verlangde vorm te vorm. Op presies dieselfde manier word afsonderlike gebiede, elk met 'n ander stel materiaaleienskappe, gevorm deur die verlangde vorm uit baie blokke met dieselfde bloknommer te bou.
+
+'n Belangrike oorweging hier is dat so min moontlik bloknommers gebruik moet word, aangesien alle oppervlakke tussen groepe blokke met verskillende bloknommers in die databasis behou sal word.
+
+Daar is twee metodes om gebiede te definieer wat materiaalnommer 2 of hoër moet kry (d.w.s. 'n ander materiaalnommer as die gasheermateriaal).
+
+![Figure from page 47](/images/page-47-img-4.png)
+
+In die eerste metode word gebiede met verskillende materiaalnommers uit blokke gebou wat presies soos uitgrawings lyk.
+
+Hierdie tegniek is nuttig om besonderhede te definieer van, byvoorbeeld, sagtemodulussones rondom die periferie van uitgrawings. Dit is ook die beste metode om geïsoleerde kenmerke soos stywe dyke of pilare wat deur skietwerk beskadig is, te definieer.
+
+![Figure from page 47](/images/page-47-img-7.png)
+
+Die tweede metode om gebiede te definieer is 'n meer globale benadering, waar 'n hele uitgrawingstelsel (of 'n deel daarvan) omhul word deur 'n stel blokke wat byvoorbeeld die ertssone definieer. Dit is toelaatbaar om een omhulsel met 'n ander te omsluit (d.w.s. soos 'n uiskil) en om omhulsels te laat oorvleuel. Strekkings mag byvoorbeeld deur die ertssone tot in die gasheerrotsmassa uitsteek. Map3D konstrueer die vereiste snypunte.
+
+Hierdie twee metodes kan gelyktydig gebruik word. Dit is toelaatbaar om blokke te gebruik wat 'n globale gebied volgens die tweede metode definieer. Hierdie blokke kan ander uitgrawings wat volgens die eerste metode gedefinieer is, óf geheel óf slegs gedeeltelik omhul.
+
+![Figure from page 48](/images/page-48-img-2.png)
+
+Die enigste oorweging wat streng nagekom moet word wanneer veelvuldige materiaalsones gedefinieer word, is die konvensie dat hoër materiaalnommers voorrang bo laer materiaalnommers geniet. Hierdie konvensie is aangeneem om die dubbelsinnigheid te oorkom wanneer die kruising van twee verskillende kenmerke, soos 'n verskuiwing met 'n dyk, oorweeg word. Wanneer 'n verskuiwing en 'n dyk kruis, is dit nie duidelik of aanvaar moet word dat die verskuiwing deur die dyk voortduur, of andersom nie. 'n Ander voorbeeld is die geval waar 'n dyk 'n ertssone kruis. Moet aanvaar word dat die dyk voortdurend is en deur die erts sny, of moet aanvaar word dat die erts voortdurend is en die dyk afsny?
+
+In enigeen van hierdie gevalle is dit die kenmerk wat die hoër materiaalnommer toegeken is, wat voortdurend is. Indien die verskuiwing materiaalnommer 4, die dyk materiaalnommer 3 en die erts materiaalnommer 2 toegeken is, sal die verskuiwing deurgaans voortduur. Omdat dit die hoogste materiaalnommer het, sal die verskuiwing deur die erts en deur die dyk aaneenlopend wees, maar natuurlik nie deur uitgrawings nie. Aangesien die erts die laagste materiaalnommer het, sal dit nie deur die dyk sny nie, maar eerder sal die dyk deur die erts sny.
+
+Die volgende versteekfunksies kan gebruik word om te help bepaal watter materiaal deur ander materiale sny:
+
+#### View > Hide > Solids
+
+#### View > Hide > Unused
+
+Logika is ingebou om die kruising van tot vyf kenmerke gelyktydig te ondersteun (d.w.s. die kruising van blokke met vyf verskillende bloknommers). 'n Onbeperkte aantal blokke kan kruis, maar 'n maksimum van vyf kan op dieselfde plek kruis. Dit maak dit byvoorbeeld moontlik om veellaag-ertssones te spesifiseer, met uitgrawings aan weerskante van die kontak en 'n verskuiwing wat langs die kontak loop. Map3D bespeur outomaties blokke wat gedeeltelik of geheel binne ander blokke ingesluit is, en blokke wat aan ander blokke grens, wat dit moontlik maak om 'n prakties onbeperkte aantal gebiede met verskillende materiaaltipes in enige analise te oorweeg.
+
+Wanneer die uitgrawingsgeometrie in grafiese modus besigtig word, kan die gebruiker die muiswyser oor 'n blok van belang beweeg. Wanneer 'n muisknoppie gedruk word, word die bloknommer en die bloknaam vertoon. Die materiaalkode wat aan daardie blok toegeken is en die materiaalkode van die gebied wat aan daardie blokoppervlak grens of dit omhul, word ook vertoon. Byvoorbeeld, vir blokoppervlakke wat aan die gasheermateriaal grens, sal die "adjacent material code" een wees (onthou materiaal een verteenwoordig die gasheerrotsmassa). Indien die blokoppervlak aan 'n uitgrawing grens wat materiaalkode 2 toegeken is, sal die "adjacent material code" dan 2 wees.
+
+Tydens die analise word resultate op veldpuntroosters gegenereer. Map3D bespeur outomaties of roosterpunte binne uitgrawings of binne gebiede met verskillende materiaaleienskappe geleë is. Wanneer kontoerresultate vertoon word, kan die gebruiker die muiswyser oor die veldpunt van belang beweeg. Wanneer 'n muisknoppie gedruk word, word die materiaalkode wat aan die gebied toegeken is waar daardie spesifieke veldpunt geleë is, saam met die koördinate, verplasings en spanningstoestandinligting vertoon. Let daarop dat sterktefaktorberekeninge gemaak sal word met die materiaaleienskappe wat vir daardie gebied gespesifiseer is. Hierdie funksie maak dit moontlik om sterkte te assesseer, wat van een gebied na 'n ander kan verskil.

@@ -1,0 +1,131 @@
+---
+title: "Visualization (of text files)"
+---
+
+Hierdie opsie maak visualisering van puntdata in tekslêerformaat moontlik. Punte kan vertoon word as ligbronskakeerde sfere met 'n deursnee en/of kleur wat met grootte wissel, en kan op 'n vlak gekontoer word om digtheid, ens. te wys.
+
+Map3D ondersteun ook visualisering van EVP-geformatteerde lêers.
+
+Elke punt kan met 'n reeks van die volgende gemerk word:
+
+- numeriese waardes (bv. kleur, grootte, oriëntasie, ens.)
+
+- teksboodskappe
+
+- lêernaam (bv. grafiese lêers, dokumente, sigblaaie, ens.)
+
+As u met die linkermuisknoppie op 'n punt klik, word die ligging, grootte en teksboodskap op die statusbalk vertoon.
+
+As u met die regtermuisknoppie op 'n punt klik, word die Visual Database geaktiveer. Hierdie funksie kan gebruik word om 'n databasis van nuttige geologiese inligting soos gehalte, rotsmassakwaliteit, ens. te vertoon. Elke punt kan met 'n reeks van die volgende gemerk word:
+
+- numeriese waardes (bv. kleur, grootte, oriëntasie, ens.)
+
+- teksboodskappe
+
+- lêernaam (bv. grafiese lêers, dokumente, sigblaaie, ens.)
+
+![Figure from page 460](/images/page-460-img-1.png)
+
+#### Gebeurtenislêer:
+
+Die gebeurtenislêer is bloot 'n tekslêer (*.txt).
+
+Hierdie formaat is nuttig om rou modeldata met ander CAD-sagteware uit te ruil.
+
+Kommentaarlyne moet met 'n asterisk "*" of hekkie "#" begin.
+
+Seismiese data word as 'n reeks punte gestoor, soos volg:
+
+**x1 y1 z1 f1 f2 f3 … "text message" "file name"... x2 y2 z2 f1 f2 f3 … "text message" "file name"... x3 y3 z3 f1 f2 f3 … "text message" "file name"...**
+
+waar **xi yi zi** die koördinate van elke punt voorstel,
+
+**f1 f2 f3…** dui 'n opsionele reeks numeriese waardes aan (bv. kleur, grootte, oriëntasie, ens.), **text message** dui 'n opsionele reeks teksstringe aan wat in dubbelaanhalingstekens ingesluit moet wees. **file name** dui 'n opsionele reeks lêername aan wat in dubbelaanhalingstekens ingesluit moet wees.
+
+- Die teksboodskap en lêernaam word op die statusbalk onderaan die skerm vertoon deur 'n gebeurtenis met die linkermuisknoppie te kies.
+
+- Hulle kan ook gewysig word deur 'n gebeurtenis met die regtermuisknoppie te kies.
+
+- Keuse met die regtermuisknoppie maak dit ook moontlik om die lêer te vertoon as die lêernaam met 'n toepassing geassosieer is (raadpleeg die Windows-dokumentasie oor hoe om "Associate a file with a program").
+
+#### Meervoudige lêers in een databasis saamvoeg
+
+Jy kan verskeie lêers gelyktydig kies deur die standaard Windows-"Shift"- of "Ctrl"-sleutels vir meervoudige keuses ingedruk te hou.
+
+Hierdie lêers sal in een databasis saamgevoeg word.
+
+Dit stel u in staat om afsonderlike dele van u visualiseringsdata in verskillende lêers te hou en dit dan maklik in een databasis saam te voeg.
+
+#### Plot Equation:
+
+Definieer die parameter wat geteken sal word, bv. **(f1-f2)/2** of ekwivalent **(sig1-sig3)/2**
+
+- Die afrollys laat u toe om tot 20 verskillende vergelykings te stoor. Hulle word tussen Map3D-sessies in die map3d.ini-lêer gestoor.
+
+#### Plot Variables:
+
+**f1 f2 f3…** datavelde in die gebeurtenislêer.
+
+Gebruikergedefinieerde veranderlikes (byvoorbeeld **sig1 sig3 …** ) kan gedefinieer word om kolomopskrifte aan te dui wat met **f1 f2 f3…** ooreenstem.
+
+Hierdie kan in die kommentaarlyn gedefinieer word - enige lyn wat met "*" of "#" begin **.** Verskaf bloot die gebruikergedefinieerde grafiekveranderlikes, byvoorbeeld soos volg:
+
+*** x y z sig1 sig2 ...**
+
+#### Funksies:
+
+**sin() cos() tan()** sinus-, kosinus- en tangens-trigonometriese funksies **asin() acos() atan()** inverse trigonometriese funksies **sqrt()** vierkantswortelfunksie **log()** natuurlike logaritmiese funksie **log10()** basis-10-logaritmiese funksie **abs()** absolute waarde **exp()** eksponensiële funksie (antilogaritme) **n() t(,)** normaal- en t-verdeling **an() at(,)** inverse normaal- en t-verdeling
+
+#### Ligging:
+
+**x y z** koördinaat van roosterpunt.
+
+#### Operators:
+
+- **+ - * /** ^   optel-, aftrek-, vermenigvuldigings-, deel- en magsverhefbewerkings. Let daarop dat magsverheffings eerste bereken word, gevolg deur vermenigvuldiging en deling, en laastens optelling en aftrekking.
+
+- **() [] &#123;&#125;** soorte hakies. Pare hakies moet ooreenstem.
+
+- maksimum waarde. As die grafiekvergelyking byvoorbeeld as f1 > 10 gespesifiseer word, sal die groter van f1 of 10 geteken word.
+
+- **&lt;** minimum waarde. As die grafiekvergelyking byvoorbeeld as f1 &lt; 10 gespesifiseer word, sal die kleiner van f1 of 10 geteken word.
+
+#### Point Plotting Options:
+
+**Filled** – punte word met die gespesifiseerde kleur, gekontoerde kleur en/of skakering gevul.
+
+**Contoured Colours** – vulkleur word aangepas volgens die grootte wat uit die **Plot Equation** bepaal word.
+
+**Dark** – vulkleur word geskakeer om as ligbronskakeerde sfere te verskyn met 'n donker, ryk kleurskema.
+
+**Light** – vulkleur word geskakeer om as ligbronskakeerde sfere te verskyn met 'n helder, blink kleurskema.
+
+**Outlined** – punte word met die gespesifiseerde kleur of gekontoerde kleur omlyn.
+
+**Contoured Outline** – punte word geteken met kontoerkleure wat aangepas word volgens die grootte wat uit die **Plot Equation** bepaal word.
+
+**Contour Plane** – skakel die vertoning van 'n kontoervlak aan of af (raadpleeg **Plane** ).
+
+**Fixed Radius** – punte sal as sfere geteken word met die gespesifiseerde **Radius:** parameter.
+
+**Scaled Radius** – punte sal as sfere geteken word met 'n radius wat volgens die grootte geskaleer is (bepaal
+
+uit die **Plot Equation** ) sodat, as die grootte minder as die minimum van die kontoeromvang is, die sfeer met nul radius geteken word. As die grootte gelyk is aan die maksimum van die kontoeromvang, word die vektor geteken met die radius wat deur die **Radius:** parameter gespesifiseer word.
+
+#### Other:
+
+**Persist** – wanneer gemerk, word die punte weer geteken elke keer as die model heroriënteer, verskuif of vergroot word. Aangesien dit vir groot modelle tydrowend kan wees, is hierdie opsie nie altyd gewens nie.
+
+**Translucent** - teken die punte as deurskynende sfere.
+
+**Zero Contour** - wanneer dit nie gemerk is nie, word kontoere benede die minimum kontoeromvang nie geteken nie. Dit
+
+is nuttig om kontoere te vertoon waar slegs die boonste deel van die kontoeromvang belangrik is.
+
+**Make Point** - voeg 'n nuwe punt by.
+
+**Plane** – maak die opstelling van die kontoervlak moontlik.
+
+**Range** – spesifiseer die minimum, maksimum en interval vir radiusskalering en kontoerwerk.
+
+Plot genereer die grafiek weer. Hierdie knoppie kan op óf die View Toolbar (Tools > View Toolbar Configure) óf die Contour Toolbar (Tools > Contour Toolbar Configure) geplaas word.

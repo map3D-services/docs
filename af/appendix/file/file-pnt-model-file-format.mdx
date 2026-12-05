@@ -1,0 +1,53 @@
+---
+title: "Lêer > PNT Model File Format"
+---
+
+PNT-formaat is 'n universele ASCII-datalêer met die lêeruitbreiding ".PNT".
+
+Hierdie formaat is nuttig om rou modeldata met ander CAD-sagteware uit te ruil.
+
+Kommentaarlyne moet met 'n sterretjie "*" in kolom 1 begin.
+
+Map3D FF-blokke en DD-vlakke word soos volg as 'n reeks poli-lyne gestoor:
+
+**x1 y1 z1 3 colour mtype x2 y1 z1 2 x3 y3 z3 2 x4 y4 z4 2 x5 y5 z5 1 x6 y6 z6 1 x7 y7 z7 1 x8 y8 z8 1**
+
+waar **xi yi zi** die koördinate van elke punt voorstel,
+
+- **3** dui aan dat hierdie punt die begin van 'n nuwe poli-lyn is,
+
+**2** dui aan dat hierdie punt deel van die basis van die blok vorm,
+
+- **1** dui aan dat hierdie punt deel van die bokant van die blok vorm. Hierdie item word slegs gebruik vir die definisie van 3D-blokvorms.
+
+**colour** spesifiseer die kleurnommer wat gebruik sal word om die blok te vertoon.
+
+In totaal is 10 kleure beskikbaar vir vertoning.
+
+- Hulle is onderskeidelik genommer 1 tot 10, 11 tot 20, 21 tot 30, ens., sodat dieselfde kleur vir nommer 1, 11, 21, 31..., 2, 22, 32..., ens. vertoon word.
+
+**mtype** spesifiseer die tipe randelement wat vir die blok gebruik sal word.
+
+Vir driedimensionele kenmerke soos uitgrawings, alternatiewe materiaalsones, terugvulde afbouplekke, ens., moet Fictitious Force-tipe 1-elemente gebruik word
+
+CAD > Build > Block and CAD > Build > Block vir besonderhede.
+
+- Displacement Discontinuity-tipe 2-elemente moet gebruik word vir tabulêre mynbou-uitgrawings, breuke en verskuiwingsvlakke
+
+CAD > Build > DDLoop vir besonderhede.
+
+Onaktiewe elemente (98 vir onaktiewe 3D-blokke en 99 vir onaktiewe DD-vlakke) kan gebruik word om kenmerke te vertoon wat slegs vir visualiseringsdoeleindes ingesluit is en nie vir die werklike spanningsanalise gebruik moet word nie.
+
+Bykomende poli-lyne word gespesifiseer deur die volgorde te herhaal (d.w.s. deur 'n nuwe lyn met die nommer **3** te begin).
+
+#### Aantekeninge
+
+Verskillende kleurnommers moet gebruik word om logiese groeperings van blokke voor te stel (bv. vir verskillende vlakke, seksies of logiese mynbou-eenhede soos ontwikkeling, afbou, ens.). Hierdie kleure kan deur die gebruiker gedefinieer word met behulp van
+
+#### Tools > Custom Colours
+
+Map3D sal enige blokke met dieselfde kleurnommer outomaties tot enkele komplekse vorms kombineer.
+
+Aangesien dit maklik is om die vertoning van spesifieke blokkleurnommers aan en af te skakel, bied dit 'n doeltreffende metode om met komplekse modeldata te werk
+
+#### View > Hide Block Colours

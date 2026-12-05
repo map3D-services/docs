@@ -1,0 +1,31 @@
+---
+title: "Oorsig van modelbou"
+---
+
+Map3D is gebaseer op die randelementformulering. Met hierdie metode begin 'n mens met 'n oneindige homogene elastiese medium (rotsmassa). Die modelbouproses bestaan uit die maak van uitgrawings en die bo-opleg van nie-homogene sones (dyke, ertssones of meegeesones) en enige verskuiwings of naatvlakke waarop glip kan plaasvind. Aangesien daar met 'n oneindige medium begin word, word verreveldgrense outomaties in ag geneem.
+
+Dit verskil van domeinformulerings soos die eindige-element- of eindige-verskilmetodes, waar daar met leë ruimte begin word. By laasgenoemde metodes behels modelbou die samestelling van die hele rotsmassa en al sy komponente. Elemente moet saamgestel word tot by 'n verreveldgrens baie deursnedes weg van die uitgrawings.
+
+Hierdie fundamentele verskille maak die randelementmetode baie meer geskik en ekonomies (in terme van analisetyd) vir rotsmassaprobleme.
+
+Daar is verskeie tipes randelemente in Map3D beskikbaar:
+
+Denkbeeldige-krag-elemente (FF) word gebruik om die ligging van uitgrawingsoppervlakke en grense tussen gebiede met verskillende materiaaleienskappe te spesifiseer.
+
+Verplasingsdiskontinuïteitselemente (DD) word gebruik om die ligging van naatvlakke, verskuiwings, skeure, groefwande en grondoppervlak te spesifiseer. Hierdie elemente kan uitgrawings by enige ligging sny, aangesien Map3D randsnydings intern bou.
+
+Onaktiewe elemente word gebruik om uitgrawingsoppervlakke te bou wat vertoon kan word, maar nie in die spanningsanalise gebruik word nie.
+
+Spesiale, gepatenteerde randelemente is ingesluit vir die termiese en nie-lineêre analiseweergawes.
+
+#### Randelementformulering
+
+Die doel van modelbou is om 'n reeks oppervlaklappe te skep wat saam 'n naatlose, nie-oorvleuelende, aaneenlopende vel vorm wat die ligging van uitgrawings, grense van gebiede met verskillende moduli, verskuiwings ens. beskryf. Hierdie oppervlakke moet verder in kleiner randelemente onderverdeel word waar die werklike invloedfunksies geëvalueer en opgelos word. Hierdie benadering word oppervlakmodellering genoem.
+
+Die gebruiker kan self oppervlakmodelle bou en hierdie basiese invoerdata aan Map3D verskaf. Hoewel hierdie benadering ideaal is om ertsomtrekke of soos-gebou-modelle te beskryf, is dit omslagtig en foutgevoelig bevind wanneer mynuitlegte gebou word. Om modelbou te vereenvoudig, het die program 'n kragtige voorverwerker ingebou wat hoërorde- driedimensionele entiteite kan aanvaar en hanteer. Hierdie benadering word soliedmodellering genoem.
+
+Soliedmodellering stel gebruikers in staat om modelle te bou met 'n reeks driedimensionele boublokke. Hierdie blokke, wat enige verlangde vorm of grootte kan hê, word gebruik om uitgrawings en toegangswee te bou, asook om nie-homogene sones (ertssones, dyke en meegeesones) te definieer.
+
+Die program bou outomaties snydings tussen uitgrawings, verskuiwings en veelvuldige materiaalsones. Deur hierdie vermoë met die ingeboude Boolese bewerkings te kombineer, kan komplekse meerstap-mynboureekse maklik saamgestel word. Map3D skep die vereiste oppervlakbeskrywing en diskretiseer hierdie oppervlakke outomaties in elemente vir die randelementspanningsanalise.
+
+#### Voorspelling van rotsmassareaksie met numeriese modellering

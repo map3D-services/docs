@@ -1,0 +1,1275 @@
+---
+title: "Edit"
+---
+
+## 5.5.4.1 Entity Properties
+
+Wysig bloktipe, kleur, mynboureeks, ens.
+
+Hierdie roetine kan begin word deur die knoppie te kies of eenvoudig deur met die regtermuisknoppie op enige entiteit te klik. Wanneer hierdie roetine begin word, sal eers gevra word om 'n lys te bou van die entiteite wat gewysig moet word
+
+![Figure from page 406](/images/page-406-img-14.png)
+
+- Indien Tools > Shift-key Selection gemerk is, moet die Shift-sleutel ingedruk gehou word om veelvuldige keuses te maak.
+
+- By verstek word gekose entiteite by die lys gevoeg, maar indien die Ctrl-sleutel ingedruk gehou word, word gekose entiteite uit die lys verwyder.
+
+- Terwyl die Shift-sleutel of Ctrl-sleutel ingedruk gehou word, kan 'n kruisvenster oopgesleep word.
+
+- Die gebruik van hierdie nutsbalk word in Build A List of Entities for Editing beskryf
+
+- Deur die spasiebalk te druk, word die laaste wysigingsfunksie wat gebruik is, outomaties geaktiveer.
+
+- Deur die Alt-sleutel ingedruk te hou terwyl met die regtermuisknoppie geklik word, word die laaste wysigingsfunksie wat gebruik is, outomaties herhaal.
+
+Nadat die verlangde entiteite gekies is, kan enige van die wysigingsknoppies gekies word:
+
+CAD > Edit > Entity Properties Wysig bloktipe, kleur, mynboureeks, CAD > Edit > Erase Entities Vee gekose entiteite uit, CAD > Edit > Move Entities Skuif gekose entiteite, CAD > Edit > Copy Entities Kopieer gekose entiteite, CAD > Edit > Scale Entities Skaleer gekose entiteite, CAD > Edit > Rotate Azimuth Roteer die asimut van gekose entiteite, CAD > Edit > Rotate Dip Roteer die helling van gekose entiteite,
+
+CAD > Edit > Dump to File Stort gekose entiteite na 'n lêer,
+
+CAD > Edit > Group Groepeer gekose entiteite in 'n enkele blok,
+
+- dubbelklik op enige hoekpunt om die gemerkte funksie uit te voer,
+
+- regsklik vir 'n lys van opsies.
+
+Indien enige van die velde in die dialoogkassie "Variable" toon, is dit omdat sommige van die gekose blokke verskillende eienskappe vir daardie veld het. Indien hierdie eienskappe gelaat moet word soos hulle is (d.w.s. verskillend vir elke blok), laat die veld as "Variable". Indien die waarde van daardie veld vir alle gekose blokke gewysig moet word, voer die verlangde waarde in.
+
+![Figure from page 407](/images/page-407-img-6.png)
+
+Block Volume - Indien alle gekose blokke FF-blokke is, sal die totale gesamentlike volume van die blokke vertoon word.
+
+DDPlane Area - Indien alle gekose blokke DD-blokke is, word die gesamentlike oppervlakte van al die DDPlanes wat in die DDLoop ingesluit is, vertoon.
+
+Block Name - spesifiseer 'n beskrywende naam vir die blok.
+
+Element Type - spesifiseer die tipe randelement wat vir die blok gebruik sal word.
+
+- Displacement Discontinuity - DD-tipe elemente moet gebruik word vir tabulêre mynbou-uitgrawings, breuke en verskuiwingsvlakke.
+
+- Fictitious Force - FF-tipe elemente moet gebruik word vir driedimensionele kenmerke soos uitgrawings, alternatiewe materiaalsones, terugvulde afbouplekke, ens.
+
+- Onaktiewe elemente kan gebruik word om kenmerke te vertoon wat slegs vir visualiseringsdoeleindes ingesluit word en nie in die werklike spanningsanalise gebruik moet word nie.
+
+- Let daarop dat DD-tipe elemente in GPlanes verander kan word.
+
+Block Colour - spesifiseer die kleurnommer wat gebruik word om die blok te vertoon.
+
+- Spesifiseer die kleurnommer wat aan elke knoppie toegeken sal word. 'n Totaal van 10 kleure is beskikbaar vir vertoning. Hierdie is onderskeidelik genommer
+
+- 1 tot 10,
+
+11 tot 20,
+
+21 tot 30, ens.,
+
+- sodat dieselfde kleur vir nommers 1, 11, 21... vertoon word,
+
+- 2, 22, 32...,
+
+- 3, 23, 33..., ens.
+
+Fixed Element Width - spesifiseer die gebruikergedefinieerde elementwydte.
+
+- Hierdie parameter kan gebruik word om eenvormige diskretisering op gekose entiteite af te dwing. Uiterste versigtigheid moet gebruik word wanneer hierdie waarde gespesifiseer word, aangesien 'n klein waarde maklik tot 'n enorme probleemgrootte kan lei.
+
+- In die algemeen moet hierdie opsie nie gebruik word nie (nie gemerk nie) en moet diskretisering aan die _AL_- en _AG_-parameters oorgelaat word. Laasgenoemde parameters konsentreer elemente slegs waar analiseresultate aangevra word, wat die gebruik van elemente optimeer en die probleemgrootte tot 'n minimum beperk. Vir verdere bespreking, verwys na
+
+CAD > Properties Control Parameters
+
+- Hierdie parameter kan ook gebruik word om te verhoed dat oppervlakke met sye groter as hierdie waarde tydens die snypuntanalise gemaak word. Enige oppervlakke waarvan die sylengte hierdie afmeting oorskry, sal nie saamgevou word nie
+
+#### Analysis > Options > Collapse
+
+- Tydens die diskretiseringsproses sal enige oppervlak waarvan die sylengte hierdie afmeting oorskry, onderverdeel word om te voorkom dat oppervlakke sye het wat groter as hierdie waarde is.
+
+- Vir 'n voorbeeld van die gebruik van hierdie parameter, verwys na Tabular Mining Example
+
+Matl_Code LERD/MStep - spesifiseer die materiaalkode wat vir die LERD/LSS-berekening in die blok gesubstitueer sal word.
+
+Die eerste boks is vir die materiaalkode.
+
+Die tweede boks is om die mynboustapnommer te spesifiseer waarin die berekening gedoen moet word. Indien hierdie boks leeg gelaat word, sal die LERD-berekening vir alle stappe gedoen word.
+
+#### Analysis > Options > LERD/LSS.
+
+DDPlane Thickness - spesifiseer die dikte van die materiaal wat in die DD-element ingevoeg is (d.w.s. breukklei, laagdikte, mynbouwydte of pilaarhoogte).
+
+- Normaalverplasing (sluiting) van die kenmerk wanneer dit opgevul is, sal tot hierdie dikte beperk word. Die normaalverplasing (sluiting) en skuifverplasing (rit) word ook deur die dikte gedeel om die rek te bepaal wat in die opvulmateriaal voorkom
+
+Mohr-Coulomb in DD planes
+
+Fault-Gouge in DD planes Backfill-Hyperbolic in DD planes
+
+- Hierdie parameter moet gespesifiseer word in dieselfde eenhede as wat gebruik word om die koördinaatposisies te spesifiseer (bv. meter of voet).
+
+Mining Step n - spesifiseer die materiaalkode wat in mynboustap n vir hierdie blok gebruik sal word.
+
+- In die bostaande voorbeeld bestaan die blok nie by stap 1 nie, word materiaal #2 (erts) by stap 2 daarin ingevoeg, word dit by stap 3 uitgegrawe (materiaalkode 0 beteken om uit te grawe), en word materiaal #5 (terugvulling) uiteindelik by stap 4 ingevoeg.
+
+- Wanneer 'n positiewe materiaalnommer gebruik word, word die materiaal teen die gespesifiseerde aanvanklike spanningstoestand in die blok geplaas en word dit dan toegelaat om te vervorm volgens die elastiese/plastiese eienskappe wat vir daardie materiaalnommer gestel is.
+
+- Wanneer 'n negatiewe materiaalnommer gebruik word, word die materiaal teen die gespesifiseerde aanvanklike spanningstoestand in die blok geplaas, maar word die spanningstoestand by hierdie waardes gehou ongeag die vervormings, wat 'n spanningsrandvoorwaarde verskaf.
+
+Extrude DD into FF blocks - maak dit moontlik om 'n DD-vlak tot 'n FF-blok te ekstrudeer. Daar sal gevra word vir die ekstrusievektor
+
+More Steps - maak spesifikasie van bykomende mynboustappe moontlik.
+
+Clear All Steps - vee alle mynboustappe uit (1-100).
+
+Copy From… - maak dit moontlik om 'n ander blok te kies waarvandaan die entiteiteienskappe gekopieer word.
+
+OK - voltooi die wysiging van blokke en wysig enige eienskappe wat verander is.
+
+Cancel - staak die wysiging van blokke.
+
+Nadat enige wysigingsbewerking voltooi is, is daar een kans om die wysigings ongedaan te maak deur die volgende te kies
+
+#### Undo
+
+Dieselfde keusestel kan ook herstel word en dieselfde stel entiteite kan weer gewysig word deur die volgende te kies
+
+#### Redo
+
+DD-blokke kan tot 3D FF-blokke geëkstrudeer word deur bloot die elementtipe van Displacement Discontinuity na Fictitious Force te verander.
+
+![Figure from page 409](/images/page-409-img-18.png)
+
+In hierdie geval definieer hoeke 1 tot 4 die basis van die blok. Die bokant en sye word outomaties tydens die ekstrusieproses gegenereer. FF-blokke kan tot DD-vlakke saamgevou word deur die elementtipe van Fictitious Force na Displacement Discontinuity te verander. In hierdie geval sal die basis van die blok (die sy wat deur hoeke 1, 2, 3 en 4 gedefinieer word) die DD-vlak word en sal die res van die blokkante weggegooi word.
+
+Let daarop dat dit moontlik is om blokke met nul volume te skep, byvoorbeeld deur 'n verskuivingsvektor met nul lengte te spesifiseer. Dit stel gebruikers in staat om individuele FF-oppervlakke te konstrueer indien verlang. Hoewel dit toelaatbaar is, word dit nie aanbeveel nie, aangesien dit tot ongeslote volumes kan lei.
+
+Aantekeninge
+
+Verskillende kleurnommers moet gebruik word om logiese groeperings van blokke voor te stel (bv. vir verskillende vlakke, afdelings of logiese mynboueenhede soos ontwikkeling, afbouing, ens.). Hierdie kleure is deur die gebruiker definieerbaar
+
+#### Tools > Custom Colours
+
+Enige blokke met dieselfde kleurnommer word outomaties deur Map3D in enkele komplekse vorms gekombineer.
+
+Aangesien dit maklik is om die vertoning van spesifieke blokkleurnommers aan en af te skakel
+
+#### View > Hide Block Colours
+
+bied dit 'n doeltreffende metode om met komplekse modeldata te werk.
+
+Die dubbelkliktyd kan aangepas word met
+
+#### Tools > Double Click Time
+
+Vir bespreking van modelboukundige aspekte, verwys na:
+
+#### Model Building and Editing
+
+Vir handleidings oor modelbou, verwys na:
+
+Modelbou-handleidings
+
+## 5.5.4.2 Erase Entities
+
+Vee gekose entiteite uit.
+
+Hierdie roetine kan begin word deur die knoppie te kies of eenvoudig deur met die regtermuisknoppie op enige entiteit te klik. Wanneer hierdie roetine begin word, sal eers gevra word om 'n lys te bou van die entiteite wat gewysig moet word
+
+![Figure from page 410](/images/page-410-img-17.png)
+
+- Indien Tools > Shift-key Selection gemerk is, moet die Shift-sleutel ingedruk gehou word om veelvuldige keuses te maak.
+
+- By verstek word gekose entiteite by die lys gevoeg, maar indien die Ctrl-sleutel ingedruk gehou word, word gekose entiteite uit die lys verwyder.
+
+- Terwyl die Shift-sleutel of Ctrl-sleutel ingedruk gehou word, kan 'n kruisvenster oopgesleep word.
+
+- Die gebruik van hierdie nutsbalk word in Build A List of Entities for Editing beskryf
+
+- Deur die spasiebalk te druk, word die laaste wysigingsfunksie wat gebruik is, outomaties geaktiveer.
+
+- Deur die Alt-sleutel ingedruk te hou terwyl met die regtermuisknoppie geklik word, word die laaste wysigingsfunksie wat gebruik is, outomaties herhaal.
+
+Nadat die verlangde entiteite gekies is, kan enige van die wysigingsknoppies gekies word:
+
+CAD > Edit > Entity Properties Wysig bloktipe, kleur, mynboureeks, CAD > Edit > Erase Entities Vee gekose entiteite uit, CAD > Edit > Move Entities Skuif gekose entiteite, CAD > Edit > Copy Entities Kopieer gekose entiteite,
+
+CAD > Edit > Scale Entities Skaleer gekose entiteite,
+
+CAD > Edit > Rotate Azimuth Roteer die asimut van gekose entiteite, CAD > Edit > Rotate Dip Roteer die helling van gekose entiteite, CAD > Edit > Dump to File Stort gekose entiteite na 'n lêer,
+
+CAD > Edit > Group Groepeer gekose entiteite in 'n enkele blok,
+
+- dubbelklik op enige hoekpunt om die gemerkte funksie uit te voer,
+
+- regsklik vir 'n lys van opsies.
+
+Nadat enige wysigingsbewerking voltooi is, is daar een kans om die wysigings ongedaan te maak deur die volgende te kies
+
+#### Undo
+
+Dieselfde keusestel kan ook herstel word en dieselfde stel entiteite kan weer gewysig word deur die volgende te kies
+
+#### Redo
+
+Die dubbelkliktyd kan aangepas word met
+
+Tools > Double Click Time
+
+## 5.5.4.3 Move Entities
+
+Skuif gekose entiteite.
+
+Hierdie roetine kan begin word deur die knoppie te kies of eenvoudig deur met die regtermuisknoppie op enige entiteit te klik. Wanneer hierdie roetine begin word, sal eers gevra word om 'n lys te bou van die entiteite wat gewysig moet word
+
+![Figure from page 411](/images/page-411-img-22.png)
+
+- Indien Tools > Shift-key Selection gemerk is, moet die Shift-sleutel ingedruk gehou word om veelvuldige keuses te maak.
+
+- By verstek word gekose entiteite by die lys gevoeg, maar indien die Ctrl-sleutel ingedruk gehou word, word gekose entiteite uit die lys verwyder.
+
+- Terwyl die Shift-sleutel of Ctrl-sleutel ingedruk gehou word, kan 'n kruisvenster oopgesleep word.
+
+- Die gebruik van hierdie nutsbalk word in Build A List of Entities for Editing beskryf
+
+- Deur die spasiebalk te druk, word die laaste wysigingsfunksie wat gebruik is, outomaties geaktiveer.
+
+- Deur die Alt-sleutel ingedruk te hou terwyl met die regtermuisknoppie geklik word, word die laaste wysigingsfunksie wat gebruik is, outomaties herhaal.
+
+Nadat die verlangde entiteite gekies is, kan enige van die wysigingsknoppies gekies word:
+
+CAD > Edit > Entity Properties Wysig bloktipe, kleur, mynboureeks, CAD > Edit > Erase Entities Vee gekose entiteite uit, CAD > Edit > Move Entities Skuif gekose entiteite, CAD > Edit > Copy Entities Kopieer gekose entiteite,
+
+CAD > Edit > Scale Entities Skaleer gekose entiteite, CAD > Edit > Rotate Azimuth Roteer die asimut van gekose entiteite, CAD > Edit > Rotate Dip Roteer die helling van gekose entiteite, CAD > Edit > Dump to File Stort gekose entiteite na 'n lêer, CAD > Edit > Group Groepeer gekose entiteite in 'n enkele blok,
+
+- dubbelklik op enige hoekpunt om die gemerkte funksie uit te voer,
+
+- regsklik vir 'n lys van opsies.
+
+![Figure from page 412](/images/page-412-img-9.png)
+
+X, Y and Z – offset spesifiseer die komponente van die verskuivingsvektor. Alle gekose entiteite sal met hierdie hoeveelheid geskuif word.
+
+Pick - aktiveer die kruishare van die wyser sodat die verskuivingsvektor interaktief uit die model gekies kan word. Dit vereis dat twee punte gekies word om hierdie vektor te definieer.
+
+Length, Plunge and Direction - spesifiseer die komponente van die verskuivingsvektor. Alle gekose entiteite sal met hierdie hoeveelheid geskuif word.
+
+Norm - aktiveer die wyser sodat 'n oppervlak interaktief gekies kan word waarteen die verskuivingsvektor loodreg gemaak word.
+
+Om te help met die visuele keuse van punte uit die model, is alle vangfunksies beskikbaar.
+
+#### CAD > Snap
+
+Sodra dit gekies is, word die komponente van die verskuivingsvektor in die dialoogkassie vertoon.
+
+Edit - voltooi die wysiging en roep die wysiging van die entiteiteienskappe vir die gekose blokke op.
+
+OK - voltooi die wysiging van die verskuivingsvektor en skuif die gekose blokke.
+
+Cancel - staak die skuif van entiteite.
+
+Nadat enige wysigingsbewerking voltooi is, is daar een kans om die wysigings ongedaan te maak deur die volgende te kies
+
+#### Undo
+
+Dieselfde keusestel kan ook herstel word en dieselfde stel entiteite kan weer gewysig word deur die volgende te kies
+
+#### Redo
+
+Die dubbelkliktyd kan aangepas word met
+
+Tools > Double Click Time
+
+## 5.5.4.4 Copy Entities
+
+Kopieer gekose entiteite.
+
+Hierdie roetine kan begin word deur die knoppie te kies of eenvoudig deur met die regtermuisknoppie op enige entiteit te klik. Wanneer hierdie roetine begin word, sal eers gevra word om 'n lys te bou van die entiteite wat gewysig moet word
+
+![Figure from page 87](/images/page-87-img-12.png)
+
+- Indien Tools > Shift-key Selection gemerk is, moet die Shift-sleutel ingedruk gehou word om veelvuldige keuses te maak.
+
+- By verstek word gekose entiteite by die lys gevoeg, maar indien die Ctrl-sleutel ingedruk gehou word, word gekose entiteite uit die lys verwyder.
+
+- Terwyl die Shift-sleutel of Ctrl-sleutel ingedruk gehou word, kan 'n kruisvenster oopgesleep word.
+
+- Die gebruik van hierdie nutsbalk word in Build A List of Entities for Editing beskryf
+
+- Deur die spasiebalk te druk, word die laaste wysigingsfunksie wat gebruik is, outomaties geaktiveer.
+
+- Deur die Alt-sleutel ingedruk te hou terwyl met die regtermuisknoppie geklik word, word die laaste wysigingsfunksie wat gebruik is, outomaties herhaal.
+
+Nadat die verlangde entiteite gekies is, kan enige van die wysigingsknoppies gekies word:
+
+CAD > Edit > Entity Properties Wysig bloktipe, kleur, mynboureeks, CAD > Edit > Erase Entities Vee gekose entiteite uit, CAD > Edit > Move Entities Skuif gekose entiteite, CAD > Edit > Copy Entities Kopieer gekose entiteite, CAD > Edit > Scale Entities Skaleer gekose entiteite, CAD > Edit > Rotate Azimuth Roteer die asimut van gekose entiteite, CAD > Edit > Rotate Dip Roteer die helling van gekose entiteite, CAD > Edit > Dump to File Stort gekose entiteite na 'n lêer, CAD > Edit > Group Groepeer gekose entiteite in 'n enkele blok,
+
+- dubbelklik op enige hoekpunt om die gemerkte funksie uit te voer,
+
+- regsklik vir 'n lys van opsies.
+
+![Figure from page 414](/images/page-414-img-1.png)
+
+X, Y and Z – offset spesifiseer die komponente van die verskuivingsvektor. Alle gekose entiteite sal gekopieer word na die ligging wat deur hierdie verskuiwing gespesifiseer word.
+
+Pick - aktiveer die kruishare van die wyser sodat die verskuivingsvektor interaktief uit die model gekies kan word. Dit vereis dat twee punte gekies word om hierdie vektor te definieer.
+
+Length, Plunge and Direction - spesifiseer die komponente van die verskuivingsvektor. Alle gekose entiteite sal gekopieer word na die ligging wat deur hierdie verskuiwing gespesifiseer word.
+
+Norm - aktiveer die wyser sodat 'n oppervlak interaktief gekies kan word waarteen die verskuivingsvektor loodreg gemaak word.
+
+Om te help met die visuele keuse van punte uit die model, is alle vangfunksies beskikbaar.
+
+#### CAD > Snap
+
+Sodra dit gekies is, word die komponente van die verskuivingsvektor in die dialoogkassie vertoon.
+
+Edit - voltooi die wysiging en roep die wysiging van die entiteiteienskappe vir die gekose blokke op.
+
+OK - voltooi die wysiging van die verskuivingsvektor en skuif die gekose blokke.
+
+Cancel - staak die skuif van entiteite.
+
+Nadat enige wysigingsbewerking voltooi is, is daar een kans om die wysigings ongedaan te maak deur die volgende te kies
+
+#### Undo
+
+Dieselfde keusestel kan ook herstel word en dieselfde stel entiteite kan weer gewysig word deur die volgende te kies
+
+#### Redo
+
+Die dubbelkliktyd kan aangepas word met
+
+Tools > Double Click Time
+
+## 5.5.4.5 Scale Entities
+
+Skaleer die gekose entiteite.
+
+Hierdie roetine kan begin word deur die knoppie te kies of eenvoudig deur met die regtermuisknoppie op enige entiteit te klik. Wanneer hierdie roetine begin word, sal eers gevra word om 'n lys te bou van die entiteite wat gewysig moet word
+
+![Figure from page 415](/images/page-415-img-2.png)
+
+- Indien Tools > Shift-key Selection gemerk is, moet die Shift-sleutel ingedruk gehou word om veelvuldige keuses te maak.
+
+- By verstek word gekose entiteite by die lys gevoeg, maar indien die Ctrl-sleutel ingedruk gehou word, word gekose entiteite uit die lys verwyder.
+
+- Terwyl die Shift-sleutel of Ctrl-sleutel ingedruk gehou word, kan 'n kruisvenster oopgesleep word.
+
+- Die gebruik van hierdie nutsbalk word in Build A List of Entities for Editing beskryf
+
+- Deur die spasiebalk te druk, word die laaste wysigingsfunksie wat gebruik is, outomaties geaktiveer.
+
+- Deur die Alt-sleutel ingedruk te hou terwyl met die regtermuisknoppie geklik word, word die laaste wysigingsfunksie wat gebruik is, outomaties herhaal.
+
+Nadat die verlangde entiteite gekies is, kan enige van die wysigingsknoppies gekies word:
+
+CAD > Edit > Entity Properties Wysig bloktipe, kleur, mynboureeks, CAD > Edit > Erase Entities Vee gekose entiteite uit, CAD > Edit > Move Entities Skuif gekose entiteite, CAD > Edit > Copy Entities Kopieer gekose entiteite, CAD > Edit > Scale Entities Skaleer gekose entiteite,
+
+CAD > Edit > Rotate Azimuth Roteer die asimut van gekose entiteite, CAD > Edit > Rotate Dip Roteer die helling van gekose entiteite, CAD > Edit > Dump to File Stort gekose entiteite na 'n lêer, CAD > Edit > Group Groepeer gekose entiteite in 'n enkele blok,
+
+- dubbelklik op enige hoekpunt om die gemerkte funksie uit te voer,
+
+- regsklik vir 'n lys van opsies.
+
+![Figure from page 415](/images/page-415-img-23.png)
+
+X, Y and Z – coordinates spesifiseer die koördinate van die middelpunt vir skalering. Tydens skalering sal hierdie punt stilstaan. Alle ander punte sal verskuif word om die verlangde skalering te bereik.
+
+Pick - aktiveer die kruishare van die wyser sodat die middelpunt of rotasie interaktief uit die model gekies kan word.
+
+Om te help met die visuele keuse van punte uit die model, is alle vangfunksies beskikbaar.
+
+CAD > Snap
+
+Sodra dit gekies is, word die komponente van die middelpunt vir skalering in die dialoogkassie vertoon.
+
+Centroid - bereken die middelpunt van alle gekose entiteite.
+
+OK - voltooi die wysiging van die koördinate en vra om die skaalfaktore.
+
+![Figure from page 416](/images/page-416-img-4.png)
+
+X, Y and Z - scale spesifiseer die hoeveelheid waarmee die entiteite geskaleer moet word. Hieronder is die blok 1.5 keer in die y-rigting geskaleer.
+
+![Figure from page 416](/images/page-416-img-6.png)
+
+Edit - voltooi die wysiging en roep die wysiging van die entiteiteienskappe vir die gekose blokke op.
+
+OK - voltooi die wysiging van die skaalfaktore en skaleer die gekose entiteite.
+
+Cancel - staak die skalering van entiteite.
+
+Nadat enige wysigingsbewerking voltooi is, is daar een kans om die wysigings ongedaan te maak deur die volgende te kies
+
+#### Undo
+
+Dieselfde keusestel kan ook herstel word en dieselfde stel entiteite kan weer gewysig word deur die volgende te kies
+
+Redo
+
+Die dubbelkliktyd kan aangepas word met
+
+Tools > Double Click Time
+
+## 5.5.4.6 Rotate Azimuth
+
+Roteer die asimut van gekose entiteite.
+
+Hierdie roetine kan begin word deur die knoppie te kies of eenvoudig deur met die regtermuisknoppie op enige entiteit te klik. Wanneer hierdie roetine begin word, sal eers gevra word om 'n lys te bou van die entiteite wat gewysig moet word
+
+![Figure from page 417](/images/page-417-img-2.png)
+
+- Indien Tools > Shift-key Selection gemerk is, moet die Shift-sleutel ingedruk gehou word om veelvuldige keuses te maak.
+
+- By verstek word gekose entiteite by die lys gevoeg, maar indien die Ctrl-sleutel ingedruk gehou word, word gekose entiteite uit die lys verwyder.
+
+- Terwyl die Shift-sleutel of Ctrl-sleutel ingedruk gehou word, kan 'n kruisvenster oopgesleep word.
+
+- Die gebruik van hierdie nutsbalk word in Build A List of Entities for Editing beskryf
+
+- Deur die spasiebalk te druk, word die laaste wysigingsfunksie wat gebruik is, outomaties geaktiveer.
+
+- Deur die Alt-sleutel ingedruk te hou terwyl met die regtermuisknoppie geklik word, word die laaste wysigingsfunksie wat gebruik is, outomaties herhaal.
+
+Nadat die verlangde entiteite gekies is, kan enige van die wysigingsknoppies gekies word:
+
+CAD > Edit > Entity Properties Wysig bloktipe, kleur, mynboureeks, CAD > Edit > Erase Entities Vee gekose entiteite uit, CAD > Edit > Move Entities Skuif gekose entiteite, CAD > Edit > Copy Entities Kopieer gekose entiteite, CAD > Edit > Scale Entities Skaleer gekose entiteite, CAD > Edit > Rotate Azimuth Roteer die asimut van gekose entiteite, CAD > Edit > Rotate Dip Roteer die helling van gekose entiteite, CAD > Edit > Dump to File Stort gekose entiteite na 'n lêer, CAD > Edit > Group Groepeer gekose entiteite in 'n enkele blok,
+
+- dubbelklik op enige hoekpunt om die gemerkte funksie uit te voer,
+
+- regsklik vir 'n lys van opsies.
+
+![Figure from page 417](/images/page-417-img-22.png)
+
+X, Y and Z – coordinates spesifiseer die koördinate van die rotasiemiddelpunt.
+
+Pick - aktiveer die kruishare van die wyser sodat die middelpunt of rotasie interaktief uit die model gekies kan word.
+
+Om te help met die visuele keuse van punte uit die model, is alle vangfunksies beskikbaar.
+
+#### CAD > Snap
+
+Sodra dit gekies is, word die komponente van die middelpunt vir skalering in die dialoogkassie vertoon.
+
+Centroid - bereken die middelpunt van alle gekose entiteite.
+
+OK - voltooi die wysiging van die koördinate en vra om die skaalfaktore.
+
+![Figure from page 418](/images/page-418-img-3.png)
+
+- Azimuth - spesifiseer die hoek (in grade) waardeur die gekose entiteite geroteer moet word. · Die rotasie vind in die X-Y-vlak plaas, dus bly alle vertikale lyne vertikaal.
+
+![Figure from page 418](/images/page-418-img-5.png)
+
+Edit - voltooi die wysiging en roep die wysiging van die entiteiteienskappe vir die gekose blokke op.
+
+OK - voltooi die wysiging van die asimut en roteer die gekose entiteite.
+
+Cancel - staak die rotasie van entiteite.
+
+Nadat enige wysigingsbewerking voltooi is, is daar een kans om die wysigings ongedaan te maak deur die volgende te kies
+
+Undo
+
+Dieselfde keusestel kan ook herstel word en dieselfde stel entiteite kan weer gewysig word deur die volgende te kies
+
+Redo
+
+Die dubbelkliktyd kan aangepas word met
+
+Tools > Double Click Time
+
+## 5.5.4.7 Rotate Dip
+
+Roteer die helling van gekose entiteite.
+
+Hierdie roetine kan begin word deur die knoppie te kies of eenvoudig deur met die regtermuisknoppie op enige entiteit te klik. Wanneer hierdie roetine begin word, sal eers gevra word om 'n lys te bou van die entiteite wat gewysig moet word
+
+![Figure from page 419](/images/page-419-img-2.png)
+
+- Indien Tools > Shift-key Selection gemerk is, moet die Shift-sleutel ingedruk gehou word om veelvuldige keuses te maak.
+
+- By verstek word gekose entiteite by die lys gevoeg, maar indien die Ctrl-sleutel ingedruk gehou word, word gekose entiteite uit die lys verwyder.
+
+- Terwyl die Shift-sleutel of Ctrl-sleutel ingedruk gehou word, kan 'n kruisvenster oopgesleep word.
+
+- Die gebruik van hierdie nutsbalk word in Build A List of Entities for Editing beskryf
+
+- Deur die spasiebalk te druk, word die laaste wysigingsfunksie wat gebruik is, outomaties geaktiveer.
+
+- Deur die Alt-sleutel ingedruk te hou terwyl met die regtermuisknoppie geklik word, word die laaste wysigingsfunksie wat gebruik is, outomaties herhaal.
+
+Nadat die verlangde entiteite gekies is, kan enige van die wysigingsknoppies gekies word:
+
+CAD > Edit > Entity Properties Wysig bloktipe, kleur, mynboureeks, CAD > Edit > Erase Entities Vee gekose entiteite uit, CAD > Edit > Move Entities Skuif gekose entiteite, CAD > Edit > Copy Entities Kopieer gekose entiteite, CAD > Edit > Scale Entities Skaleer gekose entiteite, CAD > Edit > Rotate Azimuth Roteer die asimut van gekose entiteite, CAD > Edit > Rotate Dip Roteer die helling van gekose entiteite,
+
+CAD > Edit > Slice Entities Sny gekose entiteite,
+
+CAD > Edit > Dump to File Stort gekose entiteite na 'n lêer, CAD > Edit > Group Groepeer gekose entiteite in 'n enkele blok,
+
+- dubbelklik op enige hoekpunt om die gemerkte funksie uit te voer,
+
+- regsklik vir 'n lys van opsies.
+
+![Figure from page 419](/images/page-419-img-25.png)
+
+X, Y and Z – coordinates spesifiseer die koördinate van die rotasiemiddelpunt.
+
+Pick - aktiveer die kruishare van die wyser sodat die middelpunt of rotasie interaktief uit die model gekies kan word.
+
+Om te help met die visuele keuse van punte uit die model, is alle vangfunksies beskikbaar.
+
+#### CAD > Snap
+
+Sodra dit gekies is, word die komponente van die middelpunt vir skalering in die dialoogkassie vertoon.
+
+Centroid - bereken die middelpunt van alle gekose entiteite.
+
+OK - voltooi die wysiging van die koördinate en vra om die skaalfaktore.
+
+![Figure from page 420](/images/page-420-img-4.png)
+
+Dip - spesifiseer die hoek (in grade) waardeur die gekose entiteite geroteer moet word.
+
+Dip Direction - spesifiseer die asimut (in grade) waarin die helling moet plaasvind. Die hellingsrigting is 90° vanaf die strekrigting van die hellingsvlak.
+
+![Figure from page 420](/images/page-420-img-7.png)
+
+Edit - voltooi die wysiging en roep die wysiging van die entiteiteienskappe vir die gekose blokke op.
+
+OK - voltooi die wysiging van die helling en hellingsrigting en roteer die gekose entiteite.
+
+Cancel - staak die rotasie van entiteite.
+
+Nadat enige wysigingsbewerking voltooi is, is daar een kans om die wysigings ongedaan te maak deur die volgende te kies
+
+#### Undo
+
+Dieselfde keusestel kan ook herstel word en dieselfde stel entiteite kan weer gewysig word deur die volgende te kies
+
+#### Redo
+
+Die dubbelkliktyd kan aangepas word met
+
+#### Tools > Double Click Time
+
+## 5.5.4.8 Slice Entities
+
+Sny entiteite.
+
+Alle entiteite kan gesny word, insluitend FF-blokke, DD-vlakke, roostervlakke, roosterlyne en konstruksielyne.
+
+Videodemonstrasie van Model_Simplification_Using_Slicing
+
+Hierdie roetine kan begin word deur die knoppie te kies of eenvoudig deur met die regtermuisknoppie op enige entiteit te klik. Wanneer hierdie roetine begin word, sal eers gevra word om 'n lys te bou van die entiteite wat gewysig moet word
+
+![Figure from page 419](/images/page-419-img-2.png)
+
+- Indien Tools > Shift-key Selection gemerk is, moet die Shift-sleutel ingedruk gehou word om veelvuldige keuses te maak.
+
+- By verstek word gekose entiteite by die lys gevoeg, maar indien die Ctrl-sleutel ingedruk gehou word, word gekose entiteite uit die lys verwyder.
+
+- Terwyl die Shift-sleutel of Ctrl-sleutel ingedruk gehou word, kan 'n kruisvenster oopgesleep word.
+
+- Die gebruik van hierdie nutsbalk word in Build A List of Entities for Editing beskryf
+
+- Deur die spasiebalk te druk, word die laaste wysigingsfunksie wat gebruik is, outomaties geaktiveer.
+
+- Deur die Alt-sleutel ingedruk te hou terwyl met die regtermuisknoppie geklik word, word die laaste wysigingsfunksie wat gebruik is, outomaties herhaal.
+
+![Figure from page 421](/images/page-421-img-13.png)
+
+X, Y and Z – coordinate spesifiseer 'n punt op die sny-/snyvlak.
+
+Pick - aktiveer die kruishare van die wyser sodat die punt interaktief gekies kan word.
+
+Dip of Plane, Dip Direction and Normal - spesifiseer die oriëntasie van die sny-/snyvlak.
+
+Norm - aktiveer die wyser sodat 'n oppervlak interaktief gekies kan word waarmee die snyvlak parallel gemaak word. Die helling en hellingsrigting van die vlak sal loodreg op die gekose oppervlak gestel word.
+
+Apply Slice Colour - wanneer gemerk, spesifiseer dit die kleurnommer wat toegeken word aan die CLines wat tydens sny geskep word; andersins sal die kleur van die voorwerp wat gesny word, gebruik word.
+
+Multiple Slices - spesifiseer dat veelvuldige snitte teen die gespesifiseerde snitspasiëring geskep moet word.
+
+Require Loops - snitte kan óf enkele lyne wees óf opsioneel in geslote lusse gevorm word.
+
+Slice Spacing - spesifiseer die opsionele multisnit-spasiëring.
+
+Show Slices (hide other CLines) - sal outomaties alle bestaande CLines versteek en die nuutgeskepte Cline-snitte vertoon.
+
+Slice Spacing (hide all Geometry) - sal outomaties alle bestaande Geometry versteek en die nuutgeskepte Cline-snitte vertoon.
+
+Slice Spacing (translucent Geometry) - sal outomaties alle bestaande Geometry deurskynend stel en die nuutgeskepte Cline-snitte vertoon.
+
+- Daar is veelvuldige "View > Hide"-opsies beskikbaar om die vertoning van die verskillende entiteite te beheer, insluitend:
+
+![Figure from page 422](/images/page-422-img-13.png)
+
+Om te help met die visuele keuse van punte uit die model, is alle vangfunksies beskikbaar.
+
+#### CAD > Snap
+
+Sodra dit gekies is, word die komponente van die verskuivingsvektor in die dialoogkassie vertoon.
+
+Slice - voer die sny-/snybewerking vir die gekose blokke uit.
+
+Cancel - staak die sny van entiteite.
+
+Nadat enige wysigingsbewerking voltooi is, is daar een kans om die wysigings ongedaan te maak deur die volgende te kies
+
+Undo
+
+Dieselfde keusestel kan ook herstel word en dieselfde stel entiteite kan weer gewysig word deur die volgende te kies
+
+Redo
+
+Die dubbelkliktyd kan aangepas word met
+
+Tools > Double Click Time
+
+## 5.5.4.9 Dump to File
+
+Stort gekose entiteite na 'n lêer.
+
+Hierdie roetine kan begin word deur die knoppie te kies of eenvoudig deur met die regtermuisknoppie op enige entiteit te klik. Wanneer hierdie roetine begin word, sal eers gevra word om 'n lys te bou van die entiteite wat gestort moet word
+
+![Figure from page 423](/images/page-423-img-14.png)
+
+- Indien Tools > Shift-key Selection gemerk is, moet die Shift-sleutel ingedruk gehou word om veelvuldige keuses te maak.
+
+- By verstek word gekose entiteite by die lys gevoeg, maar indien die Ctrl-sleutel ingedruk gehou word, word gekose entiteite uit die lys verwyder.
+
+- Terwyl die Shift-sleutel of Ctrl-sleutel ingedruk gehou word, kan 'n kruisvenster oopgesleep word.
+
+- Die gebruik van hierdie nutsbalk word in Build A List of Entities for Editing beskryf
+
+- Deur die spasiebalk te druk, word die laaste wysigingsfunksie wat gebruik is, outomaties geaktiveer.
+
+- Deur die Alt-sleutel ingedruk te hou terwyl met die regtermuisknoppie geklik word, word die laaste wysigingsfunksie wat gebruik is, outomaties herhaal.
+
+Nadat die verlangde entiteite gekies is, kan enige van die wysigingsknoppies gekies word:
+
+CAD > Edit > Entity Properties Wysig bloktipe, kleur, mynboureeks, CAD > Edit > Erase Entities Vee gekose entiteite uit, CAD > Edit > Move Entities Skuif gekose entiteite, CAD > Edit > Copy Entities Kopieer gekose entiteite, CAD > Edit > Scale Entities Skaleer gekose entiteite, CAD > Edit > Rotate Azimuth Roteer die asimut van gekose entiteite, CAD > Edit > Rotate Dip Roteer die helling van gekose entiteite, CAD > Edit > Dump to File Stort gekose entiteite na 'n lêer,
+
+CAD > Edit > Group Groepeer gekose entiteite in 'n enkele blok,
+
+- dubbelklik op enige hoekpunt om die gemerkte funksie uit te voer,
+
+- regsklik vir 'n lys van opsies.
+
+Die dubbelkliktyd kan aangepas word met
+
+Tools > Double Click Time
+
+## 5.5.4.10 Group Entities
+
+Groepeer die gekose entiteite in 'n enkele blok. Dit is 'n gevorderde opsie wat slegs deur ervare gebruikers gebruik moet word.
+
+Soms moet individuele oppervlakke uitgevee of gebou word en dan saamgegroepeer word om 'n enkele blok te vorm. Hierdie funksie groepeer entiteite saam om 'n naatlose geslote blok uit individuele oppervlakke te vorm. Let daarop dat die gebruiker met hierdie bewerking moet verseker dat die gegroepeerde oppervlakke 'n naatlose, geslote oppervlakomhulsel sonder interne oppervlakke vorm. Die teenwoordigheid van interne oppervlakke kan foute veroorsaak.
+
+Die groepeerfunksie is geïmplementeer sodat gevorderde gebruikers 'n paar oppervlakelemente kan uitvee en weer kan opbou. Dit is ook nuttig om oppervlakke saam te voeg wat uit CAD-pakkette ingebring word. Let daarop dat die gebruiker moet verseker dat daar geen interne oppervlakke is nie en dat die oppervlakke wat saamgegroepeer word, wel 'n naatlose, geslote oppervlakomhulsel vorm.
+
+Hierdie roetine kan begin word deur die knoppie te kies of eenvoudig deur met die regtermuisknoppie op enige entiteit te klik. Wanneer hierdie roetine begin word, sal eers gevra word om 'n lys te bou van die entiteite wat gegroepeer moet word
+
+![Figure from page 424](/images/page-424-img-11.png)
+
+- Indien Tools > Shift-key Selection gemerk is, moet die Shift-sleutel ingedruk gehou word om veelvuldige keuses te maak.
+
+- By verstek word gekose entiteite by die lys gevoeg, maar indien die Ctrl-sleutel ingedruk gehou word, word gekose entiteite uit die lys verwyder.
+
+- Terwyl die Shift-sleutel of Ctrl-sleutel ingedruk gehou word, kan 'n kruisvenster oopgesleep word.
+
+- Die gebruik van hierdie nutsbalk word in Build A List of Entities for Editing beskryf
+
+- Deur die spasiebalk te druk, word die laaste wysigingsfunksie wat gebruik is, outomaties geaktiveer.
+
+- Deur die Alt-sleutel ingedruk te hou terwyl met die regtermuisknoppie geklik word, word die laaste wysigingsfunksie wat gebruik is, outomaties herhaal.
+
+Nadat die verlangde entiteite gekies is, kan enige van die wysigingsknoppies gekies word:
+
+CAD > Edit > Entity Properties Wysig bloktipe, kleur, mynboureeks, CAD > Edit > Erase Entities Vee gekose entiteite uit, CAD > Edit > Move Entities Skuif gekose entiteite, CAD > Edit > Copy Entities Kopieer gekose entiteite, CAD > Edit > Scale Entities Skaleer gekose entiteite, CAD > Edit > Rotate Azimuth Roteer die asimut van gekose entiteite, CAD > Edit > Rotate Dip Roteer die helling van gekose entiteite,
+
+CAD > Edit > Dump to File Stort gekose entiteite na 'n lêer,
+
+CAD > Edit > Group Groepeer gekose entiteite in 'n enkele blok,
+
+- dubbelklik op enige hoekpunt om die gemerkte funksie uit te voer,
+
+- regsklik vir 'n lys van opsies.
+
+Indien enige van die velde in die dialoogkassie "Variable" toon, is dit omdat sommige van die gekose oppervlakke verskillende eienskappe vir daardie veld het. Om die gekose entiteite in 'n enkele blok te groepeer, moet alle oppervlakke dieselfde instellings vir alle velde hê. Gebruik CAD > Edit > Entity Properties om dit te doen.
+
+![Figure from page 147](/images/page-147-img-5.png)
+
+Nadat enige wysigingsbewerking voltooi is, is daar een kans om die wysigings ongedaan te maak deur die volgende te kies
+
+#### Undo
+
+Dieselfde keusestel kan ook herstel word en dieselfde stel entiteite kan weer gewysig word deur die volgende te kies
+
+#### Redo
+
+Die dubbelkliktyd kan aangepas word met
+
+#### Tools > Double Click Time
+
+## 5.5.4.11 Stretch Verticies
+
+Voeg 'n verskuiwing by gekose hoekpunte.
+
+Hierdie roetine kan begin word deur die knoppie te kies of eenvoudig deur met die regtermuisknoppie op enige hoekpunt te klik. Wanneer hierdie roetine begin word, sal eers gevra word om 'n lys te bou van die hoekpunte wat gerek moet word
+
+![Figure from page 426](/images/page-426-img-5.png)
+
+- Indien Tools > Shift-key Selection gemerk is, moet die Shift-sleutel ingedruk gehou word om veelvuldige keuses te maak.
+
+- By verstek word gekose entiteite by die lys gevoeg, maar indien die Ctrl-sleutel ingedruk gehou word, word gekose entiteite uit die lys verwyder.
+
+- Terwyl die Shift-sleutel of Ctrl-sleutel ingedruk gehou word, kan 'n kruisvenster oopgesleep word.
+
+- Die gebruik van hierdie nutsbalk word in Build A List of Vertices for Editing beskryf
+
+- Deur die spasiebalk te druk, word die laaste wysigingsfunksie wat gebruik is, outomaties geaktiveer.
+
+- Deur die Alt-sleutel ingedruk te hou terwyl met die regtermuisknoppie geklik word, word die laaste wysigingsfunksie wat gebruik is, outomaties herhaal.
+
+Nadat die verlangde entiteite gekies is, kan enige van die wysigingsknoppies gekies word:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- dubbelklik op enige hoekpunt om die gemerkte funksie uit te voer,
+
+- regsklik vir 'n lys van opsies.
+
+![Figure from page 427](/images/page-427-img-2.png)
+
+X, Y and Z – offset spesifiseer die komponente van die rekvektor.
+
+- Alle gekose hoekpunte sal geskuif word na die ligging wat deur hierdie verskuiwing gespesifiseer word.
+
+- Dit vereis dat twee punte gekies word om hierdie vektor te definieer.
+
+- Sodra dit gekies is, word die komponente van die verskuivingsvektor in die dialoogkassie vertoon.
+
+Pick aktiveer die kruishare van die wyser sodat die verskuivingsvektor interaktief uit die model gekies kan word. Dit vereis dat twee punte gekies word om hierdie vektor te definieer.
+
+Length, Plunge and Direction - spesifiseer die komponente van die verskuivingsvektor. Alle gekose hoekpunte sal met hierdie hoeveelheid geskuif word.
+
+Norm - aktiveer die wyser sodat 'n oppervlak interaktief gekies kan word waarteen die verskuivingsvektor loodreg gemaak word.
+
+Om te help met die visuele keuse van punte uit die model, is alle vangfunksies beskikbaar.
+
+#### CAD > Snap
+
+Sodra dit gekies is, word die komponente van die verskuivingsvektor in die dialoogkassie vertoon.
+
+OK - voltooi die wysiging van die verskuivingsvektor en rek die gekose hoekpunte.
+
+Cancel - staak die rek van hoekpunte.
+
+Nadat enige wysigingsbewerking voltooi is, is daar een kans om die wysigings ongedaan te maak deur die volgende te kies
+
+#### Undo
+
+Dieselfde keusestel kan ook herstel word en dieselfde stel entiteite kan weer gewysig word deur die volgende te kies
+
+#### Redo
+
+Die dubbelkliktyd kan aangepas word met
+
+#### Tools > Double Click Time
+
+## 5.5.4.12 Move Verticies to point
+
+Skuif gekose hoekpunte na 'n punt.
+
+Hierdie roetine kan begin word deur die knoppie te kies of eenvoudig deur met die regtermuisknoppie op enige hoekpunt te klik. Wanneer hierdie roetine begin word, sal eers gevra word om 'n lys te bou van die hoekpunte wat geskuif moet word.
+
+![Figure from page 428](/images/page-428-img-5.png)
+
+- Indien Tools > Shift-key Selection gemerk is, moet die Shift-sleutel ingedruk gehou word om veelvuldige keuses te maak.
+
+- By verstek word gekose entiteite by die lys gevoeg, maar indien die Ctrl-sleutel ingedruk gehou word, word gekose entiteite uit die lys verwyder.
+
+- Terwyl die Shift-sleutel of Ctrl-sleutel ingedruk gehou word, kan 'n kruisvenster oopgesleep word.
+
+- Die gebruik van hierdie nutsbalk word in Build A List of Vertices for Editing beskryf
+
+- Deur die spasiebalk te druk, word die laaste wysigingsfunksie wat gebruik is, outomaties geaktiveer.
+
+- Deur die Alt-sleutel ingedruk te hou terwyl met die regtermuisknoppie geklik word, word die laaste wysigingsfunksie wat gebruik is, outomaties herhaal.
+
+Nadat die verlangde entiteite gekies is, kan enige van die wysigingsknoppies gekies word:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- dubbelklik op enige hoekpunt om die gemerkte funksie uit te voer,
+
+- regsklik vir 'n lys van opsies.
+
+![Figure from page 428](/images/page-428-img-25.png)
+
+X, Y and Z – coordinate spesifiseer die koördinate van die punt. Alle gekose hoekpunte sal na hierdie punt geskuif word.
+
+Pick - aktiveer die kruishare van die wyser sodat die punt interaktief uit die model gekies kan word.
+
+Om te help met die visuele keuse van punte uit die model, is alle vangfunksies beskikbaar.
+
+#### CAD > Snap
+
+Sodra dit gekies is, word die komponente van die verskuivingsvektor in die dialoogkassie vertoon.
+
+OK - voltooi die wysiging van die verskuivingsvektor en rek die gekose hoekpunte.
+
+Cancel - staak die rek van hoekpunte.
+
+Nadat enige wysigingsbewerking voltooi is, is daar een kans om die wysigings ongedaan te maak deur die volgende te kies
+
+#### Undo
+
+Dieselfde keusestel kan ook herstel word en dieselfde stel entiteite kan weer gewysig word deur die volgende te kies
+
+Redo
+
+Die dubbelkliktyd kan aangepas word met
+
+#### Tools > Double Click Time
+
+## 5.5.4.13 Move Verticies to X
+
+Skuif die X-koördinaat van gekose hoekpunte.
+
+Hierdie roetine kan begin word deur die knoppie te kies of eenvoudig deur met die regtermuisknoppie op enige hoekpunt te klik. Wanneer hierdie roetine begin word, sal eers gevra word om 'n lys te bou van die hoekpunte wat geskuif moet word.
+
+![Figure from page 429](/images/page-429-img-20.png)
+
+- Indien Tools > Shift-key Selection gemerk is, moet die Shift-sleutel ingedruk gehou word om veelvuldige keuses te maak.
+
+- By verstek word gekose entiteite by die lys gevoeg, maar indien die Ctrl-sleutel ingedruk gehou word, word gekose entiteite uit die lys verwyder.
+
+- Terwyl die Shift-sleutel of Ctrl-sleutel ingedruk gehou word, kan 'n kruisvenster oopgesleep word.
+
+- Die gebruik van hierdie nutsbalk word in Build A List of Vertices for Editing beskryf
+
+- Deur die spasiebalk te druk, word die laaste wysigingsfunksie wat gebruik is, outomaties geaktiveer.
+
+- Deur die Alt-sleutel ingedruk te hou terwyl met die regtermuisknoppie geklik word, word die laaste wysigingsfunksie wat gebruik is, outomaties herhaal.
+
+Nadat die verlangde entiteite gekies is, kan enige van die wysigingsknoppies gekies word:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z
+
+CAD > Edit > Move Vertices to Plane
+
+CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines
+
+CAD > Edit > Remove Construction Vertex
+
+- dubbelklik op enige hoekpunt om die gemerkte funksie uit te voer,
+
+- regsklik vir 'n lys van opsies.
+
+![Figure from page 430](/images/page-430-img-11.png)
+
+X – coordinate spesifiseer die X-koördinaat van die punt. Die X-koördinaat van alle gekose hoekpunte (d.w.s. hoekpunte in die lys) sal na hierdie waarde geskuif word.
+
+Search width alle koördinate binne die soekwydteafstand van die gespesifiseerde x-koördinaatwaarde sal geskuif word, selfs al is hulle nie in die lys nie.
+
+Pick aktiveer die kruishare van die wyser sodat die punt interaktief uit die model gekies kan word. Om te help met die visuele keuse van punte uit die model, is alle vangfunksies beskikbaar
+
+Om te help met die visuele keuse van punte uit die model, is alle vangfunksies beskikbaar.
+
+#### CAD > Snap
+
+Sodra dit gekies is, word die komponente van die verskuivingsvektor in die dialoogkassie vertoon.
+
+OK - voltooi die wysiging van die verskuivingsvektor en rek die gekose hoekpunte.
+
+Cancel - staak die rek van hoekpunte.
+
+Nadat enige wysigingsbewerking voltooi is, is daar een kans om die wysigings ongedaan te maak deur die volgende te kies
+
+#### Undo
+
+Dieselfde keusestel kan ook herstel word en dieselfde stel entiteite kan weer gewysig word deur die volgende te kies
+
+#### Redo
+
+Die dubbelkliktyd kan aangepas word met
+
+#### Tools > Double Click Time
+
+## 5.5.4.14 Move Verticies to Y
+
+Skuif die Y-koördinaat van gekose hoekpunte.
+
+Hierdie roetine kan begin word deur die knoppie te kies of eenvoudig deur met die regtermuisknoppie op enige hoekpunt te klik. Wanneer hierdie roetine begin word, sal eers gevra word om 'n lys te bou van die hoekpunte wat geskuif moet word.
+
+![Figure from page 431](/images/page-431-img-4.png)
+
+- Indien Tools > Shift-key Selection gemerk is, moet die Shift-sleutel ingedruk gehou word om veelvuldige keuses te maak.
+
+- By verstek word gekose entiteite by die lys gevoeg, maar indien die Ctrl-sleutel ingedruk gehou word, word gekose entiteite uit die lys verwyder.
+
+- Terwyl die Shift-sleutel of Ctrl-sleutel ingedruk gehou word, kan 'n kruisvenster oopgesleep word.
+
+- Die gebruik van hierdie nutsbalk word in Build A List of Vertices for Editing beskryf
+
+- Deur die spasiebalk te druk, word die laaste wysigingsfunksie wat gebruik is, outomaties geaktiveer.
+
+- Deur die Alt-sleutel ingedruk te hou terwyl met die regtermuisknoppie geklik word, word die laaste wysigingsfunksie wat gebruik is, outomaties herhaal.
+
+Nadat die verlangde entiteite gekies is, kan enige van die wysigingsknoppies gekies word:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- dubbelklik op enige hoekpunt om die gemerkte funksie uit te voer,
+
+- regsklik vir 'n lys van opsies.
+
+![Figure from page 431](/images/page-431-img-24.png)
+
+Y – coordinate spesifiseer die Y-koördinaat van die punt. Die Y-koördinaat van alle gekose hoekpunte (d.w.s. hoekpunte in die lys) sal na hierdie waarde geskuif word.
+
+Search width alle koördinate binne die soekwydteafstand van die gespesifiseerde y-koördinaatwaarde sal geskuif word, selfs al is hulle nie in die lys nie.
+
+Pick aktiveer die kruishare van die wyser sodat die punt interaktief uit die model gekies kan word. Om te help met die visuele keuse van punte uit die model, is alle vangfunksies beskikbaar
+
+Om te help met die visuele keuse van punte uit die model, is alle vangfunksies beskikbaar.
+
+#### CAD > Snap
+
+Sodra dit gekies is, word die komponente van die verskuivingsvektor in die dialoogkassie vertoon.
+
+OK - voltooi die wysiging van die verskuivingsvektor en rek die gekose hoekpunte.
+
+Cancel - staak die rek van hoekpunte.
+
+Nadat enige wysigingsbewerking voltooi is, is daar een kans om die wysigings ongedaan te maak deur die volgende te kies
+
+#### Undo
+
+Dieselfde keusestel kan ook herstel word en dieselfde stel entiteite kan weer gewysig word deur die volgende te kies
+
+Redo
+
+Die dubbelkliktyd kan aangepas word met
+
+Tools > Double Click Time
+
+## 5.5.4.15 Move Verticies to Z
+
+Skuif die Z-koördinaat van gekose hoekpunte.
+
+Hierdie roetine kan begin word deur die knoppie te kies of eenvoudig deur met die regtermuisknoppie op enige hoekpunt te klik. Wanneer hierdie roetine begin word, sal eers gevra word om 'n lys te bou van die hoekpunte wat geskuif moet word.
+
+![Figure from page 432](/images/page-432-img-19.png)
+
+- Indien Tools > Shift-key Selection gemerk is, moet die Shift-sleutel ingedruk gehou word om veelvuldige keuses te maak.
+
+- By verstek word gekose entiteite by die lys gevoeg, maar indien die Ctrl-sleutel ingedruk gehou word, word gekose entiteite uit die lys verwyder.
+
+- Terwyl die Shift-sleutel of Ctrl-sleutel ingedruk gehou word, kan 'n kruisvenster oopgesleep word.
+
+- Die gebruik van hierdie nutsbalk word in Build A List of Vertices for Editing beskryf
+
+- Deur die spasiebalk te druk, word die laaste wysigingsfunksie wat gebruik is, outomaties geaktiveer.
+
+- Deur die Alt-sleutel ingedruk te hou terwyl met die regtermuisknoppie geklik word, word die laaste wysigingsfunksie wat gebruik is, outomaties herhaal.
+
+Nadat die verlangde entiteite gekies is, kan enige van die wysigingsknoppies gekies word:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y
+
+CAD > Edit > Move Vertices to Z
+
+CAD > Edit > Move Vertices to Plane
+
+CAD > Edit > Subdivide Construction Lines
+
+CAD > Edit > Smooth Construction Lines
+
+CAD > Edit > Remove Construction Vertex
+
+- dubbelklik op enige hoekpunt om die gemerkte funksie uit te voer,
+
+- regsklik vir 'n lys van opsies.
+
+![Figure from page 433](/images/page-433-img-14.png)
+
+Z – coordinate spesifiseer die Z-koördinaat van die punt. Die Z-koördinaat van alle gekose hoekpunte (d.w.s. hoekpunte in die lys) sal na hierdie waarde geskuif word.
+
+Search width alle koördinate binne die soekwydteafstand van die gespesifiseerde z-koördinaatwaarde sal geskuif word, selfs al is hulle nie in die lys nie.
+
+Pick aktiveer die kruishare van die wyser sodat die punt interaktief uit die model gekies kan word. Om te help met die visuele keuse van punte uit die model, is alle vangfunksies beskikbaar
+
+Om te help met die visuele keuse van punte uit die model, is alle vangfunksies beskikbaar.
+
+#### CAD > Snap
+
+Sodra dit gekies is, word die komponente van die verskuivingsvektor in die dialoogkassie vertoon.
+
+OK - voltooi die wysiging van die verskuivingsvektor en rek die gekose hoekpunte.
+
+Cancel - staak die rek van hoekpunte.
+
+Nadat enige wysigingsbewerking voltooi is, is daar een kans om die wysigings ongedaan te maak deur die volgende te kies
+
+#### Undo
+
+Dieselfde keusestel kan ook herstel word en dieselfde stel entiteite kan weer gewysig word deur die volgende te kies
+
+#### Redo
+
+Die dubbelkliktyd kan aangepas word met
+
+#### Tools > Double Click Time
+
+## 5.5.4.16 Move Verticies to Plane
+
+Skuif die gekose hoekpunte na 'n vlak. Hoekpunte word in die rigting loodreg op die vlak (of 'n gebruikergespesifiseerde rigting) geskuif.
+
+Hierdie roetine kan begin word deur die knoppie te kies of eenvoudig deur met die regtermuisknoppie op enige hoekpunt te klik. Wanneer hierdie roetine begin word, sal eers gevra word om 'n lys te bou van die hoekpunte wat geskuif moet word.
+
+![Figure from page 434](/images/page-434-img-4.png)
+
+- Indien Tools > Shift-key Selection gemerk is, moet die Shift-sleutel ingedruk gehou word om veelvuldige keuses te maak.
+
+- By verstek word gekose entiteite by die lys gevoeg, maar indien die Ctrl-sleutel ingedruk gehou word, word gekose entiteite uit die lys verwyder.
+
+- Terwyl die Shift-sleutel of Ctrl-sleutel ingedruk gehou word, kan 'n kruisvenster oopgesleep word.
+
+- Die gebruik van hierdie nutsbalk word in Build A List of Vertices for Editing beskryf
+
+- Deur die spasiebalk te druk, word die laaste wysigingsfunksie wat gebruik is, outomaties geaktiveer.
+
+- Deur die Alt-sleutel ingedruk te hou terwyl met die regtermuisknoppie geklik word, word die laaste wysigingsfunksie wat gebruik is, outomaties herhaal.
+
+Nadat die verlangde entiteite gekies is, kan enige van die wysigingsknoppies gekies word:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- dubbelklik op enige hoekpunt om die gemerkte funksie uit te voer,
+
+- regsklik vir 'n lys van opsies.
+
+![Figure from page 435](/images/page-435-img-1.png)
+
+X Y Z – coordinate spesifiseer die koördinate van enige punt op die vlak.
+
+Pick aktiveer die kruishare van die wyser sodat die x y z-koördinate van die punt op die vlak interaktief uit die model gekies kan word. Om te help met die visuele keuse van punte uit die model, is alle vangfunksies beskikbaar
+
+Dip of Plane spesifiseer die helling van die vlak (positief afwaarts in grade).
+
+Dip Direction spesifiseer die asimut van die hellingsvektor (grade).
+
+Norm - aktiveer die wyser sodat 'n oppervlak interaktief gekies kan word waarmee die vlak parallel gemaak word. Die helling en hellingsrigting van die vlak sal loodreg op die gekose oppervlak gestel word.
+
+Search width alle koördinate binne die soekwydteafstand van die gespesifiseerde vlak sal geskuif word, selfs al is hulle nie in die lys nie.
+
+Alternate projection direction - indien nie gemerk nie, sal alle punte op die gekose vlak geprojekteer word in die rigting loodreg op die vlak. Indien gemerk, kan die gebruiker hul eie verlangde projeksierigting spesifiseer.
+
+Plunge - gebruikergespesifiseerde projeksierigting.
+
+Direction - gebruikergespesifiseerde projeksierigting.
+
+Om te help met die visuele keuse van punte uit die model, is alle vangfunksies beskikbaar.
+
+#### CAD > Snap
+
+Sodra dit gekies is, word die komponente van die verskuivingsvektor in die dialoogkassie vertoon.
+
+OK - voltooi die wysiging van die verskuivingsvektor en rek die gekose hoekpunte.
+
+Cancel - staak die rek van hoekpunte.
+
+Nadat enige wysigingsbewerking voltooi is, is daar een kans om die wysigings ongedaan te maak deur die volgende te kies
+
+#### Undo
+
+Dieselfde keusestel kan ook herstel word en dieselfde stel entiteite kan weer gewysig word deur die volgende te kies
+
+Redo
+
+Die dubbelkliktyd kan aangepas word met
+
+Tools > Double Click Time
+
+## 5.5.4.17 Subdivide Edges
+
+#### CAD > Edit > Remove
+
+Voeg hoekpunte in op blokrande of konstruksielynrande (sien ook Construction Vertex).
+
+Hierdie roetine kan begin word deur die knoppie te kies of eenvoudig deur met die regtermuisknoppie op enige rand te klik. Wanneer hierdie roetine begin word, sal eers gevra word om 'n lys te bou van die liggings waar hoekpunte ingevoeg moet word.
+
+![Figure from page 436](/images/page-436-img-20.png)
+
+- Indien Tools > Shift-key Selection gemerk is, moet die Shift-sleutel ingedruk gehou word om veelvuldige keuses te maak.
+
+- By verstek word gekose entiteite by die lys gevoeg, maar indien die Ctrl-sleutel ingedruk gehou word, word gekose entiteite uit die lys verwyder.
+
+- Terwyl die Shift-sleutel of Ctrl-sleutel ingedruk gehou word, kan 'n kruisvenster oopgesleep word.
+
+- Die gebruik van hierdie nutsbalk word in Build A List of Vertices for Editing beskryf
+
+- Deur die spasiebalk te druk, word die laaste wysigingsfunksie wat gebruik is, outomaties geaktiveer.
+
+- Deur die Alt-sleutel ingedruk te hou terwyl met die regtermuisknoppie geklik word, word die laaste wysigingsfunksie wat gebruik is, outomaties herhaal.
+
+Nadat die verlangde entiteite gekies is, kan enige van die wysigingsknoppies gekies word:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y
+
+#### CAD > Edit > Move Vertices to Z
+
+CAD > Edit > Move Vertices to Plane
+
+CAD > Edit > Subdivide Construction Lines
+
+CAD > Edit > Smooth Construction Lines
+
+CAD > Edit > Remove Construction Vertex
+
+- dubbelklik op enige hoekpunt om die gemerkte funksie uit te voer,
+
+- regsklik vir 'n lys van opsies.
+
+Nadat enige wysigingsbewerking voltooi is, is daar een kans om die wysigings ongedaan te maak deur die volgende te kies
+
+#### Undo
+
+Dieselfde keusestel kan ook herstel word en dieselfde stel entiteite kan weer gewysig word deur die volgende te kies
+
+#### Redo
+
+Die dubbelkliktyd kan aangepas word met
+
+#### Tools > Double Click Time
+
+Aantekeninge:
+
+- Die ligging van alle punte langs konstruksielyne kan besigtig word deur die parameter View > Render > Cline dot radius te stel.
+
+- Voordat hierdie spoorgladmakingsfunksie gebruik word, moet konstruksielyne met die funksie CAD > Pack and Renumber Clines opgeruim word.
+
+- Die dubbelkliktyd kan aangepas word met Tools > Double Click Time.
+
+## 5.5.4.18 Smooth Construction Lines
+
+Maak konstruksielyne glad deur hoekpunte uit te skakel (sien ook Construction Vertex).
+
+#### CAD > Edit > Remove
+
+Hierdie roetine kan begin word deur die knoppie te kies of eenvoudig deur met die regtermuisknoppie op enige hoekpunt te klik. Wanneer hierdie roetine begin word, sal eers gevra word om 'n lys te bou van die hoekpunte wat gladgemaak moet word.
+
+![Figure from page 437](/images/page-437-img-31.png)
+
+- Indien Tools > Shift-key Selection gemerk is, moet die Shift-sleutel ingedruk gehou word om veelvuldige keuses te maak.
+
+- By verstek word gekose entiteite by die lys gevoeg, maar indien die Ctrl-sleutel ingedruk gehou word, word gekose entiteite uit die lys verwyder.
+
+- Terwyl die Shift-sleutel of Ctrl-sleutel ingedruk gehou word, kan 'n kruisvenster oopgesleep word.
+
+- Die gebruik van hierdie nutsbalk word in Build A List of Vertices for Editing beskryf
+
+- Deur die spasiebalk te druk, word die laaste wysigingsfunksie wat gebruik is, outomaties geaktiveer.
+
+- Deur die Alt-sleutel ingedruk te hou terwyl met die regtermuisknoppie geklik word, word die laaste wysigingsfunksie wat gebruik is, outomaties herhaal.
+
+Nadat die verlangde entiteite gekies is, kan enige van die wysigingsknoppies gekies word:
+
+CAD > Edit > Stretch Vertices
+
+CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- dubbelklik op enige hoekpunt om die gemerkte funksie uit te voer,
+
+- regsklik vir 'n lys van opsies.
+
+![Figure from page 438](/images/page-438-img-17.png)
+
+Die Spacing-waarde beperk die minimum spasie tussen punte. As die Spacing byvoorbeeld as 2m gespesifiseer is en die spoorlengte tussen punte 4 en 5 in die volgende figuur 1.5m was, sal punt 4 verwyder en deur 'n reguit lyn tussen punte 3 en 5 vervang word.
+
+![Figure from page 438](/images/page-438-img-19.png)
+
+'n Nulwaarde vir hierdie parameter dui aan dat dit nie gebruik sal word nie.
+
+Die Angle-waarde beperk die minimum hoek tussen opeenvolgende lynsegmente. As die Angle byvoorbeeld as 10° gespesifiseer is en die rigting van lynsegment 3-4 7° verskil van die rigting van lyn
+
+segment 4-5 in die volgende figuur, sal punt 4 verwyder en deur 'n reguit lyn tussen punte 3 en 5 vervang word.
+
+![Figure from page 439](/images/page-439-img-3.png)
+
+'n Nulwaarde vir hierdie parameter dui aan dat dit nie gebruik sal word nie.
+
+OK - voltooi die wysiging van die verskuivingsvektor en rek die gekose hoekpunte.
+
+Cancel - staak die rek van hoekpunte.
+
+Nadat enige wysigingsbewerking voltooi is, is daar een kans om die wysigings ongedaan te maak deur die volgende te kies
+
+#### Undo
+
+Dieselfde keusestel kan ook herstel word en dieselfde stel entiteite kan weer gewysig word deur die volgende te kies
+
+#### Redo
+
+Die dubbelkliktyd kan aangepas word met
+
+#### Tools > Double Click Time
+
+Aantekeninge:
+
+- Die ligging van alle punte langs konstruksielyne kan besigtig word deur die parameter View > Render > Cline dot radius te stel.
+
+- Voordat hierdie spoorgladmakingsfunksie gebruik word, moet konstruksielyne met die funksie CAD > Pack and Renumber Clines opgeruim word.
+
+- Die dubbelkliktyd kan aangepas word met Tools > Double Click Time.
+
+## 5.5.4.19 Remove Construction Line Vertex
+
+Maak konstruksielyne glad deur individuele hoekpunte uit te skakel (sien ook Construction Lines).
+
+#### CAD > Edit > Smooth
+
+Hierdie roetine kan begin word deur die knoppie te kies of eenvoudig deur met die regtermuisknoppie op enige hoekpunt te klik. Wanneer hierdie roetine begin word, sal eers gevra word om 'n lys te bou van die hoekpunte wat verwyder moet word.
+
+![Figure from page 440](/images/page-440-img-1.png)
+
+- Indien Tools > Shift-key Selection gemerk is, moet die Shift-sleutel ingedruk gehou word om veelvuldige keuses te maak.
+
+- By verstek word gekose entiteite by die lys gevoeg, maar indien die Ctrl-sleutel ingedruk gehou word, word gekose entiteite uit die lys verwyder.
+
+- Terwyl die Shift-sleutel of Ctrl-sleutel ingedruk gehou word, kan 'n kruisvenster oopgesleep word.
+
+- Die gebruik van hierdie nutsbalk word in Build A List of Vertices for Editing beskryf
+
+- Deur die spasiebalk te druk, word die laaste wysigingsfunksie wat gebruik is, outomaties geaktiveer.
+
+- Deur die Alt-sleutel ingedruk te hou terwyl met die regtermuisknoppie geklik word, word die laaste wysigingsfunksie wat gebruik is, outomaties herhaal.
+
+Nadat die verlangde entiteite gekies is, kan enige van die wysigingsknoppies gekies word:
+
+CAD > Edit > Stretch Vertices CAD > Edit > Move Vertices to Point CAD > Edit > Move Vertices to X CAD > Edit > Move Vertices to Y CAD > Edit > Move Vertices to Z CAD > Edit > Move Vertices to Plane CAD > Edit > Subdivide Construction Lines CAD > Edit > Smooth Construction Lines CAD > Edit > Remove Construction Vertex
+
+- dubbelklik op enige hoekpunt om die gemerkte funksie uit te voer,
+
+- regsklik vir 'n lys van opsies.
+
+Nadat enige wysigingsbewerking voltooi is, is daar een kans om die wysigings ongedaan te maak deur die volgende te kies
+
+#### Undo
+
+Dieselfde keusestel kan ook herstel word en dieselfde stel entiteite kan weer gewysig word deur die volgende te kies
+
+#### Redo
+
+Die dubbelkliktyd kan aangepas word met
+
+#### Tools > Double Click Time
+
+Aantekeninge:
+
+- Die ligging van alle punte langs konstruksielyne kan besigtig word deur die parameter View > Render > Cline dot radius te stel.
+
+- Voordat hierdie spoorgladmakingsfunksie gebruik word, moet konstruksielyne met die funksie CAD > Pack and Renumber Clines opgeruim word.
+
+- Die dubbelkliktyd kan aangepas word met Tools > Double Click Time.

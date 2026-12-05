@@ -1,0 +1,45 @@
+---
+title: "Materiaalkodes - mynboustapreeks"
+---
+
+Die mynboustapreeks word bloot gespesifiseer deur toepaslike materiaalkodes by die verlangde mynboustap aan te wys. Die materiaalkode verteenwoordig die nommer van die materiaal wat binne die blok bestaan. By verstek is die gasheermateriaal materiaalnommer 1. Enige streek wat 'n ander stel eienskappe (aanvanklike spanning, elastiese gedrag of sterkte) as die gasheermateriaal het, moet bloot 'n positiewe materiaalkodenommer toegewys word om die eienskappe aan te dui wat met elke besondere groep blokke geassosieer moet word.
+
+Materiaalkode 0 spesifiseer dat die element nulspanning op sy oppervlak sal hê. Dit is die verstek en word gewoonlik vir uitgrawingsoppervlakke, grondoppervlak en oopgroefmynwande gebruik.
+
+Materiaalkode -M (bv. -2) spesifiseer dat die element oppervlakspannings sal hê wat gelyk is aan die spanningstoestand wat met materiaalnommer M geassosieer word. Dit is nuttig vir die modellering van onder druk geplaaste openinge of spannings wat met diepte wissel (bv. terugvulling).
+
+Materiaalkode +M (bv. 2) spesifiseer dat die omsluite streek hom sal gedra volgens die eienskappe wat met materiaalnommer M geassosieer word. Hierdie kode word gebruik om streke te spesifiseer wat eienskappe het wat van die gasheermateriaal verskil (bv. erts, dyk, terugvulling, ens.).
+
+Materiaalkodes word tydens modelbou toegewys met
+
+CAD > Build > Block
+
+CAD > Build > DD Loop
+
+CAD > Build > FF Loop
+
+Materiaalkodes kan te eniger tyd toegewys word met
+
+CAD > Edit > Entity Properties
+
+Jy sal soos volg gevra word
+
+![Figure from page 50](/images/page-50-img-1.png)
+
+In hierdie voorbeeld word die gekose blok nie by stap 1 gebruik nie. Die eienskappe vir materiaalnommer 2 word by mynboustap 2 toegewys. By mynboustap 3 word die blok uitgegrawe. Laastens, by mynboustap 4, word die blok met materiaalnommer 4 teruggevul.
+
+Hierdie prosedure kan met elemente van die denkbeeldigekrag-tipe gebruik word om driedimensionele sones met verskillende spannings en materiaaleienskappe te definieer (bv. stywe dyke, sagte ertssones of swigtingsones). Dit kan ook met elemente van die verplasingsdiskontinuïteit-tipe gebruik word om vlak sones met verskillende spannings en materiaaleienskappe te definieer (bv. verskuiwings gevul met breukklei, swigtende pilare in tabulêre mynbou).
+
+Die materiaalkodes kan by elke mynboustap as 'n ander waarde gespesifiseer word. As geen materiaalkode toegewys word nie (d.w.s. die materiaalkode word leeg gelaat), sal die blok onaktief bly.
+
+Dit is belangrik om die konvensie te onthou dat hoër materiaalnommers (materiaalkodes) voorrang bo laer materiaalnommers geniet. Hierdie konvensie is aanvaar om die dubbelsinnigheid te oorkom wanneer die snyding van verskeie verskillende kenmerke oorweeg word, soos 'n verskuiwing met 'n dyk, of terugvulling wat in 'n deel van 'n afbouplek geplaas is. Om te verseker dat u nie probleme sal hê nie, word dit aanbeveel om die hoogste materiaalnommers vir terugvulling te gebruik.
+
+Wanneer stywe ondersteuningstelsels soos boë, staalrame, stutte, dik voerings, klosse, sterk terugvulling, ens. gesimuleer word, is dit nodig om die grondbeweging tot by die punt van ondersteuningsplasing te modelleer, en dan die ondersteuningselemente óf in 'n spannings-/rekvrye toestand óf met 'n voorgeskrewe voorspanning in te voeg. Om dit te bewerkstellig, moet u eers die verlangde ondersteuningselement (óf 'n 3D FF-blok óf DD-vlak) uitgrawe tot die verlangde toestand (gebruik 'n nul-materiaalkode vir nulspannings of 'n negatiewe materiaalnommer vir 'n voorgeskrewe spanningstoestand), en dan by 'n daaropvolgende mynboustap die ondersteuningsmateriaal invoeg (gebruik 'n positiewe materiaalnommer om dit te doen). Met die opsie Analysis > Options > Zero Strain Support Placement gemerk, voer Map3D die nodige berekeninge uit om ondersteuningselemente in 'n spannings-/rekvrye toestand of met 'n voorgeskrewe voorspanning by die huidige mynboustap te plaas. Die handeling van uitgrawing tot 'n nul- of voorgeskrewe spanningstoestand, gevolg deur die invoeging van 'n alternatiewe materiaal, dui aan Map3D om die vereiste berekeninge uit te voer.
+
+Hierdie prosedure is besonder nuttig vir die simulasie van strukturele ondersteuningselemente en kan plasing, wysiging van eienskappe en daaropvolgende verwydering akkommodeer indien verlang. Hierdie opsie is geaktiveer vir gebruik met 3D FF-blokke en/of DD-vlakke.
+
+Sonder hierdie opsie word alle materiale by die voor-mynbou-vervormingstoestand geplaas. Dit kan foutiewe groot spannings veroorsaak, veral in stywe ondersteuningselemente.
+
+Die mynboureeks wat bereik word, kan in die Map3D-grafiese modus besigtig word deur bloot tussen mynboustappe te wissel met
+
+File > Mining Step

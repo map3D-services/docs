@@ -1,0 +1,79 @@
+---
+title: "Randelementformulering"
+---
+
+Numeriese modellering is 'n poging om wiskundig te simuleer hoe die rotsmassa op mynbou reageer. Dit word gedoen deur die effekte van die volgende in ag te neem:
+
+- Belastingtoestande - Voor mynbou word die rotsmassa deur dekgesteente en tektoniese kragte belas.
+
+- Strukturele steunelemente - Daar kan ook belastings wees weens meganiese rotssteun, terugvulling, verhitting, ens.
+
+- Geometrie - Wanneer uitgrawings gemaak word, word hierdie bestaande belastings rondom die uitgrawings herverdeel en konsentreer dit in steunpylers en pilare. Stywe dyke en sagte ertssones sal ook die respons beïnvloed.
+
+- Elastisiteit - By posisies waar die spannings nie die sterkte oorskry nie, vervorm die rots min of meer elasties. Dit beteken bloot dat die vervormings relatief klein is en grotendeels herstelbaar is.
+
+- Nie-lineariteit - By posisies waar die spannings tot so 'n mate gekonsentreer is dat dit die sterkte oorskry, sal die rots vir hierdie belastings swig en vervorm. Dit beteken dat die vervormings relatief groot kan wees en grotendeels nie herstelbaar is nie. Dit kan die effekte van verskuiwingsglip, krake en veralgemeende 3D nie-lineêre swigting insluit.
+
+#### Hoe werk numeriese modellering?
+
+Numeriese modellering bereik hierdie simulasie deur sekere fisiese beperkings te gebruik oor hoe die rotsmassa kan reageer:
+
+**Ewewig** – Toegepaste kragte moet te alle tye by alle posisies in die model teen mekaar opweeg. As 'n klein kubus materiaal uitgesny word en die spannings wat op hierdie kubus inwerk, ondersoek word, moet hierdie spannings in ewewig wees.
+
+- ¶sxx /¶ _x_ + ¶txy /¶ _y_ + ¶txz /¶ _z_ + _X_ = 0
+
+- ¶txy /¶ _x_ + ¶syy/¶ _y_ + ¶tyz /¶ _z_ + _Y_ = 0
+
+- ¶txz /¶ _x_ + ¶tyz /¶ _y_ + ¶szz /¶ _z_ + _Z_ = 0
+
+Let daarop dat die terme _X_ , _Y_ en _Z_ massakragte voorstel wat gebruik kan word om enige soort eksterne veldbelasting toe te pas. Sulke veldbelasting kan die gevolg wees van verhitting, vloeistofdruk, materiaal-nie-lineariteit, ens. Daarbenewens kan dit bepaal word uit baie vorme van in situ-monitering, onder meer vloeistofdrukke (bv. putonttrekking, damme, hidrobreking), verhitting (bv. natuurlike verhitting, berging van kernafval), vervormings (bv. gemonitor met ekstensometers) en seismiese aktiwiteit (bv. definisie van verskuiwingsglip of materiaal-nie-lineariteit uit seismiese data). Dit is hierdie terme wat gebruik sal word vir die integrasie van numeriese modellering met seismiese monitering in Map3Di.
+
+**Kontinuïteit** – In die rotsmassakontinuum moet die massa materiaal behoue bly. Materiaal kan nie verdwyn of geskep word nie.
+
+- ¶²exx /¶ _y_ ² + ¶²eyy/¶ _x_ ² = 2 ¶²exy/¶ _x_ /¶ _y_
+
+- ¶²eyy /¶ _z_ ² + ¶²ezz/¶ _y_ ² = 2 ¶²eyz/¶ _y_ /¶ _z_
+
+- ¶²ezz /¶ _x_ ²  + ¶²exx/¶ _z_ ² = 2 ¶²ezx/¶ _z_ /¶ _x_
+
+- ¶²exx /¶ _y_ /¶ _z_ = ¶/¶ _x ( -_ ¶eyz /¶ _x +_ ¶ezx /¶ _y +_ ¶exy /¶ _z )_
+
+- ¶²eyy/¶ _z_ /¶ _x_ = ¶/¶ _y ( -_ ¶ezx /¶ _y +_ ¶exy/¶ _z +_ ¶eyz /¶ _x )_
+
+- ¶²ezz /¶ _x_ /¶ _y_ = ¶/¶ _z ( -_ ¶exy/¶ _z +_ ¶eyz /¶ _x +_ ¶ezx /¶ _y )_
+
+**Elastisiteit** - By posisies waar die spannings nie die sterkte oorskry nie, vervorm die rots op 'n lineêr elastiese wyse: spannings verander in direkte verhouding tot die elastiese rekke.
+
+sxx  = s°xx + [ (1-u) exx + u ( eyy + ezz  ) ] _E_ /[(1+u)(1-2u)] syy = s°yy + [ (1-u) eyy + u ( ezz + exx  ) ] _E_ /[(1+u)(1-2u)] szz  = s°zz  + [ (1-u) ezz  + u ( exx + eyy ) ] _E_ /[(1+u)(1-2u)] txy  = t°xy + exy _E_ /(1+u) tyz  = t°yz + eyz _E_ /(1+u) tzx  = t°zx  + ezx _E_ /(1+u)
+
+Let daarop dat dit is waar die spannings van voor mynbou of die verreveldspannings (s°) in die fisika opgeneem word.
+
+**Nie-lineariteit** - By posisies waar die spannings tot so 'n mate gekonsentreer is dat dit die sterkte oorskry, sal die rots vir hierdie belastings swig en vervorm. Alle vervormings kan voortgaan totdat die spannings tot by die sterkte ontspan. Dit kan met 'n mate van dilatasie gepaard gaan. Dit kan die effekte van verskuiwingsglip, krake en veralgemeende 3D nie-lineêre swigting insluit.
+
+Let daarop dat die ewewigs- en kontinuïteitsvergelykings as differensiaalvergelykings uitgedruk word. Om dit op te los, moet dit oor die rotsmassavolume geïntegreer word sodat die toepaslike randvoorwaardes bevredig word. Daar is baie maniere om dit te bereik. Randelementmetodes integreer die vergelykings analities en gebruik dan 'n numeriese benadering om die randvoorwaardes te bevredig. Eindige-elementmetodes en eindige-verskilmetodes gebruik 'n numeriese integrasieskema om die differensiaalvergelykings te integreer.
+
+Ongeag watter metode gebruik word, gebruik almal uiteindelik 'n soort numeriese benadering, en word 'n groot stel vergelykings verkry wat beskryf hoe verskillende dele van die rotsmassa op mekaar inwerk. In BEM verskyn die resulterende vergelykings as
+
+ssurface = sfar_field + _M P_
+
+waar _M_ die stel gelyktydige vergelykings is en _P_ die belastings of vervormings voorstel wat toegepas moet word om te veroorsaak dat die spannings by die uitgrawingsoppervlakke nul is. Dit vorm 'n wiskundige beskrywing van hoe die rotsmassa reageer. Alle numeriese modelle gebruik 'n variasie op hierdie benadering.
+
+Hierdie vergelykings moet gelyktydig opgelos word sodat die randvoorwaardes bevredig word. Deur hierdie vergelykings deur die hele rotsmassa op te los, saam met die belastingtoestande en geometrie, word 'n "spanningsanalise" uitgevoer.
+
+Map3D is gebaseer op 'n baie doeltreffende indirekte randelementmetode (Banerjee en Butterfield, 1981) en sluit die gelyktydige gebruik van beide denkbeeldigekrag- en verplasingsdiskontinuïteitselemente in. Spesiale gepatenteerde randelemente is ingesluit vir die termiese en nie-lineêre analiseweergawes.
+
+Hierdie randelementformulering bied baie voordele bo ander spanningsanalisetegnieke. Direkte randelementformulerings vereis ongeveer twee keer die rekenaarinspanning om die randelementmatriks saam te stel en op te los, vergeleke met die indirekte metode wat in Map3D gebruik word.
+
+Matriksgroeperingstegnieke word gebruik om die matriksgrootte te verklein, en gevolglik kan baie groot probleme (meer as 333333 elemente - 1000000 vryheidsgrade) op PC-platforms hanteer word. Sonder groepering sou 'n probleem met 64000 elemente 147 GB skyfspasie benodig. Met groepering kan dit tot minder as 1 GB verminder word. Dit stel gebruikers in staat om bestaande mynbougeometrie in detail te spesifiseer en nuwe mynbou by te voeg soos nodig. Dit verminder die inspanning wat nodig is om analises op te stel en uit te voer aansienlik en maak dit moontlik om die hele myn in ag te neem wanneer nodig.
+
+Met die randelementformulering begin 'n mens met 'n oneindige homogene elastiese medium (rotsmassa). Die modelbouproses bestaan uit die maak van uitgrawings en die bo-oplegging van nie-homogene sones (dyke, ertssones of swigtingsones) en enige verskuiwings of naaie waarop glip kan plaasvind. Aangesien 'n mens met 'n oneindige medium begin, word verreveldgrense outomaties in ag geneem.
+
+Dit verskil van domeinformulerings soos die eindige-element- of eindige-verskilmetodes, waar 'n mens met 'n leë ruimte begin. Vir laasgenoemde metodes bestaan modelbou uit die saamstel van die hele rotsmassa en al sy komponente. Elemente moet saamgestel word tot by 'n verreveldgrens baie deursnedes weg van die uitgrawings.
+
+Hoewel eindige-element- en eindige-verskilformulerings baie goed ontwikkel is vir nie-lineêre probleme soos plastisiteit, verbygaande hitte- en vloeistofvloei, en dinamiese simulasies, is hulle ook baie moeilik om te gebruik en vereis baie lang looptye. Die moeilikheid in gebruik spruit uit die groot hoeveelheid inligting wat nodig is om die gasheerrotsmassa te diskretiseer. Hoewel dit tot 'n minimum beperk kan word deur maasgenerators en kragtige voorkantgrafika te gebruik, weeg die koste en inspanning om die koppelvlak aan te leer swaarder as die eenvoud waarmee die Map3D-randelementanalises uitgevoer kan word.
+
+Hierdie fundamentele verskille maak die randelementmetode baie meer geskik en ekonomies (in terme van analisetyd) vir rotsmassaprobleme.
+
+Baie van die vermeende beperkings van die randelementmetode is in Map3D oorkom. Die program kan veelstap-mynboureekse en veelvuldige materiaalsones met verskillende materiaaleienskappe en spanningstoestande hanteer. Hierdie sones mag nie-lineêr optree. Veelvuldige kruisende verskuiwingsvlakke kan glip en oopgaan volgens gebruikergespesifiseerde skuifsterkte. Bestendige termiese-/vloeistofspanningsanalise kan gesimuleer word.
+
+Die ingeboude soliedemodelleringstegnologie maak modelkonstruksie baie eenvoudig deur komplekse snypunte intern te bou. Die diskretiseringsroetines wat in Map3D ingebou is, onthef die gebruiker van die las om die gebruik van elemente te probeer optimeer deur hulle outomaties slegs te konsentreer waar resultate aangevra word. Die interne groeperingsprosedures verminder beide die matriksgrootte en die rekenaarinspanning tot 'n byna lineêre afhanklikheid van die probleemgrootte.

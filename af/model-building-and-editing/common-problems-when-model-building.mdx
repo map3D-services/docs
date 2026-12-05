@@ -1,0 +1,85 @@
+---
+title: "Algemene probleme tydens modelbou"
+---
+
+In hierdie afdeling word 'n paar algemene konstruksiefoute beskryf, saam met voorstelle oor hoe om hierdie probleme te vermy en reg te stel.
+
+#### 'n Dwarsgang aan 'n reguit strekking verbind
+
+In hierdie voorbeeld word die dwarsgang maklik gekonstrueer deur sy hoeke aan die rand van die toegangstrekking te vang. Die "nearest edge"-vangmodus
+
+#### CAD > Snap > Nearest Edge
+
+moet gebruik word om die aangeduide punte te kies. Map3D se ingeboude Boolese snyvermoëns sal gedurende stadium 2 van die analise outomaties die snyding tussen die twee blokke skep. Hierdie konstruksie sal goed werk.
+
+Alhoewel dit vir eenvoudige geometrieë goed werk, is hierdie verbinding in baie situasies nie so eenvoudig nie.
+
+Kom ons oorweeg 'n meer komplekse geometrie waar die segmente van die voetwandtoegangstrekking nie met die verlangde liggings van die dwarsgange ooreenstem nie.
+
+#### 'n Dwarsgang aan 'n komplekse strekking verbind
+
+![Figure from page 56](/images/page-56-img-1.png)
+
+In hierdie voorbeeld verbind die dwarsgang nie korrek aan die voetwandtoegangstrekking nie. 'n Dun pilaar word aan die einde van die dwarsgang gevorm. Map3D sal hierdie pilaar opspoor en poog om dit te analiseer, waarskynlik sonder sukses. Net soos hierdie kenmerk in werklikheid fisies onstabiel sou wees, is dit ook numeries onstabiel. Map3D kan hierdie kenmerk wel suksesvol analiseer, maar slegs as die aangrensende vlakke van die pilaar gediskretiseer word met randelemente van 'n grootte soortgelyk aan die pilaardikte. Dit is egter nie 'n wenslike benadering nie, aangesien dit 'n groot aantal elemente sal vereis en hierdie pilaar nie werklik bestaan nie.
+
+![Figure from page 56](/images/page-56-img-3.png)
+
+Om hierdie probleem te vermy, kan 'n bykomende verbindingsblok gebou word soos in die aangrensende uiteengelegde aansig getoon. Die "nearest corner"-vangmodus moet gebruik word sodat hierdie nuwe blok behoorlik aan die strekking en dwarsgang sal verbind. Hierdie verbindingsblok ontgin effektief die ongewenste pilaar en verbind sodoende die dwarsgang behoorlik aan die voetwandtoegangstrekking.
+
+![Figure from page 57](/images/page-57-img-1.png)
+
+Let daarop dat die verbindingsblok slegs drie punte aan die bokant en onderkant het. Dit kan maklik gekonstrueer word deur een van die hoeke twee keer op dieselfde plek te kies (bv. punte 3 en 4 en 7 en 8).
+
+![Figure from page 57](/images/page-57-img-3.png)
+
+Hierdie probleem kan heeltemal vermy word indien die segmente van die voetwandtoegangstrekking so gekonstrueer word dat hulle met die verlangde liggings van die dwarsgange ooreenstem. Dit word maklik bereik deur die voetwandtoegangstrekking te onderverdeel soos getoon. Dikwels sal vooruitdenke help om die konstruksiemoeilikheid te verlig.
+
+#### Misgepaste afboublokke verbind
+
+![Figure from page 58](/images/page-58-img-1.png)
+
+Dikwels ontstaan die situasie waar veelvuldige afboublokke langs hul gemeenskaplike rande verbind moet word.
+
+In hierdie voorbeeld, indien die onderkant van die boonste blok en die bokant van die onderste blok op dieselfde hoogte was, sou Map3D se ingeboude Boolese snyvermoëns gedurende stadium 2 van die analise outomaties die snyding tussen die twee blokke skep. Hierdie konstruksie sal goed werk.
+
+Die probleem ontstaan gedurende konstruksie wanneer gepoog word om die hoeke van een blok te vang sodat dit langs die kant van die ander verbind. In hierdie voorbeeld is die boonste blok aan die bokant van die onderste blok gevang, wat 'n gaping laat.
+
+![Figure from page 58](/images/page-58-img-5.png)
+
+Om hierdie gaping uit te skakel, kan die hoeke van die onderste blok met die rekfunksie aan die onderkant van die boonste blok gevang word. Maar dit sal 'n oorvleueling skep en los dus nie die probleem op nie.
+
+![Figure from page 59](/images/page-59-img-2.png)
+
+Die alternatief is om 'n verbindingsblok te skep soos hierbo beskryf. 'n Eenvoudiger alternatief is egter om konstruksielyne te skep wat die probleemarea oorspan en hoeke van die boonste en onderste blok aan hierdie lyne te vang. Hierdie prosedure sal vir beide die agter- en voorvlakke van die afboublokke voltooi moet word.
+
+![Figure from page 59](/images/page-59-img-4.png)
+
+Hierdie metode het die nadeel dat dit die vorm van die afboublokke verander, moontlik op ongewenste maniere.
+
+![Figure from page 60](/images/page-60-img-1.png)
+
+Die beste alternatief is waarskynlik om een of albei afboublokke te onderverdeel. Dit is die doeltreffendste tegniek om gapings uit te skakel en misgepaste blokke te verbind.
+
+#### Verskuifde afboublokke verbind
+
+Dikwels ontstaan die situasie waar die vorm van een afboublok nie by die aangrensende afboublok pas nie.
+
+![Figure from page 60](/images/page-60-img-5.png)
+
+Hierdie situasie kan maklik deur Map3D se ingeboude Boolese snyvermoëns hanteer word. Die program sal gedurende stadium 2 van die analise outomaties die snyding tussen die twee blokke skep.
+
+Hierdie roetines werk die beste indien alle punte aan die onderkant van die boonste blok en alle punte aan die bokant van die onderste blok op dieselfde hoogte is. Dit kan bereik word met
+
+#### CAD > Edit > Move Vertices to Z
+
+Die roetines sal selfs werk indien die onderkant van die boonste blok en die bokant van die onderste blok nie-plat is en op verskillende hoogtes, solank hulle wel met mekaar sny. In laasgenoemde geval kan die resulterende snyding egter baie komplekse elemente bevat. Alhoewel hierdie vorms goed sal werk, kan hulle die analise vertraag weens hul groot aantal en die feit dat hulle dikwels sterk gediskretiseer moet word.
+
+#### 'n Strekking aan 'n afboublok verbind
+
+Dikwels ontstaan die situasie waar 'n strekking met 'n afboublok gesny moet word.
+
+![Figure from page 61](/images/page-61-img-8.png)
+
+Soos hierbo kan hierdie situasie maklik deur Map3D se ingeboude Boolese snyvermoëns hanteer word. Die program sal gedurende stadium 2 van die analise outomaties die snyding tussen die strekking en die afboublok skep.
+
+Hierdie roetines werk die beste indien die snyvlakke plat en parallel is. Die roetines sal selfs werk indien die snyvlakke nie-plat en nie-parallel is, solank hulle wel met mekaar sny. In laasgenoemde geval kan die resulterende snyding egter baie komplekse elemente bevat. Alhoewel hierdie vorms goed sal werk, kan hulle die analise aansienlik vertraag weens hul groot aantal en die feit dat hulle dikwels sterk gediskretiseer moet word.

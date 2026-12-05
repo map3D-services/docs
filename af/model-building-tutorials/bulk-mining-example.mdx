@@ -1,0 +1,471 @@
+---
+title: "Grootmaatmynbouvoorbeeld"
+---
+
+Om modelbou met gedigitaliseerde mynplanne te demonstreer, word 'n eenvoudige VRM-grootmaatmynbougeometrie gebou.
+
+Konstruksielyne word gebruik om die gedetailleerde ligging van ondergrondse kenmerke soos uitgrawings, kontakte, strukture, ens. te definieer. 'n Map3D-model word gewoonlik bo-op hierdie konstruksielyndata gebou.
+
+Die mynplanne is voorheen gedigitaliseer met Map3D
+
+#### CAD > Digitizer Setup
+
+of 'n ander CAD-program. Hierdie planne kan gestoor word in óf:
+
+Puntlêerformaat is 'n universele ASCII-datalêer met die uitbreiding ".PNT". Hierdie formaat is nuttig om rou konstruksielyndata met ander CAD-sagteware uit te ruil.
+
+AutoCAD-DXF-formaat is 'n gewilde tekenuitruilleêr met die uitbreiding ".DXF". Hierdie formaat is nuttig om konstruksielyndata met ander CAD-sagteware uit te ruil.
+
+Ons wil met 'n skoon lei begin, dus kies ons
+
+#### File > New (Model)
+
+Let voor die aanvang daarop dat die wyser oor enige knoppie gehou kan word om 'n nutswenk te kry wat die funksie van daardie knoppie identifiseer. Daar kan ook regs op enige item geklik word om gedetailleerde hulp oor daardie funksie te kry.
+
+#### Invoer van gedigitaliseerde mynplanne
+
+Eerstens moet 'n lêer wat die gedigitaliseerde mynplanne bevat, oopgemaak word. Dit word gedoen met
+
+#### File > Open (Construction Lines)
+
+In hierdie geval is die konstruksielyne in DXF-formaat gestoor, so verander die "Files of Type" na *.dxf
+
+Die lêer "BULK.dxf" word saam met die Map3D-installasie ingesluit en behoort beskikbaar te wees om in te voer.
+
+![Figure from page 102](/images/page-102-img-12.png)
+
+Die toegangstrekkings meet ongeveer 5 m breed by 5 m hoog, en die afstand tussen vlakke is 25 m.
+
+#### Herposisionering van die aansig
+
+Tydens blokbou of enige ander tyd staan dit die gebruiker vry om die geometrie te herposisioneer (translateer, roteer of zoem) om visualisering te vergemaklik. Dit word maklik op verskeie maniere bereik (verwys na Rotating the Model en Translating the Model). Die maklikste manier om te roteer is om bloot die linkermuisknoppie ingedruk te hou terwyl die wyser oor die skerm gesleep word. Translasie word bereik deur die regtermuisknoppie ingedruk te hou. Die model kan in- of uitgezoem word deur albei muisknoppies ingedruk te hou.
+
+Posisioneer die aansig sodat die konstruksielyne maklik sigbaar is.
+
+#### Bou van voetwand-toegangstrekkings en dwarsgange
+
+Daar is talle metodes wat gebruik kan word om hierdie entiteite te konstrueer. In hierdie handleiding sal 'n paar verskillende tegnieke gedemonstreer word.
+
+#### Bou van blokke een op 'n slag
+
+Die eenvoudigste (hoewel mees tydrowende) benadering is om 'n reeks blokke met 8 hoeke een op 'n slag te konstrueer.
+
+![Figure from page 103](/images/page-103-img-10.png)
+
+Gebruik CAD > Build > FFLoop om die eerste blok te konstrueer. Hierdie funksie kan soos volg uit die CAD-nutsbalk gekies word (aktiveer die CAD-nutsbalk indien dit nie sigbaar is nie met Tools > CAD Toolbar):
+
+Kies CAD > Build uit die CAD-nutsbalk
+
+Die submenu van boufunksies sal vertoon word
+
+Kies nou
+
+#### CAD > Build > FFLoop
+
+Aangesien ons aan konstruksielyne wil vang, moet die vangmodus gestel word. Dit word gedoen met CAD > Snap > Nearest Edge. Hierdie funksie kan uit die Build Entity-nutsbalk gekies word
+
+![Figure from page 104](/images/page-104-img-2.png)
+
+Om die naaste-rand-vang te aktiveer, kies
+
+#### CAD > Snap > Nearest Edge
+
+(dit hoef slegs gedoen te word indien die naaste-rand-vangknoppie nog nie gemerk is nie).
+
+In hierdie modus sal 'n kiesblokkie by die snypunt van die kruishare vertoon word.
+
+**Die naaste punt op hierdie rand sal gekies word**
+
+Hoewel die koördinate van die huidige wyserligging op die statusbalk aangedui word, sal, indien die kiesblokkie oor die hoek van 'n konstruksielyn geleë is, daardie hoek gekies word, anders sal die naaste punt op die rand van die konstruksielyn onder die kiesblokkie gekies word. In albei gevalle word al 3 koördinaatwaardes (x, y en z) uniek gespesifiseer.
+
+Op die statusbalk sal die FFLoop-bouroetine vra dat die eerste hoek van die blok ingevoer word
+
+Input: Select Point 1
+
+![Figure from page 105](/images/page-105-img-1.png)
+
+Beweeg die wyser rond totdat punt #1 gevind is. Kies hierdie punt deur een keer met die linkermuisknoppie te klik.
+
+Daar sal nou gevra word vir die volgende blokhoek
+
+#### Input: Select Point 2
+
+Terwyl die wyser beweeg word, sal dit sigbaar wees dat nie net die huidige wyserligging in die onderste linkerhoek van die skerm aangedui word nie, maar ook die offset van die huidige punt vanaf die laaste gekose punt (d.w.s. die offsetvektor van punt 1 na punt 2). Kies punt #2. Herhaal hierdie keusproses vir punt #3 en #4.
+
+As die verkeerde ligging vir 'n punt gekies word, maak die keuse eenvoudig ongedaan met die ongedaan-maak-knoppie
+
+CAD > Build > Undo Point en probeer dan weer.
+
+Kies laastens die eerste punt weer (d.w.s. punt #1).
+
+Wanneer die eerste punt weer gekies is, is die basis van die blok volledig gevorm. Die volgende boodskap sal vertoon word
+
+Loop complete: Start next loop.
+
+Om die bou van die blok te voltooi, sal die oorblywende 4 punte uit die eerste 4 hoeke gegenereer word deur 'n offset daarby te voeg. Om hierdie laasgenoemde prosedure te gebruik, kies die offsetfunksie uit die Build Entity-nutsbalk
+
+#### CAD > Build > Extrude/Offset Remaining
+
+Daar sal soos volg gevra word vir hierdie offsetvektor
+
+![Figure from page 106](/images/page-106-img-1.png)
+
+Voer die offset in as:
+
+X-offset > 0 Y-offset > 0 Z-offset > 5
+
+Punte 5, 6, 7 en 8 sal onderskeidelik uit punte 1, 2, 3 en 4 gegenereer word deur die offsetwaardes by hul koördinate te voeg.
+
+![Figure from page 106](/images/page-106-img-5.png)
+
+Nadat blokbou voltooi is, sal daar outomaties gevra word om die bloke-eienskappe in te voer ( CAD > Build > FFLoop)
+
+![Figure from page 80](/images/page-80-img-3.png)
+
+Voer die volgende in:
+
+Block Name: Intersection Element Type: Fictitious Force Block Colour: 1
+
+Hierdie kruispuntblok moet by mynboustap 1 uitgegrawe word. Dit word aangedui deur Mining Step 1: 0 te spesifiseer
+
+Ons is nou klaar en kan hierdie blok bou deur die
+
+knoppie te druk.
+
+![Figure from page 108](/images/page-108-img-1.png)
+
+Deur die bogenoemde FFLoop-konstruksieprosedure te herhaal, kan die hele vlak as 'n reeks blokke gebou word.
+
+#### Bou van komplekse blokke
+
+Kom ons konstrueer nou blokke met meer komplekse vorms.
+
+![Figure from page 108](/images/page-108-img-5.png)
+
+Dit kan met dieselfde FFLoop-konstruksietegniek gedoen word as hierbo beskryf, behalwe dat al 14 punte as die vloerplan gekies word. Nadat punt #14 gekies is, moet punt #1 weer gekies word om die basis van die blok te voltooi. Die volgende boodskap sal vertoon word
+
+#### Loop complete: Start next loop.
+
+Om die bou van die blok te voltooi, kies die offsetfunksie soos voorheen uit die Build Entity-nutsbalk.
+
+#### CAD > Build > Extrude/Offset Remaining
+
+Hierdie konstruksieprosedure sal een groot aaneenlopende blok skep wat die hele vloerplan bedek. Indien verlang, kan die gebruiker een blok bou met die puntvolgorde 1-2-3-4-5-6-9-10-13-14-1 om die hangwandstrekking te bou, en dan 13-10-11-12 en 9-6-7-8 om die dwarsgange as afsonderlike blokke te bou. Laasgenoemde prosedure sou wenslik wees as die dwarsgange by 'n ander mynboustap as die hangwandstrekking gemyn sou word.
+
+Bou nou die toegangstrekkings op die onderste vlak met dieselfde prosedure.
+
+#### Bou van VRM-panele
+
+Die VRM-panele kan nou gebou word. Hulle sal met FFLoop-blokke met 8 hoeke gekonstrueer word.
+
+![Figure from page 109](/images/page-109-img-9.png)
+
+Kies om met bou te begin
+
+#### CAD > Build > FFLoop
+
+Aangesien ons aan hoeke van voorheen gekonstrueerde blokke wil vang, moet die vangmodus gestel word op CAD > Snap > Nearest Corner. Hierdie funksie kan uit die Build Entity-nutsbalk gekies word
+
+![Figure from page 109](/images/page-109-img-14.png)
+
+Om die naaste-hoek-vang te aktiveer, kies
+
+#### CAD > Snap > Nearest Corner
+
+(dit hoef slegs gedoen te word indien die naaste-rand-vangknoppie nog nie gemerk is nie).
+
+![Figure from page 109](/images/page-109-img-19.png)
+
+In die hoekvangmodus sal 'n kiesblokkie by die snypunt van die kruishare vertoon word. Die naaste hoek op die entiteit of konstruksielyn onder die kiesblokkie sal gekies word (daaraan gevang), en dus word al 3 koördinaatwaardes (x, y en z) uniek gespesifiseer.
+
+Ons kan hier eintlik die randvangmodus gebruik
+
+#### CAD > Snap > Nearest Edge
+
+aangesien die hoeke van die blokke in elk geval gekies sal word (solank die hoek binne die kiesblokkie geleë is). Hoekvang laat ons egter toe om slordiger met ons keuse te wees, aangesien slegs hoeke gekies sal word.
+
+Kies die eerste 4 punte soos hieronder getoon. Onthou om punt #1 weer te kies om die konstruksie van die vloerplanlus te voltooi.
+
+![Figure from page 110](/images/page-110-img-7.png)
+
+Om punte 5 tot 8 te kies, moet die model geroteer word sodat daar van onder af opgekyk word. Dit word maklik gedoen deur die linkermuisknoppie ingedruk te hou terwyl die wyser op die skerm opwaarts gesleep word.
+
+Kies punte 5 tot 8 soos hieronder getoon. Onthou om punt #5 weer te kies om die konstruksie van die boonste planlus te voltooi.
+
+![Figure from page 111](/images/page-111-img-2.png)
+
+Soos voorheen sal die volgende boodskap vertoon word
+
+Loop complete: Start next loop.
+
+Om die bou van die blok te voltooi, kies die bouknoppie uit die Build Entity-nutsbalk
+
+![Figure from page 109](/images/page-109-img-14.png)
+
+Nadat blokbou voltooi is, sal daar outomaties gevra word om die bloke-eienskappe in te voer ( CAD > Build > FFLoop)
+
+![Figure from page 112](/images/page-112-img-1.png)
+
+Voer die volgende in:
+
+Block Name: VRM Panel Element Type: Fictitious Force Block Colour: 4
+
+Ons sal hierdie blok by stap 1 ongemyn laat en by stap 2 uitgrawe. Dit word aangedui deur
+
+Mining Step 1: (laat hierdie veld leeg) Mining Step 2: 0
+
+te spesifiseer. Ons is nou klaar en kan hierdie blok bou. Die aangrensende paneel kan met dieselfde prosedure gekonstrueer word, wat die finale geometrie gee.
+
+![Figure from page 113](/images/page-113-img-1.png)
+
+#### Stoor van die geometrie
+
+Op hierdie stadium het ons die voetwand-toegangstrekkings en twee VRM-panele gekonstrueer. Voordat daar verder gegaan word, sou dit 'n goeie idee wees om die model soos tot dusver gebou, te stoor. Kies hiervoor
+
+File > Save Model As
+
+Kom ons stoor met die naam "VRM.INP"
+
+#### Bou van roostervlakke
+
+Ons moet nou besluit waar ons wil hê resultate bereken moet word. In hierdie voorbeeld stel ons belang in die spanning in die pilaar wat tussen die twee VRM-panele gevorm word. Ons sal dus 'n horisontale roostervlak definieer wat halfpad deur die hoogte van die pilaar gaan.
+
+Ons sal die roostervangfunksie gebruik. Dit kan nou opgestel word of nadat die bou-roostervlak-funksie begin is. Om dit nou op te stel, kies die knoppie uit die CAD-nutsbalk
+
+Aangesien ons vryhand gaan teken, moet die roostervang opgestel word. Dit word gedoen met CAD > Snap > Rectangular Grid Snap. Hierdie funksie kan uit die Snap-nutsbalk gekies word
+
+Om die roostervang te aktiveer, kies
+
+#### CAD > Snap > Rectangular Grid Snap
+
+(dit hoef slegs gedoen te word indien die roostervangknoppie nog nie gemerk is nie).
+
+Die koördinate van die huidige wyserligging word op die statusbalk aangedui. Dit sal opgemerk word dat die x- en y-waardes verander soos die wyser beweeg, maar nie die z-waarde nie. Om die huidige z-waarde te stel, klik op CAD > Snap > Cursor/Grid Setup, en daar sal soos volg gevra word:
+
+![Figure from page 78](/images/page-78-img-1.png)
+
+Kom ons kies hierdie ligging grafies met die Pick-funksie.
+
+Aangesien ons die vangbasis halfpad op die hoogte van die VRM-panele wil hê, verander die vangmodus na die middelpunt van die lyn
+
+#### CAD > Snap > Midpoint of Line
+
+Voordat daar voortgegaan word, moet verseker word dat die korrekte vangmodus gestel is, óf deurdat die CAD > Snap > Midpoint of Line-menu-item gemerk is, óf deurdat die middelpuntvangknoppie gemerk is
+
+Kies die Cursor/Snap Base Origin op die vertikale rand van die VRM-paneel.
+
+![Figure from page 115](/images/page-115-img-1.png)
+
+Die punt halfpad op hierdie rand sal gekies word. Die z-waarde behoort te lees
+
+Z Origin: 1012.5
+
+Ons moet ook
+
+Snap Spacing: 10
+
+stel vir makliker puntkeuse.
+
+As die kruishare van die wyser nie in die x-y-vlak beweeg nie, kies die
+
+knoppie.
+
+Voordat met die bou van die roostervlak begin word, moet die geometrie eers na 'n planaansig geheroriënteer word. Dit kan gedoen word met
+
+#### View > View XY Plane
+
+Kom ons bou nou die roostervlak.
+
+![Figure from page 116](/images/page-116-img-1.png)
+
+Dit sal gekonstrueer word met 'n vlak met 4 hoeke. Kies die roosterbou-menufunksie om hierdie vlak te konstrueer
+
+#### CAD > Build > Grid Plane
+
+Hierdie funksie kan ook soos volg uit die CAD-nutsbalk gekies word:
+
+Kies CAD > Build uit die CAD-nutsbalk
+
+Die submenu van boufunksies sal vertoon word
+
+Kies nou
+
+![Figure from page 116](/images/page-116-img-10.png)
+
+#### CAD > Build > Grid Plane
+
+Aangesien ons vryhand gaan teken, moet verseker word dat CAD > Snap > Rectangular Grid Snap gestel is. Hierdie funksie kan uit die Build Entity-nutsbalk gekies word
+
+![Figure from page 91](/images/page-91-img-14.png)
+
+Om die roostervang te aktiveer, kies
+
+#### CAD > Snap > Rectangular Grid Snap
+
+(dit hoef slegs gedoen te word indien die roostervangknoppie nog nie gemerk is nie).
+
+Die roostervlakbou-roetine sal vra dat die eerste hoek van die vlak ingevoer word
+
+Input: Select Point 1
+
+Kies die vier hoeke van die vlak.
+
+**3**
+
+![Figure from page 117](/images/page-117-img-2.png)
+
+Wanneer die 4de punt gekies is, sal daar outomaties gevra word om die roostervlakeienskappe te spesifiseer (
+
+![Figure from page 116](/images/page-116-img-10.png)
+
+#### CAD > Build > Grid Plane).
+
+![Figure from page 117](/images/page-117-img-6.png)
+
+Voer 'n beskrywende naam vir die roostervlak in, maak seker die Grid Type is Active en laat die Fixed Grid Spacing-blokkie ongemerk.
+
+#### Spesifisering van materiaaleienskappe vir die gasheerrotsmassa
+
+Ons moet nou eienskappe vir die gasheermateriaal spesifiseer. Dit word ingevoer met die materiaaleienskappe-funksie
+
+#### CAD > Properties > Material Properties
+
+Hierdie item maak 'n submenu oop van items wat met die wysiging van die materiaaleienskappe verband hou. Let daarop dat materiaalnommer 1 per definisie die gasheermateriaal is. Ander materiaalnommers word gebruik om alternatiewe
+
+materiaalsones soos erts, breukklei, terugvulling, ens. te definieer. Daar word eers gevra om die materiaalnommer in te voer wat gewysig moet word. Kom ons definieer eers eienskappe vir die gasheermateriaal
+
+![Figure from page 118](/images/page-118-img-3.png)
+
+Voer die volgende in:
+
+Material Name: Sandstone Host Material # : 1 Young's (deformation) Modulus: 60000 MPa Poisson's Ratio: 0.25
+
+Die Viscous Moduli kan op nul gestel word aangesien hulle slegs gebruik word om kruipreaksie in nie-lineêre analise te simuleer.
+
+Ons wil hier die Mohr-Coulomb-kriterium gebruik. Stel hiervoor
+
+Material Type: Mohr-Coulomb UCS: 60 MPa
+
+Die kohesieparameter word in hierdie geval nie gebruik nie en kan dus op nul gestel word.
+
+Friction Angle: 30°
+
+Die dilatasiehoek word in hierdie geval nie gebruik nie en kan dus op nul gestel word.
+
+Die voor-mynbou-spanningstoestand kan nou gespesifiseer word
+
+CAD > Properties > Material Properties > Stress State
+
+![Figure from page 119](/images/page-119-img-1.png)
+
+Die toepaslike veraf-veldspanningstoestand vir hierdie model is
+
+sa constant:  30 MPa sb constant:  20 MPa sc constant:  20 MPa
+
+Ons sal die variasie van spanning met diepte op nul stel
+
+Dsa variation:  -0.027 MPa/m Dsb variation:  -0.013 MPa/m Dsc variation:  -0.013 MPa/m
+
+Die spanningsoriëntasies (rigting en duik) moet ook op nul gestel word, wat sa en sb dus as horisontaal en sc as vertikaal definieer.
+
+Die verwysingsvlak (Datum) kan op 1000 meter gestel word om die variasie met diepte te definieer as
+
+s + Ds ( _z_ - _Datum_ )
+
+Só gedefinieer is die spanning sa gelyk aan 30 MPa by diepte z gelyk aan 1000 m, en dit neem toe teen 'n tempo van 0.027 MPa/m diepte.
+
+#### Spesifisering van beheerparameters
+
+Ons moet nou parameters spesifiseer om modeldiskretisering en oplossing te beheer. Dit word ingevoer met die beheerparameters-funksie
+
+#### CAD > Properties > Control Parameters
+
+Hierdie item maak 'n dialoogkassie oop met items wat met die beheerparameters verband hou
+
+![Figure from page 120](/images/page-120-img-5.png)
+
+Voer die volgende in:
+
+Job Title: VRM Mining
+
+Alle parameters kan by hul verstekwaardes gelaat word, behalwe die spanningstoleransie, elementlengte en roosterspasiëring.
+
+Stress Tolerance: 0.03 MPa
+
+moet op ongeveer 0.1% van die veraf-veldspanningstoestand gestel word. Dit verseker dat die oppervlakspannings tydens oplossing met 'n numeriese akkuraatheid van 0.03 MPa bereken sal word.
+
+#### Element Length: 10
+
+moet gelyk gestel word aan twee keer die strekkinghoogte of twee keer die pilaarbreedte. Hierdie parameter word gebruik om die minimum randelementgrootte te beheer wat gebruik sal word by liggings waar nou lae of pilare voorkom. Dit verseker dat 'n goed gekondisioneerde, geredelik oplosbare probleem geformuleer sal word.
+
+#### Grid Spacing: 2
+
+moet op ongeveer die helfte van die pilaarbreedte gestel word. Hierdie parameter word gebruik om die minimum randelementgrootte en die minimum spasiëring op die roostervlak te beheer wat gebruik sal word by liggings waar dit naby die model verbyloop of dit sny. Akkurate resultate kan verkry word tot so na as die helfte van hierdie spasiëring van die modeloppervlakke. Hierdie parameter verseker ook dat 'n voldoende aantal spanningspunte binne die pilaar bereken sal word om gladde kontoere te genereer.
+
+Die gebruiker is vry om 'n groter waarde vir die roosterspasiëring te kies. Dit sal 'n kleiner probleemgrootte en dus korter looptye tot gevolg hê. Met groter randelemente sal resultate egter minder akkuraat wees, veral naby die modeloppervlakke, en met wyer roosterspasiëring kan gladde kontoere ook nie gegenereer word nie.
+
+Voorgestelde waardes vir die diskretiserings- en groeperingsparameters is soos volg:
+
+_DON_ =0.5, _DOL_ = _DOC_ =1, _DOE_ = _DOG_ =2 vir 10-20% fout
+
+_DON_ =0.5, _DOL_ = _DOC_ =2, _DOE_ = _DOG_ =4 vir 5-10% fout _DON_ =1.0, _DOL_ =DOC=4, _DOE_ = _DOG_ =8 vir &lt; 5% fout
+
+Growwe analiseresultate word aanbeveel vir alle probleme behalwe dié waar verhoogde akkuraatheid vereis word. By hierdie instelling kan numeriese foute van 10-20% in spanningsvoorspellings verwag word. Die instellings vir gedetailleerde analiseresultate verskaf 5-10% numeriese fout. Die instellings vir hoë-akkuraatheidresultate verskaf minder as 5% numeriese fout. Die gebruiker is vry om hoër akkuraatheidsinstellings vir hierdie parameters te spesifiseer, maar dit sal 'n groter probleemgrootte en dus langer looptye tot gevolg hê.
+
+#### Uitvoering van 'n Map3D-analise
+
+Op hierdie stadium is die modelbou voltooi en kan 'n analise begin word. As Map3D Fault-Slip gebruik word, sal 'n elastiese oplossing vir hierdie probleem verkry word. As Map3D NonLinear gebruik word, sal 'n volledige nie-lineêre analise uitgevoer word.
+
+Analise word vanaf die hoofkieslys uitgevoer.
+
+![Figure from page 100](/images/page-100-img-6.png)
+
+Die volledige analise kan uitgevoer word deur te kies
+
+#### BEM Analysis
+
+Hier sal ons dit in fases doen. Kies dus eers
+
+#### Discretization
+
+As die model sedert die laaste keer wat dit gestoor is op enige wyse gewysig is, sal daar gevra word om hierdie wysigings te stoor.
+
+Wanneer die kruispunt- en diskretiseringsanalises voltooi is, kies
+
+#### Analysis > Graphics
+
+In grafiese modus moet die gediskretiseerde aansigopsie gekies word
+
+#### View > Render > Discretize
+
+Dit sal toelaat om te sien hoe die blokoppervlakke in randelemente gediskretiseer is. Omtrekke moet aangeskakel wees om die individuele elemente te sien
+
+#### View > Render > Block Outlines
+
+Om te sien hoe die rooster gediskretiseer is (aktiveer die Contour-nutsbalk indien dit nie sigbaar is nie met Tools > CAD Toolbar), moet die volgende gekies word
+
+#### Plot > Grid Selection > Grid #1
+
+uit die Contour-nutsbalk
+
+Die diskretiseringsanalise kan soveel keer as verlang herhaal word met verskillende waardes gespesifiseer vir roosterspasiëring, diskretisering en groepering totdat die verlangde digtheid van randelemente en roosterpunte bereik is.
+
+Sodra tevredenheid bereik is, kan met die BEM-analise (matriksaansluiting en oplossing) voortgegaan word deur te kies
+
+#### Analysis
+
+vanaf die hoofkieslys, en dan te kies
+
+#### BEM Analysis
+
+Wanneer die analise voltooi is, kies
+
+#### Analysis > Graphics
+
+In grafiese modus kan enige verlangde parameter gekontoer word. Kies byvoorbeeld om die groot hoofspanningskontoere te vertoon
+
+#### Plot > Stress > S1 Major Principal Stress
+
+Dit sal 'n kontoerplot op die roostervlak genereer.
+
+Interpretasie van die resultate sal nie hier bespreek word nie.
